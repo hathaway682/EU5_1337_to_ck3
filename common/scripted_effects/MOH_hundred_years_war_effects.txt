@@ -216,11 +216,7 @@ moh_hyw_war_declared_effect = {
 			limit = {
 				moh_hyw_first_and_second_are_leaders_trigger = { FIRST = scope:attacker SECOND = scope:defender }
 			}
-			if = {
-				limit = { has_global_variable = moh_hyw_maine_pending }
-				remove_global_variable = moh_hyw_maine_pending
-			}
-			moh_hyw_end_tours_interlude_effect = yes
+			moh_hyw_enter_contention_effect = yes
 		}
 		else = {
 			moh_hyw_triggered_catalyst_effect = {
@@ -261,30 +257,53 @@ moh_hyw_war_won_effect = {
 }
 
 ##################################################
-# 图尔停战与曼恩交涉
+# 罗贝尔·德·阿图瓦启动事件链（移植自EU5）
 ##################################################
-moh_hyw_initialize_tours_effect = {
+moh_hyw_enter_contention_effect = {
+	situation:moh_hundred_years_war ?= {
+		if = {
+			limit = { situation_current_phase = moh_hyw_truce }
+			moh_hyw_change_phase_effect = { PHASE = moh_hyw_contention }
+		}
+	}
+}
+
+moh_hyw_initialize_robert_artois_effect = {
 	if = {
 		limit = {
-			game_start_date = 1444.11.11
-			moh_hyw_tours_crowns_trigger = yes
-			NOT = { has_global_variable = moh_hyw_tours_initialized }
-			title:k_france.holder = { NOT = { is_at_war_with = title:k_england.holder } }
+			NOT = { has_game_rule = Hundred_Years_War_struggle_disabled }
+			NOT = { has_global_variable = moh_hyw_ending_resolved }
+			moh_hyw_crowns_trigger = yes
 		}
-		set_global_variable = moh_hyw_tours_initialized
-		set_global_variable = moh_hyw_tours_truce
-		set_global_variable = { name = moh_hyw_maine_cooldown days = 90 }
-		set_global_variable = { name = moh_hyw_maine_round value = 0 }
-		title:k_france.holder = {
-			add_truce_both_ways = {
-				character = title:k_england.holder
-				days = 1602 # until 1449.4.1, as the extended truce of Tours
-				override = no
-				name = moh_hyw_truce_of_tours
+		# Ensure Robert III d'Artois is at the English court on 1337.4.1 start.
+		if = {
+			limit = {
+				character:eng_robert_iii_artois ?= {
+					is_alive = yes
+					is_landed = no
+					is_imprisoned = no
+					NOT = { is_courtier_of = title:k_england.holder }
+				}
+			}
+			title:k_england.holder = {
+				add_courtier = character:eng_robert_iii_artois
 			}
 		}
-		situation:moh_hundred_years_war = {
-			moh_hyw_change_phase_effect = { PHASE = moh_hyw_truce }
+		if = {
+			limit = {
+				exists = situation:moh_hundred_years_war
+				NOT = { has_global_variable = moh_hyw_robert_chain_started }
+				game_start_date < 1340.1.1
+				moh_hyw_robert_alive_in_england_trigger = yes
+				title:k_france.holder = { NOT = { is_at_war_with = title:k_england.holder } }
+			}
+			set_global_variable = moh_hyw_robert_chain_started
+			title:k_france.holder = {
+				trigger_event = {
+					id = Hundred_Years_War_struggle.1100
+					days = { 20 35 }
+				}
+			}
 		}
 	}
 	# Introduce the situation to the players present at the start.
@@ -296,121 +315,153 @@ moh_hyw_initialize_tours_effect = {
 	}
 }
 
-moh_hyw_review_tours_effect = {
+moh_hyw_review_robert_artois_effect = {
 	if = {
 		limit = {
-			has_global_variable = moh_hyw_tours_truce
-			moh_hyw_tours_crowns_trigger = yes
-			title:k_france.holder = { NOT = { has_truce = title:k_england.holder } }
-			title:k_england.holder = { NOT = { has_truce = title:k_france.holder } }
+			NOT = { has_global_variable = moh_hyw_robert_artois_rewarded }
+			has_global_variable = moh_hyw_robert_provoked_war
+			moh_hyw_crowns_trigger = yes
+			title:k_england.holder = { is_at_war = no }
+			moh_hyw_robert_alive_in_england_trigger = yes
+			moh_hyw_england_holds_artois_trigger = yes
 		}
-		moh_hyw_end_tours_interlude_effect = yes
+		set_global_variable = moh_hyw_robert_artois_rewarded
+		title:k_england.holder = {
+			trigger_event = Hundred_Years_War_struggle.1105
+		}
 	}
+}
 
+moh_hyw_grant_artois_claims_to_england_effect = {
 	if = {
-		limit = {
-			has_global_variable = moh_hyw_tours_initialized
-			NOR = {
-				has_global_variable = moh_hyw_maine_pending
-				has_global_variable = moh_hyw_maine_cooldown
-				has_global_variable = moh_hyw_maine_settled
+		limit = { NOT = { has_claim_on = title:k_france } }
+		add_pressed_claim = title:k_france
+	}
+	if = {
+		limit = { NOT = { has_claim_on = title:c_lower_artois } }
+		add_unpressed_claim = title:c_lower_artois
+	}
+	if = {
+		limit = { NOT = { has_claim_on = title:c_upper_artois } }
+		add_unpressed_claim = title:c_upper_artois
+	}
+	if = {
+		limit = { NOT = { has_claim_on = title:c_amienois } }
+		add_unpressed_claim = title:c_amienois
+	}
+	if = {
+		limit = { NOT = { has_claim_on = title:c_vermandois } }
+		add_unpressed_claim = title:c_vermandois
+	}
+	if = {
+		limit = { NOT = { has_claim_on = title:c_beauvaisis } }
+		add_unpressed_claim = title:c_beauvaisis
+	}
+}
+
+moh_hyw_grant_guyenne_claims_to_france_effect = {
+	if = {
+		limit = { NOT = { has_claim_on = title:d_guyenne } }
+		add_pressed_claim = title:d_guyenne
+	}
+	title:d_guyenne = {
+		every_de_jure_county = {
+			limit = {
+				holder ?= { top_liege = scope:moh_hyw_england }
+				root = { NOT = { has_claim_on = prev } }
 			}
-			moh_hyw_maine_disputed_trigger = yes
+			root = { add_unpressed_claim = prev }
 		}
-		title:k_france.holder = { save_scope_as = moh_hyw_france }
-		title:k_england.holder = { save_scope_as = moh_hyw_england }
-		title:c_maine.holder = { save_scope_as = moh_hyw_maine_holder }
-		change_global_variable = { name = moh_hyw_maine_round add = 1 }
-		save_scope_value_as = { name = moh_hyw_maine_round value = global_var:moh_hyw_maine_round }
-		# Let unresolved offers lapse before the native multiplayer event timeout.
-		set_global_variable = { name = moh_hyw_maine_pending days = 75 }
-		# Match the native ten-year recipient cooldown for land purchases and truces.
-		set_global_variable = { name = moh_hyw_maine_cooldown days = 3650 }
-		scope:moh_hyw_france = { trigger_event = Hundred_Years_War_struggle.1100 }
 	}
-}
-
-moh_hyw_end_tours_interlude_effect = {
-	if = {
-		limit = { has_global_variable = moh_hyw_tours_truce }
-		remove_global_variable = moh_hyw_tours_truce
-	}
-	situation:moh_hundred_years_war ?= {
-		if = {
-			limit = { situation_current_phase = moh_hyw_truce }
-			moh_hyw_change_phase_effect = { PHASE = moh_hyw_contention }
+	title:d_gascony = {
+		every_de_jure_county = {
+			limit = {
+				holder ?= { top_liege = scope:moh_hyw_england }
+				root = { NOT = { has_claim_on = prev } }
+			}
+			root = { add_unpressed_claim = prev }
 		}
 	}
 }
 
-moh_hyw_settle_maine_effect = {
-	if = {
-		limit = {
-			moh_hyw_maine_request_current_trigger = yes
-			moh_hyw_maine_can_yield_trigger = yes
-		}
-		moh_hyw_execute_maine_settlement_effect = { RECIPIENT = $RECIPIENT$ }
-	}
-}
-
-moh_hyw_execute_maine_settlement_effect = {
+moh_hyw_grant_artois_to_robert_effect = {
 	create_title_and_vassal_change = {
 		type = granted
-		save_scope_as = moh_hyw_maine_change
+		save_scope_as = moh_hyw_artois_change
 		add_claim_on_loss = no
 	}
 	if = {
-		limit = { title:c_maine.holder = scope:moh_hyw_england }
-		title:c_maine = {
-			change_title_holder = {
-				holder = $RECIPIENT$
-				change = scope:moh_hyw_maine_change
-			}
-		}
-	}
-	else = {
-		title:c_maine.holder = {
-			change_liege = {
-				liege = $RECIPIENT$
-				change = scope:moh_hyw_maine_change
-			}
-		}
-	}
-	resolve_title_and_vassal_change = scope:moh_hyw_maine_change
-	show_as_tooltip = { moh_hyw_add_maine_truce_effect = yes }
-	if = {
 		limit = {
-			situation:moh_hundred_years_war ?= {
-				NOT = { situation_current_phase = moh_hyw_truce }
-			}
-		}
-		custom_tooltip = moh_hyw_maine_interlude_tt
-	}
-	hidden_effect = {
-		# Commit the truce only if the engine actually moved Maine into the French realm.
-		if = {
-			limit = { title:c_maine.holder.top_liege = scope:moh_hyw_france }
-			moh_hyw_add_maine_truce_effect = yes
-			remove_global_variable = moh_hyw_maine_pending
-			set_global_variable = moh_hyw_maine_settled
-			set_global_variable = moh_hyw_tours_truce
-			situation:moh_hundred_years_war ?= {
-				if = {
-					limit = { NOT = { situation_current_phase = moh_hyw_truce } }
-					moh_hyw_change_phase_effect = { PHASE = moh_hyw_truce }
+			title:c_lower_artois.holder ?= {
+				top_liege = $LIEGE$
+				OR = {
+					this = $LIEGE$
+					is_ai = yes
 				}
 			}
-			scope:moh_hyw_france = { trigger_event = Hundred_Years_War_struggle.1103 }
+			$LIEGE$.capital_county != title:c_lower_artois
+		}
+		title:c_lower_artois = {
+			change_title_holder = {
+				holder = $RECIPIENT$
+				change = scope:moh_hyw_artois_change
+			}
 		}
 	}
-}
-
-moh_hyw_add_maine_truce_effect = {
-	add_truce_both_ways = {
-		character = scope:moh_hyw_france
-		years = 3
-		override = no
-		name = moh_hyw_maine_truce
+	if = {
+		limit = {
+			title:c_upper_artois.holder ?= {
+				top_liege = $LIEGE$
+				OR = {
+					this = $LIEGE$
+					is_ai = yes
+				}
+			}
+			$LIEGE$.capital_county != title:c_upper_artois
+		}
+		title:c_upper_artois = {
+			change_title_holder = {
+				holder = $RECIPIENT$
+				change = scope:moh_hyw_artois_change
+			}
+		}
+	}
+	if = {
+		limit = {
+			$INCLUDE_PONTHIEU$ = yes
+			title:c_ponthieu.holder ?= $LIEGE$
+			$LIEGE$.capital_county != title:c_ponthieu
+		}
+		title:c_ponthieu = {
+			change_title_holder = {
+				holder = $RECIPIENT$
+				change = scope:moh_hyw_artois_change
+			}
+		}
+	}
+	resolve_title_and_vassal_change = scope:moh_hyw_artois_change
+	if = {
+		limit = {
+			$RECIPIENT$ = {
+				is_landed = yes
+				OR = {
+					is_independent_ruler = yes
+					liege != $LIEGE$
+				}
+			}
+		}
+		create_title_and_vassal_change = {
+			type = swear_fealty
+			save_scope_as = moh_hyw_artois_liege_change
+			add_claim_on_loss = no
+		}
+		$RECIPIENT$ = {
+			change_liege = {
+				liege = $LIEGE$
+				change = scope:moh_hyw_artois_liege_change
+			}
+		}
+		resolve_title_and_vassal_change = scope:moh_hyw_artois_liege_change
 	}
 }
 

@@ -748,3 +748,151 @@ moh_hyw_ordonnance_decision = {
 		base = 100
 	}
 }
+
+# 声索法兰西王位：英格兰国王随时从间歇（休战）切换至拉锯阶段，并获得法兰西王国宣称
+moh_hyw_claim_french_throne_decision = {
+	decision_group_type = major
+	title = moh_hyw_claim_french_throne_decision
+	desc = moh_hyw_claim_french_throne_decision_desc
+	selection_tooltip = moh_hyw_claim_french_throne_decision_tooltip
+	confirm_click_sound = "event:/SFX/UI/Character/sfx_ui_character_war_declared"
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/struggle_france_england_ending_england_decision.dds"
+	}
+	is_invisible = yes
+
+	sort_order = 22
+
+	is_shown = {
+		moh_hyw_is_english_leader_trigger = yes
+		moh_hyw_phase_is_truce_trigger = yes
+	}
+
+	is_valid_showing_failures_only = {
+		is_adult = yes
+		is_imprisoned = no
+		exists = title:k_france.holder
+	}
+
+	cost = {
+		prestige = {
+			value = major_prestige_value
+		}
+	}
+
+	effect = {
+		if = {
+			limit = { NOT = { has_claim_on = title:k_france } }
+			add_pressed_claim = title:k_france
+		}
+		custom_tooltip = {
+			text = moh_hyw_phase_changed_to_moh_hyw_contention_tt
+			situation:moh_hundred_years_war ?= {
+				moh_hyw_change_phase_effect = { PHASE = moh_hyw_contention }
+			}
+		}
+		moh_hyw_add_involvement_effect = { AMOUNT = moh_hyw_involvement_interaction_value }
+	}
+
+	ai_check_interval = 36
+
+	ai_potential = {
+		moh_hyw_is_english_leader_trigger = yes
+		moh_hyw_phase_is_truce_trigger = yes
+		exists = title:k_france.holder
+		is_at_war = no
+		NOT = { has_truce = title:k_france.holder }
+		moh_hyw_ai_historical_course_trigger = no
+	}
+
+	ai_will_do = {
+		base = 0
+		modifier = {
+			add = 30
+			ai_boldness > 0
+			current_military_strength >= title:k_france.holder.current_military_strength
+		}
+	}
+}
+
+# 要求收回英国领地：法兰西国王随时从间歇（休战）切换至拉锯阶段，并获得英国境内法兰西法理公国与伯国宣称
+moh_hyw_reclaim_english_lands_decision = {
+	decision_group_type = major
+	title = moh_hyw_reclaim_english_lands_decision
+	desc = moh_hyw_reclaim_english_lands_decision_desc
+	selection_tooltip = moh_hyw_reclaim_english_lands_decision_tooltip
+	confirm_click_sound = "event:/SFX/UI/Character/sfx_ui_character_war_declared"
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/struggle_france_england_ending_france_decision.dds"
+	}
+	is_invisible = yes
+
+	sort_order = 22
+
+	is_shown = {
+		moh_hyw_is_french_leader_trigger = yes
+		moh_hyw_phase_is_truce_trigger = yes
+	}
+
+	is_valid_showing_failures_only = {
+		is_adult = yes
+		is_imprisoned = no
+		exists = title:k_england.holder
+	}
+
+	cost = {
+		prestige = {
+			value = major_prestige_value
+		}
+	}
+
+	effect = {
+		title:k_england.holder = { save_scope_as = moh_hyw_english_target }
+		custom_tooltip = moh_hyw_reclaim_english_lands_claims_tt
+		hidden_effect = {
+			title:k_france = {
+				every_de_jure_duchy = {
+					limit = {
+						holder ?= { top_liege = scope:moh_hyw_english_target }
+						root = { NOT = { has_claim_on = prev } }
+					}
+					root = { add_pressed_claim = prev }
+				}
+				every_de_jure_county = {
+					limit = {
+						holder ?= { top_liege = scope:moh_hyw_english_target }
+						root = { NOT = { has_claim_on = prev } }
+					}
+					root = { add_pressed_claim = prev }
+				}
+			}
+		}
+		custom_tooltip = {
+			text = moh_hyw_phase_changed_to_moh_hyw_contention_tt
+			situation:moh_hundred_years_war ?= {
+				moh_hyw_change_phase_effect = { PHASE = moh_hyw_contention }
+			}
+		}
+		moh_hyw_add_involvement_effect = { AMOUNT = moh_hyw_involvement_interaction_value }
+	}
+
+	ai_check_interval = 36
+
+	ai_potential = {
+		moh_hyw_is_french_leader_trigger = yes
+		moh_hyw_phase_is_truce_trigger = yes
+		exists = title:k_england.holder
+		is_at_war = no
+		NOT = { has_truce = title:k_england.holder }
+		moh_hyw_ai_historical_course_trigger = no
+	}
+
+	ai_will_do = {
+		base = 0
+		modifier = {
+			add = 30
+			ai_boldness > 0
+			current_military_strength >= title:k_england.holder.current_military_strength
+		}
+	}
+}

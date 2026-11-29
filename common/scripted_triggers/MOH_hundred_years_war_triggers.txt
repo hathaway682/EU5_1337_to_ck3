@@ -205,7 +205,7 @@ moh_hyw_has_upper_hand_trigger = {
 }
 
 ##################################################
-# 图尔停战与曼恩交涉
+# 罗贝尔·德·阿图瓦启动事件链
 ##################################################
 moh_hyw_france_english_footholds_cleared_trigger = {
 	NOT = {
@@ -221,9 +221,9 @@ moh_hyw_france_english_footholds_cleared_trigger = {
 	}
 }
 
-moh_hyw_tours_crowns_trigger = {
+moh_hyw_crowns_trigger = {
 	NOT = { has_game_rule = Hundred_Years_War_struggle_disabled }
-	exists = situation:moh_hundred_years_war
+	NOT = { has_global_variable = moh_hyw_ending_resolved }
 	exists = title:k_england.holder
 	exists = title:k_france.holder
 	title:k_england.holder ?= {
@@ -237,61 +237,52 @@ moh_hyw_tours_crowns_trigger = {
 	}
 }
 
-moh_hyw_maine_disputed_trigger = {
-	moh_hyw_tours_crowns_trigger = yes
-	title:k_france.holder = { NOT = { is_at_war_with = title:k_england.holder } }
-	exists = title:c_maine.holder
-	title:c_maine.holder ?= { top_liege = title:k_england.holder }
-	title:c_maine.title_province = { is_occupied = no }
-}
-
-moh_hyw_maine_request_current_trigger = {
-	moh_hyw_maine_disputed_trigger = yes
-	has_global_variable = moh_hyw_maine_pending
-	global_var:moh_hyw_maine_round = scope:moh_hyw_maine_round
-	title:k_france.holder = scope:moh_hyw_france
-	title:k_england.holder = scope:moh_hyw_england
-	title:c_maine.holder = scope:moh_hyw_maine_holder
-}
-
-moh_hyw_rene_can_mediate_trigger = {
-	exists = character:renier_house_anjouvalois_i
-	character:renier_house_anjouvalois_i ?= {
+moh_hyw_robert_alive_in_england_trigger = {
+	exists = title:k_england.holder
+	character:eng_robert_iii_artois ?= {
 		is_alive = yes
-		has_title = title:d_anjou
-		is_vassal_or_below_of = title:k_france.holder
+		is_landed = no
+		is_imprisoned = no
+		is_courtier_of = title:k_england.holder
 	}
 }
 
-# A county can be handed over directly, or a count holding only Maine can change liege.
-moh_hyw_maine_can_yield_trigger = {
-	exists = title:c_maine.holder
-	title:c_maine.holder ?= {
-		OR = {
-			AND = {
-				this = scope:moh_hyw_england
-				capital_county != title:c_maine
-			}
-			AND = {
-				is_vassal_of = scope:moh_hyw_england
-				has_primary_title = title:c_maine
-				NOT = {
-					any_sub_realm_county = {
-						this != title:c_maine
-					}
-				}
-				NOT = {
-					any_held_title = {
-						OR = {
-							tier >= tier_duchy
-							AND = {
-								tier = tier_barony
-								county != title:c_maine
-							}
-						}
-					}
+moh_hyw_england_holds_artois_trigger = {
+	exists = title:k_england.holder
+	OR = {
+		AND = {
+			title:c_lower_artois.holder ?= title:k_england.holder
+			title:k_england.holder.capital_county != title:c_lower_artois
+		}
+		AND = {
+			title:c_upper_artois.holder ?= title:k_england.holder
+			title:k_england.holder.capital_county != title:c_upper_artois
+		}
+	}
+}
+
+moh_hyw_france_can_grant_artois_trigger = {
+	exists = title:k_france.holder
+	OR = {
+		AND = {
+			title:c_lower_artois.holder ?= {
+				top_liege = title:k_france.holder
+				OR = {
+					this = title:k_france.holder
+					is_ai = yes
 				}
 			}
+			title:k_france.holder.capital_county != title:c_lower_artois
+		}
+		AND = {
+			title:c_upper_artois.holder ?= {
+				top_liege = title:k_france.holder
+				OR = {
+					this = title:k_france.holder
+					is_ai = yes
+				}
+			}
+			title:k_france.holder.capital_county != title:c_upper_artois
 		}
 	}
 }
@@ -300,7 +291,8 @@ moh_hyw_maine_can_yield_trigger = {
 # 历史走向：两顶王冠都由AI控制时，战争大致在1453年前后结束
 ##################################################
 moh_hyw_ai_historical_course_trigger = {
-	moh_hyw_tours_crowns_trigger = yes
+	exists = situation:moh_hundred_years_war
+	moh_hyw_crowns_trigger = yes
 	title:k_england.holder = { is_ai = yes }
 	title:k_france.holder = { is_ai = yes }
 }
