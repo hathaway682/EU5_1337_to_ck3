@@ -14,7 +14,10 @@
 				name = feudal_admin_government_candidate_preference_previous
 				value = scope:record_source.vassal_contract_obligation_level:SCONTRACT_Feudal_admin_candidate_preference
 			}
-
+			set_variable = {
+				name = feudal_ceremonial_liege_power_previous
+				value = scope:record_source.vassal_contract_obligation_level:SCONTRACT_Feudal_ceremonial_liege_power
+			}
 			set_variable = { 
 				name = feudal_government_taxes_previous
 				value = scope:record_source.vassal_contract_obligation_level:feudal_government_taxes
@@ -394,7 +397,17 @@ EFFECT_Restore_realm_laws = {
 			}
 			remove_variable = feudal_admin_government_candidate_preference_previous
 		}
-
+		if = { # 名义君主权力
+			limit = {
+				has_variable = feudal_ceremonial_liege_power_previous
+				NOT = { vassal_contract_obligation_level:SCONTRACT_Feudal_ceremonial_liege_power = var:feudal_ceremonial_liege_power_previous }
+			}
+			vassal_contract_set_obligation_level = {
+				type = SCONTRACT_Feudal_ceremonial_liege_power
+				level = var:feudal_ceremonial_liege_power_previous
+			}
+			remove_variable = feudal_ceremonial_liege_power_previous
+		}
 		if = { # 税收
 			limit = {
 				has_variable = feudal_government_taxes_previous
@@ -832,7 +845,17 @@ EFFECT_Restore_realm_laws_except_succession_law = {
 			}
 			remove_variable = feudal_admin_government_candidate_preference_previous
 		}
-
+		if = { # 名义君主权力
+			limit = {
+				has_variable = feudal_ceremonial_liege_power_previous
+				NOT = { vassal_contract_obligation_level:SCONTRACT_Feudal_ceremonial_liege_power = var:feudal_ceremonial_liege_power_previous }
+			}
+			vassal_contract_set_obligation_level = {
+				type = SCONTRACT_Feudal_ceremonial_liege_power
+				level = var:feudal_ceremonial_liege_power_previous
+			}
+			remove_variable = feudal_ceremonial_liege_power_previous
+		}
 		if = { # 税收
 			limit = {
 				has_variable = feudal_government_taxes_previous

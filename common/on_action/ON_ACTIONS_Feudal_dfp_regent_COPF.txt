@@ -1,0 +1,769 @@
+﻿### ================================================================================================================================================
+### 连接到原版触发器 ###
+### ================================================================================================================================================
+
+## 摄政者改变时（发生于新摄政者已经上任时）
+on_diarch_change = {
+	on_actions = {
+		ON_Diarchy_dfp_regent_Appointed
+	}
+	# ROOT[摄政者改变的领主]
+	# scope:old_diarch[之前的摄政]
+	# scope:reason[摄政者改变的原因]
+	# flag:death[摄政者死亡]
+	# flag:depose[摄政者通过depose_diarch效果被推翻]
+	# flag:invalid[摄政者无效]
+	# flag:inheritance[领主因为继承了更高头衔导致摄政者变更]
+	# flag:regular[其他原因，一般情况不应该出现]
+}
+## 进入摄政时（发生于摄政头衔已被创建之后）
+on_entered_diarchy = {
+	on_actions = {
+		ON_Diarchy_dfp_regent_Appointed
+	}
+	# ROOT[进入摄政状态的领主]
+	# scope:reason[摄政的原因，默认为flag:new_diarchy，如果是继承了一个更高级但有摄政的头衔则是flag:inheritance]
+}
+## 结束摄政时（发生于摄政头衔已被摧毁之后，注意领主死亡或者头衔被摧毁时也会调用）##
+on_left_diarchy = {
+	on_actions = {
+		ON_Diarchy_dfp_regent_Dismissed
+	}
+	# ROOT[结束摄政状态的领主]
+	# scope:old_diarch[之前的摄政]
+}
+## 获得头衔时（头衔获得已发生）
+on_title_gain = {
+	on_actions = {
+		ON_Ruling_dfp_regent_title_Usurped
+		ON_Ruling_dfp_regent_Gain_same_tier_title
+	}
+	# ROOT【获得头衔的新领主】
+	# scope:title【获得的头衔】
+	# scope:previous_holder【头衔之前的领主】
+
+	# 头衔相关on_action都有scope:transfer_type【头衔转移理由】
+	# flag:conquest
+	# flag:conquest_holy_war
+	# flag:conquest_claim
+	# flag:conquest_populist
+	# flag:inheritance
+	# flag:abdication
+	# flag:destroyed
+	# flag:created
+	# flag:usurped
+	# flag:granted
+	# flag:revoked
+	# flag:election
+	# flag:independency
+	# flag:returned
+	# flag:leased_out
+	# flag:lease_revoked
+	# flag:faction_demand
+	# flag:swear_fealty
+	# flag:stepped_down
+}
+## 继承头衔时（头衔继承已发生）
+on_title_gain_inheritance = {
+	on_actions = {
+		ON_Ruling_dfp_regent_title_Inherited
+		ON_Ceremonial_liege_title_Inherited
+	}
+	# ROOT[继承头衔的新领主]
+	# scope:title[被继承的头衔]
+	# scope:previous_holder[头衔之前的领主]
+}
+## 丢失头衔时（头衔丢失已发生）注意：正常死亡继承不触发
+on_title_lost = {
+	on_actions = {
+		ON_Ruling_dfp_regent_title_Validation
+		ON_Ruling_dfp_regent_title_Lost
+		ON_Ceremonial_liege_title_Lost
+	}
+	# ROOT[丢失头衔的新领主]
+	# scope:title[丢失的头衔]
+	# scope:new_holder[丢失的头衔的新主人]
+}
+## 头衔被摧毁时（头衔摧毁已发生）注意：不提供转移理由
+on_title_destroyed = {
+	on_actions = {
+		ON_Ceremonial_liege_title_Destroyed
+	}
+	# ROOT[头衔被摧毁前的持有者]
+	# scope:landed_title[摧毁的头衔]
+}
+## 主头衔变更时（主头衔变更已发生）
+on_primary_title_change = {
+	on_actions = {
+		ON_Ruling_dfp_regent_Primary_title_changed
+	}
+	# ROOT[变更主头衔的领主]
+	# scope:previous_title[之前的主头衔]
+}
+## 每季度
+quarterly_playable_pulse = {
+	on_actions = {
+		ON_Ruling_dfp_regent_title_Validation
+	}
+} 
+## 死亡时（即将死亡但还未发生） ##
+on_death = {
+	on_actions = {
+		ON_Ruling_dfp_regent_Death
+		ON_Standing_dfp_regent_Death
+		ON_Ceremonial_liege_Death
+	}
+	# scope:killer[凶手]（如果是谋杀致死的话）
+}
+## 战争进攻方胜利时 ##
+on_war_won_attacker = {
+	on_actions = {
+		ON_Ruling_dfp_regent_Ends_Attacker_won_war
+	}
+	# scope:war
+}
+## 战争防守方胜利时 ##
+on_war_won_defender = {
+	on_actions = {
+		ON_Ruling_dfp_regent_Ends_Defender_won_war
+	}
+	# scope:war
+}
+
+### ================================================================================================================================================
+### 自定义触发器 ###
+### ================================================================================================================================================
+
+## ————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
+## 实权摄政
+## ————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
+
+## 共治者实权摄政被任命时 [ROOT应为共治者实权摄政的领主]
+ON_Diarchy_dfp_regent_Appointed = {
+	trigger = {
+		exists = diarch
+		OR = {
+			has_diarchy_type = DIARCHY_Dfp_regent
+			has_diarchy_type = DIARCHY_Standing_dfp_regent
+		}
+	}
+	effect = {
+		diarch ?= {
+			if = {
+				limit = { NOT = { has_character_flag = FLAG_Dfp_regent } }
+				add_character_flag = FLAG_Dfp_regent
+			}
+			if = {
+				limit = { has_diarchy_type = DIARCHY_Feudal_subject_supervisor }
+				end_diarchy = yes
+			}
+		}
+		scope:old_diarch = {
+			if = {
+				limit = { is_alive = yes }
+				if = {
+					limit = { has_character_flag = FLAG_Dfp_regent }
+					remove_character_flag = FLAG_Dfp_regent
+				}
+				if = {
+					limit = { has_character_flag = FLAG_Dfp_regent_title_creator }
+					remove_character_flag = FLAG_Dfp_regent_title_creator
+				}
+			}
+		}
+	}
+}
+
+## 共治者实权摄政被撤销时 [ROOT应为共治者实权摄政的领主]
+ON_Diarchy_dfp_regent_Dismissed = {
+	trigger = {
+		is_alive = yes
+		exists = scope:old_diarch	
+	}
+	effect = {
+		scope:old_diarch ?= {
+			if = {
+				limit = { has_character_flag = FLAG_Dfp_regent }
+				remove_character_flag = FLAG_Dfp_regent
+			}
+			if = {
+				limit = { has_character_flag = FLAG_Dfp_regent_title_creator }
+				remove_character_flag = FLAG_Dfp_regent_title_creator
+			}
+		}
+	}
+}
+
+## 继承了实权摄政头衔时 [ROOT应为继承实权摄政头衔的角色]
+ON_Ruling_dfp_regent_title_Inherited = {
+	trigger = {
+		scope:title ?= { has_variable = TITLE_Ruling_dfp_regent_title_TARGET_Ceremonial_title }
+	}
+	effect = {
+		if = {
+			limit = { NOT = { has_character_flag = FLAG_Dfp_regent } }
+			add_character_flag = FLAG_Dfp_regent
+		}
+	}
+}
+
+## 丢失了实权摄政头衔时 [ROOT应为丢失实权摄政头衔的角色]
+ON_Ruling_dfp_regent_title_Lost = {
+	trigger = {
+		scope:title ?= { has_variable = TITLE_Ruling_dfp_regent_title_TARGET_Ceremonial_title }
+	}
+	effect = {
+		if = {
+			limit = { has_character_flag = FLAG_Dfp_regent }
+			remove_character_flag = FLAG_Dfp_regent
+		}
+		if = {
+			limit = { has_character_flag = FLAG_Dfp_regent_title_creator }
+			remove_character_flag = FLAG_Dfp_regent_title_creator
+		}
+	}
+}
+
+## 篡夺了实权摄政头衔时 [ROOT应为篡夺实权摄政头衔的角色]
+ON_Ruling_dfp_regent_title_Usurped = {
+	trigger = {
+		exists = scope:title
+		exists = scope:previous_holder
+		scope:title = { has_variable = TITLE_Ruling_dfp_regent_title_TARGET_Ceremonial_title }
+		OR = {
+			scope:transfer_type = flag:conquest
+			scope:transfer_type = flag:usurped
+			scope:transfer_type = flag:stepped_down
+			scope:transfer_type = flag:faction_demand
+		}
+		
+	}
+	effect = {
+		# 实权摄政故事一并继承
+		if = {
+			limit = { owns_story_of_type = STORYCYCLE_Dfp_regent_power_struggle }
+			every_owned_story = {
+				limit = { story_type = STORYCYCLE_Dfp_regent_power_struggle }
+				save_scope_as = target_story
+			}
+			scope:target_story = {
+				make_story_owner = PREV
+				# 应用实权摄政继任稳定度惩罚
+				set_variable = {
+					name = dfp_regency_stability
+					value = {
+						value = var:dfp_regency_stability
+						add = -50
+					}
+				}
+			}
+		}
+		# 新实权摄政触发事件询问是否保留制度
+		if = {
+			limit = {
+				NOT = { has_character_flag = FLAG_Should_not_trigger_dfp_regent_usurp_event }
+			}
+			trigger_event = {
+				id = EVENT_Dfp_regent_power.104
+				delayed = yes
+			}
+		}
+		else = {
+			remove_character_flag = FLAG_Should_not_trigger_dfp_regent_usurp_event
+		}
+	}
+}
+
+## 每季度检查实权摄政头衔是否有效 [ROOT应为实权摄政]
+ON_Ruling_dfp_regent_title_Validation = {
+	trigger = {
+		# 是实权摄政
+		has_character_flag = FLAG_Dfp_regent
+		any_held_title = { has_variable = TITLE_Ruling_dfp_regent_title_TARGET_Ceremonial_title }
+		# 礼节性君主不存在
+		NOT = {
+			# 如果通过on_title_lost触发则直接检查目标头衔
+			trigger_if = {
+				limit = {
+					exists = scope:title
+					scope:title = { has_variable = TITLE_Ruling_dfp_regent_title_TARGET_Ceremonial_title }
+				}
+				exists = scope:title.var:TITLE_Ruling_dfp_regent_title_TARGET_Ceremonial_title.holder
+			}
+			trigger_else = {
+				any_held_title = {
+					has_variable = TITLE_Ruling_dfp_regent_title_TARGET_Ceremonial_title
+					exists = var:TITLE_Ruling_dfp_regent_title_TARGET_Ceremonial_title.holder
+				}
+			}
+		}
+	}
+	effect = {
+		if = {
+			limit = { has_character_flag = FLAG_Dfp_regent }
+			remove_character_flag = FLAG_Dfp_regent
+		}
+		if = {
+			limit = { has_character_flag = FLAG_Dfp_regent_title_creator }
+			remove_character_flag = FLAG_Dfp_regent_title_creator
+		}
+	}
+}
+
+## 实权摄政获得了新同级头衔时 [ROOT应为实权摄政]
+ON_Ruling_dfp_regent_Gain_same_tier_title = {
+	trigger = {
+		# 触发角色是实权摄政
+		has_character_flag = FLAG_Dfp_regent
+		any_held_title = {
+			has_variable = TITLE_Ruling_dfp_regent_title_TARGET_Ceremonial_title
+			has_title_law = LAW_Title_succession_Feudal_dfp_regent_election
+		}
+		scope:title = { NOT = { has_title_law = LAW_Title_succession_Feudal_dfp_regent_affiliated } }
+		# 排除低级头衔（由于条件检测发生在头衔获得之后，和之前的最高等级头衔平级以及更高级的新头衔都会通过这一检测）
+		highest_held_title_tier = scope:title.tier
+		# 确保新头衔和之前的最高等级头衔平级
+		any_held_title = {
+			count >= 1
+			THIS != scope:title
+			tier = scope:title.tier
+		}
+		OR = {
+			scope:transfer_type = flag:created
+			scope:transfer_type = flag:inheritance
+			scope:transfer_type = flag:conquest
+			scope:transfer_type = flag:usurped
+			scope:transfer_type = flag:abdication
+			scope:transfer_type = flag:stepped_down
+			scope:transfer_type = flag:faction_demand
+		}
+	}
+	effect = {
+		trigger_event = {
+			id = EVENT_Dfp_regent_power.105
+		}
+	}
+}
+
+## 实权摄政主头衔变更时 [ROOT应为实权摄政]
+ON_Ruling_dfp_regent_Primary_title_changed = {
+	trigger = {
+		# 触发角色是实权摄政，且非世袭
+		has_character_flag = FLAG_Dfp_regent
+		any_held_title = {
+			has_variable = TITLE_Ruling_dfp_regent_title_TARGET_Ceremonial_title
+			has_title_law = LAW_Title_succession_Feudal_dfp_regent_election
+		}
+		primary_title = {
+			# 当前主头衔和之前主头衔同级或者更高级
+			tier >= scope:previous_title.tier
+			# 当前主头衔不已经是实权摄政头衔（这是为了防止把实权摄政头衔继承的情况误判成换主头衔）
+			NOR = {
+				has_variable = administrative_ui_special_title
+				has_variable = TITLE_Ruling_dfp_regent_title_TARGET_Ceremonial_title
+			}
+		}
+	}
+	effect = {
+		primary_title = { save_scope_as = new_primary_title }
+
+		scope:new_primary_title = {
+			# 给新主头衔设置实权摄政相关变量
+			if = {
+				limit = {
+					scope:previous_title = {
+						OR = {
+							has_variable = administrative_ui_special_title
+							has_variable = TITLE_Ruling_dfp_regent_title_TARGET_Ceremonial_title
+						}
+					}
+				}
+				set_variable = {
+					name = administrative_ui_special_title
+					value = scope:previous_title.var:administrative_ui_special_title
+				}
+				set_variable = {
+					name = TITLE_Ruling_dfp_regent_title_TARGET_Ceremonial_title
+					value = scope:previous_title.var:TITLE_Ruling_dfp_regent_title_TARGET_Ceremonial_title
+				}
+			}
+			if = {
+				limit = { has_variable = TITLE_Affiliated_title_TARGET_Ruling_dfp_regent_title }
+				remove_variable = TITLE_Affiliated_title_TARGET_Ruling_dfp_regent_title
+			}
+			if = {
+				limit = { scope:previous_title = { has_variable = dfp_regent_power_liege_condition_on_title } }
+				set_variable = {
+					name = dfp_regent_power_liege_condition_on_title
+					value = scope:previous_title.var:dfp_regent_power_liege_condition_on_title
+				}
+			}
+			# 给新主头衔加上实权摄政选举法
+			clear_title_laws = yes
+			add_title_law = LAW_Title_succession_Feudal_dfp_regent_election
+			# 礼节性君主头衔相关变量重定向
+			var:TITLE_Ruling_dfp_regent_title_TARGET_Ceremonial_title = {
+				set_coa = scope:new_primary_title
+				set_variable = {
+					name = ceremonial_title
+					value = scope:new_primary_title
+				}
+				set_variable = {
+					name = TITLE_Ceremonial_title_TARGET_Ruling_title
+					value = scope:new_primary_title
+				}
+				# 礼节性君主故事相关变量重定向
+				holder ?= {
+					every_owned_story = {
+						limit = { story_type = STORYCYCLE_Dfp_regent_power_struggle_liege }
+						set_variable = {
+							name = struggle_ruling_title
+							value = scope:new_primary_title
+						}
+					}
+				}
+			}
+		}
+		# 实权摄政故事相关变量重设
+		every_owned_story = {
+			limit = { story_type = STORYCYCLE_Dfp_regent_power_struggle }
+			set_variable = {
+				name = struggle_ruling_title
+				value = scope:new_primary_title
+			}
+		}
+		# 清理旧主头衔上的实权摄政相关变量和选举法
+		scope:previous_title = {
+			if = {
+				limit = { has_variable = administrative_ui_special_title }
+				remove_variable = administrative_ui_special_title
+			}
+			if = {
+				limit = { has_variable = TITLE_Ruling_dfp_regent_title_TARGET_Ceremonial_title }
+				remove_variable = TITLE_Ruling_dfp_regent_title_TARGET_Ceremonial_title
+			}
+			if = {
+				limit = { has_variable = dfp_regent_power_liege_condition_on_title }
+				remove_variable = dfp_regent_power_liege_condition_on_title
+			}
+			set_variable = {
+				name = TITLE_Affiliated_title_TARGET_Ruling_dfp_regent_title
+				value = scope:new_primary_title
+			}
+			clear_title_laws = yes
+			# 如果旧主头衔和新主头衔同级，则加上实权摄政附属继承法
+			if = {
+				limit = { tier = scope:new_primary_title.tier }
+				add_title_law = LAW_Title_succession_Feudal_dfp_regent_affiliated
+			}
+			# 如果新主头衔更高级，则触发事件升级礼节性头衔
+			else_if = {
+				limit = { tier < scope:new_primary_title.tier }
+				ROOT = {
+					trigger_event = {
+						id = EVENT_Dfp_regent_power.106
+					}
+				}
+			}
+		}
+	}
+}
+
+## 实权摄政死亡时 [ROOT应为即将死亡的实权摄政]
+ON_Ruling_dfp_regent_Death = {
+	trigger = {
+		# 是实权摄政
+		has_character_flag = FLAG_Dfp_regent
+		any_held_title = { has_variable = TITLE_Ruling_dfp_regent_title_TARGET_Ceremonial_title }
+	}
+	effect = {
+		# 如果有头衔有实权摄政附属继承制，则这些头衔应当被新实权摄政一并继承
+		if = {
+			limit = { any_held_title = { has_variable = TITLE_Affiliated_title_TARGET_Ruling_dfp_regent_title } }
+			create_title_and_vassal_change = {
+				type = appointment
+				save_scope_as = change
+				add_claim_on_loss = no
+			}
+			
+			# 直接手动完成选举继承，不然继承人选会有Bug
+			# ！！！似乎不需要这一段了，加了之后会导致实权摄政头衔被摧毁，暂时禁用之后检查！！！
+			# every_held_title = {
+			# 	limit = { has_title_law = LAW_Title_succession_Feudal_dfp_regent_election }
+			# 	current_heir = { save_scope_as = target_ruling_title_current_heir }
+			# 	change_title_holder = {
+			# 		holder = scope:target_ruling_title_current_heir
+			# 		change = scope:change
+			# 	}
+			# }
+
+			# 转移所有附属头衔给新实权摄政
+			every_held_title = {
+				limit = {
+					OR = {
+						has_title_law = LAW_Title_succession_Feudal_dfp_regent_affiliated
+						has_variable = TITLE_Affiliated_title_TARGET_Ruling_dfp_regent_title
+					}
+					current_heir != scope:target_ruling_title_current_heir
+				}
+				change_title_holder = {
+					holder = scope:target_ruling_title_current_heir
+					change = scope:change
+				}
+			}
+			# 确保当前濒死的实权摄政以及其后人是新任实权摄政的封臣
+			change_liege = {
+				liege = scope:target_ruling_title_current_heir
+				change = scope:change
+			}
+			resolve_title_and_vassal_change = scope:change
+			# 确保只有当前濒死的实权摄政曾经的封臣依然是丢失了实权摄政头衔的后代的封臣 #貌似行不通，需要测试
+			if = {
+				limit = { has_variable_list = list_vassals_before_becoming_ruling_dfp_regent }
+				create_title_and_vassal_change = {
+					type = appointment
+					save_scope_as = change
+					add_claim_on_loss = no
+				}
+				every_vassal = {
+					limit = { NOT = { is_in_list = list_vassals_before_becoming_ruling_dfp_regent } }
+					change_liege = {
+						liege = scope:target_ruling_title_current_heir
+						change = scope:change
+					}
+				}
+				resolve_title_and_vassal_change = scope:change
+			}
+		}
+		# 给新实权摄政加上FLAG
+		scope:target_ruling_title_current_heir = {
+			if = {
+				limit = { NOT = { has_character_flag = FLAG_Dfp_regent } }
+				add_character_flag = FLAG_Dfp_regent
+			}
+		}
+	}
+}
+
+## 实权摄政结束了进攻方胜利的战争时
+ON_Ruling_dfp_regent_Ends_Attacker_won_war = {
+	trigger = {
+		OR = {
+			scope:attacker = { owns_story_of_type = STORYCYCLE_Dfp_regent_power_struggle }
+			scope:defender = { owns_story_of_type = STORYCYCLE_Dfp_regent_power_struggle }
+		}
+	}
+	effect = {
+		scope:attacker = { save_scope_as = winner }
+		scope:defender = { save_scope_as = loser }
+
+		EFFECT_Apply_dfp_regent_stability_change_ON_WAR = yes
+	}
+}
+
+## 实权摄政结束了防御方胜利的战争时
+ON_Ruling_dfp_regent_Ends_Defender_won_war = {
+	trigger = {
+		OR = {
+			scope:attacker = { owns_story_of_type = STORYCYCLE_Dfp_regent_power_struggle }
+			scope:defender = { owns_story_of_type = STORYCYCLE_Dfp_regent_power_struggle }
+		}
+	}
+	effect = {
+		scope:attacker = { save_scope_as = loser }
+		scope:defender = { save_scope_as = winner }
+
+		EFFECT_Apply_dfp_regent_stability_change_ON_WAR = yes
+	}
+}
+
+## 常设实权摄政死亡时 [ROOT应为死亡的实权摄政]
+ON_Standing_dfp_regent_Death = {
+	trigger = {
+		OR = {
+			has_character_flag = FLAG_Dfp_regent
+			any_held_title = { has_variable = TITLE_Standing_dfp_regent_title_TARGET_Ruling_ceremonial_title }
+		}
+	}
+	effect = {
+		# 确保常设实权摄政头衔的持有人成为领主的常设实权摄政
+		every_held_title = {
+			limit = { has_variable = TITLE_Standing_dfp_regent_title_TARGET_Ruling_ceremonial_title }
+			save_scope_as = target_regent_title
+			var:TITLE_Standing_dfp_regent_title_TARGET_Ruling_ceremonial_title = { save_scope_as = TITLE_Standing_dfp_regent_title_TARGET_Ruling_ceremonial_title }
+		}
+		scope:TITLE_Standing_dfp_regent_title_TARGET_Ruling_ceremonial_title.holder ?= {
+			if = {
+				limit = {
+					exists = diarch
+					has_diarchy_type = DIARCHY_Standing_dfp_regent
+				}
+				set_diarch = scope:target_regent_title.current_heir
+			}
+			else = {
+				save_scope_value_as = {
+					name = current_diarchy_swing
+					value = diarchy_swing
+				}
+				end_diarchy = yes
+				try_start_diarchy = DIARCHY_Standing_dfp_regent
+				if = {
+					limit = { exists = scope:current_diarchy_swing }
+					set_diarchy_swing = { value = { add = scope:current_diarchy_swing } }
+				}
+				else = {
+					if = { # js_compat_cop_121: start at 50 with Dynamic Diarchies, otherwise 75 as in CoPF
+						limit = { has_global_variable = js_dd_is_loaded }
+						set_diarchy_swing = 50
+					}
+					else = {
+						set_diarchy_swing = 75
+					}
+				}
+				set_diarch = scope:target_regent_title.current_heir
+			}
+		}
+	}
+}
+
+## 处理稳固实权摄政权力事件中的旅行取消 [ROOT应为实权摄政]
+ON_Normalize_dfp_regent_trip_Cancel = {
+	effect = {
+		if = {
+			limit = { has_character_flag = FLAG_In_normalizing_dfp_regent_power }
+			remove_character_flag = FLAG_In_normalizing_dfp_regent_power
+		}
+	}
+}
+
+
+## ————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
+## 礼节性君主
+## ————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
+
+## 继承了礼节性君主头衔时 [ROOT应为继承头衔者]
+ON_Ceremonial_liege_title_Inherited = {
+	trigger = {
+		scope:title ?= { has_variable = TITLE_Ceremonial_title_TARGET_Ruling_title }
+	}
+	effect = {
+		add_character_flag = ceremonial_liege_flag #原版游戏某些地方会检测这个Flag来判定是否是礼仪性君主
+		add_character_flag = FLAG_Ceremonial_liege
+		# 如果继承者是实权摄政
+		if = {
+			limit = {
+				OR = {
+					has_character_flag = FLAG_Dfp_regent
+					any_held_title = { has_variable = TITLE_Ruling_dfp_regent_title_TARGET_Ceremonial_title }
+				}
+			}
+			trigger_event = {
+				id = EVENT_Dfp_regent_power.103
+				delayed = yes
+			}
+		}
+		# 如果是正常继承
+		else_if = {
+			limit = { NOT = { any_held_title = { is_noble_family_title = yes } } }
+			# 确保现存家族世族头衔在礼节性君主手上
+			if = {
+				limit = { house ?= { any_house_member = { any_held_title = { is_noble_family_title = yes } } } }
+				house ?= { set_house_head = ROOT }
+			}
+			else = {
+				EFFECT_Create_feudal_noble_family_title = yes
+			}
+		}
+	}
+}
+
+## 丢失了礼节性君主头衔时 [ROOT应为礼节性君主]
+ON_Ceremonial_liege_title_Lost = {
+	trigger = {
+		exists = scope:title
+		scope:title = { has_variable = TITLE_Ceremonial_title_TARGET_Ruling_title }
+	}
+	effect = {
+		# 丢失给了其它角色则移除原主的相关FLAG
+		if = {
+			limit = { exists = scope:title.var:TITLE_Ceremonial_title_TARGET_Ruling_title.holder }
+			if = {
+				limit = { has_character_flag = FLAG_Ceremonial_liege }
+				remove_character_flag = FLAG_Ceremonial_liege
+			}
+			if = {
+				limit = { has_character_flag = ceremonial_liege_flag }
+				remove_character_flag = ceremonial_liege_flag
+			}
+		}
+	}
+}
+
+## 礼节性君主头衔被摧毁时 [ROOT应为礼节性君主]
+ON_Ceremonial_liege_title_Destroyed = {
+	trigger = {
+		scope:landed_title = { has_variable = TITLE_Ceremonial_title_TARGET_Ruling_title }
+	}
+	effect = {
+		# 如果礼节性君主身上还有FLAG，就说明头衔是被错误摧毁的，则重建头衔
+		if = {
+			limit = { has_character_flag = FLAG_Ceremonial_liege }
+			set_employer = scope:landed_title.var:TITLE_Ceremonial_title_TARGET_Ruling_title.holder
+			EFFECT_Create_feudal_noble_family_title = yes
+			create_title_and_vassal_change = {
+				type = created
+				save_scope_as = change
+				add_claim_on_loss = no
+			}
+			scope:landed_title = {
+				change_title_holder = {
+					holder = PREV
+					change = scope:change
+				}
+			}
+			resolve_title_and_vassal_change = scope:change
+		}
+	}
+}
+
+## 礼节性君主死亡时 [ROOT应为即将死亡的礼节性君主]
+ON_Ceremonial_liege_Death = {
+	trigger = {
+		any_held_title = {
+			has_variable = TITLE_Ceremonial_title_TARGET_Ruling_title
+			var:TITLE_Ceremonial_title_TARGET_Ruling_title = { save_temporary_scope_as = target_ruling_title }
+		}
+	}
+	effect = {
+		# 如果是实权摄政谋杀
+		if = {
+			limit = { scope:killer ?= scope:target_ruling_title.holder }
+			EFFECT_Set_dfp_regency_scopes_BY_CEREMONIAL_LIEGE = yes
+			scope:target_story_cycle_ceremonial_liege = {
+				if = {
+					limit = { has_variable = dfp_regency_stability }
+					set_variable = {
+						name = dfp_regency_stability
+						value = {
+							value = var:dfp_regency_stability
+							add = -50
+						}
+					}
+				}
+			}
+			if = {
+				limit = {
+					scope:target_ruling_title = {
+						has_variable = dfp_regent_power_liege_condition_on_title
+						var:dfp_regent_power_liege_condition_on_title ?= flag:keep_life
+					}
+				}
+				scope:target_dfp_regent = {
+					trigger_event = {
+						id = EVENT_Dfp_regent_power.101
+					}
+				}
+			}
+		}
+	}
+}

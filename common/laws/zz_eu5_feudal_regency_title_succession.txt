@@ -1,0 +1,219 @@
+﻿LAW_Title_succession_Feudal_dfp_regent_affiliated = {
+	law_group_type = title_succession_laws
+	index = 14
+	
+	flag = FLAG_LAW_Title_succession_Feudal_dfp_regent_election
+	flag = elective_succession_law
+	succession = {
+		order_of_succession = player_heir
+	}
+	# succession = {
+	# 	order_of_succession = election
+	# 	election_type = ELECTION_Feudal_dfp_regent_Affiliated
+	# }
+
+	can_keep = {
+		OR = {
+			government_has_flag = government_is_feudal
+			government_has_flag = FLAG_Government_is_Feudal
+			government_has_flag = FLAG_Government_is_Feudal_admin
+		}
+		any_held_title = {
+			OR = {
+				has_variable = administrative_ui_special_title
+				has_variable = TITLE_Standing_dfp_regent_title_TARGET_Ruling_ceremonial_title
+			}
+		}
+	}
+	should_show_for_title = { always = no }
+	can_title_have = {
+		can_title_have_law_general_trigger = yes
+		tier = holder.highest_held_title_tier
+	}
+	can_pass = {
+		NOR = {
+			has_realm_law = LAW_Title_succession_Feudal_dfp_regent_election
+			has_realm_law = LAW_Title_succession_Feudal_dfp_regent_appointment
+		}
+	}
+	on_revoke = {
+		if = {
+			limit = {
+				exists = scope:title
+				scope:title ?= {
+					has_variable = TITLE_Ruling_dfp_regent_title_TARGET_Ceremonial_title
+					has_variable = dfp_regent_power_liege_condition_on_title
+					var:dfp_regent_power_liege_condition_on_title ?= flag:keep_regent_election
+				}
+			}
+			save_scope_as = target_dfp_regent
+			scope:title = {
+				save_scope_as = target_ruling_title
+				var:TITLE_Ruling_dfp_regent_title_TARGET_Ceremonial_title ?= {
+					save_scope_as = target_ceremonial_title
+				}
+			}
+			scope:target_dfp_regent = {
+				set_local_variable = {
+					name = regent_election_end_reason
+					value = flag:removed_by_prestige
+				}
+				trigger_event = {
+					id = EVENT_Dfp_regent_power.101
+				}
+			}
+		}
+	}
+	revoke_cost = {
+		prestige = 6000
+	}
+
+	ai_will_do = 0
+}
+
+LAW_Title_succession_Feudal_dfp_regent_appointment = {
+	law_group_type = title_succession_laws
+	index = 13
+	
+	flag = FLAG_LAW_Title_succession_Feudal_dfp_regent_appointment
+	flag = appointment_type_succession
+	
+	succession = {
+		order_of_succession = appointment
+		appointment_type = APPOINTMENT_Feudal_ruling_dfp_regent
+	}
+
+	can_keep = {
+		always = no
+		OR = {
+			government_has_flag = government_is_feudal
+			government_has_flag = FLAG_Government_is_Feudal
+			government_has_flag = FLAG_Government_is_Feudal_admin
+		}
+		any_held_title = {
+			OR = {
+				has_variable = administrative_ui_special_title
+				has_variable = TITLE_Standing_dfp_regent_title_TARGET_Ruling_ceremonial_title
+			}
+			NOT = { has_title_law = LAW_Title_succession_Feudal_dfp_regent_election }
+		}
+		government_has_mechanic = administrative
+	}
+	should_show_for_title = { always = no }
+	can_title_have = {
+		OR = {
+			has_variable = administrative_ui_special_title
+			has_variable = TITLE_Standing_dfp_regent_title_TARGET_Ruling_ceremonial_title
+		}
+	}
+	on_revoke = {
+		if = {
+			limit = {
+				exists = scope:title
+				scope:title ?= {
+					has_variable = TITLE_Ruling_dfp_regent_title_TARGET_Ceremonial_title
+					has_variable = dfp_regent_power_liege_condition_on_title
+				}
+			}
+			save_scope_as = target_dfp_regent
+			scope:title = {
+				save_scope_as = target_ruling_title
+				var:TITLE_Ruling_dfp_regent_title_TARGET_Ceremonial_title ?= {
+					save_scope_as = target_ceremonial_title
+				}
+				scope:target_ceremonial_title = {
+					holder ?= {
+						save_scope_as = target_ceremonial_liege
+						trigger_event = {
+							id = EVENT_Dfp_regent_power.102
+						}
+					}
+				}
+			}
+			scope:target_dfp_regent = {
+				trigger_event = {
+					id = EVENT_Dfp_regent_power.101
+				}
+			}
+		}
+	}
+	revoke_cost = {
+		prestige = 6000
+	}
+
+	ai_will_do = 0
+}
+
+LAW_Title_succession_Feudal_dfp_regent_election = {
+	law_group_type = title_succession_laws
+	index = 12
+	
+	flag = FLAG_LAW_Title_succession_Feudal_dfp_regent_election
+	flag = elective_succession_law
+	
+	succession = {
+		order_of_succession = election
+		election_type = ELECTION_Feudal_dfp_regent
+	}
+
+	can_keep = {
+		OR = {
+			government_has_flag = government_is_feudal
+			government_has_flag = FLAG_Government_is_Feudal
+			government_has_flag = FLAG_Government_is_Feudal_admin
+		}
+		any_held_title = {
+			OR = {
+				has_variable = administrative_ui_special_title
+				has_variable = TITLE_Standing_dfp_regent_title_TARGET_Ruling_ceremonial_title
+			}
+		}
+	}
+	should_show_for_title = { always = no }
+	can_title_have = {
+		can_title_have_law_general_trigger = yes
+		OR = {
+			has_variable = administrative_ui_special_title
+			has_variable = TITLE_Standing_dfp_regent_title_TARGET_Ruling_ceremonial_title
+		}
+	}
+	can_pass = {
+		NOR = {
+			has_realm_law = LAW_Title_succession_Feudal_dfp_regent_election
+			has_realm_law = LAW_Title_succession_Feudal_dfp_regent_appointment
+		}
+	}
+	on_revoke = {
+		if = {
+			limit = {
+				exists = scope:title
+				scope:title ?= {
+					has_variable = TITLE_Ruling_dfp_regent_title_TARGET_Ceremonial_title
+					has_variable = dfp_regent_power_liege_condition_on_title
+					var:dfp_regent_power_liege_condition_on_title ?= flag:keep_regent_election
+				}
+			}
+			save_scope_as = target_dfp_regent
+			scope:title = {
+				save_scope_as = target_ruling_title
+				var:TITLE_Ruling_dfp_regent_title_TARGET_Ceremonial_title ?= {
+					save_scope_as = target_ceremonial_title
+				}
+			}
+			scope:target_dfp_regent = {
+				set_local_variable = {
+					name = regent_election_end_reason
+					value = flag:removed_by_prestige
+				}
+				trigger_event = {
+					id = EVENT_Dfp_regent_power.101
+				}
+			}
+		}
+	}
+	revoke_cost = {
+		prestige = 6000
+	}
+
+	ai_will_do = 0
+}

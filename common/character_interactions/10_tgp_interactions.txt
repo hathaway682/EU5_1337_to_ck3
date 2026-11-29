@@ -9979,6 +9979,7 @@ force_abdication_interaction = {
 		scope:recipient = {
 			tgp_is_ceremonial_liege_trigger = yes
 			top_liege ?= scope:actor.top_liege
+			NOT = { has_character_flag = FLAG_Ceremonial_liege } #COPF
 		}
 	}
 
@@ -10533,6 +10534,7 @@ create_ceremonial_claimant_faction_against_interaction = {
 			scope:secondary_actor.top_liege ?= top_liege
 			scope:secondary_actor ?= {
 				tgp_is_ceremonial_liege_trigger = yes
+				NOT = { has_character_flag = FLAG_Ceremonial_liege } #COPF
 			}
 		}
 	}
@@ -10606,28 +10608,28 @@ create_ceremonial_claimant_faction_against_interaction = {
 			set_variable = {
 				name = claiming_title
 				value = scope:landed_title
-			}
-			create_faction = {
-				type = ceremonial_claimant_faction
-				target = scope:actor.top_liege
-			}
-			joined_faction = {
-				set_special_character = scope:recipient
-				set_special_title = scope:landed_title
-			}
-			scope:recipient = {
-				add_to_variable_list = {
-					name = ceremonial_claimant_factions
-					target = scope:actor.joined_faction
 				}
-			}
-			if = {
-				limit = { this != scope:recipient }
-				save_scope_as = faction_invite_from
-				joined_faction = { save_scope_as = faction }
-				scope:secondary_actor = { save_scope_as = faction_target }
+				create_faction = {
+					type = ceremonial_claimant_faction
+					target = scope:actor.top_liege
+				}
+				joined_faction = {
+					set_special_character = scope:recipient
+					set_special_title = scope:landed_title
+				}
 				scope:recipient = {
-					trigger_event = faction_invitation.0001
+					add_to_variable_list = {
+						name = ceremonial_claimant_factions
+						target = scope:actor.joined_faction
+					}
+				}
+				if = {
+					limit = { this != scope:recipient }
+					save_scope_as = faction_invite_from
+					joined_faction = { save_scope_as = faction }
+					scope:secondary_actor = { save_scope_as = faction_target }
+					scope:recipient = {
+						trigger_event = faction_invitation.0001
 				}
 			}
 			remove_variable = claiming_title

@@ -371,6 +371,39 @@ EFFECT_Apply_on_subject_contract_change = {
 			}
 		}
 	}
+	# 打破实权摄政承诺：取消礼仪性君主的头衔剥夺保护 #COPF
+	if = {
+		limit = { NOT = { exists = scope:target_ruling_title } }
+		scope:target_liege = {
+			every_held_title = {
+				limit = { has_variable = TITLE_Ruling_dfp_regent_title_TARGET_Ceremonial_title }
+				save_scope_as = target_ruling_title
+			}
+		}
+	}
+	if = {
+		limit = {
+			scope:target_subject = {
+				exists = local_var:title_revocation_rights_previous_local
+				vassal_contract_obligation_level:title_revocation_rights != local_var:title_revocation_rights_previous_local
+			}
+			OR = {
+				scope:target_ruling_title ?= {
+					has_variable = dfp_regent_power_liege_condition_on_title
+					var:dfp_regent_power_liege_condition_on_title ?= flag:keep_domain
+				}
+				scope:target_liege = {
+					has_variable = dfp_regent_power_liege_condition
+					var:dfp_regent_power_liege_condition ?= flag:keep_domain
+				}
+			}
+		}
+		scope:target_liege = {
+			trigger_event = {
+				id = EVENT_Dfp_regent_power.101
+			}
+		}
+	}
 }
 
 EFFECT_Change_hereditary_power_level = {

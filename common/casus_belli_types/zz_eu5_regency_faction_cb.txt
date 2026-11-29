@@ -1,0 +1,398 @@
+﻿CASUSBELLI_Faction_war_Restore_ceremonial_liege = {
+	icon = dissolution_war
+	group = civil_war
+	interface_priority = 80
+	war_name = "CASUSBELLI_Faction_war_Restore_ceremonial_liege.DESC"
+	on_victory_desc = { desc = CASUSBELLI_Faction_war_Restore_ceremonial_liege.VICTORY_DESC }
+	on_white_peace_desc = { desc = CASUSBELLI_Faction_war_Restore_ceremonial_liege.WHITE_PEACE_DESC }
+	on_defeat_desc = { desc = CASUSBELLI_Faction_war_Restore_ceremonial_liege.DEFEAT_DESC }
+	on_invalidated_desc = msg_invalidate_war_title
+
+	check_attacker_inheritance_validity = no
+	on_primary_attacker_death = inherit_faction
+	on_primary_defender_death = inherit
+	transfer_behavior = transfer
+	attacker_allies_inherit = no
+	defender_allies_inherit = yes
+	use_de_jure_wargoal_only = yes
+	target_de_jure_regions_above = yes
+	target_top_liege_if_outside_realm = no # In case of adventurers starting faction wars
+	ai_only_against_liege = yes
+	allow_hostages = no
+
+	attacker_wargoal_percentage = 0.8
+	max_attacker_score_from_battles = 100
+	max_defender_score_from_battles = 50
+	max_defender_score_from_occupation = 150
+	max_attacker_score_from_occupation = 150
+	max_ai_diplo_distance_to_title = 500
+
+	# 进攻者是否有效：
+	allowed_for_character = {
+		scope:attacker = { is_leading_faction_type = FACTION_Restore_feudal_ceremonial_liege }
+	}
+	# 防御方是否有效：
+	allowed_against_character = {
+		scope:attacker.liege = scope:defender
+	}
+	# 是否可以开战：
+	valid_to_start = {
+	}
+
+	# 宣战时效果：
+	on_declaration = {
+	}
+	# 胜利时效果：
+	on_victory = {
+		scope:attacker = {
+			show_pow_release_message_effect = yes
+			#EP2 Accolade glory gain from winning against higher ranked enemy
+			accolade_attacker_war_end_glory_gain_med_effect = yes
+		}
+		# LEGITIMACY FROM LOSING FACTION WAR
+		faction_war_end_defeat_legitimacy_effect = yes
+		scope:defender = {
+			save_scope_as = target_dfp_regent
+			every_held_title = {
+				limit = { has_variable = TITLE_Ruling_dfp_regent_title_TARGET_Ceremonial_title }
+				save_scope_as = target_ruling_title
+				var:TITLE_Ruling_dfp_regent_title_TARGET_Ceremonial_title ?= {
+					save_scope_as = target_ceremonial_title
+					holder = { save_scope_as = target_ceremonial_liege }
+				}
+			}
+			add_prestige = -500
+			add_character_flag = {
+				flag = recent_restore_ceremonial_liege_faction_war
+				years = liberty_war_victory_cooldown
+			}
+			show_as_tooltip = {
+				EFFECT_Restore_ceremonial_liege = {
+					regent = scope:target_dfp_regent
+					liege = scope:target_ceremonial_liege
+				}
+			}
+		}
+		show_as_tooltip = {
+			scope:attacker = {
+				imprison = {
+					target = scope:defender
+					type = house_arrest
+				}
+			}
+		}
+		hidden_effect = {
+			rightfully_imprison_character_effect = {
+				TARGET = scope:defender
+				IMPRISONER = scope:attacker
+			}
+			scope:attacker = {
+				add_truce_both_ways = {
+					character = scope:defender
+					days = 1825
+					war = root.war
+					result = victory
+				}
+				joined_faction = {
+					save_scope_as = saved_faction
+					add_faction_discontent = -200
+					every_faction_member = {
+						if = {
+							limit = {
+								exists = scope:attacker.joined_faction # Can get destroyed as we loop through
+							}
+							leave_faction_with_cooldown_effect = {
+								FACTION = scope:attacker.joined_faction
+								YEARS = liberty_war_victory_cooldown
+							}
+						}
+						else = {
+							add_faction_cooldown_effect = { YEARS = liberty_war_victory_cooldown }
+						}
+					}
+				}
+				# The faction should have already been destroyed due to all members leaving above, but in case it hasn't, destroy it now.
+				if = {
+					limit = { exists = scope:saved_faction }
+					scope:saved_faction = { destroy_faction = yes }
+				}
+			}
+		}
+
+		scope:attacker = {
+			# 加上角色FLAG以防止触发篡夺实权摄政事件
+			if = {
+				limit = { NOT = { has_character_flag = FLAG_Should_not_trigger_dfp_regent_usurp_event } }
+				add_character_flag = FLAG_Should_not_trigger_dfp_regent_usurp_event
+			}
+			trigger_event = EVENT_Faction_Dfp_regency.6
+		}
+	}
+	# 白和时效果：
+	on_white_peace = {
+		scope:attacker = {
+			show_pow_release_message_effect = yes
+			stress_impact = {
+ 				ambitious = medium_stress_impact_gain
+ 				arrogant = medium_stress_impact_gain
+ 			}
+		}
+		hidden_effect = {
+			scope:attacker = {
+				add_truce_both_ways = {
+					character = scope:defender
+					days = 1825
+					war = root.war
+					result = white_peace
+				}
+			}
+		}
+		scope:defender = {
+			stress_impact = {
+ 				arrogant = medium_stress_impact_gain
+ 			}
+			add_character_flag = {
+				flag = recent_restore_ceremonial_liege_faction_war
+				years = faction_war_white_peace_cooldown
+			}
+		}
+		on_white_peace_faction_revolt_war = yes
+	}
+	# 战败时效果：
+	on_defeat = {
+		scope:attacker = {
+			show_pow_release_message_effect = yes
+			save_scope_as = imprisoner
+		}
+		scope:defender = {
+			add_character_flag = {
+				flag = recent_restore_ceremonial_liege_faction_war
+				years = faction_war_defeat_cooldown
+			}
+			add_dread = medium_dread_gain
+			add_achievement_flag_effect = { FLAG = achievement_know_your_place_flag }
+			# LEGITIMACY FROM WINNING FACTION WAR
+			faction_war_end_victory_legitimacy_effect = yes
+		}
+		on_lost_faction_revolt_war = yes # Imprison all faction members, including the faction leader.
+		scope:attacker = { # Imprison any war participant that isn't already in the faction.
+			every_character_war = {
+				limit = { is_defender = scope:defender }
+				every_war_attacker = {
+					limit = { is_imprisoned = no }
+					hidden_effect = {
+						hard_imprison_character_effect = {
+							TARGET = this
+							IMPRISONER = scope:defender
+						}
+					}
+				}
+			}
+		}
+		scope:claimant = {
+			depose_effect = { DEPOSER = scope:defender }
+		}
+		on_lost_faction_revolt_war = yes
+	}
+}
+
+CASUSBELLI_Faction_war_Replace_ceremonial_regent = {
+	icon = dissolution_war
+	group = civil_war
+	interface_priority = 80
+	war_name = "CASUSBELLI_Faction_war_Replace_ceremonial_regent.DESC"
+	on_victory_desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					scope:defender = { is_local_player = yes }
+				}
+				desc = CASUSBELLI_Faction_war_Replace_ceremonial_regent.VICTORY_DESC_DEFENDER
+			}
+			desc = CASUSBELLI_Faction_war_Replace_ceremonial_regent.VICTORY_DESC
+		}
+	}
+	on_white_peace_desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:defender = { is_local_player = yes } }
+				desc = CASUSBELLI_Faction_war_Replace_ceremonial_regent.WHITE_PEACE_DESC_DEFENDER
+			}
+			desc = CASUSBELLI_Faction_war_Replace_ceremonial_regent.WHITE_PEACE_DESC
+		}
+	}
+	on_defeat_desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:defender = { is_local_player = yes } }
+				desc = CASUSBELLI_Faction_war_Replace_ceremonial_regent.DEFEAT_DESC_DEFENDER
+			}
+			desc = CASUSBELLI_Faction_war_Replace_ceremonial_regent.DEFEAT_DESC
+		}
+	}
+	on_invalidated_desc = msg_invalidate_war_title
+
+	check_attacker_inheritance_validity = no
+	on_primary_attacker_death = inherit_faction
+	on_primary_defender_death = inherit
+	transfer_behavior = transfer
+	attacker_allies_inherit = no
+	defender_allies_inherit = yes
+	use_de_jure_wargoal_only = yes
+	target_de_jure_regions_above = yes
+	target_top_liege_if_outside_realm = no # In case of adventurers starting faction wars
+	ai_only_against_liege = yes
+	allow_hostages = no
+
+	attacker_wargoal_percentage = 0.8
+	max_attacker_score_from_battles = 100
+	max_defender_score_from_battles = 50
+	max_defender_score_from_occupation = 150
+	max_attacker_score_from_occupation = 150
+	max_ai_diplo_distance_to_title = 500
+	
+	# 进攻者是否有效：
+	allowed_for_character = {
+		scope:attacker = { is_leading_faction_type = replace_ceremonial_regent_faction }
+	}
+	# 防御方是否有效：
+	allowed_against_character = {
+		scope:attacker.liege = scope:defender
+	}
+	# 是否可以开战：
+	valid_to_start = {
+	}
+
+	# 宣战时效果：
+	on_declaration = {
+	}
+	# 胜利时效果：
+	on_victory = {
+		scope:attacker = {
+			show_pow_release_message_effect = yes
+			#EP2 Accolade glory gain from winning against higher ranked enemy
+			accolade_attacker_war_end_glory_gain_med_effect = yes
+		}
+		# LEGITIMACY FROM LOSING FACTION WAR
+		faction_war_end_defeat_legitimacy_effect = yes
+		scope:defender = {
+			add_prestige = -500
+			add_character_flag = {
+				flag = recent_replace_regent_faction_war
+				years = liberty_war_victory_cooldown
+			}
+		}
+		EFFECT_Replace_dfp_regent = {
+			old_dfp_regent = scope:defender
+			new_dfp_regent = scope:attacker
+		}
+		hidden_effect = {
+			scope:attacker = {
+				add_truce_both_ways = {
+					character = scope:defender
+					days = 1825
+					war = root.war
+					result = victory
+				}
+			}
+			if = {
+				limit = { 
+					exists = scope:attacker.joined_faction 
+				}
+				scope:attacker.joined_faction = {
+					save_scope_as = saved_faction
+					add_faction_discontent = -200
+					every_faction_member = {
+						if = {
+							limit = {
+								exists = scope:attacker.joined_faction # Can get destroyed as we loop through
+							}
+							leave_faction_with_cooldown_effect = {
+								FACTION = scope:attacker.joined_faction
+								YEARS = liberty_war_victory_cooldown
+							}
+						}
+						else = {
+							add_faction_cooldown_effect = { YEARS = liberty_war_victory_cooldown }
+						}
+					}
+				}
+			}
+			# The faction should have already been destroyed due to all members leaving above, but in case it hasn't, destroy it now.
+			if = {
+				limit = { exists = scope:saved_faction }
+				scope:saved_faction = { destroy_faction = yes }
+			}
+		}
+		
+		scope:attacker = {
+			# 加上角色FLAG以防止触发篡夺实权摄政事件
+			if = {
+				limit = { NOT = { has_character_flag = FLAG_Should_not_trigger_dfp_regent_usurp_event } }
+				add_character_flag = FLAG_Should_not_trigger_dfp_regent_usurp_event
+			}
+		}
+	}
+	# 白和时效果：
+	on_white_peace = {
+		scope:attacker = {
+			show_pow_release_message_effect = yes
+			stress_impact = {
+ 				ambitious = medium_stress_impact_gain
+ 				arrogant = medium_stress_impact_gain
+ 			}
+		}
+		hidden_effect = {
+			scope:attacker = {
+				add_truce_both_ways = {
+					character = scope:defender
+					days = 1825
+					war = root.war
+					result = white_peace
+				}
+			}
+		}
+		scope:defender = {
+			stress_impact = {
+ 				arrogant = medium_stress_impact_gain
+ 			}
+			add_character_flag = {
+				flag = recent_replace_regent_faction_war
+				years = faction_war_white_peace_cooldown
+			}
+		}
+		on_white_peace_faction_revolt_war = yes
+	}
+	# 战败时效果：
+	on_defeat = {
+		scope:attacker = {
+			show_pow_release_message_effect = yes
+			save_scope_as = imprisoner
+		}
+		scope:defender = {
+			add_character_flag = {
+				flag = recent_replace_regent_faction_war
+				years = faction_war_defeat_cooldown
+			}
+			add_dread = medium_dread_gain
+			add_achievement_flag_effect = { FLAG = achievement_know_your_place_flag }
+			# LEGITIMACY FROM WINNING FACTION WAR
+			faction_war_end_victory_legitimacy_effect = yes
+		}
+		on_lost_faction_revolt_war = yes # Imprison all faction members, including the faction leader.
+		scope:attacker = { # Imprison any war participant that isn't already in the faction.
+			every_character_war = {
+				limit = { is_defender = scope:defender }
+				every_war_attacker = {
+					limit = { is_imprisoned = no }
+					hidden_effect = {
+						hard_imprison_character_effect = {
+							TARGET = this
+							IMPRISONER = scope:defender
+						}
+					}
+				}
+			}
+		}
+	}
+}
