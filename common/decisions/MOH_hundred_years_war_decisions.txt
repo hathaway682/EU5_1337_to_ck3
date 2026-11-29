@@ -1,4 +1,4 @@
-﻿###################################################
+###################################################
 # 
 # 英法百年战争局势：结局与局势决议
 # 
@@ -35,8 +35,8 @@ struggle_france_england_ending_france_decision = {
 		has_title = title:k_france
 		NOT = { has_title = title:k_england }
 		completely_controls = title:d_normandy
-		completely_controls = title:d_gascogne
-		completely_controls = title:c_maine
+		completely_controls = title:d_guyenne
+		completely_controls = title:d_gascony
 		custom_tooltip = {
 			text = moh_hyw_france_english_footholds_tt
 			moh_hyw_france_english_footholds_cleared_trigger = yes
@@ -855,6 +855,9 @@ moh_hyw_reclaim_english_lands_decision = {
 					limit = {
 						holder ?= { top_liege = scope:moh_hyw_english_target }
 						root = { NOT = { has_claim_on = prev } }
+						NOT = {
+							this ?= title:d_picardy
+						}
 					}
 					root = { add_pressed_claim = prev }
 				}
@@ -862,6 +865,9 @@ moh_hyw_reclaim_english_lands_decision = {
 					limit = {
 						holder ?= { top_liege = scope:moh_hyw_english_target }
 						root = { NOT = { has_claim_on = prev } }
+						NOT = {
+							this ?= title:c_ponthieu
+						}
 					}
 					root = { add_pressed_claim = prev }
 				}

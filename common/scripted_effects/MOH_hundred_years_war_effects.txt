@@ -339,23 +339,23 @@ moh_hyw_grant_artois_claims_to_england_effect = {
 	}
 	if = {
 		limit = { NOT = { has_claim_on = title:c_lower_artois } }
-		add_unpressed_claim = title:c_lower_artois
+		add_pressed_claim = title:c_lower_artois
 	}
 	if = {
 		limit = { NOT = { has_claim_on = title:c_upper_artois } }
-		add_unpressed_claim = title:c_upper_artois
+		add_pressed_claim = title:c_upper_artois
 	}
 	if = {
 		limit = { NOT = { has_claim_on = title:c_amienois } }
-		add_unpressed_claim = title:c_amienois
+		add_pressed_claim = title:c_amienois
 	}
 	if = {
 		limit = { NOT = { has_claim_on = title:c_vermandois } }
-		add_unpressed_claim = title:c_vermandois
+		add_pressed_claim = title:c_vermandois
 	}
 	if = {
 		limit = { NOT = { has_claim_on = title:c_beauvaisis } }
-		add_unpressed_claim = title:c_beauvaisis
+		add_pressed_claim = title:c_beauvaisis
 	}
 }
 
@@ -364,13 +364,26 @@ moh_hyw_grant_guyenne_claims_to_france_effect = {
 		limit = { NOT = { has_claim_on = title:d_guyenne } }
 		add_pressed_claim = title:d_guyenne
 	}
+	if = {
+		limit = { NOT = { has_claim_on = title:d_gascony } }
+		add_pressed_claim = title:d_gascony
+	}
+	title:d_poitou = {
+		every_de_jure_county = {
+			limit = {
+				holder ?= { top_liege = scope:moh_hyw_england }
+				root = { NOT = { has_claim_on = prev } }
+			}
+			root = { add_pressed_claim = prev }
+		}
+	}
 	title:d_guyenne = {
 		every_de_jure_county = {
 			limit = {
 				holder ?= { top_liege = scope:moh_hyw_england }
 				root = { NOT = { has_claim_on = prev } }
 			}
-			root = { add_unpressed_claim = prev }
+			root = { add_pressed_claim = prev }
 		}
 	}
 	title:d_gascony = {
@@ -379,7 +392,7 @@ moh_hyw_grant_guyenne_claims_to_france_effect = {
 				holder ?= { top_liege = scope:moh_hyw_england }
 				root = { NOT = { has_claim_on = prev } }
 			}
-			root = { add_unpressed_claim = prev }
+			root = { add_pressed_claim = prev }
 		}
 	}
 }
