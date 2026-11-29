@@ -90,7 +90,19 @@ eu5_sync_realm_charts_effect = {
 # CHARACTER scope: grant charts of both Americas to the holder and the top liege.
 eu5_award_american_charts_effect = {
  every_held_title = { limit = { tier >= tier_kingdom } set_variable = eu5_charted_north_america }
- top_liege ?= { every_held_title = { limit = { tier >= tier_kingdom } set_variable = eu5_charted_north_america } }
+ top_liege ?= {
+    every_held_title = { limit = { tier >= tier_kingdom } set_variable = eu5_charted_north_america }
+    culture ?= {
+        add_innovation = innovation_eu5_open_sea_exploration
+        add_innovation = innovation_eu5_colonial_charters
+    }
+ }
  every_held_title = { limit = { tier >= tier_kingdom } set_variable = eu5_charted_south_america }
- top_liege ?= { every_held_title = { limit = { tier >= tier_kingdom } set_variable = eu5_charted_south_america } }
+ top_liege ?= {
+    every_held_title = { limit = { tier >= tier_kingdom } set_variable = eu5_charted_south_america }
+    culture ?= {
+        add_innovation = innovation_eu5_open_sea_exploration
+        add_innovation = innovation_eu5_colonial_charters
+    }
+ }
 }
