@@ -1,0 +1,223 @@
+﻿on_game_start = {
+    on_actions = { MOH_on_action_game_start MOH_on_struggle_rule }
+}
+
+MOH_on_action_game_start = {
+    effect = {
+        if = {
+			limit = {
+                game_start_date >= 1337.5.24
+				game_start_date <= 1453.10.19
+                NOT = { has_game_rule = Hundred_Years_War_struggle_disabled }
+                NOT = { exists = situation:moh_hundred_years_war }
+			}
+			start_situation = {
+				type = moh_hundred_years_war
+				start_phase = moh_hyw_contention
+			}
+		}
+    }
+}
+
+MOH_on_struggle_rule = {
+	effect = {
+		if = {
+			limit = {
+				has_game_rule = Hundred_Years_War_struggle_disabled
+			}
+			situation:moh_hundred_years_war ?= { end_situation = yes }
+		}
+	}
+}
+
+on_game_start_after_lobby = {
+    on_actions = { moh_hyw_on_game_start_after_lobby }
+}
+
+moh_hyw_on_game_start_after_lobby = {
+    trigger = { always = yes }
+    effect = { moh_hyw_initialize_tours_effect = yes }
+}
+
+# 英法百年战争局势诱因挂钩
+# Vanilla owns the single `effect` block of these on_actions; MOH logic is chained in via
+# `on_actions`, which merge across files. Scopes are inherited from the parent on_action.
+
+# root = Major partner, scope:spouse = Minor partner
+on_marriage = {
+	on_actions = { moh_hyw_on_marriage }
+}
+
+moh_hyw_on_marriage = {
+	trigger = { exists = situation:moh_hundred_years_war }
+	effect = {
+		if = {
+			limit = {
+				exists = house.house_head
+				exists = scope:spouse.house.house_head
+			}
+			moh_hyw_reconciliation_catalyst_effect = {
+				ACTOR = house.house_head
+				RECIPIENT = scope:spouse.house.house_head
+				CATALYST = catalyst_moh_hyw_cross_marriage
+			}
+		}
+	}
+}
+
+# scope:first and scope:second
+on_alliance_added = {
+	on_actions = { moh_hyw_on_alliance_added }
+}
+
+moh_hyw_on_alliance_added = {
+	trigger = { exists = situation:moh_hundred_years_war }
+	effect = {
+		moh_hyw_reconciliation_catalyst_effect = {
+			ACTOR = scope:first
+			RECIPIENT = scope:second
+			CATALYST = catalyst_moh_hyw_cross_alliance
+		}
+	}
+}
+
+# root = imprisoned character, scope:imprisoner
+on_imprison = {
+	on_actions = { moh_hyw_on_imprison }
+}
+
+moh_hyw_on_imprison = {
+	trigger = {
+		exists = situation:moh_hundred_years_war
+		exists = scope:imprisoner
+	}
+	effect = {
+		if = {
+			limit = { moh_hyw_is_leader_trigger = yes }
+			moh_hyw_triggered_catalyst_effect = {
+				ACTOR = scope:imprisoner
+				RECIPIENT = root
+				CATALYST = catalyst_moh_hyw_leader_imprisoned
+			}
+		}
+		else_if = {
+			limit = { is_landed = yes }
+			moh_hyw_triggered_catalyst_effect = {
+				ACTOR = scope:imprisoner
+				RECIPIENT = root
+				CATALYST = catalyst_moh_hyw_partisan_imprisoned
+			}
+		}
+	}
+}
+
+# root = character, scope:target = new rival
+on_set_relation_rival = {
+	on_actions = { moh_hyw_on_set_relation_rival }
+}
+
+moh_hyw_on_set_relation_rival = {
+	trigger = { exists = situation:moh_hundred_years_war }
+	effect = {
+		if = {
+			limit = {
+				moh_hyw_first_and_second_are_leaders_trigger = { FIRST = root SECOND = scope:target }
+			}
+			moh_hyw_triggered_catalyst_effect = {
+				ACTOR = root
+				RECIPIENT = scope:target
+				CATALYST = catalyst_moh_hyw_leaders_rivals
+			}
+		}
+	}
+}
+
+# scope:attacker, scope:defender
+on_war_won_attacker = {
+	on_actions = { moh_hyw_on_war_won_attacker }
+}
+
+moh_hyw_on_war_won_attacker = {
+	trigger = { exists = situation:moh_hundred_years_war }
+	effect = {
+		moh_hyw_war_won_effect = {
+			WINNER = scope:attacker
+			LOSER = scope:defender
+		}
+	}
+}
+
+on_war_won_defender = {
+	on_actions = { moh_hyw_on_war_won_defender }
+}
+
+moh_hyw_on_war_won_defender = {
+	trigger = { exists = situation:moh_hundred_years_war }
+	effect = {
+		moh_hyw_war_won_effect = {
+			WINNER = scope:defender
+			LOSER = scope:attacker
+		}
+	}
+}
+
+
+on_title_gain_usurpation = {
+	on_actions = { MOH_on_title_gain_usurpation }
+}
+
+MOH_on_title_gain_usurpation = {
+	effect = {
+		# 英法百年战争局势
+		if = {
+			limit = {
+				exists = situation:moh_hundred_years_war
+				exists = scope:previous_holder
+				scope:title = {
+					tier = tier_county
+					title_province = { geographical_region = MOH_Hundred_Years_War_struggle_region }
+				}
+			}
+			moh_hyw_triggered_catalyst_effect = {
+				ACTOR = root
+				RECIPIENT = scope:previous_holder
+				CATALYST = catalyst_moh_hyw_title_usurped
+			}
+		}
+	}
+}
+
+on_explicit_claim_gain = {
+	on_actions = { MOH_on_explicit_claim_gain }
+}
+
+MOH_on_explicit_claim_gain = {
+	effect = {
+		# 英法百年战争局势
+		if = {
+			limit = {
+				exists = situation:moh_hundred_years_war
+				NOT = { scope:transfer_type ?= flag:inheritance }
+				scope:title = {
+					tier = tier_county
+					title_province = { geographical_region = MOH_Hundred_Years_War_struggle_region }
+					exists = holder
+				}
+			}
+			scope:title.holder = { save_scope_as = moh_hyw_claimed_holder }
+			moh_hyw_triggered_catalyst_effect = {
+				ACTOR = root
+				RECIPIENT = scope:moh_hyw_claimed_holder
+				CATALYST = catalyst_moh_hyw_claim_gained
+			}
+		}
+	}
+}
+
+on_war_started = {
+    on_actions = { MOH_on_war_started }
+}
+
+MOH_on_war_started = {
+    effect = { moh_hyw_war_declared_effect = yes }
+}

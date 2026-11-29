@@ -1,0 +1,423 @@
+﻿# 英法百年战争局势数值
+
+##################################################
+# Involvement
+##################################################
+moh_hyw_involvement_base_value = 0
+moh_hyw_involvement_modifier_cap = 10
+moh_hyw_involvement_minimum_treaty_value = 10
+moh_hyw_involvement_base_addition_value = 2
+
+moh_hyw_involvement_phase_factor = {
+	value = 1
+	if = {
+		limit = {
+			situation:moh_hundred_years_war ?= {
+				OR = {
+					situation_current_phase = moh_hyw_contention
+					situation_current_phase = moh_hyw_english_advantage
+					situation_current_phase = moh_hyw_french_advantage
+				}
+			}
+		}
+		value = 2
+	}
+}
+
+moh_hyw_involvement_catalyst_value = { #1
+	value = moh_hyw_involvement_base_addition_value
+	divide = 2
+	multiply = moh_hyw_involvement_phase_factor
+}
+
+moh_hyw_involvement_interaction_value = { #2
+	value = moh_hyw_involvement_base_addition_value
+	multiply = moh_hyw_involvement_phase_factor
+}
+
+moh_hyw_involvement_war_victory_value = { #7
+	value = moh_hyw_involvement_base_addition_value
+	add = 5
+	multiply = moh_hyw_involvement_phase_factor
+}
+
+moh_hyw_involvement_war_participant_value = { #4
+	value = moh_hyw_involvement_base_addition_value
+	multiply = 2
+	multiply = moh_hyw_involvement_phase_factor
+}
+
+moh_hyw_involvement_war_defeat_value = { #2
+	value = moh_hyw_involvement_base_addition_value
+	multiply = moh_hyw_involvement_phase_factor
+}
+
+# REFERENCED IN GUI
+moh_hyw_involvement_position = {
+	save_temporary_scope_as = root_scope
+	if = {
+		limit = { has_variable = moh_hyw_involvement }
+		situation:moh_hundred_years_war ?= {
+			every_situation_participant = {
+				limit = {
+					has_variable = moh_hyw_involvement
+					var:moh_hyw_involvement > scope:root_scope.var:moh_hyw_involvement
+				}
+				add = 1
+			}
+		}
+		add = 1
+	}
+	min = 1
+	round = yes
+}
+
+moh_hyw_leader_involvement_renown = {
+	value = var:moh_hyw_involvement
+	multiply = 10
+}
+
+moh_hyw_member_involvement_renown = {
+	value = var:moh_hyw_involvement
+	multiply = 5
+}
+
+##################################################
+# Power
+##################################################
+# Character scope: counties of the situation region held directly by this character
+moh_hyw_region_county_count_value = {
+	value = 0
+	every_held_title = {
+		limit = {
+			tier = tier_county
+			title_province = { geographical_region = MOH_Hundred_Years_War_struggle_region }
+		}
+		add = 1
+	}
+}
+
+moh_hyw_county_power_value = 10
+moh_hyw_leader_imprisoned_power_value = 150
+moh_hyw_leader_incapable_power_value = 100
+moh_hyw_leader_child_power_value = 50
+
+moh_hyw_region_power_value = {
+	value = moh_hyw_region_county_count_value
+	multiply = moh_hyw_county_power_value
+}
+
+# Situation scope
+moh_hyw_english_crown_power = {
+	value = 0
+	situation_participant_group:english_leader ?= {
+		every_situation_group_participant = {
+			add = moh_hyw_region_power_value
+		}
+	}
+}
+
+moh_hyw_english_partisan_power = {
+	value = 0
+	situation_participant_group:english_member ?= {
+		every_situation_group_participant = {
+			add = moh_hyw_region_power_value
+		}
+	}
+}
+
+moh_hyw_french_crown_power = {
+	value = 0
+	situation_participant_group:french_leader ?= {
+		every_situation_group_participant = {
+			add = moh_hyw_region_power_value
+		}
+	}
+}
+
+moh_hyw_french_partisan_power = {
+	value = 0
+	situation_participant_group:french_member ?= {
+		every_situation_group_participant = {
+			add = moh_hyw_region_power_value
+		}
+	}
+}
+
+# REFERENCED IN GUI
+moh_hyw_english_score = {
+	value = 0
+	situation:moh_hundred_years_war ?= {
+		add = {
+			value = moh_hyw_english_crown_power
+			desc = moh_hyw_score_english_crown
+		}
+		add = {
+			value = moh_hyw_english_partisan_power
+			desc = moh_hyw_score_english_partisans
+		}
+		if = {
+			limit = {
+				any_situation_participant = {
+					moh_hyw_is_english_leader_trigger = yes
+					is_imprisoned = yes
+				}
+			}
+			subtract = {
+				value = moh_hyw_leader_imprisoned_power_value
+				desc = moh_hyw_score_english_leader_imprisoned
+			}
+		}
+		if = {
+			limit = {
+				any_situation_participant = {
+					moh_hyw_is_english_leader_trigger = yes
+					has_trait = incapable
+				}
+			}
+			subtract = {
+				value = moh_hyw_leader_incapable_power_value
+				desc = moh_hyw_score_english_leader_incapable
+			}
+		}
+		if = {
+			limit = {
+				any_situation_participant = {
+					moh_hyw_is_english_leader_trigger = yes
+					is_adult = no
+				}
+			}
+			subtract = {
+				value = moh_hyw_leader_child_power_value
+				desc = moh_hyw_score_english_leader_child
+			}
+		}
+	}
+	min = 0
+}
+
+# REFERENCED IN GUI
+moh_hyw_french_score = {
+	value = 0
+	situation:moh_hundred_years_war ?= {
+		add = {
+			value = moh_hyw_french_crown_power
+			desc = moh_hyw_score_french_crown
+		}
+		add = {
+			value = moh_hyw_french_partisan_power
+			desc = moh_hyw_score_french_partisans
+		}
+		if = {
+			limit = {
+				any_situation_participant = {
+					moh_hyw_is_french_leader_trigger = yes
+					is_imprisoned = yes
+				}
+			}
+			subtract = {
+				value = moh_hyw_leader_imprisoned_power_value
+				desc = moh_hyw_score_french_leader_imprisoned
+			}
+		}
+		if = {
+			limit = {
+				any_situation_participant = {
+					moh_hyw_is_french_leader_trigger = yes
+					has_trait = incapable
+				}
+			}
+			subtract = {
+				value = moh_hyw_leader_incapable_power_value
+				desc = moh_hyw_score_french_leader_incapable
+			}
+		}
+		if = {
+			limit = {
+				any_situation_participant = {
+					moh_hyw_is_french_leader_trigger = yes
+					is_adult = no
+				}
+			}
+			subtract = {
+				value = moh_hyw_leader_child_power_value
+				desc = moh_hyw_score_french_leader_child
+			}
+		}
+	}
+	min = 0
+}
+
+# REFERENCED IN GUI
+moh_hyw_score_total = {
+	value = 0
+	add = {
+		value = moh_hyw_english_score
+		desc = moh_hyw_score_english_total
+	}
+	add = {
+		value = moh_hyw_french_score
+		desc = moh_hyw_score_french_total
+	}
+	min = 1
+}
+
+# REFERENCED IN GUI
+moh_hyw_english_score_percentage = {
+	value = moh_hyw_english_score
+	divide = moh_hyw_score_total
+	multiply = 100
+	round = yes
+}
+
+# REFERENCED IN GUI
+moh_hyw_french_score_percentage = {
+	value = moh_hyw_french_score
+	divide = moh_hyw_score_total
+	multiply = 100
+	round = yes
+}
+
+moh_hyw_advantage_threshold = 0.7
+moh_hyw_advantage_keep_threshold = 0.6
+
+moh_hyw_score_advantage_threshold = {
+	value = moh_hyw_score_total
+	multiply = moh_hyw_advantage_threshold
+}
+
+moh_hyw_score_advantage_keep_threshold = {
+	value = moh_hyw_score_total
+	multiply = moh_hyw_advantage_keep_threshold
+}
+
+moh_hyw_english_score_factor = {
+	value = moh_hyw_english_score
+	divide = moh_hyw_score_total
+	add = 1
+}
+
+moh_hyw_french_score_factor = {
+	value = moh_hyw_french_score
+	divide = moh_hyw_score_total
+	add = 1
+}
+
+##################################################
+# AI and pacing
+##################################################
+# Years of fruitless contention before a losing AI crown seeks a truce
+moh_hyw_contention_weariness_years = 15
+
+# A generation of unbroken truce ends the war without a victor
+moh_hyw_truce_fade_years = 20
+
+# Gold the French crown spends on the companies of the ordonnance
+moh_hyw_ordonnance_cost_value = 300
+
+##################################################
+# Peace treaty
+##################################################
+# Paid by the stronger crown to the weaker, as at Picquigny
+moh_hyw_treaty_pension_value = {
+	value = scope:actor.yearly_character_income
+	multiply = 2
+	min = 100
+	round = yes
+}
+
+moh_hyw_treaty_truce_years = 30
+
+
+# Shared vanilla truce baseline with the Hundred Years War adjustments.
+standard_truce_duration_days = {
+	value = 1825
+	# Deductions.
+	## Flexible truces perk.
+	if = {
+		limit = {
+			scope:attacker = { has_perk = flexible_truces_perk }
+		}
+		add = -450
+	}
+	## Certain struggle phases.
+	if = {
+		limit = {
+			scope:attacker = {
+				any_character_struggle = {
+					is_struggle_parameter_active_secondary_character_involvement_either_trigger = {
+						PARAMETER = truces_by_involved_or_interlopers_within_region_shorter
+						CHAR = scope:defender
+					}
+				}
+			}
+		}
+		add = -900
+	}
+	if = {
+		limit = {
+			scope:attacker = {
+				any_character_struggle = {
+					is_struggle_parameter_active_secondary_character_involvement_either_trigger = {
+						PARAMETER = truces_by_involved_or_interlopers_within_region_longer
+						CHAR = scope:defender
+					}
+				}
+			}
+		}
+		add = 900
+	}
+	## Shorter truce if both sides are nomads
+	if = {
+		limit = {
+			scope:attacker = { government_has_flag = government_is_nomadic }
+			scope:defender = { government_has_flag = government_is_nomadic }
+		}
+		subtract = 730
+	}
+	# A truce should at least give a 2-year breather.
+	min = 730
+
+	######### MOH ###########
+	## 英法百年战争局势：间歇期间对立阵营之间的停战更长，交战阶段更短。
+	if = {
+		limit = {
+			moh_hyw_first_and_second_are_opposite_sides_trigger = { FIRST = scope:attacker SECOND = scope:defender }
+			moh_hyw_phase_is_truce_trigger = yes
+		}
+		add = 900
+	}
+	else_if = {
+		limit = {
+			moh_hyw_first_and_second_are_opposite_sides_trigger = { FIRST = scope:attacker SECOND = scope:defender }
+			moh_hyw_phase_is_hostile_trigger = yes
+		}
+		add = -450
+	}
+	if = {
+		limit = {
+			scope:attacker = {
+				any_character_war = {
+					primary_attacker = scope:attacker
+					primary_defender = scope:defender
+					using_cb = fp2_border_raid
+				}
+				NOT = { exists = top_participant_group:moh_hundred_years_war }
+			}
+		}
+		multiply = 1.5
+	}
+	if = {
+		limit = {
+			scope:attacker = {
+				any_character_war = {
+					primary_attacker = scope:attacker
+					primary_defender = scope:defender
+					using_cb = fp2_border_raid
+				}
+				exists = top_participant_group:moh_hundred_years_war
+			}
+		}
+		divide = 2
+	}
+}
