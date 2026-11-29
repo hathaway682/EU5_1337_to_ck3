@@ -1,0 +1,88 @@
+﻿# 家族是否有世族头衔？
+SGUI_House_has_noble_family_title = {
+	scope = character
+	
+	is_shown = {
+		OR = {
+			any_held_title = { is_noble_family_title = yes }
+			house ?= { any_house_member = { any_held_title = { is_noble_family_title = yes } } }
+		}
+	}
+}
+
+# 国家内有否有任何世族头衔存在？
+SGUI_Realm_has_any_noble_family_title = {
+	scope = character
+	
+	is_shown = {
+		top_liege = {
+			any_vassal = {
+				any_held_title = { is_noble_family_title = yes }
+			}
+		}
+	}
+}
+
+# 国家内有否有任何总督存在？
+SGUI_Realm_has_any_governor = {
+	scope = character
+	
+	is_shown = {
+		top_liege = {
+			any_vassal_or_below = {
+				trigger_if = {
+					limit = { government_has_flag = FLAG_Government_is_Feudal_admin }
+					subject_contract_has_flag = FLAG_Succession_rights_GOVERNOR_APPOINTMENT
+				}
+				trigger_else = {
+					government_has_mechanic = administrative
+				}
+			}
+		}
+	}
+}
+
+# 目标省份是否是封建制？
+SGUI_Province_is_feudal = {
+	scope = character
+	
+	is_shown = {
+		OR = {
+			government_has_flag = government_is_feudal
+			government_has_flag = FLAG_Government_is_Feudal
+		}
+		NOT = { government_has_flag = FLAG_Government_is_Feudal_admin }
+	}
+}
+
+# 目标省份是否是封建制且领主？
+SGUI_Character_is_feudal_and_Liege_is_feudal = {
+	scope = character
+	
+	is_shown = {
+		OR = {
+			government_has_flag = government_is_feudal
+			government_has_flag = FLAG_Government_is_Feudal
+		}
+		NOT = { government_has_flag = FLAG_Government_is_Feudal_admin }
+		liege = {
+			trigger_if = {
+				limit = { NOT = { government_has_flag = FLAG_Government_is_Feudal_admin } }
+				NOT = { government_has_mechanic = administrative }
+			}
+		}
+	}
+}
+
+# 目标省份是否是行政制？
+SGUI_Character_is_admin = {
+	scope = character
+	
+	is_shown = {
+		government_has_mechanic = administrative
+		trigger_if = {
+			limit = { government_has_flag = FLAG_Government_is_Feudal_admin }
+			subject_contract_has_flag = FLAG_Succession_rights_GOVERNOR_APPOINTMENT
+		}
+	}
+}

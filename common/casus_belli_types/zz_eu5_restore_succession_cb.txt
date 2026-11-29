@@ -1,0 +1,183 @@
+﻿CASUSBELLI_Faction_war_Restore_succession_rights = {
+	icon = dissolution_war
+	group = civil_war
+	interface_priority = 80
+	war_name = "CASUSBELLI_Faction_war_Restore_succession_rights.DESC"
+	on_victory_desc = { desc = "CASUSBELLI_Faction_war_Restore_succession_rights.VICTORY_DESC" }
+	on_white_peace_desc = { desc = "CASUSBELLI_Faction_war_Restore_succession_rights.WHITE_PEACE_DESC" }
+	on_defeat_desc = { desc = "CASUSBELLI_Faction_war_Restore_succession_rights.DEFEAT_DESC" }
+	on_invalidated_desc = msg_invalidate_war_title
+
+	check_attacker_inheritance_validity = no
+	on_primary_attacker_death = inherit_faction
+	on_primary_defender_death = inherit
+	transfer_behavior = transfer
+	attacker_allies_inherit = no
+	defender_allies_inherit = yes
+	use_de_jure_wargoal_only = yes
+	target_de_jure_regions_above = yes
+	target_top_liege_if_outside_realm = no # In case of adventurers starting faction wars
+	ai_only_against_liege = yes
+	allow_hostages = no
+
+	attacker_wargoal_percentage = 0.8
+	max_attacker_score_from_battles = 100
+	max_defender_score_from_battles = 50
+	max_defender_score_from_occupation = 150
+	max_attacker_score_from_occupation = 150
+	max_ai_diplo_distance_to_title = 500
+
+	# 进攻者是否有效：
+	allowed_for_character = {
+		scope:attacker = { is_leading_faction_type = FACTION_Restore_succession_rights }
+	}
+	# 防御方是否有效：
+	allowed_against_character = {
+		scope:attacker.liege = scope:defender
+	}
+	# 是否可以开战：
+	valid_to_start = {
+	}
+
+	# 宣战时效果：
+	on_declaration = {
+	}
+	# 胜利时效果：
+	on_victory = {
+		war = { #COPF
+			every_war_attacker = {
+				if = {
+					limit = { has_character_flag = FLAG_Vassal_deciding_to_become_governor_or_not }
+					remove_character_flag = FLAG_Vassal_deciding_to_become_governor_or_not
+				}
+			}
+		}
+
+		scope:attacker = {
+			show_pow_release_message_effect = yes
+			accolade_attacker_war_end_glory_gain_med_effect = yes
+		}
+		# 领主正统性惩罚
+		faction_war_end_defeat_legitimacy_effect = yes
+		# 降低封臣继承权
+		custom_tooltip = {
+			text = TT_Faction_members_succession_right_lower_3
+			scope:war = {
+				every_war_attacker = {
+					limit = {
+						OR = {
+							THIS = scope:attacker
+							liege = scope:attacker.liege
+						}
+						OR = {
+							government_has_flag = government_is_feudal
+							government_has_flag = FLAG_Government_is_Feudal
+							government_has_flag = FLAG_Government_is_Feudal_admin
+						}
+					}
+					# 经历了内战所以降低更多（3级）
+					EFFECT_Change_hereditary_power_level = { CHANGE_LEVEL_BY = -3 }
+				}
+			}
+		}
+		scope:attacker = {
+			# 派系成员离开派系
+			joined_faction ?= {
+				save_scope_as = target_faction
+				hidden_effect = {
+					add_faction_discontent = -200
+					every_faction_member = {
+						if = {
+							limit = { exists = scope:attacker.joined_faction }
+							leave_faction_with_cooldown_effect = {
+								FACTION = scope:attacker.joined_faction
+								YEARS = liberty_war_victory_cooldown
+							}
+						}
+						else = {
+							add_faction_cooldown_effect = { YEARS = liberty_war_victory_cooldown }
+						}
+					}
+				}
+			}
+			# 以防万一：销毁派系
+			if = {
+				limit = { exists = scope:target_faction }
+				scope:target_faction = {
+					destroy_faction = yes
+				}
+			}
+		}
+	}
+	# 白和时效果：
+	on_white_peace = {
+		war = { #COPF
+			every_war_attacker = {
+				if = {
+					limit = { has_character_flag = FLAG_Vassal_deciding_to_become_governor_or_not }
+					remove_character_flag = FLAG_Vassal_deciding_to_become_governor_or_not
+				}
+			}
+		}
+
+		scope:attacker = {
+			show_pow_release_message_effect = yes
+			stress_impact = {
+ 				ambitious = medium_stress_impact_gain
+ 				arrogant = medium_stress_impact_gain
+ 			}
+		}
+		hidden_effect = {
+			scope:attacker = {
+				add_truce_both_ways = {
+					character = scope:defender
+					days = 1825
+					war = root.war
+					result = white_peace
+				}
+			}
+		}
+		scope:defender = {
+			stress_impact = {
+ 				arrogant = medium_stress_impact_gain
+ 			}
+			add_character_flag = {
+				flag = recent_restore_ceremonial_liege_faction_war
+				years = faction_war_white_peace_cooldown
+			}
+		}
+		on_white_peace_faction_revolt_war = yes
+	}
+	# 战败时效果：
+	on_defeat = {
+		war = { #COPF
+			every_war_attacker = {
+				if = {
+					limit = { has_character_flag = FLAG_Vassal_deciding_to_become_governor_or_not }
+					remove_character_flag = FLAG_Vassal_deciding_to_become_governor_or_not
+
+					add_character_flag = FLAG_Change_hereditary_power_level_FORCED
+					EFFECT_Change_hereditary_power_level = { CHANGE_LEVEL_BY = 1 }
+				}
+			}
+		}
+
+		scope:attacker = { show_pow_release_message_effect = yes }
+		scope:defender = {
+			mandala_peacemaker_perk_serenity_effect = yes
+			add_character_flag = {
+				flag = recent_restore_ceremonial_liege_faction_war
+				years = faction_war_defeat_cooldown
+			}
+			add_dread = medium_dread_gain
+			add_achievement_flag_effect = { FLAG = achievement_know_your_place_flag }
+
+			# LEGITIMACY FROM WINNING FACTION WAR
+			faction_war_end_victory_legitimacy_effect = yes
+		}
+		on_lost_faction_revolt_war = yes
+
+		# EP3: note gold gained from military assistance/join war contracts and their war contribution threshold
+		laamp_as_mercenary_payout_tooltip_effect = yes
+	}
+}

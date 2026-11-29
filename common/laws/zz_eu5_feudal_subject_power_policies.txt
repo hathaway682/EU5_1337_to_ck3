@@ -1,0 +1,524 @@
+﻿LAW_Feudal_Vassal_title_leave_realm_policy_ALLOWED = {
+	law_group_type = LAWGROUP_Feudal_Vassal_title_leave_realm_policy
+	index = 0
+
+	flag = FLAG_LAW_Feudal_Vassal_title_leave_realm_policy_ALLOWED
+	flag = FLAG_LAW_Feudal_Vassal_title_leave_realm_policy
+
+	modifier = {
+		belligerent_opinion = -10
+		courtly_opinion = 5
+		minority_opinion = 10
+		zealot_opinion = -5
+	}
+
+	should_start_with = {
+		OR = {
+			government_has_flag = government_is_feudal
+			government_has_flag = FLAG_Government_is_Feudal
+			government_has_flag = FLAG_Government_is_Feudal_admin
+		}
+		highest_held_title_tier >= tier_duchy
+		NOT = { TRIGGER_Has_crown_authority_2_or_above = yes }
+	}
+
+	requires_approve = {
+		always = no
+	}
+
+	can_keep = {
+		# 只有封建制且是公爵等级以上的领主有这组法律
+		OR = {
+			government_has_flag = government_is_feudal
+			government_has_flag = FLAG_Government_is_Feudal
+			government_has_flag = FLAG_Government_is_Feudal_admin
+		}
+		highest_held_title_tier >= tier_duchy
+		# 总督必须和领主同步或者拥有更高级法律
+		trigger_if = {
+			limit = {
+				THIS != top_liege
+				liege = { NOT = { has_realm_law_flag = FLAG_LAW_Feudal_Vassal_title_leave_realm_policy_ALLOWED } }
+			}
+			# 此法律为最低级，因此只要领主没有此法律，就代表等级肯定比此法律高，需要禁用此法律
+			custom_tooltip = {
+				text = TT_Should_synchronize_liege_law
+				always = no
+			}
+		}
+	}
+
+	pass_cost = {
+		prestige = 100
+	}
+	revoke_cost = {
+		prestige = change_succession_law_prestige_cost
+	}
+}
+
+LAW_Feudal_Vassal_title_leave_realm_policy_RESTRICTED = {
+	law_group_type = LAWGROUP_Feudal_Vassal_title_leave_realm_policy
+	index = 1
+
+	flag = FLAG_LAW_Feudal_Vassal_title_leave_realm_policy_RESTRICTED
+	flag = FLAG_LAW_Feudal_Vassal_title_leave_realm_policy
+	# 实际作用Flag：
+	flag = titles_cannot_leave_realm_on_succession
+
+	modifier = {
+		belligerent_opinion = 10
+		courtly_opinion = -5
+		minority_opinion = -10
+		zealot_opinion = 5
+	}
+	
+	should_start_with = {
+		culture = { has_innovation = innovation_eu5_government_size_discovery }
+		OR = {
+			government_has_flag = government_is_feudal
+			government_has_flag = FLAG_Government_is_Feudal
+			government_has_flag = FLAG_Government_is_Feudal_admin
+		}
+		highest_held_title_tier >= tier_duchy
+		TRIGGER_Has_crown_authority_2_or_above = yes
+	}
+
+	requires_approve = {
+		always = no
+	}
+
+	can_keep = {
+		# 只有封建制且是公爵等级以上的领主有这组法律
+		OR = {
+			government_has_flag = government_is_feudal
+			government_has_flag = FLAG_Government_is_Feudal
+			government_has_flag = FLAG_Government_is_Feudal_admin
+		}
+		highest_held_title_tier >= tier_duchy
+		# 封臣必须和领主同步或者拥有更高级法律
+		trigger_if = {
+			limit = {
+				OR = {
+					# 独立统治者仅需检查君权要求
+					THIS = top_liege
+					# 此法律为最高级，因此只要领主没有此法律，就代表等级肯定比此法律低，需要检查君权要求
+					liege ?= { NOT = { has_realm_law_flag = FLAG_LAW_Feudal_Vassal_title_leave_realm_policy_RESTRICTED } }
+				}
+			}
+			TRIGGER_Has_crown_authority_2_or_above = yes
+		}
+	}
+
+	pass_cost = {
+		prestige = 200
+	}
+	revoke_cost = {
+		prestige = change_succession_law_prestige_cost
+	}
+
+	ai_will_do = {
+		value = 20
+	}
+
+	can_pass = { culture = { has_innovation = innovation_eu5_government_size_discovery } }
+}
+
+LAW_Feudal_Vassal_revoke_title_policy_PROHIBIT_REVOKE = {
+	law_group_type = LAWGROUP_Feudal_Vassal_revoke_title_policy
+	index = 0
+
+	flag = FLAG_LAW_Feudal_Vassal_revoke_title_policy_PROHIBIT_REVOKE
+	flag = FLAG_LAW_Feudal_Vassal_revoke_title_policy
+
+	modifier = {
+		barons_and_minor_landholders_opinion = 15
+		glory_hound_opinion = 5
+		parochial_opinion = 10
+		courtly_opinion = 15
+		minority_opinion = 10
+	}
+
+	should_start_with = {
+		OR = {
+			government_has_flag = government_is_feudal
+			government_has_flag = FLAG_Government_is_Feudal
+			government_has_flag = FLAG_Government_is_Feudal_admin
+		}
+		is_landed = yes
+		NOT = { TRIGGER_Has_crown_authority_1_or_above = yes }
+	}
+
+	requires_approve = {
+		always = no
+	}
+
+	can_keep = {
+		OR = {
+			government_has_flag = government_is_feudal
+			government_has_flag = FLAG_Government_is_Feudal
+			government_has_flag = FLAG_Government_is_Feudal_admin
+		}
+		is_landed = yes
+	}
+
+	pass_cost = {
+		prestige = 100
+	}
+	revoke_cost = {
+		prestige = change_succession_law_prestige_cost
+	}
+}
+
+LAW_Feudal_Vassal_revoke_title_policy_ALLOW_REVOKE = {
+	law_group_type = LAWGROUP_Feudal_Vassal_revoke_title_policy
+	index = 1
+
+	flag = FLAG_LAW_Feudal_Vassal_revoke_title_policy_ALLOW_REVOKE
+	flag = FLAG_LAW_Feudal_Vassal_revoke_title_policy
+	# 实际作用Flag：
+	flag = title_revocation_allowed
+	flag = vassal_retraction_allowed
+
+	modifier = {
+		barons_and_minor_landholders_opinion = -10
+		parochial_opinion = -5
+		minority_opinion = -5
+	}
+
+	should_start_with = {
+		OR = {
+			government_has_flag = government_is_feudal
+			government_has_flag = FLAG_Government_is_Feudal
+			government_has_flag = FLAG_Government_is_Feudal_admin
+		}
+		is_landed = yes
+		TRIGGER_Has_crown_authority_1_or_above = yes
+	}
+
+	requires_approve = {
+		always = no
+	}
+
+	can_keep = {
+		OR = {
+			government_has_flag = government_is_feudal
+			government_has_flag = FLAG_Government_is_Feudal
+			government_has_flag = FLAG_Government_is_Feudal_admin
+		}
+		is_landed = yes
+		TRIGGER_Has_crown_authority_1_or_above = yes
+	}
+
+	pass_cost = {
+		prestige = 200
+	}
+	revoke_cost = {
+		prestige = change_succession_law_prestige_cost
+	}
+
+	ai_will_do = {
+		value = 100
+	}
+}
+
+LAW_Feudal_Vassal_war_policy_NO_RESTRICTION = {
+	law_group_type = LAWGROUP_Feudal_Vassal_war_policy
+	index = 0
+
+	flag = FLAG_LAW_Feudal_Vassal_war_policy_NO_RESTRICTION
+	flag = FLAG_LAW_Feudal_Vassal_war_policy
+
+	modifier = {
+		belligerent_opinion = 15
+		glory_hound_opinion = 10
+		parochial_opinion = -5
+		courtly_opinion = 5
+		minority_opinion = -5
+		zealot_opinion = 5
+	}
+
+	should_start_with = {
+		OR = {
+			government_has_flag = government_is_feudal
+			government_has_flag = FLAG_Government_is_Feudal
+			government_has_flag = FLAG_Government_is_Feudal_admin
+		}
+		highest_held_title_tier >= tier_duchy
+		NOT = { TRIGGER_Has_crown_authority_2_or_above = yes }
+	}
+
+	requires_approve = {
+		always = yes
+	}
+
+	can_keep = {
+		# 只有封建制且是公爵等级以上的领主有这组法律
+		OR = {
+			government_has_flag = government_is_feudal
+			government_has_flag = FLAG_Government_is_Feudal
+			government_has_flag = FLAG_Government_is_Feudal_admin
+		}
+		highest_held_title_tier >= tier_duchy
+		# 总督必须和领主同步或者拥有更高级法律
+		trigger_if = {
+			limit = {
+				THIS != top_liege
+				liege = { NOT = { has_realm_law_flag = FLAG_LAW_Feudal_Vassal_war_policy_NO_RESTRICTION } }
+			}
+			# 此法律为最低级，因此只要领主没有此法律，就代表等级肯定比此法律高，需要禁用此法律
+			custom_tooltip = {
+				text = TT_Should_synchronize_liege_law
+				always = no
+			}
+		}
+	}
+
+	pass_cost = {
+		prestige = 100
+	}
+	revoke_cost = {
+		prestige = change_succession_law_prestige_cost
+	}
+}
+
+LAW_Feudal_Vassal_war_policy_PROHIBIT_INTERNAL_WARS = {
+	law_group_type = LAWGROUP_Feudal_Vassal_war_policy
+	index = 1
+
+	flag = FLAG_LAW_Feudal_Vassal_war_policy_PROHIBIT_INTERNAL_WARS
+	flag = FLAG_LAW_Feudal_Vassal_war_policy
+	# 实际作用Flag：
+	flag = vassal_internal_wars_banned
+
+	modifier = {
+		belligerent_opinion = -5
+		parochial_opinion = 5
+		minority_opinion = 5
+	}
+	
+	should_start_with = {
+		OR = {
+			government_has_flag = government_is_feudal
+			government_has_flag = FLAG_Government_is_Feudal
+			government_has_flag = FLAG_Government_is_Feudal_admin
+		}
+		highest_held_title_tier >= tier_duchy
+		TRIGGER_Has_crown_authority_2_or_above = yes
+	}
+
+	requires_approve = {
+		always = yes
+	}
+
+	can_keep = {
+		# 只有封建制且是公爵等级以上的领主有这组法律
+		OR = {
+			government_has_flag = government_is_feudal
+			government_has_flag = FLAG_Government_is_Feudal
+			government_has_flag = FLAG_Government_is_Feudal_admin
+		}
+		highest_held_title_tier >= tier_duchy
+		# 总督必须和领主同步或者拥有更高级法律
+		trigger_if = {
+			limit = {
+				THIS != top_liege
+			}
+			# 领主法律与此相同则无视君权要求允许此法律
+			trigger_if = {
+				limit = { liege = { has_realm_law_flag = FLAG_LAW_Feudal_Vassal_war_policy_PROHIBIT_INTERNAL_WARS } }
+				always = yes
+			}
+			# 领主法律更高级则禁用此法律
+			trigger_else_if = {
+				limit = {
+					liege = {
+						OR = {
+							has_realm_law_flag = FLAG_LAW_Feudal_Vassal_war_policy_PROHIBIT_ALL_WARS
+							has_realm_law_flag = FLAG_LAW_Feudal_Vassal_war_policy_PERMANENT_PROHIBIT_ALL_WARS
+						}
+					}
+				}
+				custom_tooltip = {
+					text = TT_Should_synchronize_liege_law
+					always = no
+				}
+			}
+			# 领主法律更低级则检查君权要求
+			trigger_else = {
+				TRIGGER_Has_crown_authority_2_or_above = yes
+			}
+		}
+		# 独立统治者仅需检查君权要求
+		trigger_else = {
+			TRIGGER_Has_crown_authority_2_or_above = yes
+		}
+	}
+
+	pass_cost = {
+		prestige = 200
+	}
+	revoke_cost = {
+		prestige = change_succession_law_prestige_cost
+	}
+
+	ai_will_do = {
+		value = 5
+	}
+}
+
+LAW_Feudal_Vassal_war_policy_PROHIBIT_ALL_WARS = {
+	law_group_type = LAWGROUP_Feudal_Vassal_war_policy
+	index = 2
+
+	flag = FLAG_LAW_Feudal_Vassal_war_policy_PROHIBIT_ALL_WARS
+	flag = FLAG_LAW_Feudal_Vassal_war_policy
+	# 实际作用Flag：
+	flag = vassal_internal_wars_banned
+	flag = vassal_all_wars_banned
+
+	modifier = {
+		belligerent_opinion = -10
+		glory_hound_opinion = -5
+		parochial_opinion = 10
+		courtly_opinion = -5
+		minority_opinion = 10
+		zealot_opinion = -5
+	}
+	
+	should_start_with = {
+		culture = { has_innovation = innovation_eu5_generic_bureaucracy_4_advance }
+		OR = {
+			government_has_flag = government_is_feudal
+			government_has_flag = FLAG_Government_is_Feudal
+			government_has_flag = FLAG_Government_is_Feudal_admin
+		}
+		highest_held_title_tier >= tier_duchy
+		TRIGGER_Has_crown_authority_3 = yes
+	}
+
+	requires_approve = {
+		always = yes
+	}
+
+	can_keep = {
+		# 只有封建制且是公爵等级以上的领主有这组法律
+		OR = {
+			government_has_flag = government_is_feudal
+			government_has_flag = FLAG_Government_is_Feudal
+			government_has_flag = FLAG_Government_is_Feudal_admin
+		}
+		highest_held_title_tier >= tier_duchy
+		# 总督必须和领主同步或者拥有更高级法律
+		trigger_if = {
+			limit = {
+				THIS != top_liege
+			}
+			# 领主法律与此相同则无视君权要求允许此法律
+			trigger_if = {
+				limit = { liege = { has_realm_law_flag = FLAG_LAW_Feudal_Vassal_war_policy_PROHIBIT_ALL_WARS } }
+				always = yes
+			}
+			# 领主法律更高级则禁用此法律
+			trigger_else_if = {
+				limit = { liege = { has_realm_law_flag = FLAG_LAW_Feudal_Vassal_war_policy_PERMANENT_PROHIBIT_ALL_WARS } }
+				custom_tooltip = {
+					text = TT_Should_synchronize_liege_law
+					always = no
+				}
+			}
+			# 领主法律更低级则检查君权要求
+			trigger_else = {
+				TRIGGER_Has_crown_authority_3 = yes
+			}
+		}
+		# 独立统治者仅需检查君权要求
+		trigger_else = {
+			TRIGGER_Has_crown_authority_3 = yes
+		}
+	}
+
+	pass_cost = {
+		prestige = 200
+	}
+	revoke_cost = {
+		prestige = change_succession_law_prestige_cost
+	}
+
+	ai_will_do = {
+		value = 10
+	}
+
+	can_pass = { culture = { has_innovation = innovation_eu5_generic_bureaucracy_4_advance } }
+}
+
+LAW_Feudal_Vassal_war_policy_PERMANENT_PROHIBIT_ALL_WARS = {
+	law_group_type = LAWGROUP_Feudal_Vassal_war_policy
+	index = 3
+
+	flag = FLAG_LAW_Feudal_Vassal_war_policy_PERMANENT_PROHIBIT_ALL_WARS
+	flag = FLAG_LAW_Feudal_Vassal_war_policy
+	# 实际作用Flag：
+	flag = vassal_internal_wars_banned
+	flag = vassal_all_wars_banned
+	flag = vassal_all_wars_banned_permanent
+
+	modifier = {
+		belligerent_opinion = -20
+		glory_hound_opinion = -15
+		parochial_opinion = 15
+		courtly_opinion = -10
+		minority_opinion = 20
+		zealot_opinion = -10
+	}
+	
+	should_start_with = {
+		culture = { has_innovation = innovation_eu5_government_size_absolutism }
+		always = no
+	}
+
+	requires_approve = {
+		always = yes
+	}
+	
+	can_keep = {
+		# 只有封建制且是公爵等级以上的领主有这组法律
+		OR = {
+			government_has_flag = government_is_feudal
+			government_has_flag = FLAG_Government_is_Feudal
+			government_has_flag = FLAG_Government_is_Feudal_admin
+		}
+		highest_held_title_tier >= tier_duchy
+		# 封臣必须和领主同步或者拥有更高级法律
+		trigger_if = {
+			limit = {
+				OR = {
+					# 独立统治者仅需检查君权要求
+					THIS = top_liege
+					# 此法律为最高级，因此只要领主没有此法律，就代表等级肯定比此法律低，需要检查君权要求
+					liege ?= { NOT = { has_realm_law = LAW_Feudal_Vassal_war_policy_PERMANENT_PROHIBIT_ALL_WARS } }
+				}
+			}
+			TRIGGER_Has_crown_authority_3 = yes
+		}
+	}
+
+	on_pass = {
+		if = {
+			limit = { is_independent_ruler = yes }
+			add_tyranny = 10
+		}
+	}
+
+	pass_cost = {
+		prestige = 200
+	}
+	revoke_cost = {
+		prestige = change_succession_law_prestige_cost
+	}
+
+	ai_will_do = {
+		value = 0
+	}
+
+	can_pass = { culture = { has_innovation = innovation_eu5_government_size_absolutism } }
+}

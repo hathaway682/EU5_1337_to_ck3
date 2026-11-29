@@ -1,0 +1,166 @@
+﻿EFFECT_Forced_title_return_ACCEPT = {
+	$TARGET_VASSAL$ = { save_scope_as = effect_target_subject }
+	$TARGET_LIEGE$ = { save_scope_as = effect_target_liege }
+
+	# 实际的效果
+	hidden_effect = { 
+		scope:effect_target_liege = {				
+			add_prestige = 100 # 领主+100威望
+			add_legitimacy = 10 # 领主+10正统性
+			add_opinion = {
+				target = scope:effect_target_subject
+				modifier = OPINION_Accepts_to_return_title
+			}
+		}
+		scope:effect_target_subject = {
+			add_prestige = -100 # 封臣-100威望
+			if ={
+				limit = {
+					NOT = { dynasty = scope:effect_target_liege.dynasty }
+				}
+				dynasty = { add_dynasty_prestige = 100 } # 封臣+100宗族威望
+			}
+			add_opinion = {
+				target = scope:effect_target_liege
+				modifier = OPINION_Forced_to_return_title_heir
+			}
+
+			create_title_and_vassal_change = {
+				type = returned
+				save_scope_as = change
+				add_claim_on_loss = yes
+			}
+			every_held_title = {
+				limit = {
+					scope:effect_target_liege = {
+						is_target_in_variable_list = {
+							name = LIST_Titles_denied_subject_succession
+							target = PREV
+						}
+					}
+				}
+				add_to_list = EFFECT_LIST_Target_titles
+				# 转移所有被否决的头衔给领主
+				change_title_holder = {
+					holder = scope:effect_target_liege
+					change = scope:change
+				}
+			}
+			resolve_title_and_vassal_change = scope:change
+		}
+	}
+	# 显示的效果
+	show_as_tooltip = {
+		scope:effect_target_subject = {
+			if = { #如果封臣是玩家则优先显示
+				limit = { is_ai = no }
+				add_prestige = -100
+				if ={
+					limit = {
+						NOT = { dynasty = scope:effect_target_liege.dynasty }
+					}
+					dynasty = { add_dynasty_prestige = 100 }
+				}
+			}
+		}
+		scope:effect_target_liege = {				
+			add_prestige = 100
+			add_legitimacy = 10
+			if = { #只有当领主是AI，封臣是玩家时，才需要显示领主对封臣的好感度修正影响
+				limit = { is_ai = yes }
+				add_opinion = {
+					target = scope:effect_target_subject
+					modifier = OPINION_Accepts_to_return_title
+				}
+			}
+		}
+		scope:effect_target_subject = {
+			every_in_list = {
+				list = EFFECT_LIST_Target_titles
+				limit = { NOT = { tier = tier_barony } }
+				change_title_holder = {
+					holder = scope:effect_target_liege
+					change = scope:change
+				}
+			}
+			resolve_title_and_vassal_change = scope:change
+
+			if = { #如果封臣是AI则滞后显示
+				limit = { is_ai = yes }
+				add_prestige = -100
+				if ={
+					limit = {
+						NOT = { dynasty = scope:effect_target_liege.dynasty }
+					}
+					dynasty = { add_dynasty_prestige = 100 }
+				}
+			}
+
+			if = { #只有当领主是玩家，封臣是AI时，才需要显示封臣对领主的好感度修正影响
+				limit = { is_ai = yes }
+				show_as_tooltip = {
+					add_opinion = {
+						target = scope:effect_target_liege
+						modifier = OPINION_Forced_to_return_title_heir
+					}
+				}
+			}
+		}
+	}
+}
+
+EFFECT_Forced_title_return_REFUSE = {
+	$TARGET_VASSAL$ = { save_scope_as = effect_target_subject }
+	$TARGET_LIEGE$ = { save_scope_as = effect_target_liege }
+	
+	# 实际的效果
+	hidden_effect = {
+		scope:effect_target_subject = {
+			add_prestige = -200 # 封臣-200威望
+			add_legitimacy = -500 # 封臣-500正统性
+			every_held_title = {
+				limit = {
+					scope:effect_target_liege = {
+						is_target_in_variable_list = {
+							name = LIST_Titles_denied_subject_succession
+							target = PREV
+						}
+					}
+				}
+				scope:effect_target_liege = { add_pressed_claim = PREV }
+				set_variable = BOOL_Title_subject_refused_to_return
+				add_to_list = EFFECT_LIST_Target_titles
+			}
+		}
+	}
+	# 显示的效果
+	show_as_tooltip = {
+		scope:effect_target_subject = {
+			# 如果封臣是玩家则优先显示
+			if = {
+				limit = { is_ai = no }
+				add_prestige = -200
+				add_legitimacy = -500
+			}
+			# 显示添加宣称
+			every_in_list = {
+				list = EFFECT_LIST_Target_titles
+				limit = { NOT = { tier = tier_barony } }
+				scope:effect_target_liege = { add_pressed_claim = PREV }
+			}
+			# 如果封臣是AI则滞后显示
+			if = {
+				limit = { is_ai = yes }
+				add_prestige = -200
+				add_legitimacy = -500
+			}
+		}
+	}
+	# 无论如何都显示这一好感修正，因为其包含一个逮捕理由
+	scope:effect_target_liege = {
+		add_opinion = {
+			target = scope:effect_target_subject
+			modifier = OPINION_Refuses_to_return_title
+		}
+	}
+}

@@ -1,0 +1,1441 @@
+﻿### 互动：否决头衔继承 ### ————————————————————————————————————————————————————————————————————————————————————————————————————————————————
+INTERACTION_Deny_title_succession = {
+	icon = antagonistic
+	name = INTERACTION_Deny_title_succession.NAME
+	desc = INTERACTION_Deny_title_succession.DESC
+	notification_text = REVOKE_TITLE_PROPOSAL
+	
+	category = interaction_category_vassal
+	common_interaction = no
+	
+	interface_priority = 115
+
+	target_type = title
+	target_filter = recipient_domain_titles
+	ai_maybe = no
+	can_send_despite_rejection = yes
+	popup_on_receive = yes
+	pause_on_receive = no
+
+	# 是否可用：
+	is_available = {
+		highest_held_title_tier >= tier_duchy
+	}
+	# 是否显示：
+	is_shown = {
+		scope:recipient = {
+			is_landed_or_landless_administrative = yes 						# 是无地行政制或者有地封臣
+			is_vassal_of = scope:puppet_or_actor 							# 是直属封臣
+			highest_held_title_tier >= tier_county							# 必须是伯爵或者以上
+			subject_contract_has_flag = FLAG_Can_deny_title_succession 		# 有御赐承认封臣契约
+		}
+	}
+	# 是否高亮：
+	is_highlighted = {
+		OR = {
+			has_any_criminal_trait_in_rite_trigger = {
+				CHARACTER = scope:recipient
+				RITE = scope:puppet_or_actor.rite
+			}
+			has_any_criminal_trait_in_rite_trigger = {
+				CHARACTER = scope:recipient.primary_heir
+				RITE = scope:puppet_or_actor.rite
+			}
+		}
+	}
+	# 是否有效（仅在无效时显示原因）：
+	is_valid_showing_failures_only = {
+		# 封臣有有效目标头衔
+		scope:recipient = {
+			custom_tooltip = {
+				text = TT_Subject_has_no_title_succession_valid_for_deny
+				any_held_title = {
+					tier >= tier_county
+					is_noble_family_title = no
+					is_nomad_title = no
+					NOT = {
+						scope:puppet_or_actor = {
+							is_target_in_variable_list = {
+								name = LIST_Titles_denied_subject_succession
+								target = PREV
+							}
+						}
+					}
+				}
+			}
+		}
+		trigger_if = {
+			limit = {
+				scope:recipient = {
+					subject_contract_has_flag = vassal_contract_cannot_revoke_titles
+				}
+			}
+			custom_tooltip = {
+				text = vassal_contract_forbids_revocation
+				scope:recipient = {
+					NOT = { subject_contract_has_flag = vassal_contract_cannot_revoke_titles }
+				}
+			}
+		}
+		trigger_if = {
+			limit = {
+				scope:recipient = {
+					subject_contract_has_flag = admin_cannot_revoke_titles_without_cause
+				}
+				scope:puppet_or_actor = {
+					NOT = { has_revoke_title_reason = scope:recipient }
+				}
+			}
+			custom_tooltip = {
+				text = admin_contract_forbids_revocation_desc
+				scope:recipient = {
+					NOT = { subject_contract_has_flag = admin_cannot_revoke_titles_without_cause }
+				}
+			}
+		}
+		scope:recipient = {
+			is_vassal_of = scope:puppet_or_actor
+			NOT = { primary_heir ?= scope:puppet_or_actor }
+			NOT = { has_strong_hook = scope:puppet_or_actor }
+			trigger_if = { # If admin, they need to hold a title that isn't their noble family title
+				limit = { government_has_mechanic = administrative }
+				custom_tooltip = {
+					text = admin_no_valid_appointment
+					any_held_title = { is_landless_type_title = no }
+				}
+			}
+		}
+		custom_tooltip = {
+			text = TT_Cannot_take_overt_hostile_actions_against_diarch
+			NOT = { scope:recipient ?= scope:puppet_or_actor.diarch }
+		}
+		custom_tooltip = {
+			text = protected_from_revocation.tt
+			NOT = { scope:recipient = { has_character_flag = titles_protected } }
+		}
+	}
+	# 哪些目标会被显示：
+	has_valid_target = {
+		scope:target = {	
+			tier >= tier_county
+			is_noble_family_title = no
+			is_nomad_title = no
+		}
+		# 【目标头衔】不能已经被否决继承
+		NOT = {
+			scope:puppet_or_actor = {
+				is_target_in_variable_list = {
+					name = LIST_Titles_denied_subject_succession
+					target = scope:target
+				}
+			}
+		}
+	}
+	# 哪些目标真的可以选：
+	can_be_picked_title = {
+		scope:target = {
+			trigger_if = { # 如果：【目标头衔】是【伯爵级或者更低】...
+				limit = { tier = tier_county }
+				custom_tooltip = { # 只能选择其【法理上级头衔】，因为选择公爵级头衔会自动包括所有法理下级头衔
+					text = TT_Pick_de_jure_above_instead
+					de_jure_liege = { 
+						tier <= tier_duchy
+						NOT = { holder = scope:recipient }
+					}
+				}	
+			}
+		}
+	}
+
+	# 是否可以发送：
+	can_send = {
+		always = yes
+	}
+	# 发送后效果：
+	on_send = {
+		# 冷却时间开始
+		scope:puppet_or_actor = {
+			add_character_flag = {
+				flag = flag_hostile_actions_disabled_delay
+				days = 10
+			}
+		}
+	}
+	# 同意后效果：
+	on_accept = {
+		scope:puppet_or_actor = {
+			# 标记目标头衔为被否认继承
+			add_to_variable_list = {
+				name = LIST_Titles_denied_subject_succession
+				target = scope:target
+			}
+			# 如果目标头衔是公爵级，同时标记其所有在接收人手上的法理下属头衔
+			scope:target = {
+				if = {
+					limit = { tier = tier_duchy }	
+					every_direct_de_jure_vassal_title = {
+						limit = { holder = scope:recipient }
+						scope:puppet_or_actor = {
+							add_to_variable_list = {
+								name = LIST_Titles_denied_subject_succession
+								target = PREV
+							}
+						}
+					}
+				}
+			}
+
+			# 如果：有特质被宗教视为罪恶
+			if = {
+				limit = {
+					OR = {
+						has_any_criminal_trait_in_rite_trigger = {
+							CHARACTER = scope:recipient
+							RITE = scope:puppet_or_actor.rite
+						}
+						has_any_criminal_trait_in_rite_trigger = {
+							CHARACTER = scope:recipient.primary_heir
+							RITE = scope:puppet_or_actor.rite
+						}
+					}
+				}
+				if = {
+					limit = { scope:target = { has_variable = BOOL_Title_restored_succession_once } }
+					custom_tooltip = TT_Deny_titile_succession_again_cost_Is_criminal
+					add_prestige = -50
+					add_legitimacy = -25
+				}
+				else = {
+					custom_tooltip = TT_Deny_titile_succession_cost_Is_criminal
+				}
+			}
+			# 如果：有特质被宗教忌讳
+			else_if = {
+				limit = {
+					OR = {
+						has_any_shunned_trait_in_rite_trigger = {
+							CHARACTER = scope:recipient
+							RITE = scope:puppet_or_actor.rite
+						}
+						has_any_shunned_trait_in_rite_trigger = {
+							CHARACTER = scope:recipient.primary_heir
+							RITE = scope:puppet_or_actor.rite
+						}
+					}
+				}
+				if = {
+					limit = { scope:target = { has_variable = BOOL_Title_restored_succession_once } }
+					custom_tooltip = TT_Deny_titile_succession_again_cost_Is_shunned
+					add_prestige = -100
+					add_legitimacy = -50
+				}
+				else = {
+					custom_tooltip = TT_Deny_titile_succession_cost_Is_shunned
+					add_prestige = -50
+					add_legitimacy = -25
+				}
+			}
+			# 无理由
+			else = {
+				if = {
+					limit = { scope:target = { has_variable = BOOL_Title_restored_succession_once } }
+					custom_tooltip = TT_Deny_titile_succession_again_cost_No_reason
+					add_prestige = -200
+					add_legitimacy = -100
+				}
+				else = {
+					custom_tooltip = TT_Deny_titile_succession_cost_No_reason
+					add_prestige = -100
+					add_legitimacy = -50
+				}
+			}
+		}
+		# 封臣（添加对领主的好感度惩罚）
+		scope:recipient = {
+			this = { save_scope_as = scope_deny_title_succession_vassal }
+			if = {
+				limit = { scope:target = { has_variable = BOOL_Title_restored_succession_once } }
+				add_opinion = {
+					target = scope:puppet_or_actor
+					modifier = OPINION_Denied_title_succession_again
+				}
+			}
+			else = {
+				add_opinion = {
+					target = scope:puppet_or_actor
+					modifier = OPINION_Denied_title_succession
+				}
+			}
+			# 通知封臣
+			trigger_event = {
+				id = EVENT_Deny_title_succession.001
+				delayed = yes
+			}
+		}
+		# 头衔继承人（添加对领主的好感度惩罚）
+		scope:target = {
+			every_title_heir = {
+				# 主要继承人
+				if = {
+					limit = {
+						this = scope:recipient.primary_heir
+						NOT = { is_liege_or_above_of = scope:recipient }
+					}
+					if = {
+						limit = { scope:target = { has_variable = BOOL_Title_restored_succession_once } }
+						add_opinion = {
+							target = scope:puppet_or_actor
+							modifier = OPINION_Denied_title_succession_again_primary_heir
+						}
+					}
+					else = {
+						add_opinion = {
+							target = scope:puppet_or_actor
+							modifier = OPINION_Denied_title_succession_primary_heir
+						}
+					}
+					# 通知封臣继承人
+					this = { save_scope_as = scope_deny_title_succession_vassal }
+					trigger_event = {
+						id = EVENT_Deny_title_succession.001
+						delayed = yes
+					}
+				}
+				# 标记前2个其他继承人
+				else = {
+					if = {
+						limit = {
+							NOT = { exists = scope:scope_deny_title_succession_heir_1 }
+							NOT = { is_liege_or_above_of = scope:recipient }
+						}
+						save_scope_as = scope_deny_title_succession_heir_1
+						add_to_list = LIST_Deny_title_succession_heirs
+					}
+					else_if = {
+						limit = {
+							exists = scope:scope_deny_title_succession_heir_1
+							NOT = { exists = scope:scope_deny_title_succession_heir_2 }
+							NOT = { is_liege_or_above_of = scope:recipient }
+						}
+						save_scope_as = scope_deny_title_succession_heir_2
+						add_to_list = LIST_Deny_title_succession_heirs
+					}
+				}
+			}
+			# 给前2个其他继承人添加对领主的好感度惩罚
+			every_in_list = {
+				list = LIST_Deny_title_succession_heirs
+				if = {
+					limit = { scope:target = { has_variable = BOOL_Title_restored_succession_once } }
+					add_opinion = {
+						target = scope:puppet_or_actor
+						modifier = OPINION_Denied_title_succession_again_heir
+					}
+				}
+				else = {
+					add_opinion = {
+						target = scope:puppet_or_actor
+						modifier = OPINION_Denied_title_succession_heir
+					}
+				}
+			}
+		}
+		# 冷却时间结束
+		if = {
+			limit = {
+				scope:puppet_or_actor = { has_character_flag = flag_hostile_actions_disabled_delay }
+			}
+			scope:puppet_or_actor = { remove_character_flag = flag_hostile_actions_disabled_delay }
+		}
+	}
+	# 接收者自动同意
+	auto_accept = yes
+	# AI接收者是否瞬间回复
+	ai_instant_response = yes
+
+	# AI考虑目标
+	ai_targets = {
+		ai_recipients = vassals # 类型：封臣
+	}
+	# AI考虑频率（月）
+	ai_frequency = 12
+	# AI考虑因素（最高100）
+	ai_will_do = {
+		base = -1000
+
+		# 如果接收者有特质被宗教忌讳或者视为罪恶（+950）
+		modifier = {
+			scope:recipient = {
+				OR = {
+					has_any_criminal_trait_in_rite_trigger = {
+						CHARACTER = scope:recipient
+						RITE = scope:puppet_or_actor.rite
+					}
+					has_any_criminal_trait_in_rite_trigger = {
+						CHARACTER = scope:recipient.primary_heir
+						RITE = scope:puppet_or_actor.rite
+					}
+				}
+			}
+
+			add = 950
+		}
+		# 如果有剥夺理由，则优先使用剥夺头衔而非这个行动（-2000）
+		modifier = {
+			scope:puppet_or_actor = {
+				OR = {
+					NOT = { title_revocation_is_tyrannical_trigger = { VASSAL = scope:recipient } }
+					AND = {
+						ai_rationality <= very_high_negative_ai_value
+						OR = {
+							has_trait = lunatic
+							has_trait = possessed
+							has_trait = arbitrary
+						}
+					}
+				}
+			}
+
+			add = -2000
+		}
+		# Only certain rulers won't revoke vassals who have revolted against them
+		modifier = {
+			scope:puppet_or_actor = {
+				ai_compassion <= 75
+				ai_greed >= -50
+				ai_honor <= 50
+				scope:recipient = {
+					is_imprisoned = yes
+					trigger_if = {
+						limit = {
+							NOT = { has_dlc_feature = landless_playable }
+						}
+						# Be kinder to players if they'd get game overed.
+						is_ai = yes
+					}
+					opinion = {
+						target = scope:puppet_or_actor
+						value <= 0
+					}
+				}
+				NOT = {
+					title_revocation_is_tyrannical_trigger = { VASSAL = scope:recipient }
+				}
+				OR = {
+					has_opinion_modifier = {
+						modifier = rebellious_vassal_opinion
+						target = scope:recipient
+					}
+					has_opinion_modifier = {
+						modifier = vassal_lost_faction_revolt_war
+						target = scope:recipient
+					}
+					has_opinion_modifier = {
+						modifier = vassal_wp_faction_revolt_war
+						target = scope:recipient
+					}
+				}
+			}
+			add = {
+				value = 100
+				add = scope:puppet_or_actor.ai_greed
+				add = {
+					value = scope:puppet_or_actor.ai_honor
+					multiply = -1
+				}
+				if = {
+					limit = {
+						scope:puppet_or_actor.ai_vengefulness > 0
+					}
+					add = scope:puppet_or_actor.ai_vengefulness
+				}
+			}
+		}
+		# Vengeful AI's want to revoke
+		modifier = {
+			scope:puppet_or_actor = {
+				ai_vengefulness > 0
+				scope:recipient = {
+					is_imprisoned = yes
+				}
+				NOT = {
+					title_revocation_is_tyrannical_trigger = { VASSAL = scope:recipient }
+				}
+			}
+			add = {
+				value = scope:puppet_or_actor.ai_vengefulness
+				multiply = 2
+			}
+		}
+		# Always revoke preferred capital and capital duchy
+		modifier = {
+			years_from_game_start >= 3
+			OR = {
+				scope:puppet_or_actor = {
+					is_at_war = no
+					OR = {
+						AND = {
+							has_treasury = no
+							gold > 0
+						}
+						AND = {
+							has_treasury = yes
+							treasury > 0
+						}
+					}
+				}
+				scope:recipient = {
+					is_imprisoned_by = scope:puppet_or_actor
+				}
+			}
+			scope:puppet_or_actor = { # The HRE doesn't need endless civil wars
+				NOT = {
+					primary_title = title:e_hre
+				}
+			}
+			exists = scope:puppet_or_actor.primary_title.title_capital_county
+			OR = {
+				scope:target = scope:puppet_or_actor.primary_title.title_capital_county
+				scope:target = scope:puppet_or_actor.primary_title.title_capital_county.de_jure_liege
+			}
+			NAND = { # Don't revoke player titles tyranically, it must be possible to play and succeed as Ulm!
+				scope:target.holder = {
+					is_ai = no
+				}
+				scope:puppet_or_actor = {
+					title_revocation_is_tyrannical_trigger = { VASSAL = scope:recipient }
+				}
+			}
+			add = 1100
+		}
+		# 如果还有直辖上限，试图回收首都公爵领的法理下属伯爵领（+1100）
+		modifier = {
+			years_from_game_start >= 3
+			OR = {
+				scope:puppet_or_actor = {
+					is_at_war = no
+					OR = {
+						AND = {
+							has_treasury = no
+							gold > 0
+						}
+						AND = {
+							has_treasury = yes
+							treasury > 0
+						}
+					}
+				}
+				scope:recipient = {
+					is_imprisoned_by = scope:puppet_or_actor
+				}
+			}
+			scope:puppet_or_actor = { # The HRE doesn't need endless civil wars
+				NOT = {
+					primary_title = title:e_hre
+				}
+			}
+			scope:puppet_or_actor.domain_size < scope:puppet_or_actor.domain_limit
+			scope:puppet_or_actor.primary_title.tier > tier_county
+			trigger_if = {
+				limit = {
+					scope:puppet_or_actor = {
+						title_revocation_is_tyrannical_trigger = { VASSAL = scope:recipient }
+						domain_size > 3
+					}
+				}
+				scope:puppet_or_actor = {
+					NOR = {
+						has_trait = generous
+						has_trait = just
+					}
+				}
+			}
+			exists = scope:puppet_or_actor.primary_title.title_capital_county
+			OR = {
+				scope:puppet_or_actor.primary_title.title_capital_county.holder = scope:puppet_or_actor # You have your de jure capital already
+				NOT = {
+					scope:puppet_or_actor.primary_title.title_capital_county.holder.top_liege = scope:puppet_or_actor.top_liege # Or your De Jure capital isn't in your realm
+				}
+			}
+			scope:target.tier = tier_county # Only Counties
+			OR = { # The AI gives away wrong-holding counties almost instantly, so we restrict to counties with holdings they can hold
+				scope:target.title_province = { has_holding_type = castle_holding } # Everyone is valid for castles
+				AND = {
+					scope:puppet_or_actor = {
+						government_has_flag = government_is_tribal
+					}
+					scope:target.title_province = { has_holding_type = tribal_holding }
+				}
+				AND = {
+					scope:puppet_or_actor = {
+						government_has_flag = government_is_republic
+					}
+					scope:target.title_province = { has_holding_type = city_holding }
+				}
+				AND = {
+					scope:puppet_or_actor = {
+						OR = {
+							government_has_flag = government_is_clan
+							government_has_flag = government_is_theocracy
+						}
+					}
+					scope:target.title_province = { has_holding_type = church_holding }
+				}
+			}
+			OR = { # And the capital duchy, if it exists at all
+				AND = {
+					exists = scope:puppet_or_actor.primary_title.title_capital_county.de_jure_liege.holder
+					scope:puppet_or_actor.primary_title.title_capital_county.de_jure_liege.holder = scope:puppet_or_actor
+				}
+				AND = {
+					exists = scope:puppet_or_actor.primary_title.title_capital_county.de_jure_liege.holder
+					scope:puppet_or_actor.primary_title.title_capital_county.de_jure_liege.holder.top_liege != scope:puppet_or_actor.top_liege
+				}
+				scope:puppet_or_actor.primary_title.title_capital_county.de_jure_liege = {
+					is_title_created = no
+				}
+			}
+
+			scope:target.de_jure_liege = scope:puppet_or_actor.primary_title.title_capital_county.de_jure_liege # Under the same Duchy as your capital
+
+			scope:recipient = { # Not from players
+				is_ai = yes
+			}
+
+			add = 1100
+		}
+		# 如果还有直辖上限，试图回收法理下属（+500）
+		modifier = {
+			scope:puppet_or_actor.domain_size < scope:puppet_or_actor.domain_limit
+			scope:target.tier = tier_county
+			scope:target.de_jure_liege.holder = scope:puppet_or_actor
+			add = 500
+		}
+		# Revoke from vassals of the wrong faith if you can do it without tyranny
+		modifier = {
+			scope:puppet_or_actor.faith != scope:recipient.faith
+			scope:recipient.primary_title.tier > tier_barony
+			OR = {
+				scope:puppet_or_actor.faith.religion != scope:recipient.faith.religion
+				scope:puppet_or_actor.ai_zeal >= low_negative_ai_value
+				NOT = {
+					scope:puppet_or_actor.rite = { rite_has_doctrine = doctrine_pluralism_pluralistic }
+				}
+			}
+			OR = { # Chill a bit until you've dealth with the ones already in your prison
+				scope:recipient = {
+					is_imprisoned_by = scope:puppet_or_actor
+				}
+				NOT = {
+					any_vassal = {
+						faith != scope:puppet_or_actor.faith
+						primary_title.tier > tier_barony
+						is_imprisoned_by = scope:puppet_or_actor
+						time_in_prison = { years < 1 }
+					}
+				}
+			}
+			add = 100
+		}
+		# 如果AI不喜欢接收者（+1050）
+		modifier = {
+			scope:puppet_or_actor = {
+				OR = {
+					has_relation_rival = scope:recipient
+					has_relation_nemesis = scope:recipient
+				}
+			}
+			add = 1050
+		}
+		# Slight preference for higher-tier titles
+		modifier = {
+			add = scope:target.tier
+		}
+		# 不要否决关系亲近者处的头衔继承（-5000）
+		modifier = {
+			scope:puppet_or_actor = {
+				OR = {
+					has_relation_friend = scope:recipient
+					has_relation_best_friend = scope:recipient
+					has_relation_lover = scope:recipient
+					has_relation_soulmate = scope:recipient
+					is_parent_of = scope:recipient
+					is_grandparent_of = scope:recipient
+					is_great_grandparent_of = scope:recipient
+				}
+			}
+			add = -5000
+		}
+
+		modifier = { # The AI shouldn't ruin the player's fun
+			add = -5000
+			scope:recipient = { has_character_flag = is_party_baron }
+		}
+
+		modifier = { # Avoid triggering Tyranny wars mid-war
+			factor = 0
+			scope:puppet_or_actor = {
+				is_at_war = yes
+			}
+			NOR = {
+				scope:recipient = {
+					is_imprisoned_by = scope:puppet_or_actor
+				}
+				scope:recipient = {
+					highest_held_title_tier = tier_barony
+				}
+			}
+		}
+
+		# Clan Government: Avoid revoking titles from house members if the AI wants to have high unity
+		modifier = {
+			scope:puppet_or_actor = {
+				government_has_flag = government_is_clan
+				exists = house
+				ai_wants_high_unity = yes
+			}
+			scope:recipient = {
+				government_has_flag = government_is_clan
+				house ?= scope:puppet_or_actor.house
+			}
+			add = -1000
+		}
+		# 不要在重大活动时
+		modifier = {
+			factor = 0
+			scope:puppet_or_actor = {
+				has_ongoing_grand_activity_trigger = yes
+			}
+			NOR = {
+				scope:recipient = {
+					is_imprisoned_by = scope:puppet_or_actor
+				}
+				scope:recipient = {
+					highest_held_title_tier = tier_barony
+				}
+			}
+		}
+		# 尽量不要从同宗处回收头衔（-500）
+		modifier = {
+			exists = scope:recipient.house
+			scope:puppet_or_actor.house ?= scope:recipient.house
+			add = -500
+		}
+		# Admin rulers should be less likely to revoke titles without a revocation reason, as they should prefer to depose governors
+		modifier = {
+			scope:puppet_or_actor = {
+				government_has_mechanic = administrative
+				NOT = { has_revoke_title_reason = scope:recipient }
+			}
+			scope:recipient = {
+				NOT = { highest_held_title_tier = tier_barony }
+				government_has_mechanic = administrative
+				trigger_if = {
+					limit = {
+						scope:puppet_or_actor = { has_government = japan_administrative_government }
+					}
+					highest_held_title_tier >= tier_county
+				}
+				trigger_else = { highest_held_title_tier >= tier_duchy }
+			}
+			factor = { # Honorable AI's will never revoke titles without a reason
+				value = 0
+				if = {
+					limit = {
+						ai_honor < 0
+					}
+					add = 0.5
+				}
+			}
+		}
+
+		# TGP Be more careful with blocs generally
+		house_bloc_tyranny_war_modifiers = yes
+
+		#Don't revoke titles from the frankokratia leader
+		modifier = {
+			scope:recipient = {
+				any_owned_story = {
+					type = frankokratia_story
+					NOT = { has_variable = franko_war_complete }
+				}
+			}
+			factor = 0
+		}
+	}
+}
+
+### 互动：恢复头衔继承 ### ————————————————————————————————————————————————————————————————————————————————————————————————————————————————
+INTERACTION_Restore_title_succession = {
+	icon = icon_contract_modification_single
+	name = INTERACTION_Restore_title_succession.NAME
+	desc = INTERACTION_Restore_title_succession.DESC
+	notification_text = REVOKE_TITLE_PROPOSAL
+
+	category = interaction_category_vassal
+	common_interaction = no
+	
+	interface_priority = 114
+
+	target_type = title
+	target_filter = recipient_domain_titles
+	can_send_despite_rejection = yes
+	popup_on_receive = yes
+	pause_on_receive = no
+
+	# 是否可用：
+	is_available = {
+		highest_held_title_tier >= tier_duchy
+	}
+	# 是否显示：
+	is_shown = {
+		scope:recipient = {
+			is_landed_or_landless_administrative = yes 				# 是无地行政制或者有地封臣
+			is_vassal_of = scope:puppet_or_actor								# 是直属封臣
+			highest_held_title_tier >= tier_county					# 必须是伯爵或者以上
+			subject_contract_has_flag = FLAG_Can_deny_title_succession 	# 有御赐承认封臣契约
+		}
+	}
+	# 是否有效（仅在无效时显示原因）：
+	is_valid_showing_failures_only = {
+		# 封臣有头衔继承被否决
+		scope:recipient = {
+			custom_tooltip = {
+				text = TT_Subject_has_no_title_denied_succession
+				any_held_title = {
+					tier >= tier_county
+					scope:puppet_or_actor = {
+						is_target_in_variable_list = {
+							name = LIST_Titles_denied_subject_succession
+							target = PREV
+						}
+					} 
+				}
+			}
+		}
+	}
+	# 哪些目标会被显示：
+	has_valid_target = {
+		scope:puppet_or_actor = {
+			is_target_in_variable_list = {
+				name = LIST_Titles_denied_subject_succession
+				target = scope:target
+			}
+		}
+	}
+	# 哪些目标真的可以选：
+	can_be_picked_title = {
+		scope:target = {	
+			trigger_if = { # 如果：【目标头衔】是【伯爵级或者更低】...
+				limit = { tier = tier_county }
+				custom_tooltip = { # 那就：只能选择其【法理上级头衔】，因为选择公爵级头衔会自动包括所有法理下级头衔
+					text = TT_Pick_de_jure_above_instead
+					de_jure_liege = { 
+						tier <= tier_duchy
+						NOT = { holder = scope:recipient }
+					}
+				}
+			}
+		}
+	}
+
+	# 是否可以发送
+	can_send = {
+		always = yes
+	}
+	# 发送时效果：
+	on_send = {
+		# 冷却时间开始
+		scope:puppet_or_actor = {
+			add_character_flag = {
+				flag = flag_friendly_actions_disabled_delay
+				days = 10
+			}
+		}
+	}
+	# 同意后效果：
+	on_accept = {
+		# 目标头衔（移除被否认继承标记）
+		scope:target = {
+			scope:puppet_or_actor = {
+				remove_list_variable = {
+					name = LIST_Titles_denied_subject_succession
+					target = scope:target
+				}
+			}
+			set_variable = { #标记为被多次否认
+				name = BOOL_Title_restored_succession_once
+				value = yes
+			}
+			if = { # 如果：目标头衔是公爵级或更低...
+				limit = { tier = tier_duchy }			
+				every_direct_de_jure_vassal_title = { # 那就：同时处理其所有在接收人手上的法理下属头衔
+					limit = { holder = scope:recipient }
+					scope:puppet_or_actor = {
+						remove_list_variable = {
+							name = LIST_Titles_denied_subject_succession
+							target = PREV
+						}
+					}
+					set_variable = { #标记为被多次否认
+						name = BOOL_Title_restored_succession_once
+						value = yes
+					}
+				}
+			}
+		}
+		# 领主（花费）
+		scope:puppet_or_actor = {
+			if = {
+				limit = { scope:target = { has_variable = BOOL_Title_restored_succession_once } }
+				add_prestige = -200
+			}
+			else = {
+				add_legitimacy = 10
+				add_prestige = -100
+			}
+		}
+		# 封臣（移除对领主的好感度惩罚并通知）
+		scope:recipient = {
+			this = { save_scope_as = scope_restore_title_succession_vassal }
+			if = {
+				limit = {
+					has_opinion_modifier = {
+						modifier = OPINION_Denied_title_succession_again
+						target = scope:puppet_or_actor
+					}
+				}
+				remove_opinion = {
+					modifier = OPINION_Denied_title_succession_again
+					target = scope:puppet_or_actor
+				}
+			}
+			else_if = {
+				limit = {
+					has_opinion_modifier = {
+						modifier = OPINION_Denied_title_succession
+						target = scope:puppet_or_actor
+					}
+				}
+				remove_opinion = {
+					modifier = OPINION_Denied_title_succession
+					target = scope:puppet_or_actor
+				}
+			}
+			# 通知封臣
+			trigger_event = {
+				id = EVENT_Deny_title_succession.002
+				delayed = yes
+			}
+		}
+		# 头衔继承人（移除对领主的好感度惩罚并通知）
+		scope:target = {
+			every_title_heir = {
+				limit = {
+					OR = {
+						has_opinion_modifier = {
+							modifier = OPINION_Denied_title_succession_again_primary_heir
+							target = scope:puppet_or_actor
+						}
+						has_opinion_modifier = {
+							modifier = OPINION_Denied_title_succession_primary_heir
+							target = scope:puppet_or_actor
+						}
+						has_opinion_modifier = {
+							modifier = OPINION_Denied_title_succession_again_heir
+							target = scope:puppet_or_actor
+						}
+						has_opinion_modifier = {
+							modifier = OPINION_Denied_title_succession_heir
+							target = scope:puppet_or_actor
+						}
+					}
+				}
+				# 主要继承人
+				if = {
+					limit = { this = scope:recipient.primary_heir }
+					if = {
+						limit = {
+							has_opinion_modifier = {
+								modifier = OPINION_Denied_title_succession_again_primary_heir
+								target = scope:puppet_or_actor
+							}
+						}
+						remove_opinion = {
+							modifier = OPINION_Denied_title_succession_again_primary_heir
+							target = scope:puppet_or_actor
+						}
+					}
+					else_if = {
+						limit = {
+							has_opinion_modifier = {
+								modifier = OPINION_Denied_title_succession_primary_heir
+								target = scope:puppet_or_actor
+							}
+						}
+						remove_opinion = {
+							modifier = OPINION_Denied_title_succession_primary_heir
+							target = scope:puppet_or_actor
+						}
+					}
+					# 通知封臣继承人
+					this = { save_scope_as = scope_restore_title_succession_vassal }
+					trigger_event = {
+						id = EVENT_Deny_title_succession.002
+						delayed = yes
+					}
+				}
+				# 其他继承人
+				else = {
+					if = {
+						limit = {
+							has_opinion_modifier = {
+								modifier = OPINION_Denied_title_succession_again_heir
+								target = scope:puppet_or_actor
+							}
+						}
+						remove_opinion = {
+							modifier = OPINION_Denied_title_succession_again_heir
+							target = scope:puppet_or_actor
+						}
+					}
+					else_if = {
+						limit = {
+							has_opinion_modifier = {
+								modifier = OPINION_Denied_title_succession_heir
+								target = scope:puppet_or_actor
+							}
+						}
+						remove_opinion = {
+							modifier = OPINION_Denied_title_succession_heir
+							target = scope:puppet_or_actor
+						}
+					}
+				}
+			}
+		}
+		# 冷却时间结束
+		if = {
+			limit = {
+				scope:puppet_or_actor = { has_character_flag = flag_friendly_actions_disabled_delay }
+			}
+			scope:puppet_or_actor = { remove_character_flag = flag_friendly_actions_disabled_delay }
+		}
+	}
+	# 接收者自动同意
+	auto_accept = yes
+	# AI接收者是否瞬间回复
+	ai_instant_response = yes
+	ai_maybe = no
+
+	# AI考虑目标
+	ai_targets = {
+		ai_recipients = vassals # 类型：封臣
+	}
+	# AI考虑频率（月）
+	ai_frequency = 12
+	# AI考虑因素（最高100）
+	ai_will_do = {
+		base = 0
+
+		# 如果和对方有亲近关系，则非常愿意（+200）
+		modifier = {
+			scope:puppet_or_actor = {
+				OR = {
+					has_relation_friend = scope:recipient
+					has_relation_best_friend = scope:recipient
+					has_relation_lover = scope:recipient
+					has_relation_soulmate = scope:recipient
+					is_parent_of = scope:recipient
+					is_grandparent_of = scope:recipient
+					is_great_grandparent_of = scope:recipient
+				}
+			}
+			add = 200
+		}
+		# 如果是再次恢复继承，感到尴尬，避免进行（-75）
+		modifier = {
+			scope:target = { has_variable = BOOL_Title_restored_succession_once }
+			add = -75
+		}
+	}	
+}
+
+### 互动：要求封臣转换成封建行政制 ### ————————————————————————————————————————————————————————————————————————————————————————————————————————————————
+INTERACTION_Demand_feudal_admin_government = {
+	name = INTERACTION_Demand_feudal_admin_government.NAME
+	desc = INTERACTION_Demand_feudal_admin_government.DESC
+	icon = demand_admin_interaction
+	should_use_extra_icon = { scope:puppet_or_actor = { has_usable_hook = scope:recipient } }
+	extra_icon = "gfx/interface/icons/character_interactions/hook_icon.dds"
+
+	category = interaction_category_vassal
+	common_interaction = no
+	interface_priority = 0
+	
+	can_send_despite_rejection = yes
+	cooldown_against_recipient = { years = 10 }
+	popup_on_receive = yes
+
+	# 是否可用：
+	is_available = {
+		trigger_if = { limit = { is_ai = yes } 
+		government_has_flag = FLAG_Government_is_Feudal_admin
+		is_adult = yes
+	 }
+		OR = {
+			government_has_flag = government_is_feudal
+			government_has_flag = FLAG_Government_is_Feudal
+			government_has_flag = FLAG_Government_is_Feudal_admin
+		}
+		OR = {
+			has_realm_law_flag = FLAG_LAW_Feudal_Vassal_succession_rights_policy_GOVERNOR_APPOINTMENT
+			any_vassal = {
+				OR = {
+					government_has_mechanic = administrative
+					subject_contract_has_flag = FLAG_Succession_rights_GOVERNOR_APPOINTMENT
+				}
+			}
+		}
+	}
+	# 是否显示：
+	is_shown = {
+		scope:recipient = {
+			liege ?= scope:puppet_or_actor
+			is_ai = yes
+			is_landed = yes
+			is_ruler = yes
+			highest_held_title_tier >= tier_county
+			government_has_mechanic = administrative
+			NOT = { government_has_flag = FLAG_Government_is_Feudal_admin }
+		}
+	}
+	# 是否有效：
+	is_valid_showing_failures_only = {
+		scope:actor = { has_ep3_dlc_trigger = yes }
+		scope:recipient = { culture = { has_innovation = innovation_eu5_generic_bureaucracy_4_advance } }
+		scope:recipient = {
+			NOT = { has_strong_hook = scope:puppet_or_actor }
+			is_at_war = no
+			trigger_if = {
+				limit = {
+					is_landed = no
+					exists = domicile
+				}
+				domicile.domicile_location.county.holder = { government_has_mechanic = administrative }
+			}
+			trigger_if = {
+				limit = { exists = confederation }
+				NOT = { scope:puppet_or_actor.confederation ?= confederation }
+			}
+			liege = scope:puppet_or_actor
+		}
+		scope:puppet_or_actor = { is_at_war = no }
+		custom_tooltip = {
+			text = TT_Cannot_take_overt_hostile_actions_against_diarch
+			NOT = { scope:recipient ?= scope:puppet_or_actor.diarch }
+		}
+		custom_tooltip = {
+			text = TT_Tribal_cannot_become_admin
+			NOT = {
+				scope:recipient = { government_has_flag = government_is_tribal }
+			}
+		}
+		custom_tooltip = {
+			text = TT_Head_of_faith_unable_to_change_government
+			NOT = {
+				scope:recipient = { faith.religious_head ?= this }
+			}
+		}
+	}
+
+	# 额外选项是否单选：
+	send_options_exclusive = no
+	
+	# 额外选项：世袭（禁用，但是留着代码以防万一）
+	# send_option = {
+	# 	localization = SEND_OPTION_Demand_feudal_admin_government_Condition_HEREDITARY
+
+	# 	is_valid = {
+	# 		scope:recipient = { is_landed = yes }
+	# 		custom_tooltip = {
+	# 			text = TT_House_needs_more_than_2_members
+	# 			scope:recipient.house ?= {
+	# 				any_house_member = { count > 1 }
+	# 			}
+	# 		}
+	# 		custom_tooltip = {
+	# 			text = TT_Title_already_has_hereditary_house
+	# 			NOT = { exists = scope:recipient.primary_title.var:petition_house_rights }
+	# 		}
+	# 	}
+
+	# 	flag = hereditary
+	# }
+	# 额外选项：花费影响力
+	send_option = {
+		localization = SEND_OPTION_Demand_feudal_admin_government_Condition_INFLUENCE
+		is_shown = {
+			scope:puppet_or_actor = { government_has_mechanic = administrative }
+		}
+		is_valid = {
+			scope:puppet_or_actor.influence >= massive_influence_value
+		}
+
+		flag = influence
+	}
+	# 额外选项：使用牵制
+	send_option = {
+		localization = SEND_OPTION_Demand_feudal_admin_government_Condition_HOOK
+		is_valid = {
+			scope:puppet_or_actor = { has_usable_hook = scope:recipient }
+		}
+		
+		flag = hook
+	}
+
+	# 发送时效果：
+	on_send = {
+		scope:recipient = {
+			primary_title = { save_scope_as = target_primary_title }
+			trigger_event = {
+				id = EVENT_Feudal_governments.3
+				days = 5
+			}
+		}
+	}
+	# 接受时效果：
+	on_accept = {
+		show_as_tooltip = {
+			scope:recipient = {
+				EFFECT_Demand_feudal_admin_government = yes
+			}
+		}
+		if = {
+			limit = {
+				scope:recipient = { is_ai = yes }
+			}
+			scope:recipient = {
+				set_variable = {
+					name = demand_admin_accepted_ai_block
+					value = scope:puppet_or_actor
+					years = 10
+				}
+			}
+		}
+	}
+
+	ai_maybe = yes
+	ai_min_reply_days = 4
+	ai_max_reply_days = 9
+	ai_accept_negotiation = yes
+	# AI考虑条件：
+
+	# AI考虑目标：
+	ai_targets = {
+		ai_recipients = vassals
+	}
+	ai_target_quick_trigger = {
+		adult = yes
+	}
+	# AI考虑频率：
+	ai_frequency_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 12
+		kingdom = 12
+		empire = 12
+		hegemony = 12
+	}
+	# AI发送考虑因素（最高100）：
+	ai_will_do = {
+		base = 100
+		modifier = {
+			factor = 0
+			scope:recipient = { highest_held_title_tier >= tier_county }
+			gold >= 300
+		}
+		modifier = {
+			factor = 0
+			scope:recipient = { highest_held_title_tier >= tier_duchy }
+			gold >= 600
+		}
+		modifier = {
+			factor = 0
+			scope:recipient = { highest_held_title_tier >= tier_kingdom }
+			gold >= 2000
+		}
+	}
+	# AI是否自动接受？
+	auto_accept = {
+		custom_description = {
+			text = "spending_hook"
+			subject = scope:puppet_or_actor
+			object = scope:recipient
+			scope:hook = yes
+		}
+	}
+	# AI接受考虑因素（最高100）：
+	ai_accept = {
+		base = 0
+		japan_demand_admin_acceptance_modifier = yes
+		demand_admin_acceptance_modifier = yes
+	}
+}
+
+### 隐藏互动：改革封臣契约 ### ————————————————————————————————————————————————————————————————————————————————————————————————————————————————
+INTERACTION_Reform_subject_contracts = {
+	name = INTERACTION_Reform_subject_contracts.NAME
+	desc = INTERACTION_Reform_subject_contracts.DESC
+	icon = demand_admin_interaction
+	should_use_extra_icon = { scope:puppet_or_actor = { has_usable_hook = scope:recipient } }
+	extra_icon = "gfx/interface/icons/character_interactions/hook_icon.dds"
+
+	category = interaction_category_vassal
+	common_interaction = no
+	interface_priority = 0
+	hidden = yes
+	
+	can_send_despite_rejection = yes
+
+	# 是否可用：
+	is_available = {
+		trigger_if = { limit = { is_ai = yes } 
+		OR = {
+			government_has_flag = government_is_feudal
+			government_has_flag = FLAG_Government_is_Feudal
+			government_has_flag = FLAG_Government_is_Feudal_admin
+		}
+		is_adult = yes
+	 }
+		is_ai = yes
+		OR = {
+			government_has_flag = government_is_feudal
+			government_has_flag = FLAG_Government_is_Feudal
+			government_has_flag = FLAG_Government_is_Feudal_admin
+		}
+		highest_held_title_tier >= tier_duchy
+	}
+	# 是否显示：
+	is_shown = {
+		scope:recipient = {
+			is_ai = yes
+			THIS != top_liege
+			liege = scope:puppet_or_actor
+			is_landed = yes
+			OR = {
+				government_has_flag = government_is_feudal
+				government_has_flag = FLAG_Government_is_Feudal
+				government_has_flag = FLAG_Government_is_Feudal_admin
+			}
+		}
+	}
+	# 是否有效：
+	is_valid = {
+		scope:puppet_or_actor = {
+			OR = {
+				tyranny < 10
+				has_hook = scope:recipient
+			}
+		}
+		scope:recipient = {
+			# 目标封臣的封建权力可以被进一步推进
+			TRIGGER_Can_change_hereditary_power_level = { CHANGE_LEVEL_BY = 1 }
+			# 没有CD
+			NOT = { has_variable = liege_recently_adjusted_vassal_contract }
+		}
+	}
+	# 是否自动接受：
+	auto_accept = {
+		always = yes
+	}
+
+	# 接受时效果：
+	on_accept = {
+		scope:recipient = {
+			EFFECT_Change_hereditary_power_level = { CHANGE_LEVEL_BY = 1 }
+			# 加上更改封臣契约的CD
+			set_variable = {
+				name = liege_recently_adjusted_vassal_contract
+				value = scope:actor
+				years = 10
+			}
+		}
+		scope:puppet_or_actor = {
+			# 用掉牵制
+			if = {
+				limit = { has_hook = scope:recipient }
+				use_hook = scope:recipient
+			}
+			# 不然就加暴政
+			else = {
+				add_tyranny = 20
+			}
+		}
+	}
+
+	ai_maybe = no	
+	# AI考虑条件：
+
+	# AI考虑目标：
+	ai_targets = {
+		ai_recipients = vassals
+	}
+	# AI考虑频率：
+	ai_frequency_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 48
+		kingdom = 36
+		empire = 36
+		hegemony = 36
+	}
+	# AI发送考虑因素（最高100）：
+	ai_will_do = {
+		base = 0
+		# 打仗时不考虑
+		modifier = {
+			add = -1000
+			scope:puppet_or_actor = { is_at_war = yes }
+		}
+		# 管理不善时不考虑
+		modifier = {
+			add = -1000
+			scope:puppet_or_actor = {
+				OR = {
+					tyranny >= 20
+					gold <= 200
+				}
+			}
+		}
+		# 有牵制的话非常愿意用在改革上
+		modifier = {
+			add = 1000
+			scope:puppet_or_actor = { has_hook = scope:recipient }
+		}
+		modifier = {
+			add = 25
+			scope:puppet_or_actor = {
+				tyranny < 10
+				NOT = { tyranny <= 0 }
+			}
+		}
+		modifier = {
+			add = 50
+			scope:puppet_or_actor = { tyranny <= 0 }
+		}
+		# 有官僚传统的文化
+		modifier = {
+			add = 25
+			scope:puppet_or_actor = {
+				culture = {
+					OR = {
+						has_cultural_pillar = ethos_bureaucratic
+						has_cultural_pillar = heritage_byzantine
+						has_cultural_pillar = heritage_chinese
+					}
+				}
+			}
+		}
+	}
+}

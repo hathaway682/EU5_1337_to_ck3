@@ -1,0 +1,536 @@
+﻿INTERACTION_Liege_dismiss_supervisor = {
+	category = interaction_category_diarch
+	common_interaction = yes
+	interface_priority = 60
+	icon = icon_dismiss_entrenched_regency
+	name = INTERACTION_Liege_dismiss_supervisor.NAME
+	desc = INTERACTION_Liege_dismiss_supervisor.DESC
+	notification_text = INTERACTION_Liege_dismiss_supervisor.NOTIFICATION
+
+	can_send_despite_rejection = yes
+	popup_on_receive = yes
+	pause_on_receive = yes
+
+	interface_priority = 60
+
+	is_shown = {
+		scope:actor != scope:recipient
+		scope:actor = {
+			diarch ?= scope:recipient
+			has_diarchy_type = DIARCHY_Feudal_subject_supervisor
+		}
+	}
+
+	cooldown = { years = 1 }
+
+	is_valid_showing_failures_only = {
+		scope:actor = { can_leave_diarchy_trigger = yes }
+		trigger_if = {
+			limit = { scope:recipient = { NOT = { is_imprisoned_by = scope:actor } } } # 如果监察官被领主监禁了那就随时可以解除职务
+			trigger_if = {
+				limit = {
+					scope:actor = { is_ai = no }
+				}
+				custom_tooltip = {
+					text = interactions_general.tt.must_select_one_option
+					scope:SEND_OPTION_Diarchy_ending_Imprison = yes
+				}
+			}
+		}
+	}
+
+	can_send = {
+		scope:actor = {
+			custom_description = {
+				text = "character_interactions_hostile_actions_disabled_delay"
+				NOT = { has_character_flag = flag_hostile_actions_disabled_delay }
+			}
+		}
+	}
+
+	send_options_exclusive = yes
+	## 监禁
+	send_option = {
+		flag = SEND_OPTION_Diarchy_ending_Imprison
+		current_description = TT_Diarchy_ending_Imprison
+	}
+
+	on_send = {
+		scope:actor = {
+			add_character_flag = {
+				flag = flag_hostile_actions_disabled_delay
+				days = 10
+			}
+			add_character_flag = trying_to_dismiss_regent
+		}
+	}
+
+	on_accept = {
+		scope:actor = {
+			# 解职监察官
+			end_diarchy = yes
+			# 囚禁监察官
+			if = {
+				limit = {
+					scope:SEND_OPTION_Diarchy_ending_Imprison = yes
+					NOT = { scope:recipient = { is_imprisoned_by = scope:actor } }
+				}
+				imprison = {
+					target = scope:recipient
+					type = house_arrest
+				}
+			}
+			custom_tooltip = TT_Liege_may_know_and_react
+			# 标记为主动解职了监察官
+			add_character_flag = FLAG_Actively_dismissed_supervisor
+			# 临时直接给囚禁理由，之后有空再加事件链
+			liege ?= {
+				add_opinion = {
+					target = scope:actor
+					modifier = OPINION_Unauthorized_subject_supervisor_dismissal
+				}
+			}
+		}
+	}
+
+	on_decline = {
+		scope:recipient = {
+			custom_tooltip = {
+				text = TT_Supervisor_escaped
+			}
+			add_opinion = {
+				target = scope:actor
+				modifier = attempted_imprisonment_opinion
+			}
+		}
+		
+		scope:actor = {
+			if = {
+				limit = { THIS != top_liege }
+				liege = {
+					add_opinion = {
+						target = scope:actor
+						modifier = OPINION_Unauthorized_subject_supervisor_dismissal
+					}
+				}
+			}
+		}
+		
+		# Clean-up that pesky flag.
+		if = {
+			limit = {
+				scope:actor = { has_character_flag = flag_hostile_actions_disabled_delay }
+			}
+			scope:actor = { remove_character_flag = flag_hostile_actions_disabled_delay }
+		}
+		# And add a _new_ pesky flag to stop 'em doubling up whilst also telling them to try to take this interaction again AQAP.
+		## This is to stop the AI from failing to tackle this efficiently.
+		scope:actor = {
+			if = {
+				limit = { is_ai = yes }
+				add_character_flag = trying_to_dismiss_regent
+				trigger_event = {
+					id = diarchy.0111
+					days = 366
+				}
+			}
+		}
+	}
+
+	auto_accept = {
+		trigger_if = {
+			limit = {
+				NOT = { scope:diarchy_ending_gift_unnecessary = yes }
+			}
+			scope:recipient = { is_imprisoned_by = scope:actor }
+		}
+		trigger_else = {
+			custom_tooltip = liege_dismiss_entrenched_regency_interaction.tt.force_ending
+		}
+	}
+
+	ai_maybe = yes
+	ai_min_reply_days = 4
+	ai_max_reply_days = 9
+	
+	ai_accept = {
+		base = 25
+		# 
+		modifier = {
+			add = {
+				value = scope:actor.diarchy_swing
+				multiply = -1
+			}
+			desc = MODIFIER_Diarchy_swing
+		}
+		# 以下接受度修正都是从逮捕互动那里复制过来的
+		modifier = {
+			add = {
+				value = scope:actor.intrigue
+				multiply = 1
+			}
+			desc = IMPRISON_INTRIGUE_ACTOR
+		}
+		modifier = {
+			add = {
+				value = scope:recipient.intrigue
+				multiply = -2
+			}
+			desc = IMPRISON_INTRIGUE_RECIPIENT
+		}
+
+		modifier = {
+			add = 30
+			scope:hook ?= yes
+			desc = SCHEME_HOOK_USED
+		}
+		opinion_modifier = { # Opinion Factor
+			who = scope:recipient
+			opinion_target = scope:actor
+			multiplier = 0.5
+			desc = AI_OPINION_REASON
+		}
+		ai_value_modifier = {
+			who = scope:recipient
+			ai_boldness = {
+				if = {
+					limit = {
+						scope:recipient = { NOT = { ai_boldness = 0 } }
+					}
+					value = -0.5
+				}
+			}
+			ai_honor = {
+				if = {
+					limit = {
+						scope:recipient = { #If AI is honorable and the law compels to obey the liege, AI will be more likely to obey.
+							ai_honor > 0
+						}
+						scope:actor = {
+							has_imprisonment_reason = scope:recipient
+							has_realm_law_flag = vassal_refusal_is_treason
+						}
+					}
+					value = 0.75
+				}
+			}
+		}
+		modifier = {
+			add = 20
+			scope:actor = {
+				any_vassal_or_below = { this = scope:recipient }
+				has_realm_law_flag = vassal_refusal_is_treason
+			}
+			desc = AI_REFUSAL_IS_TREASON
+		}
+		modifier = {
+			add = 50
+			scope:actor = {
+				has_perk = prison_feudal_complex_perk
+			}
+			desc = AI_PRISON_FEUDAL_COMPLEX_PERK
+		}
+		modifier = { #I am a King!
+			desc = offer_vassalization_interaction_aibehavior_hightier_tt
+			scope:recipient = { highest_held_title_tier = tier_kingdom }
+			add = -40
+		}
+		modifier = { # Your young children can't really stop you
+			desc = AI_REFUSAL_YOUNG_CHILD
+			scope:recipient = {
+				is_child_of = scope:actor
+				is_courtier_of = scope:actor
+				is_adult = no
+			}
+			add = 200
+		}
+		modifier = { #They're a claimant against you
+			desc = AI_CLAIMANT_PENALTY
+			scope:actor = {
+				OR = {
+					any_targeting_faction = {
+						faction_type = claimant_faction
+						faction_is_at_war = yes
+						special_character ?= scope:recipient
+					}
+					AND = {
+						exists = var:claimant_faction_sent_demand
+						var:claimant_faction_sent_demand = scope:recipient
+					}
+				}
+			}
+			add = -70
+		}
+		modifier = { #Rank difference.
+			desc = AI_REFUSAL_RANK_DIFFERENCE
+			scope:recipient = {
+				is_ruler = yes
+				is_landed = yes
+				highest_held_title_tier < tier_kingdom
+			}
+			add = {
+				value = -15
+				if = {
+					limit = {
+						scope:actor = {
+							tier_difference = {
+								target = scope:recipient
+								value >= 2
+							}
+						}
+					}
+					add = 5
+				}
+				if = {
+					limit = {
+						scope:actor = {
+							tier_difference = {
+								target = scope:recipient
+								value >= 3
+							}
+						}
+					}
+					add = 5
+				}
+				if = { #King asking Baron, modifier becomes positive.
+					limit = {
+						scope:actor = {
+							tier_difference = {
+								target = scope:recipient
+								value >= 4
+							}
+						}
+					}
+					add = 10
+				}
+			}
+		}
+		modifier = {
+			add = intimidated_halved_reason_value
+			scope:recipient = {
+				target_is_liege_or_above = scope:actor
+				has_dread_level_towards = {
+					target = scope:actor
+					level = 1
+				}
+			}
+			desc = INTIMIDATED_REASON
+		}
+		modifier = {
+			add = cowed_halved_reason_value
+			scope:recipient = {
+				target_is_liege_or_above = scope:actor
+				has_dread_level_towards = {
+					target = scope:actor
+					level = 2
+				}
+			}
+			desc = COWED_REASON
+		}
+
+		modifier = {
+			add = intimidated_external_reason_value
+			scope:recipient = {
+				NOT = { target_is_liege_or_above = scope:actor }
+				has_dread_level_towards = {
+					target = scope:actor
+					level = 1
+				}
+			}
+			desc = INTIMIDATED_REASON
+		}
+		modifier = {
+			add = cowed_external_reason_value
+			scope:recipient = {
+				NOT = { target_is_liege_or_above = scope:actor }
+				has_dread_level_towards = {
+					target = scope:actor
+					level = 2
+				}
+			}
+			desc = COWED_REASON
+		}
+		modifier = { #Comparative military strength.
+			desc = offer_vassalization_interaction_aibehavior_power_tt
+			trigger = {
+				scope:actor = { is_ruler = yes }
+				scope:recipient = { is_ruler = yes }
+			}
+			add = {
+				value = 1
+				subtract = {
+					value = scope:recipient.current_military_strength
+					divide = { value = scope:actor.current_military_strength min = 1 }
+				}
+				multiply = 100
+				min = -1000
+				# This max needs to match the loc in offer_vassalization_interaction_aibehavior_power_tt
+				max = 20
+			}
+		}
+		modifier = { #Rivalry modifier.
+			desc = offer_vassalization_interaction_aibehavior_rival_tt
+			trigger = {
+				scope:recipient = {
+					has_relation_rival = scope:actor
+					NOT = { has_relation_nemesis = scope:actor }
+				}
+			}
+			add = -50
+		}
+		modifier = { #Nemesis modifier.
+			desc = offer_vassalization_interaction_aibehavior_nemesis_tt
+			trigger = {
+				scope:recipient = {
+					has_relation_nemesis = scope:actor
+				}
+			}
+			add = -100
+		}
+		modifier = {
+			add = 10
+			scope:actor = {
+				has_royal_court = yes
+				has_dlc_feature = royal_court
+				is_liege_or_above_of = scope:recipient
+				court_grandeur_current_level >= 7
+				court_grandeur_current_level < 9
+			}
+			desc = GRANDEUR_REASON
+		}
+		modifier = {
+			add = 20
+			scope:actor = {
+				has_royal_court = yes
+				has_dlc_feature = royal_court
+				is_liege_or_above_of = scope:recipient
+				court_grandeur_current_level >= 9
+			}
+			desc = GRANDEUR_REASON
+		}
+		modifier = { # Legalistic tradition
+			desc = tradition_legalistic_name
+			scope:actor = {
+				has_imprisonment_reason = scope:recipient
+				culture = { has_cultural_parameter = vassals_more_likely_accept_punishments }
+			}
+			add = legalistic_vassal_punishment_acceptance
+		}
+		modifier = { # AI Mongols, tyranny wars just delay the inevitable fun!
+			scope:actor = {
+				is_ai = yes
+				OR = {
+					has_trait = greatest_of_khans
+					has_character_modifier = the_great_khan_modifier
+				}
+			}
+			scope:recipient = {
+				is_ai = yes
+			}
+			add = 500
+		}
+		# Thug accolade increases imprison chance because they scary
+		modifier = {
+			scope:actor = {
+				any_active_accolade = {
+					accolade_parameter = accolade_imprisonment_chance
+				}
+			}
+			desc = THUG_REASON
+			add = accolade_imprisonment_chance_value
+		}
+		modifier = {
+			scope:actor = {
+				any_active_accolade = {
+					accolade_parameter = accolade_imprisonment_chance_high
+				}
+			}
+			desc = THUG_REASON_HIGH
+			add = accolade_imprisonment_chance_value_high
+		}
+		evaluate_action_decreasing_house_unity = {
+			VALUE = 100
+		}
+		modifier = {
+			add = -25
+			scope:recipient = {
+				culture = { has_cultural_parameter = vassals_more_likely_to_refuse_demands }
+			}
+			desc = VASSALS_REFUSAL_indomitable_azatani
+		}
+		modifier = {
+			add = 10
+			scope:recipient = { has_character_modifier = ach_intent_imprisonment_modifier }
+			desc = ach_host_intent_imprison_reason
+		}
+	}
+
+	# AI
+	ai_targets = { ai_recipients = diarch }
+	ai_frequency_by_tier = {
+		barony = 0
+		county = 48
+		duchy = 24
+		kingdom = 12
+		empire = 12
+		hegemony = 12
+	}
+	ai_potential = {
+		# Are we in a diarchy at all?
+		has_active_diarchy = yes
+		# Can we leave it?
+		can_leave_diarchy_trigger = yes
+		# Are we locked into a speed-leave cycle?
+		NOT = { has_character_flag = trying_to_dismiss_regent }
+	}
+
+	ai_will_do = {
+		# You never _don't_ want to do this.
+		base = 1000
+
+		# Flag management.
+		## Auto-dismiss.
+		modifier = {
+			add = 10
+			scope:diarchy_ending_gift_unnecessary ?= yes
+		}
+		## Stiff 'em.
+		### If we hate the diarch, try to stiff them till we can dismiss 'em.
+		modifier = {
+			scope:diarchy_ending_gift_stiffed ?= yes
+			add = 9
+			diarch_liege_wants_to_stiff_regent_trigger = yes
+		}
+		### Otherwise, try to down prio this. It'll just make things harder.
+		modifier = {
+			scope:diarchy_ending_gift_stiffed ?= yes
+			add = 1
+			diarch_liege_wants_to_stiff_regent_trigger = no
+		}
+		## Hook.
+		modifier = {
+			add = 4
+			scope:diarchy_ending_gift_hook ?= yes
+		}
+		## Dynasty Prestige.
+		modifier = {
+			add = 5
+			scope:diarchy_ending_gift_dynasty_prestige ?= yes
+		}
+		## Piety.
+		modifier = {
+			add = 2
+			scope:diarchy_ending_gift_piety ?= yes
+		}
+		## Cash.
+		modifier = {
+			add = 3
+			scope:diarchy_ending_gift_cash ?= yes
+		}
+		## Herd.
+		modifier = {
+			add = 5
+			scope:diarchy_ending_gift_herd ?= yes
+		}
+	}
+}

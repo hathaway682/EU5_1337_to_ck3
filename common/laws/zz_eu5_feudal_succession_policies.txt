@@ -1,0 +1,808 @@
+﻿LAW_Feudal_Vassal_succession_rights_policy_HEREDITARY = {
+	law_group_type = LAWGROUP_Feudal_Vassal_succession_rights_policy
+	index = 0
+
+	flag = FLAG_LAW_Feudal_Vassal_succession_rights_policy_HEREDITARY
+	flag = FLAG_LAW_Feudal_Vassal_succession_rights_policy
+
+	should_start_with = {
+		OR = {
+			government_has_flag = government_is_feudal
+			government_has_flag = FLAG_Government_is_Feudal
+			government_has_flag = FLAG_Government_is_Feudal_admin
+		}
+		highest_held_title_tier >= tier_duchy
+		NOR = {
+			TRIGGER_Most_vassals_have_Forced_partition_or_above = yes
+			TRIGGER_Most_vassals_have_Grant_recognition_or_above = yes
+			TRIGGER_Most_vassals_have_Court_supervision_or_above = yes
+			TRIGGER_Most_vassals_are_Governor_or_admin = yes
+		}
+	}
+
+	requires_approve = {
+		always = yes
+	}
+	can_have = {
+		OR = {
+			government_has_flag = government_is_feudal
+			government_has_flag = FLAG_Government_is_Feudal
+			government_has_flag = FLAG_Government_is_Feudal_admin
+		}
+		highest_held_title_tier >= tier_duchy
+	}
+	can_keep = {
+		OR = {
+			government_has_flag = government_is_feudal
+			government_has_flag = FLAG_Government_is_Feudal
+			government_has_flag = FLAG_Government_is_Feudal_admin
+		}
+		highest_held_title_tier >= tier_duchy
+		# 总督只能封总督
+		trigger_if = {
+			limit = { top_liege != this }
+			custom_tooltip = {
+				text = TT_Governors_can_only_vassalize_governors
+				NOT = { subject_contract_has_flag = FLAG_Succession_rights_GOVERNOR_APPOINTMENT }
+			}
+		}
+	}
+	can_pass = {
+		# trigger_if = {
+		# 	limit = { NOT = { subject_contract_has_flag = FLAG_Succession_rights_GOVERNOR_APPOINTMENT } }
+		# 	custom_description = {
+		# 		text = "no_powerful_vassal_with_negative_opinion"
+		# 		NOT = {
+		# 			any_vassal = {
+		# 				is_powerful_vassal = yes
+		# 				opposes_succession_law_change_trigger = yes
+		# 			}
+		# 		}
+		# 	}
+		# }
+	}
+
+	pass_cost = {
+		prestige = change_succession_law_prestige_cost
+	}
+	revoke_cost = {
+		prestige = change_succession_law_prestige_cost
+	}
+
+	ai_will_do = {
+		value = 0
+	}
+}
+
+LAW_Feudal_Vassal_succession_rights_policy_FORCED_PARTITION = {
+	law_group_type = LAWGROUP_Feudal_Vassal_succession_rights_policy
+	index = 1
+
+	flag = FLAG_LAW_Feudal_Vassal_succession_rights_policy_FORCED_PARTITION
+	flag = FLAG_LAW_Feudal_Vassal_succession_rights_policy
+
+	should_start_with = {
+		culture = { has_innovation = innovation_eu5_government_size_discovery }
+		TRIGGER_Most_vassals_have_Forced_partition_or_above = yes
+		NOR = {
+			TRIGGER_Most_vassals_have_Grant_recognition_or_above = yes
+			TRIGGER_Most_vassals_have_Court_supervision_or_above = yes
+			TRIGGER_Most_vassals_are_Governor_or_admin = yes
+		}
+	}
+
+	requires_approve = {
+		always = yes
+	}
+	can_have = {
+		OR = {
+			government_has_flag = government_is_feudal
+			government_has_flag = FLAG_Government_is_Feudal
+			government_has_flag = FLAG_Government_is_Feudal_admin
+		}
+		highest_held_title_tier >= tier_duchy
+	}
+	can_keep = {
+		OR = {
+			government_has_flag = government_is_feudal
+			government_has_flag = FLAG_Government_is_Feudal
+			government_has_flag = FLAG_Government_is_Feudal_admin
+		}
+		highest_held_title_tier >= tier_duchy
+		# 总督只能封总督
+		trigger_if = {
+			limit = { top_liege != this }
+			custom_tooltip = {
+				text = TT_Governors_can_only_vassalize_governors
+				NOT = { subject_contract_has_flag = FLAG_Succession_rights_GOVERNOR_APPOINTMENT }
+			}
+		}
+	}
+	can_pass = {
+		culture = { has_innovation = innovation_eu5_government_size_discovery }
+		trigger_if = {
+			limit = { NOT = { subject_contract_has_flag = FLAG_Succession_rights_GOVERNOR_APPOINTMENT } }
+			trigger_if = {
+				limit = { NOT = { subject_contract_has_flag = FLAG_Succession_rights_FORCED_PARTITION } }
+				trigger_if = {
+					limit = {
+						OR = {
+							NOT = { has_variable = NUM_Successful_forced_title_return_count }
+							var:NUM_Successful_forced_title_return_count < 10
+						}
+					}
+					save_temporary_scope_as = trigger_target
+					custom_tooltip = {
+						text = TT_Forced_partition_pass_requirement
+						TRIGGER_Most_vassals_have_Forced_partition_or_above = yes
+					}
+				}
+			}
+			# # 强力封臣好感度为正
+			# trigger_if = {
+			# 	limit = { is_ai = no }
+			# 	custom_description = {
+			# 		text = "no_powerful_vassal_with_negative_opinion"
+			# 		NOT = {
+			# 			any_vassal = {
+			# 				is_powerful_vassal = yes
+			# 				opposes_succession_law_change_trigger = yes
+			# 			}
+			# 		}
+			# 	}
+			# }
+		}
+	}
+
+	pass_cost = {
+		prestige = change_succession_law_prestige_cost
+	}
+	revoke_cost = {
+		prestige = change_succession_law_prestige_cost
+	}
+
+	ai_will_do = {
+		value = 10
+		if = {
+			limit = {
+				OR = {
+					has_realm_law_flag = FLAG_LAW_Feudal_Vassal_succession_rights_policy_COURT_SUPERVISION
+					has_realm_law_flag = FLAG_LAW_Feudal_Vassal_succession_rights_policy_GOVERNOR_APPOINTMENT
+					has_realm_law_flag = FLAG_LAW_Feudal_Vassal_succession_rights_policy_GRANT_RECOGNITION
+				}
+			}
+			add = -100
+		}
+	}
+}
+
+LAW_Feudal_Vassal_succession_rights_policy_GRANT_RECOGNITION = {
+	law_group_type = LAWGROUP_Feudal_Vassal_succession_rights_policy
+	index = 2
+
+	flag = FLAG_LAW_Feudal_Vassal_succession_rights_policy_GRANT_RECOGNITION
+	flag = FLAG_LAW_Feudal_Vassal_succession_rights_policy
+
+	should_start_with = {
+		culture = { has_innovation = innovation_eu5_government_size_discovery }
+		TRIGGER_Most_vassals_have_Grant_recognition_or_above = yes
+		NOR = {
+			TRIGGER_Most_vassals_have_Court_supervision_or_above = yes
+			TRIGGER_Most_vassals_are_Governor_or_admin = yes
+		}
+	}
+
+	requires_approve = {
+		always = yes
+	}
+	can_have = {
+		OR = {
+			government_has_flag = government_is_feudal
+			government_has_flag = FLAG_Government_is_Feudal
+			government_has_flag = FLAG_Government_is_Feudal_admin
+		}
+		highest_held_title_tier >= tier_duchy
+	}
+	can_keep = {
+		OR = {
+			government_has_flag = government_is_feudal
+			government_has_flag = FLAG_Government_is_Feudal
+			government_has_flag = FLAG_Government_is_Feudal_admin
+		}
+		highest_held_title_tier >= tier_duchy
+		NOR = {
+			has_realm_law = crown_authority_N1
+			has_realm_law = crown_authority_N2
+		}
+		# 总督只能封总督
+		trigger_if = {
+			limit = { top_liege != this }
+			custom_tooltip = {
+				text = TT_Governors_can_only_vassalize_governors
+				NOT = { subject_contract_has_flag = FLAG_Succession_rights_GOVERNOR_APPOINTMENT }
+			}
+		}
+	}
+	can_pass = {
+		culture = { has_innovation = innovation_eu5_government_size_discovery }
+		trigger_if = {
+			limit = { NOT = { subject_contract_has_flag = FLAG_Succession_rights_GOVERNOR_APPOINTMENT } }
+			trigger_if = {
+				limit = { NOT = { subject_contract_has_flag = FLAG_Succession_rights_GRANT_RECOGNITION } }
+				trigger_if = {
+					limit = {
+						OR = {
+							NOT = { has_variable = NUM_Successful_forced_title_return_count }
+							var:NUM_Successful_forced_title_return_count < 10
+						}
+					}
+					save_temporary_scope_as = trigger_target
+					custom_tooltip = {
+						text = TT_Grant_recognition_pass_requirement
+						TRIGGER_Most_vassals_have_Grant_recognition_or_above = yes
+					}
+				}
+			}
+		}
+	}
+
+	pass_cost = {
+		prestige = change_succession_law_prestige_cost
+	}
+	revoke_cost = {
+		prestige = change_succession_law_prestige_cost
+	}
+
+	ai_will_do = {
+		value = 15
+		if = {
+			limit = {
+				OR = {
+					has_realm_law_flag = FLAG_LAW_Feudal_Vassal_succession_rights_policy_COURT_SUPERVISION
+					has_realm_law_flag = FLAG_LAW_Feudal_Vassal_succession_rights_policy_GOVERNOR_APPOINTMENT
+				}
+			}
+			add = -100
+		}
+	}
+}
+
+LAW_Feudal_Vassal_succession_rights_policy_COURT_SUPERVISION = {
+	law_group_type = LAWGROUP_Feudal_Vassal_succession_rights_policy
+	index = 3
+
+	flag = FLAG_LAW_Feudal_Vassal_succession_rights_policy_COURT_SUPERVISION
+	flag = FLAG_LAW_Feudal_Vassal_succession_rights_policy
+
+	should_start_with = {
+		culture = { has_innovation = innovation_eu5_generic_bureaucracy_4_advance }
+		TRIGGER_Most_vassals_have_Court_supervision_or_above = yes
+		NOT = { TRIGGER_Most_vassals_are_Governor_or_admin = yes }
+	}
+
+	requires_approve = {
+		always = yes
+	}
+	can_have = {
+		OR = {
+			government_has_flag = government_is_feudal
+			government_has_flag = FLAG_Government_is_Feudal
+			government_has_flag = FLAG_Government_is_Feudal_admin
+		}
+		highest_held_title_tier >= tier_duchy
+	}
+	can_keep = {
+		OR = {
+			government_has_flag = government_is_feudal
+			government_has_flag = FLAG_Government_is_Feudal
+			government_has_flag = FLAG_Government_is_Feudal_admin
+		}
+		highest_held_title_tier >= tier_duchy
+		NOR = {
+			has_realm_law = crown_authority_N1
+			has_realm_law = crown_authority_N2
+		}
+		# 总督只能封总督
+		trigger_if = {
+			limit = { top_liege != this }
+			custom_tooltip = {
+				text = TT_Governors_can_only_vassalize_governors
+				NOT = { subject_contract_has_flag = FLAG_Succession_rights_GOVERNOR_APPOINTMENT }
+			}
+		}
+	}
+	can_pass = {
+		culture = { has_innovation = innovation_eu5_generic_bureaucracy_4_advance }
+		trigger_if = {
+			limit = { NOT = { subject_contract_has_flag = FLAG_Succession_rights_GOVERNOR_APPOINTMENT } }
+			trigger_if = {
+				limit = { NOT = { subject_contract_has_flag = FLAG_Succession_rights_COURT_SUPERVISION } }
+				TRIGGER_Most_vassals_have_Court_supervision_or_above = yes
+			}
+			# # 强力封臣好感度为正
+			# trigger_if = {
+			# 	limit = { is_ai = no }
+			# 	custom_description = {
+			# 		text = "no_powerful_vassal_with_negative_opinion"
+			# 		NOT = {
+			# 			any_vassal = {
+			# 				is_powerful_vassal = yes
+			# 				opposes_succession_law_change_trigger = yes
+			# 			}
+			# 		}
+			# 	}
+			# }
+		}
+	}
+
+	pass_cost = {
+		prestige = change_succession_law_prestige_cost
+	}
+	revoke_cost = {
+		prestige = change_succession_law_prestige_cost
+	}
+
+	ai_will_do = {
+		value = 20
+		if = {
+			limit = { has_realm_law_flag = FLAG_LAW_Feudal_Vassal_succession_rights_policy_GOVERNOR_APPOINTMENT }
+			add = -100
+		}
+	}
+}
+
+LAW_Feudal_Vassal_succession_rights_policy_GOVERNOR_APPOINTMENT = {
+	law_group_type = LAWGROUP_Feudal_Vassal_succession_rights_policy
+	index = 4
+	
+	flag = FLAG_LAW_Feudal_Vassal_succession_rights_policy_GOVERNOR_APPOINTMENT
+	flag = FLAG_LAW_Feudal_Vassal_succession_rights_policy
+	flag = titles_cannot_leave_realm_on_succession # 此Flag为代码功能
+
+	should_start_with = {
+		culture = { has_innovation = innovation_eu5_generic_bureaucracy_4_advance }
+		TRIGGER_Most_vassals_are_Governor_or_admin = yes
+	}
+
+	requires_approve = {
+		always = yes
+	}
+	can_have = {
+		OR = {
+			government_has_flag = government_is_feudal
+			government_has_flag = FLAG_Government_is_Feudal
+			government_has_flag = FLAG_Government_is_Feudal_admin
+		}
+		highest_held_title_tier >= tier_duchy
+	}
+	can_keep = {
+		OR = {
+			government_has_flag = government_is_feudal
+			government_has_flag = FLAG_Government_is_Feudal
+			government_has_flag = FLAG_Government_is_Feudal_admin
+		}
+		highest_held_title_tier >= tier_duchy
+		NOR = {
+			has_realm_law = crown_authority_N1
+			has_realm_law = crown_authority_N2
+		}
+	}
+	can_pass = {
+		culture = { has_innovation = innovation_eu5_generic_bureaucracy_4_advance }
+		trigger_if = {
+			limit = { NOT = { subject_contract_has_flag = FLAG_Succession_rights_GOVERNOR_APPOINTMENT } }
+			TRIGGER_Most_vassals_are_Governor_or_admin = yes
+		}
+	}
+
+	pass_cost = {
+		prestige = change_succession_law_prestige_cost
+	}
+	revoke_cost = {
+		prestige = change_succession_law_prestige_cost
+	}
+
+	ai_will_do = {
+		value = 25
+	}
+}
+
+LAW_Feudal_Governor_candidate_preference_policy_POWERFUL_GENTRY = {
+	law_group_type = LAWGROUP_Feudal_Governor_candidate_preference_policy
+	index = 0
+
+	flag = FLAG_LAW_Feudal_Governor_candidate_preference_policy_POWERFUL_GENTRY
+	flag = FLAG_LAW_Feudal_Governor_candidate_preference_policy
+
+	should_start_with = {
+		OR = {
+			government_has_flag = government_is_feudal
+			government_has_flag = FLAG_Government_is_Feudal
+			government_has_flag = FLAG_Government_is_Feudal_admin
+		}
+		highest_held_title_tier >= tier_duchy
+		any_vassal = {
+			subject_contract_has_flag = FLAG_Succession_rights_GOVERNOR_APPOINTMENT
+		}
+		NOR = {
+			TRIGGER_Most_vassals_have_Local_talent_or_above = yes
+			TRIGGER_Most_vassals_have_Court_nepotism_or_above = yes
+			TRIGGER_Most_vassals_have_Meritocracy_or_above = yes
+		}
+	}
+
+	requires_approve = {
+		always = no
+	}
+	can_have = {
+		OR = {
+			government_has_flag = government_is_feudal
+			government_has_flag = FLAG_Government_is_Feudal
+			government_has_flag = FLAG_Government_is_Feudal_admin
+		}
+		highest_held_title_tier >= tier_duchy
+		any_vassal = {
+			subject_contract_has_flag = FLAG_Succession_rights_GOVERNOR_APPOINTMENT
+		}
+	}
+	can_keep = {
+		OR = {
+			government_has_flag = government_is_feudal
+			government_has_flag = FLAG_Government_is_Feudal
+			government_has_flag = FLAG_Government_is_Feudal_admin
+		}
+		highest_held_title_tier >= tier_duchy
+
+		# 候选人政策必须要等于或高于自己的候选人契约
+		trigger_if = {
+			limit = { top_liege != this }
+			subject_contract_has_flag = FLAG_Candidate_preference_POWERFUL_GENTRY
+		}
+		trigger_else = {
+			any_vassal = { subject_contract_has_flag = FLAG_Succession_rights_GOVERNOR_APPOINTMENT }
+		}
+	}
+	can_pass = {
+		custom_tooltip = {
+			text = admin_law_cooldown_desc
+			NOT = { has_variable = admin_law_cooldown }
+		}
+	}
+
+	pass_cost = {
+		prestige = change_succession_law_prestige_cost
+	}
+
+	on_pass = {
+		set_variable = { # 设置冷却时间
+			name = admin_law_cooldown
+			years = 5
+		}
+	}
+
+	ai_will_do = {
+		value = 0
+	}
+}
+
+LAW_Feudal_Governor_candidate_preference_policy_LOCAL_TALENT = {
+	law_group_type = LAWGROUP_Feudal_Governor_candidate_preference_policy
+	index = 1
+
+	flag = FLAG_LAW_Feudal_Governor_candidate_preference_policy_LOCAL_TALENT
+	flag = FLAG_LAW_Feudal_Governor_candidate_preference_policy
+
+	should_start_with = {
+		TRIGGER_Most_vassals_have_Local_talent_or_above = yes
+		NOR = {
+			TRIGGER_Most_vassals_have_Court_nepotism_or_above = yes
+			TRIGGER_Most_vassals_have_Meritocracy_or_above = yes
+		}
+	}
+
+	requires_approve = {
+		always = no
+	}
+	can_have = {
+		OR = {
+			government_has_flag = government_is_feudal
+			government_has_flag = FLAG_Government_is_Feudal
+			government_has_flag = FLAG_Government_is_Feudal_admin
+		}
+		highest_held_title_tier >= tier_duchy
+		any_vassal = {
+			subject_contract_has_flag = FLAG_Succession_rights_GOVERNOR_APPOINTMENT
+		}
+	}
+	can_keep = {
+		OR = {
+			government_has_flag = government_is_feudal
+			government_has_flag = FLAG_Government_is_Feudal
+			government_has_flag = FLAG_Government_is_Feudal_admin
+		}
+		highest_held_title_tier >= tier_duchy
+
+		trigger_if = {
+			limit = { has_realm_law = LAW_Feudal_Governor_candidate_preference_policy_LOCAL_TALENT }
+			# 继承权政策必须要等于或高于自己的继承权契约
+			trigger_if = {
+				limit = { top_liege != this }
+				OR = {
+					subject_contract_has_flag = FLAG_Candidate_preference_POWERFUL_GENTRY
+					subject_contract_has_flag = FLAG_Candidate_preference_LOCAL_TALENT
+				}
+			}
+			trigger_else = {
+				TRIGGER_Any_vassals_have_Local_talent_or_above = yes
+			}
+		}
+	}
+	can_pass = {
+		trigger_if = {
+			limit = { NOT = { subject_contract_has_flag = FLAG_Candidate_preference_LOCAL_TALENT } }
+			TRIGGER_Most_vassals_have_Local_talent_or_above = yes
+		}
+		custom_tooltip = {
+			text = admin_law_cooldown_desc
+			NOT = { has_variable = admin_law_cooldown }
+		}
+	}
+
+	pass_cost = {
+		prestige = change_succession_law_prestige_cost
+	}
+
+	on_pass = {
+		set_variable = { # 设置冷却时间
+			name = admin_law_cooldown
+			years = 5
+		}
+	}
+
+	ai_will_do = {
+		value = 15
+		if = {
+			limit = {
+				OR = {
+					has_realm_law_flag = FLAG_LAW_Feudal_Governor_candidate_preference_policy_COURT_NEPOTISM
+					has_realm_law_flag = FLAG_LAW_Feudal_Governor_candidate_preference_policy_MERITOCRACY
+					has_realm_law_flag = FLAG_LAW_Feudal_Governor_candidate_preference_policy_BUREAUCRAT_PROMOTION
+				}
+			}
+			add = -100
+		}
+	}
+}
+
+LAW_Feudal_Governor_candidate_preference_policy_COURT_NEPOTISM = {
+	law_group_type = LAWGROUP_Feudal_Governor_candidate_preference_policy
+	index = 2
+
+	flag = FLAG_LAW_Feudal_Governor_candidate_preference_policy_COURT_NEPOTISM
+	flag = FLAG_LAW_Feudal_Governor_candidate_preference_policy
+
+	should_start_with = {
+		TRIGGER_Most_vassals_have_Court_nepotism_or_above = yes
+		NOT = {	TRIGGER_Most_vassals_have_Meritocracy_or_above = yes }
+	}
+
+	requires_approve = {
+		always = no
+	}
+	can_have = {
+		OR = {
+			government_has_flag = government_is_feudal
+			government_has_flag = FLAG_Government_is_Feudal
+			government_has_flag = FLAG_Government_is_Feudal_admin
+		}
+		highest_held_title_tier >= tier_duchy
+		any_vassal = {
+			subject_contract_has_flag = FLAG_Succession_rights_GOVERNOR_APPOINTMENT
+		}
+	}
+	can_keep = {
+		OR = {
+			government_has_flag = government_is_feudal
+			government_has_flag = FLAG_Government_is_Feudal
+			government_has_flag = FLAG_Government_is_Feudal_admin
+		}
+		highest_held_title_tier >= tier_duchy
+
+		trigger_if = {
+			limit = { has_realm_law = LAW_Feudal_Governor_candidate_preference_policy_COURT_NEPOTISM }
+			# 如果是总督，则政策与领主保持一致
+			trigger_if = {
+				limit = { subject_contract_has_flag = FLAG_Succession_rights_GOVERNOR_APPOINTMENT }
+				liege = { has_realm_law = LAW_Feudal_Governor_candidate_preference_policy_COURT_NEPOTISM }
+			}
+			trigger_else = {
+				TRIGGER_Any_vassals_have_Court_nepotism_or_above = yes
+			}
+		}
+	}
+	can_pass = {
+		trigger_if = {
+			limit = { NOT = { subject_contract_has_flag = FLAG_Candidate_preference_COURT_NEPOTISM } }
+			TRIGGER_Most_vassals_have_Court_nepotism_or_above = yes
+		}
+		custom_tooltip = {
+			text = admin_law_cooldown_desc
+			NOT = { has_variable = admin_law_cooldown }
+		}
+	}
+
+	pass_cost = {
+		prestige = change_succession_law_prestige_cost
+	}
+
+	on_pass = {
+		set_variable = { # 设置冷却时间
+			name = admin_law_cooldown
+			years = 5
+		}
+	}
+
+	ai_will_do = {
+		value = 20
+		if = {
+			limit = {
+				OR = {
+					has_realm_law_flag = FLAG_LAW_Feudal_Governor_candidate_preference_policy_MERITOCRACY
+					has_realm_law_flag = FLAG_LAW_Feudal_Governor_candidate_preference_policy_BUREAUCRAT_PROMOTION
+				}
+			}
+			add = -100
+		}
+	}
+}
+
+LAW_Feudal_Governor_candidate_preference_policy_MERITOCRACY = {
+	law_group_type = LAWGROUP_Feudal_Governor_candidate_preference_policy
+	index = 3
+
+	flag = FLAG_LAW_Feudal_Governor_candidate_preference_policy_MERITOCRACY
+	flag = FLAG_LAW_Feudal_Governor_candidate_preference_policy
+
+	should_start_with = {
+		TRIGGER_Most_vassals_have_Meritocracy_or_above = yes
+		NOT = {	TRIGGER_Most_vassals_have_Bureaucrat_promotion = yes }
+	}
+
+	requires_approve = {
+		always = no
+	}
+	can_have = {
+		OR = {
+			government_has_flag = government_is_feudal
+			government_has_flag = FLAG_Government_is_Feudal
+			government_has_flag = FLAG_Government_is_Feudal_admin
+		}
+		highest_held_title_tier >= tier_duchy
+		any_vassal = {
+			subject_contract_has_flag = FLAG_Succession_rights_GOVERNOR_APPOINTMENT
+		}
+	}
+	can_keep = {
+		OR = {
+			government_has_flag = government_is_feudal
+			government_has_flag = FLAG_Government_is_Feudal
+			government_has_flag = FLAG_Government_is_Feudal_admin
+		}
+		highest_held_title_tier >= tier_duchy
+
+		trigger_if = {
+			limit = { has_realm_law = LAW_Feudal_Governor_candidate_preference_policy_MERITOCRACY }
+			# 如果是总督，则政策与领主保持一致
+			trigger_if = {
+				limit = { subject_contract_has_flag = FLAG_Succession_rights_GOVERNOR_APPOINTMENT }
+				liege = { has_realm_law = LAW_Feudal_Governor_candidate_preference_policy_MERITOCRACY }
+			}
+			trigger_else = {
+				TRIGGER_Any_vassals_have_Meritocracy_or_above = yes
+			}
+		}
+	}
+	can_pass = {
+		trigger_if = {
+			limit = { NOT = { subject_contract_has_flag = FLAG_Candidate_preference_MERITOCRACY } }
+			TRIGGER_Most_vassals_have_Meritocracy_or_above = yes
+		}
+		custom_tooltip = {
+			text = admin_law_cooldown_desc
+			NOT = { has_variable = admin_law_cooldown }
+		}
+	}
+
+	pass_cost = {
+		prestige = change_succession_law_prestige_cost
+	}
+
+	on_pass = {
+		set_variable = { # 设置冷却时间
+			name = admin_law_cooldown
+			years = 5
+		}
+	}
+
+	ai_will_do = {
+		value = 25
+		if = {
+			limit = { has_realm_law_flag = FLAG_LAW_Feudal_Governor_candidate_preference_policy_BUREAUCRAT_PROMOTION }
+			add = -100
+		}
+	}
+}
+
+LAW_Feudal_Governor_candidate_preference_policy_BUREAUCRAT_PROMOTION = {
+	law_group_type = LAWGROUP_Feudal_Governor_candidate_preference_policy
+	index = 4
+	
+	flag = FLAG_LAW_Feudal_Governor_candidate_preference_policy_BUREAUCRAT_PROMOTION
+	flag = FLAG_LAW_Feudal_Governor_candidate_preference_policy
+
+	should_start_with = {
+		culture = { has_innovation = innovation_eu5_government_size_absolutism }
+		TRIGGER_Most_vassals_have_Bureaucrat_promotion = yes
+	}
+
+	requires_approve = {
+		always = no
+	}
+	can_have = {
+		OR = {
+			government_has_flag = government_is_feudal
+			government_has_flag = FLAG_Government_is_Feudal
+			government_has_flag = FLAG_Government_is_Feudal_admin
+		}
+		highest_held_title_tier >= tier_duchy
+		any_vassal = {
+			subject_contract_has_flag = FLAG_Succession_rights_GOVERNOR_APPOINTMENT
+		}
+	}
+	can_keep = {
+		OR = {
+			government_has_flag = government_is_feudal
+			government_has_flag = FLAG_Government_is_Feudal
+			government_has_flag = FLAG_Government_is_Feudal_admin
+		}
+		highest_held_title_tier >= tier_duchy
+
+		trigger_if = {
+			limit = { has_realm_law = LAW_Feudal_Governor_candidate_preference_policy_BUREAUCRAT_PROMOTION }
+			# 如果是总督，则政策与领主保持一致
+			trigger_if = {
+				limit = { subject_contract_has_flag = FLAG_Succession_rights_GOVERNOR_APPOINTMENT }
+				liege = { has_realm_law = LAW_Feudal_Governor_candidate_preference_policy_BUREAUCRAT_PROMOTION }
+			}
+			trigger_else = {
+				TRIGGER_Any_vassals_have_Bureaucrat_promotion = yes
+			}
+		}
+	}
+	can_pass = {
+		culture = { has_innovation = innovation_eu5_government_size_absolutism }
+		trigger_if = {
+			limit = { NOT = { subject_contract_has_flag = FLAG_Candidate_preference_BUREAUCRAT_PROMOTION } }
+			TRIGGER_Most_vassals_have_Bureaucrat_promotion = yes
+		}
+		custom_tooltip = {
+			text = admin_law_cooldown_desc
+			NOT = { has_variable = admin_law_cooldown }
+		}
+	}
+
+	pass_cost = {
+		prestige = change_succession_law_prestige_cost
+	}
+
+	on_pass = {
+		set_variable = { # 设置冷却时间
+			name = admin_law_cooldown
+			years = 5
+		}
+	}
+
+	ai_will_do = {
+		value = 30
+	}
+}
