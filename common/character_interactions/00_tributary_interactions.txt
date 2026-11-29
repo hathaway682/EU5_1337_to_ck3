@@ -1616,6 +1616,15 @@ cease_paying_tribute_interaction = {
 				NOT = { has_truce = scope:recipient }
 				subject_can_break_tributary = yes
 			}
+			trigger_if = { # 封建自治封臣只有在领主君权低于一定等级时才可以宣布自治 #COPF
+				limit = { has_subject_contract_group = SCONTRACT_GROUP_Feudal_autonomous }
+				suzerain = {
+					OR = {
+						has_realm_law = crown_authority_N2
+						has_realm_law = crown_authority_N1
+					}
+				}
+			}
 		}
 		trigger_if = {
 			limit = { scope:is_puppet_action ?= yes }
@@ -1664,7 +1673,12 @@ cease_paying_tribute_interaction = {
 					opinion = -100
 				}
 			}
-
+			if = { #COPF
+				limit = {
+					has_subject_contract_group = SCONTRACT_GROUP_Feudal_autonomous
+				}
+				set_variable = TT_Is_feudal_autonomous_vassal
+			}
 		}
 		scope:recipient = {
 			# Losing legitimacy if you are the Chinese Hegemon in the Dynastic Cycle Instability phase
@@ -1745,6 +1759,13 @@ cease_paying_tribute_interaction = {
 			SENDER = scope:puppet_or_actor
 			RECEIVER = scope:recipient
 			MULTIPLIER = -2
+		}
+
+		modifier = { #COPF
+			scope:puppet_or_actor = { has_subject_contract_group = SCONTRACT_GROUP_Feudal_autonomous }
+			scope:recipient = { NOT = { has_realm_law = crown_authority_N2 } }
+			desc = TT_Is_feudal_autonomous_vassal
+			add = -50
 		}
 
 		### Nomad

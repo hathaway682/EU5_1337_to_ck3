@@ -101,6 +101,16 @@ offer_vassalization_interaction = {
 					}
 				}
 			}
+			trigger_if = { #COPF
+				limit = {
+					OR = {
+						government_has_flag = government_is_feudal
+						government_has_flag = FLAG_Government_is_Feudal
+						government_has_flag = FLAG_Government_is_Feudal_admin
+					}
+				}
+				NOT = { has_realm_law = crown_authority_N2 }
+			}
 		}
 		scope:recipient = {
 			is_at_war = no
@@ -162,6 +172,65 @@ offer_vassalization_interaction = {
 
 		#ALL these modifiers are also used in impress_intent_vassalization_acceptance_value, keep them synced
 
+		# 是自治封臣 #COPF
+		modifier = {
+			add = 10
+			desc = MODIFIER_Is_your_autonomous_vassal
+			is_tributary_of = scope:actor
+			has_subject_contract_group = SCONTRACT_GROUP_Feudal_autonomous
+		}
+		# 目前的自治封臣义务过于优渥 #COPF
+		modifier = {
+			add = -100
+			desc = MODIFIER_Autonomous_vassal_obligation_is_too_good
+			is_tributary_of = scope:actor
+			has_subject_contract_group = SCONTRACT_GROUP_Feudal_autonomous
+			vassal_contract_obligation_level:SCONTRACT_Feudal_autonomous_taxes <= 1
+			vassal_contract_obligation_level:SCONTRACT_Feudal_liege_offer_protection = 1
+			vassal_contract_obligation_level:SCONTRACT_Feudal_vassal_support_wars = 0
+		}
+		# 自治封臣不愿意上交更多赋税 #COPF
+		modifier = {
+			add = -50
+			desc = MODIFIER_Autonomous_vassal_refuse_more_tax
+			is_tributary_of = scope:actor
+			has_subject_contract_group = SCONTRACT_GROUP_Feudal_autonomous
+			trigger_if = {
+				limit = { scope:low_obligations = yes }
+				vassal_contract_obligation_level:SCONTRACT_Feudal_autonomous_taxes < 1
+			}
+			trigger_else_if = {
+				limit = { scope:normal_obligations = yes }
+				vassal_contract_obligation_level:SCONTRACT_Feudal_autonomous_taxes < 2
+			}
+			trigger_else_if = {
+				limit = { scope:high_obligations = yes }
+				vassal_contract_obligation_level:SCONTRACT_Feudal_autonomous_taxes < 3
+			}
+			trigger_else = { always = no }
+		}
+		# 自治封臣不愿意提供更多军事义务 #COPF
+		modifier = {
+			add = -50
+			desc = MODIFIER_Autonomous_vassal_refuse_more_levy
+			is_tributary_of = scope:actor
+			has_subject_contract_group = SCONTRACT_GROUP_Feudal_autonomous
+			trigger_if = {
+				limit = { scope:low_obligations = yes }
+				vassal_contract_obligation_level:SCONTRACT_Feudal_liege_offer_protection = 1
+				vassal_contract_obligation_level:SCONTRACT_Feudal_vassal_support_wars = 0
+			}
+			trigger_else_if = {
+				limit = {
+					OR = {
+						scope:normal_obligations = yes
+						scope:high_obligations = yes
+					}
+				}
+				vassal_contract_obligation_level:SCONTRACT_Feudal_vassal_support_wars = 0
+			}
+			trigger_else = { always = no }
+		}
 
 		# OBEDIENCE
 		modifier = {
@@ -193,66 +262,66 @@ offer_vassalization_interaction = {
 		}
 
 		# GOVERNMENT
-			modifier = { # I am Tribal and you are not
-				desc = interaction_tribal_vs_nontribal
-				trigger = {
-					scope:recipient = {
-						government_has_flag = government_is_tribal
-					}
-					scope:actor = {
-						NOT = { government_has_flag = government_is_tribal }
-					}
+		modifier = { # I am Tribal and you are not
+			desc = interaction_tribal_vs_nontribal
+			trigger = {
+				scope:recipient = {
+					government_has_flag = government_is_tribal
 				}
-				add = -20
-			}
-			modifier = { # You are Tribal and I am not
-				desc = interaction_nontribal_vs_tribal
-				trigger = {
-					scope:actor = {
-						government_has_flag = government_is_tribal
-					}
-					scope:recipient = {
-						NOT = { government_has_flag = government_is_tribal }
-					}
+				scope:actor = {
+					NOT = { government_has_flag = government_is_tribal }
 				}
-				add = -20
 			}
-			modifier = { # I am Nomadic and you are Nomadic
-				desc = interaction_is_nomadic
-				trigger = {
-					scope:recipient = {
-						government_has_flag = government_is_nomadic
-					}
-					scope:actor = {
-						government_has_flag = government_is_nomadic
-					}
+			add = -20
+		}
+		modifier = { # You are Tribal and I am not
+			desc = interaction_nontribal_vs_tribal
+			trigger = {
+				scope:actor = {
+					government_has_flag = government_is_tribal
 				}
-				add = -50
-			}
-			modifier = { # I am Nomadic and you are not
-				desc = interaction_nomadic_vs_nonnomadic
-				trigger = {
-					scope:recipient = {
-						government_has_flag = government_is_nomadic
-					}
-					scope:actor = {
-						NOT = { government_has_flag = government_is_nomadic }
-					}
+				scope:recipient = {
+					NOT = { government_has_flag = government_is_tribal }
 				}
-				add = -75
 			}
-			modifier = { # You are Nomadic and I am not
-				desc = interaction_nonnomadic_vs_nomadic
-				trigger = {
-					scope:actor = {
-						government_has_flag = government_is_nomadic
-					}
-					scope:recipient = {
-						NOT = { government_has_flag = government_is_nomadic }
-					}
+			add = -20
+		}
+		modifier = { # I am Nomadic and you are Nomadic
+			desc = interaction_is_nomadic
+			trigger = {
+				scope:recipient = {
+					government_has_flag = government_is_nomadic
 				}
-				add = -75
+				scope:actor = {
+					government_has_flag = government_is_nomadic
+				}
 			}
+			add = -50
+		}
+		modifier = { # I am Nomadic and you are not
+			desc = interaction_nomadic_vs_nonnomadic
+			trigger = {
+				scope:recipient = {
+					government_has_flag = government_is_nomadic
+				}
+				scope:actor = {
+					NOT = { government_has_flag = government_is_nomadic }
+				}
+			}
+			add = -75
+		}
+		modifier = { # You are Nomadic and I am not
+			desc = interaction_nonnomadic_vs_nomadic
+			trigger = {
+				scope:actor = {
+					government_has_flag = government_is_nomadic
+				}
+				scope:recipient = {
+					NOT = { government_has_flag = government_is_nomadic }
+				}
+			}
+			add = -75
+		}
 
 		modifier = { #Military Strength
 			desc = offer_vassalization_interaction_aibehavior_power_tt
@@ -266,75 +335,75 @@ offer_vassalization_interaction = {
 				ceiling = yes
 	  		}
 		}
-		
+
 		# TRAITS/PERSONALITY
-			modifier = { # Ambitious
-				desc = TAKE_THE_VOWS_AMBITIOUS
-				trigger = {
-					scope:recipient = {
-						has_trait = ambitious
-					}
+		modifier = { # Ambitious
+			desc = TAKE_THE_VOWS_AMBITIOUS
+			trigger = {
+				scope:recipient = {
+					has_trait = ambitious
 				}
-				add = -20
 			}
-			modifier = { # Paranoid
-				desc = INTERACTION_PARANOID
-				trigger = {
-					scope:recipient = {
-						has_trait = paranoid
-					}
+			add = -20
+		}
+		modifier = { # Paranoid
+			desc = INTERACTION_PARANOID
+			trigger = {
+				scope:recipient = {
+					has_trait = paranoid
 				}
-				add = -20
 			}
-			modifier = { # Arrogant
-				desc = INTERACTION_ARROGANT
-				trigger = {
-					scope:recipient = {
-						has_trait = arrogant
-					}
+			add = -20
+		}
+		modifier = { # Arrogant
+			desc = INTERACTION_ARROGANT
+			trigger = {
+				scope:recipient = {
+					has_trait = arrogant
 				}
-				add = -20
 			}
+			add = -20
+		}
 
-			modifier = { # Fickle
-				desc = INTERACTION_FICKLE
-				trigger = {
-					scope:recipient = {
-						has_trait = fickle
-					}
+		modifier = { # Fickle
+			desc = INTERACTION_FICKLE
+			trigger = {
+				scope:recipient = {
+					has_trait = fickle
 				}
-				add = -10
 			}
+			add = -10
+		}
 
-			modifier = { # Stubborn
-				desc = INTERACTION_STUBBORN
-				trigger = {
-					scope:recipient = {
-						has_trait = stubborn
-					}
+		modifier = { # Stubborn
+			desc = INTERACTION_STUBBORN
+			trigger = {
+				scope:recipient = {
+					has_trait = stubborn
 				}
-				add = -10
 			}
+			add = -10
+		}
 
-			modifier = { # Trusting
-				desc = TAKE_THE_VOWS_TRUSTING
-				trigger = {
-					scope:recipient = {
-						has_trait = trusting
-					}
+		modifier = { # Trusting
+			desc = TAKE_THE_VOWS_TRUSTING
+			trigger = {
+				scope:recipient = {
+					has_trait = trusting
 				}
-				add = 5
 			}
+			add = 5
+		}
 
-			modifier = { # Content
-				desc = INTERACTION_CONTENT
-				trigger = {
-					scope:recipient = {
-						has_trait = content
-					}
+		modifier = { # Content
+			desc = INTERACTION_CONTENT
+			trigger = {
+				scope:recipient = {
+					has_trait = content
 				}
-				add = 5
 			}
+			add = 5
+		}
 
 		# CONTRACT OPTIONS
 			modifier = {
@@ -360,7 +429,7 @@ offer_vassalization_interaction = {
 				scope:recipient = {	government_has_flag = government_is_feudal }
 				scope:high_obligations = yes
 				desc = CONTRACT_HIGH_TAXES_REASON
-			}
+		}
 
 		#ALL these modifiers are also used in impress_intent_vassalization_acceptance_value, keep them synced
 
@@ -577,6 +646,56 @@ offer_vassalization_interaction = {
 				is_ai = no
 			}
 		}
+		# AI倾向于不回收边防区自治封臣 #COPF
+		modifier = {
+			factor = 0
+			scope:recipient = {
+				is_tributary_of = scope:actor
+				has_subject_contract_group = SCONTRACT_GROUP_Feudal_autonomous
+				vassal_contract_obligation_level:SCONTRACT_Feudal_vassal_support_wars = 1
+				NOT = { # 除非对方已不是边境封臣
+					any_sub_realm_county = {
+						any_neighboring_county = {
+							exists = holder
+							holder ?= {
+								trigger_if = {
+									limit = { is_tributary = yes }
+									suzerain != scope:recipient.top_liege
+								}
+								trigger_else = {
+									top_liege != scope:recipient.top_liege
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+		# 倾向于收回已不在边境的边区封臣
+		modifier = {
+			add = 1000
+			scope:recipient = {
+				is_tributary_of = scope:actor
+				has_subject_contract_group = SCONTRACT_GROUP_Feudal_autonomous
+				vassal_contract_obligation_level:SCONTRACT_Feudal_vassal_support_wars = 1
+				NOT = {
+					any_sub_realm_county = {
+						any_neighboring_county = {
+							exists = holder
+							holder ?= {
+								trigger_if = {
+									limit = { is_tributary = yes }
+									suzerain != scope:recipient.top_liege
+								}
+								trigger_else = {
+									top_liege != scope:recipient.top_liege
+								}
+							}
+						}
+					}
+				}
+			}
+		}
 	}
 }
 
@@ -607,6 +726,15 @@ offer_fealty_interaction = {
 			top_liege ?= this # Target has to be independent
 		}
 		scope:actor.highest_held_title_tier < scope:recipient.highest_held_title_tier
+		scope:actor = { #COPF
+			trigger_if = {
+				limit = {
+					is_tributary = yes
+					has_subject_contract_group = SCONTRACT_GROUP_Feudal_autonomous
+				}
+				suzerain ?= scope:recipient
+			}
+		}
 	}
 
 	is_valid_showing_failures_only = {

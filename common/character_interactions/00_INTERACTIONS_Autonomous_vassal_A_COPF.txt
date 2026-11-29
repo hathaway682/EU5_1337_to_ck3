@@ -1,0 +1,681 @@
+﻿# 给予封臣自治权 # ————————————————————————————————————————————————————————————————————————————————————————————————————————————————
+INTERACTION_Grant_vassal_autonomy = {
+	category = interaction_category_vassal
+	common_interaction = yes
+	interface_priority = 2
+	icon = icon_banner_copf
+	name = INTERACTION_Grant_vassal_autonomy.NAME
+	desc = INTERACTION_Grant_vassal_autonomy.DESC
+	greeting = positive
+	notification_text = BECOME_TRIBUTARY_INTERACTION_NOTIFICATION
+
+	ai_maybe = no
+	can_send_despite_rejection = yes
+	popup_on_receive = no
+	pause_on_receive = no
+
+	# 对【发起者】是否显示及可用：
+	is_available = {
+		trigger_if = {
+			limit = { is_ai = yes }
+			has_game_rule = AI_Can_grant_vassal_autonomy_Allow
+		}
+		THIS = top_liege
+		OR = {
+			government_has_flag = government_is_feudal
+			government_has_flag = FLAG_Government_is_Feudal
+			government_has_flag = FLAG_Government_is_Feudal_admin
+		}
+		trigger_if = {
+			limit = { is_ai = yes }
+			highest_held_title_tier >= tier_kingdom
+		}
+	}
+	# 是否显示：
+	is_shown = {
+		scope:recipient = {
+			THIS != scope:actor
+			liege ?= scope:actor
+			is_landed = yes
+			OR = {
+				government_has_flag = government_is_feudal
+				government_has_flag = FLAG_Government_is_Feudal
+				government_has_flag = FLAG_Government_is_Feudal_admin
+			}
+			highest_held_title_tier >= tier_county
+			NOT = { any_held_title = { has_variable = TITLE_Ceremonial_title_TARGET_Ruling_title } }
+		}
+	}
+	# 是否可用（仅显示未满足条件）：
+	is_valid_showing_failures_only = {
+		scope:actor = {
+			is_at_war = no
+		}
+	}
+
+	send_option = {
+		flag = FLAG_Autonomous_vassal_March
+		localization = FLAG_Autonomous_vassal_March
+	}
+	send_option = {
+		flag = FLAG_Autonomous_vassal_Tax
+		localization = FLAG_Autonomous_vassal_Tax
+	}
+	send_option = {
+		flag = FLAG_Autonomous_vassal_Nominal
+		localization = FLAG_Autonomous_vassal_Nominal
+	}
+
+	# 接收者自动同意
+	auto_accept = yes
+	# 同意后效果：
+	on_accept = {
+		hidden_effect = {
+			scope:recipient = {
+				create_title_and_vassal_change = {
+					type = independency
+					save_scope_as = change
+					add_claim_on_loss = no
+				}
+				becomes_independent = {
+					change = scope:change
+				}
+				resolve_title_and_vassal_change = scope:change
+			}
+		}
+		scope:recipient = {
+			start_tributary = {
+				contract_group = SCONTRACT_GROUP_Feudal_autonomous
+				suzerain = scope:actor
+			}
+			hidden_effect = {
+				if = {
+					limit = { is_tributary_of = scope:actor } # 加个IF是为了消除错误报告
+					# 边区
+					if = {
+						limit = { scope:FLAG_Autonomous_vassal_March = yes }
+						tributary_contract_set_obligation_level = {
+							type = SCONTRACT_Feudal_autonomous_taxes
+							level = 0
+						}
+						tributary_contract_set_obligation_level = {
+							type = SCONTRACT_Feudal_liege_offer_protection
+							level = 1
+						}
+						tributary_contract_set_obligation_level = {
+							type = SCONTRACT_Feudal_vassal_support_wars
+							level = 1
+						}
+						add_opinion = {
+							target = scope:actor
+							modifier = OPINION_Granted_autonomy
+						}
+					}
+					# 税区
+					else_if = {
+						limit = { scope:FLAG_Autonomous_vassal_Tax = yes }
+						tributary_contract_set_obligation_level = {
+							type = SCONTRACT_Feudal_autonomous_taxes
+							level = 3
+						}
+						tributary_contract_set_obligation_level = {
+							type = SCONTRACT_Feudal_liege_offer_protection
+							level = 1
+						}
+						tributary_contract_set_obligation_level = {
+							type = SCONTRACT_Feudal_vassal_support_wars
+							level = 0
+						}
+						add_opinion = {
+							target = scope:actor
+							modifier = OPINION_Granted_autonomy
+						}
+					}
+					# 名义封臣
+					else_if = {
+						limit = { scope:FLAG_Autonomous_vassal_Nominal = yes }
+						tributary_contract_set_obligation_level = {
+							type = SCONTRACT_Feudal_autonomous_taxes
+							level = 1
+						}
+						tributary_contract_set_obligation_level = {
+							type = SCONTRACT_Feudal_liege_offer_protection
+							level = 0
+						}
+						tributary_contract_set_obligation_level = {
+							type = SCONTRACT_Feudal_vassal_support_wars
+							level = 0
+						}
+						add_opinion = {
+							target = scope:actor
+							modifier = OPINION_Granted_full_autonomy
+						}
+					}
+				}
+			}
+			show_as_tooltip = {
+				# 边区
+				if = {
+					limit = { scope:FLAG_Autonomous_vassal_March = yes }
+					vassal_contract_set_obligation_level = {
+						type = SCONTRACT_Feudal_autonomous_taxes
+						level = 0
+					}
+					vassal_contract_set_obligation_level = {
+						type = SCONTRACT_Feudal_liege_offer_protection
+						level = 1
+					}
+					vassal_contract_set_obligation_level = {
+						type = SCONTRACT_Feudal_vassal_support_wars
+						level = 1
+					}
+					add_opinion = {
+						target = scope:actor
+						modifier = OPINION_Granted_autonomy
+					}
+				}
+				# 税区
+				else_if = {
+					limit = { scope:FLAG_Autonomous_vassal_Tax = yes }
+					vassal_contract_set_obligation_level = {
+						type = SCONTRACT_Feudal_autonomous_taxes
+						level = 4
+					}
+					vassal_contract_set_obligation_level = {
+						type = SCONTRACT_Feudal_liege_offer_protection
+						level = 1
+					}
+					vassal_contract_set_obligation_level = {
+						type = SCONTRACT_Feudal_vassal_support_wars
+						level = 0
+					}
+					add_opinion = {
+						target = scope:actor
+						modifier = OPINION_Granted_autonomy
+					}
+				}
+				# 名义封臣
+				else_if = {
+					limit = { scope:FLAG_Autonomous_vassal_Nominal = yes }
+					vassal_contract_set_obligation_level = {
+						type = SCONTRACT_Feudal_autonomous_taxes
+						level = 1
+					}
+					vassal_contract_set_obligation_level = {
+						type = SCONTRACT_Feudal_liege_offer_protection
+						level = 0
+					}
+					vassal_contract_set_obligation_level = {
+						type = SCONTRACT_Feudal_vassal_support_wars
+						level = 0
+					}
+					add_opinion = {
+						target = scope:actor
+						modifier = OPINION_Granted_full_autonomy
+					}
+				}
+			}
+		}
+	}
+	# AI接收者是否瞬间回复
+	ai_instant_response = yes
+
+	# AI考虑目标
+	ai_targets = {
+		ai_recipients = vassals # 类型：封臣
+	}
+	# AI考虑频率（月）
+	ai_frequency_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 0
+		kingdom = 48
+		empire = 48
+		hegemony = 36
+	}
+	# AI考虑因素（最高100）
+	ai_will_do = {
+		base = -10
+
+		# AI不会释放多于5个自治封臣
+		modifier = {
+			add = -5000
+			scope:actor = {
+				any_tributary = {
+					count >= 5
+					has_subject_contract_group = SCONTRACT_GROUP_Feudal_autonomous
+				}
+			}
+		}
+		# AI不会释放多于2个边区
+		modifier = {
+			add = -5000
+			scope:FLAG_Autonomous_vassal_March = yes
+			scope:actor = {
+				any_tributary = {
+					count >= 2
+					has_subject_contract_group = SCONTRACT_GROUP_Feudal_autonomous
+					subject_contract_has_flag = FLAG_Vassal_support_wars_FORCED
+				}
+			}
+		}
+		# 倾向于释放边境封臣为边区
+		modifier = {
+			add = 50
+			scope:FLAG_Autonomous_vassal_March = yes
+			scope:actor = {
+				NOT = { # AI倾向于释放少于2个边区
+					any_tributary = {
+						count > 2
+						has_subject_contract_group = SCONTRACT_GROUP_Feudal_autonomous
+						subject_contract_has_flag = FLAG_Vassal_support_wars_FORCED
+					}
+				}
+			}
+			scope:recipient = {
+				any_sub_realm_county = {
+					any_neighboring_county = {
+						exists = holder
+						holder ?= {
+							trigger_if = {
+								limit = { is_tributary = yes }
+								suzerain != scope:recipient.top_liege
+							}
+							trigger_else = {
+								top_liege != scope:recipient.top_liege
+							}
+						}
+					}
+				}
+			}
+		}
+		# 无视数量限制倾向于释放海外细碎领土为包税区
+		modifier = {
+			add = 1000
+			scope:FLAG_Autonomous_vassal_Tax = yes
+			scope:recipient = {
+				any_sub_realm_county = {
+					percent = 1
+					any_neighboring_county = {
+						percent = 1
+						exists = holder
+						holder ?= {
+							trigger_if = {
+								limit = { is_tributary = yes }
+								suzerain != scope:recipient.top_liege
+							}
+							trigger_else = {
+								top_liege != scope:recipient.top_liege
+							}
+						}
+					}
+				}
+			}
+		}
+		# 倾向于释放军力过强的封臣
+		modifier = {
+			add = {
+				value = scope:recipient.max_military_strength
+				divide = scope:actor.max_military_strength
+				multiply = 25
+			}
+		}
+
+		# 如果对方不忠
+		modifier = {
+			years_from_game_start >= 1
+			scope:recipient = {
+				opinion = {
+					target = scope:actor
+					value <= 0
+				}
+			}
+			add = 10
+		}
+		modifier = {
+			years_from_game_start >= 1
+			scope:recipient = {
+				opinion = {
+					target = scope:actor
+					value <= -50
+				}
+			}
+			add = 25
+		}
+		# 我不喜欢对方（-25/-50）
+		modifier = {
+			years_from_game_start >= 1
+			scope:actor = {
+				opinion = {
+					target = scope:recipient
+					value <= 0
+				}
+			}
+			add = -35
+		}
+		modifier = {
+			years_from_game_start >= 1
+			scope:actor = {
+				opinion = {
+					target = scope:recipient
+					value <= -50
+				}
+			}
+			add = -70
+		}
+
+		# 倾向于不释放强力封臣
+		modifier = {
+			scope:recipient = {
+				is_powerful_vassal_of = scope:actor
+			}
+			add = -100
+		}
+		# 不会释放太大的封臣
+		modifier = {
+			scope:recipient = {
+				sub_realm_size >= {
+					value = scope:actor.sub_realm_size
+					multiply = 0.2
+				}
+			}
+			add = -1000
+		}
+	}
+}
+
+# 隐藏互动：召唤自治封臣加入战争 # ————————————————————————————————————————————————————————————————————————————————————————————————————————————————
+INTERACTION_Call_autonomous_vassal = {
+	category = interaction_category_vassal
+	interface_priority = 200
+	icon = alliance
+	name = INTERACTION_Call_autonomous_vassal.NAME
+	desc = INTERACTION_Call_autonomous_vassal.DESC
+	greeting = positive
+	notification_text = INTERACTION_Call_autonomous_vassal.NOTIFICATION
+
+	can_send_despite_rejection = yes
+	popup_on_receive = yes
+	pause_on_receive = yes
+	hidden = yes
+
+	# 是否显示：
+	is_shown = {
+		scope:recipient = {
+			NOT = { is_at_war_with = scope:actor }
+			is_tributary_of = scope:actor
+			has_subject_contract_group = SCONTRACT_GROUP_Feudal_autonomous
+		}
+	}
+	# 是否可用（仅显示未满足条件）：
+	is_valid_showing_failures_only = {
+		scope:actor = {
+			is_at_war = yes
+			has_variable = war_needed_support
+		}
+		scope:recipient = {
+			custom_tooltip = {
+				text = MODIFIER_Autonomous_vassal_no_war_obligation
+				subject_contract_has_flag = FLAG_Vassal_support_wars_FORCED
+			}
+			custom_tooltip = {
+				text = TT_Autonomous_vassal_already_in_all_wars
+				NOR = {
+					is_at_war_with = var:war_needed_support.primary_attacker
+					is_at_war_with = var:war_needed_support.primary_defender
+				}
+			}
+		}
+	}
+	# 发送时效果：
+	on_send = {
+		scope:actor = {
+			if = {
+				limit = { has_variable = war_needed_support }
+				var:war_needed_support = { save_scope_as = target_war }
+			}
+		}
+	}
+	# 同意后效果：
+	on_accept = {
+		if = {
+			limit = { scope:target_war.primary_defender = scope:actor }
+			scope:target_war = {
+				add_defender = scope:recipient
+			}
+		}
+		else_if = {
+			limit = { scope:target_war.primary_attacker = scope:actor }
+			scope:target_war = {
+				add_attacker = scope:recipient
+			}
+		}
+		scope:actor = {
+			if = {
+				limit = { has_variable = war_needed_protection }
+				remove_variable = war_needed_protection
+			}
+		}
+	}
+	# 拒绝后效果：
+	on_decline = {
+		scope:recipient = { save_scope_as = target_vassal }
+		scope:actor = {
+			save_scope_as = target_liege
+			trigger_event = {
+				id = EVENT_Feudal_autonomous_subject.3
+				delayed = yes
+			}
+		}
+	}
+	# AI接受可能性（高于0则接受）：
+	ai_accept = {
+		base = 50
+
+		# 自治封臣有“封臣支援战争”契约
+		modifier = {
+			desc = MODIFIER_Autonomous_vassal_support_war_forced
+			
+			scope:recipient = {
+				is_tributary_of = scope:actor
+				has_subject_contract_group = SCONTRACT_GROUP_Feudal_autonomous
+				subject_contract_has_flag = FLAG_Vassal_support_wars_FORCED
+			}
+			add = 25
+		}
+		# 自治封臣没有“封臣支援战争”契约
+		modifier = {
+			desc = MODIFIER_Autonomous_vassal_no_war_obligation
+			
+			scope:recipient = {
+				is_tributary_of = scope:actor
+				has_subject_contract_group = SCONTRACT_GROUP_Feudal_autonomous
+				NOT = { subject_contract_has_flag = FLAG_Vassal_support_wars_FORCED }
+			}
+			add = -200
+		}
+		# 【自治封臣】和【领主】军力对比
+		modifier = {
+			desc = MODIFIER_Autonomous_vassal_army_strength_relative_to_liege
+
+			scope:recipient = {
+				is_tributary_of = scope:actor
+				has_subject_contract_group = SCONTRACT_GROUP_Feudal_autonomous
+			}
+			# 【自治封臣】军力一旦高于【领主】军力的50%，之后每多10%就-10意愿
+			add = {
+				value = scope:recipient.max_military_strength
+				divide = scope:actor.max_military_strength
+				subtract = 0.5
+				multiply = -100
+			}
+		}
+		# 【自治封臣】对【领主】的好感度
+		opinion_modifier = {
+			who = scope:recipient
+			opinion_target = scope:actor
+			multiplier = 1.0
+			desc = AI_OPINION_REASON
+		}
+		# 荣耀
+		ai_value_modifier = {
+			ai_honor = 1
+			min = 0
+		}
+	}
+}
+
+# 隐藏互动：自治封臣召唤领主加入战争 # ————————————————————————————————————————————————————————————————————————————————————————————————————————————————
+INTERACTION_Autonomous_vassal_call_liege = {
+	category = interaction_category_vassal
+	interface_priority = 200
+	icon = alliance
+	name = INTERACTION_Autonomous_vassal_call_liege.NAME
+	desc = INTERACTION_Autonomous_vassal_call_liege.DESC
+	greeting = positive
+	notification_text = INTERACTION_Autonomous_vassal_call_liege.NOTIFICATION
+
+	can_send_despite_rejection = yes
+	popup_on_receive = yes
+	pause_on_receive = yes
+	hidden = yes
+
+	# 是否可见：
+	is_shown = {
+		scope:actor = {
+			is_at_war = yes
+			is_tributary_of = scope:recipient
+			has_subject_contract_group = SCONTRACT_GROUP_Feudal_autonomous
+		}
+		scope:recipient = { NOT = { is_at_war_with = scope:actor } } #【领主】不能在和【封臣】的战争中
+	}
+	# 是否有效（仅显示未满足条件）：
+	is_valid_showing_failures_only = {
+		scope:actor = {
+			# 【封臣】需要有“强制领主保护封臣”契约
+			custom_tooltip = {
+				text = MODIFIER_Autonomous_vassal_no_war_obligation
+				subject_contract_has_flag = FLAG_Liege_offer_protection_FORCED
+			}
+			has_variable = war_needed_protection
+			var:war_needed_protection = {
+				#【封臣】是主要防御者
+				primary_defender = scope:actor
+				# 这场战争不是内战（农民或民粹派系除外）
+				OR = {
+					using_cb = peasant_war
+					using_cb = populist_war
+					using_civil_war_cb_trigger = no
+				}
+			}
+		}
+		# 如果是自治封臣同僚内战则不允许呼叫领主
+		scope:actor.var:war_needed_protection.primary_attacker = {
+			trigger_if = {
+				limit = {
+					is_tributary = yes
+					has_subject_contract_group = SCONTRACT_GROUP_Feudal_autonomous
+				}
+				suzerain != scope:recipient
+			}
+		}
+		scope:recipient = {
+			#【领主】不能与【封臣】在进行战争
+			NOT = { is_at_war_with = scope:actor }
+			#【领主】不能已经和这场战争的敌人敌对
+			NOT = { is_participant_in_war = var:war_needed_protection }
+		}
+	}
+	# 发送后效果：
+	on_send = {
+		scope:actor = {
+			if = {
+				limit = { has_variable = war_needed_protection }
+				var:war_needed_protection = { save_scope_as = target_war }
+			}
+		}
+	}
+	# 同意后效果：
+	on_accept = {
+		scope:target_war = {
+			add_defender = scope:recipient
+			primary_defender = {
+				every_neighboring_top_liege_realm_owner = {
+					limit = {
+						is_tributary_of = scope:recipient
+						has_subject_contract_group = SCONTRACT_GROUP_Feudal_autonomous
+						subject_contract_has_flag = FLAG_Vassal_support_wars_FORCED
+					}
+					scope:target_war = { add_defender = PREV }
+				}
+			}
+			primary_attacker = {
+				every_neighboring_top_liege_realm_owner = {
+					limit = {
+						is_tributary_of = scope:recipient
+						has_subject_contract_group = SCONTRACT_GROUP_Feudal_autonomous
+						subject_contract_has_flag = FLAG_Vassal_support_wars_FORCED
+					}
+					scope:target_war = { add_defender = PREV }
+				}
+			}
+		}
+		scope:actor = {
+			if = {
+				limit = { has_variable = war_needed_protection }
+				remove_variable = war_needed_protection
+			}
+		}
+	}
+	# 拒绝后效果：
+	on_decline = {
+		scope:actor = {
+			trigger_event = {
+				id = call_ally.0101
+				delayed = yes
+			}
+		}
+		scope:actor = {
+			if = {
+				limit = { has_variable = war_needed_protection }
+				remove_variable = war_needed_protection
+			}
+		}
+	}
+	# AI接受可能性（高于0则接受）：
+	ai_accept = {
+		base = 50
+		# 自治封臣有“封臣支援战争”契约
+		modifier = {
+			desc = MODIFIER_Autonomous_vassal_support_war_forced
+			
+			scope:actor = {
+				subject_contract_has_flag = FLAG_Liege_offer_protection_FORCED
+				is_tributary_of = scope:recipient
+			}
+			add = 40
+		}
+		# 自治封臣没有“封臣支援战争”契约
+		modifier = {
+			desc = MODIFIER_Autonomous_vassal_no_war_obligation
+			
+			scope:actor = {
+				NOT = { subject_contract_has_flag = FLAG_Liege_offer_protection_FORCED }
+				is_tributary_of = scope:recipient
+			}
+			add = -200
+		}
+		# 【领主】对【自治封臣】的好感度
+		opinion_modifier = {
+			who = scope:recipient
+			opinion_target = scope:actor
+			multiplier = 1.0
+			desc = AI_OPINION_REASON
+		}
+		# 荣耀
+		ai_value_modifier = {
+			ai_honor = 1
+			min = 0
+		}
+	}
+}

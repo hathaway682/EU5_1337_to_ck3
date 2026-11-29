@@ -1,0 +1,18 @@
+﻿EFFECT_Lower_crown_authority_to_N2 = {
+ hidden_effect = {
+  if = {
+   limit = { is_independent_ruler = yes }
+   save_scope_as = eu5_former_liege
+   create_title_and_vassal_change = { type = independency save_scope_as = eu5_autonomy_change add_claim_on_loss = no }
+   every_vassal = { limit = { government_has_flag = government_is_feudal } becomes_independent = { change = scope:eu5_autonomy_change } add_to_temporary_list = eu5_new_autonomous_vassals }
+   resolve_title_and_vassal_change = scope:eu5_autonomy_change
+   every_in_list = {
+    list = eu5_new_autonomous_vassals
+    start_tributary = { contract_group = SCONTRACT_GROUP_Feudal_autonomous suzerain = scope:eu5_former_liege }
+    tributary_contract_set_obligation_level = { type = SCONTRACT_Feudal_autonomous_taxes level = 1 }
+    tributary_contract_set_obligation_level = { type = SCONTRACT_Feudal_liege_offer_protection level = 1 }
+    tributary_contract_set_obligation_level = { type = SCONTRACT_Feudal_vassal_support_wars level = 0 }
+   }
+  }
+ }
+}
