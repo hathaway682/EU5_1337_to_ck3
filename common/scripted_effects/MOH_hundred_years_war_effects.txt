@@ -559,6 +559,20 @@ moh_hyw_end_situation_effect = {
 	situation:moh_hundred_years_war ?= { end_situation = yes }
 }
 
+# 法兰西完全胜利：将安茹帝国拆分给法兰西帝国与不列颠尼亚帝国；若持有或控制勃艮第王国50%以上法理伯爵领，一并纳入法兰西帝国法理
+moh_hyw_french_victory_de_jure_effect = {
+	title:k_france = { set_de_jure_liege_title = title:e_france }
+	title:k_brittany = { set_de_jure_liege_title = title:e_france }
+	title:k_england = { set_de_jure_liege_title = title:e_britannia }
+	title:k_wales = { set_de_jure_liege_title = title:e_britannia }
+	title:k_scotland = { set_de_jure_liege_title = title:e_britannia }
+	title:k_ireland = { set_de_jure_liege_title = title:e_britannia }
+	if = {
+		limit = { moh_hyw_french_controls_burgundy_trigger = yes }
+		title:k_burgundy = { set_de_jure_liege_title = title:e_france }
+	}
+}
+
 MOH_france_england_union_effect = {
 	add_prestige = medium_prestige_gain
 	add_piety = medium_piety_gain
@@ -577,21 +591,21 @@ MOH_france_england_union_effect = {
 			change = scope:change
 		}
 	}
-	title:k_france = {
-		set_de_jure_liege_title = title:e_angevin
-	}
-	title:k_england = {
-		set_de_jure_liege_title = title:e_angevin
-	}
-	title:k_wales = {
-		set_de_jure_liege_title = title:e_angevin
-	}
-	title:k_burgundy = {
-		set_de_jure_liege_title = title:e_angevin
-	}
-	title:k_brittany = {
-		set_de_jure_liege_title = title:e_angevin
-	}
+	# title:k_france = {
+	# 	set_de_jure_liege_title = title:e_angevin
+	# }
+	# title:k_england = {
+	# 	set_de_jure_liege_title = title:e_angevin
+	# }
+	# title:k_wales = {
+	# 	set_de_jure_liege_title = title:e_angevin
+	# }
+	# title:k_burgundy = {
+	# 	set_de_jure_liege_title = title:e_angevin
+	# }
+	# title:k_brittany = {
+	# 	set_de_jure_liege_title = title:e_angevin
+	# }
 	resolve_title_and_vassal_change = scope:change
 	hidden_effect = { set_primary_title_to = title:e_angevin }
 

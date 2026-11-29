@@ -287,6 +287,18 @@ moh_hyw_france_can_grant_artois_trigger = {
 	}
 }
 
+moh_hyw_french_controls_burgundy_trigger = {
+	OR = {
+		has_title = title:k_burgundy
+		title:k_burgundy = {
+			any_de_jure_county = {
+				percent >= 0.5
+				holder.top_liege ?= root
+			}
+		}
+	}
+}
+
 ##################################################
 # 历史走向：两顶王冠都由AI控制时，战争大致在1453年前后结束
 ##################################################

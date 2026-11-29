@@ -53,6 +53,11 @@ struggle_france_england_ending_france_decision = {
 			add_character_flag = ach_ended_struggle
 		}
 		show_as_tooltip = { dynasty = { add_dynasty_prestige = 10000 } }
+		custom_tooltip = moh_hyw_french_victory_de_jure_tt
+		if = {
+			limit = { moh_hyw_french_controls_burgundy_trigger = yes }
+			custom_tooltip = moh_hyw_french_victory_burgundy_tt
+		}
 		trigger_event = Hundred_Years_War_struggle.1000
 	}
 
@@ -95,7 +100,7 @@ struggle_france_england_ending_england_decision = {
 		prestige_level >= 3
 		OR = {
 			has_primary_title = title:k_england
-			has_primary_title = title:e_britannia
+			highest_held_title_tier >= tier_empire
 		}
 
 		completely_controls = title:k_france
