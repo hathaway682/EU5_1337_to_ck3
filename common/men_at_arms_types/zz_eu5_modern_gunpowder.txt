@@ -53,3 +53,26 @@ eu5_line_infantry = {
  stack = 100
  icon = handgonne
 }
+
+eu5_air_riflemen = {
+ type = gunpowder
+ damage = 110
+ toughness = 25
+ pursuit = 10
+ screen = 20
+ control_value = 4
+ can_recruit = {
+  gunpowder_raise_limit_existing_gunpowder_units < gunpowder_raise_limit_existing_gunpowder_buildings
+  culture = { has_innovation = innovation_eu5_girandoni_air_rifle }
+  NOT = { government_has_flag = government_is_merchant }
+ }
+ counters = { heavy_infantry = 1
+  skirmishers = 1 }
+ buy_cost = { gold = 40 }
+ low_maintenance_cost = { gold = 1.0 }
+ high_maintenance_cost = { gold = 2.5 }
+ provision_cost = 7
+ ai_quality = { value = counter_synergy_ai_weight_gunpowder }
+ stack = 100
+ icon = handgonne
+}
