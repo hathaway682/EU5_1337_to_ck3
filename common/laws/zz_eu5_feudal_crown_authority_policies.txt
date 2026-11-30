@@ -29,6 +29,13 @@ crown_authority_1 = {
 
 	can_pass = {
 		trigger_if = {
+			limit = { should_synchronize_liege_law = no }
+			NOR = {
+				has_realm_law = crown_authority_N1
+				has_realm_law = crown_authority_N2
+			}
+		}
+		trigger_if = {
 			limit = { has_realm_law = crown_authority_0 }
 			custom_description = {
 				subject = root
