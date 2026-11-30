@@ -35,7 +35,6 @@
 	
 			is_valid = {
 				custom_tooltip = { text = eu5_feudal_forced_partition_tt always = yes }
-		scope:liege = { culture = { has_innovation = innovation_eu5_government_size_discovery } }
 				scope:subject = { can_have_confederate_partition_succession_law_trigger = yes }
 			}
 			
@@ -118,7 +117,7 @@
 			score = -2
 		
 	is_valid = {
-				custom_tooltip = { text = eu5_feudal_grant_recognition_tt always = yes } scope:liege = { culture = { has_innovation = innovation_eu5_government_size_discovery } } }
+				custom_tooltip = { text = eu5_feudal_grant_recognition_tt always = yes } scope:liege = { culture = { has_innovation = innovation_noblesse_oblige } } }
 }
 		# 宫廷监察
 		OBLIGATION_Feudal_Vassal_succession_rights_COURT_SUPERVISION = {
@@ -130,27 +129,7 @@
 		
 			is_valid = {
 				custom_tooltip = { text = eu5_feudal_court_supervision_tt always = yes }
-		scope:liege = { culture = { has_innovation = innovation_eu5_generic_bureaucracy_4_advance } }
-				trigger_if = {
-					limit = {
-						scope:liege = {
-							NOR = {
-								culture = {
-									OR = {
-										has_cultural_pillar = ethos_bureaucratic
-										has_cultural_pillar = heritage_byzantine
-										has_cultural_pillar = heritage_chinese
-									}
-								}
-								government_has_mechanic = administrative
-								government_has_flag = FLAG_Government_is_Feudal_admin
-								has_realm_law_flag = FLAG_LAW_Feudal_Vassal_succession_rights_policy_COURT_SUPERVISION
-								has_realm_law_flag = FLAG_LAW_Feudal_Vassal_succession_rights_policy_GOVERNOR_APPOINTMENT
-							}
-						}
-					}
-					scope:liege = { culture = { has_innovation = innovation_baliffs } }
-				}
+		scope:liege = { culture = { has_innovation = innovation_eu5_government_size_discovery } }
 			}
 
 			subject_opinion = 15
@@ -196,26 +175,6 @@
 			is_valid = {
 				custom_tooltip = { text = eu5_feudal_governor_appointment_tt always = yes }
 		scope:liege = { culture = { has_innovation = innovation_eu5_generic_bureaucracy_4_advance } }
-				scope:liege = {
-					trigger_if = {
-						limit = {
-							NOR = {
-								culture = {
-									OR = {
-										has_cultural_pillar = ethos_bureaucratic
-										has_cultural_pillar = heritage_byzantine
-										has_cultural_pillar = heritage_chinese
-									}
-								}
-								government_has_mechanic = administrative
-								government_has_flag = FLAG_Government_is_Feudal_admin
-								has_realm_law_flag = FLAG_LAW_Feudal_Vassal_succession_rights_policy_COURT_SUPERVISION
-								has_realm_law_flag = FLAG_LAW_Feudal_Vassal_succession_rights_policy_GOVERNOR_APPOINTMENT
-							}
-						}
-						culture = { has_innovation = innovation_baliffs }
-					}
-				}
 			}
 			
 			subject_opinion = 20

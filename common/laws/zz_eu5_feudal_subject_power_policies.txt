@@ -73,7 +73,7 @@ LAW_Feudal_Vassal_title_leave_realm_policy_RESTRICTED = {
 	}
 	
 	should_start_with = {
-		culture = { has_innovation = innovation_eu5_government_size_discovery }
+		culture = { has_innovation = innovation_rightful_ownership }
 		OR = {
 			government_has_flag = government_is_feudal
 			government_has_flag = FLAG_Government_is_Feudal
@@ -120,7 +120,7 @@ LAW_Feudal_Vassal_title_leave_realm_policy_RESTRICTED = {
 		value = 20
 	}
 
-	can_pass = { culture = { has_innovation = innovation_eu5_government_size_discovery } }
+	can_pass = { culture = { has_innovation = innovation_rightful_ownership } }
 }
 
 LAW_Feudal_Vassal_revoke_title_policy_PROHIBIT_REVOKE = {
@@ -297,6 +297,7 @@ LAW_Feudal_Vassal_war_policy_PROHIBIT_INTERNAL_WARS = {
 	}
 	
 	should_start_with = {
+		culture = { has_innovation = innovation_eu5_government_size_discovery }
 		OR = {
 			government_has_flag = government_is_feudal
 			government_has_flag = FLAG_Government_is_Feudal
@@ -360,6 +361,8 @@ LAW_Feudal_Vassal_war_policy_PROHIBIT_INTERNAL_WARS = {
 	revoke_cost = {
 		prestige = change_succession_law_prestige_cost
 	}
+
+	can_pass = { culture = { has_innovation = innovation_eu5_government_size_discovery } }
 
 	ai_will_do = {
 		value = 5
