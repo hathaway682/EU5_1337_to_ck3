@@ -1,0 +1,100 @@
+﻿top_liege_redirected_to_border_wars_law = {
+	law_group_type = border_wars_laws
+	index = 0
+
+	flag = top_liege_redirected_to_border_wars_law
+
+	can_keep = {
+		trigger_if = {
+			limit = { is_independent_ruler = yes }
+			NOR = { has_realm_law = crown_authority_N1 has_realm_law = crown_authority_N2 }
+		}
+		is_landed = yes
+		highest_held_title_tier >= tier_duchy
+		#Empire or lower tier
+		highest_held_title_tier < tier_hegemony
+		#Small realm size
+		sub_realm_size < border_war_sized_realm_value
+		#Not an antagonitsic house
+		house ?= {
+			NOT = { has_house_unity_stage = antagonistic }
+		}
+		#Not defending in any civil wars
+		NOT = {
+			any_character_war = {
+				primary_defender = root
+				using_civil_war_cb_trigger = yes
+			}
+		}
+	}
+
+	modifier = { can_vassals_be_attacked = no }
+
+	requires_approve = { always = no }
+
+	ai_will_do = {
+		value = 0
+	}
+}
+
+top_liege_not_redirected_to_border_wars_law = {
+	law_group_type = border_wars_laws
+	index = 1
+
+	flag = top_liege_not_redirected_to_border_wars_law
+
+	can_keep = {
+		is_independent_ruler = yes
+		is_landed = yes
+		highest_held_title_tier >= tier_duchy
+		custom_description = {
+			text = border_wars_laws_triggers
+			value = sub_realm_size
+			OR = {
+				has_realm_law = crown_authority_N1
+				has_realm_law = crown_authority_N2
+				#hegemonies
+				highest_held_title_tier >= tier_hegemony
+				#any large realm
+				sub_realm_size >= border_war_sized_realm_value
+				#antagonistic houses
+				house ?= {
+					has_house_unity_stage = antagonistic
+				}
+				#defending in a civil war
+				any_character_war = {
+					primary_defender = root
+					using_civil_war_cb_trigger = yes
+				}
+			}
+		}
+	}
+
+	should_start_with = {
+		OR = {
+			has_realm_law = crown_authority_N1
+			has_realm_law = crown_authority_N2
+			#hegemonies
+			highest_held_title_tier >= tier_hegemony
+			#any large realm
+			sub_realm_size >= border_war_sized_realm_value
+			#antagonistic houses
+			house ?= {
+				has_house_unity_stage = antagonistic
+			}
+			#defending in a civil war
+			any_character_war = {
+				primary_defender = root
+				using_civil_war_cb_trigger = yes
+			}
+		}
+	}
+
+	modifier = { can_vassals_be_attacked = yes }
+
+	requires_approve = { always = no }
+
+	ai_will_do = {
+		value = 0
+	}
+}
