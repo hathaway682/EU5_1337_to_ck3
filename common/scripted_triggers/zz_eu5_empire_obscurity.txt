@@ -1,0 +1,19 @@
+﻿# ROOT is the emperor; this is the empire title being evaluated.
+eu5_weak_empire_including_tributaries = {
+ tier >= tier_empire
+ is_titular = no
+ is_landless_type_title = no
+ is_head_of_faith = no
+ NOT = {
+  any_in_de_jure_hierarchy = {
+   filter = { tier = tier_county }
+   continue = { tier > tier_county }
+   OR = {
+    holder = root
+    holder = { target_is_liege_or_above = root }
+    holder.top_liege ?= { is_tributary_of_suzerain_or_above = root }
+   }
+   percent >= 0.20
+  }
+ }
+}
