@@ -779,7 +779,14 @@ on_game_start = {
 		title:b_vienna.title_province = { add_special_district_slot = generic_university_district }
 		title:b_slany.title_province = { add_special_district_slot = generic_university_district }
 		title:b_perugia.title_province = { add_special_district_slot = generic_university_district }
-		title:b_pisa.title_province = { add_special_district_slot = generic_university_district }
+		title:b_pisa.title_province = {
+			if = {
+				limit = {
+					has_special_district_slot = no
+				}
+				add_special_district_slot = generic_university_district
+			}
+		}
 		title:b_angadippuram.title_province = { add_special_district_slot = generic_university_district }
 		title:b_janakpur_nepal.title_province = { add_special_district_slot = generic_university_district }
 

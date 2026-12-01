@@ -1,0 +1,774 @@
+##########
+# Porto Pisano
+##########
+eu5_porto_pisano_01 = {
+	construction_time = very_slow_construction_time
+	type_icon = "special_buildings/quanzhou_seaport.dds"
+
+	can_construct_potential = {
+		building_requirement_tribal = no
+	}
+
+	cost_gold = 1000
+
+	character_modifier = {
+		naval_movement_speed_mult = 0.25
+		embarkation_cost_mult = -0.25
+		different_culture_opinion = 5
+	}
+
+	county_modifier = {
+		maritime_tax_mult = 0.15
+		commerce_tax_mult = 0.1
+	}
+
+	province_modifier = {
+		monthly_commerce_tax = 1.5
+		monthly_maritime_tax = 0.5
+		province_size_baseline_add = 40
+	}
+
+	market_modifier = {
+		trade_category_carpentry_supplies_sell_price_mult = special_building_need_sell_price
+		trade_good_stone_sell_price_mult = special_building_need_sell_price
+	}
+
+	ai_value = {
+		base = 10
+		modifier = { # Fill all building slots before going for special buildings
+			factor = 0
+			free_building_slots > 0
+		}
+		ai_special_district_modifier = { LEVEL = 1 }
+	}
+
+	trade_good_need = {
+		trade_good_category = trade_category_carpentry_supplies
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			county_modifier = {
+				prosperity_growth_factor = special_building_need_prosperity_high
+			}
+		}
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_stone
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = 10
+			}
+		}
+	}
+
+	flag = travel_point_of_interest_economic
+}
+
+##########
+# Hanseatic Town Hall
+##########
+eu5_hanseatic_town_hall_01 = {
+	construction_time = very_slow_construction_time
+	type_icon = "special_buildings/doges_palace.dds"
+
+	can_construct_potential = {
+		building_requirement_tribal = no
+	}
+
+	cost_gold = 1000
+
+	character_modifier = {
+		stewardship = 1
+		trade_competitiveness_add = 3
+		trade_capacity_mult = 0.05
+		monthly_prestige_gain_mult = 0.05
+	}
+
+	county_modifier = {
+		commerce_tax_mult = 0.2
+		civic_tax_mult = 0.15
+		build_gold_cost = -0.05
+	}
+
+	province_modifier = {
+		monthly_commerce_tax = 1.5
+		monthly_civic_tax = 0.5
+		province_size_baseline_add = 40
+	}
+
+	market_modifier = {
+		trade_good_furs_sell_price_mult = special_building_need_sell_price
+		trade_category_books_sell_price_mult = special_building_need_sell_price
+		trade_good_stone_sell_price_mult = special_building_need_sell_price
+	}
+
+	ai_value = {
+		base = 10
+		modifier = { # Fill all building slots before going for special buildings
+			factor = 0
+			free_building_slots > 0
+		}
+		ai_special_district_modifier = { LEVEL = 1 }
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_furs
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			county_modifier = {
+				prosperity_growth_factor = special_building_need_prosperity_medium
+			}
+		}
+	}
+
+	trade_good_need = {
+		trade_good_category = trade_category_books
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			province_modifier = {
+				monthly_commerce_tax = special_building_need_tax
+			}
+		}
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_stone
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = 10
+			}
+		}
+	}
+
+	flag = travel_point_of_interest_economic
+}
+
+##########
+# Tribes of Galway
+##########
+eu5_tribes_of_galway_01 = {
+	construction_time = very_slow_construction_time
+	type_icon = "special_buildings/walls_of_genoa.dds"
+
+	can_construct_potential = {
+		building_requirement_tribal = no
+	}
+
+	cost_gold = 1000
+
+	character_modifier = {
+		stewardship = 1
+		trade_competitiveness_add = 2
+		monthly_prestige = 0.25
+	}
+
+	county_modifier = {
+		commerce_tax_mult = 0.15
+		civic_tax_mult = 0.1
+		popular_opinion_add = building_miniscule_popular_opinion_gain
+	}
+
+	province_modifier = {
+		monthly_commerce_tax = 1.5
+		province_size_baseline_add = special_building_province_size_baseline
+	}
+
+	market_modifier = {
+		trade_good_leather_sell_price_mult = special_building_need_sell_price
+		trade_good_textiles_sell_price_mult = special_building_need_sell_price
+	}
+
+	ai_value = {
+		base = 10
+		ai_opinion_baseline_building_modifier = { VALUE = 5 }
+		modifier = { # Fill all building slots before going for special buildings
+			factor = 0
+			free_building_slots > 0
+		}
+		ai_popular_opinion_need_modifier = yes
+		ai_special_district_modifier = { LEVEL = 1 }
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_leather
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			county_modifier = {
+				prosperity_growth_factor = special_building_need_prosperity_medium
+			}
+		}
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_textiles
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			province_modifier = {
+				monthly_commerce_tax = special_building_need_tax
+			}
+		}
+	}
+
+	flag = travel_point_of_interest_economic
+}
+
+##########
+# Royal Atarazanas of Seville
+##########
+eu5_royal_atarazanas_seville_01 = {
+	construction_time = very_slow_construction_time
+	type_icon = "special_buildings/drassanes.dds"
+
+	can_construct_potential = {
+		building_requirement_tribal = no
+	}
+
+	cost_gold = 1000
+
+	character_modifier = {
+		naval_movement_speed_mult = 0.25
+		embarkation_cost_mult = -0.25
+		levy_reinforcement_rate = 0.1
+	}
+
+	county_modifier = {
+		maritime_tax_mult = 0.15
+		levy_size = 0.15
+	}
+
+	province_modifier = {
+		monthly_maritime_tax = 1
+		garrison_size = 0.25
+		province_size_baseline_add = special_building_province_size_baseline
+	}
+
+	market_modifier = {
+		trade_category_carpentry_supplies_sell_price_mult = special_building_need_sell_price
+		trade_good_iron_sell_price_mult = special_building_need_sell_price
+	}
+
+	ai_value = {
+		base = 10
+		modifier = { # Fill all building slots before going for special buildings
+			factor = 0
+			free_building_slots > 0
+		}
+		ai_special_district_modifier = { LEVEL = 1 }
+	}
+
+	trade_good_need = {
+		trade_good_category = trade_category_carpentry_supplies
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			county_modifier = {
+				prosperity_growth_factor = special_building_need_prosperity_medium
+			}
+		}
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_iron
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			province_modifier = {
+				monthly_maritime_tax = special_building_need_tax
+			}
+		}
+	}
+
+	flag = travel_point_of_interest_martial
+}
+
+##########
+# Qal'at al-Mashwar
+##########
+eu5_qalat_al_mashwar_01 = {
+	construction_time = very_slow_construction_time
+	type_icon = "special_buildings/aljaferia.dds"
+
+	can_construct_potential = {
+		building_requirement_tribal = no
+	}
+
+	cost_gold = 1000
+
+	character_modifier = {
+		monthly_dynasty_prestige_mult = 0.05
+		diplomacy_per_prestige_level = 1
+		court_grandeur_baseline_add = 5
+	}
+
+	max_garrison = good_building_max_garrison_tier_2
+
+	county_modifier = {
+		civic_tax_mult = 0.1
+		control_baseline_add = 5
+	}
+
+	province_modifier = {
+		defender_holding_advantage = normal_building_advantage_tier_3
+		fort_level = good_building_fort_level_tier_2
+		travel_danger = -20
+		province_size_baseline_add = special_building_province_size_baseline
+	}
+
+	market_modifier = {
+		trade_good_stone_sell_price_mult = special_building_need_sell_price
+		trade_good_textiles_sell_price_mult = special_building_need_sell_price
+	}
+
+	ai_value = {
+		base = 10
+		culture_likely_to_fortify_modifier = yes
+		ai_control_baseline_building_modifier = { VALUE = 5 }
+		modifier = { # Fill all building slots before going for special buildings
+			factor = 0
+			free_building_slots > 0
+		}
+		ai_control_need_modifier = yes
+		ai_special_district_modifier = { LEVEL = 1 }
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_stone
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			county_modifier = {
+				prosperity_growth_factor = special_building_need_prosperity_medium
+			}
+		}
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_textiles
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			province_modifier = {
+				monthly_civic_tax = special_building_need_tax
+			}
+		}
+	}
+
+	flag = travel_point_of_interest_martial
+}
+
+##########
+# Hassan Tower
+##########
+eu5_hassan_tower_01 = {
+	effect_desc = {
+		triggered_desc = {
+			trigger = { has_dlc_feature = legends_of_the_dead }
+			desc = building_funeral_effect_desc
+		}
+	}
+
+	construction_time = very_slow_construction_time
+	type_icon = "special_buildings/qutb_minar.dds"
+
+	can_construct_potential = {
+		building_requirement_tribal = no
+	}
+
+	is_enabled = {
+		custom_description = {
+			text = holy_site_muslim_or_holy_site_trigger
+			OR = {
+				islam_or_syncretic_with_islam_trigger = { CHARACTER = scope:holder }
+				custom_description = {
+					text = holy_site_building_trigger
+					barony = {
+						is_holy_site_of = scope:holder.faith
+					}
+				}
+			}
+		}
+	}
+
+	show_disabled = yes
+
+	cost_gold = 1000
+
+	character_modifier = {
+		monthly_piety = 0.15
+		monthly_prestige = 0.2
+	}
+
+	county_modifier = {
+		religious_tax_mult = 0.05
+		popular_opinion_add = building_tiny_popular_opinion_gain
+	}
+
+	on_complete = {
+		mandala_built_piety_duchy_building_t3_effect = yes
+	}
+
+	ai_value = {
+		base = 10
+		ai_pious_building_preference_modifier = yes
+		ai_opinion_baseline_building_modifier = { VALUE = 2 }
+		modifier = { # Fill all building slots before going for special buildings
+			factor = 0
+			free_building_slots > 0
+		}
+		ai_special_district_modifier = { LEVEL = 1 }
+	}
+
+	next_building = eu5_hassan_tower_02
+
+	flag = travel_point_of_interest_religious
+	flag = holy_building
+	flag = holy_building_islam
+}
+
+##########
+# Completed Mosque of Hassan (Hassan Tower Upgrade)
+##########
+eu5_hassan_tower_02 = {
+	effect_desc = {
+		triggered_desc = {
+			trigger = { has_dlc_feature = legends_of_the_dead }
+			desc = building_funeral_effect_desc
+		}
+	}
+
+	construction_time = very_slow_construction_time
+	type_icon = "special_buildings/great_mosque_of_samarra.dds"
+
+	can_construct_potential = {
+		building_requirement_tribal = no
+	}
+	can_construct_showing_failures_only = {
+		holding_district_level_2_trigger = yes
+	}
+	can_construct = {
+		custom_description = {
+			text = holy_site_muslim_or_holy_site_trigger
+			OR = {
+				barony = {
+					is_holy_site_of = scope:holder.faith
+				}
+				islam_or_syncretic_with_islam_trigger = { CHARACTER = scope:holder }
+			}
+		}
+		building_stonework_high_medieval_trigger = yes
+	}
+
+	is_enabled = {
+		custom_description = {
+			text = holy_site_muslim_or_holy_site_trigger
+			OR = {
+				islam_or_syncretic_with_islam_trigger = { CHARACTER = scope:holder }
+				custom_description = {
+					text = holy_site_building_trigger
+					barony = {
+						is_holy_site_of = scope:holder.faith
+					}
+				}
+			}
+		}
+	}
+
+	show_disabled = yes
+
+	cost_gold = 2000
+
+	character_modifier = {
+		monthly_piety = 0.8
+		monthly_prestige_gain_mult = 0.1
+		monthly_dynasty_prestige_mult = 0.1
+		clergy_opinion = 10
+		different_culture_opinion = 5
+	}
+
+	county_modifier = {
+		religious_tax_mult = 0.25
+		popular_opinion_add = building_medium_popular_opinion_gain
+		control_baseline_add = 5
+	}
+
+	province_modifier = {
+		monthly_religious_tax = 1.5
+		province_size_baseline_add = 40
+	}
+
+	on_complete = {
+		mandala_built_piety_duchy_building_t3_effect = yes
+	}
+
+	market_modifier = {
+		trade_good_incense_sell_price_mult = special_building_need_sell_price
+		trade_good_stone_sell_price_mult = special_building_need_sell_price
+		trade_category_books_sell_price_mult = special_building_need_sell_price
+	}
+
+	ai_value = {
+		base = 10
+		ai_pious_building_preference_modifier = yes
+		ai_opinion_baseline_building_modifier = { VALUE = 10 }
+		modifier = { # Fill all building slots before going for special buildings
+			factor = 0
+			free_building_slots > 0
+		}
+		ai_popular_opinion_need_modifier = yes
+		ai_special_district_modifier = { LEVEL = 2 }
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_incense
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			county_modifier = {
+				prosperity_growth_factor = special_building_need_prosperity_very_high
+			}
+		}
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_stone
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = 10
+			}
+		}
+	}
+
+	trade_good_need = {
+		trade_good_category = trade_category_books
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			province_modifier = {
+				monthly_religious_tax = special_building_need_tax
+			}
+		}
+	}
+
+	flag = travel_point_of_interest_religious
+	flag = holy_building
+	flag = holy_building_islam
+	flag = religious_studies_location
+}
+
+##########
+# Great Mosque of Algiers
+##########
+eu5_great_mosque_algiers_01 = {
+	effect_desc = {
+		triggered_desc = {
+			trigger = { has_dlc_feature = legends_of_the_dead }
+			desc = building_funeral_effect_desc
+		}
+	}
+
+	construction_time = very_slow_construction_time
+	type_icon = "special_buildings/great_mosque_of_cordoba.dds"
+
+	can_construct_potential = {
+		building_requirement_tribal = no
+	}
+
+	is_enabled = {
+		custom_description = {
+			text = holy_site_muslim_or_holy_site_trigger
+			OR = {
+				islam_or_syncretic_with_islam_trigger = { CHARACTER = scope:holder }
+				custom_description = {
+					text = holy_site_building_trigger
+					barony = {
+						is_holy_site_of = scope:holder.faith
+					}
+				}
+			}
+		}
+	}
+
+	show_disabled = yes
+
+	cost_gold = 1000
+
+	character_modifier = {
+		different_culture_opinion = 5
+		monthly_piety = 0.5
+		monthly_dynasty_prestige_mult = 0.05
+	}
+
+	county_modifier = {
+		religious_tax_mult = 0.15
+		commerce_tax_mult = 0.1
+	}
+
+	province_modifier = {
+		monthly_religious_tax = 0.5
+		province_size_baseline_add = 40
+	}
+
+	on_complete = {
+		mandala_built_piety_duchy_building_t3_effect = yes
+	}
+
+	market_modifier = {
+		trade_good_incense_sell_price_mult = special_building_need_sell_price
+		trade_category_books_sell_price_mult = special_building_need_sell_price
+	}
+
+	ai_value = {
+		base = 10
+		ai_pious_building_preference_modifier = yes
+		modifier = { # Fill all building slots before going for special buildings
+			factor = 0
+			free_building_slots > 0
+		}
+		ai_special_district_modifier = { LEVEL = 1 }
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_incense
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			county_modifier = {
+				prosperity_growth_factor = special_building_need_prosperity_high
+			}
+		}
+	}
+
+	trade_good_need = {
+		trade_good_category = trade_category_books
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			province_modifier = {
+				monthly_religious_tax = special_building_need_tax
+			}
+		}
+	}
+
+	flag = travel_point_of_interest_religious
+	flag = holy_building
+	flag = holy_building_islam
+	flag = religious_studies_location
+}
+
+##########
+# Great Zimbabwe (Unified Great Enclosure, Great Hill Complex, Great Valley Complex)
+##########
+eu5_great_zimbabwe_01 = {
+	construction_time = very_slow_construction_time
+	type_icon = "special_buildings/ghana_palace.dds"
+
+	can_construct = {
+		building_monument_tribal_trigger = yes
+	}
+
+	cost_gold = 1500
+
+	character_modifier = {
+		monthly_dynasty_prestige_mult = 0.05
+		monthly_prestige_gain_mult = 0.05
+		court_grandeur_baseline_add = 5
+		learning = 1
+	}
+
+	county_modifier = {
+		civic_tax_mult = 0.2
+		control_baseline_add = 5
+		defender_holding_advantage = 5
+		hostile_raid_time = 0.5
+	}
+
+	province_modifier = {
+		fort_level = good_building_fort_level_tier_1
+		garrison_size = 0.5
+		monthly_civic_tax = 1
+		province_size_baseline_add = 40
+		travel_danger = -20
+	}
+
+	market_modifier = {
+		trade_good_stone_sell_price_mult = special_building_need_sell_price
+		trade_good_cattle_sell_price_mult = special_building_need_sell_price
+		trade_good_gold_sell_price_mult = special_building_need_sell_price
+	}
+
+	ai_value = {
+		base = 10
+		ai_control_baseline_building_modifier = { VALUE = 5 }
+		modifier = { # Fill all building slots before going for special buildings
+			factor = 0
+			free_building_slots > 0
+		}
+		ai_control_need_modifier = yes
+		ai_special_district_modifier = { LEVEL = 1 }
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_stone
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = 10
+			}
+		}
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_cattle
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			county_modifier = {
+				prosperity_growth_factor = special_building_need_prosperity_high
+			}
+		}
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_gold
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			province_modifier = {
+				monthly_commerce_tax = special_building_need_tax
+			}
+		}
+	}
+
+	flag = travel_point_of_interest_wonder
+}
