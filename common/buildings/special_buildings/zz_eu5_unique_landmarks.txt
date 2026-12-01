@@ -772,3 +772,682 @@ eu5_great_zimbabwe_01 = {
 
 	flag = travel_point_of_interest_wonder
 }
+
+##########
+# Great Temple of Tenochtitlan
+##########
+eu5_great_temple_tenochtitlan_01 = {
+	construction_time = very_slow_construction_time
+
+	type_icon = "special_buildings/pyramid_lingapura.dds"
+
+	can_construct_potential = {
+		building_monument_tribal_trigger = yes
+	}
+
+	cost_gold = 1500
+
+	character_modifier = {
+		monthly_piety_gain_mult = 0.2
+		monthly_prestige_gain_mult = 0.15
+		dread_baseline_add = 10
+	}
+
+	county_modifier = {
+		civic_tax_mult = 0.15
+		prosperity_growth = 0.15
+	}
+
+	province_modifier = {
+		monthly_civic_tax = 1
+		province_size_baseline_add = special_building_province_size_baseline
+	}
+
+	market_modifier = {
+		trade_good_stone_sell_price_mult = special_building_need_sell_price
+		trade_good_incense_sell_price_mult = special_building_need_sell_price
+		trade_good_gold_sell_price_mult = special_building_need_sell_price
+	}
+
+	ai_value = {
+		base = 10
+		modifier = { # Fill all building slots before going for special buildings
+			factor = 0
+			free_building_slots > 0
+		}
+		ai_special_district_modifier = { LEVEL = 1 }
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_stone
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			county_modifier = {
+				prosperity_growth_factor = special_building_need_prosperity_high
+			}
+		}
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_incense
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			province_modifier = {
+				monthly_civic_tax = special_building_need_tax
+			}
+		}
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_gold
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			province_modifier = {
+				monthly_commerce_tax = special_building_need_tax
+			}
+		}
+	}
+
+	flag = travel_point_of_interest_religious
+}
+
+##########
+# Woodhenge of Cahokia
+##########
+eu5_woodhenge_of_cahokia_01 = {
+	construction_time = slow_construction_time
+
+	type_icon = "special_buildings/stonehenge.dds"
+
+	can_construct_potential = {
+		building_monument_tribal_trigger = yes
+	}
+
+	cost_gold = 1000
+
+	character_modifier = {
+		learning = 2
+		monthly_learning_lifestyle_xp_gain_mult = 0.15
+		monthly_piety_gain_mult = 0.15
+	}
+
+	county_modifier = {
+		prosperity_growth = 0.15
+		popular_opinion_add = 10
+	}
+
+	province_modifier = {
+		province_size_baseline_add = special_building_province_size_baseline
+	}
+
+	market_modifier = {
+		trade_good_wood_sell_price_mult = special_building_need_sell_price
+	}
+
+	ai_value = {
+		base = 10
+		ai_pious_building_preference_modifier = yes
+		modifier = { # Fill all building slots before going for special buildings
+			factor = 0
+			free_building_slots > 0
+		}
+		ai_special_district_modifier = { LEVEL = 1 }
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			county_modifier = {
+				prosperity_growth_factor = special_building_need_prosperity_medium
+			}
+		}
+	}
+
+	flag = travel_point_of_interest_religious
+}
+
+##########
+# Machu Picchu
+##########
+eu5_machu_picchu_01 = {
+	construction_time = very_slow_construction_time
+
+	type_icon = "special_buildings/petra.dds"
+
+	can_construct_potential = {
+		building_requirement_tribal = no
+	}
+
+	can_construct = {
+		building_monument_tribal_trigger = yes
+	}
+
+	cost_gold = 2000
+
+	character_modifier = {
+		monthly_prestige_gain_mult = 0.15
+		court_grandeur_baseline_add = 5
+		learning = 1
+	}
+
+	county_modifier = {
+		civic_tax_mult = 0.1
+		defender_holding_advantage = 5
+		supply_limit_mult = 0.25
+	}
+
+	province_modifier = {
+		fort_level = 2
+		garrison_size = 0.25
+		travel_danger = -15
+		province_size_baseline_add = special_building_province_size_baseline
+	}
+
+	market_modifier = {
+		trade_good_stone_sell_price_mult = special_building_need_sell_price
+		trade_good_gold_sell_price_mult = special_building_need_sell_price
+	}
+
+	ai_value = {
+		base = 10
+		modifier = { # Fill all building slots before going for special buildings
+			factor = 0
+			free_building_slots > 0
+		}
+		ai_special_district_modifier = { LEVEL = 1 }
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_stone
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			county_modifier = {
+				prosperity_growth_factor = special_building_need_prosperity_high
+			}
+		}
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_gold
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			province_modifier = {
+				monthly_commerce_tax = special_building_need_tax
+			}
+		}
+	}
+
+	flag = travel_point_of_interest_wonder
+}
+
+##########
+# Sacsayhuamán
+##########
+eu5_sacsayhuaman_01 = {
+	construction_time = very_slow_construction_time
+
+	type_icon = "special_buildings/walls_of_benin.dds"
+
+	can_construct_potential = {
+		building_requirement_tribal = no
+	}
+
+	can_construct = {
+		building_monument_tribal_trigger = yes
+	}
+
+	cost_gold = 1500
+
+	character_modifier = {
+		dread_baseline_add = 10
+		monthly_prestige_gain_mult = 0.1
+	}
+
+	county_modifier = {
+		defender_holding_advantage = 8
+		hostile_raid_time = 0.5
+		control_baseline_add = 5
+	}
+
+	province_modifier = {
+		fort_level = good_building_fort_level_tier_1
+		garrison_size = 0.5
+		levy_size = 0.25
+	}
+
+	market_modifier = {
+		trade_good_stone_sell_price_mult = special_building_need_sell_price
+	}
+
+	ai_value = {
+		base = 10
+		culture_likely_to_fortify_modifier = yes
+		modifier = { # Fill all building slots before going for special buildings
+			factor = 0
+			free_building_slots > 0
+		}
+		ai_special_district_modifier = { LEVEL = 1 }
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_stone
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			county_modifier = {
+				control_growth_factor = special_building_need_control
+			}
+		}
+	}
+
+	flag = travel_point_of_interest_martial
+}
+
+##########
+# Cliff Palace of Mesa Verde
+##########
+eu5_cliff_palace_mesa_verde_01 = {
+	construction_time = very_slow_construction_time
+
+	type_icon = "special_buildings/petra.dds"
+
+	can_construct_potential = {
+		building_monument_tribal_trigger = yes
+	}
+
+	cost_gold = 1000
+
+	county_modifier = {
+		defender_holding_advantage = 5
+		supply_limit_mult = 0.2
+		prosperity_growth = 0.1
+	}
+
+	province_modifier = {
+		fort_level = 2
+		garrison_size = 0.25
+		province_size_baseline_add = special_building_province_size_baseline
+	}
+
+	market_modifier = {
+		trade_good_stone_sell_price_mult = special_building_need_sell_price
+	}
+
+	ai_value = {
+		base = 10
+		modifier = { # Fill all building slots before going for special buildings
+			factor = 0
+			free_building_slots > 0
+		}
+		ai_special_district_modifier = { LEVEL = 1 }
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_stone
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			county_modifier = {
+				prosperity_growth_factor = special_building_need_prosperity_medium
+			}
+		}
+	}
+
+	flag = travel_point_of_interest_wonder
+}
+
+##########
+# Pyramids of Teotihuacan
+##########
+eu5_pyramids_of_teotihuacan_01 = {
+	construction_time = very_slow_construction_time
+
+	type_icon = "special_buildings/the_pyramids.dds"
+
+	can_construct_potential = {
+		building_monument_tribal_trigger = yes
+	}
+
+	cost_gold = 3000
+
+	character_modifier = {
+		monthly_dynasty_prestige_mult = 0.05
+		monthly_piety_gain_mult = 0.15
+		short_reign_duration_mult = -0.15
+	}
+
+	county_modifier = {
+		civic_tax_mult = 0.1
+	}
+
+	province_modifier = {
+		trade_good_stone_production_add = 20
+		province_size_baseline_add = special_building_province_size_baseline
+	}
+
+	market_modifier = {
+		trade_good_stone_sell_price_mult = special_building_need_sell_price
+		trade_good_incense_sell_price_mult = special_building_need_sell_price
+	}
+
+	ai_value = {
+		base = 10
+		modifier = { # Fill all building slots before going for special buildings
+			factor = 0
+			free_building_slots > 0
+		}
+		ai_special_district_modifier = { LEVEL = 1 }
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_stone
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			county_modifier = {
+				prosperity_growth_factor = special_building_need_prosperity_high
+			}
+		}
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_incense
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			province_modifier = {
+				monthly_civic_tax = special_building_need_tax
+			}
+		}
+	}
+
+	flag = travel_point_of_interest_wonder
+}
+
+##########
+# Chichén Itzá Observatory
+##########
+eu5_chichen_itza_observatory_01 = {
+	construction_time = very_slow_construction_time
+
+	type_icon = "special_buildings/dengfeng_observatory.dds"
+
+	can_construct_potential = {
+		building_monument_tribal_trigger = yes
+	}
+
+	cost_gold = 1500
+
+	county_holder_character_modifier = {
+		learning = 2
+		cultural_head_fascination_mult = 0.1
+		monthly_learning_lifestyle_xp_gain_mult = 0.1
+	}
+
+	county_modifier = {
+		civic_tax_mult = 0.1
+		prosperity_growth = 0.1
+	}
+
+	province_modifier = {
+		province_size_baseline_add = special_building_province_size_baseline
+	}
+
+	market_modifier = {
+		trade_category_books_sell_price_mult = special_building_need_sell_price
+	}
+
+	ai_value = {
+		base = 10
+		modifier = { # Fill all building slots before going for special buildings
+			factor = 0
+			free_building_slots > 0
+		}
+		ai_special_district_modifier = { LEVEL = 1 }
+	}
+
+	trade_good_need = {
+		trade_good_category = trade_category_books
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			county_modifier = {
+				prosperity_growth_factor = special_building_need_prosperity_medium
+			}
+		}
+	}
+
+	flag = travel_point_of_interest_learning
+}
+
+##########
+# Great Pyramid of Cholula
+##########
+eu5_great_pyramid_cholula_01 = {
+	construction_time = very_slow_construction_time
+
+	type_icon = "special_buildings/pyramid_lingapura.dds"
+
+	can_construct_potential = {
+		building_monument_tribal_trigger = yes
+	}
+
+	cost_gold = 2500
+
+	character_modifier = {
+		monthly_piety_gain_mult = 0.15
+		monthly_prestige_gain_mult = 0.1
+		different_faith_opinion = 5
+	}
+
+	county_modifier = {
+		civic_tax_mult = 0.15
+		prosperity_growth = 0.15
+	}
+
+	province_modifier = {
+		monthly_civic_tax = 1
+		fort_level = 1
+		province_size_baseline_add = special_building_province_size_baseline
+	}
+
+	market_modifier = {
+		trade_good_ceramics_sell_price_mult = special_building_need_sell_price
+		trade_good_incense_sell_price_mult = special_building_need_sell_price
+	}
+
+	ai_value = {
+		base = 10
+		modifier = { # Fill all building slots before going for special buildings
+			factor = 0
+			free_building_slots > 0
+		}
+		ai_special_district_modifier = { LEVEL = 1 }
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_ceramics
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			county_modifier = {
+				prosperity_growth_factor = special_building_need_prosperity_high
+			}
+		}
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_incense
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			province_modifier = {
+				monthly_civic_tax = special_building_need_tax
+			}
+		}
+	}
+
+	flag = travel_point_of_interest_religious
+}
+
+##########
+# Gate of the Sun (Tiwanaku)
+##########
+eu5_gate_of_the_sun_tiwanaku_01 = {
+	construction_time = very_slow_construction_time
+
+	type_icon = "special_buildings/cathedral_pagan.dds"
+
+	can_construct_potential = {
+		building_monument_tribal_trigger = yes
+	}
+
+	cost_gold = 2000
+
+	character_modifier = {
+		learning = 1
+		monthly_dynasty_prestige_mult = 0.05
+		monthly_piety_gain_mult = 0.15
+	}
+
+	county_modifier = {
+		civic_tax_mult = 0.1
+		control_baseline_add = 5
+		prosperity_growth = 0.1
+	}
+
+	province_modifier = {
+		trade_good_stone_production_add = 10
+		province_size_baseline_add = special_building_province_size_baseline
+	}
+
+	market_modifier = {
+		trade_good_stone_sell_price_mult = special_building_need_sell_price
+		trade_good_gold_sell_price_mult = special_building_need_sell_price
+	}
+
+	ai_value = {
+		base = 10
+		modifier = { # Fill all building slots before going for special buildings
+			factor = 0
+			free_building_slots > 0
+		}
+		ai_special_district_modifier = { LEVEL = 1 }
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_stone
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			county_modifier = {
+				prosperity_growth_factor = special_building_need_prosperity_medium
+			}
+		}
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_gold
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			province_modifier = {
+				monthly_commerce_tax = special_building_need_tax
+			}
+		}
+	}
+
+	flag = travel_point_of_interest_religious
+}
+
+##########
+# Sacred City of Caral
+##########
+eu5_sacred_city_caral_01 = {
+	construction_time = very_slow_construction_time
+
+	type_icon = "special_buildings/the_pyramids.dds"
+
+	can_construct_potential = {
+		building_monument_tribal_trigger = yes
+	}
+
+	cost_gold = 2000
+
+	character_modifier = {
+		learning = 2
+		monthly_dynasty_prestige_mult = 0.05
+		cultural_head_fascination_mult = 0.05
+	}
+
+	county_modifier = {
+		civic_tax_mult = 0.1
+		prosperity_growth = 0.15
+	}
+
+	province_modifier = {
+		province_size_baseline_add = special_building_province_size_baseline
+	}
+
+	market_modifier = {
+		trade_good_stone_sell_price_mult = special_building_need_sell_price
+		trade_good_textiles_sell_price_mult = special_building_need_sell_price
+	}
+
+	ai_value = {
+		base = 10
+		modifier = { # Fill all building slots before going for special buildings
+			factor = 0
+			free_building_slots > 0
+		}
+		ai_special_district_modifier = { LEVEL = 1 }
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_stone
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			county_modifier = {
+				prosperity_growth_factor = special_building_need_prosperity_medium
+			}
+		}
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_textiles
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			province_modifier = {
+				monthly_commerce_tax = special_building_need_tax
+			}
+		}
+	}
+
+	flag = travel_point_of_interest_wonder
+}
