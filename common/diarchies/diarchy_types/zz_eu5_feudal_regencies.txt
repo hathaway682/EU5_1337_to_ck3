@@ -1,0 +1,175 @@
+﻿DIARCHY_Dfp_regent = {
+	start = { always = yes }
+	end = { always = no }
+
+	# 摄政指令
+	mandate = fill_coffers
+	mandate = swell_armies
+	mandate = promote_authority
+	## Aptitudes.
+	aptitude_score = {
+		add = mandate_type_qualification:fill_coffers
+		add = mandate_type_qualification:swell_armies
+		add = mandate_type_qualification:promote_authority
+	}
+	
+	# 权力分享
+	power_level = {
+		swing = 0
+		hidden_parameter = vizier_sits_in_the_council_instead_of_spouse
+		hidden_parameter = diarchy_is_primeministership
+		hidden_parameter = mandate_tempo_slow
+	}
+	power_level = {
+		swing = 0
+		hidden_parameter = vizier_cannot_be_snaked
+		parameter = primeminister_dismissal_will_upset_administration
+		parameter = unlock_syphon_treasury_interaction
+		parameter = diarch_gets_a_free_change_on_vassal_contract
+	}
+	power_level = {
+		swing = 15
+		parameter = regency_free_end_below_this_point
+		parameter = unlock_shift_privileges_interaction
+		parameter = unlock_legal_meddling_interaction
+	}
+	power_level = {
+		swing = 35
+		parameter = regency_cant_be_ended_above_this_point
+		parameter = unlock_diarch_revoke_title_interaction
+		parameter = unlock_diarch_retract_vassal_interaction
+		parameter = unlock_diarch_imprison_interaction
+		parameter = liege_pays_currency_surcharge_for_mundane_interactions_mild
+	}
+	power_level = {
+		swing = 60
+		parameter = liege_pays_currency_surcharge_for_mundane_interactions_major
+		parameter = regents_can_try_to_overthrow_present_lieges
+		parameter = regents_can_try_to_overthrow_present_lieges_help
+	}
+	power_level = {
+		swing = 90
+		parameter = liege_pays_currency_surcharge_for_mundane_interactions_massive
+	}
+
+	# Trend towards an even balance of power.
+	swing_balance = {
+		value = 50
+	}
+
+	succession = yes
+	# Candidate scoring for succession.
+	candidate_score = {
+		add = diarchy_dfp_regent_succession_score_value
+	}
+
+	loyalty_score = {
+		add = {
+			value = -50
+			desc = tt_liege_is_titular
+		}
+		add = diarch_loyalty_score_type_regency_value
+	}
+
+	end_interaction = INTERACTION_Liege_dismiss_dfp_regent
+
+	liege_modifier = {
+		name = from_diarch_domain_limit_bonus
+		domain_limit = 1
+		scale = {
+			add = stewardship
+			divide = 6
+		}
+	}
+
+	diarch_modifier = {
+		name = to_diarch_stress_gain
+		stress_gain_mult = 0.3
+	}
+}
+
+DIARCHY_Standing_dfp_regent = {
+	start = { always = yes }
+	end = { always = no }
+
+	# 摄政指令
+	mandate = fill_coffers
+	mandate = swell_armies
+	mandate = promote_authority
+	## Aptitudes.
+	aptitude_score = {
+		add = mandate_type_qualification:fill_coffers
+		add = mandate_type_qualification:swell_armies
+		add = mandate_type_qualification:promote_authority
+	}
+	
+	# 权力分享
+	power_level = {
+		swing = 0
+		hidden_parameter = vizier_sits_in_the_council_instead_of_spouse
+		hidden_parameter = diarchy_is_primeministership
+		hidden_parameter = mandate_tempo_slow
+	}
+	power_level = {
+		swing = 0
+		hidden_parameter = vizier_cannot_be_snaked
+		parameter = primeminister_dismissal_will_upset_administration
+		parameter = unlock_syphon_treasury_interaction
+		parameter = diarch_gets_a_free_change_on_vassal_contract
+	}
+	power_level = {
+		swing = 15	
+		parameter = regency_free_end_below_this_point
+		parameter = unlock_shift_privileges_interaction
+		parameter = unlock_legal_meddling_interaction
+	}
+	power_level = {
+		swing = 35
+		parameter = regency_cant_be_ended_above_this_point
+		parameter = unlock_diarch_revoke_title_interaction
+		parameter = unlock_diarch_retract_vassal_interaction
+		parameter = unlock_diarch_imprison_interaction
+		parameter = liege_pays_currency_surcharge_for_mundane_interactions_mild
+	}
+	power_level = {
+		swing = 60
+		parameter = regents_can_try_to_overthrow_present_lieges
+		parameter = regents_can_try_to_overthrow_present_lieges_help
+		parameter = liege_pays_currency_surcharge_for_mundane_interactions_major
+	}
+	power_level = {
+		swing = 90
+		parameter = liege_pays_currency_surcharge_for_mundane_interactions_massive
+	}
+
+	# Trend towards an even balance of power.
+	swing_balance = {
+		value = 50
+	}
+
+	succession = no
+
+	loyalty_score = {
+		add = {
+			value = -50
+			desc = tt_liege_is_titular
+		}
+		add = diarch_loyalty_score_type_regency_value
+	}
+
+	end_interaction = INTERACTION_Liege_dismiss_dfp_regent
+
+	liege_modifier = {
+		name = from_diarch_domain_limit_bonus
+		domain_limit = 1
+		scale = {
+			add = stewardship
+			divide = 6
+		}
+	}
+
+	diarch_modifier = {
+		name = to_diarch_stress_gain
+		stress_gain_mult = 0.3
+	}
+}

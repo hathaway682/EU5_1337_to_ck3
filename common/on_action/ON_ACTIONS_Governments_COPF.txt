@@ -1,0 +1,417 @@
+﻿##### 连接到原版触发器 ##### =============================================================================================================================================
+
+## 每季度（ROOT：所有可玩角色）
+quarterly_playable_pulse = {
+	on_actions = {
+		ON_Feudal_subject_supervisor_Validation
+		ON_Feudal_governor_Validation
+	}
+}
+## 任何角色死亡时（ROOT：死亡者）# 此事件在死亡前触发
+on_death = {
+	on_actions = {
+		ON_Noble_family_succession_COPF
+		ON_Denied_title_holder_liege_Death
+		ON_Denied_title_holder_Death
+		ON_Feudal_subject_supervisor_Death
+		ON_Feudal_bureaucrat_Death
+	}
+}
+## 获得头衔时（头衔获得已发生）
+on_title_gain = {
+	on_actions = {
+		ON_Denied_title_Returned
+	}
+	# ROOT【获得头衔的新领主】
+	# scope:title【获得的头衔】
+	# scope:previous_holder【头衔之前的领主】
+
+	# 头衔相关on_action都有scope:transfer_type【头衔转移理由】
+	# flag:conquest
+	# flag:conquest_holy_war
+	# flag:conquest_claim
+	# flag:conquest_populist
+	# flag:inheritance
+	# flag:abdication
+	# flag:destroyed
+	# flag:created
+	# flag:usurped
+	# flag:granted
+	# flag:revoked
+	# flag:election
+	# flag:independency
+	# flag:returned
+	# flag:leased_out
+	# flag:lease_revoked
+	# flag:faction_demand
+	# flag:swear_fealty
+	# flag:stepped_down
+}
+## 头衔等级提升时
+on_rank_up = {
+	on_actions = {
+		ON_Feudal_admin_non_castle_holding_granted
+		ON_Feudal_subject_Titled
+	}
+	# ROOT【头衔等级提升的角色】
+	# scope:title（之前的主头衔）
+}
+
+##### 自定义触发器 ##### =============================================================================================================================================
+
+## 当有无地角色获得头衔成为新封臣时
+ON_Feudal_subject_Titled = {
+	trigger = {
+		THIS != top_liege
+		OR = {
+			NOT = { exists = scope:title }
+			scope:title ?= { is_noble_family_title = yes }
+		}
+		liege ?= {
+			OR = {
+				government_has_flag = government_is_feudal
+				government_has_flag = FLAG_Government_is_Feudal
+				government_has_flag = FLAG_Government_is_Feudal_admin
+			}
+		}
+		OR = {
+			government_has_flag = government_is_feudal
+			government_has_flag = FLAG_Government_is_Feudal
+			government_has_flag = FLAG_Government_is_Feudal_admin
+		}
+		primary_title.tier >= tier_county
+		OR = {
+			scope:transfer_type = flag:granted
+			has_character_flag = FLAG_Newly_granted_vassal
+		}
+		NOR = {
+			has_character_flag = FLAG_Feudal_supervisor
+			has_character_flag = FLAG_Feudal_bureaucrat
+		}
+	}
+	effect = {
+		# 设定新任封臣的继承权封臣契约
+		EFFECT_Setup_new_subject_contract = yes
+		# 如果是高君权或绝对军权则给予领主对封臣的牵制
+		liege ?= {
+			if = {
+				limit = {
+					OR = {
+						has_realm_law = crown_authority_2
+						has_realm_law = crown_authority_3
+					}
+					NOT = { has_hook = ROOT } # js_compat_cop_121
+				}
+				add_hook = {
+					type = favor_hook
+					target = ROOT
+				}
+			}
+		}
+		if = {
+			limit = { has_character_flag = FLAG_Newly_granted_vassal }
+			remove_character_flag = FLAG_Newly_granted_vassal
+		}
+	}
+}
+
+## 确保该是总督的封臣是总督
+ON_Feudal_governor_Validation = {
+	trigger = {
+		THIS != top_liege
+		OR = {
+			government_has_flag = government_is_feudal
+			government_has_flag = FLAG_Government_is_Feudal
+			government_has_flag = FLAG_Government_is_Feudal_admin
+		}
+		subject_contract_has_flag = FLAG_Succession_rights_GOVERNOR_APPOINTMENT
+		NOT = { has_character_flag = FLAG_Vassal_deciding_to_become_governor_or_not }
+	}
+	effect = {
+		if = {
+			limit = { NOT = { government_has_flag = FLAG_Government_is_Feudal_admin } }
+			EFFECT_Change_to_feudal_admin = yes
+			# 生成世族
+			if = {
+				limit = {
+					primary_title.tier >= tier_duchy
+					is_lowborn = no
+					dynasty ?= {
+						THIS != PREV.liege.dynasty
+						THIS != PREV.top_liege.dynasty
+						dynasty_prestige_level > 2
+					}
+				}
+				EFFECT_Create_feudal_noble_family_title = yes
+			}
+		}
+		# 继承法改成总督任命制
+		if = {
+			limit = { NOT = { has_realm_law = LAW_Succession_Feudal_governor_appointment } }
+			add_realm_law = LAW_Succession_Feudal_governor_appointment
+		}
+	}
+}
+
+## 确保该有监察官的封臣有监察官
+ON_Feudal_subject_supervisor_Validation = {
+	trigger = {
+		subject_contract_has_flag = FLAG_Succession_rights_COURT_SUPERVISION
+		NOR = {
+			has_diarchy_type = DIARCHY_Feudal_subject_supervisor
+			has_character_flag  = FLAG_Actively_dismissed_supervisor
+			is_at_war_with = liege
+			liege = {
+				has_diarchy_type = DIARCHY_Dfp_regent
+				diarch ?= PREV
+			}
+		}
+	}
+	effect = {
+		EFFECT_Establish_feudal_subject_supervisor = {
+			TARGET_SUBJECT = this
+		}
+	}
+}
+
+## 当现任监察官死亡时
+ON_Feudal_subject_supervisor_Death = {
+	trigger = {
+		exists = liege
+		liege ?= {
+			subject_contract_has_flag = FLAG_Succession_rights_COURT_SUPERVISION
+			NOT = { has_character_flag  = FLAG_Actively_dismissed_supervisor }
+		}
+		liege.diarch ?= this
+	}
+	effect = {
+		liege ?= {
+			set_variable = {
+				name = current_diarchy_swing
+				value = diarchy_swing
+			}
+		}
+		EFFECT_Establish_feudal_subject_supervisor = {
+			TARGET_SUBJECT = liege
+		}
+	}
+}
+
+## 当现任官僚死亡时
+ON_Feudal_bureaucrat_Death = {
+	trigger = {
+		is_independent_ruler = no
+		subject_contract_has_flag = FLAG_Candidate_preference_BUREAUCRAT_PROMOTION
+	}
+	effect = {
+		EFFECT_Promote_new_bureaucrat = yes
+	}
+}
+
+## 将不是总督的新封臣的政体从【封建行政制】切换回合适的政体
+ON_Feudal_admin_non_castle_holding_granted = {
+	trigger = {
+		# 之前没头衔
+		NOT = { exists = scope:title }
+		is_independent_ruler = no
+		government_has_flag = FLAG_Government_is_Feudal_admin
+		NOT = { subject_contract_has_flag = FLAG_Succession_rights_GOVERNOR_APPOINTMENT }
+		OR = {
+			capital_province = { has_holding_type = city_holding }
+			capital_province = { has_holding_type = church_holding }
+			capital_province = { has_holding_type = tribal_holding }
+		}
+		scope:transfer_type = flag:granted
+	}
+	effect = {
+		EFFECT_Change_government_from_feudal_admin_based_on_holding_type = yes
+	}
+}
+
+## 如果你是任意【行政制】：继承时将继承人的政府切换为对应的【行政制】，以确保世族头衔不会被销毁
+ON_Noble_family_succession_COPF = {
+	trigger = {
+		any_held_title = { is_noble_family_title = yes }
+		exists = primary_heir
+	}
+	effect = {
+		save_scope_as = scope_dead_ruler
+		primary_heir = {
+			if = {
+				limit = {
+					is_landed = no
+					is_ruler = no
+					NOT = { employer ?= scope:scope_dead_ruler }
+				}
+				set_employer = scope:scope_dead_ruler
+			}
+			if = {
+				limit = {
+					government_type != scope:scope_dead_ruler.government_type
+					trigger_if = {
+						limit = { is_landed = yes }
+						primary_title.tier < scope:scope_dead_ruler.primary_title.tier
+					}
+				}
+				if = {
+					limit = {
+						scope:scope_dead_ruler = {
+							OR = {
+								government_has_flag = government_is_feudal
+								government_has_flag = FLAG_Government_is_Feudal
+							}
+							NOT = { government_has_flag = FLAG_Government_is_Feudal_admin }
+						}
+					}
+					change_government = feudal_government
+				}
+				else_if = {
+					limit = { scope:scope_dead_ruler = { government_has_flag = FLAG_Government_is_Feudal_admin } }
+					change_government = GOVERNMENT_Feudal_admin
+				}
+				else_if = {
+					limit = { scope:scope_dead_ruler = { government_has_flag = government_is_celestial } }
+					change_government = celestial_government
+				}
+				else_if = {
+					limit = { scope:scope_dead_ruler = { government_has_flag = government_is_meritocratic } }
+					change_government = meritocratic_government
+				}
+				else_if = {
+					limit = { scope:scope_dead_ruler = { government_has_flag = government_is_steppe_admin } }
+					change_government = steppe_admin_government
+				}
+				else_if = {
+					limit = { scope:scope_dead_ruler = { government_has_flag = government_is_japan_administrative } }
+					change_government = japan_administrative_government
+				}
+				else = {
+					change_government = administrative_government
+				}
+			}
+		}
+	}
+}
+
+## 被否认头衔继承：给所有继承人触发
+ON_Denied_title_holder_Death = {
+	trigger = {
+		THIS != top_liege
+		subject_contract_has_flag = FLAG_Can_deny_title_succession
+		liege ?= {
+			has_variable_list = LIST_Titles_denied_subject_succession
+			save_temporary_scope_as = temp_target_liege
+		}
+		any_held_title = {
+			tier >= tier_county
+			NOT = { has_variable = BOOL_Title_subject_refused_to_return }
+			scope:temp_target_liege ?= {
+				is_target_in_variable_list = {
+					name = LIST_Titles_denied_subject_succession
+					target = PREV
+				}
+			}
+		}
+	}
+	effect = {
+		liege ?= { save_scope_as = target_liege }
+		every_heir = {
+			limit = {
+				THIS != top_liege
+				NOT = { is_at_war_with = scope:target_liege }
+			}
+			trigger_event = {
+				id = EVENT_Deny_title_succession.003
+				delayed = yes
+			}
+		}
+	}
+}
+
+## 被否认头衔继承的封臣的领主死亡
+ON_Denied_title_holder_liege_Death = {
+	trigger = {
+		OR = {
+			has_variable = NUM_Successful_forced_title_return_count
+			has_variable_list = LIST_Titles_denied_subject_succession
+		}
+		exists = primary_heir
+	}
+	effect = {
+		save_scope_as = target_liege
+
+		# 转移成功强制归还头衔次数变量
+		if = {
+			limit = { has_variable = NUM_Successful_forced_title_return_count }
+			scope:target_liege.primary_heir = {
+				set_variable = {
+					name = NUM_Successful_forced_title_return_count
+					value = {
+						if = {
+							limit = { has_variable = NUM_Successful_forced_title_return_count }
+							value = var:NUM_Successful_forced_title_return_count
+						}
+						add = scope:target_liege.var:NUM_Successful_forced_title_return_count
+					}
+				}
+				if = {
+					limit = { var:NUM_Successful_forced_title_return_count <= 0 }
+					remove_variable = NUM_Successful_forced_title_return_count
+				}
+			}
+		}
+		# 转移被否决头衔的继承列表
+		if = {
+			limit = { has_variable_list = LIST_Titles_denied_subject_succession }
+			every_in_list = {
+				variable = LIST_Titles_denied_subject_succession
+				scope:target_liege.primary_heir ?= {
+					add_to_variable_list = {
+						name = LIST_Titles_denied_subject_succession
+						target = PREV
+					}
+				}
+			}
+		}
+	}
+}
+
+## 当被否认继承的头衔回到领主手上
+ON_Denied_title_Returned = {
+	trigger = {
+		has_variable_list = LIST_Titles_denied_subject_succession
+		is_target_in_variable_list = {
+			name = LIST_Titles_denied_subject_succession
+			target = scope:title
+		}
+	}
+	effect = {
+		# 强制归还头衔计数加1
+		set_variable = {
+			name = NUM_Successful_forced_title_return_count
+			value = {
+				if = {
+					limit = { has_variable = NUM_Successful_forced_title_return_count }
+					value = var:NUM_Successful_forced_title_return_count
+				}
+				add = 1
+			}
+		}
+		# 将收回的头衔从否决继承头衔列表里移除
+		remove_list_variable = {
+			name = LIST_Titles_denied_subject_succession
+			target = scope:title
+		}
+		# 移除收回的头衔上的相关变量
+		scope:title = {
+			if = {
+				limit = { has_variable = BOOL_Title_restored_succession_once }
+				remove_variable = BOOL_Title_restored_succession_once
+			}
+			if = {
+				limit = { has_variable = BOOL_Title_subject_refused_to_return }
+				remove_variable = BOOL_Title_subject_refused_to_return
+			}
+		}
+	}
+}

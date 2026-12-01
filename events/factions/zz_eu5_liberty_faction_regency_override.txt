@@ -1,0 +1,291 @@
+﻿namespace = faction_demand
+
+##################################################
+# GENERAL SCRIPTED TRIGGERS & EFFECTS
+
+scripted_trigger faction_leader_would_consider_turning_down_co_emperorship_trigger = {
+	OR = {
+		is_ai = no
+		# Won't change their mind.
+		AND = {
+			has_trait = stubborn
+			NOR = {
+				has_trait = arrogant
+				has_trait = ambitious
+			}
+		}
+		# Eyes on the prize.
+		AND = {
+			has_trait = humble
+			NOT = { has_trait = ambitious }
+		}
+		# Not swayed by high office.
+		AND = {
+			has_trait = content
+			NOT = { has_trait = arrogant }
+		}
+	}
+}
+
+scripted_trigger faction_target_can_attempt_to_bribe_with_co_emperorship_trigger = {
+	may_appoint_co_emperors_trigger = yes
+	has_active_diarchy = no
+}
+
+scripted_effect faction_demand_counter_offer_co_rule_start_diarchy_effect = {
+	custom_tooltip = {
+		text = faction_demand.0000.enter_co_rule_avoiding_worst_effects
+		try_start_diarchy = co_emperorship
+		set_diarch = scope:faction_leader
+		change_diarchy_swing = 30
+		reverse_add_opinion = {
+			target = scope:faction_leader
+			modifier = respect_opinion
+			opinion = 50
+		}
+	}
+}
+
+##################################################
+# Liberty Faction
+# by Henrik Fåhraeus
+# 0101 - 0110
+##################################################
+
+scripted_effect faction_demand_liberty_counter_offer_corule_accepted_effect = {
+	add_dread = medium_dread_loss
+	# LEGITIMACY LOSS FOR ACCEPTING FACTION DEMANDS
+	faction_accept_demand_legitimacy_effect = yes
+	add_prestige = -200
+	add_character_flag = {
+		flag = recent_liberty_faction_war
+		years = 10
+	}
+	custom_tooltip = {
+		text = faction_demand.0000.truce_from_co_rule
+		scope:faction = {
+			every_faction_member = {
+				save_scope_as = recipient # Ensuring it localizes correctly
+				add_truce_both_ways = {
+					character = scope:faction.faction_target
+					years = faction_counter_offer_appointed_co_emperor_value
+					name = ep3_truce_appointed_faction_leader_coruler
+				}
+			}
+		}
+	}
+	scope:faction = { destroy_faction = yes }
+	# This effect should always be placed here, _after_ everything except the ai_chance.
+	trigger_event = { on_action = on_faction_demand_accepted }
+}
+
+scripted_effect faction_demand_liberty_rejected_effect = {
+	# This effect should always be placed here, _before_ all the other effects in the block.
+	trigger_event = { on_action = on_faction_demand_rejected }
+	show_as_tooltip = {
+		scope:faction = {
+			custom_tooltip = faction_starts_war.tt.replacement
+		}
+	}
+}
+
+# Liberty Faction Demand
+# by Henrik Fåhraeus
+faction_demand.0101 = { #包括COPF改动
+	id_override_priority = 1000
+	type = letter_event
+	sender = scope:faction_leader
+	opening = {
+		desc = "FACTION_DEMAND_LIBERTY"
+	}
+	desc = "FACTION_DEMAND_LIBERTY_DESC"
+	
+	trigger = {
+		# May have ceased to exist by the time this triggers
+		exists = scope:faction
+	}
+
+	immediate = {
+		# Grab our scope for loc.
+		save_scope_as = faction_target
+		set_variable = { #COPF
+			name = potential_diarch
+			value = scope:faction_leader
+		}
+		if = { #COPF
+			limit = { exists = diarch }
+			diarch = { save_scope_as = target_diarch }
+			set_variable = {
+				name = target_diarch
+				value = scope:target_diarch
+			}
+		}
+	}
+
+	option = {
+		name = "FACTION_DEMAND_ACCEPT"
+
+		# This effect should always be placed here, _before_ all the other effects in the block.
+		trigger_event = { on_action = on_faction_demand_accepted }
+
+		add_dread = medium_dread_loss
+
+		# LEGITIMACY LOSS FOR ACCEPTING FACTION DEMANDS
+		faction_accept_demand_legitimacy_effect = yes
+		change_authority_effect = { CHANGE = -1 }
+
+		add_prestige = -200
+
+		add_character_flag = {
+			flag = recent_liberty_faction_war
+			years = 10
+		}
+
+		scope:faction_leader = {
+			trigger_event = {
+				id = faction_demand.0102
+			}
+		}
+
+		scope:faction = {
+			destroy_faction = yes
+		}
+
+		# MERITOCRATIC EMPIRE CEREMONIAL MONARCH/REGENCY CREATION
+		tgp_create_meritocratic_ruling_regent_title_effect = yes
+
+		# This effect should always be placed here, _after_ everything except the ai_chance.
+		trigger_event = { on_action = on_faction_demand_accepted }
+
+		ai_chance = {
+			base = 10
+			modifier = {
+				add = 90
+				scope:faction = { faction_power >= 100 }
+			}
+			modifier = {
+				add = 50
+				scope:faction = { faction_power >= 125 }
+			}
+			modifier = {
+				add = 50
+				scope:faction = { faction_power >= 150 }
+			}
+			modifier = {
+				add = 50
+				scope:faction = { faction_power >= 200 }
+			}
+			modifier = {
+				add = 50
+				any_character_war = {
+					is_war_leader = root
+					is_defender = root
+				}
+			}
+			modifier = {
+				factor = 0.1
+				any_ally = {
+					NOR = {
+						target_is_liege_or_above = root
+						target_is_vassal_or_below = root
+					}
+					max_military_strength > root.max_military_strength
+				}
+			}
+			modifier = {
+				add = 10000
+				scope:faction_leader = { is_yes_men_enabled = yes }
+			}
+		}
+	}
+
+	option = {
+		name = "FACTION_DEMAND_BRIBE_CO_EMPEROR"
+		show_as_unavailable = {
+			may_appoint_co_emperors_trigger = yes
+			trigger_if = { #COPF
+				limit = {
+					OR = {
+						government_has_flag = government_is_feudal
+						government_has_flag = FLAG_Government_is_Feudal
+						government_has_flag = FLAG_Government_is_Feudal_admin
+					}
+				}
+				NOT = { has_realm_law_flag = authority_level_0 }
+			}
+		}
+		trigger = {
+			faction_target_can_attempt_to_bribe_with_co_emperorship_trigger = yes
+			trigger_if = { # 君权已经在封臣自治了就不允许拿共治皇帝搪塞，因为有可能变实权摄政 #COPF
+				limit = {
+					OR = {
+						government_has_flag = government_is_feudal
+						government_has_flag = FLAG_Government_is_Feudal
+						government_has_flag = FLAG_Government_is_Feudal_admin
+					}
+				}
+				NOT = { has_realm_law_flag = authority_level_0 }
+			}
+		}
+
+		# Ping-pong the choice back to the target.
+		## Laying out the consequences.
+		show_as_tooltip = {
+			random_list = {
+				# They accept!
+				100 = {
+					desc = faction_demand.0000.faction_leader_accepts
+					show_chance = no
+					faction_demand_counter_offer_co_rule_start_diarchy_effect = yes
+					faction_demand_liberty_counter_offer_corule_accepted_effect = yes
+				}
+				# They decline.
+				100 = {
+					desc = faction_demand.0000.faction_leader_rejects
+					show_chance = no
+					faction_demand_liberty_rejected_effect = yes
+				}
+			}
+		}
+		## And sorting the actual flow.
+		scope:faction_leader = { trigger_event = faction_demand.0106 }
+
+		ai_chance = { liege_offer_co_emperorship_to_faction_leader_modifier = yes }
+	}
+
+	option = {
+		name = "FACTION_DEMAND_REFUSE"
+
+		faction_demand_liberty_rejected_effect = yes
+
+		scope:faction_leader = {
+			trigger_event = {
+				id = faction_demand.0103
+				days = 1
+			}
+		}
+
+		ai_chance = {
+			base = 100
+			ai_value_modifier = {
+				ai_boldness = 4.0
+			}
+			modifier = {
+				add = 50
+				scope:faction = { faction_power < 80 }
+			}
+			modifier = {
+				add = 100
+				scope:faction = { faction_power < 60 }
+			}
+			modifier = {
+				add = 1000
+				scope:faction = { faction_power < 40 }
+			}
+			modifier = {
+				add = 10000
+				scope:faction_leader = { is_no_men_enabled = yes }
+			}
+		}
+	}
+}

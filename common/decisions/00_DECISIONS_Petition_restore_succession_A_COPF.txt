@@ -1,0 +1,253 @@
+﻿DECISION_Petition_restore_succession = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_knight_kneeling.dds"
+	}
+	title = {
+		desc = DECISION_Petition_restore_succession
+	}
+	desc = {
+		desc = DECISION_Petition_restore_succession.DESC
+	}
+	selection_tooltip = {
+		desc = DECISION_Petition_restore_succession_tooltip
+	}
+	confirm_text = {
+		desc = DECISION_Petition_restore_succession.CONFIRM
+	}
+	decision_group_type = major
+	sort_order = 100
+
+	
+	# 是否显示：
+	is_shown = {
+		is_landed = yes
+		primary_title.tier >= tier_county
+		top_liege != this
+		any_held_title = {
+			tier >= tier_county
+			PREV.liege = {
+				is_target_in_variable_list = {
+					name = LIST_Titles_denied_subject_succession
+					target = PREV
+				}
+			}
+		}
+	}
+
+	is_valid = {
+		exists = liege
+		custom_tooltip = {
+			text = TT_I_have_title_succession_denied
+			always = yes
+		}
+	}
+
+	widget = {
+		gui = "decision_view_widget_pay_homage"
+		controller = decision_option_list_controller
+		decision_to_second_step_button = "DECISION_Petition_restore_succession.NEXT_STEP"
+		show_from_start = yes
+
+		item = { # 忠顺
+			value = petition_restore_succession_submission
+			is_valid = {}
+			current_description = EVENT_Petition_restore_succession.DESC_Submission
+			localization = DECISION_Petition_restore_succession.OPTION_Submission
+			icon = "gfx/interface/icons/icon_liege.dds"
+			ai_chance = { # Always likely
+				value = 50
+				if = { # Generous vassals want to give gold if they can!
+					limit = {
+						ai_greed <= -50
+						gold >= medium_gold_value
+					}
+					add = -50
+				}
+			}
+		}
+
+		item = { # 牵制
+			value = petition_restore_succession_hook
+			is_valid = {
+				custom_tooltip = { # Liege does not already have a hook
+					text = TT_Liege_already_has_hook_towards_you
+					NOT = {
+						liege ?= { has_hook = prev } 
+					}
+				}
+			}
+			current_description = EVENT_Petition_restore_succession.DESC_Hook
+			localization = DECISION_Petition_restore_succession.OPTION_Hook
+			icon = "gfx/interface/icons/message_feed/hook.dds"
+			ai_chance = { # More likely if family
+				value = 25
+				if = {
+					limit = {
+						liege ?= { is_close_or_extended_family_of = prev }
+					}
+					add = 25
+				}
+				if = { # Certain AI's really do not want to be indebted
+					limit = {
+						OR = {
+							has_trait = paranoid
+							has_trait = arrogant
+							ai_greed >= 50
+						}
+					}
+					add = -50
+				}
+			}
+		}
+
+		item = { # 礼物
+			value = petition_restore_succession_gift
+			# Can afford gold homage
+			is_valid = { gold >= medium_gold_value }
+			current_description = EVENT_Petition_restore_succession.DESC_Gift
+			localization = DECISION_Petition_restore_succession.OPTION_Gift
+			icon = "gfx/interface/icons/message_feed/money.dds"
+			ai_chance = { # More likely if rich
+				value = 50
+				if = {
+					limit = { short_term_gold > major_gold_value }
+					add = 50
+				}
+				
+				if = { # Certain AI's really do not want to part with gold
+					limit = {
+						ai_greed >= 50
+					}
+					add = -100
+				}
+			}
+		}
+	}
+
+	effect = {
+		custom_tooltip = TT_Travel_to_liege_court
+		if = { # 礼物
+			limit = { scope:petition_restore_succession_gift = yes }
+			set_variable = {
+				name = petition_restore_succession_type
+				value = flag:petition_restore_succession_gift
+			}
+			set_variable = {
+				name = petition_restore_succession_gift_value 
+				value = medium_gold_value
+			}
+			custom_tooltip = DECISION_Petition_restore_succession.OPTION_Gift_Effect
+		}
+		else_if = { # 牵制
+			limit = { scope:petition_restore_succession_hook = yes }
+			set_variable = {
+				name = petition_restore_succession_type
+				value = flag:petition_restore_succession_hook
+			}
+			custom_tooltip = DECISION_Petition_restore_succession.OPTION_Hook_Effect
+		}
+		else = { # 忠顺
+			set_variable = {
+				name = petition_restore_succession_type
+				value = flag:petition_restore_succession_submission
+			}
+		}
+
+		show_as_tooltip = {
+			switch = {
+				trigger = has_trait
+				shy = { add_stress = minor_stress_impact_gain }
+				arrogant = { add_stress = minor_stress_impact_gain }
+			}
+		}
+		save_scope_as = target_subject
+		liege ?= { save_scope_as = target_liege }
+		if = {
+			limit = { liege = { has_realm_law = uncrowned } }
+			custom_tooltip = TT_Liege_uncrowned
+		}
+		
+		scope:target_liege = {
+			trigger_event = {
+				id = EVENT_Deny_title_succession.011
+				delayed = yes
+			}
+		}
+	}
+	cost = {
+		prestige = medium_prestige_value
+		gold = {
+			value = 0
+			if = {
+				limit = {
+					exists = scope:pay_homage_gold
+					scope:pay_homage_gold = yes
+					has_treasury = no
+				}
+				add = medium_gold_value
+			}
+		}
+		treasury = {
+			value = 0
+			if = {
+				limit = {
+					exists = scope:pay_homage_gold
+					scope:pay_homage_gold = yes
+					has_treasury = yes
+				}
+				add = medium_gold_value
+			}
+		}
+	}
+	ai_potential = {
+		is_at_war = no
+	}
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 45
+		duchy = 45
+		kingdom = 45
+		empire = 45
+		hegemony = 0
+	}
+	ai_will_do = {
+		base = -1000 #暂时停用，之后研究
+		modifier = {
+			add = 50
+			prestige > medium_prestige_value
+		}
+		modifier = { # AI's who can give gold are more likely
+			add = 50
+			gold >= medium_gold_value
+			ai_greed < 50
+			primary_title.tier > tier_county
+		}
+		modifier = {
+			add = -50
+			has_relation_rival = liege
+		}
+		modifier = {
+			add = -25
+			opinion = {
+				target = liege
+				value < 0
+			}
+		}
+		modifier = { # Dukes/kings should be more weighted
+			add = 25
+			primary_title.tier >= tier_duchy
+		}
+		modifier = { # Barons should be less weighted
+			add = -25
+			primary_title.tier < tier_county
+		}
+		#Unwilling to do it to lieges that are uncrowned
+		#Makes it less likely vassals will be traveling during coronation
+		modifier = {
+			factor = 0
+			liege = {
+				has_realm_law = uncrowned
+			}
+		}
+	}
+}

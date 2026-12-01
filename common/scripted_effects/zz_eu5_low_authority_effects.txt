@@ -1,0 +1,127 @@
+﻿EFFECT_Lower_crown_authority_to_N2 = {
+	hidden_effect = {
+		save_scope_as = now_legacy_head
+
+		# 选择头衔转移目标
+		if = {
+			limit = { has_variable = target_diarch }
+			var:target_diarch = { save_scope_as = target_new_liege }
+		}
+		else_if = {
+			limit = { exists = diarch }
+			diarch = { save_scope_as = target_new_liege }
+		}
+		# 转移头衔
+		if = {
+			limit = { exists = scope:target_new_liege }
+			EFFECT_Usurp_liege_ruling_power = {
+				old_liege = scope:now_legacy_head
+				new_liege = scope:target_new_liege
+			}
+		}
+		else = {
+			scope:now_legacy_head = { save_scope_as = target_new_liege }
+		}
+		# 处理封臣
+		create_title_and_vassal_change = {
+			type = independency
+			save_scope_as = change_independent
+			add_claim_on_loss = no
+		}
+		create_title_and_vassal_change = {
+			type = granted
+			save_scope_as = change_transfer_to_liege
+			add_claim_on_loss = no
+		}
+		scope:target_new_liege = {
+			every_vassal = {
+				limit = {
+					NOT = { any_held_title = { has_variable = TITLE_Ceremonial_title_TARGET_Ruling_title } }
+				}
+				# 如果是总督或者被监察：调整契约到御赐承认
+				if = {
+					limit = {
+						OR = {
+							subject_contract_has_flag = FLAG_Succession_rights_COURT_SUPERVISION
+							subject_contract_has_flag = FLAG_Succession_rights_GOVERNOR_APPOINTMENT
+						}
+					}
+					vassal_contract_set_obligation_level = {
+						type = SCONTRACT_Feudal_succession_rights
+						level = 2
+					}
+					if = {
+						limit = {
+							NOT = { has_realm_law = LAW_Feudal_Vassal_succession_rights_policy_GRANT_RECOGNITION }
+						}
+						add_realm_law = LAW_Feudal_Vassal_succession_rights_policy_GRANT_RECOGNITION
+					}
+				}
+				# 如果已经是世袭领主：
+				else = {
+					# 如果领主是独立统治者：则变成自治封臣
+					if = {
+						limit = { prev = { is_independent_ruler = yes } }
+						becomes_independent = {
+							change = scope:change_independent
+						}
+						add_to_temporary_list = new_autonomous_vassals
+					}
+					# 如果领主也是封臣：则将所有下属封臣转移给领主的领主
+					else = {
+						change_liege = {
+							liege = prev.liege
+							change = scope:change_transfer_to_liege
+						}
+					}
+				}
+			}
+			# 确保遗存领主是现在执政领主的封臣
+			if = {
+				limit = {
+					scope:now_legacy_head != scope:target_new_liege
+					scope:now_legacy_head.liege != scope:target_new_liege
+				}
+				scope:now_legacy_head = {
+					change_liege = {
+						liege = scope:target_new_liege
+						change = scope:change_transfer_to_liege
+					}
+				}
+			}
+			resolve_title_and_vassal_change = scope:change_independent
+			resolve_title_and_vassal_change = scope:change_transfer_to_liege
+			# 设定自治封臣的契约
+			if = {
+				limit = { is_independent_ruler = yes }
+				every_in_list = {
+					list = new_autonomous_vassals
+					start_tributary = {
+						contract_group = SCONTRACT_GROUP_Feudal_autonomous
+						suzerain = scope:target_new_liege
+					}
+					if = {
+						limit = { has_subject_contract_group = SCONTRACT_GROUP_Feudal_autonomous }
+						tributary_contract_set_obligation_level = {
+							type = SCONTRACT_Feudal_autonomous_taxes
+							level = 1
+						}
+						tributary_contract_set_obligation_level = {
+							type = SCONTRACT_Feudal_liege_offer_protection
+							level = 1
+						}
+						tributary_contract_set_obligation_level = {
+							type = SCONTRACT_Feudal_vassal_support_wars
+							level = 0
+						}
+					}
+				}
+			}
+			# # 如果篡夺的头衔是一个实权摄政头衔（存在一个礼仪性君主）
+			# if = {
+			# 	limit = { any_held_title = { has_variable = TITLE_Ruling_dfp_regent_title_TARGET_Ceremonial_title } }
+			# 	trigger_event = EVENT_Dfp_regent_power.104
+			# }
+		}
+	}
+}

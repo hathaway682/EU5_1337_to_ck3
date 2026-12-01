@@ -1,0 +1,27 @@
+﻿ep3_vassal_will_become_admin = {
+	#This trigger picks out vassals that automatically convert to Admin.
+	#We convert vassals that are:
+	#Clan or Feudal
+	#De Jure part of the Empire
+	#Have the State Faith
+	#Aren't rivals of the admin liege
+	#Dukes and above must like the main liege at least a little.
+	highest_held_title_tier > tier_barony
+	primary_title = {
+		target_is_de_jure_liege_or_above = scope:administrative_liege.primary_title #We only auto convert de jure vassals
+	}
+	OR = { #We convert only clan and feudal vassals in this decision
+		government_has_flag = government_is_feudal
+		government_has_flag = government_is_clan
+		government_has_flag = government_is_japan_feudal
+	}
+	NOR = { # 禁止礼节性君主自动变政体 #COPF
+		has_character_flag = FLAG_Ceremonial_liege
+		any_held_title = { has_variable = TITLE_Ceremonial_title_TARGET_Ruling_title }
+	}
+	NOR = { # 禁止是实权摄政的封臣自动变政体 #COPF
+		has_character_flag = FLAG_Dfp_regent
+		any_held_title = { has_variable = TITLE_Ruling_dfp_regent_title_TARGET_Ceremonial_title }
+	}
+	faith = scope:administrative_liege.faith #The future state faith
+}

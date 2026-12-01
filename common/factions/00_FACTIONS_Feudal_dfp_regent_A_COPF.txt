@@ -1,0 +1,624 @@
+﻿### ————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
+### 派系：还政于君
+FACTION_Restore_feudal_ceremonial_liege = {
+	casus_belli = CASUSBELLI_Faction_war_Restore_ceremonial_liege
+	name = FACTION_Restore_feudal_ceremonial_liege_DYNAMIC_NAME
+	desc = FACTION_Restore_feudal_ceremonial_liege_desc
+	short_effect_desc = FACTION_Restore_feudal_ceremonial_liege_SHORT_EFFECT_DESC
+	special_character_title = "FACTIONS_WINDOW_JAPANESE_RESTORE_EMPEROR"
+	sort_order = 4
+	show_special_title = yes
+	multiple_targeting = no
+	county_allow_join = no
+	county_allow_create = no
+	## 军力阈值：
+	power_threshold = {
+		base = 80
+		# Hard rule perk
+		modifier = {
+			add = 20
+			faction_target = { has_perk = hard_rule_perk }
+			desc = "FACTION_POWER_HARD_RULE"
+		}
+		#Lower the threshold depending on the state of other factions
+		dynamic_power_threshold_scripted_modifier = {
+			FACTION_TYPE1 = claimant_faction
+			FACTION_TYPE2 = independence_faction
+			FACTION_TYPE3 = populist_faction
+		}
+	}
+	## 不满进度：
+	discontent_progress = {
+		base = 0
+		common_discontent_progress_modifier = yes
+	}
+
+	## 是否可见：
+	is_shown = {
+		liege = { #COPF
+			any_held_title = {
+				has_variable = TITLE_Ruling_dfp_regent_title_TARGET_Ceremonial_title
+				exists = var:TITLE_Ruling_dfp_regent_title_TARGET_Ceremonial_title.holder
+				var:TITLE_Ruling_dfp_regent_title_TARGET_Ceremonial_title.holder = {
+					has_character_flag = FLAG_Ceremonial_liege
+				}
+			}
+		}
+	}
+	## 是否可用：
+	is_valid = {
+		trigger_if = {
+			limit = { exists = special_character }
+			special_character = { is_alive = yes }
+		}
+	}
+	## 派系目标是否有效：
+	is_character_valid = {
+		common_character_validity_trigger = { FACTION_TARGET = scope:faction.faction_target }
+	}
+	## 成为派系领袖条件：
+	can_character_become_leader = {
+		can_become_leader_of_faction_trigger = yes
+	}
+	## 创建派系条件UI显示：
+	can_character_create_ui = {
+		base_faction_trigger = { FACTION_TYPE = restore_ceremonial_liege_faction }
+		common_can_character_create_trigger = { FACTION_TARGET = scope:target }
+		restore_ceremonial_liege_faction_can_create_trigger = yes
+	}
+	## 创建派系条件：
+	can_character_create = {
+		common_can_character_create_trigger = { FACTION_TARGET = scope:target }
+		restore_ceremonial_liege_faction_can_create_trigger = yes
+	}
+	## 角色加入条件：
+	can_character_join = {
+		common_can_character_join_trigger = { FACTION_TARGET = scope:faction.faction_target }
+		NOR = {
+			house ?= {
+				this = scope:faction.faction_target.house
+				house_head ?= { is_allied_to = scope:faction.faction_target }
+			}
+			is_allied_to = scope:faction.faction_target
+		}
+		scope:faction.faction_target ?= {
+			is_independent_ruler = yes
+			tgp_realm_has_ceremonial_liege_trigger = yes
+			tgp_has_ceremonial_liege_title_trigger = no
+		}
+	}
+	
+	## 派系创建时效果：
+	on_creation = {
+		save_scope_as = faction
+		scope:faction ?= {
+			random_faction_member = {
+				save_scope_as = faction_leader_scope
+			}
+		}
+		
+		set_special_title = scope:faction_leader_scope.liege.primary_title.var:TITLE_Ruling_dfp_regent_title_TARGET_Ceremonial_title
+		set_special_character = scope:faction_leader_scope.liege.primary_title.var:TITLE_Ruling_dfp_regent_title_TARGET_Ceremonial_title.holder
+
+		if = {
+			limit = {
+				any_player = {
+					is_landless_adventurer = yes
+					is_within_diplo_range = { CHARACTER = scope:faction.faction_target }
+					OR = {
+						has_contact = scope:faction_leader_scope
+						NOT = { has_contact = scope:faction.faction_target }
+					}
+					any_character_task_contract = {
+						has_task_contract_type = laamp_join_faction_contract
+						count <= 3
+					}
+					can_create_task_contract = {
+						type_name = laamp_join_faction_contract
+						employer = scope:faction_leader_scope
+					}
+					save_temporary_scope_as = player_laamp
+				}
+			}
+			scope:player_laamp = {
+				create_task_contract = {
+					task_contract_type = laamp_join_faction_contract
+					task_contract_tier = scope:faction_leader_scope.task_contract_tier_value
+					location = scope:faction_leader_scope.primary_title.title_province
+					task_contract_employer = scope:faction_leader_scope
+					target = scope:faction.faction_target
+				}
+			}
+		}
+	}
+	## 发送要求时效果：
+	demand = {
+		save_scope_as = faction
+		faction_leader = { save_scope_as = faction_leader }
+		faction_target = { save_scope_as = faction_target }
+		# 通知人类玩家
+		every_faction_member = {
+			limit = {
+				is_ai = no
+				NOT = { this = scope:faction.faction_leader }
+			}
+			trigger_event = EVENT_Faction_Dfp_regency.4
+		}
+		# 发送诉求给实权摄政
+		faction_target = {
+			trigger_event = {
+				id = EVENT_Faction_Dfp_regency.1
+				days = 5
+			}
+		}
+	}
+	## 内战爆发时效果：
+	on_war_start = {
+		every_faction_member = {
+			limit = { var:gathered_support_for_faction ?= root }
+			spawn_army = {
+				name = gathered_support_for_faction_army
+				levies = {
+					value = this.massive_influence_value
+					multiply = 3
+				}
+				men_at_arms = {
+					type = light_footmen
+					stacks = 2
+				}
+				location = this.location
+				war = root.faction_war
+				inheritable = yes
+			}
+		}
+	}
+
+	## AI创建派系几率：
+	ai_create_score = {
+		base = 0 # Join Weight is set primarily based on what Crown Laws a realm has.
+		############
+		# BLOCKERS #
+		############
+		common_create_faction_blockers = {
+			FACTION_TARGET = scope:target
+			FLAG = recent_restore_ceremonial_liege_faction_war
+		}
+		#######################
+		# Standard AI Weights #
+		# 'Base Join Weight' depends on the current Crown Authority level.
+		common_faction_modifiers = {
+			FACTION_TARGET = scope:target
+			OPINION_MULTIPLIER = -1
+			MAX_OPINION = 0
+			POWER = 0
+			THRESHOLD = 80
+		}
+		restore_ceremonial_liege_faction_modifiers = { FACTION_TARGET = scope:target }
+		#House Hostility from Armenian tradition
+	    modifier = {
+			desc = "FACTION_REASON_HOUSE_HOSTILITY"
+			NOT = { scope:target.house ?= root.house }
+			culture = { has_cultural_parameter = house_hostility_more_common }
+			factor = 1.25
+	    }
+
+	    # Extra check on leading house
+	    modifier = {
+	    	factor = 0
+	    	NOT = { house.house_confederation.leading_house ?= house }
+	    }
+	}
+	## AI加入派系几率：
+	ai_join_score = {
+		base = 0 # Join Weight is set primarily based on what Crown Laws a realm has.
+		############
+		# BLOCKERS #
+		common_join_faction_blockers = { FACTION_TARGET = scope:faction.faction_target }
+		#######################
+		# Standard AI Weights #
+		common_faction_modifiers = {
+			FACTION_TARGET = scope:faction.faction_target
+			OPINION_MULTIPLIER = -1
+			MAX_OPINION = 0
+			POWER = scope:faction.faction_power
+			THRESHOLD = scope:faction.faction_power_threshold
+		}
+		restore_ceremonial_liege_faction_modifiers = { FACTION_TARGET = scope:faction.faction_target }
+		struggle_faction_modifiers = yes
+		#House Hostility from Armenian tradition
+	    modifier = {
+			desc = "FACTION_REASON_HOUSE_HOSTILITY"
+			NOT = { scope:faction.faction_target.house ?= root.house }
+			culture = { has_cultural_parameter = house_hostility_more_common }
+			factor = 1.25
+	    }
+		#EP3 admin legitimacy event
+		modifier = {
+			desc = "FACTION_REASON_LOW_LEGITIMACY_CHALLENGER"
+			add = 25
+			scope:faction = {
+				any_faction_member = { has_character_flag = low_legitimacy_admin_factions_flag }
+			}
+		}
+	}
+	## AI发送要求几率：
+	ai_demand_chance = {
+		base = 0
+		# 30% base chance at minimum power (80%), increasing linearly
+		compare_modifier = {
+			value = faction_power
+			multiplier = 0.375
+		}
+		# Once the faction has a good chance to win (10% stronger than liege) demand chance increases much more rapidly.
+		compare_modifier = {
+			trigger = {	faction_power > 110 }
+			value = faction_power
+			multiplier = 0.75
+		}
+		# Less likely if already in a war with an external ruler - the Liberty Faction is pretty sporting
+		modifier = {
+			add = -75
+			faction_target = {
+				any_war_enemy = {
+					NOT = { target_is_liege_or_above = root.faction_target }
+				}
+			}
+		}
+	}
+}
+
+### ————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
+### 派系：取代实权摄政
+FACTION_Replace_feudal_ceremonial_regent = {
+	casus_belli = CASUSBELLI_Faction_war_Replace_ceremonial_regent
+	name = FACTION_Replace_feudal_ceremonial_regent_DYNAMIC_NAME
+	desc = FACTION_Replace_feudal_ceremonial_regent_desc
+	short_effect_desc = FACTION_Replace_feudal_ceremonial_regent_SHORT_EFFECT_DESC
+	special_character_title = "FACTIONS_WINDOW_JAPANESE_REGENT"
+	sort_order = 4
+	show_special_title = yes
+	multiple_targeting = yes
+	county_allow_join = no
+	county_allow_create = no
+	## 军力阈值：
+	power_threshold = {
+		base = 80
+		# Hard rule perk
+		modifier = {
+			add = 20
+			faction_target = { has_perk = hard_rule_perk }
+			desc = "FACTION_POWER_HARD_RULE"
+		}
+		#Lower the threshold depending on the state of other factions
+		dynamic_power_threshold_scripted_modifier = {
+			FACTION_TYPE1 = claimant_faction
+			FACTION_TYPE2 = independence_faction
+			FACTION_TYPE3 = populist_faction
+		}
+	}
+	## 不满进度：
+	discontent_progress = {
+		base = 0
+		common_discontent_progress_modifier = yes
+	}	
+
+	## 是否可见：
+	is_shown = {
+		liege = { #COPF
+			any_held_title = {
+				has_variable = TITLE_Ruling_dfp_regent_title_TARGET_Ceremonial_title
+				exists = var:TITLE_Ruling_dfp_regent_title_TARGET_Ceremonial_title.holder
+				var:TITLE_Ruling_dfp_regent_title_TARGET_Ceremonial_title.holder = {
+					has_character_flag = FLAG_Ceremonial_liege
+				}
+			}
+		}
+		NOT = { has_character_flag = FLAG_Ceremonial_liege }
+	}
+	## 是否可用：
+	is_valid = {
+		trigger_if = {
+			limit = { exists = faction_target }
+			faction_target = { tgp_install_regent_faction_target_valid_trigger = yes }
+		}
+		trigger_if = {
+			limit = { exists = special_character }
+			special_character = { is_alive = yes }
+		}
+	}
+	## 派系目标是否有效：
+	is_character_valid = {
+		common_character_validity_trigger = { FACTION_TARGET = scope:faction.faction_target }
+	}
+	## 成为派系领袖条件：
+	can_character_become_leader = {
+		can_become_leader_of_faction_trigger = yes
+		is_adult = yes
+	}
+	## 创建派系条件UI显示：
+	can_character_create_ui = {
+		base_faction_trigger = { FACTION_TYPE = replace_ceremonial_regent_faction }
+		common_can_character_create_trigger = { FACTION_TARGET = scope:target }
+		tgp_install_regent_faction_can_create_trigger = yes
+		NOR = {
+			custom_tooltip = {
+				text = not_house_head_allied_to_faction_target_trigger # this is correct, keys are swapped in loc
+				house ?= scope:target.house
+			}
+			custom_tooltip = {
+				text = not_house_member_of_faction_target_trigger # this is correct, keys are swapped in loc
+				house.house_head ?= { is_allied_to = scope:target }
+			}
+		}
+	}
+	## 创建派系条件：
+	can_character_create = {
+		common_can_character_create_trigger = { FACTION_TARGET = scope:target }
+		tgp_install_regent_faction_can_create_trigger = yes
+		trigger_if = {
+			limit = {
+				is_ai = yes
+				is_male = yes
+			}
+			rite = {
+				OR = {
+					rite_has_parameter = male_dominated_law
+					rite_has_parameter = gender_equal_law
+				}
+			}
+		}
+		trigger_else_if = {
+			limit = {
+				is_ai = yes
+				is_female = yes
+			}
+			rite = {
+				OR = {
+					rite_has_parameter = female_dominated_law
+					rite_has_parameter = gender_equal_law
+				}
+			}
+		}
+		trigger_else = {
+			always = yes
+		}
+		NOR = {
+			custom_tooltip = {
+				text = not_house_head_allied_to_faction_target_trigger # this is correct, keys are swapped in loc
+				house ?= scope:target.house
+			}
+			custom_tooltip = {
+				text = not_house_member_of_faction_target_trigger # this is correct, keys are swapped in loc
+				house.house_head ?= { is_allied_to = scope:target }
+			}
+		}
+	}
+	## 角色加入条件：
+	can_character_join = {
+		common_can_character_join_trigger = { FACTION_TARGET = scope:faction.faction_target }
+		NOR = {
+			custom_tooltip = {
+				text = not_house_head_allied_to_faction_target_trigger # this is correct, keys are swapped in loc
+				house ?= scope:faction.faction_target.house
+			}
+			custom_tooltip = {
+				text = not_house_member_of_faction_target_trigger # this is correct, keys are swapped in loc
+				house.house_head ?= { is_allied_to = scope:faction.faction_target }
+			}
+		}
+		japan_faction_cohesion_hard_trigger = yes
+	}
+
+	## 派系创建时效果：
+	on_creation = {
+		save_scope_as = faction
+		set_special_title = scope:faction.faction_leader.liege.primary_title
+		set_special_character = scope:faction.faction_leader
+		tgp_bloc_members_join_faction_effect = yes
+		if = {
+			limit = {
+				any_player = {
+					is_landless_adventurer = yes
+					is_within_diplo_range = { CHARACTER = scope:faction.faction_target }
+					OR = {
+						has_contact = scope:faction.faction_leader
+						NOT = { has_contact = scope:faction.faction_target }
+					}
+					any_character_task_contract = {
+						has_task_contract_type = laamp_join_faction_contract
+						count <= 3
+					}
+					can_create_task_contract = {
+						type_name = laamp_join_faction_contract
+						employer = scope:faction.faction_leader
+					}
+					save_temporary_scope_as = player_laamp
+				}
+			}
+			scope:player_laamp = {
+				create_task_contract = {
+					task_contract_type = laamp_join_faction_contract
+					task_contract_tier = scope:faction.faction_leader.task_contract_tier_value
+					location = scope:faction.faction_leader.primary_title.title_province
+					task_contract_employer = scope:faction.faction_leader
+					target = scope:faction.faction_target
+				}
+			}
+		}
+	}
+	## 发送要求时效果：
+	demand = {
+		save_scope_as = faction
+		faction_leader = { save_scope_as = faction_leader }
+		faction_target = { save_scope_as = faction_target }
+		# Let the human players in the faction know that the demand will be sent
+		every_faction_member = {
+			limit = {
+				is_ai = no
+				NOT = { this = scope:faction.faction_leader }
+			}
+			trigger_event = EVENT_Faction_Dfp_regency.14
+		}
+		# Send the actual demand in 5 days
+		faction_target = {
+			trigger_event = {
+				id = EVENT_Faction_Dfp_regency.11
+				days = 5
+			}
+		}
+	}
+	## 内战爆发时效果：
+	on_war_start = {
+		every_faction_member = {
+			limit = { var:gathered_support_for_faction ?= root }
+			spawn_army = {
+				name = gathered_support_for_faction_army
+				levies = {
+					value = this.massive_influence_value
+					multiply = 3
+				}
+				men_at_arms = {
+					type = light_footmen
+					stacks = 2
+				}
+				location = this.location
+				war = root.faction_war
+				inheritable = yes
+			}
+		}
+	}
+
+	## AI创建派系几率：
+	ai_create_score = {
+		base = 0 # Join Weight is set primarily based on what Crown Laws a realm has.
+		############
+		# BLOCKERS #
+		############
+		common_create_faction_blockers = {
+			FACTION_TARGET = scope:target
+			FLAG = recent_replace_regent_faction_war
+		}
+		#######################
+		# Standard AI Weights #
+		#
+		# Modifiers for Liberty Factions are inherently small.
+		# This is because Liberty is the 'Default Faction' that vassals are join if they don't want/can't join any other faction.
+		# 'Base Join Weight' depends on the current Crown Authority level.
+		common_faction_modifiers = {
+			FACTION_TARGET = scope:target
+			OPINION_MULTIPLIER = -1
+			MAX_OPINION = 0
+			POWER = 0
+			THRESHOLD = 80
+		}
+		replace_ceremonial_regent_faction_modifiers = { FACTION_TARGET = scope:target }
+		#House Hostility from Armenian tradition
+		modifier = {
+			desc = "FACTION_REASON_HOUSE_HOSTILITY"
+			NOT = { scope:target.house ?= root.house }
+			culture = { has_cultural_parameter = house_hostility_more_common }
+			factor = 1.25
+		}
+		modifier = {
+			house.house_confederation.leading_house.house_head ?= root
+			add = 50
+		}
+		# TODO_CD_JP_TGP AWAITING CODE SUPPORT
+		#modifier = {
+		#	confederation.leading_house.house_head ?= root
+		#	tgp_confederation_military_power > scope:target.tgp_confederation_military_power_half
+		#	add = 50
+		#}
+
+		# Extra check on leading house
+	    modifier = {
+	    	factor = 0
+	    	NOT = { house.house_confederation.leading_house ?= house }
+	    }
+	}
+	## AI加入派系几率：
+	ai_join_score = {
+		base = 0 # Join Weight is set primarily based on what Crown Laws a realm has.
+		############
+		# BLOCKERS #
+		common_join_faction_blockers = { FACTION_TARGET = scope:faction.faction_target }
+		#######################
+		# Standard AI Weights #
+		#AI
+		# Modifiers for Liberty Factions are inherently small.
+		# This is because Liberty is the 'Default Faction' that vassals are join if they don't want/can't join any other faction.
+		common_faction_modifiers = {
+			FACTION_TARGET = scope:faction.faction_target
+			OPINION_MULTIPLIER = -1
+			MAX_OPINION = 0
+			POWER = scope:faction.faction_power
+			THRESHOLD = scope:faction.faction_power_threshold
+		}
+		replace_ceremonial_regent_faction_modifiers = { FACTION_TARGET = scope:faction.faction_target }
+		struggle_faction_modifiers = yes
+		modifier = {
+			is_allied_to = scope:faction.faction_leader
+			NOT = { is_allied_to = scope:faction.faction_target }
+			add = 25
+		}
+		modifier = {
+			house ?= scope:faction.faction_leader.house
+			add = 15
+			desc = "FACTION_REASON_SAME_HOUSE_LEADER"
+		}
+		modifier = {
+			dynasty ?= scope:faction.faction_leader.dynasty
+			add = 10
+			desc = "FACTION_REASON_SAME_DYNASTY_LEADER"
+		}
+		modifier = {
+			house ?= scope:faction.faction_target.house
+			add = -15
+			desc = "FACTION_REASON_SAME_HOUSE_TARGET"
+		}
+		modifier = {
+			dynasty ?= scope:faction.faction_target.dynasty
+			add = -10
+			desc = "FACTION_REASON_SAME_DYNASTY_TARGET"
+		}
+		#House Hostility from Armenian tradition
+	    modifier = {
+			desc = "FACTION_REASON_HOUSE_HOSTILITY"
+			NOT = { scope:faction.faction_target.house ?= root.house }
+			culture = { has_cultural_parameter = house_hostility_more_common }
+			factor = 1.25
+	    }
+		#EP3 admin legitimacy event
+		modifier = {
+			desc = "FACTION_REASON_LOW_LEGITIMACY_CHALLENGER"
+			add = 25
+			scope:faction = {
+				any_faction_member = { has_character_flag = low_legitimacy_admin_factions_flag }
+			}
+		}
+	}
+	## AI发送要求几率：
+	ai_demand_chance = {
+		base = 0
+		# 30% base chance at minimum power (80%), increasing linearly
+		compare_modifier = {
+			value = faction_power
+			multiplier = 0.375
+		}
+		# Once the faction has a good chance to win (10% stronger than liege) demand chance increases much more rapidly.
+		compare_modifier = {
+			trigger = {	faction_power > 110 }
+			value = faction_power
+			multiplier = 0.75
+		}
+		# Less likely if already in a war with an external ruler - the Liberty Faction is pretty sporting
+		modifier = {
+			add = -75
+			faction_target = {
+				any_war_enemy = {
+					NOT = { target_is_liege_or_above = root.faction_target }
+				}
+			}
+		}
+	}
+}

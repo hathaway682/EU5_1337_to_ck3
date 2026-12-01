@@ -1,0 +1,327 @@
+﻿@crown_authority_cooldown_years = 20
+
+crown_authority_N2 = {
+	law_group_type = crown_authority
+	index = -2
+
+	modifier = {
+		belligerent_opinion = -30
+		barons_and_minor_landholders_opinion = 40
+		glory_hound_opinion = 30
+		parochial_opinion = 30
+		courtly_opinion = 20
+		minority_opinion = 20
+		tributary_opinion = 20
+	}
+	flag = uses_crown_authority
+	triggered_flag = {
+		trigger = { has_realm_law = crown_authority_N2 }
+		flag = authority_level_N2
+	}
+	# can_have_tributaries
+	triggered_flag = {
+		trigger = {
+			OR = {
+				government_has_flag = government_is_feudal
+				government_has_flag = FLAG_Government_is_Feudal
+				government_has_flag = FLAG_Government_is_Feudal_admin
+			}
+		}
+		flag = can_have_tributaries
+	}
+
+	should_start_with = {
+		always = no
+	}
+
+	requires_approve = {
+		always = no
+	}
+	can_keep = {
+		realm_law_use_crown_authority = yes
+		highest_held_title_tier >= tier_duchy
+		# 总督的君权不会掉落至此
+		trigger_if = {
+			limit = { has_realm_law = crown_authority_N2 }
+			NOT = { subject_contract_has_flag = FLAG_Succession_rights_GOVERNOR_APPOINTMENT }
+		}
+		# 仅限封建制
+		custom_tooltip = {
+			text = TT_Only_feudal_can_have_this
+			OR = {
+				government_has_flag = government_is_feudal
+				government_has_flag = FLAG_Government_is_Feudal
+				government_has_flag = FLAG_Government_is_Feudal_admin
+			}
+		}
+		# 防止君权在开局时回退到此
+		NOT = { has_realm_law = crown_authority_1 }
+	}
+	can_pass = {
+		# 禁止主动切换到此等级
+		custom_tooltip = {
+			text = TT_Cannot_actively_lower_crown_authority_to_this_level
+			always = no
+		}
+	}
+
+	on_pass = {
+		# 所有封臣变自治
+		EFFECT_Lower_crown_authority_to_N2 = yes
+		# Increment cooldown breaker tally, if appropriate.
+		calculate_authority_cooldown_break_effect = yes
+		# Set regular cooldown.
+		set_variable = {
+			name = crown_authority_cooldown
+			years = @crown_authority_cooldown_years
+		}
+		# Remove modifiers.
+		remove_law_related_modifiers_effect = yes
+	}
+}
+
+crown_authority_N1 = {
+	law_group_type = crown_authority
+	index = -1
+
+	modifier = {
+		belligerent_opinion = 10
+		barons_and_minor_landholders_opinion = -10
+		glory_hound_opinion = -10
+		parochial_opinion = -10
+		courtly_opinion = -10
+		minority_opinion = -10
+		tributary_opinion = -10
+	}
+	triggered_flag = {
+		trigger = { has_realm_law = crown_authority_N1 }
+		flag = authority_level_N1
+	}
+	# vassals_can_declare_autonomy
+	triggered_flag = {
+		trigger = { has_realm_law = crown_authority_N1 }
+		flag = vassals_can_declare_autonomy
+	}
+	# can_have_tributaries
+	triggered_flag = {
+		trigger = {
+			OR = {
+				government_has_flag = government_is_feudal
+				government_has_flag = FLAG_Government_is_Feudal
+				government_has_flag = FLAG_Government_is_Feudal_admin
+			}
+		}
+		flag = can_have_tributaries
+	}
+
+	should_start_with = {
+		always = no
+	}
+
+	requires_approve = {
+		always = no
+	}
+	can_keep = {
+		realm_law_use_crown_authority = yes
+		highest_held_title_tier >= tier_duchy
+		# 总督的君权不会掉落至此
+		trigger_if = {
+			limit = { has_realm_law = crown_authority_N1 }
+			NOT = { subject_contract_has_flag = FLAG_Succession_rights_GOVERNOR_APPOINTMENT }
+		}
+		# 仅限封建制
+		custom_tooltip = {
+			text = TT_Only_feudal_can_have_this
+			OR = {
+				government_has_flag = government_is_feudal
+				government_has_flag = FLAG_Government_is_Feudal
+				government_has_flag = FLAG_Government_is_Feudal_admin
+			}
+		}
+		# 防止君权在开局时回退到此
+		NOT = { has_realm_law = crown_authority_1 }
+	}
+	can_pass = {
+		trigger_if = {
+			limit = {
+				NOT = { has_realm_law = crown_authority_0 }
+				NAND = {
+					government_has_mechanic = administrative
+					top_liege != this
+				}
+			}
+			custom_description = {
+				subject = root
+				text = "has_crown_authority_cooldown"
+				NAND = {
+					has_variable = crown_authority_cooldown
+					NOT = {
+						culture = { has_innovation = innovation_all_things }
+					}
+				}
+			}
+			trigger_if = {
+				limit = { has_realm_law = crown_authority_N2 }
+				has_realm_law = crown_authority_N2
+			}
+		}
+		# 禁止主动切换到此等级
+		custom_tooltip = {
+			text = TT_Cannot_actively_lower_crown_authority_to_this_level
+			has_realm_law = crown_authority_N2
+		}
+	}
+	on_pass = {
+		# Increment cooldown breaker tally, if appropriate.
+		calculate_authority_cooldown_break_effect = yes
+		# Set regular cooldown.
+		set_variable = {
+			name = crown_authority_cooldown
+			years = @crown_authority_cooldown_years
+		}
+		# Remove modifiers.
+		remove_law_related_modifiers_effect = yes
+	}
+	
+	pass_cost = {
+		prestige = {
+			if = {
+				limit = {
+					NOR = {
+						has_realm_law = crown_authority_0
+						has_realm_law = crown_authority_1
+						has_realm_law = crown_authority_2
+						has_realm_law = crown_authority_3
+					}
+				}
+				add = increase_crown_authority_prestige_cost
+				if = {
+					limit = { NOT = { any_tributary = { count <= 0 } } }
+					add = {
+						every_tributary = {
+							limit = { has_subject_contract_group = SCONTRACT_GROUP_Feudal_autonomous }
+							add = 100
+						}
+						desc = TT_Feudal_autonomous_vassals_amount
+					}					
+				}
+			}
+		}
+	}
+
+	ai_will_do = {
+		if = {
+			limit = { has_realm_law = crown_authority_N2 }
+			value = 5
+		}
+	}
+}
+
+
+crown_authority_0 = {
+	law_group_type = crown_authority
+	index = 0
+
+	modifier = {
+		belligerent_opinion = 10
+		barons_and_minor_landholders_opinion = -10
+		glory_hound_opinion = -10
+		parochial_opinion = -10
+		courtly_opinion = -5
+		minority_opinion = -10
+		tributary_opinion = -10
+	}
+	flag = authority_level_0
+	flag = has_requirement_for_authority_level
+	# can_have_tributaries
+	triggered_flag = {
+		trigger = {
+			OR = {
+				government_has_flag = government_is_feudal
+				government_has_flag = FLAG_Government_is_Feudal
+				government_has_flag = FLAG_Government_is_Feudal_admin
+			}
+		}
+		flag = can_have_tributaries
+	}
+
+	should_start_with = {
+		NOR = {
+			has_realm_law = LAW_Feudal_Vassal_revoke_title_policy_ALLOW_REVOKE
+			has_realm_law = LAW_Feudal_Vassal_war_policy_PROHIBIT_INTERNAL_WARS
+			has_realm_law = LAW_Feudal_Vassal_title_leave_realm_policy_RESTRICTED
+			has_realm_law = LAW_Feudal_Vassal_war_policy_PROHIBIT_ALL_WARS
+		}
+	}
+
+	requires_approve = {
+		always = no
+	}
+	can_keep = {
+		realm_law_use_crown_authority = yes
+		trigger_if = {
+			limit = { should_synchronize_liege_law = yes }
+			liege = { has_realm_law = crown_authority_0 }
+		}
+	}
+	can_pass = {
+		trigger_if = {
+			limit = {
+				NOT = { has_realm_law = crown_authority_1 }
+				should_synchronize_liege_law = no
+			}
+			custom_description = {
+				subject = root
+				text = "has_crown_authority_cooldown"
+				NAND = {
+					has_variable = crown_authority_cooldown
+					NOT = {
+						culture = { has_innovation = innovation_all_things }
+					}
+				}
+			}
+			has_realm_law = crown_authority_N1
+			custom_tooltip = {
+				text = TT_Cannot_have_diarch
+				NOT = { exists = diarch }
+			}
+		}
+	}
+
+	pass_cost = {
+		prestige = {
+			if = {
+				limit = {
+					NOR = {
+						has_realm_law = crown_authority_1
+						has_realm_law = crown_authority_2
+						has_realm_law = crown_authority_3
+					}
+				}
+				add = increase_crown_authority_prestige_cost
+				if = {
+					limit = { NOT = { any_tributary = { count <= 0 } } }
+					add = {
+						every_tributary = {
+							limit = { has_subject_contract_group = SCONTRACT_GROUP_Feudal_autonomous }
+							add = 100
+						}
+						desc = TT_Feudal_autonomous_vassals_amount
+					}
+				}
+			}
+		}
+	}
+
+	on_pass = {
+		# Remove modifiers.
+		remove_law_related_modifiers_effect = yes
+	}
+
+	ai_will_do = {
+		if = { #COPF
+			limit = { has_realm_law = crown_authority_N1 }
+			value = 10
+		}
+	}
+}

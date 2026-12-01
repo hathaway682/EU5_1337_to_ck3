@@ -96,18 +96,6 @@
 			type = swear_fealty
 			save_scope_as = padua_fealty
 		}
-		scope:padua_successor = {
-			if = {
-				limit = {
-					title:e_hre.holder ?= { this != scope:padua_successor }
-					NOT = { liege = title:e_hre.holder }
-				}
-				change_liege = {
-					liege = title:e_hre.holder
-					change = scope:padua_fealty
-				}
-			}
-		}
 		title:c_merchant_eu5_ver_carrara = { add_to_list = padua_families }
 		title:c_merchant_eu5_pad_forzate = { add_to_list = padua_families }
 		title:c_merchant_eu5_ver_scrovegni = { add_to_list = padua_families }

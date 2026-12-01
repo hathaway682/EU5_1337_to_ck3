@@ -1,0 +1,226 @@
+﻿LAW_Feudal_Province_border_policy_TEMPORARY = {
+	law_group_type = LAWGROUP_Feudal_Province_border_policy
+	index = 0
+
+	flag = FLAG_LAW_Feudal_Province_border_policy_TEMPORARY
+	flag = FLAG_LAW_Feudal_Province_border_policy
+
+	modifier = {
+	}
+
+	requires_approve = {
+		# 需要强力封臣同意
+		always = yes
+	}
+
+	can_keep = {
+		# 只有集权封建制或者有总督封臣的领主有这组法律
+		OR = {
+			government_has_flag = FLAG_Government_is_Feudal_admin
+			trigger_if = {
+				limit = {
+					OR = {
+						government_has_flag = government_is_feudal
+						government_has_flag = FLAG_Government_is_Feudal
+					}
+					has_variable_list = LIST_Valid_direct_subjects
+				}
+				TRIGGER_Any_vassals_are_Governor_or_admin = yes
+			}
+		}
+		# 总督必须和领主同步或者拥有更高级法律
+		trigger_if = {
+			limit = {
+				THIS != top_liege
+				government_has_flag = FLAG_Government_is_Feudal_admin
+				subject_contract_has_flag = FLAG_Succession_rights_GOVERNOR_APPOINTMENT
+				liege = { NOT = { has_realm_law_flag = FLAG_LAW_Feudal_Province_border_policy_TEMPORARY } }
+			}
+			# 此法律为最低级，因此只要领主没有此法律，就代表等级肯定比此法律高，需要禁用此法律
+			custom_tooltip = {
+				text = TT_Should_synchronize_liege_law_FEUDAL_GOVERNOR
+				always = no
+			}
+		}
+	}
+
+	pass_cost = {
+		prestige = {
+			add = admin_law_prestige_cost
+		}
+	}
+
+	on_pass = {
+		## Set cooldown
+		set_variable = {
+			name = admin_law_cooldown
+			years = 5
+		}
+	}
+
+	ai_will_do = {
+		value = 0
+	}
+}
+
+LAW_Feudal_Province_border_policy_LIMITED = {
+	law_group_type = LAWGROUP_Feudal_Province_border_policy
+	index = 1
+
+	flag = FLAG_LAW_Feudal_Province_border_policy_LIMITED
+	flag = FLAG_LAW_Feudal_Province_border_policy
+	# 实际作用Flag：
+	flag = admin_vassal_border_restricted
+
+	modifier = {
+		belligerent_opinion = -5
+		parochial_opinion = 5
+	}
+
+	requires_approve = {
+		# 需要强力封臣同意
+		always = yes
+	}
+	
+	can_keep = {
+		# 只有集权封建制或者有总督封臣的领主有这组法律
+		OR = {
+			government_has_flag = FLAG_Government_is_Feudal_admin
+			trigger_if = {
+				limit = {
+					OR = {
+						government_has_flag = government_is_feudal
+						government_has_flag = FLAG_Government_is_Feudal
+					}
+					has_variable_list = LIST_Valid_direct_subjects
+				}
+				TRIGGER_Any_vassals_are_Governor_or_admin = yes
+			}
+		}
+		# 总督必须和领主同步或者拥有更高级法律
+		trigger_if = {
+			limit = {
+				THIS != top_liege
+				government_has_flag = FLAG_Government_is_Feudal_admin
+				subject_contract_has_flag = FLAG_Succession_rights_GOVERNOR_APPOINTMENT
+			}
+			# 领主法律与此相同则无视君权要求允许此法律
+			trigger_if = {
+				limit = { liege = { has_realm_law_flag = FLAG_LAW_Feudal_Province_border_policy_LIMITED } }
+				always = yes
+			}
+			# 领主法律更高级则禁用此法律
+			trigger_else_if = {
+				limit = { liege = { has_realm_law_flag = FLAG_LAW_Feudal_Province_border_policy_ESTABLISHED } }
+				custom_tooltip = {
+					text = TT_Should_synchronize_liege_law_FEUDAL_GOVERNOR
+					always = no
+				}
+			}
+			# 领主法律更低级则检查君权要求
+			trigger_else = {
+				TRIGGER_Has_crown_authority_1_or_above = yes
+			}
+		}
+		# 独立统治者仅需检查君权要求
+		trigger_else = {
+			TRIGGER_Has_crown_authority_1_or_above = yes
+		}
+	}
+
+	pass_cost = {
+		prestige = {
+			add = admin_law_prestige_cost
+		}
+	}
+
+	on_pass = {
+		## Set cooldown
+		set_variable = {
+			name = admin_law_cooldown
+			years = 5
+		}
+	}
+
+	ai_will_do = {
+		value = 10
+	}
+
+	can_pass = { culture = { has_innovation = innovation_eu5_government_size_absolutism } }
+}
+
+LAW_Feudal_Province_border_policy_ESTABLISHED = {
+	law_group_type = LAWGROUP_Feudal_Province_border_policy
+	index = 2
+
+	flag = FLAG_LAW_Feudal_Province_border_policy_ESTABLISHED
+	flag = FLAG_LAW_Feudal_Province_border_policy
+	# 实际作用Flag：
+	flag = admin_vassal_border_limit
+
+	modifier = {
+		belligerent_opinion = -10
+		glory_hound_opinion = -5
+		parochial_opinion = 10
+	}
+
+	requires_approve = {
+		# 需要强力封臣同意
+		always = yes
+	}
+
+	can_keep = {
+		# 只有集权封建制或者有总督封臣的领主有这组法律
+		OR = {
+			government_has_flag = FLAG_Government_is_Feudal_admin
+			trigger_if = {
+				limit = {
+					OR = {
+						government_has_flag = government_is_feudal
+						government_has_flag = FLAG_Government_is_Feudal
+					}
+					has_variable_list = LIST_Valid_direct_subjects
+				}
+				TRIGGER_Any_vassals_are_Governor_or_admin = yes
+			}
+		}
+		# 总督必须和领主同步或者拥有更高级法律
+		trigger_if = {
+			limit = {
+				OR = {
+					# 独立统治者仅需检查君权要求
+					THIS = top_liege
+					# 此法律为最高级，因此只要领主没有此法律，就代表等级肯定比此法律低，需要检查君权要求
+					trigger_if = {
+						limit = {
+							government_has_flag = FLAG_Government_is_Feudal_admin
+							subject_contract_has_flag = FLAG_Succession_rights_GOVERNOR_APPOINTMENT
+						}
+						liege = { NOT = { has_realm_law_flag = FLAG_LAW_Feudal_Province_border_policy_ESTABLISHED } }
+					}
+				}
+			}
+			TRIGGER_Has_crown_authority_2_or_above = yes
+		}
+	}
+
+	pass_cost = {
+		prestige = {
+			add = admin_law_prestige_cost
+		}
+	}
+
+	on_pass = {
+		## Set cooldown
+		set_variable = {
+			name = admin_law_cooldown
+			years = 5
+		}
+	}
+
+	ai_will_do = {
+		value = 20
+	}
+
+	can_pass = { culture = { has_innovation = innovation_eu5_government_size_absolutism } }
+}

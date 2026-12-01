@@ -1,0 +1,111 @@
+﻿on_game_start_after_lobby = { on_actions = { ON_Liege_valid_subject_count } }
+quarterly_playable_pulse = { on_actions = { ON_Liege_valid_subject_count } }
+on_vassal_gained = { on_actions = { ON_Liege_valid_subject_count } }
+on_vassal_change = { on_actions = { ON_Subject_status_change } }
+on_rank_up = { on_actions = { ON_Subject_status_change } }
+
+ON_Liege_valid_subject_count = {
+	trigger = {
+		highest_held_title_tier >= tier_duchy
+		any_vassal = {
+			OR = {
+				government_has_flag = government_is_feudal
+				government_has_flag = FLAG_Government_is_Feudal
+				government_has_flag = FLAG_Government_is_Feudal_admin
+				government_has_mechanic = administrative
+			}
+		}
+	}
+	effect = {
+		THIS = { save_scope_as = target_liege }
+
+		scope:target_liege ?= {
+			if = {
+				limit = { has_variable_list = LIST_Valid_direct_subjects }
+				clear_variable_list = LIST_Valid_direct_subjects
+			}
+			every_vassal = {
+				limit = {
+					OR = {
+						government_has_flag = government_is_feudal
+						government_has_flag = FLAG_Government_is_Feudal
+						government_has_flag = FLAG_Government_is_Feudal_admin
+						government_has_mechanic = administrative
+					}
+					primary_title.tier >= tier_county
+					NOT = {
+						any_held_title = {
+							count = all
+							is_noble_family_title = yes
+						}
+					}
+				}
+				scope:target_liege = {
+					add_to_variable_list = {
+						name = LIST_Valid_direct_subjects
+						target = prev
+					}
+				}
+			}
+		}
+	}
+}
+
+ON_Subject_status_change = {
+	trigger = {
+		highest_held_title_tier >= tier_county
+		OR = {
+			government_has_flag = government_is_feudal
+			government_has_flag = FLAG_Government_is_Feudal
+			government_has_flag = FLAG_Government_is_Feudal_admin
+			government_has_mechanic = administrative
+		}
+		OR = {
+			exists = scope:old_liege
+			is_independent_ruler = no
+		}
+		any_held_title = {
+			count > 0
+			is_noble_family_title = no
+		}
+	}
+
+	effect = {
+		save_scope_as = target_subject
+
+		# 从旧领主列表中删除（如果是on_vassal_change触发的话）
+		scope:old_liege ?= {
+			if = {
+				limit = {
+					has_variable_list = LIST_Valid_direct_subjects
+					is_target_in_variable_list = {
+						name = LIST_Valid_direct_subjects
+						target = scope:target_subject
+					}
+				}
+				remove_list_variable = {
+					name = LIST_Valid_direct_subjects
+					target = scope:target_subject
+				}
+			}
+		}
+		# 加入新领主的列表中（如果有领主的话）
+		liege ?= {
+			if = {
+				limit = {
+					NOT = { THIS = scope:target_subject }
+					NOT = {
+						is_target_in_variable_list = {
+							name = LIST_Valid_direct_subjects
+							target = scope:target_subject
+						}
+					}
+				}
+				add_to_variable_list = {
+					name = LIST_Valid_direct_subjects
+					target = scope:target_subject
+				}
+			}
+		}
+	}
+}

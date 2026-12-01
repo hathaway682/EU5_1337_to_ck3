@@ -1,0 +1,2176 @@
+﻿namespace = EVENT_Dfp_regent_power
+
+##### ================================================================================================================================================
+##### 稳固实权摄政权力
+##### ================================================================================================================================================
+
+### 001.实权摄政发出：常态化权力提议 - 情况报告 ### ————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
+EVENT_Dfp_regent_power.001 = {
+	type = character_event
+	title = EVENT_Proposed_normalize_regent_power.Regent_Situation.TITLE
+	desc = EVENT_Proposed_normalize_regent_power.Regent_Situation.DESC
+	theme = corruption
+	left_portrait = {
+		character = scope:target_dfp_regent
+		animation = chancellor
+	}
+	right_portrait = {
+		character = scope:target_ceremonial_liege
+		animation = frontend_right_idle
+	}
+	## 立即发生
+	immediate = {
+		scope:target_ceremonial_liege = {
+			every_vassal = {
+				EFFECT_Records_to_dfp_regent_or_liege_supporters_list = {
+					target_dfp_regent = scope:target_dfp_regent
+					target_liege = scope:target_ceremonial_liege
+				}
+			}
+		}
+	}
+	## 选项1：准备已万全，即刻面见陛下
+	option = {
+		name = EVENT_Proposed_normalize_regent_power.Regent_Situation.OPTION_A
+		custom_tooltip = eu5_regency_support_breakdown_tt
+		trigger = {
+			# custom_tooltip = {
+			# 	text = TT_Diarchy_swing_bigger_than_90
+			# 	liege ?= { diarchy_swing >= 90 }
+			# }
+			# scope:target_ceremonial_liege = {
+			# 	OR = {
+			# 		imprisoner = scope:target_dfp_regent
+			# 		is_imprisoned = no
+			# 	}
+			# 	is_travelling = no
+			# 	is_at_war = no
+			# 	custom_tooltip = {
+			# 		text = custom.not_attending_activity
+			# 		NOT = { exists = involved_activity }
+			# 	}
+			# 	age >= 5
+			# }
+		}
+		show_as_unavailable = { always = yes }
+		scope:target_ceremonial_liege = {
+			trigger_event = {
+				id = EVENT_Dfp_regent_power.003
+				delayed = yes
+			}
+		}
+		# start_travel_plan = {
+		# 	destination = scope:target_ceremonial_liege.capital_province
+		# 	on_arrival_destinations = first
+		# 	on_arrival_event = EVENT_Dfp_regent_power.002
+		# 	on_travel_planner_cancel_on_action = ON_Normalize_dfp_regent_trip_Cancel
+		# 	return_trip = yes
+		# }
+
+		# 封臣同意：AI考虑因素（最高100）
+		ai_chance = {
+			base = 5
+			# 如果实权摄政实力雄厚
+			modifier = {
+				add = {
+					value = scope:target_dfp_regent.max_military_strength
+					divide = scope:target_ceremonial_liege.max_military_strength
+					multiply = 25
+				}
+			}
+			# 实权摄政对领主的好感（越高越不可能选择此项）
+			opinion_modifier = {
+				who = this
+				opinion_target = scope:target_ceremonial_liege
+				multiplier = -0.8
+				desc = AI_OPINION_REASON
+			}
+		}
+	}
+	## 选项2：或许我还需要再考虑考虑......
+	option = {
+		name = EVENT_Proposed_normalize_regent_power.Regent_Situation.OPTION_B
+		custom_tooltip = eu5_regency_support_breakdown_tt
+
+		if = {
+			limit = { has_character_flag = FLAG_In_normalizing_dfp_regent_power }
+			remove_character_flag = FLAG_In_normalizing_dfp_regent_power
+		}
+		
+		# 封臣拒绝：AI考虑因素（最高100）
+		ai_chance = {
+			base = 0
+			# 如果领主实力雄厚
+			modifier = {
+				add = {
+					value = scope:target_ceremonial_liege.max_military_strength
+					divide = scope:target_dfp_regent.max_military_strength
+					multiply = 25
+				}
+			}
+			# 实权摄政对领主的好感（越高越可能选择此项）
+			opinion_modifier = {
+				who = this
+				opinion_target = scope:target_ceremonial_liege
+				multiplier = 0.8
+				desc = AI_OPINION_REASON
+			}
+		}
+	}
+	## 事件结束后
+	after = {
+		scope:target_dfp_regent = {
+			if = {
+				limit = { has_variable_list = list_normalize_regent_power_regent_supporter }
+				clear_variable_list = list_normalize_regent_power_regent_supporter
+			}
+			if = {
+				limit = { has_variable_list = list_normalize_regent_power_regent_powerful_supporter }
+				clear_variable_list = list_normalize_regent_power_regent_powerful_supporter
+			}
+			if = {
+				limit = { has_variable_list = list_normalize_regent_power_liege_supporter }
+				clear_variable_list = list_normalize_regent_power_liege_supporter
+			}
+			if = {
+				limit = { has_variable_list = list_normalize_regent_power_liege_powerful_supporter }
+				clear_variable_list = list_normalize_regent_power_liege_powerful_supporter
+			}
+			if = {
+				limit = { has_variable_list = list_normalize_regent_power_neutral }
+				clear_variable_list = list_normalize_regent_power_neutral
+			}
+		}
+		scope:target_ceremonial_liege = {
+			if = {
+				limit = { has_variable_list = list_normalize_regent_power_regent_supporter }
+				clear_variable_list = list_normalize_regent_power_regent_supporter
+			}
+			if = {
+				limit = { has_variable_list = list_normalize_regent_power_regent_powerful_supporter }
+				clear_variable_list = list_normalize_regent_power_regent_powerful_supporter
+			}
+			if = {
+				limit = { has_variable_list = list_normalize_regent_power_liege_supporter }
+				clear_variable_list = list_normalize_regent_power_liege_supporter
+			}
+			if = {
+				limit = { has_variable_list = list_normalize_regent_power_liege_powerful_supporter }
+				clear_variable_list = list_normalize_regent_power_liege_powerful_supporter
+			}
+			if = {
+				limit = { has_variable_list = list_normalize_regent_power_neutral }
+				clear_variable_list = list_normalize_regent_power_neutral
+			}
+		}
+	}
+}
+
+### 002.隐藏事件：处理实权摄政旅行 ### ————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
+EVENT_Dfp_regent_power.002 = {
+	type = character_event
+	hidden = yes
+	immediate = {
+		scope:target_ceremonial_liege = {
+			trigger_event = {
+				id = EVENT_Dfp_regent_power.003
+				delayed = yes
+			}
+		}
+		current_travel_plan ?= { pause_travel_plan = yes }
+	}
+}
+
+### 003.领主收到：常态化权力提议 - 做出决定 ### ————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
+EVENT_Dfp_regent_power.003 = {
+	type = character_event
+	title = EVENT_Proposed_normalize_regent_power.Liege_Respond.TITLE
+	desc = EVENT_Proposed_normalize_regent_power.Liege_Respond.DESC
+	theme = corruption
+	left_portrait = {
+		character = scope:target_ceremonial_liege
+		animation = frontend_right_idle
+	}
+	right_portrait = {
+		character = scope:target_dfp_regent
+		animation = debating
+	}
+
+	## “我只能同意”
+	option = {
+		name = EVENT_Proposed_normalize_regent_power.Liege_Respond.OPTION_A
+
+		custom_tooltip = EVENT_Proposed_normalize_regent_power.Liege_Respond.OPTION_A_Effect_1
+		custom_tooltip = EVENT_Proposed_normalize_regent_power.Liege_Respond.OPTION_A_Effect_2
+		custom_tooltip = EVENT_Proposed_normalize_regent_power.LIEGE_FOLLOWUP_EFFECT
+
+		scope:target_dfp_regent = { # 领主同意：事件通知摄政
+			trigger_event = {
+				id = EVENT_Dfp_regent_power.006
+			}
+		}
+
+		# AI考虑因素（最高100）：领主同意
+		ai_chance = {
+			base = -50
+			# 如果实权摄政实力雄厚
+			modifier = {
+				add = {
+					value = scope:target_dfp_regent.max_military_strength
+					divide = scope:target_ceremonial_liege.max_military_strength
+					multiply = 25
+				}
+			}
+			# 领主对实权摄政的好感（越高可能选择此项）
+			opinion_modifier = {
+				who = this
+				opinion_target = scope:target_dfp_regent
+				multiplier = 0.8
+				desc = AI_OPINION_REASON
+			}
+			# 领主对实权摄政的好感十分高
+			modifier = {
+				scope:target_ceremonial_liege = {
+					opinion = {
+						target = scope:target_dfp_regent
+						value >= 75
+					}
+				}
+				add = 75
+			}
+			# 如果实权摄政有许多封臣支持者
+			modifier = {
+				add = {
+					value = {
+						every_in_list = {
+							variable = list_normalize_regent_power_regent_powerful_supporter
+							add = 1
+						}
+					}
+					divide = 5
+					multiply = 25
+					add = {
+						value = {
+							every_in_list = {
+								variable = list_normalize_regent_power_regent_supporter
+								add = 5
+							}
+						}
+					}
+					subtract = {
+						value = {
+							every_in_list = {
+								variable = list_normalize_regent_power_liege_powerful_supporter
+								add = 1
+							}
+						}
+						divide = 5
+						multiply = 25
+						add = {
+							value = {
+								every_in_list = {
+									variable = list_normalize_regent_power_liege_supporter
+									add = 5
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	## “必须提出一些条件以保全更多”
+	option = {
+		name = EVENT_Proposed_normalize_regent_power.Liege_Respond.OPTION_B
+		# 领主选择条件
+		trigger_event = {
+			id = EVENT_Dfp_regent_power.004
+		}
+
+		custom_tooltip = EVENT_Proposed_normalize_regent_power.Liege_Respond.OPTION_B_Effect_1
+		custom_tooltip = EVENT_Proposed_normalize_regent_power.LIEGE_FOLLOWUP_EFFECT
+		
+		# AI考虑因素（最高100）：领主有条件同意
+		ai_chance = {
+			base = 50
+			# 如果实权摄政实力雄厚
+			modifier = {
+				add = {
+					value = scope:target_dfp_regent.max_military_strength
+					divide = scope:target_ceremonial_liege.max_military_strength
+					multiply = 25
+				}
+			}
+			# 领主对实权摄政的好感（越高可能选择此项）
+			opinion_modifier = {
+				who = this
+				opinion_target = scope:target_dfp_regent
+				multiplier = 0.8
+				desc = AI_OPINION_REASON
+			}
+			# 如果实权摄政有许多封臣支持者
+			modifier = {
+				add = {
+					value = {
+						every_in_list = {
+							variable = list_normalize_regent_power_regent_powerful_supporter
+							add = 1
+						}
+					}
+					divide = 5
+					multiply = 25
+					add = {
+						value = {
+							every_in_list = {
+								variable = list_normalize_regent_power_regent_supporter
+								add = 5
+							}
+						}
+					}
+					subtract = {
+						value = {
+							every_in_list = {
+								variable = list_normalize_regent_power_liege_powerful_supporter
+								add = 1
+							}
+						}
+						divide = 5
+						multiply = 25
+						add = {
+							value = {
+								every_in_list = {
+									variable = list_normalize_regent_power_liege_supporter
+									add = 5
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	## “我当然知晓你的忠心，但是...”
+	option = {
+		name = EVENT_Proposed_normalize_regent_power.Liege_Respond.OPTION_C
+		
+		trigger = { always = no }
+		custom_tooltip = EVENT_Proposed_normalize_regent_power.LIEGE_FOLLOWUP_EFFECT
+
+		# AI考虑因素（最高100）：领主拖延时间
+		ai_chance = {
+			base = -1000
+			# 如果领主实力雄厚
+			modifier = {
+				add = {
+					value = scope:target_ceremonial_liege.max_military_strength
+					divide = scope:target_dfp_regent.max_military_strength
+					multiply = 25
+				}
+			}
+			# 领主对实权摄政的好感（越高越不可能选择此项）
+			opinion_modifier = {
+				who = this
+				opinion_target = scope:target_dfp_regent
+				multiplier = -0.8
+				desc = AI_OPINION_REASON
+			}
+			# 如果领主有许多封臣支持者
+			modifier = {
+				add = {
+					value = {
+						every_in_list = {
+							variable = list_normalize_regent_power_liege_powerful_supporter
+							add = 1
+						}
+					}
+					divide = 5
+					multiply = 25
+					add = {
+						value = {
+							every_in_list = {
+								variable = list_normalize_regent_power_liege_supporter
+								add = 5
+							}
+						}
+					}
+					subtract = {
+						value = {
+							every_in_list = {
+								variable = list_normalize_regent_power_regent_powerful_supporter
+								add = 1
+							}
+						}
+						divide = 5
+						multiply = 25
+						add = {
+							value = {
+								every_in_list = {
+									variable = list_normalize_regent_power_regent_supporter
+									add = 5
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	## “我绝不会屈服于你这种奸臣！”
+	option = {
+		name = EVENT_Proposed_normalize_regent_power.Liege_Respond.OPTION_D
+
+		custom_tooltip = EVENT_Proposed_normalize_regent_power.Liege_Respond.OPTION_D_Effect_1
+		custom_tooltip = EVENT_Proposed_normalize_regent_power.LIEGE_FOLLOWUP_EFFECT
+
+		scope:target_dfp_regent = { # 领主同意：事件通知摄政
+			trigger_event = {
+				id = EVENT_Dfp_regent_power.007
+			}
+		}
+
+		# AI考虑因素（最高100）：领主拒绝
+		ai_chance = {
+			base = -50
+			# 如果领主实力雄厚
+			modifier = {
+				add = {
+					value = scope:target_ceremonial_liege.max_military_strength
+					divide = scope:target_dfp_regent.max_military_strength
+					multiply = 25
+				}
+			}
+			# 领主对实权摄政的好感（越高越不可能选择此项）
+			opinion_modifier = {
+				who = this
+				opinion_target = scope:target_dfp_regent
+				multiplier = -0.8
+				desc = AI_OPINION_REASON
+			}
+			# 如果领主有许多封臣支持者
+			modifier = {
+				add = {
+					value = {
+						every_in_list = {
+							variable = list_normalize_regent_power_liege_powerful_supporter
+							add = 1
+						}
+					}
+					divide = 5
+					multiply = 25
+					add = {
+						value = {
+							every_in_list = {
+								variable = list_normalize_regent_power_liege_supporter
+								add = 5
+							}
+						}
+					}
+					subtract = {
+						value = {
+							every_in_list = {
+								variable = list_normalize_regent_power_regent_powerful_supporter
+								add = 1
+							}
+						}
+						divide = 5
+						multiply = 25
+						add = {
+							value = {
+								every_in_list = {
+									variable = list_normalize_regent_power_regent_supporter
+									add = 5
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+### 004.领主：提出条件 ### ————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
+EVENT_Dfp_regent_power.004 = {
+	type = character_event
+	title = EVENT_Proposed_normalize_regent_power.Liege_Conditions.TITLE
+	desc = EVENT_Proposed_normalize_regent_power.Liege_Conditions.DESC
+	theme = corruption
+	right_portrait = {
+		character = scope:target_ceremonial_liege
+		animation = delirium
+	}
+
+	# 至少别动我的直辖领地
+	option = {
+		name = EVENT_Proposed_normalize_regent_power.Liege_Conditions.OPTION_A
+		custom_tooltip = {
+			text = EVENT_Proposed_normalize_regent_power.Liege_Conditions.OPTION_A_Effect_1
+			scope:target_dfp_regent = {
+				set_variable = {
+					name = dfp_regent_power_liege_condition
+					value = flag:keep_domain
+				}
+				trigger_event = {
+					id = EVENT_Dfp_regent_power.005
+				}
+			}
+		}
+		ai_chance = {
+			base = 10
+			# 如果领主实力雄厚
+			modifier = {
+				add = {
+					value = scope:target_ceremonial_liege.max_military_strength
+					divide = scope:target_dfp_regent.max_military_strength
+					multiply = 25
+				}
+			}
+			# 领主对实权摄政的好感（越高越不可能选择此项）
+			opinion_modifier = {
+				who = this
+				opinion_target = scope:target_dfp_regent
+				multiplier = -0.8
+				desc = AI_OPINION_REASON
+			}
+			# 如果领主有许多封臣支持者
+			modifier = {
+				add = {
+					value = {
+						every_in_list = {
+							variable = list_normalize_regent_power_liege_powerful_supporter
+							add = 1
+						}
+					}
+					divide = 5
+					multiply = 25
+					add = {
+						value = {
+							every_in_list = {
+								variable = list_normalize_regent_power_liege_supporter
+								add = 5
+							}
+						}
+					}
+					subtract = {
+						value = {
+							every_in_list = {
+								variable = list_normalize_regent_power_regent_powerful_supporter
+								add = 1
+							}
+						}
+						divide = 5
+						multiply = 25
+						add = {
+							value = {
+								every_in_list = {
+									variable = list_normalize_regent_power_regent_supporter
+									add = 5
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	# 希望你能和所有忠心的封臣共同治理领地
+	option = {
+		name = EVENT_Proposed_normalize_regent_power.Liege_Conditions.OPTION_C
+		custom_tooltip = {
+			text = EVENT_Proposed_normalize_regent_power.Liege_Conditions.OPTION_C_Effect_1
+			scope:target_dfp_regent = {
+				set_variable = {
+					name = dfp_regent_power_liege_condition
+					value = flag:keep_regent_election
+				}
+				trigger_event = {
+					id = EVENT_Dfp_regent_power.005
+				}
+			}
+		}
+		ai_chance = {
+			base = 25
+			# 如果领主实力雄厚
+			modifier = {
+				add = {
+					value = scope:target_ceremonial_liege.max_military_strength
+					divide = scope:target_dfp_regent.max_military_strength
+					multiply = 25
+				}
+			}
+			# 领主对实权摄政的好感（越高越不可能选择此项）
+			opinion_modifier = {
+				who = this
+				opinion_target = scope:target_dfp_regent
+				multiplier = -0.8
+				desc = AI_OPINION_REASON
+			}
+			# 如果领主有许多封臣支持者
+			modifier = {
+				add = {
+					value = {
+						every_in_list = {
+							variable = list_normalize_regent_power_liege_powerful_supporter
+							add = 1
+						}
+					}
+					divide = 5
+					multiply = 25
+					add = {
+						value = {
+							every_in_list = {
+								variable = list_normalize_regent_power_liege_supporter
+								add = 5
+							}
+						}
+					}
+					subtract = {
+						value = {
+							every_in_list = {
+								variable = list_normalize_regent_power_regent_powerful_supporter
+								add = 1
+							}
+						}
+						divide = 5
+						multiply = 25
+						add = {
+							value = {
+								every_in_list = {
+									variable = list_normalize_regent_power_regent_supporter
+									add = 5
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	# 我期望还能留在王座之上
+	option = {
+		name = EVENT_Proposed_normalize_regent_power.Liege_Conditions.OPTION_B
+		custom_tooltip = {
+			text = EVENT_Proposed_normalize_regent_power.Liege_Conditions.OPTION_B_Effect_1
+			scope:target_dfp_regent = {
+				set_variable = {
+					name = dfp_regent_power_liege_condition
+					value = flag:keep_ceremonial_title
+				}
+				trigger_event = {
+					id = EVENT_Dfp_regent_power.005
+				}
+			}
+		}
+
+		ai_chance = {
+			base = 0
+			# 如果领主实力雄厚
+			modifier = {
+				add = {
+					value = scope:target_ceremonial_liege.max_military_strength
+					divide = scope:target_dfp_regent.max_military_strength
+					multiply = 25
+				}
+			}
+			# 领主对实权摄政的好感（越高越不可能选择此项）
+			opinion_modifier = {
+				who = this
+				opinion_target = scope:target_dfp_regent
+				multiplier = -0.8
+				desc = AI_OPINION_REASON
+			}
+			# 如果领主有许多封臣支持者
+			modifier = {
+				add = {
+					value = {
+						every_in_list = {
+							variable = list_normalize_regent_power_liege_powerful_supporter
+							add = 1
+						}
+					}
+					divide = 5
+					multiply = 25
+					add = {
+						value = {
+							every_in_list = {
+								variable = list_normalize_regent_power_liege_supporter
+								add = 5
+							}
+						}
+					}
+					subtract = {
+						value = {
+							every_in_list = {
+								variable = list_normalize_regent_power_regent_powerful_supporter
+								add = 1
+							}
+						}
+						divide = 5
+						multiply = 25
+						add = {
+							value = {
+								every_in_list = {
+									variable = list_normalize_regent_power_regent_supporter
+									add = 5
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	# 求你了！别杀我！
+	option = {
+		name = EVENT_Proposed_normalize_regent_power.Liege_Conditions.OPTION_D
+		custom_tooltip = {
+			text = EVENT_Proposed_normalize_regent_power.Liege_Conditions.OPTION_D_Effect_1
+			scope:target_dfp_regent = {
+				set_variable = {
+					name = dfp_regent_power_liege_condition
+					value = flag:keep_life
+				}
+				trigger_event = {
+					id = EVENT_Dfp_regent_power.005
+				}
+			}
+		}
+		ai_chance = {
+			base = -25
+			# 如果实权摄政实力雄厚
+			modifier = {
+				add = {
+					value = scope:target_dfp_regent.max_military_strength
+					divide = scope:target_ceremonial_liege.max_military_strength
+					multiply = 25
+				}
+			}
+			# 领主对实权摄政的好感（越高越不可能选择此项）
+			opinion_modifier = {
+				who = this
+				opinion_target = scope:target_dfp_regent
+				multiplier = -0.8
+				desc = AI_OPINION_REASON
+			}
+		}
+	}
+	# [返回上级菜单]
+	option = {
+		name = EVENT_Proposed_normalize_regent_power.Liege_Conditions.OPTION_E
+		trigger = {
+			is_ai = no
+		}
+		custom_tooltip = {
+			text = EVENT_Proposed_normalize_regent_power.Liege_Conditions.OPTION_E_Effect_1
+			trigger_event = {
+				id = EVENT_Dfp_regent_power.003
+			}
+		}
+	}
+}
+
+### 005.实权摄政收到：领主条件 ### ————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
+EVENT_Dfp_regent_power.005 = {
+	type = character_event
+	title = EVENT_Proposed_normalize_regent_power.Regent_Respond_to_Condition.TITLE
+	desc = {
+		desc = EVENT_Proposed_normalize_regent_power.Regent_Respond_to_Condition.OPENING
+		triggered_desc = {
+			trigger = { var:dfp_regent_power_liege_condition ?= flag:keep_domain }
+			desc = EVENT_Proposed_normalize_regent_power.Regent_Respond_to_Condition.CONDITION_1
+		}
+		triggered_desc = {
+			trigger = { var:dfp_regent_power_liege_condition ?= flag:keep_ceremonial_title }
+			desc = EVENT_Proposed_normalize_regent_power.Regent_Respond_to_Condition.CONDITION_2
+		}
+		triggered_desc = {
+			trigger = { var:dfp_regent_power_liege_condition ?= flag:keep_regent_election }
+			desc = EVENT_Proposed_normalize_regent_power.Regent_Respond_to_Condition.CONDITION_3
+		}
+		triggered_desc = {
+			trigger = { var:dfp_regent_power_liege_condition ?= flag:keep_life }
+			desc = EVENT_Proposed_normalize_regent_power.Regent_Respond_to_Condition.CONDITION_4
+		}
+		desc = EVENT_Proposed_normalize_regent_power.Regent_Respond_to_Condition.ENDING
+	}
+	theme = corruption
+	left_portrait = {
+		character = scope:target_dfp_regent
+		animation = chancellor
+	}
+	right_portrait = {
+		character = scope:target_ceremonial_liege
+		animation = frontend_right_idle
+	}
+	# 选项A：同意
+	option = {
+		name = EVENT_Proposed_normalize_regent_power.Regent_Respond_to_Condition.OPTION_A
+		# 保留直辖领地
+		if = {
+			limit = { var:dfp_regent_power_liege_condition ?= flag:keep_domain }
+			custom_tooltip = EVENT_Proposed_normalize_regent_power.Regent_Respond_to_Condition.OPTION_A_CONDITION_1_Effect
+			scope:target_ceremonial_liege = {
+				primary_title = {
+					set_variable = {
+						name = dfp_regent_power_liege_condition_on_title
+						value = flag:keep_domain
+					}
+				}
+			}
+			custom_tooltip = EVENT_Proposed_normalize_regent_power.Regent_Respond_to_Agree.OPTION_A_Effect_2
+		}
+		# 保证实权摄政头衔选举
+		else_if = {
+			limit = { var:dfp_regent_power_liege_condition ?= flag:keep_regent_election }
+			custom_tooltip = {
+				text = EVENT_Proposed_normalize_regent_power.Regent_Respond_to_Condition.OPTION_A_CONDITION_2_Effect
+				scope:target_ceremonial_liege = {
+					primary_title = {
+						set_variable = {
+							name = dfp_regent_power_liege_condition_on_title
+							value = flag:keep_regent_election
+						}
+					}
+				}
+			}
+			custom_tooltip = EVENT_Proposed_normalize_regent_power.Regent_Respond_to_Agree.OPTION_A_Effect_1
+		}
+		# 保证不废黜仪仗
+		else_if = {
+			limit = { var:dfp_regent_power_liege_condition ?= flag:keep_ceremonial_title }
+			custom_tooltip = {
+				text = EVENT_Proposed_normalize_regent_power.Regent_Respond_to_Condition.OPTION_A_CONDITION_3_Effect
+				scope:target_ceremonial_liege = {
+					primary_title = {
+						set_variable = {
+							name = dfp_regent_power_liege_condition_on_title
+							value = flag:keep_ceremonial_title
+						}
+					}
+				}
+			}
+			custom_tooltip = EVENT_Proposed_normalize_regent_power.Regent_Respond_to_Agree.OPTION_A_Effect_1
+		}
+		# 保证保留君主性命
+		else_if = {
+			limit = { var:dfp_regent_power_liege_condition ?= flag:keep_life }
+			custom_tooltip = {
+				text = EVENT_Proposed_normalize_regent_power.Regent_Respond_to_Condition.OPTION_A_CONDITION_4_Effect
+				scope:target_ceremonial_liege = {
+					primary_title = {
+						set_variable = {
+							name = dfp_regent_power_liege_condition_on_title
+							value = flag:keep_life
+						}
+					}
+				}
+			}
+			custom_tooltip = EVENT_Proposed_normalize_regent_power.Regent_Respond_to_Agree.OPTION_A_Effect_1
+			# 软禁领主
+			scope:target_dfp_regent = {
+				imprison = {
+					target = scope:target_ceremonial_liege
+					type = house_arrest
+				}
+			}
+		}
+		# 开始权力移交
+		hidden_effect = {
+			scope:target_dfp_regent = {
+				every_vassal = {
+					scope:target_dfp_regent = {
+						add_to_variable_list = {
+							name = list_vassals_before_becoming_ruling_dfp_regent
+							target = PREV
+						}
+					}
+				}
+			}
+			EFFECT_Record_realm_laws = {
+				RECORD_SOURCE = scope:target_ceremonial_liege
+				RECORD_TARGET = scope:target_ceremonial_liege
+			}
+			EFFECT_Usurp_liege_ruling_power = {
+				old_liege = scope:target_ceremonial_liege
+				new_liege = scope:target_dfp_regent
+			}
+			EFFECT_Create_ceremonial_liege_title = {
+				ceremonial_liege = scope:target_ceremonial_liege
+				ruling_title = scope:target_dfp_regent.primary_title
+			}
+			scope:target_ceremonial_liege = {
+				EFFECT_Restore_realm_laws = yes
+			}
+			scope:target_dfp_regent = {
+				create_story = STORYCYCLE_Dfp_regent_power_struggle
+				# 结束事件链
+				if = {
+					limit = { has_character_flag = FLAG_In_normalizing_dfp_regent_power }
+					remove_character_flag = FLAG_In_normalizing_dfp_regent_power
+				}
+			}
+		}
+	}
+	# 选项B：拒绝
+	option = {
+		name = EVENT_Proposed_normalize_regent_power.Regent_Respond_to_Condition.OPTION_B
+		custom_tooltip = EVENT_Proposed_normalize_regent_power.Regent_Respond_to_Condition.OPTION_B_Effect_1
+		custom_tooltip = EVENT_Proposed_normalize_regent_power.Regent_Respond_to_Condition.OPTION_B_Effect_2
+		remove_variable = dfp_regent_power_liege_condition
+		trigger_event = {
+			id = EVENT_Dfp_regent_power.007
+		}
+	}
+	# 最后效果
+	after = {
+		scope:target_dfp_regent = {
+			hidden_effect = {
+				current_travel_plan ?= {
+					if = {
+						limit = { is_paused = yes }
+						resume_travel_plan = yes 
+					}
+				}
+			}
+		}
+	}
+}
+
+### 006.实权摄政收到：领主同意 ### ————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
+EVENT_Dfp_regent_power.006 = {
+	type = character_event
+	title = EVENT_Proposed_normalize_regent_power.Regent_Respond_to_Agree.TITLE
+	desc = EVENT_Proposed_normalize_regent_power.Regent_Respond_to_Agree.DESC
+	theme = corruption
+	left_portrait = {
+		character = scope:target_dfp_regent
+		animation = chancellor
+	}
+	right_portrait = {
+		character = scope:target_ceremonial_liege
+		animation = frontend_right_idle
+	}
+	# 选项1：强迫领主成为礼节性君主
+	option = {
+		name = EVENT_Proposed_normalize_regent_power.Regent_Respond_to_Agree.OPTION_A
+		custom_tooltip = EVENT_Proposed_normalize_regent_power.Regent_Respond_to_Agree.OPTION_A_Effect_1
+		hidden_effect = {
+			EFFECT_Record_realm_laws = {
+				RECORD_SOURCE = scope:target_ceremonial_liege
+				RECORD_TARGET = scope:target_ceremonial_liege
+			}
+			EFFECT_Usurp_liege_ruling_power = {
+				old_liege = scope:target_ceremonial_liege
+				new_liege = scope:target_dfp_regent
+			}
+			EFFECT_Create_ceremonial_liege_title = {
+				ceremonial_liege = scope:target_ceremonial_liege
+				ruling_title = scope:target_dfp_regent.primary_title
+			}
+			scope:target_ceremonial_liege = {
+				EFFECT_Restore_realm_laws = yes
+			}
+			scope:target_dfp_regent = {
+				create_story = STORYCYCLE_Dfp_regent_power_struggle
+			}
+		}
+	}
+	# 选项2：常设实权摄政头衔
+	option = {
+		name = EVENT_Proposed_normalize_regent_power.Regent_Respond_to_Agree.OPTION_B
+		trigger = {
+			government_has_mechanic = administrative
+			always = no
+		}
+		show_as_unavailable = { always = no }
+
+		custom_tooltip = {
+			text = EVENT_Proposed_normalize_regent_power.Regent_Respond_to_Agree.OPTION_B_Effect_1
+			EFFECT_Create_standing_dfp_regent_title = {
+				target_liege = scope:target_ceremonial_liege
+			}
+		}
+	}
+	# 事件后效果：
+	after = {
+		scope:target_dfp_regent = {
+			hidden_effect = {
+				current_travel_plan ?= {
+					if = {
+						limit = { is_paused = yes }
+						resume_travel_plan = yes 
+					}
+				}
+			}
+			# 结束事件链
+			if = {
+				limit = { has_character_flag = FLAG_In_normalizing_dfp_regent_power }
+				remove_character_flag = FLAG_In_normalizing_dfp_regent_power
+			}
+		}
+	}
+}
+
+### 007.实权摄政收到：领主拒绝 ### ————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
+EVENT_Dfp_regent_power.007 = {
+	type = character_event
+	title = EVENT_Proposed_normalize_regent_power.Regent_respond_to_Refuse.TITLE
+	desc = EVENT_Proposed_normalize_regent_power.Regent_respond_to_Refuse.DESC
+	theme = corruption
+	left_portrait = {
+		character = scope:target_dfp_regent
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:target_ceremonial_liege
+		animation = worry
+	}
+
+	# 选项1：什么也不做
+	option = {
+		name = EVENT_Proposed_normalize_regent_power.Regent_respond_to_Refuse.OPTION_A
+
+		custom_tooltip = EVENT_Proposed_normalize_regent_power.Regent_respond_to_Refuse.OPTION_A_Effect_1
+		custom_tooltip = EVENT_Proposed_normalize_regent_power.Regent_respond_to_Refuse.OPTION_A_Effect_2
+	}
+	# 选项2：伪造领主声明
+	option = {
+		name = EVENT_Proposed_normalize_regent_power.Regent_respond_to_Refuse.OPTION_B
+
+		custom_tooltip = EVENT_Proposed_normalize_regent_power.Regent_respond_to_Refuse.OPTION_B_Effect_1
+		custom_tooltip = {
+			text = EVENT_Proposed_normalize_regent_power.Regent_Respond_to_Agree.OPTION_A_Effect_1
+			EFFECT_Usurp_liege_ruling_power = {
+				old_liege = scope:target_ceremonial_liege
+				new_liege = scope:target_dfp_regent
+			}
+			EFFECT_Create_ceremonial_liege_title = {
+				ceremonial_liege = scope:target_ceremonial_liege
+				ruling_title = scope:target_dfp_regent.primary_title
+			}
+		}
+		custom_tooltip = EVENT_Proposed_normalize_regent_power.Regent_respond_to_Refuse.OPTION_B_Effect_2
+		custom_tooltip = EVENT_Proposed_normalize_regent_power.Regent_respond_to_Refuse.OPTION_B_Effect_3
+		add_legitimacy = -200
+		add_character_flag = FLAG_Usurper_dfp_regent
+		create_story = STORYCYCLE_Dfp_regent_power_struggle
+	}
+	# 选项3：弑君
+	option = {
+		name = EVENT_Proposed_normalize_regent_power.Regent_respond_to_Refuse.OPTION_C
+
+		# 确认礼节性头衔继承人选
+		if = {
+			limit = { scope:target_ceremonial_liege.primary_heir != scope:target_dfp_regent }
+			scope:target_ceremonial_liege.primary_heir = {
+				save_scope_as = target_ceremonial_heir
+			}
+		}
+		# 如果不可用或者就是实权摄政本人则寻找君主的后代
+		else_if = {
+			limit = { scope:target_ceremonial_liege = { any_child = { count > 0 } } }
+			scope:target_ceremonial_liege = {
+				ordered_child = {	
+					order_by = age
+					position = 0
+					limit = { is_male = yes }
+
+					save_scope_as = target_ceremonial_heir
+				}
+				if = {
+					limit = { NOT = { exists = scope:target_ceremonial_heir } }
+					ordered_child = {	
+						order_by = age
+						position = 0
+						limit = { is_female = yes }
+
+						save_scope_as = target_ceremonial_heir
+					}
+				}
+			}
+		}
+		# 如果没后代则找同宗
+		else_if = {
+			limit = { scope:target_ceremonial_liege.dynasty ?= { any_dynasty_member = { count > 0 } } }
+			scope:target_ceremonial_liege.dynasty ?= {
+				ordered_dynasty_member = {
+					order_by = age
+					position = 0
+					limit = { is_male = yes }
+
+					save_scope_as = target_ceremonial_heir
+				}
+				if = {
+					limit = { NOT = { exists = scope:target_ceremonial_heir } }
+					ordered_dynasty_member = {	
+						order_by = age
+						position = 0
+						limit = { is_female = yes }
+
+						save_scope_as = target_ceremonial_heir
+					}
+				}
+			}
+		}
+		
+		show_as_tooltip = {
+			scope:target_ceremonial_liege = {
+				death = {
+					death_reason = death_murder
+					killer = scope:target_dfp_regent
+				}	
+			}
+		}
+		custom_tooltip = {
+			text = EVENT_Proposed_normalize_regent_power.Regent_Respond_to_Refuse.OPTION_C_Effect_1
+			# 篡夺领主头衔
+			EFFECT_Usurp_liege_ruling_power = {
+				old_liege = scope:target_ceremonial_liege
+				new_liege = scope:target_dfp_regent
+			}
+			# 杀死领主
+			scope:target_ceremonial_liege = {
+				death = {
+					death_reason = death_murder
+					killer = scope:target_dfp_regent
+				}	
+			}
+			# 为领主后代创建礼节性君主头衔
+			EFFECT_Create_ceremonial_liege_title = {
+				ceremonial_liege = scope:target_ceremonial_heir
+				ruling_title = scope:target_dfp_regent.primary_title
+			}
+		}
+		custom_tooltip = {
+			text = EVENT_Proposed_normalize_regent_power.Regent_Respond_to_Refuse.OPTION_C_Effect_2
+			scope:target_ceremonial_heir = {
+				vassal_contract_set_obligation_level = {
+					type = SCONTRACT_Feudal_ceremonial_liege_power
+					level = OBLIGATION_Feudal_ceremonial_liege_power_STRINGED_PUPPET
+				}
+			}
+		}
+		custom_tooltip = EVENT_Proposed_normalize_regent_power.Regent_Respond_to_Refuse.OPTION_C_Effect_3
+		custom_tooltip = EVENT_Proposed_normalize_regent_power.Regent_Respond_to_Refuse.OPTION_C_Effect_4
+		add_tyranny = 60
+		add_dread = 80
+		add_prestige = -1000
+		add_piety = -200
+		add_legitimacy = -500
+		add_character_flag = FLAG_Regicide_dfp_regent
+		create_story = STORYCYCLE_Dfp_regent_power_struggle
+	}
+
+	# 事件后效果：
+	after = {
+		hidden_effect = {
+			scope:target_dfp_regent = {
+				current_travel_plan ?= {
+					if = {
+						limit = { is_paused = yes }
+						resume_travel_plan = yes 
+					}
+				}
+				if = {
+					limit = { has_character_flag = FLAG_In_normalizing_dfp_regent_power }
+					remove_character_flag = FLAG_In_normalizing_dfp_regent_power
+				}
+			}
+		}
+	}
+}
+
+### 101.实权摄政：承诺破碎（通知实权摄政） ### ————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
+EVENT_Dfp_regent_power.101 = {
+	type = character_event
+	title = EVENT_Proposed_normalize_regent_power.Broken_Promise_Regent.TITLE
+	desc = {
+		# “承诺已破碎”
+		desc = EVENT_Proposed_normalize_regent_power.Broken_Promise_Regent.DESC
+		# 显示是立下誓言者还是后人打破了承诺
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					scope:target_dfp_regent = { has_variable = dfp_regent_power_liege_condition }
+				}
+				desc = EVENT_Proposed_normalize_regent_power.Broken_Promise_Regent.DESC_CONDITION_PERSONAL_PRE
+			}
+			triggered_desc = {
+				trigger = {
+					NOT = { scope:target_dfp_regent = { has_variable = dfp_regent_power_liege_condition } }
+					scope:target_ruling_title = { has_variable = dfp_regent_power_liege_condition_on_title }
+				}
+				desc = EVENT_Proposed_normalize_regent_power.Broken_Promise_Regent.DESC_CONDITION_TITLE_PRE
+			}
+		}
+		# 显示打破了哪条誓言
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					scope:target_ruling_title = {
+						has_variable = dfp_regent_power_liege_condition_on_title
+						var:dfp_regent_power_liege_condition_on_title ?= flag:keep_domain
+					}
+				}
+				desc = EVENT_Proposed_normalize_regent_power.Broken_Promise_Regent.DESC_CONDITION_1
+			}
+			triggered_desc = {
+				trigger = {
+					scope:target_ruling_title = {
+						has_variable = dfp_regent_power_liege_condition_on_title
+						var:dfp_regent_power_liege_condition_on_title ?= flag:keep_regent_election
+					}
+				}
+				desc = EVENT_Proposed_normalize_regent_power.Broken_Promise_Regent.DESC_CONDITION_2
+			}
+			triggered_desc = {
+				trigger = {
+					scope:target_ruling_title = {
+						has_variable = dfp_regent_power_liege_condition_on_title
+						var:dfp_regent_power_liege_condition_on_title ?= flag:keep_ceremonial_title
+					}
+				}
+				desc = EVENT_Proposed_normalize_regent_power.Broken_Promise_Regent.DESC_CONDITION_3
+			}
+			triggered_desc = {
+				trigger = {
+					scope:target_ruling_title = {
+						has_variable = dfp_regent_power_liege_condition_on_title
+						var:dfp_regent_power_liege_condition_on_title ?= flag:keep_life
+					}
+				}
+				desc = EVENT_Proposed_normalize_regent_power.Broken_Promise_Regent.DESC_CONDITION_4
+			}
+		}
+		# 结束语：差分取决于是立下誓言者还是后人打破了承诺
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					scope:target_dfp_regent = { has_variable = dfp_regent_power_liege_condition }
+				}
+				desc = EVENT_Proposed_normalize_regent_power.Broken_Promise_Regent.DESC_CONDITION_PERSONAL_END
+			}
+			triggered_desc = {
+				trigger = {
+					NOT = { scope:target_dfp_regent = { has_variable = dfp_regent_power_liege_condition } }
+					scope:target_ruling_title = { has_variable = dfp_regent_power_liege_condition_on_title }
+				}
+				desc = EVENT_Proposed_normalize_regent_power.Broken_Promise_Regent.DESC_CONDITION_TITLE_END
+			}
+		}
+		# 最终结束语
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					scope:target_ruling_title = {
+						has_variable = dfp_regent_power_liege_condition_on_title
+						var:dfp_regent_power_liege_condition_on_title ?= flag:keep_life
+					}
+				}
+				desc = EVENT_Proposed_normalize_regent_power.Broken_Promise_Regent.DESC_END_MURDER
+			}
+			desc = EVENT_Proposed_normalize_regent_power.Broken_Promise_Regent.DESC_END
+		}
+	}
+	theme = corruption
+	left_portrait = {
+		character = scope:target_dfp_regent
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:target_ceremonial_liege
+		triggered_animation = {
+			trigger = { scope:target_ruling_title = { var:dfp_regent_power_liege_condition_on_title ?= flag:keep_life } }
+			animation = dead
+		}
+		animation = worry
+	}
+
+	immediate = {
+		save_scope_as = target_dfp_regent
+		every_held_title = {
+			limit = { has_variable = TITLE_Ruling_dfp_regent_title_TARGET_Ceremonial_title }
+			save_scope_as = target_ruling_title
+		}
+		every_owned_story = {
+			limit = { story_type = STORYCYCLE_Dfp_regent_power_struggle }
+			save_scope_as = target_story_cycle
+		}
+		scope:target_ruling_title = {
+			var:TITLE_Ruling_dfp_regent_title_TARGET_Ceremonial_title.holder = { save_scope_as = target_ceremonial_liege }
+		}
+	}
+	## 选项A：确认打破承诺
+	option = {
+		name = {
+			trigger = {
+				scope:target_ruling_title = { var:dfp_regent_power_liege_condition_on_title ?= flag:keep_life }
+			}
+			text = EVENT_Proposed_normalize_regent_power.Broken_Promise_Regent.OPTION_A_MURDER 
+		}
+		name = {
+			trigger = {
+				NOT = { scope:target_ruling_title = { var:dfp_regent_power_liege_condition_on_title ?= flag:keep_life } }
+			}
+			text = EVENT_Proposed_normalize_regent_power.Broken_Promise_Regent.OPTION_A
+		}
+		
+		# 打破不干涉直辖领地的承诺
+		if = {
+			limit = {
+				scope:target_ruling_title = {
+					has_variable = dfp_regent_power_liege_condition_on_title
+					var:dfp_regent_power_liege_condition_on_title ?= flag:keep_domain
+				}
+				
+			}
+			custom_tooltip = EVENT_Proposed_normalize_regent_power.Broken_Promise_Regent.OPTION_A_CONDITION_1_Effect
+			if = {
+				limit = {
+					has_variable = dfp_regent_power_liege_condition
+				}
+				add_tyranny = 50
+				add_legitimacy = -200
+				scope:target_story_cycle = {
+					if = {
+						limit = { has_variable = dfp_regency_stability }
+						set_variable = {
+							name = dfp_regency_stability
+							value = {
+								value = var:dfp_regency_stability
+								add = -30
+							}
+						}
+					}
+				}
+			}
+			else = {
+				add_tyranny = 25
+				add_legitimacy = -100
+				scope:target_story_cycle = {
+					if = {
+						limit = { has_variable = dfp_regency_stability }
+						set_variable = {
+							name = dfp_regency_stability
+							value = {
+								value = var:dfp_regency_stability
+								add = -15
+							}
+						}
+					}
+				}
+			}
+		}
+		# 打破实权摄政选举的承诺
+		else_if = {
+			limit = {
+				scope:target_ruling_title = {
+					has_variable = dfp_regent_power_liege_condition_on_title
+					var:dfp_regent_power_liege_condition_on_title ?= flag:keep_regent_election
+				}
+			}
+			custom_tooltip = EVENT_Proposed_normalize_regent_power.Broken_Promise_Regent.OPTION_A_CONDITION_2_Effect
+			if = {
+				limit = {
+					has_variable = dfp_regent_power_liege_condition
+				}
+				add_tyranny = 75
+				add_legitimacy = -300
+				scope:target_story_cycle = {
+					if = {
+						limit = { has_variable = dfp_regency_stability }
+						set_variable = {
+							name = dfp_regency_stability
+							value = {
+								value = var:dfp_regency_stability
+								add = -30
+							}
+						}
+					}
+				}
+			}
+			else = {
+				add_tyranny = 50
+				add_legitimacy = -150
+				scope:target_story_cycle = {
+					if = {
+						limit = { has_variable = dfp_regency_stability }
+						set_variable = {
+							name = dfp_regency_stability
+							value = {
+								value = var:dfp_regency_stability
+								add = -15
+							}
+						}
+					}
+				}
+			}
+		}
+		# 打破不废黜王位的承诺
+		else_if = {
+			limit = {
+				scope:target_ruling_title = {
+					has_variable = dfp_regent_power_liege_condition_on_title
+					var:dfp_regent_power_liege_condition_on_title ?= flag:keep_ceremonial_title
+				}
+			}
+			custom_tooltip = EVENT_Proposed_normalize_regent_power.Broken_Promise_Regent.OPTION_A_CONDITION_3_Effect
+			if = {
+				limit = {
+					has_variable = dfp_regent_power_liege_condition
+				}
+				add_tyranny = 60
+				add_prestige = -1000
+				add_piety = -200
+				add_legitimacy = -500
+				scope:target_story_cycle = {
+					if = {
+						limit = { has_variable = dfp_regency_stability }
+						set_variable = {
+							name = dfp_regency_stability
+							value = {
+								value = var:dfp_regency_stability
+								add = -30
+							}
+						}
+					}
+				}
+			}
+			else = {
+				add_tyranny = 30
+				add_prestige = -500
+				add_piety = -100
+				add_legitimacy = -250
+				scope:target_story_cycle = {
+					if = {
+						limit = { has_variable = dfp_regency_stability }
+						set_variable = {
+							name = dfp_regency_stability
+							value = {
+								value = var:dfp_regency_stability
+								add = -15
+							}
+						}
+					}
+				}
+			}
+		}
+		# 打破不弑君的承诺
+		else_if = {
+			limit = {
+				scope:target_ruling_title = {
+					has_variable = dfp_regent_power_liege_condition_on_title
+					var:dfp_regent_power_liege_condition_on_title ?= flag:keep_life
+				}
+			}
+			custom_tooltip = EVENT_Proposed_normalize_regent_power.Broken_Promise_Regent.OPTION_A_CONDITION_4_Effect_1
+			custom_tooltip = EVENT_Proposed_normalize_regent_power.Broken_Promise_Regent.OPTION_A_CONDITION_4_Effect_2
+			if = {
+				limit = {
+					has_variable = dfp_regent_power_liege_condition
+				}
+				add_tyranny = 100
+				add_dread = 80
+				add_prestige = -1500
+				add_piety = -300
+				add_legitimacy = -750
+				scope:target_story_cycle = {
+					if = {
+						limit = { has_variable = dfp_regency_stability }
+						set_variable = {
+							name = dfp_regency_stability
+							value = {
+								value = var:dfp_regency_stability
+								add = -30
+							}
+						}
+					}
+				}
+			}
+			else = {
+				add_tyranny = 60
+				add_dread = 80
+				add_prestige = -1000
+				add_piety = -200
+				add_legitimacy = -500
+				scope:target_story_cycle = {
+					if = {
+						limit = { has_variable = dfp_regency_stability }
+						set_variable = {
+							name = dfp_regency_stability
+							value = {
+								value = var:dfp_regency_stability
+								add = -15
+							}
+						}
+					}
+				}
+			}
+		}
+
+		# 移除承诺变量
+		scope:target_dfp_regent = {
+			if = {
+				limit = { has_variable = dfp_regent_power_liege_condition }
+				remove_variable = dfp_regent_power_liege_condition
+			}
+		}
+		scope:target_ruling_title = {
+			if = {
+				limit = { has_variable = dfp_regent_power_liege_condition_on_title }
+				remove_variable = dfp_regent_power_liege_condition_on_title
+			}
+		}
+		
+		scope:target_ceremonial_liege = {
+			trigger_event = {
+				id = EVENT_Dfp_regent_power.102
+				delayed = yes
+			}
+		}
+
+		ai_will_select = {
+			value = 0
+
+			add = {
+				value = max_military_strength
+				divide = {
+					every_vassal = {
+						limit = { is_powerful_vassal = yes }
+						add = max_military_strength
+					}
+				}
+				multiply = 100
+			}
+			if = {
+				limit = {
+					OR = {
+						has_trait = loyal
+						has_trait = content
+						has_trait = craven
+					}
+				}
+				add = -100
+			}
+			if = {
+				limit = {
+					OR = {
+						has_trait = just
+						has_trait = humble
+						has_trait = patient
+						has_trait = temperate
+					}
+				}
+				add = -25
+			}
+			if = {
+				limit = {
+					has_trait = ambitious
+				}
+				add = 100
+			}
+			if = {
+				limit = {
+					OR = {
+						has_trait = impatient
+						has_trait = brave
+					}
+				}
+				add = 25
+			}
+		}
+	}
+	## 选项B：不打破承诺
+	option = {
+		name = EVENT_Proposed_normalize_regent_power.Broken_Promise_Regent.OPTION_B
+		trigger = {
+			scope:target_ruling_title = {
+				NOR = {
+					var:dfp_regent_power_liege_condition_on_title ?= flag:keep_ceremonial_title
+					var:dfp_regent_power_liege_condition_on_title ?= flag:keep_life
+				}
+			}
+		}
+		custom_tooltip = EVENT_Proposed_normalize_regent_power.Broken_Promise_Regent.OPTION_B_Effect_1
+		# 恢复不干涉直辖领地
+		if = {
+			limit = {
+				scope:target_ruling_title = {
+					has_variable = dfp_regent_power_liege_condition_on_title
+					var:dfp_regent_power_liege_condition_on_title ?= flag:keep_domain
+				}
+			}
+			scope:target_ceremonial_liege = {
+				vassal_contract_set_obligation_level = {
+					type = title_revocation_rights
+					level = title_revocation_rights_protected
+				}
+				if = {
+					limit = { has_variable = liege_recently_adjusted_vassal_contract }
+					remove_variable = liege_recently_adjusted_vassal_contract
+				}
+			}
+			# 恢复因为更改封臣契约而导致的暴政
+			scope:target_dfp_regent = {
+				hidden_effect = {
+					add_tyranny = {
+						value = var:Tyranny_PREVIOUS
+						subtract = scope:target_dfp_regent.tyranny
+					}
+				}
+			}
+		}
+		# 恢复实权摄政选举
+		else_if = {
+			limit = {
+				scope:target_ruling_title = {
+					has_variable = dfp_regent_power_liege_condition_on_title
+					var:dfp_regent_power_liege_condition_on_title ?= flag:keep_regent_election
+				}
+			}
+			if = {
+				limit = {
+					scope:target_dfp_regent = {
+						has_local_variable = regent_election_end_reason
+						local_var:regent_election_end_reason ?= flag:removed_by_prestige
+					}
+				}
+				scope:target_ruling_title = {
+					hidden_effect = { clear_title_laws = yes }
+					add_title_law = LAW_Title_succession_Feudal_dfp_regent_election
+				}
+				# 恢复因为废除头衔继承法而损失的威望
+				add_prestige = 6000
+			}
+		}
+
+		ai_will_select = {
+			value = 50
+
+			add = {
+				value = max_military_strength
+				divide = {
+					every_vassal = {
+						limit = { is_powerful_vassal = yes }
+						add = max_military_strength
+					}
+				}
+				multiply = -100
+			}
+			if = {
+				limit = {
+					OR = {
+						has_trait = loyal
+						has_trait = content
+						has_trait = craven
+					}
+				}
+				add = 100
+			}
+			if = {
+				limit = {
+					OR = {
+						has_trait = just
+						has_trait = humble
+						has_trait = patient
+						has_trait = temperate
+					}
+				}
+				add = 25
+			}
+			if = {
+				limit = {
+					has_trait = ambitious
+				}
+				add = -100
+			}
+			if = {
+				limit = {
+					OR = {
+						has_trait = impatient
+						has_trait = brave
+					}
+				}
+				add = -25
+			}
+		}
+	}
+}
+
+### 102.领主：承诺破碎（领主做出反应） ### ————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
+EVENT_Dfp_regent_power.102 = {
+	type = character_event
+	title = EVENT_Proposed_normalize_regent_power.Broken_Promise_Liege.TITLE
+	desc = {
+		desc = EVENT_Proposed_normalize_regent_power.Broken_Promise_Liege.DESC
+		triggered_desc = {
+			trigger = {
+				scope:target_dfp_regent = {
+					has_variable = dfp_regent_power_liege_condition
+					var:dfp_regent_power_liege_condition ?= flag:keep_regent_election
+				}
+			}
+			desc = EVENT_Proposed_normalize_regent_power.Broken_Promise_Liege.DESC_CONDITION_3_PERSONAL
+		}
+		triggered_desc = {
+			trigger = {
+				scope:target_dfp_regent = {
+					NOT = { has_variable = dfp_regent_power_liege_condition }
+				}
+				scope:target_ruling_title = {
+					has_variable = dfp_regent_power_liege_condition_on_title
+				}
+			}
+			desc = EVENT_Proposed_normalize_regent_power.Broken_Promise_Liege.DESC_CONDITION_3_TITLE
+		}
+		desc = EVENT_Proposed_normalize_regent_power.Broken_Promise_Liege.DESC_END
+	}
+	theme = corruption
+	left_portrait = {
+		character = scope:target_ceremonial_liege
+		animation = worry
+	}
+	right_portrait = {
+		character = scope:target_dfp_regent
+		animation = thinking
+	}
+
+	option = {
+		name = EVENT_Proposed_normalize_regent_power.Broken_Promise_Liege.OPTION_A
+		custom_tooltip = EVENT_Proposed_normalize_regent_power.Broken_Promise_Liege.OPTION_A_Effect_1
+	}
+	option = {
+		name = EVENT_Proposed_normalize_regent_power.Broken_Promise_Liege.OPTION_B
+		custom_tooltip = EVENT_Proposed_normalize_regent_power.Broken_Promise_Liege.OPTION_B_Effect_1
+	}
+}
+
+### 103.实权摄政继承了礼节性头衔 ### ————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
+EVENT_Dfp_regent_power.103 = {
+	type = character_event
+	title = EVENT_Inherited_the_ceremonial_title.TITLE
+	desc = EVENT_Inherited_the_ceremonial_title.DESC
+	theme = corruption
+	left_portrait = {
+		character = scope:target_successor
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:target_ceremonial_liege
+		animation = dead
+	}
+
+	immediate = {
+		save_scope_as = target_successor
+		every_held_title = {
+			limit = { has_variable = TITLE_Ceremonial_title_TARGET_Ruling_title }
+			save_scope_as = target_ceremonial_title
+			var:TITLE_Ceremonial_title_TARGET_Ruling_title = { save_scope_as = target_ruling_title }
+		}
+		scope:target_ruling_title.holder = { save_scope_as = target_dfp_regent }
+
+		scope:target_successor = {
+			add_legitimacy = 300
+		}
+		# 清理所有实权摄政相关数据
+		scope:target_dfp_regent = { EFFECT_Clear_dfp_regency_data = yes }
+		scope:target_successor = { EFFECT_Clear_dfp_regency_data = yes }
+	}
+	# 唯一选项：继承大统
+	option = {
+		name = EVENT_Inherited_the_ceremonial_title.OPTION_A
+	}
+}
+
+### 104.篡夺了一个实权摄政头衔 ### ————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
+EVENT_Dfp_regent_power.104 = {
+	type = character_event
+	title = EVENT_Usurped_a_dfp_regent_title.TITLE
+	desc = EVENT_Usurped_a_dfp_regent_title.DESC
+	theme = corruption
+	left_portrait = {
+		character = scope:target_new_dfp_regent
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:target_ceremonial_liege
+		animation = worry
+	}
+
+	immediate = {
+		save_scope_as = target_new_dfp_regent
+		scope:previous_holder ?= { save_scope_as = target_old_dfp_regent }
+		every_held_title = {
+			limit = { has_variable = TITLE_Ruling_dfp_regent_title_TARGET_Ceremonial_title }
+			save_scope_as = target_ruling_title
+			var:TITLE_Ruling_dfp_regent_title_TARGET_Ceremonial_title = { save_scope_as = target_ceremonial_title }
+		}
+		scope:target_ceremonial_title.holder = { save_scope_as = target_ceremonial_liege }
+	}
+	option = {
+		name = EVENT_Usurped_a_dfp_regent_title.OPTION_A
+		custom_tooltip = EVENT_Usurped_a_dfp_regent_title.OPTION_A_Effect_1
+		scope:target_new_dfp_regent = {
+			if = {
+				limit = { NOT = { has_character_flag = FLAG_Dfp_regent } }
+				add_character_flag = FLAG_Dfp_regent
+			}
+		}
+
+		ai_will_select = {
+			value = 25
+			if = {
+				limit = {
+					OR = {
+						scope:transfer_type = flag:conquest
+						scope:transfer_type = flag:usurped
+					}
+				}
+				add = -50
+			}
+			else_if = {
+				limit = {
+					OR = {
+						scope:transfer_type = flag:abdication
+						scope:transfer_type = flag:stepped_down
+						scope:transfer_type = flag:faction_demand
+					}
+				}
+				add = 75
+			}
+		}
+	}
+	option = {
+		name = EVENT_Usurped_a_dfp_regent_title.OPTION_B
+		custom_tooltip = EVENT_Usurped_a_dfp_regent_title.OPTION_B_Effect_1
+		custom_tooltip = EVENT_Usurped_a_dfp_regent_title.OPTION_B_Effect_2
+		show_as_tooltip = {	destroy_title = scope:target_ceremonial_title }
+		scope:target_new_dfp_regent = {
+			add_legitimacy = -500
+			every_vassal = {
+				limit = {
+					primary_title = {
+						target_is_de_jure_liege_or_above = scope:target_ruling_title
+					}
+				}
+				add_opinion = {
+					target = scope:target_new_dfp_regent
+					modifier = OPINION_Usurped_dfp_regent_ruling_title
+				}
+			}
+		}
+		scope:target_old_dfp_regent = { EFFECT_Clear_dfp_regency_data = yes }
+		scope:target_new_dfp_regent = { EFFECT_Clear_dfp_regency_data = yes }
+		scope:target_ceremonial_liege = { EFFECT_Clear_dfp_regency_data = yes }
+
+		ai_will_select = {
+			value = 0
+			if = {
+				limit = {
+					OR = {
+						scope:transfer_type = flag:conquest
+						scope:transfer_type = flag:usurped
+					}
+				}
+				add = 50
+			}
+			else_if = {
+				limit = {
+					OR = {
+						scope:transfer_type = flag:abdication
+						scope:transfer_type = flag:stepped_down
+						scope:transfer_type = flag:faction_demand
+					}
+				}
+				add = -75
+			}
+		}
+	}
+}
+
+### 105.实权摄政获得了新同级头衔 ### ————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
+EVENT_Dfp_regent_power.105 = {
+	type = character_event
+	title = EVENT_Dfp_regent_gain_new_same_tier_title.TITLE
+	desc = EVENT_Dfp_regent_gain_new_same_tier_title.DESC
+	theme = corruption
+	right_portrait = {
+		character = scope:target_dfp_regent
+		animation = thinking
+	}
+
+	immediate = {
+		# 设置实权摄政相关Scope
+		EFFECT_Set_dfp_regency_scopes_BY_DFP_REGENT = yes
+		# scope:target_dfp_regent					【实权摄政】
+		# scope:target_ruling_title					【实权头衔】
+		# scope:target_ceremonial_liege				【礼节性君主】
+		# scope:target_ceremonial_title				【礼节性头衔】
+		# scope:target_story_cycle_dfp_regent		【实权摄政故事】
+		# scope:target_story_cycle_ceremonial_liege	【礼节性君主故事】
+		custom_tooltip = EVENT_Dfp_regent_gain_new_same_tier_title.OPTION_A_Effect_1
+		scope:title = {
+			set_variable = {
+				name = TITLE_Affiliated_title_TARGET_Ruling_dfp_regent_title
+				value = scope:target_dfp_regent.primary_title
+			}
+			hidden_effect = { clear_title_laws = yes }
+			if = {
+				limit = { NOT = { has_title_law = LAW_Title_succession_Feudal_dfp_regent_affiliated } }
+				add_title_law = LAW_Title_succession_Feudal_dfp_regent_affiliated
+			}
+		}
+		scope:target_ceremonial_liege = {
+			if = {
+				limit = { scope:title.tier = tier_empire }
+				add_prestige = 500
+				add_legitimacy = 75
+			}
+			else_if = {
+				limit = { scope:title.tier = tier_kingdom }
+				add_prestige = 400
+				add_legitimacy = 50
+			}
+			else_if = {
+				limit = { scope:title.tier = tier_duchy }
+				add_prestige = 300
+				add_legitimacy = 25
+			}
+			else_if = {
+				limit = { scope:title.tier = tier_hegemony }
+				add_prestige = 2000
+				add_legitimacy = 200
+			}
+		}
+	}
+	
+	option = {
+		name = EVENT_Dfp_regent_gain_new_same_tier_title.OPTION_A
+	}
+}
+
+### 106.实权摄政获得了新高级头衔 ### ————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
+EVENT_Dfp_regent_power.106 = {
+	type = character_event
+	title = EVENT_Dfp_regent_gain_new_higher_tier_title.TITLE
+	desc = EVENT_Dfp_regent_gain_new_higher_tier_title.DESC
+	theme = corruption
+	right_portrait = {
+		character = scope:target_dfp_regent
+		animation = thinking
+	}
+
+	immediate = {
+		# 设置实权摄政相关Scope
+		EFFECT_Set_dfp_regency_scopes_BY_DFP_REGENT = yes
+		# scope:target_dfp_regent					【实权摄政】
+		# scope:target_ruling_title					【实权头衔】
+		# scope:target_ceremonial_liege				【礼节性君主】
+		# scope:target_ceremonial_title				【礼节性头衔】
+		# scope:target_story_cycle_dfp_regent		【实权摄政故事】
+		# scope:target_story_cycle_ceremonial_liege	【礼节性君主故事】
+		scope:new_primary_title = { var:TITLE_Ruling_dfp_regent_title_TARGET_Ceremonial_title = { save_scope_as = old_ceremonial_title } }
+
+		# 创建新的礼节性头衔
+		if = {
+			limit = { scope:new_primary_title.tier = tier_kingdom }
+			create_dynamic_title = {
+				tier = duchy
+				name = Ruling_title_NAME
+			}
+		}
+		else_if = {
+			limit = { scope:new_primary_title.tier = tier_empire }
+			create_dynamic_title = {
+				tier = kingdom
+				name = Ruling_title_NAME
+			}
+		}
+		else_if = {
+			limit = { scope:new_primary_title.tier = tier_hegemony }
+			create_dynamic_title = {
+				tier = empire
+				name = Ruling_title_NAME
+			}
+		}
+		else = {}
+		
+		hidden_effect = {
+			create_title_and_vassal_change = {
+				type = created
+				save_scope_as = change
+			}
+			scope:new_title = {
+				set_landless_title = yes
+				set_destroy_on_gain_same_tier = no
+				set_destroy_if_invalid_heir = yes
+				set_no_automatic_claims = yes
+				set_can_be_named_after_dynasty = no
+				set_coa = scope:old_ceremonial_title
+				set_definitive_form = yes
+				save_scope_as = new_ceremonial_title
+				change_title_holder = {
+					holder = scope:target_ceremonial_liege
+					change = scope:change
+				}
+				set_variable = { # 原版使用的变量
+					name = ceremonial_title
+					value = scope:new_primary_title
+				}
+				set_variable = {
+					name = TITLE_Ceremonial_title_TARGET_Ruling_title
+					value = scope:new_primary_title
+				}
+			}
+			# 确保领主成为摄政的封臣
+			scope:target_ceremonial_liege = {
+				change_liege = {
+					liege = scope:target_dfp_regent
+					change = scope:change
+				}
+			}
+			resolve_title_and_vassal_change = scope:change
+		}
+		# 给礼仪性领主头衔加上旧头衔的上有的头衔继承法
+		scope:old_ceremonial_title = {
+			if = {
+				limit = { has_title_law_flag = elective_succession_law }
+				if = {
+					limit = { has_title_law = feudal_elective_succession_law }
+					scope:new_ceremonial_title = { add_title_law = feudal_elective_succession_law }
+				}
+				if = {
+					limit = { has_title_law = princely_elective_succession_law }
+					scope:new_ceremonial_title = { add_title_law = princely_elective_succession_law }
+				}
+				if = {
+					limit = { has_title_law = saxon_elective_succession_law }
+					scope:new_ceremonial_title = { add_title_law = saxon_elective_succession_law }
+				}
+				if = {
+					limit = { has_title_law = scandinavian_elective_succession_law }
+					scope:new_ceremonial_title = { add_title_law = scandinavian_elective_succession_law }
+				}
+				if = {
+					limit = { has_title_law = gaelic_elective_succession_law }
+					scope:new_ceremonial_title = { add_title_law = gaelic_elective_succession_law }
+				}
+				if = {
+					limit = { has_title_law = tribal_elective_succession_law }
+					scope:new_ceremonial_title = { add_title_law = tribal_elective_succession_law }
+				}
+				if = {
+					limit = { has_title_law = confederation_elective_succession_law }
+					scope:new_ceremonial_title = { add_title_law = confederation_elective_succession_law }
+				}
+			}
+		}
+		# 销毁旧的礼节性头衔
+		hidden_effect = { destroy_title = scope:old_ceremonial_title }
+		# 更新实权头衔的变量
+		scope:new_primary_title = {
+			set_variable = {
+				name = administrative_ui_special_title
+				value = scope:new_ceremonial_title
+			}
+			set_variable = {
+				name = TITLE_Ruling_dfp_regent_title_TARGET_Ceremonial_title
+				value = scope:new_ceremonial_title
+			}
+		}
+		# 更新故事的变量
+		every_owned_story = {
+			limit = { story_type = STORYCYCLE_Dfp_regent_power_struggle }
+			set_variable = {
+				name = struggle_ruling_title
+				value = scope:new_primary_title
+			}
+			set_variable = {
+				name = struggle_ceremonial_title
+				value = scope:new_ceremonial_title
+			}
+		}
+		scope:target_ceremonial_liege = {
+			every_owned_story = {
+				limit = { story_type = STORYCYCLE_Dfp_regent_power_struggle_liege }
+				set_variable = {
+					name = struggle_ruling_title
+					value = scope:new_primary_title
+				}
+				set_variable = {
+					name = struggle_ceremonial_title
+					value = scope:new_ceremonial_title
+				}
+			}
+			custom_tooltip = EVENT_Dfp_regent_gain_new_higher_tier_title.OPTION_A_Effect_1
+			if = {
+				limit = { scope:new_primary_title.tier = tier_empire }
+				add_prestige = 500
+				add_legitimacy = 75
+			}
+			else_if = {
+				limit = { scope:new_primary_title.tier = tier_kingdom }
+				add_prestige = 400
+				add_legitimacy = 50
+			}
+			else_if = {
+				limit = { scope:new_primary_title.tier = tier_duchy }
+				add_prestige = 300
+				add_legitimacy = 25
+			}
+			else_if = {
+				limit = { scope:new_primary_title.tier = tier_hegemony }
+				add_prestige = 2000
+				add_legitimacy = 200
+			}
+		}
+	}
+	
+	option = {
+		name = EVENT_Dfp_regent_gain_new_higher_tier_title.OPTION_A
+	}
+}
+
+##### ================================================================================================================================================
+##### 故事：实权摄政治下的权力斗争
+##### ================================================================================================================================================
+### 200.故事结束：实权摄政治下的权力斗争结束
+EVENT_Dfp_regent_power.200 = { ### ————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
+	type = character_event
+	title = EVENT_End_of_dfp_regent_power_struggle.TITLE
+	desc = EVENT_End_of_dfp_regent_power_struggle.DESC
+	theme = corruption
+	left_portrait = {
+		character = scope:target_dfp_regent
+		animation = thinking
+	}
+
+	immediate = {
+		save_scope_as = target_dfp_regent
+		every_held_title = {
+			limit = { has_variable = TITLE_Ruling_dfp_regent_title_TARGET_Ceremonial_title }
+			save_scope_as = target_ruling_title
+			var:TITLE_Ruling_dfp_regent_title_TARGET_Ceremonial_title = { save_scope_as = target_ceremonial_title }
+		}
+		scope:target_ceremonial_title.holder = { save_scope_as = target_ceremonial_liege }
+
+		custom_tooltip = EVENT_End_of_dfp_regent_power_struggle.OPTION_A_Effect_1
+		custom_tooltip = EVENT_End_of_dfp_regent_power_struggle.OPTION_A_Effect_2
+		custom_tooltip = EVENT_End_of_dfp_regent_power_struggle.OPTION_A_Effect_3
+		add_legitimacy = 200
+		add_character_flag = FLAG_Fully_normalized_dfp_regent
+		every_owned_story = {
+			limit = { story_type = STORYCYCLE_Dfp_regent_power_struggle }
+			end_story = yes
+		}
+		scope:target_ceremonial_liege = {
+			every_owned_story = {
+				limit = { story_type = STORYCYCLE_Dfp_regent_power_struggle_liege }
+				end_story = yes
+			}
+		}
+	}
+	option = {
+		name = EVENT_End_of_dfp_regent_power_struggle.OPTION_A
+	}
+}

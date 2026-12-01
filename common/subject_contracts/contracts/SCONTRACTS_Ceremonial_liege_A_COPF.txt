@@ -1,0 +1,151 @@
+﻿### ================================================================================================================================================
+### 仪式性君主权力 ###
+SCONTRACT_Feudal_ceremonial_liege_power = {
+	display_mode = tree
+	icon = law_icon
+
+	is_shown = {
+		# 封臣是礼节性君主
+		scope:subject = {
+			OR = {
+				has_character_flag = FLAG_Ceremonial_liege
+				any_held_title = { has_variable = TITLE_Ceremonial_title_TARGET_Ruling_title }
+			}
+		}
+	}
+
+	obligation_levels = {
+		# 隐藏
+		OBLIGATION_Feudal_ceremonial_liege_power_HIDDEN = {
+			flag = FLAG_Titular_liege_power_HIDDEN
+			position = { -1 0 }
+			default = yes
+			
+			is_shown = {
+				always = no
+			}
+
+			ai_liege_desire = -100
+			ai_subject_desire = -100
+			score = 0
+		}
+		# 微不足道
+		OBLIGATION_Feudal_ceremonial_liege_power_NEGLIGIBLE_FIGURE = {
+			flag = FLAG_Ceremonial_liege_power_NEGLIGIBLE_FIGURE
+			position = { 0 0 }
+			parent = OBLIGATION_Feudal_ceremonial_liege_power_HIDDEN
+
+			is_valid = {
+				custom_tooltip = { text = eu5_ceremonial_negligible_tt always = yes }
+				scope:subject = { has_character_flag = FLAG_Ceremonial_liege }
+			}
+
+			subject_opinion = 50
+			subject_modifier = {
+				monthly_income_mult = -0.75
+				monthly_prestige_gain_mult = -0.5
+				vassal_limit = -50
+				levy_size = -0.75
+				vassal_levy_contribution_mult = -0.75
+				legitimacy_gain_mult = -0.5
+			}
+
+			ai_liege_desire = 100
+			ai_subject_desire = 0
+			score = -6
+		}
+		# 提线傀儡
+		OBLIGATION_Feudal_ceremonial_liege_power_STRINGED_PUPPET = {
+			flag = FLAG_Ceremonial_liege_power_STRINGED_PUPPET
+			position = { 1 0 }
+			parent = OBLIGATION_Feudal_ceremonial_liege_power_HIDDEN
+			parent = OBLIGATION_Feudal_ceremonial_liege_power_NEGLIGIBLE_FIGURE
+
+			is_valid = {
+				custom_tooltip = { text = eu5_ceremonial_puppet_tt always = yes }
+				scope:subject = { has_character_flag = FLAG_Ceremonial_liege }
+			}
+			
+			subject_opinion = 25
+			subject_modifier = {
+				monthly_income_mult = -0.5
+				monthly_prestige_gain_mult = -0.25
+				vassal_limit = -25
+				levy_size = -0.5
+				vassal_levy_contribution_mult = -0.5
+				legitimacy_gain_mult = -0.25
+			}
+
+			# 领主意向
+			ai_liege_desire = 75
+			# 封臣意向
+			ai_subject_desire = 25
+			score = -4
+		}
+		# 权落仪轨
+		OBLIGATION_Feudal_ceremonial_liege_power_CEREMONIAL_ONLY = {
+			flag = FLAG_Ceremonial_liege_power_CEREMONIAL_ONLY
+			position = { 2 0 }
+			parent = OBLIGATION_Feudal_ceremonial_liege_power_HIDDEN
+			parent = OBLIGATION_Feudal_ceremonial_liege_power_STRINGED_PUPPET
+
+			is_valid = {
+				scope:subject = { has_character_flag = FLAG_Ceremonial_liege }
+			}
+
+			subject_opinion = 0
+			subject_modifier = {
+				monthly_income_mult = -0.25
+				vassal_limit = -10
+				levy_size = -0.25
+				vassal_levy_contribution_mult = -0.25
+			}
+
+			# 领主意向
+			ai_liege_desire = 50
+			# 封臣意向
+			ai_subject_desire = 50
+			score = -2
+		}
+		# 大权未定
+		OBLIGATION_Feudal_ceremonial_liege_power_SHIFTING_POWER = {
+			flag = FLAG_Ceremonial_liege_power_SHIFTING_POWER
+			position = { 3 0 }
+			parent = OBLIGATION_Feudal_ceremonial_liege_power_HIDDEN
+			parent = OBLIGATION_Feudal_ceremonial_liege_power_CEREMONIAL_ONLY
+
+			is_valid = {
+				custom_tooltip = { text = eu5_ceremonial_shifting_tt always = yes }
+				scope:subject = { has_character_flag = FLAG_Ceremonial_liege }
+			}
+
+			subject_opinion = -25
+
+			# 领主意向
+			ai_liege_desire = 25
+			# 封臣意向
+			ai_subject_desire = 75
+			score = 0
+		}
+		# 实权正统
+		OBLIGATION_Feudal_ceremonial_liege_power_LEGITIMATE_AUTHORITY = {
+			flag = FLAG_Ceremonial_liege_power_LEGITIMATE_AUTHORITY
+			position = { 4 0 }
+			parent = OBLIGATION_Feudal_ceremonial_liege_power_HIDDEN
+			parent = OBLIGATION_Feudal_ceremonial_liege_power_SHIFTING_POWER
+
+			is_valid = {
+				custom_tooltip = { text = eu5_ceremonial_legitimate_tt always = yes }
+				scope:subject = { has_character_flag = FLAG_Ceremonial_liege }
+			}
+			
+			subject_opinion = -50
+
+			# 领主意向
+			ai_liege_desire = 0
+			# 封臣意向
+			ai_subject_desire = 100
+			score = 2
+		}
+	}
+}

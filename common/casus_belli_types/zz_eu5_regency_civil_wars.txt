@@ -1,0 +1,1009 @@
+﻿liberty_faction_war = {
+	icon = dissolution_war
+	group = civil_war
+	ai_only_against_liege = yes
+	allow_hostages = no
+	allowed_for_character = {
+		scope:attacker = {
+			is_leading_faction_type = liberty_faction
+		}
+	}
+
+	allowed_against_character = {
+		scope:attacker = {
+			liege = scope:defender
+		}
+	}
+
+	target_de_jure_regions_above = yes
+	target_top_liege_if_outside_realm = no # In case of adventurers starting faction wars
+
+	valid_to_start = {
+	}
+
+	on_declaration = {
+	}
+
+	on_victory_desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					scope:defender = {
+						is_local_player = yes
+						government_has_flag = government_is_administrative
+					}
+				}
+				desc = liberty_war_victory_defender_desc
+			}
+			triggered_desc = {
+				trigger = {
+					scope:defender = { government_has_flag = government_is_administrative }
+				}
+				desc = liberty_war_victory_desc
+			}
+			triggered_desc = {
+				trigger = {
+					scope:defender = {
+						is_local_player = yes
+						government_has_flag = government_is_tribal
+					}
+				}
+				desc = liberty_war_victory_defender_desc
+			}
+			triggered_desc = {
+				trigger = {
+					scope:defender = { government_has_flag = government_is_tribal }
+				}
+				desc = liberty_war_victory_desc
+			}
+			triggered_desc = {
+				trigger = {
+					scope:defender = { is_local_player = yes }
+				}
+				desc = liberty_war_victory_defender_desc
+			}
+			desc = liberty_war_victory_desc
+		}
+	}
+
+	on_victory = {
+		on_victory_faction_war_effect = yes
+
+		#EP2 Accolade glory gain from winning against higher ranked enemy
+		scope:attacker = { accolade_attacker_war_end_glory_gain_med_effect = yes }
+
+		scope:defender = {
+			if = { #COPF
+				limit = { var:potential_diarch ?= { is_alive = no } }
+				set_variable = {
+					name = potential_diarch
+					value = scope:attacker
+				}
+			}
+			if = { #COPF
+				limit = { var:target_diarch ?= { is_alive = no } }
+				set_variable = {
+					name = target_diarch
+					value = scope:attacker
+				}
+			}
+			switch = {
+				trigger = has_realm_law_in_group
+				celestial_bureaucracy = {
+					change_realm_law_level = {
+						law_group = celestial_bureaucracy
+						change = -1
+					}
+				}
+				imperial_bureaucracy = {
+					change_realm_law_level = {
+						law_group = imperial_bureaucracy
+						change = -1
+					}
+				}
+				japanese_bureaucracy = {
+					change_realm_law_level = {
+						law_group = japanese_bureaucracy
+						change = -1
+					}
+				}
+				meritocratic_bureaucracy = {
+					change_realm_law_level = {
+						law_group = meritocratic_bureaucracy
+						change = -1
+					}
+				}
+				crown_authority = {
+					change_realm_law_level = {
+						law_group = crown_authority
+						change = -1
+					}
+				}
+				tribal_authority = {
+					change_realm_law_level = {
+						law_group = tribal_authority
+						change = -1
+					}
+				}
+			}
+			tgp_create_meritocratic_ruling_regent_title_effect = yes
+
+			add_prestige = -500
+
+			every_character_war = {
+				limit = {
+					is_attacker = scope:attacker
+					is_defender = scope:defender
+				}
+				every_war_attacker = {
+					if = {
+						limit = {
+							can_add_hook = {
+								type = favor_hook
+								target = scope:defender
+							}
+						}
+						add_hook = {
+							type = favor_hook
+							target = scope:defender
+						}
+					}
+				}
+			}
+
+			add_character_flag = {
+				flag = recent_liberty_faction_war
+				years = liberty_war_victory_cooldown
+			}
+		}
+
+		hidden_effect = {
+			scope:attacker = {
+				add_truce_both_ways = {
+					character = scope:defender
+					days = 1825
+					war = root.war
+					result = victory
+				}
+				joined_faction = {
+					save_scope_as = saved_faction
+					add_faction_discontent = -200
+					every_faction_member = {
+						if = {
+							limit = {
+								exists = scope:attacker.joined_faction # Can get destroyed as we loop through
+							}
+							leave_faction_with_cooldown_effect = {
+								FACTION = scope:attacker.joined_faction
+								YEARS = liberty_war_victory_cooldown
+							}
+						}
+						else = {
+							add_faction_cooldown_effect = { YEARS = liberty_war_victory_cooldown }
+						}
+					}
+				}
+				# The faction should have already been destroyed due to all members leaving above, but in case it hasn't, destroy it now.
+				scope:saved_faction ?= { destroy_faction = yes }
+			}
+		}
+	}
+
+	on_white_peace_desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:defender = { is_local_player = yes } }
+				desc = liberty_war_white_peace_defender_desc
+			}
+			triggered_desc = {
+				trigger = {
+					scope:attacker.joined_faction = {
+						any_faction_member = { is_local_player = yes }
+					}
+				}
+				desc = liberty_war_white_peace_attacker_desc
+			}
+			desc = liberty_war_white_peace_desc
+		}
+		desc = liberty_war_white_peace_end_desc
+
+	}
+
+	on_white_peace = {
+		on_white_peace_faction_war_effect = yes
+
+		scope:defender = {
+			add_character_flag = {
+				flag = recent_liberty_faction_war
+				years = faction_war_white_peace_cooldown
+			}
+		}
+	}
+
+	on_defeat_desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:defender = { is_local_player = yes } }
+				desc = liberty_war_defeat_defender_desc
+			}
+			triggered_desc = {
+				trigger = {
+					scope:attacker.joined_faction = {
+						any_faction_member = { is_local_player = yes }
+					}
+				}
+				desc = liberty_war_defeat_attacker_desc
+			}
+			desc = liberty_war_defeat_desc
+		}
+		desc = liberty_war_defeat_end_desc
+
+	}
+
+	on_defeat = {
+		on_defeat_faction_war_effect = yes
+
+		scope:defender = {
+			add_character_flag = {
+				flag = recent_liberty_faction_war
+				years = faction_war_defeat_cooldown
+			}
+			add_dread = medium_dread_gain
+			add_achievement_flag_effect = { FLAG = achievement_know_your_place_flag }
+		}
+	}
+
+	on_invalidated_desc = msg_invalidate_war_title
+
+	check_attacker_inheritance_validity = no
+
+	on_primary_attacker_death = inherit_faction
+	on_primary_defender_death = inherit
+
+	transfer_behavior = transfer
+
+	attacker_allies_inherit = no
+	defender_allies_inherit = yes
+
+	war_name = "LIBERTY_WAR_NAME"
+
+	interface_priority = 80
+
+	use_de_jure_wargoal_only = yes
+
+	attacker_wargoal_percentage = 0.8
+
+	max_attacker_score_from_battles = 100
+	max_defender_score_from_battles = 50
+	
+	max_defender_score_from_occupation = 150
+	max_attacker_score_from_occupation = 150
+
+	max_ai_diplo_distance_to_title = 500
+}
+
+claimant_faction_war = {
+	icon = claim_cb
+	group = civil_war
+	ai_only_against_liege = no
+	target_titles = claim
+	allow_hostages = no
+	target_top_liege_if_outside_realm = no
+	allowed_for_character = {
+		scope:attacker = {
+			is_leading_faction_type = claimant_faction
+		}
+	}
+
+	allowed_against_character = {
+		exists = scope:attacker.joined_faction
+		scope:attacker.joined_faction = {
+			special_title.holder = scope:defender
+		}
+	}
+
+	target_de_jure_regions_above = yes
+
+	valid_to_start = {}
+
+	should_invalidate = {
+		OR = {
+			NOT = { exists = scope:attacker.joined_faction }
+			NOT = {
+				scope:attacker.joined_faction = {
+					exists = special_character
+					special_character = { is_alive = yes }
+					has_special_title = yes
+				}
+			}
+			scope:attacker.joined_faction.special_character = scope:attacker.joined_faction.special_title.holder
+		}
+	}
+
+	on_invalidated_desc = msg_invalidate_war_title
+
+	on_declaration = {
+		#on_declared_war = yes
+	}
+
+	on_victory_desc = {
+		desc = claimant_faction_war_victory_desc
+
+	}
+
+	on_victory = {
+		on_victory_faction_war_effect = yes
+
+		#EP2 Accolade glory gain from winning against higher ranked enemy
+		scope:attacker = { accolade_attacker_war_end_glory_gain_med_effect = yes }
+
+		hidden_effect = {
+			scope:attacker = {
+				add_truce_both_ways = {
+					character = scope:defender
+					days = 1825
+					war = root.war
+					result = victory
+				}
+			}
+		}
+
+
+		if = { #COPF
+			limit = {
+				scope:defender = {
+					OR = {
+						government_has_flag = government_is_feudal
+						government_has_flag = FLAG_Government_is_Feudal
+						government_has_flag = FLAG_Government_is_Feudal_admin
+					}
+					top_liege != this
+					is_alive = yes
+				}
+				scope:attacker = {
+					OR = {
+						government_has_flag = government_is_feudal
+						government_has_flag = FLAG_Government_is_Feudal
+						government_has_flag = FLAG_Government_is_Feudal_admin
+					}
+					top_liege != this
+				}
+				scope:attacker.top_liege = scope:defender.top_liege
+				any_in_list = {
+					list = target_titles
+					tier > scope:attacker.highest_held_title_tier
+				}
+				OR = {
+					scope:attacker.vassal_contract_obligation_level:SCONTRACT_Feudal_succession_rights < scope:defender.vassal_contract_obligation_level:SCONTRACT_Feudal_succession_rights
+					scope:attacker.vassal_contract_obligation_level:SCONTRACT_Feudal_admin_candidate_preference < scope:defender.vassal_contract_obligation_level:SCONTRACT_Feudal_admin_candidate_preference
+				}
+			}
+			every_in_list = {
+				list = target_titles
+				if = {
+					limit = { tier > scope:last_title.tier }
+					save_scope_as = target_title
+				}
+				save_scope_as = last_title
+			}
+			scope:defender = {
+				save_scope_as = target_old_subject
+				set_variable = {
+					name = feudal_government_succession_rights_previous
+					value = vassal_contract_obligation_level:SCONTRACT_Feudal_succession_rights
+				}
+				set_variable = {
+					name = feudal_admin_government_candidate_preference_previous
+					value = vassal_contract_obligation_level:SCONTRACT_Feudal_admin_candidate_preference
+				}
+			}
+			scope:attacker = {
+				trigger_event = {
+					id = EVENT_Feudal_governments.2
+					days = 1
+				}
+			}
+		}
+		on_claimant_faction_war_win_common = {
+			TARGET_TITLES = target_titles
+			ATTACKER = scope:attacker
+			DEFENDER = scope:defender
+			CLAIMANT = scope:attacker.joined_faction.special_character
+			#ATTACKER_PRESTIGE = 10
+			#DEFENDER_PRESTIGE = -10
+		}
+	}
+
+	on_white_peace_desc = {
+		desc = claimant_faction_war_white_peace_desc
+
+	}
+
+	on_white_peace = {
+		on_white_peace_faction_war_effect = yes
+
+		hidden_effect = {
+			scope:attacker.joined_faction ?= {
+				destroy_faction = yes # Destroy the faction if it wasn't already destroyed automatically.
+			}
+		}
+	}
+
+	on_defeat_desc = {
+		desc = claimant_faction_war_defeat_desc
+	}
+
+	on_defeat = {
+		on_defeat_faction_war_effect = yes
+
+		scope:defender = {
+			add_dread = medium_dread_gain
+			add_achievement_flag_effect = { FLAG = achievement_know_your_place_flag }
+		}
+	}
+
+	check_attacker_inheritance_validity = no
+
+	on_primary_attacker_death = inherit_faction
+	on_primary_defender_death = inherit
+
+	transfer_behavior = transfer
+
+	attacker_allies_inherit = no
+	defender_allies_inherit = yes
+
+	war_name = "CLAIMANT_WAR_NAME"
+
+	interface_priority = 80
+
+	use_de_jure_wargoal_only = yes
+
+	attacker_wargoal_percentage = 0.8
+
+	max_attacker_score_from_battles = 50
+	max_defender_score_from_battles = 100
+	
+	max_defender_score_from_occupation = 150
+	max_attacker_score_from_occupation = 150
+
+	max_ai_diplo_distance_to_title = 500
+}
+
+depose_war = {
+	icon = dissolution_war
+	group = civil_war
+	ai_only_against_liege = yes
+	target_titles = none
+	allow_hostages = no
+	allowed_for_character = {
+	}
+
+	allowed_against_character = {
+	}
+
+	target_de_jure_regions_above = yes
+
+	valid_to_start = {
+	}
+
+	on_declaration = {
+		#on_declared_war = yes
+		if = {
+			limit = { NOT = { exists = scope:attacker.var:initial_target } }
+			scope:attacker = {
+				set_variable = {
+					name = initial_target
+					value = scope:defender
+				}
+
+				set_variable = {
+					name = target_tier
+					value = scope:defender.primary_title.tier
+				}
+			}
+		}
+	}
+
+	on_victory_desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					scope:defender = { 
+						government_has_flag = government_is_mandala
+						is_local_player = yes 
+					}
+				}
+				desc = mandala_depose_war_victory_desc_defender
+			}
+			triggered_desc = {
+				trigger = {
+					scope:defender = { 
+						government_has_flag = government_is_mandala
+						is_local_player = no 
+					}
+				}
+				desc = mandala_depose_war_victory_desc
+			}
+			triggered_desc = {
+				trigger = {
+					scope:defender = { is_local_player = yes }
+					depose_war_victory_trigger = yes
+				}
+				desc = depose_war_victory_desc_defender
+			}
+			triggered_desc = {
+				trigger = {
+					depose_war_victory_trigger = yes
+				}
+				desc = depose_war_victory_desc
+			}
+		}
+	}
+
+	on_victory = {
+		on_victory_faction_war_effect = yes
+
+		scope:attacker = { 
+			#EP2 Accolade glory gain from winning against higher ranked enemy
+			accolade_attacker_war_end_glory_gain_med_effect = yes
+			#Mandala rebels become independent
+			if = {
+				limit = {
+					scope:defender = { government_has_flag = government_is_mandala }
+					is_vassal_or_below_of = scope:defender
+				}
+				mandala_rebel_attacker_independency_effect = yes
+			}
+			hidden_effect = {
+				add_truce_both_ways = {
+					character = scope:defender
+					days = 1825
+					war = root.war
+					result = victory
+				}
+			}
+		}
+		
+		scope:defender = {
+			#Mandalas don't get deposed like everyone else ... but you lose everything that you care about
+			if = {
+				limit = { government_has_flag = government_is_mandala }
+				mandala_not_quite_depose_effect = yes
+			}
+			else = {
+				set_variable = {
+					name = deposed_primary_title
+					value = primary_title
+					months = 1
+				}
+				# Then our liege is deposed (but the imprisonment loss remains true for their heir).
+				# 记录需要恢复的朝贡国，并暂时让他们成为直属封臣 #COPF
+				primary_title = { save_scope_as = defender_primary_title }
+				create_title_and_vassal_change = {
+					type = swear_fealty
+					save_scope_as = change
+					add_claim_on_loss = no
+				}
+				hidden_effect = {
+					every_tributary = {
+						limit = { has_subject_contract_group = SCONTRACT_GROUP_Feudal_autonomous }
+						add_to_list = LIST_Autonomous_vassals_transfer
+						set_variable = {
+							name = contract_feudal_autonomous_taxes_previous
+							value = vassal_contract_obligation_level:SCONTRACT_Feudal_autonomous_taxes
+						}
+						set_variable = {
+							name = contract_feudal_liege_offer_protection_previous
+							value = vassal_contract_obligation_level:SCONTRACT_Feudal_liege_offer_protection
+						}
+						set_variable = {
+							name = contract_feudal_vassal_support_war_previous
+							value = vassal_contract_obligation_level:SCONTRACT_Feudal_vassal_support_wars
+						}
+						end_tributary = yes
+						change_liege = {
+							liege = PREV
+							change = scope:change
+						}
+					}
+					resolve_title_and_vassal_change = scope:change
+				}
+				if = {
+					limit = { NOT = { exists = scope:attacker.var:initial_target } }
+					depose_effect = { DEPOSER = scope:attacker }
+				}
+				else = {
+					if = {
+						limit = { this = scope:attacker.var:initial_target }
+						depose_effect = { DEPOSER = scope:attacker }
+					}
+					else_if = {
+						limit = { primary_title.tier <= scope:attacker.var:target_tier}
+						depose_effect = { DEPOSER = scope:attacker }
+					}	
+				}
+				# 恢复自治封臣（延迟触发以越过朝贡者有效检测） #COPF
+				scope:defender_primary_title.current_heir = {
+					trigger_event = {
+						on_action = ON_Autonomous_vassals_transfer
+						days = 1
+					}
+				}
+			}
+
+			# Remove offending HumSac modifiers.
+			hidden_effect = { fp1_remove_humsac_offended_counties_effect = yes }
+
+			# If we win the rebellion, our liege loses any legal right to imprison us/banish us/revoke our titles.
+			consume_all_criminal_reasons_effect = {
+				LIEGE = scope:defender
+				CRIMINAL = scope:attacker
+			}
+
+			# remove variables
+			scope:attacker = {
+				remove_variable = initial_target
+				remove_variable = target_tier
+			}
+		}
+	}
+
+	on_white_peace_desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { 
+					scope:defender = { is_local_player = yes } 
+				}
+				desc = depose_war_white_peace_desc_defender
+			}
+			desc = depose_war_white_peace_desc
+		}
+
+	}
+
+	on_white_peace = {
+		on_white_peace_faction_war_effect = yes
+	}
+
+	on_defeat_desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:defender = { is_local_player = yes } }
+				desc = depose_war_defeat_desc_defender
+			}
+			desc = depose_war_defeat_desc
+		}
+
+	}
+
+	on_defeat = {
+		on_defeat_faction_war_effect = yes
+
+		scope:defender = {
+			add_dread = medium_dread_gain
+		}
+	}
+
+	on_invalidated_desc = msg_invalidate_war_title
+
+	check_attacker_inheritance_validity = no
+
+	on_primary_attacker_death = inherit_faction
+	on_primary_defender_death = inherit
+	transfer_behavior = transfer
+
+	attacker_allies_inherit = no
+	defender_allies_inherit = yes
+
+	war_name = "DEPOSE_WAR_NAME"
+
+	interface_priority = 80
+
+	use_de_jure_wargoal_only = yes
+
+	attacker_wargoal_percentage = 0.8
+
+	attacker_score_from_occupation_scale = 50
+	defender_score_from_occupation_scale = 50
+	max_attacker_score_from_battles = 100
+	max_defender_score_from_battles = 100
+	
+	max_defender_score_from_occupation = 150
+	max_attacker_score_from_occupation = 150
+
+	max_ai_diplo_distance_to_title = 500
+}
+
+refused_liege_demand_war = {
+	icon = dissolution_war
+	group = civil_war
+	ai_only_against_liege = yes
+	allow_hostages = no
+	allowed_for_character = {
+		scope:attacker = {
+			is_leading_faction_type = liberty_faction
+		}
+	}
+
+	allowed_against_character = {
+		scope:attacker = {
+			liege = scope:defender
+		}
+	}
+
+	target_de_jure_regions_above = yes
+
+	valid_to_start = {
+	}
+
+	should_invalidate = {
+		scope:attacker = {
+			trigger_if = { #COPF
+				limit = { has_subject_contract_group = SCONTRACT_GROUP_Feudal_autonomous }
+				NOT = { is_tributary_of = scope:defender }
+			}
+			trigger_else = {
+				OR = {
+					NOT = { any_liege_or_above = { this = scope:defender } }
+					is_landed = no
+				}
+			}
+		}
+	}
+
+	on_declaration = {
+		#on_declared_war = yes
+		# save the initial target and their tier for conditioning the depose effect
+		if = {
+			limit = { NOT = { exists = scope:attacker.var:initial_target } }
+			scope:attacker = {
+				set_variable = {
+					name = initial_target
+					value = scope:defender
+				}
+
+				set_variable = {
+					name = target_tier
+					value = scope:defender.primary_title.tier
+				}
+			}
+		}
+	}
+
+	on_victory_desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					scope:defender = { 
+						government_has_flag = government_is_mandala
+						is_local_player = yes 
+					}
+				}
+				desc = mandala_depose_war_victory_desc_defender
+			}
+			triggered_desc = {
+				trigger = {
+					scope:defender = { 
+						government_has_flag = government_is_mandala
+						is_local_player = no 
+					}
+				}
+				desc = mandala_depose_war_victory_desc
+			}
+			triggered_desc = {
+				trigger = {
+					scope:defender = { is_local_player = yes }
+					depose_war_victory_trigger = yes
+				}
+				desc = depose_war_victory_desc_defender
+			}
+			triggered_desc = {
+				trigger = {
+					depose_war_victory_trigger = yes
+				}
+				desc = depose_war_victory_desc
+			}
+		}
+	}
+
+	on_victory = {
+		on_victory_faction_war_effect = yes
+
+		scope:attacker = { 
+			#EP2 Accolade glory gain from winning against higher ranked enemy
+			accolade_attacker_war_end_glory_gain_med_effect = yes
+			#Mandala rebels become independent
+			if = {
+				limit = {
+					scope:defender = { government_has_flag = government_is_mandala }
+					is_vassal_or_below_of = scope:defender
+				}
+				mandala_rebel_attacker_independency_effect = yes
+			}
+		}
+
+		scope:defender = {
+			#Mandalas don't get deposed like everyone else ... but you lose everything that you care about
+			if = {
+				limit = { government_has_flag = government_is_mandala }
+				mandala_not_quite_depose_effect = yes
+			}
+			else = {
+				set_variable = {
+					name = deposed_primary_title
+					value = primary_title
+					months = 1
+				}
+				change_authority_effect = { CHANGE = -1 }
+
+				add_prestige = -500
+
+				# Then our liege is deposed (but the imprisonment loss remains true for their heir).
+				primary_title = { save_scope_as = defender_primary_title } #COPF
+				# 记录需要恢复的朝贡国，并暂时让他们成为直属封臣 #COPF
+				create_title_and_vassal_change = {
+					type = swear_fealty
+					save_scope_as = change
+					add_claim_on_loss = no
+				}
+				hidden_effect = {
+					every_tributary = {
+						limit = { has_subject_contract_group = SCONTRACT_GROUP_Feudal_autonomous }
+						add_to_list = LIST_Autonomous_vassals_transfer
+						set_variable = {
+							name = contract_feudal_autonomous_taxes_previous
+							value = vassal_contract_obligation_level:SCONTRACT_Feudal_autonomous_taxes
+						}
+						set_variable = {
+							name = contract_feudal_liege_offer_protection_previous
+							value = vassal_contract_obligation_level:SCONTRACT_Feudal_liege_offer_protection
+						}
+						set_variable = {
+							name = contract_feudal_vassal_support_war_previous
+							value = vassal_contract_obligation_level:SCONTRACT_Feudal_vassal_support_wars
+						}
+						end_tributary = yes
+						change_liege = {
+							liege = PREV
+							change = scope:change
+						}
+					}
+					resolve_title_and_vassal_change = scope:change
+				}
+				if = {
+					limit = { NOT = { exists = scope:attacker.var:initial_target } }
+					depose_effect = { DEPOSER = scope:attacker }
+				}
+				else = {
+					if = {
+						limit = { this = scope:attacker.var:initial_target }
+						depose_effect = { DEPOSER = scope:attacker }
+					}
+					else_if = {
+						limit = { primary_title.tier <= scope:attacker.var:target_tier }
+						depose_effect = { DEPOSER = scope:attacker }
+					}
+				}
+
+				# 恢复自治封臣（延迟触发以越过朝贡者有效检测） #COPF
+				scope:defender_primary_title.current_heir = {
+					trigger_event = {
+						on_action = ON_Autonomous_vassals_transfer
+						days = 1
+					}
+				}
+			}
+
+			add_character_flag = {
+				flag = recent_liberty_faction_war
+				years = 5
+			}
+
+			# If we win the rebellion, our liege loses any legal right to imprison us/banish us/revoke our titles.
+			consume_all_criminal_reasons_effect = {
+				LIEGE = scope:defender
+				CRIMINAL = scope:attacker
+			}
+
+			# remove variables
+			scope:attacker = {
+				remove_variable = initial_target
+				remove_variable = target_tier
+			}
+		}
+
+		hidden_effect = {
+			scope:attacker = {
+				add_truce_both_ways = {
+					character = scope:defender
+					days = 1825
+					war = root.war
+					result = victory
+				}
+			}
+		}
+	}
+
+	on_white_peace_desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:defender = { is_local_player = yes } }
+				desc = refused_liege_demand_war_white_peace_desc_defender
+			}
+			desc = refused_liege_demand_war_white_peace_desc
+		}
+
+	}
+
+	on_white_peace = {
+		on_white_peace_faction_war_effect = yes
+	}
+
+	on_defeat_desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:defender = { is_local_player = yes } }
+				desc = refused_liege_demand_war_defeat_desc_defender
+			}
+			desc = refused_liege_demand_war_defeat_desc
+		}
+
+	}
+
+	on_defeat = {
+		on_defeat_faction_war_effect = yes
+
+		scope:defender = {
+			add_character_flag = {
+				flag = recent_liberty_faction_war
+				years = 10
+			}
+			add_dread = medium_dread_gain
+		}
+
+		# For revoking titles of character's imprisoned abroard who have lost a revocation war
+		hidden_effect = {
+			if = {
+				limit = {
+					scope:attacker = {
+						is_imprisoned = yes
+						NOT = { is_imprisoned_by = scope:defender }
+					}
+				}
+				scope:defender = {
+					add_opinion = {
+						target = scope:attacker
+						modifier = foreign_prison_revocation_opinion
+					}
+				}
+			}
+		}
+	}
+
+	on_invalidated_desc = msg_invalidate_war_title
+
+	check_attacker_inheritance_validity = no
+
+	on_primary_attacker_death = invalidate
+	on_primary_defender_death = inherit
+
+	transfer_behavior = transfer
+	attacker_allies_inherit = yes
+	defender_allies_inherit = yes
+
+	war_name = "DEPOSE_WAR_NAME"
+
+	interface_priority = 80
+
+	use_de_jure_wargoal_only = yes
+
+	attacker_wargoal_percentage = 0.8
+
+	max_attacker_score_from_battles = 100
+	max_defender_score_from_battles = 50
+	
+	max_defender_score_from_occupation = 150
+	max_attacker_score_from_occupation = 150
+
+	max_ai_diplo_distance_to_title = 500
+}

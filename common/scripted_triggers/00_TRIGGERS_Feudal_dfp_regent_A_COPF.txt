@@ -1,0 +1,92 @@
+﻿### ————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
+### 是实权摄政支持者
+TRIGGER_Is_dfp_regent_supporter = {
+	$target_regent$ = { save_temporary_scope_as = trigger_target_regent }
+	$target_liege$ = { save_temporary_scope_as = trigger_target_liege }
+	save_temporary_opinion_value_as = {
+		name = vassal_opinion_to_liege
+		target = scope:trigger_target_liege
+	}
+
+	OR = {
+		#【实权摄政】的军力高于【领主】的军力
+		scope:trigger_target_regent.max_military_strength > scope:trigger_target_liege.max_military_strength
+		# 是原版游戏中接受了邀请政变请求的角色
+		is_in_list = coup_pv_supporters_list
+		# 性格使然
+		trigger_if = {
+			limit = {
+				NOR = {
+					has_trait = content
+					has_trait = craven
+					has_trait = loyal
+				}
+			}
+			has_trait = ambitious
+		}
+	}
+	# 对【实权摄政】的好感度高于对【领主】的，且要么够高要么够讨厌【领主】
+	trigger_if = {
+		limit = {
+			opinion = {
+				target = scope:trigger_target_regent
+				value > scope:vassal_opinion_to_liege
+			}
+		}
+		OR = {
+			opinion = {
+				target = scope:trigger_target_regent
+				value >= 50
+			}
+			opinion = {
+				target = scope:trigger_target_liege
+				value <= -25
+			}
+		}
+	}
+}
+### ————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
+### 是领主支持者
+TRIGGER_Is_liege_supporter = {
+	$target_regent$ = { save_temporary_scope_as = trigger_target_regent }
+	$target_liege$ = { save_temporary_scope_as = trigger_target_liege }
+	save_temporary_opinion_value_as = {
+		name = vassal_opinion_to_liege
+		target = scope:trigger_target_liege
+	}
+
+	OR = {
+		#【领主】的军力高于【实权摄政】的军力
+		scope:trigger_target_regent.max_military_strength < scope:trigger_target_liege.max_military_strength
+		# 性格使然
+		trigger_if = {
+			limit = {
+				NOR = {
+					has_trait = content
+					has_trait = craven
+				}
+			}
+			# 没有“安于现状”特质，且有“忠信”特质，则无视军力区别支持【领主】
+			has_trait = loyal
+		}
+	}
+	# 对【实权摄政】的好感度高于对【领主】的，且要么够高要么够讨厌【领主】
+	trigger_if = {
+		limit = {
+			opinion = {
+				target = scope:trigger_target_regent
+				value < scope:vassal_opinion_to_liege
+			}
+		}
+		OR = {
+			opinion = {
+				target = scope:trigger_target_regent
+				value <= -25
+			}
+			opinion = {
+				target = scope:trigger_target_liege
+				value >= 50
+			}
+		}
+	}
+}

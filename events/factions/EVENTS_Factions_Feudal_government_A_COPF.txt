@@ -1,0 +1,236 @@
+﻿namespace = EVENT_Faction_Feudal_government
+
+##### ================================================================================================================================================
+##### 恢复继承权派系 #####
+##### ================================================================================================================================================
+
+### 1.恢复继承权派系诉求（领主触发）### ————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
+EVENT_Faction_Feudal_government.1 = {
+	type = letter_event
+	sender = scope:faction_leader
+	opening = "EVENT_FACTION_Restore_succession_rights.Demand.OPENING"
+	desc = "EVENT_FACTION_Restore_succession_rights.Demand.DESC"
+	
+	trigger = {
+		exists = scope:faction
+	}
+
+	# 选项1：接受派系诉求
+	option = {
+		name = "FACTION_DEMAND_ACCEPT"
+		# 恐怖值惩罚
+		add_dread = medium_dread_loss
+		# 正统性惩罚
+		faction_accept_demand_legitimacy_effect = yes
+		# 威望惩罚
+		add_prestige = -500
+		scope:faction = {
+			save_scope_as = target_faction
+			custom_tooltip = {
+				text = TT_Faction_members_succession_right_lower_1
+				add_faction_discontent = -200
+				every_faction_member = {
+					# 降低封臣继承权
+					if = {
+						limit = {
+							OR = {
+								government_has_flag = government_is_feudal
+								government_has_flag = FLAG_Government_is_Feudal
+								government_has_flag = FLAG_Government_is_Feudal_admin
+							}
+						}
+						# 主动同意仅降低1级
+						EFFECT_Change_hereditary_power_level = { CHANGE_LEVEL_BY = -1 }
+					}
+					# 派系成员离开派系
+					leave_faction_with_cooldown_effect = {
+						FACTION = PREV
+						YEARS = liberty_war_victory_cooldown
+					}
+				}
+			}
+		}
+		# 事件通知派系领袖
+		scope:faction_leader = {
+			trigger_event = { id = EVENT_Faction_Feudal_government.2 }
+		}
+		# 销毁派系
+		if = {
+			limit = { exists = scope:target_faction }
+			scope:target_faction = {
+				destroy_faction = yes
+			}
+		}
+		# 触发派系诉求接受On Action
+		trigger_event = { on_action = on_faction_demand_accepted }
+
+		# AI选择几率：
+		ai_chance = {
+			base = 10
+			modifier = {
+				add = 90
+				scope:faction = { faction_power >= 100 }
+			}
+			modifier = {
+				add = 50
+				scope:faction = { faction_power >= 125 }
+			}
+			modifier = {
+				add = 50
+				scope:faction = { faction_power >= 150 }
+			}
+			modifier = {
+				add = 50
+				scope:faction = { faction_power >= 200 }
+			}
+			modifier = {
+				add = 50
+				any_character_war = {
+					is_war_leader = root
+					is_defender = root
+				}
+			}
+			modifier = {
+				factor = 0.1
+				any_ally = {
+					NOR = {
+						target_is_liege_or_above = root
+						target_is_vassal_or_below = root
+					}
+					max_military_strength > root.max_military_strength
+				}
+			}
+			modifier = {
+				add = 10000
+				scope:faction_leader = { is_yes_men_enabled = yes }
+			}
+		}
+	}
+	# 选项2：拒绝派系诉求
+	option = {
+		name = "EVENT_FACTION_Restore_succession_rights.Demand.OPTION_B"
+		# 触发派系诉求拒绝On Action
+		trigger_event = { on_action = on_faction_demand_rejected }
+		# 显示内战爆发效果
+		show_as_tooltip = {
+			scope:faction = {
+				faction_start_war = {}
+			}
+		}
+		custom_tooltip = TT_Faction_members_succession_right_lower_more_civil_war_win
+		# 事件通知派系领袖
+		scope:faction_leader = {
+			trigger_event = {
+				id = EVENT_Faction_Feudal_government.3
+				days = 1
+			}
+		}
+
+		# AI选择几率：
+		ai_chance = {
+			base = 100
+			ai_value_modifier = {
+				ai_boldness = 4.0
+			}
+			modifier = {
+				add = 50
+				scope:faction = { faction_power < 80 }
+			}
+			modifier = {
+				add = 100
+				scope:faction = { faction_power < 60 }
+			}
+			modifier = {
+				add = 1000
+				scope:faction = { faction_power < 40 }
+			}
+		}
+	}
+}
+
+### 2.恢复继承权派系诉求：实权摄政接受（派系领袖触发）### ————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
+EVENT_Faction_Feudal_government.2 = {
+	type = letter_event
+	sender = scope:faction_target
+	opening = "EVENT_FACTION_Restore_succession_rights.Demand_Accepted.OPENING"
+	desc = "EVENT_FACTION_Restore_succession_rights.Demand_Accepted.DESC"
+
+	immediate = {
+		show_as_tooltip = {
+			scope:faction = {
+				save_scope_as = target_faction
+				custom_tooltip = {
+					text = TT_Faction_members_succession_right_lower_1
+					add_faction_discontent = -200
+					every_faction_member = {
+						# 降低封臣继承权
+						if = {
+							limit = {
+								OR = {
+									government_has_flag = government_is_feudal
+									government_has_flag = FLAG_Government_is_Feudal
+									government_has_flag = FLAG_Government_is_Feudal_admin
+								}
+							}
+							# 主动同意仅降低1级
+							EFFECT_Change_hereditary_power_level = { CHANGE_LEVEL_BY = -1 }
+						}
+						# 派系成员离开派系
+						leave_faction_with_cooldown_effect = {
+							FACTION = PREV
+							YEARS = liberty_war_victory_cooldown
+						}
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = "FACTION_DEMAND_ACCEPTED_OPT"
+	}
+}
+
+### 3.恢复继承权派系诉求：实权摄政拒绝（派系领袖触发）### ————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
+EVENT_Faction_Feudal_government.3 = {
+	type = letter_event
+	sender = scope:faction_target
+	opening = "EVENT_FACTION_Restore_succession_rights.Demand_Refused.OPENING"
+	desc = "EVENT_FACTION_Restore_succession_rights.Demand_Refused.DESC"
+
+	immediate = {
+		scope:faction = {
+			faction_start_war = {}
+			every_faction_member = {
+				limit = {
+					NOT = { this = scope:faction.faction_leader }
+				}
+				trigger_event = EVENT_Faction_Feudal_government.5
+			}
+		}
+	}
+
+	option = {
+		name = "FACTION_DEMAND_REFUSED_OPT"
+	}
+}
+
+### 4.恢复继承权派系诉求：通知派系成员诉求已发出（派系成员触发）### ————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
+EVENT_Faction_Feudal_government.4 = {
+	type = letter_event
+	sender = scope:faction_leader
+	opening = "EVENT_FACTION_Restore_succession_rights.Demand_Notification.OPENING"
+	desc = "EVENT_FACTION_Restore_succession_rights.Demand_Notification.DESC"
+
+	option = { name = "FACTION_DEMAND_SEND_DEMAND_NOTIFICATION_OPT"	}
+}
+
+### 5.恢复继承权派系诉求：通知派系成员诉求被拒绝（派系成员触发）### ————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
+EVENT_Faction_Feudal_government.5 = {
+	type = letter_event
+	sender = scope:faction_leader
+	opening = "EVENT_FACTION_Restore_succession_rights.Demand_Notification.OPENING"
+	desc = "EVENT_FACTION_Restore_succession_rights.Demand_Notification.DESC"
+
+	option = { name = "FACTION_DEMAND_SEND_DEMAND_NOTIFICATION_OPT"	}
+}

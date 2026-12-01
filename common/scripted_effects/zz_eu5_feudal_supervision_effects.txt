@@ -1,0 +1,183 @@
+﻿EFFECT_Establish_feudal_subject_supervisor = {
+	$TARGET_SUBJECT$ = { save_scope_as = scope_target_subject }
+
+	hidden_effect = {
+		if = {
+			limit = { exists = scope:scope_target_subject }
+			create_character = {
+				save_scope_as = subject_supervisor
+				gender = male
+				age = { 20 40 }
+				employer = scope:scope_target_subject
+				dynasty = none
+				random_traits = yes
+				faith = scope:scope_target_subject.liege.faith
+				rite = scope:scope_target_subject.liege.rite
+				culture = scope:scope_target_subject.liege.culture
+				stewardship = { 8 15 }
+				learning = { 8 15 }
+				after_creation = {
+					add_character_flag = FLAG_Feudal_supervisor
+					add_opinion = {
+						target = scope:scope_target_subject.liege
+						modifier = OPINION_Appointed_subject_supervisor
+					}
+				}
+			}
+			scope:scope_target_subject = {
+				if = {
+					limit = {
+						exists = diarch
+						NOT = { has_diarchy_type = DIARCHY_Feudal_subject_supervisor }
+					}
+					end_diarchy = yes
+				}
+				try_start_diarchy = DIARCHY_Feudal_subject_supervisor
+				set_diarch = scope:subject_supervisor
+				if = {
+					limit = { has_variable = current_diarchy_swing }
+					set_diarchy_swing = var:current_diarchy_swing
+				}
+				else = {
+					set_diarchy_swing = 50
+				}
+			}
+		}
+	}
+}
+
+EFFECT_Transfer_subject_power_to_supervisor = {
+	$TARGET_DIARCH$ = { save_scope_as = effect_target_supervisor }
+	THIS = { save_scope_as = effect_target_subject }
+	liege = { save_scope_as = effect_target_liege }
+	
+	EFFECT_Record_realm_laws = {
+		RECORD_SOURCE = scope:effect_target_subject
+		RECORD_TARGET = scope:effect_target_supervisor
+	}
+	create_title_and_vassal_change = {
+		type = appointment
+		save_scope_as = change
+		add_claim_on_loss = yes
+	}
+	scope:effect_target_subject = {
+		# 给原封臣创建世族头衔
+		change_government = GOVERNMENT_Feudal_admin
+		if = {
+			limit = {
+				NOT = { any_held_title = { is_noble_family_title = yes } }
+				dynasty ?= {
+					THIS != PREV.liege.dynasty
+					THIS != PREV.top_liege.dynasty
+					dynasty_prestige_level > 2
+				}
+			}
+			EFFECT_Create_feudal_noble_family_title = yes
+		}
+		# 转移封臣的所有头衔给监察官
+		every_held_title = {
+			limit = {
+				tier >= tier_county
+				NOT = { is_noble_family_title = yes }
+			}
+			change_title_holder_include_vassals = {
+				holder = scope:effect_target_supervisor
+				change = scope:change
+			}
+		}
+		# 转移封臣的所有封臣给监察官（change_title_holder_include_vassals不会转移不同政府类型的封臣）
+		every_vassal = {
+			limit = { liege != scope:effect_target_supervisor }
+			change_liege = {
+				liege = scope:effect_target_supervisor
+				change = scope:change
+			}
+		}
+		resolve_title_and_vassal_change = scope:change
+		domicile ?= { move_domicile = scope:effect_target_supervisor.capital_province }
+		# 清理旧封臣的监察官
+		if = {
+			limit = {
+				exists = diarch
+				has_diarchy_type = DIARCHY_Feudal_subject_supervisor 
+			}
+			end_diarchy = yes
+		}
+	}
+	# 移交完成：将新总督的政府类型更改为封建行政制
+	scope:effect_target_supervisor = {
+		if = {
+			limit = { NOT = { government_has_flag = FLAG_Government_is_Feudal_admin } }
+			change_government = GOVERNMENT_Feudal_admin
+		}
+		# 恢复法律与封臣契约
+		EFFECT_Restore_realm_laws = yes
+		# 继承法改成总督任命制
+		if = {
+			limit = { NOT = { has_realm_law = LAW_Succession_Feudal_governor_appointment } }
+			add_realm_law = LAW_Succession_Feudal_governor_appointment
+		}
+		# 新的总督不应该再有监察官
+		if = {
+			limit = {
+				exists = diarch
+				has_diarchy_type = DIARCHY_Feudal_subject_supervisor 
+			}
+			end_diarchy = yes
+		}
+	}
+}
+
+EFFECT_Promote_new_bureaucrat = {
+	save_scope_as = target_subject
+
+	create_character = {
+		save_scope_as = new_bureaucrat
+		gender = male
+		age = { 30 50 }
+		employer = scope:target_subject
+		dynasty = generate
+		random_traits = yes
+		faith = scope:target_subject.liege.faith
+		culture = scope:target_subject.liege.culture
+		diplomacy = { 10 15 }
+		stewardship = { 10 15 }
+		intrigue = { 12 20 }
+		learning = { 6 15 }
+		after_creation = {
+			add_character_flag = FLAG_Feudal_bureaucrat
+			add_opinion = {
+				target = scope:target_subject.liege
+				modifier = OPINION_Promoted_new_bureaucrat
+			}
+		}
+	}
+	EFFECT_Record_realm_laws = {
+		RECORD_SOURCE = scope:target_subject
+		RECORD_TARGET = scope:new_bureaucrat
+	}
+	create_title_and_vassal_change = {
+		type = appointment
+		save_scope_as = change
+		add_claim_on_loss = no
+	}
+	every_held_title = {
+		limit = {
+			NOT = { is_noble_family_title = yes }
+		}
+		change_title_holder = {
+			holder = scope:new_bureaucrat
+			change = scope:change
+		}
+	}
+	every_vassal = {
+		change_liege = {
+			liege = scope:new_bureaucrat
+			change = scope:change
+		}
+	}
+	resolve_title_and_vassal_change = scope:change
+	scope:new_bureaucrat = {
+		EFFECT_Restore_realm_laws = yes
+	}
+}

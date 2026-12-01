@@ -1,0 +1,55 @@
+﻿restore_ceremonial_liege_faction_combined_effect = {
+	# 天皇 #原版
+	if = {
+		limit = {
+			top_liege = {
+				primary_title = { has_variable = administrative_ui_special_title }
+				NOT = { any_held_title = { has_variable = TITLE_Ruling_dfp_regent_title_TARGET_Ceremonial_title } }
+			}
+		}
+		top_liege = {
+			save_temporary_scope_as = regent_temp
+			primary_title = {
+				save_temporary_scope_as = realm_temp
+				var:administrative_ui_special_title.holder ?= { save_temporary_scope_as = ceremonial_liege_temp }
+			}
+		}
+		if = {
+			limit = { scope:regent_temp != scope:ceremonial_liege_temp }
+			faction_demand_regent_transfer_effect = {
+				NEW_REGENT = scope:ceremonial_liege_temp
+				REASON = faction_demand
+			}
+		}
+		# GLOBAL VAR
+		japan_clear_flavour_flags_effect = yes
+		set_global_variable = {
+			name = tenno_restored
+			value = yes
+		}
+		show_as_tooltip = { restore_ceremonial_liege_faction_reward_effect = yes }
+		# Event for Ceremonial Liege
+		scope:ceremonial_liege_temp = { trigger_event = tgp_japan_decision.9301 }
+	}
+	# 封建制礼节性君主 #COPF
+	else_if = {
+		limit = {
+			liege = { has_character_flag = FLAG_Dfp_regent }
+		}
+		liege = {
+			save_scope_as = effect_target_dfp_regent
+			every_held_title = {
+				limit = { has_variable = TITLE_Ruling_dfp_regent_title_TARGET_Ceremonial_title }
+				save_scope_as = effect_target_ruling_title
+				var:TITLE_Ruling_dfp_regent_title_TARGET_Ceremonial_title ?= {
+					save_scope_as = effect_target_ceremonial_title
+					holder ?= { save_scope_as = effect_target_ceremonial_liege }
+				}
+			}
+		}
+		EFFECT_Restore_ceremonial_liege = {
+			regent = scope:effect_target_dfp_regent
+			liege = scope:effect_target_ceremonial_liege
+		}
+	}
+}

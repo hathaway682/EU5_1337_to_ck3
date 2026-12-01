@@ -1,0 +1,21 @@
+﻿GetFeudalAdminGovName = {
+	type = character
+
+	text = {
+		trigger = {
+			government_has_flag = FLAG_Government_is_Feudal_admin
+			OR = {
+				culture = { has_cultural_pillar = heritage_frankish }
+				liege ?= { culture = { has_cultural_pillar = heritage_frankish } }
+			}
+		}
+		localization_key = FEUDAL_ADMIN_GOV_FRANCE
+	}
+	text = {
+		trigger = {
+			government_has_flag = FLAG_Government_is_Feudal_admin
+		}
+		localization_key = FEUDAL_ADMIN_GOV_DEFAULT
+		fallback = yes
+	}
+}

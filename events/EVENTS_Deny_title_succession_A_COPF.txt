@@ -1,0 +1,468 @@
+﻿namespace = EVENT_Deny_title_succession
+
+##### ================================================================================================================================================
+##### 否决头衔继承
+##### ================================================================================================================================================
+### 001.事件：通知【封臣】领主否决继承了一个头衔 ### ————————————————————————————————————————————————————————————————————————————————————————————————————————————————
+EVENT_Deny_title_succession.001 = {
+	type = letter_event
+	opening = {
+		desc = EVENT_Denied_title_succession.Inform_Vassal.OPENING	
+	}
+	desc = EVENT_Denied_title_succession.Inform_Vassal.DESC
+	sender = scope:actor
+	
+	option = {
+		name = EVENT_Denied_title_succession.Inform_Vassal.OPTION_A
+		show_as_tooltip = {
+			custom_tooltip = {
+				text = EVENT_Denied_title_succession.Inform_Vassal.OPTION_A_Effect_1
+			}
+		}
+	}
+}
+
+### 002.事件：通知【封臣】领主恢复认可了一个头衔的继承 ### ————————————————————————————————————————————————————————————————————————————————————————————————————————————————
+EVENT_Deny_title_succession.002 = {
+	type = letter_event
+	opening = {
+		desc = EVENT_Restored_title_succession
+	}
+	desc = EVENT_Restored_title_succession.DESC
+		
+	sender = scope:actor
+
+	immediate = {
+		scope:scope_restore_title_succession_vassal ?= { save_scope_as = scope_deny_title_succession_vassal }
+	}
+	
+	option = {
+		name = EVENT_Restored_title_succession.OPTION_A
+		show_as_tooltip = {
+			custom_tooltip = {
+				text = EVENT_Restored_title_succession.OPTION_A_Effect_1
+			}
+		}
+	}
+}
+
+### 003.事件：【封臣继承人】被勒令将目标头衔归还给领主，做出抉择 ### ————————————————————————————————————————————————————————————————————————————————————————————————————————————————
+EVENT_Deny_title_succession.003 = {
+	type = character_event
+	title = EVENT_Denied_title_succession.TITLE
+	desc = EVENT_Denied_title_succession.DESC
+	theme = crown
+	left_portrait = {
+		character = scope:target_subject_heir
+		animation = crowning
+	}
+	right_portrait = {
+		character = scope:target_liege
+		animation = thinking
+	}
+	trigger = {
+		THIS != scope:target_liege
+		scope:target_liege = { has_variable_list = LIST_Titles_denied_subject_succession }
+		any_held_title = {
+			scope:target_liege ?= {
+				is_target_in_variable_list = {
+					name = LIST_Titles_denied_subject_succession
+					target = PREV
+				}
+			}
+		}
+	}
+	# 如果触发条件未通过：
+	on_trigger_fail = {
+		every_held_title = {
+			if = {
+				limit = {
+					scope:target_liege = {
+						is_target_in_variable_list = {
+							name = LIST_Titles_denied_subject_succession
+							target = PREV
+						}
+					}
+				}
+				scope:target_liege = {
+					remove_list_variable = {
+						name = LIST_Titles_denied_subject_succession
+						target = PREV
+					}
+				}
+			}
+			if = {
+				limit = { has_variable = BOOL_Title_restored_succession_once }
+				remove_variable = BOOL_Title_restored_succession_once
+			}
+			if = {
+				limit = { has_variable = BOOL_Title_subject_refused_to_return }
+				remove_variable = BOOL_Title_subject_refused_to_return
+			}
+		}
+	}
+
+	# 立即触发效果：
+	immediate = {
+		this = { save_scope_as = target_subject_heir }
+	}
+
+	# 选项A：封臣同意
+	option = {
+		name = EVENT_Denied_title_succession.OPTION_A
+		
+		EFFECT_Forced_title_return_ACCEPT = {
+			TARGET_VASSAL = scope:target_subject_heir
+			TARGET_LIEGE = scope:target_liege
+		}
+		# 事件通知领主封臣同意
+		scope:target_liege = {
+			trigger_event = {
+				id = EVENT_Deny_title_succession.004
+				delayed = yes
+			}
+		}
+
+		# AI考虑因素（最高100）
+		ai_chance = {
+			base = 5
+			# 如果和对方有亲近关系，则非常愿意（+50）
+			modifier = {
+				OR = {
+					has_relation_friend = scope:target_liege
+					has_relation_best_friend = scope:target_liege
+					has_relation_lover = scope:target_liege
+					has_relation_soulmate = scope:target_liege
+				}
+				add = 50
+			}
+			# 如果对方是直系长辈，则较为愿意（+25）
+			modifier = {
+				OR = {
+					is_parent_of = scope:target_liege
+					is_grandparent_of = scope:target_liege
+					is_great_grandparent_of = scope:target_liege
+				}
+				add = 25
+			}
+			# 如果领主实力雄厚
+			modifier = {
+				add = {
+					value = scope:target_liege.max_military_strength
+					divide = max_military_strength
+					multiply = 25
+				}
+			}
+		}
+	}
+	# 选项B：封臣拒绝
+	option = {
+		name = EVENT_Denied_title_succession.OPTION_B
+
+		EFFECT_Forced_title_return_REFUSE = {
+			TARGET_VASSAL = scope:target_subject_heir
+			TARGET_LIEGE = scope:target_liege
+		}	
+		# 事件通知领主封臣拒绝
+		scope:target_liege = {
+			trigger_event = {
+				id = EVENT_Deny_title_succession.005
+				delayed = yes
+			}
+		}
+
+		# AI考虑因素（最高100）
+		ai_chance = {
+			base = 0
+			# 如果封臣实力雄厚
+			modifier = {
+				add = {
+					value = max_military_strength
+					divide = scope:target_liege.max_military_strength
+					multiply = 25
+				}
+			}
+		}
+	}
+	
+}
+
+### 004.事件：通知【领主】封臣同意归还被否认继承的头衔 ### ————————————————————————————————————————————————————————————————————————————————————————————————————————————————
+EVENT_Deny_title_succession.004 = {
+	type = letter_event
+	opening = { desc = EVENT_Denied_title_succession.Vassal_Accepts }
+	desc = EVENT_Denied_title_succession.Vassal_Accepts.DESC	
+	sender = scope:target_subject_heir
+
+	immediate = {
+		show_as_tooltip = {
+			EFFECT_Forced_title_return_ACCEPT = {
+				TARGET_VASSAL = scope:target_subject_heir
+				TARGET_LIEGE = scope:target_liege
+			}
+		}
+	}
+	
+	option = {
+		name = EVENT_Denied_title_succession.Vassal_Accepts.OPTION_A
+	}
+}
+
+### 005.事件：通知【领主】封臣拒绝归还被否认继承的头衔 ### ————————————————————————————————————————————————————————————————————————————————————————————————————————————————
+EVENT_Deny_title_succession.005 = {
+	type = letter_event
+	opening = { desc = EVENT_Denied_title_succession.Vassal_Refuses }
+	desc = EVENT_Denied_title_succession.Vassal_Refuses.DESC	
+	sender = scope:target_subject_heir
+
+	immediate = {
+		show_as_tooltip = {		
+			EFFECT_Forced_title_return_REFUSE = {
+				TARGET_VASSAL = scope:target_subject_heir
+				TARGET_LIEGE = scope:target_liege
+			}
+		}
+	}
+
+	option = {
+		name = EVENT_Denied_title_succession.Vassal_Refuses.OPTION_A
+	}
+}
+
+##### ================================================================================================================================================
+##### 请求恢复头衔继承
+##### ================================================================================================================================================
+### 011.事件：【领主】收到恢复头衔继承的请求，做出抉择 ### ————————————————————————————————————————————————————————————————————————————————————————————————————————————————
+EVENT_Deny_title_succession.011 = {
+	type = character_event
+
+	title = EVENT_Petition_restore_succession.TITLE
+	desc = {
+		desc = EVENT_Petition_restore_succession.DESC
+		first_valid = {
+			triggered_desc = { #忠顺的文本描述
+				trigger = {
+					scope:target_subject = { var:petition_restore_succession_type = flag:petition_restore_succession_submission }
+				}
+				desc = EVENT_Petition_restore_succession.DESC_Submission
+			}
+			triggered_desc = { #牵制的文本描述
+				trigger = {
+					scope:target_subject = { var:petition_restore_succession_type = flag:petition_restore_succession_hook }
+				}
+				desc = EVENT_Petition_restore_succession.DESC_Hook
+			}
+			triggered_desc = { #礼物的文本描述
+				trigger = {
+					scope:target_subject = { var:petition_restore_succession_type = flag:petition_restore_succession_gift }
+				}
+				desc = EVENT_Petition_restore_succession.DESC_Gift
+			}
+		}
+	}
+	theme = vassal
+	left_portrait = {
+		character = scope:target_subject
+		animation = beg
+	}
+	right_portrait = {
+		character = THIS
+		animation = thinking
+	}
+
+	option = { #同意
+		name = EVENT_Petition_restore_succession.OPTION_A
+
+		scope:target_subject = {
+			#结算效果
+			if = { #忠顺效果
+				limit = { var:petition_restore_succession_type = flag:petition_restore_succession_submission }
+				#夸夸而谈，啥也没有。
+			}
+			else_if = { #牵制效果
+				limit = { var:petition_restore_succession_type = flag:petition_restore_succession_hook }
+				scope:target_liege = {
+					add_hook = {
+						type = indebted_hook
+						target = scope:target_subject
+					}
+				}
+			}
+			else_if = { #礼物效果
+				limit = { var:petition_restore_succession_type = flag:petition_restore_succession_gift }
+
+				pay_short_term_gold = {
+					target = scope:target_liege
+					gold = var:petition_restore_succession_gift_value
+				}
+			}
+			else = {}
+			
+			custom_tooltip = {
+				text = TT_Restore_all_title_succession
+				every_held_title = { #给封臣：移除被否认头衔继承变量
+					limit = {
+						has_variable = is_denied_title_succession
+					}
+					remove_variable = is_denied_title_succession 
+					set_variable = { #给封臣：标记为被多次否认
+						name = BOOL_Title_restored_succession_once 
+						value = yes
+					}
+				}
+			}
+			
+			add_opinion = { #给封臣：添加“头衔继承被恢复”好感修正
+				modifier = OPINION_Restored_title_succession
+				target = scope:target_liege
+			}
+			if = { #给封臣：如果有“头衔继承被否决”好感修正就移除
+				limit = {
+					has_opinion_modifier = {
+						modifier = OPINION_Denied_title_succession
+						target = scope:target_liege
+					}
+				}
+				remove_opinion = {
+					modifier = OPINION_Denied_title_succession
+					target = scope:target_liege
+				}
+			}
+			else_if = { #给封臣：如果有“同一头衔继承被多次否决”好感修正就移除
+				limit = {
+					has_opinion_modifier = {
+						modifier = OPINION_Denied_title_succession_again
+						target = scope:target_liege
+					}
+				}
+				remove_opinion = {
+					modifier = OPINION_Denied_title_succession_again
+					target = scope:target_liege
+				}
+			}
+			else = {}
+
+			trigger_event = { #给封臣：触发通知事件
+				id = EVENT_Deny_title_succession.012
+				days = 3
+				delayed = yes
+			}
+		}
+
+		ai_chance = {
+			base = 50
+		}
+	}
+
+	option = { #拒绝
+		name = EVENT_Petition_restore_succession.OPTION_B
+
+		scope:target_subject = {
+			trigger_event = { #给封臣：触发通知事件
+				id = EVENT_Deny_title_succession.013
+				days = 3
+				delayed = yes
+			}
+		}
+
+		ai_chance = {
+			base = 5
+		}
+	}
+}
+
+### 012.事件：通知【封臣】领主同意 ### ————————————————————————————————————————————————————————————————————————————————————————————————————————————————
+EVENT_Deny_title_succession.012 = {
+	type = letter_event
+	opening = {
+		desc = EVENT_Petition_restore_succession.Vassal_Accepts.OPENING
+	}
+	desc = EVENT_Petition_restore_succession.Vassal_Accepts.DESC
+	sender = scope:target_liege
+
+	option = {
+		name = EVENT_Petition_restore_succession.Vassal_Accepts.OPTION_A
+
+		show_as_tooltip = {
+			scope:target_subject = {
+				#结算效果
+				if = { #忠顺效果
+					limit = { var:petition_restore_succession_type = flag:petition_restore_succession_submission }
+					#夸夸而谈，啥也没有。
+				}
+				else_if = { #牵制效果
+					limit = { var:petition_restore_succession_type = flag:petition_restore_succession_hook }
+					scope:target_liege = {
+						add_hook = {
+							type = indebted_hook
+							target = scope:target_subject
+						}
+					}
+				}
+				else_if = { #礼物效果
+					limit = { var:petition_restore_succession_type = flag:petition_restore_succession_gift }
+
+					pay_short_term_gold = {
+						target = scope:target_liege
+						gold = var:petition_restore_succession_gift_value
+					}
+				}
+				else = {}
+				
+				custom_tooltip = {
+					text = TT_Restore_all_title_succession
+					every_held_title = { #给封臣：移除被否认头衔继承变量
+						limit = {
+							has_variable = is_denied_title_succession
+						}
+						remove_variable = is_denied_title_succession 
+						set_variable = { #给封臣：标记为被多次否认
+							name = BOOL_Title_restored_succession_once 
+							value = yes
+						}
+					}
+				}
+				
+				if = { #给封臣：如果有“头衔继承被否决”好感修正就移除
+					limit = {
+						has_opinion_modifier = {
+							modifier = OPINION_Denied_title_succession
+							target = scope:target_liege
+						}
+					}
+					remove_opinion = {
+						modifier = OPINION_Denied_title_succession
+						target = scope:target_liege
+					}
+				}
+				else_if = { #给封臣：如果有“同一头衔继承被多次否决”好感修正就移除
+					limit = {
+						has_opinion_modifier = {
+							modifier = OPINION_Denied_title_succession_again
+							target = scope:target_liege
+						}
+					}
+					remove_opinion = {
+						modifier = OPINION_Denied_title_succession_again
+						target = scope:target_liege
+					}
+				}
+				else = {}
+			}
+		}
+	}	
+}
+
+### 013.事件：通知【封臣】领主拒绝 ### ————————————————————————————————————————————————————————————————————————————————————————————————————————————————
+EVENT_Deny_title_succession.013 = {
+	type = letter_event
+	opening = {
+		desc = EVENT_Petition_restore_succession.Vassal_Refuses.OPENING
+	}
+	desc = EVENT_Petition_restore_succession.Vassal_Refuses.DESC
+	sender = scope:target_liege
+
+	option = {
+		name = EVENT_Petition_restore_succession.Vassal_Refuses.OPTION_A
+	}		
+}

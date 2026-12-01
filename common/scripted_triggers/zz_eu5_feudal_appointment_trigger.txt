@@ -1,0 +1,112 @@
+﻿TRIGGER_Valid_for_feudal_appointment = {
+	$TITLE$ = { save_temporary_scope_as = title_temp }			# 【目标头衔】
+	$CANDIDATE$ = { save_temporary_scope_as = candidate_temp }	# 【受影响者】
+	$TOP_LIEGE$ = { save_temporary_scope_as = top_liege_temp }	# 【最高领主】
+
+	custom_tooltip = {
+		text = not_top_liege_capital_county_tt
+		# 1.【目标头衔】不能是【最高领主】的首都伯爵领
+		trigger_if = { # Candidates outside a landed realm have no capital county to clash with
+			limit = { exists = scope:candidate_temp.top_liege.capital_county }
+			NOT = { scope:title_temp ?= scope:candidate_temp.top_liege.capital_county }
+		}
+	}
+	scope:candidate_temp = {
+		# 2.礼节性君主和礼节性君主头衔不能被任命
+		trigger_if = {
+			limit = {
+				scope:top_liege_temp = { tgp_realm_has_ceremonial_liege_trigger = yes }
+				tgp_is_in_ceremonial_house_trigger = yes
+			}
+			trigger_if = {
+				limit = {
+					scope:title_temp ?= { has_variable = administrative_ui_special_title }
+				}
+				custom_tooltip = {
+					text = ceremonial_liege_only_heir_can_be_ruler_trigger
+					tgp_is_ceremonial_liege_or_direct_heir_trigger = yes
+				}
+			}
+			trigger_else = {
+				custom_tooltip = {
+					text = ceremonial_liege_cannot_be_governor_trigger
+					tgp_is_ceremonial_liege_trigger = no
+				}
+			}
+		}
+		# 3.如果：存在可选的【目标头衔】
+		trigger_if = {
+			limit = { exists = scope:title_temp }
+			# 3-1.【目标头衔】必须是任意任命继承制
+			custom_tooltip = {
+				text = has_appointment_succession_tt
+				$TITLE$ = {
+					OR = {
+						has_title_law_flag = appointment_type_succession
+						holder ?= { has_realm_law_flag = appointment_type_succession }
+					}
+				}
+			}
+			# 3-2.如果：【受影响者】已经有任何头衔
+			trigger_if = {
+				limit = {
+					any_held_title = { count >= 1 }
+				}
+				# 3-2-1a.再如果：是封建制类型
+				trigger_if = {
+					limit = {
+						OR = {
+							government_has_flag = government_is_feudal
+							government_has_flag = FLAG_Government_is_Feudal
+							government_has_flag = FLAG_Government_is_Feudal_admin
+						}
+					}
+					# 那么：【受影响者】不能争夺其更低等级的头衔
+					custom_tooltip = {
+						text = cannot_compete_for_lower_rank_titles_tt
+						NOT = {
+							any_held_title = {
+								tier > scope:title_temp.tier
+								is_landless_type_title = no
+								is_noble_family_title = no
+							}
+						}
+					}
+				}
+				# 3-2-1c.是其他情况（其他政体）：
+				trigger_else = {
+					# 那么：【受影响者】不能争夺其同等级的头衔
+					custom_tooltip = {
+						text = only_one_province_of_highest_rank_tt
+						NOT = {
+							any_held_title = {
+								tier = scope:title_temp.tier
+								is_landless_type_title = no
+								is_noble_family_title = no
+							}
+						}
+					}
+				}
+				# 3-2-2.【受影响者】不能已经是【目标头衔】的拥有者
+				custom_tooltip = {
+					text = promote_candidate_interaction_existing_holder_tt
+					this != scope:title_temp.holder
+				}
+			}
+		}
+		# 4.检查【受影响者】是否可以被【最高领主】授予头衔
+		custom_tooltip = {
+			text = can_be_appointed_interaction_tt
+			OR = {
+				can_be_granted_titles_by = { RULER = scope:top_liege_temp }
+				can_be_granted_theocratic_titles_by = { RULER = scope:top_liege_temp }
+				AND = {
+					is_diarch_of_target = scope:top_liege_temp
+					scope:top_liege_temp = { has_diarchy_active_parameter = diarchy_is_co_rulership }
+				}
+			}
+		}
+		# 5.【受影响者】不能是教士
+		is_clergy = no
+	}
+}
