@@ -1542,3 +1542,175 @@ eu5_sacred_city_caral_01 = {
 
 	flag = travel_point_of_interest_wonder
 }
+
+##########
+# Sa Llotja de Palma
+##########
+eu5_sa_llotja_de_palma_01 = {
+	construction_time = very_slow_construction_time
+
+	type_icon = "special_buildings/doges_palace.dds"
+	asset = {
+		type = pdxmesh
+		name = "gdp_building_special_venezia_01_mesh"
+	}
+
+	can_construct_potential = {
+		building_requirement_tribal = no
+	}
+
+	can_construct = {
+		building_commerce_late_medieval_trigger = yes
+		building_masonry_late_medieval_trigger = yes
+	}
+
+	cost_gold = 1500
+
+	character_modifier = {
+		stewardship = 1
+		trade_competitiveness_add = 5
+		trade_capacity_mult = 0.05
+		monthly_prestige_gain_mult = 0.05
+	}
+
+	county_modifier = {
+		commerce_tax_mult = 0.15
+		maritime_tax_mult = 0.1
+		prosperity_growth_factor = 0.1
+	}
+
+	province_modifier = {
+		monthly_commerce_tax = 1.5
+		province_size_baseline_add = special_building_province_size_baseline
+	}
+
+	market_modifier = {
+		trade_good_stone_sell_price_mult = special_building_need_sell_price
+		trade_good_textiles_sell_price_mult = special_building_need_sell_price
+	}
+
+	ai_value = {
+		base = 10
+		modifier = { # Fill all building slots before going for special buildings
+			factor = 0
+			free_building_slots > 0
+		}
+		ai_special_district_modifier = { LEVEL = 1 }
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_stone
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = 10
+			}
+		}
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_textiles
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			province_modifier = {
+				monthly_commerce_tax = special_building_need_tax
+			}
+		}
+	}
+
+	flag = travel_point_of_interest_economic
+}
+
+##########
+# Ksar of Aït Benhaddou
+##########
+eu5_ksar_ait_benhaddou_01 = {
+	construction_time = very_slow_construction_time
+
+	type_icon = "special_buildings/kyz_kala.dds"
+	asset = {
+		type = pdxmesh
+		name = "building_special_kyz_kala_01_mesh"
+		requires_dlc_flag = medieval_monuments
+	}
+	asset = {
+		type = pdxmesh
+		name = "fp3_building_special_ark_of_bukhara_mesh"
+	}
+
+	can_construct_potential = {
+		building_requirement_tribal = no
+	}
+
+	can_construct = {
+		building_fortification_late_medieval_trigger = yes
+		building_masonry_late_medieval_trigger = yes
+	}
+
+	cost_gold = 1200
+
+	character_modifier = {
+		monthly_prestige_gain_mult = 0.05
+	}
+
+	county_modifier = {
+		defender_holding_advantage = 6
+		hostile_raid_time = 0.5
+		commerce_tax_mult = 0.1
+		control_baseline_add = 5
+	}
+
+	province_modifier = {
+		fort_level = good_building_fort_level_tier_1
+		garrison_size = 0.4
+		monthly_commerce_tax = 1
+		travel_danger = -15
+		province_size_baseline_add = special_building_province_size_baseline
+	}
+
+	market_modifier = {
+		trade_good_stone_sell_price_mult = special_building_need_sell_price
+		trade_good_salt_sell_price_mult = special_building_need_sell_price
+	}
+
+	ai_value = {
+		base = 10
+		ai_control_baseline_building_modifier = { VALUE = 5 }
+		modifier = { # Fill all building slots before going for special buildings
+			factor = 0
+			free_building_slots > 0
+		}
+		ai_control_need_modifier = yes
+		ai_special_district_modifier = { LEVEL = 1 }
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_stone
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			county_modifier = {
+				control_growth_factor = special_building_need_control
+			}
+		}
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_salt
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			county_modifier = {
+				prosperity_growth_factor = special_building_need_prosperity_medium
+			}
+		}
+	}
+
+	flag = travel_point_of_interest_martial
+}
