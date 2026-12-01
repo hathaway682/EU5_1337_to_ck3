@@ -1,4 +1,4 @@
-##########
+﻿##########
 # Porto Pisano
 ##########
 eu5_porto_pisano_01 = {
@@ -2642,4 +2642,1071 @@ eu5_tomb_of_pakal_01 = {
 		trade_good_honey_sell_price_mult = holy_site_mandatory_pilgrimage_sell_price_mult
 		trade_good_ceramics_sell_price_mult = holy_site_mandatory_pilgrimage_sell_price_mult
 	}
+}
+
+##########
+# Walls of Ston
+##########
+eu5_walls_of_ston_01 = {
+	construction_time = very_slow_construction_time
+
+	type_icon = "special_buildings/visby_ringmur.dds"
+	asset = {
+		type = pdxmesh
+		name = "building_special_york_walls_01_mesh"
+		requires_dlc_flag = medieval_monuments
+	}
+	asset = {
+		type = pdxmesh
+		name = "fp2_building_special_toledo_city_walls_01_a_mesh"
+	}
+
+	can_construct_potential = {
+		building_requirement_tribal = no
+	}
+
+	can_construct = {
+		building_monument_tribal_trigger = yes
+	}
+
+	cost_gold = 1200
+
+	character_modifier = {
+		monthly_prestige_gain_mult = 0.05
+	}
+
+	county_modifier = {
+		defender_holding_advantage = 8
+		hostile_raid_time = 0.5
+		control_baseline_add = 5
+		trade_good_salt_production_mult = 0.15
+	}
+
+	province_modifier = {
+		fort_level = good_building_fort_level_tier_1
+		garrison_size = 0.4
+		monthly_commerce_tax = 1
+		province_size_baseline_add = special_building_province_size_baseline
+	}
+
+	market_modifier = {
+		trade_good_stone_sell_price_mult = special_building_need_sell_price
+		trade_good_salt_sell_price_mult = special_building_need_sell_price
+	}
+
+	ai_value = {
+		base = 10
+		culture_likely_to_fortify_modifier = yes
+		modifier = { # Fill all building slots before going for special buildings
+			factor = 0
+			free_building_slots > 0
+		}
+		ai_special_district_modifier = { LEVEL = 1 }
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_stone
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			county_modifier = {
+				control_growth_factor = special_building_need_control
+			}
+		}
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_salt
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			province_modifier = {
+				monthly_commerce_tax = special_building_need_tax
+			}
+		}
+	}
+
+	flag = travel_point_of_interest_martial
+}
+
+##########
+# Hexamilion Wall
+##########
+eu5_hexamilion_wall_01 = {
+	construction_time = very_slow_construction_time
+
+	type_icon = "special_buildings/theodosian_walls.dds"
+	asset = {
+		type = pdxmesh
+		name = "fp2_building_special_roman_wall_of_lugo_01_a_mesh"
+	}
+
+	can_construct_potential = {
+		building_requirement_tribal = no
+	}
+
+	can_construct = {
+		building_monument_tribal_trigger = yes
+	}
+
+	cost_gold = 1500
+
+	character_modifier = {
+		martial = 1
+		monthly_prestige_gain_mult = 0.1
+	}
+
+	county_modifier = {
+		defender_holding_advantage = 10
+		hostile_raid_time = 0.5
+		control_baseline_add = 5
+	}
+
+	province_modifier = {
+		fort_level = good_building_fort_level_tier_2
+		garrison_size = 0.5
+		levy_size = 0.25
+		travel_danger = -15
+		province_size_baseline_add = special_building_province_size_baseline
+	}
+
+	market_modifier = {
+		trade_good_stone_sell_price_mult = special_building_need_sell_price
+	}
+
+	ai_value = {
+		base = 10
+		culture_likely_to_fortify_modifier = yes
+		modifier = { # Fill all building slots before going for special buildings
+			factor = 0
+			free_building_slots > 0
+		}
+		ai_special_district_modifier = { LEVEL = 1 }
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_stone
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			county_modifier = {
+				control_growth_factor = special_building_need_control
+			}
+		}
+	}
+
+	flag = travel_point_of_interest_martial
+}
+
+##########
+# Munich Residenz (Tier 1 - Neuveste)
+##########
+eu5_munich_residenz_01 = {
+	construction_time = slow_construction_time
+
+	type_icon = "special_buildings/palace_of_achen.dds"
+	asset = {
+		type = pdxmesh
+		name = "building_special_palace_of_aachen_mesh"
+	}
+
+	can_construct_potential = {
+		building_requirement_tribal = no
+	}
+
+	can_construct = {
+		building_monument_tribal_trigger = yes
+	}
+
+	cost_gold = 1000
+
+	character_modifier = {
+		diplomacy = 1
+		monthly_prestige_gain_mult = 0.05
+		court_grandeur_baseline_add = 3
+	}
+
+	county_modifier = {
+		civic_tax_mult = 0.05
+		control_baseline_add = 3
+		prosperity_growth = 0.05
+	}
+
+	province_modifier = {
+		fort_level = 1
+		monthly_civic_tax = 0.5
+		province_size_baseline_add = special_building_province_size_baseline
+	}
+
+	next_building = eu5_munich_residenz_02
+
+	market_modifier = {
+		trade_good_stone_sell_price_mult = special_building_need_sell_price
+	}
+
+	ai_value = {
+		base = 10
+		modifier = { # Fill all building slots before going for special buildings
+			factor = 0
+			free_building_slots > 0
+		}
+		ai_special_district_modifier = { LEVEL = 1 }
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_stone
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			county_modifier = {
+				prosperity_growth_factor = special_building_need_prosperity_medium
+			}
+		}
+	}
+
+	flag = travel_point_of_interest_wonder
+}
+
+##########
+# Munich Residenz (Tier 2 - Antiquarium Wing, Discovery Era)
+##########
+eu5_munich_residenz_02 = {
+	construction_time = slow_construction_time
+
+	type_icon = "special_buildings/palace_of_achen.dds"
+	asset = {
+		type = pdxmesh
+		name = "pam_building_lateran_palace_mesh"
+	}
+
+	can_construct_potential = {
+		building_requirement_tribal = no
+	}
+
+	can_construct = {
+		culture = {
+			has_innovation = innovation_eu5_government_size_discovery
+		}
+	}
+
+	cost_gold = 1500
+
+	character_modifier = {
+		diplomacy = 1
+		learning = 1
+		monthly_prestige_gain_mult = 0.1
+		court_grandeur_baseline_add = 5
+		cultural_head_fascination_mult = 0.05
+	}
+
+	county_modifier = {
+		civic_tax_mult = 0.1
+		control_baseline_add = 5
+		prosperity_growth = 0.1
+	}
+
+	province_modifier = {
+		fort_level = 1
+		monthly_civic_tax = 1
+		province_size_baseline_add = special_building_province_size_baseline
+	}
+
+	next_building = eu5_munich_residenz_03
+
+	market_modifier = {
+		trade_good_stone_sell_price_mult = special_building_need_sell_price
+		trade_category_books_sell_price_mult = special_building_need_sell_price
+	}
+
+	ai_value = {
+		base = 10
+		modifier = { # Fill all building slots before going for special buildings
+			factor = 0
+			free_building_slots > 0
+		}
+		ai_special_district_modifier = { LEVEL = 2 }
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_stone
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			county_modifier = {
+				prosperity_growth_factor = special_building_need_prosperity_medium
+			}
+		}
+	}
+
+	trade_good_need = {
+		trade_good_category = trade_category_books
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			county_modifier = {
+				control_growth_factor = special_building_need_control
+			}
+		}
+	}
+
+	flag = travel_point_of_interest_wonder
+}
+
+##########
+# Munich Residenz (Tier 3 - Fountain Court, Reformation Era)
+##########
+eu5_munich_residenz_03 = {
+	construction_time = very_slow_construction_time
+
+	type_icon = "special_buildings/palace_of_achen.dds"
+	asset = {
+		type = pdxmesh
+		name = "pam_building_lateran_palace_mesh"
+	}
+
+	can_construct_potential = {
+		building_requirement_tribal = no
+	}
+
+	can_construct = {
+		culture = {
+			has_innovation = innovation_eu5_generic_bureaucracy_4_advance
+		}
+	}
+
+	cost_gold = 2200
+
+	character_modifier = {
+		diplomacy = 2
+		stewardship = 1
+		learning = 1
+		monthly_prestige_gain_mult = 0.15
+		monthly_dynasty_prestige_mult = 0.05
+		court_grandeur_baseline_add = 8
+		cultural_head_fascination_mult = 0.05
+	}
+
+	county_modifier = {
+		civic_tax_mult = 0.15
+		control_baseline_add = 8
+		prosperity_growth = 0.15
+	}
+
+	province_modifier = {
+		fort_level = 2
+		monthly_civic_tax = 1.5
+		province_size_baseline_add = special_building_province_size_baseline
+	}
+
+	next_building = eu5_munich_residenz_04
+
+	market_modifier = {
+		trade_good_stone_sell_price_mult = special_building_need_sell_price
+		trade_category_books_sell_price_mult = special_building_need_sell_price
+	}
+
+	ai_value = {
+		base = 10
+		modifier = { # Fill all building slots before going for special buildings
+			factor = 0
+			free_building_slots > 0
+		}
+		ai_special_district_modifier = { LEVEL = 3 }
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_stone
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			county_modifier = {
+				prosperity_growth_factor = special_building_need_prosperity_high
+			}
+		}
+	}
+
+	trade_good_need = {
+		trade_good_category = trade_category_books
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			county_modifier = {
+				control_growth_factor = special_building_need_control
+			}
+		}
+	}
+
+	flag = travel_point_of_interest_wonder
+}
+
+##########
+# Munich Residenz (Tier 4 - Imperial Hall & Baroque Palace, Absolutism Era)
+##########
+eu5_munich_residenz_04 = {
+	construction_time = very_slow_construction_time
+
+	type_icon = "special_buildings/palace_of_achen.dds"
+	asset = {
+		type = pdxmesh
+		name = "gdp_building_special_paris_01_mesh"
+	}
+
+	can_construct_potential = {
+		building_requirement_tribal = no
+	}
+
+	can_construct = {
+		culture = {
+			has_innovation = innovation_eu5_town_rights_abs_advance
+		}
+	}
+
+	cost_gold = 3000
+
+	character_modifier = {
+		diplomacy = 2
+		stewardship = 2
+		learning = 1
+		direct_vassal_opinion = 5
+		monthly_prestige_gain_mult = 0.2
+		monthly_dynasty_prestige_mult = 0.1
+		court_grandeur_baseline_add = 10
+		cultural_head_fascination_mult = 0.1
+	}
+
+	county_modifier = {
+		civic_tax_mult = 0.2
+		control_baseline_add = 10
+		prosperity_growth = 0.2
+	}
+
+	province_modifier = {
+		fort_level = 2
+		monthly_civic_tax = 2
+		province_size_baseline_add = special_building_province_size_baseline
+	}
+
+	market_modifier = {
+		trade_good_stone_sell_price_mult = special_building_need_sell_price
+		trade_category_books_sell_price_mult = special_building_need_sell_price
+	}
+
+	ai_value = {
+		base = 10
+		modifier = { # Fill all building slots before going for special buildings
+			factor = 0
+			free_building_slots > 0
+		}
+		ai_special_district_modifier = { LEVEL = 4 }
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_stone
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			county_modifier = {
+				prosperity_growth_factor = special_building_need_prosperity_high
+			}
+		}
+	}
+
+	trade_good_need = {
+		trade_good_category = trade_category_books
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			county_modifier = {
+				control_growth_factor = special_building_need_control
+			}
+		}
+	}
+
+	flag = travel_point_of_interest_wonder
+}
+
+##########
+# Moscow Kremlin
+##########
+eu5_moscow_kremlin_01 = {
+	construction_time = very_slow_construction_time
+
+	type_icon = "special_buildings/golden_gate_of_kiev.dds"
+	asset = {
+		type = pdxmesh
+		name = "fp2_building_special_alcazar_de_segovia_01_a_mesh"
+	}
+
+	can_construct_potential = {
+		building_requirement_tribal = no
+	}
+
+	can_construct = {
+		building_monument_tribal_trigger = yes
+	}
+
+	cost_gold = 1800
+
+	character_modifier = {
+		stewardship = 1
+		dread_baseline_add = 10
+		monthly_prestige_gain_mult = 0.15
+		court_grandeur_baseline_add = 5
+	}
+
+	county_modifier = {
+		defender_holding_advantage = 8
+		hostile_raid_time = 0.5
+		control_baseline_add = 10
+		civic_tax_mult = 0.1
+	}
+
+	province_modifier = {
+		fort_level = good_building_fort_level_tier_2
+		garrison_size = 0.5
+		monthly_civic_tax = 1
+		province_size_baseline_add = special_building_province_size_baseline
+	}
+
+	market_modifier = {
+		trade_good_stone_sell_price_mult = special_building_need_sell_price
+		trade_good_wood_sell_price_mult = special_building_need_sell_price
+	}
+
+	ai_value = {
+		base = 10
+		culture_likely_to_fortify_modifier = yes
+		ai_control_baseline_building_modifier = { VALUE = 5 }
+		modifier = { # Fill all building slots before going for special buildings
+			factor = 0
+			free_building_slots > 0
+		}
+		ai_special_district_modifier = { LEVEL = 1 }
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_stone
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			county_modifier = {
+				control_growth_factor = special_building_need_control
+			}
+		}
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			county_modifier = {
+				prosperity_growth_factor = special_building_need_prosperity_medium
+			}
+		}
+	}
+
+	flag = travel_point_of_interest_martial
+	flag = travel_point_of_interest_wonder
+}
+
+##########
+# Kronborg Castle
+##########
+eu5_kronborg_castle_01 = {
+	construction_time = very_slow_construction_time
+
+	type_icon = "special_buildings/alcazar_segovia.dds"
+	asset = {
+		type = pdxmesh
+		name = "building_special_tower_of_london_mesh"
+	}
+
+	can_construct_potential = {
+		building_requirement_tribal = no
+	}
+
+	can_construct = {
+		building_monument_tribal_trigger = yes
+	}
+
+	cost_gold = 1500
+
+	character_modifier = {
+		martial = 1
+		trade_competitiveness_add = 5
+		monthly_prestige_gain_mult = 0.1
+	}
+
+	county_modifier = {
+		maritime_tax_mult = 0.15
+		defender_holding_advantage = 8
+		hostile_raid_time = 0.5
+	}
+
+	province_modifier = {
+		fort_level = good_building_fort_level_tier_1
+		garrison_size = 0.4
+		monthly_commerce_tax = 1.5
+		province_size_baseline_add = special_building_province_size_baseline
+	}
+
+	market_modifier = {
+		trade_good_stone_sell_price_mult = special_building_need_sell_price
+		trade_good_iron_sell_price_mult = special_building_need_sell_price
+	}
+
+	ai_value = {
+		base = 10
+		culture_likely_to_fortify_modifier = yes
+		modifier = { # Fill all building slots before going for special buildings
+			factor = 0
+			free_building_slots > 0
+		}
+		ai_special_district_modifier = { LEVEL = 1 }
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_stone
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			county_modifier = {
+				control_growth_factor = special_building_need_control
+			}
+		}
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_iron
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			province_modifier = {
+				monthly_commerce_tax = special_building_need_tax
+			}
+		}
+	}
+
+	flag = travel_point_of_interest_martial
+}
+
+##########
+# Bock Casemates (Walls of Luxembourg)
+##########
+eu5_bock_casemates_01 = {
+	construction_time = very_slow_construction_time
+
+	type_icon = "special_buildings/kassiopi_castle.dds"
+	asset = {
+		type = pdxmesh
+		name = "building_special_trosky_castle_01_mesh"
+	}
+
+	can_construct_potential = {
+		building_requirement_tribal = no
+	}
+
+	can_construct = {
+		building_monument_tribal_trigger = yes
+	}
+
+	cost_gold = 1500
+
+	character_modifier = {
+		martial = 1
+		monthly_prestige_gain_mult = 0.05
+	}
+
+	county_modifier = {
+		defender_holding_advantage = 10
+		supply_limit_mult = 0.25
+		control_baseline_add = 5
+	}
+
+	province_modifier = {
+		fort_level = good_building_fort_level_tier_2
+		garrison_size = 0.5
+		levy_size = 0.2
+		province_size_baseline_add = special_building_province_size_baseline
+	}
+
+	market_modifier = {
+		trade_good_stone_sell_price_mult = special_building_need_sell_price
+	}
+
+	ai_value = {
+		base = 10
+		culture_likely_to_fortify_modifier = yes
+		modifier = { # Fill all building slots before going for special buildings
+			factor = 0
+			free_building_slots > 0
+		}
+		ai_special_district_modifier = { LEVEL = 1 }
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_stone
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			county_modifier = {
+				control_growth_factor = special_building_need_control
+			}
+		}
+	}
+
+	flag = travel_point_of_interest_martial
+}
+
+##########
+# Consulate of Bilbao (Age of Discovery)
+##########
+eu5_consulate_of_bilbao_01 = {
+	construction_time = very_slow_construction_time
+
+	type_icon = "special_buildings/doges_palace.dds"
+	asset = {
+		type = pdxmesh
+		name = "pam_building_palais_de_papes_mesh"
+	}
+
+	can_construct_potential = {
+		building_requirement_tribal = no
+	}
+
+	can_construct = {
+		culture = {
+			has_innovation = innovation_eu5_town_rights_enable
+			has_innovation = innovation_eu5_trade_range_advance_age_3
+		}
+	}
+
+	cost_gold = 1600
+
+	character_modifier = {
+		stewardship = 2
+		trade_competitiveness_add = 8
+		trade_capacity_mult = 0.1
+		trade_route_length_mult = 0.15
+	}
+
+	county_modifier = {
+		maritime_tax_mult = 0.15
+		commerce_tax_mult = 0.1
+		prosperity_growth = 0.1
+	}
+
+	province_modifier = {
+		monthly_commerce_tax = 1.5
+		province_size_baseline_add = special_building_province_size_baseline
+	}
+
+	market_modifier = {
+		trade_good_iron_sell_price_mult = special_building_need_sell_price
+		trade_good_wood_sell_price_mult = special_building_need_sell_price
+	}
+
+	ai_value = {
+		base = 10
+		modifier = { # Fill all building slots before going for special buildings
+			factor = 0
+			free_building_slots > 0
+		}
+		ai_special_district_modifier = { LEVEL = 1 }
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_iron
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			province_modifier = {
+				monthly_commerce_tax = special_building_need_tax
+			}
+		}
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			county_modifier = {
+				prosperity_growth_factor = special_building_need_prosperity_high
+			}
+		}
+	}
+
+	flag = travel_point_of_interest_economic
+}
+
+##########
+# Silk Exchange of Valencia (Age of Discovery)
+##########
+eu5_silk_exchange_valencia_01 = {
+	construction_time = very_slow_construction_time
+
+	type_icon = "special_buildings/doges_palace.dds"
+	asset = {
+		type = pdxmesh
+		name = "gdp_building_special_venezia_01_mesh"
+	}
+
+	can_construct_potential = {
+		building_requirement_tribal = no
+	}
+
+	can_construct = {
+		culture = {
+			has_innovation = innovation_eu5_burgher_privileges
+			has_innovation = innovation_eu5_basic_financial_instruments
+		}
+	}
+
+	cost_gold = 1800
+
+	character_modifier = {
+		stewardship = 2
+		trade_competitiveness_add = 8
+		trade_capacity_mult = 0.1
+		monthly_prestige_gain_mult = 0.05
+	}
+
+	county_modifier = {
+		commerce_tax_mult = 0.15
+		trade_good_textiles_production_mult = 0.25
+		prosperity_growth = 0.15
+	}
+
+	province_modifier = {
+		monthly_commerce_tax = 2
+		province_size_baseline_add = special_building_province_size_baseline
+	}
+
+	market_modifier = {
+		trade_good_silk_sell_price_mult = special_building_need_sell_price
+		trade_good_stone_sell_price_mult = special_building_need_sell_price
+	}
+
+	ai_value = {
+		base = 10
+		modifier = { # Fill all building slots before going for special buildings
+			factor = 0
+			free_building_slots > 0
+		}
+		ai_special_district_modifier = { LEVEL = 1 }
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_silk
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			province_modifier = {
+				monthly_commerce_tax = special_building_need_tax
+			}
+		}
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_stone
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			county_modifier = {
+				prosperity_growth_factor = special_building_need_prosperity_high
+			}
+		}
+	}
+
+	flag = travel_point_of_interest_economic
+}
+
+##########
+# Kastellet Fortress (Age of Absolutism)
+##########
+eu5_kastellet_01 = {
+	construction_time = very_slow_construction_time
+
+	type_icon = "special_buildings/hotin_fortress.dds"
+	asset = {
+		type = pdxmesh
+		name = "ep3_patras_castle_01_a_mesh"
+	}
+
+	can_construct_potential = {
+		building_requirement_tribal = no
+	}
+
+	can_construct = {
+		culture = {
+			has_innovation = innovation_eu5_fort_limit_5_advance
+		}
+	}
+
+	cost_gold = 2200
+
+	character_modifier = {
+		martial = 2
+		gunpowder_toughness_mult = 0.1
+		monthly_prestige_gain_mult = 0.1
+	}
+
+	county_modifier = {
+		defender_holding_advantage = 12
+		hostile_raid_time = 0.5
+		control_baseline_add = 10
+	}
+
+	province_modifier = {
+		fort_level = good_building_fort_level_tier_3
+		garrison_size = 0.6
+		levy_size = 0.25
+		province_size_baseline_add = special_building_province_size_baseline
+	}
+
+	market_modifier = {
+		trade_good_stone_sell_price_mult = special_building_need_sell_price
+		trade_good_iron_sell_price_mult = special_building_need_sell_price
+	}
+
+	ai_value = {
+		base = 10
+		culture_likely_to_fortify_modifier = yes
+		modifier = { # Fill all building slots before going for special buildings
+			factor = 0
+			free_building_slots > 0
+		}
+		ai_special_district_modifier = { LEVEL = 1 }
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_stone
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			county_modifier = {
+				control_growth_factor = special_building_need_control
+			}
+		}
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_iron
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			county_modifier = {
+				prosperity_growth_factor = special_building_need_prosperity_medium
+			}
+		}
+	}
+
+	flag = travel_point_of_interest_martial
+}
+
+##########
+# St. Petersburg Academy of Sciences (Age of Absolutism)
+##########
+eu5_st_petersburg_academy_01 = {
+	construction_time = very_slow_construction_time
+
+	type_icon = "special_buildings/university.dds"
+	asset = {
+		type = pdxmesh
+		name = "gdp_building_special_paris_01_mesh"
+	}
+
+	can_construct_potential = {
+		building_requirement_tribal = no
+	}
+
+	can_construct = {
+		culture = {
+			has_innovation = innovation_eu5_scientific_revolution_advance
+		}
+	}
+
+	cost_gold = 2500
+
+	character_modifier = {
+		learning = 3
+		stewardship = 1
+		cultural_head_fascination_mult = 0.2
+		monthly_learning_lifestyle_xp_gain_mult = 0.2
+		monthly_lifestyle_xp_gain_mult = 0.1
+		monthly_prestige_gain_mult = 0.1
+	}
+
+	county_modifier = {
+		civic_tax_mult = 0.1
+		prosperity_growth = 0.15
+	}
+
+	province_modifier = {
+		monthly_civic_tax = 1.5
+		province_size_baseline_add = special_building_province_size_baseline
+	}
+
+	market_modifier = {
+		trade_category_books_sell_price_mult = special_building_need_sell_price
+		trade_good_stone_sell_price_mult = special_building_need_sell_price
+	}
+
+	ai_value = {
+		base = 10
+		modifier = { # Fill all building slots before going for special buildings
+			factor = 0
+			free_building_slots > 0
+		}
+		ai_special_district_modifier = { LEVEL = 1 }
+	}
+
+	trade_good_need = {
+		trade_good_category = trade_category_books
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			county_modifier = {
+				prosperity_growth_factor = special_building_need_prosperity_high
+			}
+		}
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_stone
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			province_modifier = {
+				monthly_civic_tax = special_building_need_tax
+			}
+		}
+	}
+
+	flag = travel_point_of_interest_learning
 }
