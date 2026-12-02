@@ -1255,6 +1255,19 @@ form_switzerland_scripted_effect = {
 	}
 }
 
+form_netherlands_add_admiralty_effect = {
+	title:$BARONY$.title_province = {
+		if = {
+			limit = { has_holding = no }
+			set_holding_type = city_holding
+		}
+		if = {
+			limit = { has_special_district_slot = no }
+			add_special_district_slot = $DISTRICT$
+		}
+	}
+}
+
 form_netherlands_scripted_effect = {
 	save_scope_as = scoped_ruler
 	confederation = {
@@ -1327,36 +1340,11 @@ form_netherlands_scripted_effect = {
 	}
 	hidden_effect = { set_primary_title_to = title:k_frisia }
 	add_prestige = major_prestige_gain
-	title:b_amsterdam.title_province = {
-		if = {
-			limit = { has_special_district_slot = no }
-			add_special_district_slot = eu5_amsterdam_admiralty_01_district
-		}
-	}
-	title:b_rotterdam.title_province = {
-		if = {
-			limit = { has_special_district_slot = no }
-			add_special_district_slot = eu5_rotterdam_admiralty_01_district
-		}
-	}
-	title:b_middelburg.title_province = {
-		if = {
-			limit = { has_special_district_slot = no }
-			add_special_district_slot = eu5_zeeland_admiralty_01_district
-		}
-	}
-	title:b_hoorn.title_province = {
-		if = {
-			limit = { has_special_district_slot = no }
-			add_special_district_slot = eu5_west_friesland_admiralty_01_district
-		}
-	}
-	title:b_harlingen.title_province = {
-		if = {
-			limit = { has_special_district_slot = no }
-			add_special_district_slot = eu5_friesland_admiralty_01_district
-		}
-	}
+	form_netherlands_add_admiralty_effect = { BARONY = b_amsterdam DISTRICT = eu5_amsterdam_admiralty_01_district }
+	form_netherlands_add_admiralty_effect = { BARONY = b_rotterdam DISTRICT = eu5_rotterdam_admiralty_01_district }
+	form_netherlands_add_admiralty_effect = { BARONY = b_middelburg DISTRICT = eu5_zeeland_admiralty_01_district }
+	form_netherlands_add_admiralty_effect = { BARONY = b_hoorn DISTRICT = eu5_west_friesland_admiralty_01_district }
+	form_netherlands_add_admiralty_effect = { BARONY = b_harlingen DISTRICT = eu5_friesland_admiralty_01_district }
 }
 
 form_austria_scripted_effect = {

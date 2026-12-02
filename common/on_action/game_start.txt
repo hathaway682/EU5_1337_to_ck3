@@ -792,7 +792,13 @@ on_game_start = {
 
 
 		title:b_tebourba.title_province = { add_special_district_slot = generic_university_district } # Technically should be Tunis, but that's occupied by a cathedral
-		title:b_nimvar.title_province = { add_special_district_slot = generic_university_district } # Technically should be Isfahan, but that's occupied by the Friday Mosque
+		title:b_nimvar.title_province = {
+			if = {
+				limit = { has_holding = no }
+				set_holding_type = city_holding
+			}
+			add_special_district_slot = generic_university_district
+		} # Technically should be Isfahan, but that's occupied by the Friday Mosque
 		title:b_baqubah.title_province = { add_special_district_slot = generic_university_district } # Technically should be Baghdad, but that's occupied by the House of Wisdom
 		title:b_speyer.title_province = { add_special_district_slot = generic_university_district } # 1350ish, should be in Heidelberg but that's a church
 		title:b_krakow.title_province = { add_special_district_slot = generic_university_district } # 1364
@@ -805,12 +811,24 @@ on_game_start = {
 			limit = {
 				has_cp3_dlc_trigger = yes
 			}
-			title:b_sitges.title_province = { add_special_district_slot = generic_university_district } # Should be Barcelona but that location has another building now
+			title:b_sitges.title_province = {
+				if = {
+					limit = { has_holding = no }
+					set_holding_type = city_holding
+				}
+				add_special_district_slot = generic_university_district
+			} # Should be Barcelona but that location has another building now
 		}
 		else = {
 			title:b_barcelona.title_province = { add_special_district_slot = generic_university_district } # 1450ish, but still fun to build
 		}
-		title:b_dumbarton.title_province = { add_special_district_slot = generic_university_district } # 1450ish, but still fun to build
+		title:b_dumbarton.title_province = {
+			if = {
+				limit = { has_holding = no }
+				set_holding_type = city_holding
+			}
+			add_special_district_slot = generic_university_district
+		} # 1450ish, but still fun to build
 		title:b_bidar.title_province = { add_special_district_slot = generic_university_district } # 1450ish, but still fun to build
 		if = {
 			limit = {
