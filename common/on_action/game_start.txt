@@ -3003,6 +3003,16 @@ on_game_start = {
 		if = {
 			limit = { has_global_variable = pam_great_schism_decision_taken }
 			faith:christian_faith = { remove_doctrine = special_doctrine_has_clerical_electors }
+			if = {
+				limit = {
+					has_pam_dlc_trigger = yes
+					title:k_papal_state.holder ?= {
+						should_use_theocratic_elective_succession_law_trigger = yes
+						NOT = { has_realm_law = theocratic_elective_succession_law }
+					}
+				}
+				title:k_papal_state.holder = { add_realm_law_skip_effects = theocratic_elective_succession_law }
+			}
 			faith:catholic = { pam_seed_cardinals_effect = yes }
 		}
 		else_if = {
