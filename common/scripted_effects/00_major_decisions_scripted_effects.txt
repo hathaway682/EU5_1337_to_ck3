@@ -1228,88 +1228,112 @@ form_switzerland_scripted_effect = {
 
 form_netherlands_scripted_effect = {
 	save_scope_as = scoped_ruler
+	confederation = {
+		every_confederation_member = {
+			add_to_list = confederation_vassals
+			every_tributary = {
+				limit = {
+					highest_held_title_tier <= tier_duchy
+				}
+				add_to_list = confederation_vassals
+			}
+		}
+	}
 	title:e_hre.holder = { save_scope_as = scoped_emperor }
-	title:d_savoie = { save_scope_as = savoy }
-	title:k_netherlands = { save_scope_as = switzerland }
+	title:d_brabant = { save_scope_as = brabant }
+	title:d_flanders = { save_scope_as = flanders }
+	title:d_wallonia = { save_scope_as = wallonia }
+	title:k_frisia = { save_scope_as = netherlands }
 	#De jure shifts.
-	title:d_central_switzerland = { set_de_jure_liege_title = title:k_netherlands }
-	title:d_eastern_switzerland = { set_de_jure_liege_title = title:k_netherlands }
-	title:d_western_switzerland = { set_de_jure_liege_title = title:k_netherlands }
-	if = {
-		limit = { 
-			AND = {
-				completely_controls = title:d_brabant
-				completely_controls = title:d_flanders
-				completely_controls = title:d_wallonia
-			}
-		}
-		title:d_brabant = { set_de_jure_liege_title = title:k_netherlands }
-		title:d_flanders = { set_de_jure_liege_title = title:k_netherlands }
-		title:d_wallonia = { set_de_jure_liege_title = title:k_netherlands }
-	}
-	else_if = {
-		limit = { 
-			AND = {
-				completely_controls = title:d_brabant
-				completely_controls = title:d_flanders
-			}
-		}
-		title:d_brabant = { set_de_jure_liege_title = title:k_netherlands }
-		title:d_flanders = { set_de_jure_liege_title = title:k_netherlands }
-	}
-	else_if = {
-		limit = { 
-			AND = {
-				completely_controls = title:d_brabant
-				completely_controls = title:d_wallonia
-			}
-		}
-		title:d_brabant = { set_de_jure_liege_title = title:k_netherlands }
-		title:d_wallonia = { set_de_jure_liege_title = title:k_netherlands }
-	}
-	else_if = {
-		limit = { 
-			AND = {
-				completely_controls = title:d_flanders
-			}
-		}
-		title:d_flanders = { set_de_jure_liege_title = title:k_netherlands }
-	}
-	else_if = {
-		limit = { 
-			AND = {
-				completely_controls = title:d_brabant
-			}
-		}
-		title:d_brabant = { set_de_jure_liege_title = title:k_netherlands }
-	}
-	else = { custom_tooltip = form_netherlands_republic_decision_effect_tooltip }
-	title:k_netherlands = { set_de_jure_liege_title = root.top_liege.primary_title }
+	title:d_holland = { set_de_jure_liege_title = title:k_frisia }
+	title:d_friesland = { set_de_jure_liege_title = title:k_frisia }
+	custom_tooltip = form_netherlands_republic_decision_effect_tooltip
 	create_title_and_vassal_change = {
 		type = created
 		save_scope_as = change
 		add_claim_on_loss = no
 	}
-	title:k_netherlands = {
+	title:k_frisia = {
 		change_title_holder = {
 			holder = root
 			change = scope:change
 		}
 	}
+	every_in_list = {
+		list = confederation_vassals
+		limit = {
+			NOR = {
+				this ?= root
+				government_has_flag = cannot_be_vassal_or_liege
+			}
+			any_held_county = {
+				any_county_province = {
+					geographical_region = custom_stretch_netherlands
+				}
+			}
+		}
+		change_liege = {
+			liege = root
+			change = scope:change
+		}
+	}
 	resolve_title_and_vassal_change = scope:change
-	hidden_effect = { set_primary_title_to = title:k_netherlands }
+	if = {
+		limit = { 
+			completely_controls = title:d_brabant
+		}
+		title:d_brabant = { set_de_jure_liege_title = title:k_frisia }
+	}
+	if = {
+		limit = { 
+			completely_controls = title:d_flanders
+		}
+		title:d_flanders = { set_de_jure_liege_title = title:k_frisia }
+	}
+	if = {
+		limit = { 
+			completely_controls = title:d_wallonia
+		}
+		title:d_wallonia = { set_de_jure_liege_title = title:k_frisia }
+	}
+	hidden_effect = { set_primary_title_to = title:k_frisia }
 	add_prestige = major_prestige_gain
+	title:b_amsterdam.title_province = {
+		if = {
+			limit = { has_special_district_slot = no }
+			add_special_district_slot = eu5_amsterdam_admiralty_01_district
+		}
+	}
+	title:b_rotterdam.title_province = {
+		if = {
+			limit = { has_special_district_slot = no }
+			add_special_district_slot = eu5_rotterdam_admiralty_01_district
+		}
+	}
+	title:b_middelburg.title_province = {
+		if = {
+			limit = { has_special_district_slot = no }
+			add_special_district_slot = eu5_zeeland_admiralty_01_district
+		}
+	}
+	title:b_hoorn.title_province = {
+		if = {
+			limit = { has_special_district_slot = no }
+			add_special_district_slot = eu5_west_friesland_admiralty_01_district
+		}
+	}
+	title:b_harlingen.title_province = {
+		if = {
+			limit = { has_special_district_slot = no }
+			add_special_district_slot = eu5_friesland_admiralty_01_district
+		}
+	}
 }
 
 form_austria_scripted_effect = {
 	#Grab scopes for loc and such.
 	save_scope_as = scoped_ruler
 	title:e_hre.holder = { save_scope_as = scoped_emperor }
-	title:d_carinthia = { save_scope_as = carinthia }
-	title:d_krain = {save_scope_as = krain }
-	title:d_istria = { save_scope_as = istria }
-	title:k_austria = { save_scope_as = austria}
-	title:d_croatia.de_jure_liege = { save_scope_as = new_controller}
 	#Hand over k_austria.
 	create_title_and_vassal_change = {
 		type = created
@@ -1321,7 +1345,7 @@ form_austria_scripted_effect = {
 			holder = root
 			change = scope:change
 		}
-		copy_title_history = title:d_osterreich
+		copy_title_history = title:d_austria
 	}
 	resolve_title_and_vassal_change = scope:change
 	#Try to make it the primary title, unless it's the Emperor doing this.
@@ -1338,9 +1362,12 @@ form_austria_scripted_effect = {
 		title:k_austria = {
 			set_de_jure_liege_title = scope:previous_kingdom.de_jure_liege
 		}
-
 		every_county_in_region = {
 			region = custom_core_austria
+			duchy = { add_to_list = austrian_heartlands_list }
+		}
+		every_county_in_region = {
+			region = custom_stretch_austria
 			duchy = { add_to_list = austrian_heartlands_list }
 		}
 		every_in_list = {
@@ -1351,87 +1378,6 @@ form_austria_scripted_effect = {
 			set_de_jure_liege_title = title:k_austria
 		}
 
-	}
-	#Sort Carinthia.
-	if = {
-		limit = { completely_controls = title:d_carinthia }
-		title:d_carinthia = { set_de_jure_liege_title = title:k_austria }
-	}
-	else = { custom_tooltip = form_austria_kingdom_decision_effect_stretch_goals_tt }
-	#Sort d_krain, giving it to k_austria, the de jure liege of d_croatia, or leaving it as-is, depending on if it borders any part of scope:previous_kingdom other than d_istria.
-	if = {
-		limit = {
-			completely_controls = title:d_krain
-			#d_krain must be part of d_osterreich's former kingdom.
-			title:d_krain.de_jure_liege = scope:previous_kingdom
-		}
-		title:d_krain = { set_de_jure_liege_title = title:k_austria }
-	}
-	else_if = {
-		limit = {
-			#Krain must be part of d_osterreich's former kingdom.
-			title:d_krain.de_jure_liege = scope:previous_kingdom
-			#Cannot border any other part of the former kingdom other than Istria.
-			NOR = {
-				title:d_slavonia.de_jure_liege = scope:previous_kingdom
-				title:d_croatia.de_jure_liege = scope:previous_kingdom
-				title:d_friuli.de_jure_liege = scope:previous_kingdom
-			}
-			#Check d_carinthia separately, since before the effect is run (i.e., in the decision tooltip) its liege will still be scope:previous_kingdom.
-			completely_controls = title:d_carinthia
-		}
-		hidden_effect = {
-			title:d_krain = { set_de_jure_liege_title = title:d_croatia.de_jure_liege }
-			save_scope_value_as = {
-				name = krain_isolated
-				value = yes
-			}
-		}
-	}
-	#Sort d_istria, giving it to k_austria, the de jure liege of d_croatia, or leaving it as-is, depending on if it borders any part of scope:previous_kingdom other than d_krain.
-	if = {
-		limit = {
-			completely_controls = title:d_istria
-			#d_istria must be part of d_osterreich's former kingdom.
-			title:d_istria.de_jure_liege = scope:previous_kingdom
-		}
-		title:d_istria = { set_de_jure_liege_title = title:k_austria }
-	}
-	else_if = {
-		limit = {
-			#d_istria must be part of d_osterreich's former kingdom.
-			title:d_istria.de_jure_liege = scope:previous_kingdom
-			#Cannot border any other part of the former kingdom.
-			NOR = {
-				title:d_croatia.de_jure_liege = scope:previous_kingdom
-				title:d_friuli.de_jure_liege = scope:previous_kingdom
-			}
-			#Check d_krain separately, since before the effect is run (i.e., in the decision tooltip) its liege will still be scope:previous_kingdom.
-			completely_controls = title:d_carinthia
-		}
-		hidden_effect = {
-			title:d_istria = { set_de_jure_liege_title = title:d_croatia.de_jure_liege }
-			save_scope_value_as = {
-				name = istria_isolated
-				value = yes
-			}
-		}
-	}
-	#Sort notice of what's happening to Istria/Krain.
-	if = {
-		limit = {
-			exists = scope:krain_isolated
-			exists = scope:istria_isolated
-		}
-		custom_tooltip = form_austria_kingdom_decision_effect_stretch_fail_both_tt
-	}
-	else_if = {
-		limit = { exists = scope:krain_isolated }
-		custom_tooltip = form_austria_kingdom_decision_effect_stretch_fail_krain_tt
-	}
-	else_if = {
-		limit = { exists = scope:istria_isolated}
-		custom_tooltip = form_austria_kingdom_decision_effect_stretch_fail_istria_tt
 	}
 	#Sundry other rewards.
 	add_prestige = major_prestige_gain

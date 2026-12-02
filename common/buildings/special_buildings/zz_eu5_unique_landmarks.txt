@@ -3710,3 +3710,416 @@ eu5_st_petersburg_academy_01 = {
 
 	flag = travel_point_of_interest_learning
 }
+
+##########
+# Admiralty of Amsterdam
+##########
+eu5_amsterdam_admiralty_01 = {
+	construction_time = very_slow_construction_time
+
+	type_icon = "special_buildings/drassanes.dds"
+	asset = {
+		type = entity
+		name = "building_special_drassanes_01_entity"
+		requires_dlc_flag = medieval_monuments
+	}
+	asset = {
+		type = pdxmesh
+		name = "gdp_docks_03_a_mesh"
+	}
+
+	can_construct_potential = {
+		building_requirement_tribal = no
+	}
+
+	can_construct = {
+		building_monument_tribal_trigger = yes
+	}
+
+	cost_gold = 1200
+
+	character_modifier = {
+		naval_movement_speed_mult = 0.15
+		embarkation_cost_mult = -0.15
+		trade_capacity_mult = 0.05
+		trade_competitiveness_add = 5
+	}
+
+	county_modifier = {
+		maritime_tax_mult = 0.15
+		levy_size = 0.1
+	}
+
+	province_modifier = {
+		monthly_maritime_tax = 1.5
+		garrison_size = 0.25
+		province_size_baseline_add = special_building_province_size_baseline
+	}
+
+	market_modifier = {
+		trade_category_carpentry_supplies_sell_price_mult = special_building_need_sell_price
+		trade_good_iron_sell_price_mult = special_building_need_sell_price
+	}
+
+	ai_value = {
+		base = 10
+		modifier = { # Fill all building slots before going for special buildings
+			factor = 0
+			free_building_slots > 0
+		}
+		ai_special_district_modifier = { LEVEL = 1 }
+	}
+
+	trade_good_need = {
+		trade_good_category = trade_category_carpentry_supplies
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			county_modifier = {
+				prosperity_growth_factor = special_building_need_prosperity_medium
+			}
+		}
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_iron
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			province_modifier = {
+				monthly_maritime_tax = special_building_need_tax
+			}
+		}
+	}
+
+	flag = travel_point_of_interest_martial
+}
+
+##########
+# Admiralty of Rotterdam
+##########
+eu5_rotterdam_admiralty_01 = {
+	construction_time = very_slow_construction_time
+
+	type_icon = "special_buildings/drassanes.dds"
+	asset = {
+		type = entity
+		name = "building_special_drassanes_01_entity"
+		requires_dlc_flag = medieval_monuments
+	}
+	asset = {
+		type = pdxmesh
+		name = "gdp_docks_02_a_mesh"
+	}
+
+	can_construct_potential = {
+		building_requirement_tribal = no
+	}
+
+	can_construct = {
+		building_monument_tribal_trigger = yes
+	}
+
+	cost_gold = 1000
+
+	character_modifier = {
+		naval_movement_speed_mult = 0.1
+		embarkation_cost_mult = -0.15
+		levy_reinforcement_rate = 0.1
+	}
+
+	county_modifier = {
+		maritime_tax_mult = 0.1
+		levy_size = 0.15
+	}
+
+	province_modifier = {
+		monthly_maritime_tax = 1
+		garrison_size = 0.25
+		fort_level = 1
+		province_size_baseline_add = special_building_province_size_baseline
+	}
+
+	market_modifier = {
+		trade_category_carpentry_supplies_sell_price_mult = special_building_need_sell_price
+		trade_good_iron_sell_price_mult = special_building_need_sell_price
+	}
+
+	ai_value = {
+		base = 10
+		modifier = { # Fill all building slots before going for special buildings
+			factor = 0
+			free_building_slots > 0
+		}
+		ai_special_district_modifier = { LEVEL = 1 }
+	}
+
+	trade_good_need = {
+		trade_good_category = trade_category_carpentry_supplies
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			county_modifier = {
+				prosperity_growth_factor = special_building_need_prosperity_medium
+			}
+		}
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_iron
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			province_modifier = {
+				monthly_maritime_tax = special_building_need_tax
+			}
+		}
+	}
+
+	flag = travel_point_of_interest_martial
+}
+
+##########
+# Admiralty of Zeeland
+##########
+eu5_zeeland_admiralty_01 = {
+	construction_time = very_slow_construction_time
+
+	type_icon = "special_buildings/drassanes.dds"
+	asset = {
+		type = pdxmesh
+		name = "gdp_docks_03_a_mesh"
+	}
+
+	can_construct_potential = {
+		building_requirement_tribal = no
+	}
+
+	can_construct = {
+		building_monument_tribal_trigger = yes
+	}
+
+	cost_gold = 1000
+
+	character_modifier = {
+		naval_movement_speed_mult = 0.1
+		embarkation_cost_mult = -0.15
+		trade_route_length_mult = 0.1
+	}
+
+	county_modifier = {
+		maritime_tax_mult = 0.15
+		defender_holding_advantage = 5
+	}
+
+	province_modifier = {
+		monthly_maritime_tax = 1
+		garrison_size = 0.25
+		fort_level = 1
+		province_size_baseline_add = special_building_province_size_baseline
+	}
+
+	market_modifier = {
+		trade_category_carpentry_supplies_sell_price_mult = special_building_need_sell_price
+		trade_good_iron_sell_price_mult = special_building_need_sell_price
+	}
+
+	ai_value = {
+		base = 10
+		modifier = { # Fill all building slots before going for special buildings
+			factor = 0
+			free_building_slots > 0
+		}
+		ai_special_district_modifier = { LEVEL = 1 }
+	}
+
+	trade_good_need = {
+		trade_good_category = trade_category_carpentry_supplies
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			county_modifier = {
+				prosperity_growth_factor = special_building_need_prosperity_medium
+			}
+		}
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_iron
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			province_modifier = {
+				monthly_maritime_tax = special_building_need_tax
+			}
+		}
+	}
+
+	flag = travel_point_of_interest_martial
+}
+
+##########
+# Admiralty of West Friesland
+##########
+eu5_west_friesland_admiralty_01 = {
+	construction_time = very_slow_construction_time
+
+	type_icon = "special_buildings/drassanes.dds"
+	asset = {
+		type = pdxmesh
+		name = "gdp_docks_02_a_mesh"
+	}
+
+	can_construct_potential = {
+		building_requirement_tribal = no
+	}
+
+	can_construct = {
+		building_monument_tribal_trigger = yes
+	}
+
+	cost_gold = 1000
+
+	character_modifier = {
+		naval_movement_speed_mult = 0.1
+		embarkation_cost_mult = -0.1
+		supply_capacity_mult = 0.15
+	}
+
+	county_modifier = {
+		maritime_tax_mult = 0.1
+		levy_size = 0.15
+	}
+
+	province_modifier = {
+		monthly_maritime_tax = 1
+		garrison_size = 0.2
+		province_size_baseline_add = special_building_province_size_baseline
+	}
+
+	market_modifier = {
+		trade_category_carpentry_supplies_sell_price_mult = special_building_need_sell_price
+		trade_good_iron_sell_price_mult = special_building_need_sell_price
+	}
+
+	ai_value = {
+		base = 10
+		modifier = { # Fill all building slots before going for special buildings
+			factor = 0
+			free_building_slots > 0
+		}
+		ai_special_district_modifier = { LEVEL = 1 }
+	}
+
+	trade_good_need = {
+		trade_good_category = trade_category_carpentry_supplies
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			county_modifier = {
+				prosperity_growth_factor = special_building_need_prosperity_medium
+			}
+		}
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_iron
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			province_modifier = {
+				monthly_maritime_tax = special_building_need_tax
+			}
+		}
+	}
+
+	flag = travel_point_of_interest_martial
+}
+
+##########
+# Admiralty of Friesland
+##########
+eu5_friesland_admiralty_01 = {
+	construction_time = very_slow_construction_time
+
+	type_icon = "special_buildings/drassanes.dds"
+	asset = {
+		type = pdxmesh
+		name = "gdp_docks_01_a_mesh"
+	}
+
+	can_construct_potential = {
+		building_requirement_tribal = no
+	}
+
+	can_construct = {
+		building_monument_tribal_trigger = yes
+	}
+
+	cost_gold = 1000
+
+	character_modifier = {
+		naval_movement_speed_mult = 0.1
+		embarkation_cost_mult = -0.1
+		levy_reinforcement_rate = 0.1
+	}
+
+	county_modifier = {
+		maritime_tax_mult = 0.1
+		hostile_raid_time = 0.25
+	}
+
+	province_modifier = {
+		monthly_maritime_tax = 1
+		garrison_size = 0.25
+		province_size_baseline_add = special_building_province_size_baseline
+	}
+
+	market_modifier = {
+		trade_category_carpentry_supplies_sell_price_mult = special_building_need_sell_price
+		trade_good_iron_sell_price_mult = special_building_need_sell_price
+	}
+
+	ai_value = {
+		base = 10
+		modifier = { # Fill all building slots before going for special buildings
+			factor = 0
+			free_building_slots > 0
+		}
+		ai_special_district_modifier = { LEVEL = 1 }
+	}
+
+	trade_good_need = {
+		trade_good_category = trade_category_carpentry_supplies
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			county_modifier = {
+				prosperity_growth_factor = special_building_need_prosperity_medium
+			}
+		}
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_iron
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			province_modifier = {
+				monthly_maritime_tax = special_building_need_tax
+			}
+		}
+	}
+
+	flag = travel_point_of_interest_martial
+}
