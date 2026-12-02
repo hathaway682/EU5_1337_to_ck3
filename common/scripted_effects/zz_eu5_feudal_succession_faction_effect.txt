@@ -1,0 +1,42 @@
+﻿EFFECT_Start_Restore_succession_rights_war_with_faction = {
+	$LIEGE$ = { save_scope_as = effect_target_liege }
+	if = {
+		limit = {
+			scope:effect_target_liege = { any_targeting_faction = { faction_type = FACTION_Restore_succession_rights } }
+		}
+		scope:effect_target_liege = {
+			every_targeting_faction = {
+				limit = { faction_is_type = FACTION_Restore_succession_rights }
+				save_scope_as = target_faction
+			}
+		}
+		if = {
+			limit = { NOT = { is_a_faction_member = scope:target_faction } }
+			join_faction = scope:target_faction
+		}
+		scope:target_faction = { faction_start_war = {} }
+	}
+	else_if = {
+		limit = {
+			can_create_faction = {
+				type = FACTION_Restore_succession_rights
+				target = scope:effect_target_liege
+			}
+		}
+		hidden_effect = {
+			create_faction = {
+				type = FACTION_Restore_succession_rights
+				target = scope:effect_target_liege
+			}
+		}
+		joined_faction ?= { faction_start_war = {} }
+		custom_tooltip = TT_Go_to_restore_succession_rights_war_alone
+	}
+	else = {
+		start_war = {
+			target = scope:effect_target_liege
+			casus_belli = CASUSBELLI_Faction_war_Restore_succession_rights
+		}
+		custom_tooltip = TT_Go_to_restore_succession_rights_war_alone
+	}
+}

@@ -15,10 +15,24 @@
 			triggered_desc = {
 				trigger = {
 					scope:puppet_or_actor = {
-						government_has_mechanic = administrative
+						trigger_if = { #COPF
+							limit = {
+								NOR = {
+									government_has_flag = government_is_feudal
+									government_has_flag = FLAG_Government_is_Feudal
+								}
+							}
+							government_has_mechanic = administrative
+						}
 					}
 					scope:recipient = {
-						government_has_mechanic = administrative
+						trigger_if = { #COPF
+							limit = { government_has_flag = FLAG_Government_is_Feudal_admin }
+							subject_contract_has_flag = FLAG_Succession_rights_GOVERNOR_APPOINTMENT
+						}
+						trigger_else = {
+							government_has_mechanic = administrative
+						}
 					}
 				}
 				desc = revoke_governorship_interaction
@@ -32,10 +46,24 @@
 			triggered_desc = {
 				trigger = {
 					scope:puppet_or_actor = {
-						government_has_mechanic = administrative
+						trigger_if = { #COPF
+							limit = {
+								NOR = {
+									government_has_flag = government_is_feudal
+									government_has_flag = FLAG_Government_is_Feudal
+								}
+							}
+							government_has_mechanic = administrative
+						}
 					}
 					scope:recipient = {
-						government_has_mechanic = administrative
+						trigger_if = { #COPF
+							limit = { government_has_flag = FLAG_Government_is_Feudal_admin }
+							subject_contract_has_flag = FLAG_Succession_rights_GOVERNOR_APPOINTMENT
+						}
+						trigger_else = {
+							government_has_mechanic = administrative
+						}
 					}
 				}
 				desc = revoke_governorship_interaction_desc
@@ -47,10 +75,24 @@
 	icon = {
 		trigger = {
 			scope:puppet_or_actor = {
-				government_has_mechanic = administrative
+				trigger_if = { #COPF
+					limit = {
+						NOR = {
+							government_has_flag = government_is_feudal
+							government_has_flag = FLAG_Government_is_Feudal
+						}
+					}
+					government_has_mechanic = administrative
+				}
 			}
 			scope:recipient = {
-				government_has_mechanic = administrative
+				trigger_if = { #COPF
+					limit = { government_has_flag = FLAG_Government_is_Feudal_admin }
+					subject_contract_has_flag = FLAG_Succession_rights_GOVERNOR_APPOINTMENT
+				}
+				trigger_else = {
+					government_has_mechanic = administrative
+				}
 			}
 		}
 		reference = revoke_governorship
@@ -81,8 +123,13 @@
 			NOT = { government_has_flag = government_is_herder } # They have their own interaction without cooldowns/maluses
 			is_landed_or_landless_administrative = yes
 			# should be shown but be disabled for indirect vassals
-			target_is_liege_or_above = scope:puppet_or_actor
-			# is_vassal_of = scope:puppet_or_actor
+			trigger_if = { #COPF
+				limit = { has_subject_contract_group = SCONTRACT_GROUP_Feudal_autonomous }
+				is_tributary_of = scope:puppet_or_actor
+			}
+			trigger_else = {
+				target_is_liege_or_above = scope:puppet_or_actor #原版
+			}
 		}
 	}
 
@@ -121,7 +168,26 @@
 					}
 				}
 				trigger_else_if = {
-					limit = { government_has_mechanic = administrative }
+					limit = {
+						government_has_mechanic = administrative
+						NOT = { government_has_flag = FLAG_Government_is_Feudal_admin } #COPF
+					}
+				}
+				trigger_else_if = { #COPF
+					limit = {
+						OR = {
+							government_has_flag = government_is_feudal
+							government_has_flag = FLAG_Government_is_Feudal
+							government_has_flag = FLAG_Government_is_Feudal_admin
+						}
+					}
+					custom_tooltip = {
+						text = "TT_Has_law_allowing_title_revocation_Policy"
+						OR = {
+							has_realm_law_flag = title_revocation_allowed
+							has_realm_law_flag = FLAG_LAW_Feudal_Vassal_revoke_title_policy_ALLOW_REVOKE
+						}
+					}
 				}
 				trigger_else_if = {
 					limit = { government_has_flag = government_is_republic }
@@ -169,7 +235,13 @@
 		}
 		# And uhh... the sensible check.
 		scope:recipient = {
-			is_vassal_of = scope:puppet_or_actor
+			trigger_if = { #COPF
+				limit = { has_subject_contract_group = SCONTRACT_GROUP_Feudal_autonomous }
+				is_tributary_of = scope:puppet_or_actor
+			}
+			trigger_else = {
+				is_vassal_of = scope:puppet_or_actor #原版
+			}
 			NOT = { has_strong_hook = scope:puppet_or_actor }
 			trigger_if = { # If admin, they need to hold a title that isn't their noble family title
 				limit = { government_has_mechanic = administrative }
@@ -240,8 +312,14 @@
 			title_revocation_standard_can_pick_title_trigger = yes
 			trigger_if = {
 				limit = {
-					scope:puppet_or_actor = { government_has_mechanic = administrative }
-					scope:recipient = { government_has_mechanic = administrative }
+					scope:puppet_or_actor = { #COPF
+						government_has_mechanic = administrative
+						NOT = { government_has_flag = FLAG_Government_is_Feudal_admin }
+					}
+					scope:recipient = { #COPF
+						government_has_mechanic = administrative
+						NOT = { government_has_flag = FLAG_Government_is_Feudal_admin }
+					}
 				}
 				custom_description = {
 					text = "admin_revoke_primary_tier_only"
@@ -304,8 +382,148 @@
 
 	cost = {
 		# Usually, this action is free, but during certain diarchies, we want it to cost.
+		prestige = liege_diarchy_surcharge_interaction_revoke_title_interaction_value
+
+		# 封建制领主无理由剥夺封建行政制总督时的影响力消耗换成等量威望 #COPF
 		prestige = {
-			value = liege_diarchy_surcharge_interaction_revoke_title_interaction_value
+			value = 0
+
+			if = {
+				limit = {
+					scope:puppet_or_actor = {
+						OR = {
+							government_has_flag = government_is_feudal
+							government_has_flag = FLAG_Government_is_Feudal
+						}
+						NOT = { government_has_flag = FLAG_Government_is_Feudal_admin }
+						NOT = { has_revoke_title_reason = scope:recipient }
+					}
+					scope:recipient = {
+						trigger_if = {
+							limit = { government_has_flag = FLAG_Government_is_Feudal_admin }
+							subject_contract_has_flag = FLAG_Succession_rights_GOVERNOR_APPOINTMENT
+						}
+						trigger_else = {
+							government_has_mechanic = administrative
+						}
+					}
+				}
+				scope:recipient ?= {
+					if = {
+						limit = {
+							any_held_title = {
+								title_tier = kingdom
+								is_landless_type_title = no
+								is_noble_family_title = no
+							}
+						}
+						add = {
+							add = {
+								value = scope:recipient.massive_influence_value
+								multiply = 3
+							}
+							desc = GOVERNOR_RESIGNATION_KINGDOM_COST
+						}
+					}
+					else_if = {
+						limit = {
+							any_held_title = {
+								title_tier = duchy
+								is_landless_type_title = no
+								is_noble_family_title = no
+							}
+						}
+						add = {
+							add = scope:recipient.massive_influence_value
+							desc = GOVERNOR_RESIGNATION_DUCHY_COST
+						}
+					}
+					else = {
+						add = {
+							add = scope:recipient.major_influence_value
+							desc = concept_county
+						}
+					}
+					if = {
+						limit = { house ?= { is_powerful_family = yes } }
+						add = {
+							value = scope:recipient.massive_influence_value
+							desc = GOVERNOR_RESIGNATION_POWERFUL_COST
+						}
+					}
+					else_if = {
+						limit = { house ?= { is_dominant_family = yes } }
+						add = {
+							value = scope:recipient.monumental_influence_value
+							desc = GOVERNOR_RESIGNATION_DOMINANT_COST
+						}
+					}
+					if = {
+						limit = { scope:recipient.governor_efficiency < 1 }
+						add = {
+							value = -100
+							add = {
+								value = scope:recipient.governor_efficiency
+								multiply = 100
+							}
+							desc = GOVERNOR_RESIGNATION_EFFICIENCY_COST
+						}
+					}
+					else_if = {
+						limit = { scope:recipient.governor_efficiency > 1 }
+						add = {
+							value = -100
+							add = {
+								value = scope:recipient.governor_efficiency
+								multiply = 100
+							}
+							desc = GOVERNOR_RESIGNATION_EFFICIENCY_COST
+						}
+					}
+					if = {
+						limit = {
+							influence_level != 1
+						}
+						add = {
+							value = {
+								value = influence_level
+								subtract = 1
+							}
+							multiply = 50
+							desc = GOVERNOR_RESIGNATION_INFLUENCE_LEVEL_COST
+						}
+					}
+					multiply = 1.25
+				}
+			}
+			if = {
+				limit = {
+					scope:puppet_or_actor = {
+						scope:recipient.top_liege ?= this
+						any_character_situation = {
+							OR = {
+								situation_type = natural_disaster_earthquake
+								situation_type = natural_disaster_flood
+							}
+							has_situation_top_phase_parameter = natural_disaster_governorships_more_easily_revoked
+							any_participant_group = {
+								participant_group_type = affected_vassal
+								participant_group_has_character = scope:recipient
+							}
+						}
+					}
+				}
+				multiply = {
+					value = 0.5
+					desc = vassal_in_disaster_situation
+				}
+			}
+			if = {
+				limit = {
+					scope:puppet_or_actor = { has_realm_law_flag = manor_reform_law }
+				}
+				multiply = 0.5
+			}
 
 			if = {
 				limit = { scope:is_puppet_action ?= yes }
@@ -464,8 +682,43 @@
 		}
 		if = { # Safety flag to ensure admin revocations behave properly
 			limit = {
-				scope:puppet_or_actor = { government_has_mechanic = administrative }
-				scope:recipient = { government_has_mechanic = administrative }
+				scope:puppet_or_actor = {
+					trigger_if = {
+						limit = { # 如果被剥夺头衔的封臣是封建行政制总督，则封建制领主也可以不吃暴政 #COPF
+							NAND = {
+								OR = {
+									government_has_flag = government_is_feudal
+									government_has_flag = FLAG_Government_is_Feudal
+								}
+								NOT = { government_has_flag = FLAG_Government_is_Feudal_admin }
+								scope:recipient = {
+									OR = {
+										government_has_flag = government_is_feudal
+										government_has_flag = FLAG_Government_is_Feudal
+										government_has_flag = FLAG_Government_is_Feudal_admin
+									}
+									subject_contract_has_flag = FLAG_Succession_rights_GOVERNOR_APPOINTMENT
+								}
+							}
+						}
+						government_has_mechanic = administrative
+					}
+				}
+				scope:recipient = {
+					trigger_if = { #COPF
+						limit = {
+							OR = {
+								government_has_flag = government_is_feudal
+								government_has_flag = FLAG_Government_is_Feudal
+								government_has_flag = FLAG_Government_is_Feudal_admin
+							}
+						}
+						subject_contract_has_flag = FLAG_Succession_rights_GOVERNOR_APPOINTMENT
+					}
+					trigger_else = {
+						government_has_mechanic = administrative
+					}
+				}
 			}
 			save_scope_value_as = {
 				name = administrative_revocation

@@ -1,0 +1,85 @@
+﻿EFFECT_Usurp_liege_ruling_power = {
+	$old_liege$ = { save_scope_as = old_liege }
+	$new_liege$ = { save_scope_as = new_liege }
+
+	scope:old_liege = {
+		capital_province = { save_scope_as = old_liege_capital_province }
+		# 创建头衔转移
+		create_title_and_vassal_change = {
+			type = usurped
+			save_scope_as = change
+			add_claim_on_loss = yes
+		}
+		# 标记所有自治封臣，并暂时成为直属封臣以准备转移
+		every_tributary = {
+			limit = { has_subject_contract_group = SCONTRACT_GROUP_Feudal_autonomous }
+			add_to_list = LIST_Autonomous_vassals_transfer
+			set_variable = {
+				name = contract_feudal_autonomous_taxes_previous
+				value = vassal_contract_obligation_level:SCONTRACT_Feudal_autonomous_taxes
+			}
+			set_variable = {
+				name = contract_feudal_liege_offer_protection_previous
+				value = vassal_contract_obligation_level:SCONTRACT_Feudal_liege_offer_protection
+			}
+			set_variable = {
+				name = contract_feudal_vassal_support_war_previous
+				value = vassal_contract_obligation_level:SCONTRACT_Feudal_vassal_support_wars
+			}
+			end_tributary = yes
+			change_liege = {
+				liege = PREV
+				change = scope:change
+			}
+		}
+		# 转移领主的所有头衔给篡权者
+		every_held_title = {
+			limit = {
+				tier >= tier_county
+				NOT = { is_noble_family_title = yes }
+				trigger_if = {
+					limit = {
+						scope:new_liege = {
+							has_variable = dfp_regent_power_liege_condition
+							var:dfp_regent_power_liege_condition ?= flag:keep_domain
+						}
+					}
+					tier != tier_county
+				}
+				trigger_else = {
+					this != scope:old_liege.capital_county # 不知道为什么帝国级礼节性头衔如果无地就会被摧毁
+				}
+				NOR = {
+					has_variable = ceremonial_title
+					has_variable = TITLE_Ceremonial_title_TARGET_Ruling_title
+				}
+			}
+			change_title_holder_include_vassals = {
+				holder = scope:new_liege
+				change = scope:change
+			}
+		}
+		# 转移领主的所有封臣给篡权者（change_title_holder_include_vassals不会转移不同政府类型的封臣）
+		every_vassal = {
+			limit = { liege != scope:new_liege }
+			change_liege = {
+				liege = scope:new_liege
+				change = scope:change
+			}
+		}
+		resolve_title_and_vassal_change = scope:change
+		# 为旧领主创建世族
+		if = {
+			limit = { NOT = { employer ?= scope:new_liege } }
+			set_employer = scope:new_liege
+		}
+		EFFECT_Create_feudal_noble_family_title = yes
+	}
+	# 恢复朝贡关系
+	scope:new_liege = {
+		trigger_event = {
+			on_action = ON_Autonomous_vassals_transfer
+			delayed = yes
+		}
+	}
+}

@@ -1,0 +1,217 @@
+﻿# 自治封臣税
+SCONTRACT_Feudal_autonomous_taxes = {
+	display_mode = tree
+	icon = gold_icon
+	obligation_levels = {
+		OBLIGATION_Feudal_autonomous_tax_EXEMPT = {
+			flag = FLAG_Autonomous_tax_EXEMPT
+			default = yes
+
+			position = { 0 0 }
+
+			tax = exempt_feudal_tax
+
+			ai_liege_desire = 1
+			ai_subject_desire = 5
+			score = 2
+		}
+		OBLIGATION_Feudal_autonomous_tax_LOW = {
+			flag = FLAG_Autonomous_tax_LOW
+
+			parent = OBLIGATION_Feudal_autonomous_tax_EXEMPT
+			position = { 1 0 }
+
+			tax = 0.025
+			subject_opinion = -10
+
+			ai_liege_desire = {
+				value = 2
+				if = {
+					limit = {
+						scope:liege = {
+							ai_should_focus_on_building_in_their_capital = yes
+						}
+						scope:subject = {
+							AND = {
+								OR = {
+									government_has_flag = government_is_feudal
+									government_has_flag = FLAG_Government_is_Feudal
+								}
+								vassal_contract_obligation_level:feudal_government_taxes <= feudal_tax_exempt_level
+							}
+						}
+					}
+					add = 8
+				}
+			}
+			ai_subject_desire = 4
+			score = 1
+		}
+		OBLIGATION_Feudal_autonomous_tax_NORMAL = {
+			flag = FLAG_Autonomous_tax_NORMAL
+
+			parent = OBLIGATION_Feudal_autonomous_tax_LOW
+			position = { 2 0 }
+
+			tax = 0.1
+			subject_opinion = -20
+
+			ai_liege_desire = {
+				value = 3
+				if = {
+					limit = {
+						scope:liege = {
+							ai_should_focus_on_building_in_their_capital = yes
+						}
+						scope:subject = {
+							AND = {
+								OR = {
+									government_has_flag = government_is_feudal
+									government_has_flag = FLAG_Government_is_Feudal
+								}
+								vassal_contract_obligation_level:feudal_government_taxes <= feudal_tax_low_level
+							}
+						}
+					}
+					add = 7
+				}
+			}
+			ai_subject_desire = 3
+			score = 0
+		}
+		OBLIGATION_Feudal_autonomous_tax_HIGH = {
+			flag = FLAG_Autonomous_tax_HIGH
+
+			parent = OBLIGATION_Feudal_autonomous_tax_NORMAL
+			position = { 3 0 }
+			
+			tax = 0.15
+			subject_opinion = -30
+
+			ai_liege_desire = {
+				value = 5
+				if = {
+					limit = {
+						scope:liege = {
+							ai_should_focus_on_building_in_their_capital = yes
+						}
+						scope:subject = {
+							AND = {
+								OR = {
+									government_has_flag = government_is_feudal
+									government_has_flag = FLAG_Government_is_Feudal
+								}
+								vassal_contract_obligation_level:feudal_government_taxes <= feudal_tax_normal_level
+							}
+						}
+					}
+					add = 6
+				}
+			}
+			ai_subject_desire = 2
+			score = -2
+			flag = obligation_high_taxes
+		}
+		OBLIGATION_Feudal_autonomous_tax_EXTORTIONATE = {
+			flag = FLAG_Autonomous_tax_EXTORTIONATE
+			
+			parent = OBLIGATION_Feudal_autonomous_tax_HIGH
+			position = { 4 0 }
+			
+			tax = 0.25
+			subject_opinion = -40
+
+			ai_liege_desire = {
+				value = 6
+				if = {
+					limit = {
+						scope:liege = {
+							ai_should_focus_on_building_in_their_capital = yes
+						}
+						scope:subject = {
+							AND = {
+								OR = {
+									government_has_flag = government_is_feudal
+									government_has_flag = FLAG_Government_is_Feudal
+								}
+								vassal_contract_obligation_level:feudal_government_taxes <= feudal_tax_high_level
+							}
+						}
+					}
+					add = 5
+				}
+			}
+			ai_subject_desire = 1
+			score = -3
+			flag = obligation_high_taxes
+		}
+	}
+}
+# 强制领主保护封臣
+SCONTRACT_Feudal_liege_offer_protection = {
+	display_mode = checkbox
+	obligation_levels = {
+		OBLIGATION_Feudal_liege_offer_protection_NONE = {
+			position = { 0 0 }
+
+			ai_liege_desire = 1
+			ai_subject_desire = 0
+			score = 0
+		}
+		OBLIGATION_Feudal_liege_offer_protection_FORCED = {
+			flag = tributary_contract_suzerain_guarantee_override
+			flag = FLAG_Liege_offer_protection_FORCED
+
+			parent = OBLIGATION_Feudal_liege_offer_protection_NONE
+			position = { 1 0 }
+			default = yes
+
+			subject_opinion = 10
+
+			subject_modifier = {
+				levy_size = -0.25
+				garrison_size = 0.25
+			}
+
+			ai_liege_desire = 1
+			ai_subject_desire = 5
+			score = 3
+		}
+	}
+}
+# 强制封臣加入领主战争
+SCONTRACT_Feudal_vassal_support_wars = {
+	display_mode = checkbox
+	obligation_levels = {
+		OBLIGATION_Feudal_vassal_support_wars_NONE = {
+			position = { 0 0 }
+
+			ai_liege_desire = 1
+			ai_subject_desire = 5
+			score = 0
+		}
+		OBLIGATION_Feudal_vassal_support_wars_FORCED = {
+			flag = tributary_contract_tributary_forced_war_override
+			flag = FLAG_Vassal_support_wars_FORCED
+			
+			parent = OBLIGATION_Feudal_vassal_support_wars_NONE
+			position = { 1 0 }
+			default = yes
+			
+			subject_opinion = -30
+			#joins_suzerain_wars = yes
+
+			liege_modifier = {
+				vassal_limit = -1
+			}
+			subject_modifier = {
+				army_maintenance_mult = 0.2
+				levy_size = -0.25
+			}
+
+			ai_liege_desire = 5
+			ai_subject_desire = 1
+			score = -3
+		}
+	}
+}

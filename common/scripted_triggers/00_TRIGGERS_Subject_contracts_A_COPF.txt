@@ -1,0 +1,37 @@
+﻿### 条件：SCOPE角色的世袭权力等级可以被调整到目标等级
+TRIGGER_Can_change_hereditary_power_level = {
+	# 计算并暂存调整的目标等级
+	save_temporary_scope_value_as = {
+		name = effect_target_total_level
+		value = {
+			value = vassal_contract_obligation_level:SCONTRACT_Feudal_succession_rights
+			add = {
+				if = {
+					limit = { vassal_contract_obligation_level:SCONTRACT_Feudal_succession_rights >= 4 }
+					value = vassal_contract_obligation_level:SCONTRACT_Feudal_admin_candidate_preference
+				}
+				else = {
+					value = 0
+				}
+			}
+			add = $CHANGE_LEVEL_BY$
+			min = 0
+			max = 8
+		}
+	}
+
+	# Cultural prerequisites also apply to scripted contract reforms.
+	trigger_if = {
+		limit = { scope:effect_target_total_level >= 1 scope:effect_target_total_level <= 2 }
+		liege.culture = { has_innovation = innovation_eu5_government_size_discovery }
+	}
+	trigger_else_if = {
+		limit = { scope:effect_target_total_level >= 3 scope:effect_target_total_level <= 7 }
+		liege.culture = { has_innovation = innovation_eu5_generic_bureaucracy_4_advance }
+	}
+	trigger_else_if = {
+		limit = { scope:effect_target_total_level >= 8 }
+		liege.culture = { has_innovation = innovation_eu5_government_size_absolutism }
+	}
+	trigger_else = { always = yes }
+}

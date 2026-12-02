@@ -26,7 +26,19 @@
 			is_tributary = no # this excludes tributary contracts by default
 			is_ruler = yes
 			vassal_contract_has_modifiable_obligations = yes
-			NOT = { government_has_mechanic = administrative }
+			OR = { #COPF
+				NOT = { government_has_mechanic = administrative }
+				government_has_flag = FLAG_Government_is_Feudal_admin
+			}
+			trigger_if = { #COPF
+				limit = {
+					NOR = {
+						has_character_flag = FLAG_Ceremonial_liege
+						any_held_title = { has_variable = TITLE_Ceremonial_title_TARGET_Ruling_title }
+					}
+				}
+				is_landed = yes
+			}
 			NOT = { government_has_flag = government_is_nomadic }
 		}
 	}
@@ -95,13 +107,18 @@
 			limit = {
 				scope:recipient = {
 					subject_contract_is_blocked_from_modification = yes
+					NOR = { #COPF
+						government_has_flag = government_is_feudal
+						government_has_flag = FLAG_Government_is_Feudal
+						government_has_flag = FLAG_Government_is_Feudal_admin
+					}
 				}
 			}
 			scope:recipient = {
 				subject_contract_is_blocked_from_modification = no
 			}
 		}
-		trigger_else = {
+		trigger_else = { # 封建制的修改封臣契约CD在这里
 			scope:puppet_or_actor = {
 				has_changed_contract_obligation_trigger = yes
 
@@ -144,11 +161,37 @@
 				}
 				trigger_else = {} # Otherwise we're fine!
 			}
+			# 封建制修改封臣契约冷却 #COPF
+			trigger_if = {
+				limit = {
+					scope:recipient = {
+						has_variable = liege_recently_adjusted_vassal_contract
+					}
+				}
+				custom_tooltip = {
+					text = TT_Feudal_subject_contract_modification_cooldown
+					scope:recipient = {
+						NOT = { has_variable = liege_recently_adjusted_vassal_contract }
+					}
+				}
+			}
 		}
 	}
 
 	auto_accept = yes
 	on_accept = {
+		scope:actor = { #COPF
+			every_held_title = {
+				limit = { has_variable = TITLE_Ruling_dfp_regent_title_TARGET_Ceremonial_title }
+				save_scope_as = target_ruling_title
+			}
+			set_variable = {
+				name = Tyranny_PREVIOUS
+				value = scope:actor.tyranny
+			}
+		}
+		# 记录先前义务等级以方便之后分辨某些特定义务等级是否改变 #COPF
+		scope:recipient = { EFFECT_Record_subject_contract_before_change = yes }
 		hidden_effect = {
 			# Struggle Catalysts
 			## We work these out first so they're not invalidated by the actual effect block.
@@ -294,6 +337,12 @@
 						value = scope:puppet_or_actor
 						years = mandala_vassal_obligation_cooldown_years
 					}
+					# 封建制封臣修改封臣契约也依照冷却而非一生一次
+					set_variable = {
+						name = liege_recently_adjusted_vassal_contract
+						value = scope:actor
+						years = 10
+					}
 				}
 
 				every_in_list = {
@@ -310,6 +359,11 @@
 
 				}
 			}
+		}
+		# 封臣契约改变效果 #COPF
+		EFFECT_Apply_on_subject_contract_change = {
+			LIEGE = scope:actor
+			SUBJECT = scope:recipient
 		}
 
 		# Additional Flavor Titles
@@ -360,8 +414,20 @@ vassal_modify_vassal_contract_interaction = {
 			is_tributary = no # this excludes tributary contracts by default
 			vassal_contract_has_modifiable_obligations = yes
 			NOR = {
-				government_has_mechanic = administrative
+				trigger_if = {
+					limit = { NOT = { government_has_flag = FLAG_Government_is_Feudal_admin } } #COPF
+					government_has_mechanic = administrative
+				}
 				government_has_flag = government_is_nomadic
+			}
+			trigger_if = { #COPF
+				limit = {
+					NOR = {
+						has_character_flag = FLAG_Ceremonial_liege
+						any_held_title = { has_variable = TITLE_Ceremonial_title_TARGET_Ruling_title }
+					}
+				}
+				is_landed = yes
 			}
 		}
 	}
@@ -460,14 +526,41 @@ vassal_modify_vassal_contract_interaction = {
 					list_size:changed_obligations <= max_contract_changes
 				}
 			}
+			# 封建制修改封臣契约冷却 #COPF
+			trigger_if = {
+				limit = {
+					scope:puppet_or_actor = {
+						has_variable = liege_recently_adjusted_vassal_contract
+					}
+				}
+				custom_tooltip = {
+					text = TT_Feudal_subject_contract_modification_cooldown
+					scope:puppet_or_actor = {
+						NOT = { has_variable = liege_recently_adjusted_vassal_contract }
+					}
+				}
+			}
+			trigger_else = {
+				scope:recipient = {
+					has_changed_contract_obligation_trigger = yes
+				}
+			}
 		}
 	}
 
 	auto_accept = yes
 
 	on_accept = {
+		scope:recipient = { #COPF
+			every_held_title = {
+				limit = { has_variable = TITLE_Ruling_dfp_regent_title_TARGET_Ceremonial_title }
+				save_scope_as = target_ruling_title
+			}
+		}
 		# Enact changes.
 		scope:puppet_or_actor = {
+			# 记录先前义务等级以方便之后分辨某些特定义务等级是否改变 #COPF
+			EFFECT_Record_subject_contract_before_change = yes
 			send_interface_message = {
 				type = msg_vassal_contract_change
 				title = modify_vassal_contract_interaction_notification
@@ -493,7 +586,14 @@ vassal_modify_vassal_contract_interaction = {
 					}
 				}
 			}
+			add_character_flag = FLAG_Change_hereditary_power_level_VOLUNTARY #COPF
 		}
+		# 封臣契约改变效果 #COPF
+		EFFECT_Apply_on_subject_contract_change = {
+			LIEGE = scope:recipient
+			SUBJECT = scope:puppet_or_actor
+		}
+
 		scope:puppet_or_actor = {
 			set_variable = {
 				name = vassal_recently_adjusted_mandala_vassal_contract
@@ -650,8 +750,17 @@ ai_only_liege_modify_vassal_contract_interaction = {
 			}
 			is_tributary = no # this excludes tributary contracts by default
 			is_ruler = yes
+			trigger_if = { #COPF
+				limit = {
+					NOR = {
+						has_character_flag = FLAG_Ceremonial_liege
+						any_held_title = { has_variable = TITLE_Ceremonial_title_TARGET_Ruling_title }
+					}
+				}
+				is_landed = yes
+			}
 			vassal_contract_can_be_modified_trigger = yes
-			does_ai_liege_in_vassal_contract_desire_obligation_change = yes
+				does_ai_liege_in_vassal_contract_desire_obligation_change = yes
 		}
 		NOT = { scope:actor = { is_at_war_with = scope:recipient } }
 	}
@@ -815,6 +924,15 @@ ai_only_vassal_modify_vassal_contract_interaction = {
 		scope:actor = {
 			has_usable_hook = scope:recipient
 			liege ?= scope:recipient
+			trigger_if = { #COPF
+				limit = {
+					NOR = {
+						has_character_flag = FLAG_Ceremonial_liege
+						any_held_title = { has_variable = TITLE_Ceremonial_title_TARGET_Ruling_title }
+					}
+				}
+				is_landed = yes
+			}
 		}
 		scope:recipient = {
 			this != scope:actor
@@ -902,6 +1020,7 @@ admin_liege_modify_vassal_contract_interaction = {
 			is_ruler = yes
 			vassal_contract_has_modifiable_obligations = yes
 			government_has_mechanic = administrative
+			NOT = { government_has_flag = FLAG_Government_is_Feudal_admin } #COPF
 			any_held_title = {
 				OR = {
 					tier >= holder.main_administrative_tier
@@ -1183,6 +1302,7 @@ admin_vassal_modify_vassal_contract_interaction = {
 		scope:recipient ?= { tnh_non_wilderness_character_trigger = yes }
 		scope:puppet_or_actor = {
 			government_has_mechanic = administrative
+			NOT = { government_has_flag = FLAG_Government_is_Feudal_admin } #COPF
 			vassal_contract_has_modifiable_obligations = yes
 			tgp_is_ceremonial_liege_trigger = no
 			top_liege != this

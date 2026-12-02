@@ -1,0 +1,598 @@
+﻿namespace = EVENT_Faction_Dfp_regency
+
+##### ================================================================================================================================================
+##### 还政于君派系 #####
+##### ================================================================================================================================================
+
+### ————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
+### 1.还政于君派系诉求（实权摄政触发）
+EVENT_Faction_Dfp_regency.1 = {
+	type = letter_event
+	sender = scope:faction_leader
+	opening = "EVENT_Faction_Restore_ceremonial_liege.Demand.OPENING"
+	desc = "EVENT_Faction_Restore_ceremonial_liege.Demand.DESC"
+	
+	trigger = {
+		exists = scope:faction
+	}
+
+	immediate = {
+		# 设置实权摄政相关Scope
+		EFFECT_Set_dfp_regency_scopes_BY_DFP_REGENT = yes
+		# scope:target_dfp_regent					【实权摄政】
+		# scope:target_ruling_title					【实权头衔】
+		# scope:target_ceremonial_liege				【礼节性君主】
+		# scope:target_ceremonial_title				【礼节性头衔】
+		# scope:target_story_cycle_dfp_regent		【实权摄政故事】
+		# scope:target_story_cycle_ceremonial_liege	【礼节性君主故事】
+	}
+
+	# 选项1：接受派系诉求
+	option = {
+		name = "FACTION_DEMAND_ACCEPT"
+		# 恐怖值惩罚
+		add_dread = medium_dread_loss
+		# 正统性惩罚
+		faction_accept_demand_legitimacy_effect = yes
+		# 威望惩罚
+		add_prestige = -500
+		scope:faction_leader = {
+			# 加上角色FLAG以防止触发篡夺实权摄政事件
+			if = {
+				limit = { NOT = { has_character_flag = FLAG_Should_not_trigger_dfp_regent_usurp_event } }
+				add_character_flag = FLAG_Should_not_trigger_dfp_regent_usurp_event
+			}
+			# 事件通知派系领袖
+			trigger_event = { id = EVENT_Faction_Dfp_regency.2 }
+		}
+		# 销毁派系
+		scope:faction = {
+			if = {
+				limit = { exists = this }
+				destroy_faction = yes
+			}
+		}
+		# 显示还政于君诉求效果（实际效果在事件dfp_regency_faction.6中选择触发）
+		show_as_tooltip = {
+			EFFECT_Restore_ceremonial_liege = {
+				regent = scope:target_dfp_regent
+				liege = scope:target_ceremonial_liege
+			}
+		}
+		# 触发派系诉求接受On Action
+		trigger_event = { on_action = on_faction_demand_accepted }
+
+		# AI选择几率：
+		ai_chance = {
+			base = 10
+			modifier = {
+				add = 90
+				scope:faction = { faction_power >= 100 }
+			}
+			modifier = {
+				add = 50
+				scope:faction = { faction_power >= 125 }
+			}
+			modifier = {
+				add = 50
+				scope:faction = { faction_power >= 150 }
+			}
+			modifier = {
+				add = 50
+				scope:faction = { faction_power >= 200 }
+			}
+			modifier = {
+				add = 50
+				any_character_war = {
+					is_war_leader = root
+					is_defender = root
+				}
+			}
+			modifier = {
+				factor = 0.1
+				any_ally = {
+					NOR = {
+						target_is_liege_or_above = root
+						target_is_vassal_or_below = root
+					}
+					max_military_strength > root.max_military_strength
+				}
+			}
+			modifier = {
+				add = 10000
+				scope:faction_leader = { is_yes_men_enabled = yes }
+			}
+		}
+	}
+	# 选项2：拒绝派系诉求
+	option = {
+		name = {
+			trigger = {
+				scope:faction_leader = { tgp_has_ceremonial_liege_title_trigger = no }
+			}
+			text = EVENT_Faction_Restore_ceremonial_liege.Demand.OPTION_B_NAME_1
+		}
+		name = {
+			trigger = {
+				scope:faction_leader = { tgp_has_ceremonial_liege_title_trigger = yes }
+			}
+			text = EVENT_Faction_Restore_ceremonial_liege.Demand.OPTION_B_NAME_2
+		}
+		# 触发派系诉求拒绝On Action
+		trigger_event = { on_action = on_faction_demand_rejected }
+		# 显示内战爆发效果
+		show_as_tooltip = {
+			scope:faction = {
+				faction_start_war = {}
+			}
+		}
+		# 事件通知派系领袖
+		scope:faction_leader = {
+			trigger_event = {
+				id = EVENT_Faction_Dfp_regency.3
+				days = 1
+			}
+		}
+
+		# AI选择几率：
+		ai_chance = {
+			base = 100
+			ai_value_modifier = {
+				ai_boldness = 4.0
+			}
+			modifier = {
+				add = 50
+				scope:faction = { faction_power < 80 }
+			}
+			modifier = {
+				add = 100
+				scope:faction = { faction_power < 60 }
+			}
+			modifier = {
+				add = 1000
+				scope:faction = { faction_power < 40 }
+			}
+		}
+	}
+}
+
+### ————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
+### 2.还政于君派系诉求：实权摄政接受（派系领袖触发）
+EVENT_Faction_Dfp_regency.2 = {
+	type = letter_event
+	sender = scope:target_dfp_regent
+	opening = "EVENT_Faction_Restore_ceremonial_liege.Demand_Accepted.OPENING"
+	desc = "EVENT_Faction_Restore_ceremonial_liege.Demand_Accepted.DESC"
+
+	immediate = {
+		scope:faction.special_character = {
+			every_held_title = {
+				limit = { has_variable = TITLE_Ceremonial_title_TARGET_Ruling_title }
+				var:TITLE_Ceremonial_title_TARGET_Ruling_title.holder = { save_temporary_scope_as = target_ceremonial_title_regent }
+				prev = {
+					EFFECT_Restore_ceremonial_liege = {
+						regent = scope:target_ceremonial_title_regent
+						liege = scope:faction.special_character
+					}
+				}
+			}
+		}
+		if = {
+			limit = { this != scope:faction.special_character }
+			scope:target_dfp_regent = { save_scope_as = defender }
+			trigger_event = EVENT_Faction_Dfp_regency.6
+		}
+	}
+
+	option = {
+		name = "FACTION_DEMAND_ACCEPTED_OPT"
+	}
+}
+
+### ————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
+### 3.还政于君派系诉求：实权摄政拒绝（派系领袖触发）
+EVENT_Faction_Dfp_regency.3 = {
+	type = letter_event
+	sender = scope:target_dfp_regent
+	opening = "EVENT_Faction_Restore_ceremonial_liege.Demand_Refused.OPENING"
+	desc = "EVENT_Faction_Restore_ceremonial_liege.Demand_Refused.DESC"
+
+	option = {
+		name = "FACTION_DEMAND_REFUSED_OPT"
+		scope:faction = {
+			faction_start_war = {}
+			every_faction_member = {
+				limit = {
+					NOT = { this = scope:faction.faction_leader }
+				}
+				trigger_event = EVENT_Faction_Dfp_regency.5
+			}
+		}
+	}
+}
+
+### ————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
+### 4.还政于君派系诉求：通知派系成员诉求已发出（派系成员触发）
+EVENT_Faction_Dfp_regency.4 = {
+	type = letter_event
+	sender = scope:faction_leader
+	opening = "EVENT_Faction_Restore_ceremonial_liege.Demand_Notification.OPENING"
+	desc = "EVENT_Faction_Restore_ceremonial_liege.Demand_Notification.DESC"
+
+	option = { name = "FACTION_DEMAND_SEND_DEMAND_NOTIFICATION_OPT"	}
+}
+
+### ————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
+### 5.还政于君派系诉求：通知派系成员诉求被拒绝（派系成员触发）
+EVENT_Faction_Dfp_regency.5 = {
+	type = letter_event
+	sender = scope:faction_leader
+	opening = "EVENT_Faction_Restore_ceremonial_liege.Demand_Notification.OPENING"
+	desc = "EVENT_Faction_Restore_ceremonial_liege.Demand_Notification.DESC"
+
+	option = { name = "FACTION_DEMAND_SEND_DEMAND_NOTIFICATION_OPT"	}
+}
+
+### ————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
+### 6.还政于君派系：成功后抉择（派系领袖触发）
+EVENT_Faction_Dfp_regency.6 = {
+	type = character_event
+	title = EVENT_Faction_Restore_ceremonial_liege.Followup.TITLE
+	desc = EVENT_Faction_Restore_ceremonial_liege.Followup.DESC
+	override_background = { reference = throne_room_scope }
+	theme = war
+	left_portrait = {
+		character = root
+		animation = war_over_win
+	}
+	right_portrait = {
+		character = scope:target_ceremonial_liege
+		animation = war_over_tie
+	}
+	lower_center_portrait = scope:defender
+
+	trigger = {
+		tgp_realm_has_ceremonial_liege_trigger = yes
+		tgp_has_ceremonial_liege_title_trigger = no
+	}
+
+	on_trigger_fail = {
+		if = {
+			limit = { tgp_realm_has_ceremonial_liege_trigger = yes }
+			EFFECT_Restore_ceremonial_liege = {
+				regent = scope:target_dfp_regent
+				liege = scope:target_ceremonial_liege
+			}
+		}
+	}
+
+	immediate = {
+		if = {
+			limit = { NOT = { exists = scope:attacker } }
+			save_scope_as = attacker
+		}
+		tgp_save_realm_ceremonial_liege_effect = yes
+		scope:target_ceremonial_liege = {
+			save_scope_as = background_throne_room_scope
+			save_scope_as = ceremonial_liege
+			save_scope_as = claimant
+		}
+	}
+
+	option = {
+		name = EVENT_Faction_Restore_ceremonial_liege.Followup.OPTION_A
+		EFFECT_Restore_ceremonial_liege = {
+			regent = scope:target_dfp_regent
+			liege = scope:target_ceremonial_liege
+		}
+		add_hook = {
+			target = scope:ceremonial_liege
+			type = favor_hook
+		}
+		scope:ceremonial_liege = {
+			add_opinion = {
+				target = root
+				modifier = grateful_opinion
+				opinion = 50
+			}
+		}
+		every_in_list = {
+			list = attackers
+			limit = {
+				NOT = { this = root }
+			}
+			custom = faction_member_custom
+			add_opinion = {
+				target = root
+				modifier = respect_opinion
+				opinion = 25
+			}
+		}
+		stress_impact = {
+			ambitious = minor_stress_impact_gain
+			arbitrary = minor_stress_impact_gain
+			arrogant = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 100
+			ai_value_modifier = {
+				ai_greed = -0.5
+				ai_boldness = -0.5
+				ai_honor = 0.5
+			}
+		}
+	}
+
+	option = {
+		name = EVENT_Faction_Restore_ceremonial_liege.Followup.OPTION_B
+		EFFECT_Replace_dfp_regent = {
+			old_dfp_regent = scope:target_dfp_regent
+			new_dfp_regent = scope:attacker
+		}
+		add_tyranny = major_tyranny_gain
+		reverse_add_opinion = {
+			target = scope:ceremonial_liege
+			modifier = angry_opinion
+			opinion = -50
+		}
+		every_in_list = {
+			list = attackers
+			limit = {
+				NOR = {
+					this = root
+					house ?= root.house
+				}
+			}
+			custom = faction_member_custom
+			add_opinion = {
+				target = root
+				modifier = angry_opinion
+				opinion = -25
+			}
+		}
+		stress_impact = {
+			honest = minor_stress_impact_gain
+			just = minor_stress_impact_gain
+			content = minor_stress_impact_gain
+			humble = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = -50
+			ai_value_modifier = {
+				ai_greed = 0.5
+				ai_boldness = 0.5
+				ai_honor = -0.5
+			}
+		}
+	}
+}
+
+
+##### ================================================================================================================================================
+##### 取代实权摄政 #####
+##### ================================================================================================================================================
+
+### ————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
+### 11.取代实权摄政派系诉求（实权摄政触发）
+EVENT_Faction_Dfp_regency.11 = {
+	type = letter_event
+	sender = scope:faction_leader
+	opening = "EVENT_Faction_Replace_dfp_regent.Demand.OPENING"
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { tgp_has_ceremonial_liege_title_trigger = yes }
+				desc = "EVENT_Faction_Replace_dfp_regent.Demand.DESC_CEREMONIAL_LIEGE"
+			}
+			desc = "EVENT_Faction_Replace_dfp_regent.Demand.DESC"
+		}
+	}
+	
+	trigger = {
+		exists = scope:faction
+	}
+
+	immediate = {
+		# 设置实权摄政相关Scope
+		EFFECT_Set_dfp_regency_scopes_BY_DFP_REGENT = yes
+		# scope:target_dfp_regent					【实权摄政】
+		# scope:target_ruling_title					【实权头衔】
+		# scope:target_ceremonial_liege				【礼节性君主】
+		# scope:target_ceremonial_title				【礼节性头衔】
+		# scope:target_story_cycle_dfp_regent		【实权摄政故事】
+		# scope:target_story_cycle_ceremonial_liege	【礼节性君主故事】
+	}
+
+	# 选项1：接受派系诉求
+	option = {
+		name = "FACTION_DEMAND_ACCEPT"
+		# 恐怖值惩罚
+		add_dread = medium_dread_loss
+		# 正统性惩罚
+		faction_accept_demand_legitimacy_effect = yes
+		# 威望惩罚
+		add_prestige = -500
+		# 加上角色FLAG以防止派系领袖触发篡夺实权摄政事件
+		scope:faction_leader = {
+			if = {
+				limit = { NOT = { has_character_flag = FLAG_Should_not_trigger_dfp_regent_usurp_event } }
+				add_character_flag = FLAG_Should_not_trigger_dfp_regent_usurp_event
+			}
+		}
+		# 取代实权摄政效果
+		EFFECT_Replace_dfp_regent = {
+			old_dfp_regent = scope:target_dfp_regent
+			new_dfp_regent = scope:faction_leader
+		}
+		add_character_flag = {
+			flag = recent_replace_regent_faction_war
+			years = 10
+		}
+		# 事件通知派系领袖
+		scope:faction_leader = {
+			trigger_event = { id = EVENT_Faction_Dfp_regency.12 }
+		}
+		# 销毁派系
+		scope:faction = {
+			if = {
+				limit = { exists = this }
+				destroy_faction = yes
+			}
+		}
+		# 触发派系诉求接受On Action
+		trigger_event = { on_action = on_faction_demand_accepted }
+
+		# AI选择几率：
+		ai_chance = {
+			base = 10
+			modifier = {
+				add = 90
+				scope:faction = { faction_power >= 100 }
+			}
+			modifier = {
+				add = 50
+				scope:faction = { faction_power >= 125 }
+			}
+			modifier = {
+				add = 50
+				scope:faction = { faction_power >= 150 }
+			}
+			modifier = {
+				add = 50
+				scope:faction = { faction_power >= 200 }
+			}
+			modifier = {
+				add = 50
+				any_character_war = {
+					is_war_leader = root
+					is_defender = root
+				}
+			}
+			modifier = {
+				factor = 0.1
+				any_ally = {
+					NOR = {
+						target_is_liege_or_above = root
+						target_is_vassal_or_below = root
+					}
+					max_military_strength > root.max_military_strength
+				}
+			}
+			modifier = {
+				add = 10000
+				scope:faction_leader = { is_yes_men_enabled = yes }
+			}
+			modifier = { # The Kampaku always fights
+				factor = 0
+				has_title = title:e_japan
+				government_has_flag = government_is_japan_administrative
+			}
+		}
+	}
+	# 选项2：拒绝派系诉求
+	option = {
+		name = "FACTION_DEMAND_REFUSE"
+		# 触发派系诉求拒绝On Action
+		trigger_event = { on_action = on_faction_demand_rejected }
+		# 显示内战爆发效果
+		show_as_tooltip = {
+			scope:faction = {
+				faction_start_war = {}
+			}
+		}
+		# 事件通知派系领袖
+		scope:faction_leader = {
+			trigger_event = {
+				id = EVENT_Faction_Dfp_regency.13
+				days = 1
+			}
+		}
+
+		# AI选择几率：
+		ai_chance = {
+			base = 100
+			ai_value_modifier = {
+				ai_boldness = 4.0
+			}
+			modifier = {
+				add = 50
+				scope:faction = { faction_power < 80 }
+			}
+			modifier = {
+				add = 100
+				scope:faction = { faction_power < 60 }
+			}
+			modifier = {
+				add = 1000
+				scope:faction = { faction_power < 40 }
+			}
+			modifier = {
+				add = 10000
+				scope:faction_leader = { is_no_men_enabled = yes }
+			}
+		}
+	}
+}
+
+### ————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
+### 12.还政于君派系诉求：实权摄政接受（派系领袖触发）
+EVENT_Faction_Dfp_regency.12= {
+	type = letter_event
+	sender = scope:target_dfp_regent
+	opening = "EVENT_Faction_Replace_dfp_regent.Demand_Accepted.OPENING"
+	desc = "EVENT_Faction_Replace_dfp_regent.Demand_Accepted.DESC"
+
+	immediate = {
+		show_as_tooltip = {
+			get_title = primary_title
+		}
+	}
+
+	option = {
+		name = "FACTION_DEMAND_ACCEPTED_OPT"
+	}
+}
+
+### ————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
+### 13.还政于君派系诉求：实权摄政拒绝（派系领袖触发）
+EVENT_Faction_Dfp_regency.13 = {
+	type = letter_event
+	sender = scope:target_dfp_regent
+	opening = "EVENT_Faction_Replace_dfp_regent.Demand_Refused.OPENING"
+	desc = "EVENT_Faction_Replace_dfp_regent.Demand_Refused.DESC"
+
+	option = {
+		name = "FACTION_DEMAND_REFUSED_OPT"
+		scope:faction = {
+			faction_start_war = {}
+			every_faction_member = {
+				limit = {
+					NOT = { this = scope:faction.faction_leader }
+				}
+				trigger_event = EVENT_Faction_Dfp_regency.15
+			}
+		}
+	}
+}
+
+### ————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
+### 14.还政于君派系诉求：通知派系成员诉求已发出（派系成员触发）
+EVENT_Faction_Dfp_regency.14 = {
+	type = letter_event
+	sender = scope:faction_leader
+	opening = "EVENT_Faction_Replace_dfp_regent.Demand_Notification.OPENING"
+	desc = "EVENT_Faction_Replace_dfp_regent.Demand_Notification.DESC"
+
+	option = { name = "FACTION_DEMAND_SEND_DEMAND_NOTIFICATION_OPT"	}
+}
+
+### ————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
+### 15.还政于君派系诉求：通知派系成员诉求被拒绝（派系成员触发）
+EVENT_Faction_Dfp_regency.15 = {
+	type = letter_event
+	sender = scope:target_dfp_regent
+	opening = "EVENT_Faction_Replace_dfp_regent.Demand_Refused.OPENING"
+	desc = "EVENT_Faction_Replace_dfp_regent.Demand_Refused.DESC"
+
+	option = { name = "FACTION_DEMAND_REFUSED_OPT" }
+}

@@ -1,0 +1,569 @@
+﻿namespace = EVENT_Feudal_governments
+
+### 通知：正式化行政事务 ### ————————————————————————————————————————————————————————————————————————————————————————————————————————————————
+EVENT_Feudal_governments.1 = {
+	type = character_event
+	title = EVENT_Convert_to_feudal_admin.TITLE
+	desc = EVENT_Convert_to_feudal_admin.DESC
+	theme = administrative
+	right_portrait = {
+		character = ROOT
+		animation = thinking
+	}
+
+	immediate = {
+		show_as_tooltip = {
+			EFFECT_Change_to_feudal_admin = yes
+			# 生成世族
+			if = {
+				limit = {
+					primary_title.tier >= tier_duchy
+					is_lowborn = no
+				}
+				EFFECT_Create_feudal_noble_family_title = yes
+			}
+			change_influence = 250
+		}
+	}
+
+	option = {
+		name = EVENT_Convert_to_feudal_admin.OPTION_A
+	}
+}
+
+### 篡夺了封建制封臣头衔 ### ————————————————————————————————————————————————————————————————————————————————————————————————————————————————
+EVENT_Feudal_governments.2 = {
+	type = character_event
+	title = EVENT_Feudal_vassal_title_usurped.TITLE
+	desc = EVENT_Feudal_vassal_title_usurped.DESC
+	theme = crown
+	right_portrait = {
+		character = THIS
+		animation = thinking
+	}
+
+	trigger = {
+		OR = {
+			government_has_flag = government_is_feudal
+			government_has_flag = FLAG_Government_is_Feudal
+			government_has_flag = FLAG_Government_is_Feudal_admin
+		}
+	}
+
+	immediate = {
+		scope:target_title ?= { save_scope_as = highest_title }
+	}
+
+	# 选项A：封臣契约和前统治者同步
+	option = {
+		name = EVENT_Feudal_vassal_title_usurped.OPTION_A
+
+		if = { # 继承权
+			limit = {
+				scope:target_old_subject = { has_variable = feudal_government_succession_rights_previous }
+				NOT = { vassal_contract_obligation_level:SCONTRACT_Feudal_succession_rights = scope:target_old_subject.var:feudal_government_succession_rights_previous }
+			}
+			vassal_contract_set_obligation_level = {
+				type = SCONTRACT_Feudal_succession_rights
+				level = scope:target_old_subject.var:feudal_government_succession_rights_previous
+			}
+			if = {
+				limit = { vassal_contract_obligation_level:SCONTRACT_Feudal_succession_rights = 4 }
+				EFFECT_Change_to_feudal_admin = yes
+				# 生成世族
+				if = {
+					limit = {
+						primary_title.tier >= tier_duchy
+						is_lowborn = no
+						dynasty ?= {
+							THIS != PREV.liege.dynasty
+							THIS != PREV.top_liege.dynasty
+							dynasty_prestige_level > 2
+						}
+					}
+					EFFECT_Create_feudal_noble_family_title = yes
+				}
+				# 继承法改成总督任命制
+				if = {
+					limit = { NOT = { has_realm_law = LAW_Succession_Feudal_governor_appointment } }
+					add_realm_law = LAW_Succession_Feudal_governor_appointment
+				}
+			}
+			remove_variable = feudal_government_succession_rights_previous
+		}
+		if = { # 总督候选人偏好
+			limit = {
+				scope:target_old_subject = { has_variable = feudal_admin_government_candidate_preference_previous }
+				NOT = { vassal_contract_obligation_level:SCONTRACT_Feudal_admin_candidate_preference = scope:target_old_subject.var:feudal_admin_government_candidate_preference_previous }
+			}
+			vassal_contract_set_obligation_level = {
+				type = SCONTRACT_Feudal_admin_candidate_preference
+				level = scope:target_old_subject.var:feudal_admin_government_candidate_preference_previous
+			}
+			remove_variable = feudal_admin_government_candidate_preference_previous
+		}
+		liege ?= {
+			add_opinion = {
+				target = PREV
+				modifier = OPINION_Sync_succession_rights_AGREE
+			}
+		}
+
+		ai_chance = {
+			base = 1000
+			# 如果篡位者实力雄厚
+			modifier = {
+				add = {
+					value = max_military_strength
+					divide = liege.max_military_strength
+					multiply = -25
+				}
+			}
+			# 篡位者对领主的好感（越高越可能选择此项）
+			opinion_modifier = {
+				who = THIS
+				opinion_target = liege
+				multiplier = 1
+				desc = AI_OPINION_REASON
+			}
+		}
+	}
+	# 选项B：不改
+	option = {
+		name = EVENT_Feudal_vassal_title_usurped.OPTION_B
+
+		add_legitimacy = -300
+		liege ?= {
+			add_opinion = {
+				target = PREV
+				modifier = OPINION_Sync_succession_rights_DISAGREE
+			}
+		}
+
+		ai_chance = {
+			base = -1000
+			# 如果篡位者实力雄厚
+			modifier = {
+				add = {
+					value = max_military_strength
+					divide = liege.max_military_strength
+					multiply = 25
+				}
+			}
+			# 篡位者对领主的好感（越高越不可能选择此项）
+			opinion_modifier = {
+				who = THIS
+				opinion_target = liege
+				multiplier = -1
+				desc = AI_OPINION_REASON
+			}
+		}
+	}
+}
+
+### 要求封建行政制政体：封臣收到后抉择 ### ————————————————————————————————————————————————————————————————————————————————————————————————————————————————
+EVENT_Feudal_governments.3 = {
+	type = letter_event
+	opening = EVENT_Demand_feudal_admin_government.Vassal_Choice.OPENING
+	desc = {
+		desc = EVENT_Demand_feudal_admin_government.Vassal_Choice.DESC_Beginning
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:hereditary = yes }
+				desc = EVENT_Demand_feudal_admin_government.Vassal_Choice.DESC_Hereditary
+			}
+			desc = EVENT_Demand_feudal_admin_government.Vassal_Choice.DESC_Normal
+		}
+	}
+	sender = scope:actor
+	
+	trigger = {
+		exists = scope:target_primary_title
+		scope:recipient.primary_title = scope:target_primary_title
+		scope:recipient = { target_is_liege_or_above = scope:actor }
+	}
+
+	# 选项A：接受
+	option = {
+		name = EVENT_Demand_feudal_admin_government.Vassal_Choice.OPTION_A
+		scope:actor = {
+			send_interface_toast = {
+				type = event_toast_effect_good
+				title = EVENT_Demand_feudal_admin_government.Vassal_Choice.ACCEPT
+				left_icon = scope:recipient
+				scope:recipient = { EFFECT_Demand_feudal_admin_government = YES }
+			}
+		}
+		stress_impact = {
+			greedy = medium_stress_impact_gain
+		}
+
+		ai_chance = {
+			base = 0
+			demand_admin_acceptance_modifier = yes
+			modifier = { # We increase the value to compensate for the potentially high AI values in the other options
+				factor = 2
+				always = yes
+			}
+		}
+	}
+	# 选项B：要求牵制
+	option = {
+		name = EVENT_Demand_feudal_admin_government.Vassal_Choice.OPTION_B
+		trigger = {
+			NOT = {
+				has_hook_of_type = {
+					target = scope:actor
+					type = favor_hook
+				}
+			}
+			scope:hook = no
+		}
+		show_as_unavailable = { scope:hook = yes }
+		custom_description_no_bullet = {
+			text = TT_If_actor_accepts
+			object = scope:actor
+		}
+		show_as_tooltip = {
+			add_hook = {
+				target = scope:actor
+				type = favor_hook
+			}
+			EFFECT_Change_to_feudal_admin = yes
+		}
+		scope:actor = {
+			trigger_event = {
+				id = EVENT_Feudal_governments.4
+				days = 5
+			}
+		}
+
+		ai_chance = {
+			base = 100
+			modifier = {
+				add = {
+					value = 50
+					# This goes double for your Powerful Vassals. A better contract is likely to be much more important than a short-term payout.
+					if = {
+						limit = { is_powerful_vassal_of = scope:actor }
+						add = 100
+					}
+				}
+				this.liege = scope:actor
+			}
+			modifier = {
+				has_trait = ambitious
+				add = 50
+			}
+		}
+	}
+	# 选项C：要求金钱
+	option = {
+		name = EVENT_Demand_feudal_admin_government.Vassal_Choice.OPTION_C
+		trigger = { scope:hook = no }
+		show_as_unavailable = { scope:hook = yes }
+		save_scope_value_as = {
+			name = gold
+			value = yes
+		}
+		custom_description_no_bullet = {
+			text = TT_If_actor_accepts
+			object = scope:actor
+		}
+		show_as_tooltip = {
+			EFFECT_Change_to_feudal_admin = yes
+		}
+		scope:actor = {
+			trigger_event = {
+				id = EVENT_Feudal_governments.5
+				days = 5
+			}
+		}
+		ai_chance = {
+			base = 100
+			modifier = {
+				add = 50 # More likely to ask for gold if they're poor
+				scope:recipient.short_term_gold < medium_gold_value
+			}
+			modifier = {
+				add = { # Much more likely to ask for gold if involved in one of their own wars (they want to win).
+					value = 50
+					if = {
+						# Especially true if they're in debt!
+						limit = { gold < 0 }
+						add = 150
+					}
+				}
+				is_at_war = yes
+				any_character_war = { is_war_leader = scope:recipient }
+			}
+			modifier = {
+				has_trait = greedy
+				add = 50
+			}
+			modifier = {
+				ai_greed < high_negative_ai_value
+				add = -50
+			}
+		}
+	}
+	# 选项D：拒绝
+	option = {
+		name = EVENT_Demand_feudal_admin_government.Vassal_Choice.OPTION_D
+		trigger = { scope:hook = no }
+		show_as_unavailable = { scope:hook = yes }
+		scope:actor = {
+			send_interface_toast = {
+				type = event_toast_effect_bad
+				title = EVENT_Demand_feudal_admin_government.Vassal_Choice.REFUSE
+				left_icon = scope:recipient
+				custom_tooltip = TT_Demand_feudal_admin_government_Vassal_Refuse
+			}
+			if = {
+				limit = { is_ai = yes }
+				add_opinion = {
+					modifier = angry_opinion
+					target = scope:recipient
+					opinion = -15
+				}
+			}
+		}
+		
+		ai_chance = {
+			base = 20
+			opinion_modifier = {
+				opinion_target = scope:actor
+				multiplier = -0.5
+			}
+			modifier = {
+				has_dread_level_towards = {
+					target = scope:actor
+					level = 1
+				}
+				add = -15
+			}
+			modifier = {
+				has_dread_level_towards = {
+					target = scope:actor
+					level = 2
+				}
+				add = -30
+			}
+			modifier = {
+				has_trait = stubborn
+				add = 25
+			}
+			modifier = {
+				has_trait = arrogant
+				add = 25
+			}
+			modifier = {
+				has_trait = ambitious
+				add = -25
+			}
+		}
+	}
+}
+
+### 要求封建行政制政体：领主回应封臣的要求（牵制） ### ————————————————————————————————————————————————————————————————————————————————————————————————————————————————
+EVENT_Feudal_governments.4 = {
+	type = letter_event
+	opening = EVENT_Demand_feudal_admin_government.Liege_Reply.OPENING
+	desc = {
+		desc = EVENT_Demand_feudal_admin_government.Liege_Reply.DESC_Beginning
+		desc = EVENT_Demand_feudal_admin_government.Liege_Reply_Hook.DESC_Hook
+	}
+	sender = scope:recipient
+
+	trigger = {
+		exists = scope:target_primary_title
+		scope:recipient.primary_title = scope:target_primary_title
+		scope:recipient = { target_is_liege_or_above = scope:actor }
+	}
+
+	# 选项A：接受
+	option = {
+		name = EVENT_Demand_feudal_admin_government.Liege_Reply_Hook.OPTION_A
+		scope:recipient = {
+			send_interface_toast = {
+				type = event_toast_effect_neutral
+				title = EVENT_Demand_feudal_admin_government.Liege_Reply.ACCEPT
+				left_icon = scope:actor
+				right_icon = scope:target_primary_title
+				add_hook = {
+					target = scope:actor
+					type = favor_hook
+				}
+				EFFECT_Demand_feudal_admin_government = YES
+			}
+		}
+		stress_impact = {
+			arrogant = medium_stress_impact_gain
+		}
+
+		ai_chance = {
+			base = 75
+			opinion_modifier = {
+				opinion_target = scope:recipient
+				multiplier = 0.5
+			}
+		}
+	}
+	# 选项B：拒绝
+	option = {
+		name = EVENT_Demand_feudal_admin_government.Liege_Reply_Hook.OPTION_B
+		scope:recipient = {
+			send_interface_toast = {
+				type = event_toast_effect_bad
+				title = EVENT_Demand_feudal_admin_government.Liege_Reply.REFUSE
+				left_icon = scope:actor
+				right_icon = scope:target_primary_title
+				custom_tooltip = TT_Demand_feudal_admin_government_Vassal_Refuse
+				# Opinion
+				if = {
+					limit = {
+						scope:actor = { is_ai = yes }
+					}
+					reverse_add_opinion = {
+						target = scope:actor
+						modifier = angry_opinion
+						opinion = -25
+					}
+				}
+			}
+		}
+
+		ai_chance = {
+			base = 10
+		}
+	}
+	# 选项C：使用牵制
+	option = {
+		name = EVENT_Demand_feudal_admin_government.Liege_Reply_Hook.OPTION_C
+		trigger = { has_strong_usable_hook = scope:recipient }
+		scope:recipient = {	
+			send_interface_toast = {
+				type = event_toast_effect_neutral
+				title = EVENT_Demand_feudal_admin_government.Liege_Reply.FORCED_BY_HOOK
+				left_icon = scope:actor
+				right_icon = scope:target_primary_title
+				scope:actor = { use_hook = scope:recipient }
+				EFFECT_Demand_feudal_admin_government = YES
+			}
+		}
+
+		ai_chance = {
+			base = 100
+			ai_value_modifier = {
+				ai_rationality = 1
+			}
+		}
+	}
+}
+
+### 要求封建行政制政体：领主回应封臣的要求（金钱） ### ————————————————————————————————————————————————————————————————————————————————————————————————————————————————
+EVENT_Feudal_governments.5 = {
+	type = letter_event
+	opening = EVENT_Demand_feudal_admin_government.Liege_Reply.OPENING
+	desc = {
+		desc = EVENT_Demand_feudal_admin_government.Liege_Reply.DESC_Beginning
+		desc = EVENT_Demand_feudal_admin_government.Liege_Reply_Gold.DESC_Gold
+	}
+	sender = scope:recipient
+	
+	trigger = {
+		exists = scope:target_primary_title
+		scope:recipient.primary_title = scope:target_primary_title
+		scope:recipient = { target_is_liege_or_above = scope:actor }
+	}
+
+	# 选项A：接受
+	option = {
+		name = EVENT_Demand_feudal_admin_government.Liege_Reply_Gold.OPTION_A
+		scope:recipient = {
+			send_interface_toast = {
+				type = event_toast_effect_neutral
+				title = EVENT_Demand_feudal_admin_government.Liege_Reply.ACCEPT
+				left_icon = scope:actor
+				right_icon = scope:target_primary_title
+				EFFECT_Demand_feudal_admin_government = yes
+			}
+		}
+		stress_impact = {
+			greedy = medium_stress_impact_gain
+		}
+
+		ai_chance = {
+			base = 75
+			ai_value_modifier = {
+				ai_greed = -1
+				ai_rationality = 0.5
+			}
+			modifier = {
+				factor = 0.2
+				gold <= 0
+			}
+			opinion_modifier = {
+				opinion_target = scope:recipient
+				multiplier = 0.5
+			}
+		}
+	}
+	# 选项B：拒绝
+	option = {
+		name = EVENT_Demand_feudal_admin_government.Liege_Reply_Gold.OPTION_B
+		scope:recipient = {
+			send_interface_toast = {
+				type = event_toast_effect_bad
+				title = EVENT_Demand_feudal_admin_government.Liege_Reply.REFUSE
+				left_icon = scope:actor
+				right_icon = scope:target_primary_title
+				custom_tooltip = TT_Demand_feudal_admin_government_Vassal_Refuse
+				if = {
+					limit = {
+						scope:actor = { is_ai = yes }
+					}
+					reverse_add_opinion = {
+						target = scope:actor
+						modifier = angry_opinion
+						opinion = -25
+					}
+				}
+			}
+		}
+
+		ai_chance = {
+			base = 10
+			modifier = {
+				add = 100
+				gold < medium_gold_value
+			}
+		}
+	}
+	# 选项C：使用牵制
+	option = {
+		name = EVENT_Demand_feudal_admin_government.Liege_Reply_Gold.OPTION_C
+		trigger = { has_strong_usable_hook = scope:recipient }
+		save_scope_value_as = { # Cancel extra gold
+			name = gold
+			value = no
+		}
+		scope:recipient = {	
+			send_interface_toast = {
+				type = event_toast_effect_neutral
+				title = EVENT_Demand_feudal_admin_government.Liege_Reply.FORCED_BY_HOOK
+				left_icon = scope:actor
+				right_icon = scope:target_primary_title
+				scope:actor = { use_hook = scope:recipient }
+				EFFECT_Demand_feudal_admin_government = YES
+			}
+		}
+
+		ai_chance = {
+			base = 100
+			ai_value_modifier = {
+				ai_rationality = 1
+			}
+		}
+	}
+}

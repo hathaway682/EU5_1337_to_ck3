@@ -1,0 +1,113 @@
+﻿# 实权摄政强力封臣支持者数量
+normalize_regent_power_regent_poweful_supporter_amount = {
+	value = {
+		every_in_list = {
+			variable = list_normalize_regent_power_regent_powerful_supporter
+			add = 1
+		}
+	}
+}
+# 实权摄政普通封臣支持者数量
+normalize_regent_power_regent_supporter_amount = {
+	value = {
+		every_in_list = {
+			variable = list_normalize_regent_power_regent_supporter
+			add = 1
+		}
+	}
+}
+
+# 领主强力封臣支持者数量
+normalize_regent_power_liege_powerful_supporter_amount = {
+	value = {
+		every_in_list = {
+			variable = list_normalize_regent_power_liege_powerful_supporter
+			add = 1
+		}
+	}
+}
+# 领主普通封臣支持者数量
+normalize_regent_power_liege_supporter_amount = {
+	value = {
+		every_in_list = {
+			variable = list_normalize_regent_power_liege_supporter
+			add = 1
+		}
+	}
+}
+
+# 维持中立者
+normalize_regent_power_neutral_amount = {
+	value = {
+		every_in_list = {
+			variable = list_normalize_regent_power_neutral
+			add = 1
+		}
+	}
+}
+
+dfp_regency_stability_change_rate = {
+	value = {
+		value = 0.5
+		if = {
+			limit = { var:struggle_ruling_title.holder ?= { is_in_civil_war = yes } }
+			add = -1
+		} 
+		else_if = {
+			limit = { var:struggle_ruling_title.holder ?= { is_at_war = yes } }
+			add = -0.5
+		}
+
+		if = {
+			limit = { var:struggle_ruling_title.holder ?= { has_realm_law = crown_authority_N2 } }
+			add = -0.2
+		}
+		else_if = {
+			limit = { var:struggle_ruling_title.holder ?= { has_realm_law = crown_authority_N1 } }
+			add = -0.2
+		}
+		else_if = {
+			limit = { var:struggle_ruling_title.holder ?= { has_realm_law = crown_authority_0 } }
+			add = 0
+		}
+		else_if = {
+			limit = { var:struggle_ruling_title.holder ?= { has_realm_law = crown_authority_1 } }
+			add = 0.1
+		}
+		else_if = {
+			limit = { var:struggle_ruling_title.holder ?= { has_realm_law = crown_authority_2 } }
+			add = 0.2
+		}
+		else_if = {
+			limit = { var:struggle_ruling_title.holder ?= { has_realm_law = crown_authority_3 } }
+			add = 0.3
+		}
+	}
+}
+
+dfp_regency_normalization_level_change_rate = {
+	value = {
+		value = var:dfp_regency_stability
+		multiply = 0.01
+		if = {
+			limit = { var:struggle_ceremonial_title.holder ?= { subject_contract_has_flag = FLAG_Ceremonial_liege_power_NEGLIGIBLE_FIGURE } }
+			add = 0.5
+		}
+		else_if = {
+			limit = { var:struggle_ceremonial_title.holder ?= { subject_contract_has_flag = FLAG_Ceremonial_liege_power_STRINGED_PUPPET } }
+			add = 0.25
+		}
+		else_if = {
+			limit = { var:struggle_ceremonial_title.holder ?= { subject_contract_has_flag = FLAG_Ceremonial_liege_power_CEREMONIAL_ONLY } }
+			add = 0
+		}
+		else_if = {
+			limit = { var:struggle_ceremonial_title.holder ?= { subject_contract_has_flag = FLAG_Ceremonial_liege_power_SHIFTING_POWER } }
+			add = -0.5
+		}
+		else_if = {
+			limit = { var:struggle_ceremonial_title.holder ?= { subject_contract_has_flag = FLAG_Ceremonial_liege_power_LEGITIMATE_AUTHORITY } }
+			add = -1
+		}
+	}
+}

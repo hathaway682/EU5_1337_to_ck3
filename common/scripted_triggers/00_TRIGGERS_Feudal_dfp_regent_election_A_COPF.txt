@@ -1,0 +1,27 @@
+﻿TRIGGER_Feudal_ruling_dfp_regent_elector_limit_direct_vassals = {
+	OR = { #1 or 2 tiers of difference for Electors.
+		scope:title = { tier = tier_county }
+		AND = {
+			scope:title = { tier = tier_duchy }
+			highest_held_title_tier >= 1
+		}
+		AND = {
+			scope:title = { tier = tier_kingdom }
+			highest_held_title_tier >= 2
+		}
+		AND = {
+			scope:title = { tier = tier_empire }
+			highest_held_title_tier >= 3
+		}
+	}
+	any_held_title = { #Elector title must be a de jure vassal of the title being voted on; multi-Dukes (or similar) might have two duchies in multiple electoral domains, which they should be able to vote on. This is only valid for the highest-tier title (so a Duke-Elector who also owns a County which is an electoral title for another title does not get a vote from that county).
+		tier = root.highest_held_title_tier
+		exists = de_jure_liege
+		target_is_de_jure_liege_or_above = scope:title
+	}
+	# 不是礼节性君主
+	NOR = {
+		has_character_flag = FLAG_Ceremonial_liege
+		has_character_flag = ceremonial_liege_flag
+	}
+}

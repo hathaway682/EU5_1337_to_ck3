@@ -1,0 +1,697 @@
+﻿namespace = EVENT_Feudal_subject_contracts
+
+### 001.事件：要求【封臣】通过总督委任封臣契约 ### ————————————————————————————————————————————————————————————————————————————————————————————————————————————————
+EVENT_Feudal_subject_contracts.1 = {
+	type = character_event
+	title = "EVENT_Demand_governor_appointment_succession_right.TITLE"
+	desc = "EVENT_Demand_governor_appointment_succession_right.DESC"
+	theme = administrative
+	left_portrait = {
+		character = scope:target_vassal
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:target_liege
+		animation = frontend_center_idle
+	}
+
+	immediate = {
+		THIS = { save_scope_as = target_vassal }
+		liege ?= { save_scope_as = target_liege }
+		scope:target_vassal = {
+			add_character_flag = FLAG_Vassal_deciding_to_become_governor_or_not
+		}
+	}
+
+	## 选项A：同意成为总督
+	option = {
+		name = "EVENT_Demand_governor_appointment_succession_right.OPTION_A"
+
+		EFFECT_Change_to_feudal_admin = yes
+		if = {
+			limit = { NOT = { has_realm_law = LAW_Succession_Feudal_governor_appointment } }
+			add_realm_law = LAW_Succession_Feudal_governor_appointment
+		}
+		# 生成世族
+		if = {
+			limit = {
+				primary_title.tier >= tier_duchy
+				is_lowborn = no
+				dynasty ?= {
+					THIS != PREV.liege.dynasty
+					THIS != PREV.top_liege.dynasty
+					dynasty_prestige_level > 2
+				}
+			}
+			EFFECT_Create_feudal_noble_family_title = yes
+		}
+		# 清理监察官
+		if = {
+			limit = {
+				exists = diarch
+				has_diarchy_type = DIARCHY_Feudal_subject_supervisor
+			}
+			end_diarchy = yes
+		}
+		if = {
+			limit = { has_character_flag = FLAG_Vassal_deciding_to_become_governor_or_not }
+			remove_character_flag = FLAG_Vassal_deciding_to_become_governor_or_not
+		}
+		# 事件通知领主（暂时禁用以防止打扰到玩家）
+		# scope:target_liege = {
+		# 	trigger_event = {
+		# 		id = EVENT_Feudal_subject_contracts.2
+		# 		delayed = yes
+		# 	}
+		# }
+		
+		# AI选择几率：
+		ai_chance = {
+			base = 0
+			demand_admin_acceptance_modifier = yes
+			modifier = {
+				factor = 2
+				always = yes
+			}
+		}
+	}
+	## 选项B：奋起一战
+	option = {
+		name = "EVENT_Demand_governor_appointment_succession_right.OPTION_B"
+
+		trigger = { NOT = { is_imprisoned_by = scope:target_liege } }
+		show_as_unavailable = { always = yes }
+
+		# 如果没有监察官就直接开战
+		if = {
+			limit = {
+				NOR = {
+					exists = diarch
+					has_diarchy_type = DIARCHY_Feudal_subject_supervisor
+				}
+			}
+			hidden_effect = {
+				vassal_contract_set_obligation_level = {
+					type = SCONTRACT_Feudal_succession_rights
+					level = 3
+				}
+				EFFECT_Start_Restore_succession_rights_war_with_faction = {
+					LIEGE = scope:target_liege
+				}
+				# 事件通知领主
+				scope:target_liege = {
+					trigger_event = {
+						id = EVENT_Feudal_subject_contracts.3
+						days = 1
+					}
+				}
+			}
+			
+		}
+		# 如果有则先看监察官如何行动
+		else = {
+			diarch ?= {
+				trigger_event = {
+					id = EVENT_Feudal_subject_contracts.4
+					days = 1
+				}
+			}
+			custom_tooltip = TT_Supervisor_may_take_action
+		}
+		# 无论如何向玩家展示可能的开战后果
+		show_as_tooltip = {
+			EFFECT_Start_Restore_succession_rights_war_with_faction = {
+				LIEGE = scope:target_liege
+			}
+		}
+
+		# AI选择几率：
+		ai_chance = {
+			base = 20
+			opinion_modifier = {
+				opinion_target = scope:actor
+				multiplier = -0.5
+			}
+			modifier = {
+				has_dread_level_towards = {
+					target = scope:actor
+					level = 1
+				}
+				add = -15
+			}
+			modifier = {
+				has_dread_level_towards = {
+					target = scope:actor
+					level = 2
+				}
+				add = -30
+			}
+			modifier = {
+				has_trait = stubborn
+				add = 25
+			}
+			modifier = {
+				has_trait = arrogant
+				add = 25
+			}
+			modifier = {
+				has_trait = ambitious
+				add = -25
+			}
+		}
+	}
+}
+
+### 002.事件：通知【领主】封臣接受要求 ### ————————————————————————————————————————————————————————————————————————————————————————————————————————————————
+EVENT_Feudal_subject_contracts.2 = {
+	type = letter_event
+	opening = "EVENT_Demand_governor_appointment_succession_right.Vassal_Accept.OPENING"
+	desc = "EVENT_Demand_governor_appointment_succession_right.Vassal_Accept.DESC"
+	sender = scope:target_vassal
+
+	immediate = {
+		show_as_tooltip = {
+			scope:target_vassal = {
+				EFFECT_Change_to_feudal_admin = yes
+				add_realm_law = LAW_Succession_Feudal_governor_appointment
+			}
+		}
+	}
+
+	option = {
+		name = "EVENT_Demand_governor_appointment_succession_right.Vassal_Accept.OPTION_A"
+	}
+}
+
+### 003.事件：通知【领主】封臣拒绝要求并开战 ### ————————————————————————————————————————————————————————————————————————————————————————————————————————————————
+EVENT_Feudal_subject_contracts.3 = {
+	type = letter_event
+	opening = "EVENT_Demand_governor_appointment_succession_right.Vassal_Refuse.OPENING"
+	desc = {
+		desc = "EVENT_Demand_governor_appointment_succession_right.Vassal_Refuse.DESC"
+		triggered_desc = {
+			trigger = {
+				scope:target_supervisor = { is_imprisoned_by = scope:target_vassal }
+			}
+			desc = "EVENT_Demand_governor_appointment_succession_right.Supervisor_imprisoned.DESC"
+		}
+	}
+	sender = scope:target_vassal
+
+	immediate = {
+		show_as_tooltip = {
+			scope:target_vassal = {
+				if = {
+					limit = { exists = joined_faction }
+					joined_faction = { faction_start_war = {} }
+				}
+				else = {
+					start_war = {
+						target = scope:target_liege
+						casus_belli = CASUSBELLI_Faction_war_Restore_succession_rights
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = "EVENT_Demand_governor_appointment_succession_right.Vassal_Refuse.OPTION_A"
+	}
+}
+
+### 004.事件：【监察官】发现谋反将至，做出抉择 ### ————————————————————————————————————————————————————————————————————————————————————————————————————————————————
+EVENT_Feudal_subject_contracts.4 = {
+	type = character_event
+	title = "EVENT_Demand_governor_appointment_succession_right.Supervisor_decision.TITLE"
+	desc = "EVENT_Demand_governor_appointment_succession_right.Supervisor_decision.DESC"
+	theme = administrative
+	left_portrait = {
+		character = scope:target_supervisor
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:target_vassal
+		animation = frontend_center_idle
+	}
+
+	immediate = {
+		save_scope_as = target_supervisor
+	}
+
+	## 选项A：立即阻止封臣（成功）
+	option = {
+		name = "EVENT_Demand_governor_appointment_succession_right.Supervisor_decision.OPTION_A"
+		trigger = {
+			# 如果检察官被监禁则必然失败
+			scope:target_supervisor = { is_imprisoned = no }
+		}
+
+		scope:target_vassal = {
+			if = {
+				limit = { is_alive = yes }
+				# 领主囚禁封臣
+				scope:target_liege = {
+					imprison = {
+						target = scope:target_vassal
+						type = house_arrest
+					}
+				}
+				# 事件通知封臣
+				trigger_event = {
+					id = EVENT_Feudal_subject_contracts.5
+				}
+				# 事件通知领主决定如何处置封臣
+				if = {
+					limit = { is_landed = yes }
+					scope:target_liege = {
+						trigger_event = {
+							id = EVENT_Feudal_subject_contracts.6
+						}
+					}
+				}
+			}
+		}
+
+		# AI选择几率：
+		ai_chance = {
+			base = 0
+
+			opinion_modifier = {
+				opinion_target = scope:target_liege
+				multiplier = 0.5
+			}
+			modifier = {
+				add = liege.diarchy_swing
+			}
+		}
+	}
+	## 选项B：立即阻止封臣（失败）
+	option = {
+		name = "EVENT_Demand_governor_appointment_succession_right.Supervisor_decision.OPTION_B"
+
+		scope:target_vassal = {
+			# 监察官被监禁
+			if = {
+				limit = {
+					exists = diarch
+					has_diarchy_type = DIARCHY_Feudal_subject_supervisor
+				}
+				end_diarchy = yes
+			}
+			if = {
+				limit = { scope:target_supervisor = { is_imprisoned = no } }
+				imprison = {
+					target = scope:target_supervisor
+					type = house_arrest
+				}
+				# 事件通知封臣
+				scope:target_vassal = {
+					trigger_event = {
+						id = EVENT_Feudal_subject_contracts.10
+						delayed = yes
+					}
+				}
+			}
+			vassal_contract_set_obligation_level = {
+				type = SCONTRACT_Feudal_succession_rights
+				level = 3
+			}
+			# 开战
+			EFFECT_Start_Restore_succession_rights_war_with_faction = {
+				LIEGE = scope:target_liege
+			}
+		}
+		# 事件通知领主
+		scope:target_liege = {
+			trigger_event = {
+				id = EVENT_Feudal_subject_contracts.3
+			}
+		}
+
+		# AI选择几率：
+		ai_chance = {
+			base = 0
+
+			opinion_modifier = {
+				opinion_target = scope:target_liege
+				multiplier = 0.5
+			}
+			modifier = {
+				add = {
+					value = liege.diarchy_swing
+					multiply = -1
+				}
+			}
+			# 如果检察官被监禁则必然失败
+			modifier = {
+				factor = 0
+				add = 1000
+				is_imprisoned_by = scope:target_vassal
+			}
+		}
+	}
+	## 选项C：这不值得
+	option = {
+		name = "EVENT_Demand_governor_appointment_succession_right.Supervisor_decision.OPTION_C"
+		trigger = {
+			# 如果检察官被监禁则没机会选择
+			is_imprisoned = no
+		}
+
+		scope:target_vassal = {
+			vassal_contract_set_obligation_level = {
+				type = SCONTRACT_Feudal_succession_rights
+				level = 3
+			}
+			# 开战
+			EFFECT_Start_Restore_succession_rights_war_with_faction = {
+				LIEGE = scope:target_liege
+			}
+		}
+		# 事件通知领主
+		scope:target_liege = {
+			trigger_event = {
+				id = EVENT_Feudal_subject_contracts.3
+			}
+		}
+
+		# AI选择几率：
+		ai_chance = {
+			base = -25
+			opinion_modifier = {
+				opinion_target = scope:target_liege
+				multiplier = -1
+			}
+			modifier = {
+				add = {
+					value = liege.diarchy_swing
+					multiply = -0.5
+				}
+			}
+			modifier = {
+				add = -1000
+				has_trait = loyal
+			}
+		}
+	}
+}
+
+### 005.事件：监察官成功接管权力，通知【封臣】被监禁 ### ————————————————————————————————————————————————————————————————————————————————————————————————————————————————
+EVENT_Feudal_subject_contracts.5 = {
+	type = letter_event
+	opening = "EVENT_Demand_governor_appointment_succession_right.Supervisor_succeed_Subject.OPENING"
+	desc = "EVENT_Demand_governor_appointment_succession_right.Supervisor_succeed_Subject.DESC"
+	sender = scope:target_supervisor
+
+	immediate = {
+		show_as_tooltip = {
+			# 领主囚禁封臣
+			scope:target_liege = {
+				imprison = {
+					target = scope:target_vassal
+					type = house_arrest
+				}
+			}
+		}
+	}
+
+	option = {
+		name = "EVENT_Demand_governor_appointment_succession_right.Supervisor_succeed_Subject.OPTION_A"
+	}
+}
+
+### 006.事件：监察官成功接管权力，通知【领主】做出抉择处置封臣 ### ————————————————————————————————————————————————————————————————————————————————————————————————————————————————
+EVENT_Feudal_subject_contracts.6 = {
+	type = letter_event
+	opening = "EVENT_Demand_governor_appointment_succession_right.Supervisor_succeed_Liege.OPENING"
+	desc = "EVENT_Demand_governor_appointment_succession_right.Supervisor_succeed_Liege.DESC"
+	sender = scope:target_supervisor
+
+	immediate = {
+		show_as_tooltip = {
+			# 领主囚禁封臣
+			scope:target_liege = {
+				imprison = {
+					target = scope:target_vassal
+					type = house_arrest
+				}
+			}
+		}
+	}
+
+	# 选项A：监察官成为总督
+	option = {
+		name = "EVENT_Demand_governor_appointment_succession_right.Supervisor_succeed_Liege.OPTION_A"
+
+		# 监察官接管封臣的权力并成为总督
+		custom_tooltip = {
+			text = TT_Supervisor_takes_power
+			scope:target_vassal = {
+				EFFECT_Transfer_subject_power_to_supervisor = {
+					TARGET_DIARCH = scope:target_supervisor
+				}
+				trigger_event = {
+					id = EVENT_Feudal_subject_contracts.7
+					days = 1
+				}
+			}
+		}
+
+		# AI选择几率：
+		ai_chance = {
+			base = 1000
+
+			modifier = {
+				scope:target_vassal = { is_ai = no }
+				add = -2000
+			}
+		}
+	}
+	# 选项B：剥夺封臣的全部头衔
+	option = {
+		name = "EVENT_Demand_governor_appointment_succession_right.Supervisor_succeed_Liege.OPTION_B"
+
+		create_title_and_vassal_change = {
+			type = revoked
+			save_scope_as = change
+			add_claim_on_loss = yes
+		}
+		scope:target_vassal = {
+			every_held_title = {
+				limit = {
+					tier >= tier_county
+					is_noble_family_title = no
+				}
+				add_to_list = LIST_Revoked_titles
+				change_title_holder = {
+					holder = scope:target_liege
+					change = scope:change
+				}
+			}
+			hidden_effect = {
+				every_vassal = {
+					limit = { liege != scope:target_liege }
+					change_liege = {
+						liege = scope:target_liege
+						change = scope:change
+					}
+				}
+				if = {
+					limit = {
+						exists = diarch
+						has_diarchy_type = DIARCHY_Feudal_subject_supervisor 
+					}
+					end_diarchy = yes
+				}
+			}
+			resolve_title_and_vassal_change = scope:change
+			trigger_event = {
+				id = EVENT_Feudal_subject_contracts.8
+				days = 1
+			}
+		}
+		hidden_effect = {
+			scope:target_supervisor = {
+				if = {
+					limit = { employer ?= { THIS != scope:target_liege } }
+					set_employer = scope:target_liege
+				}
+			}
+		}
+
+		# AI选择几率：
+		ai_chance = {
+			base = -1000
+
+			modifier = {
+				scope:target_vassal = { is_ai = no }
+				add = -1000
+			}
+		}
+	}
+	# 选项C：原封臣成为总督
+	option = {
+		name = "EVENT_Demand_governor_appointment_succession_right.Supervisor_succeed_Liege.OPTION_C"
+
+		custom_tooltip = TT_Vassal_remain_as_governor
+		hidden_effect = {
+			scope:target_vassal = {
+				release_from_prison = yes
+				if = {
+					limit = { NOT = { vassal_contract_obligation_level:SCONTRACT_Feudal_succession_rights = 4 } }
+					vassal_contract_set_obligation_level = {
+						type = SCONTRACT_Feudal_succession_rights
+						level = 4
+					}
+				}
+				EFFECT_Change_to_feudal_admin = yes
+				if = {
+					limit = { NOT = { has_realm_law = LAW_Succession_Feudal_governor_appointment } }
+					add_realm_law = LAW_Succession_Feudal_governor_appointment
+				}
+				# 生成世族
+				if = {
+					limit = {
+						NOT = { any_held_title = { is_noble_family_title = yes } }
+						primary_title.tier >= tier_duchy
+						is_lowborn = no
+						dynasty ?= {
+							THIS != PREV.liege.dynasty
+							THIS != PREV.top_liege.dynasty
+							dynasty_prestige_level > 2
+						}
+					}
+					EFFECT_Create_feudal_noble_family_title = yes
+				}
+				# 清理监察官
+				if = {
+					limit = {
+						exists = diarch
+						has_diarchy_type = DIARCHY_Feudal_subject_supervisor
+					}
+					end_diarchy = yes
+				}
+				trigger_event = {
+					id = EVENT_Feudal_subject_contracts.9
+					days = 1
+				}
+			}
+			scope:target_supervisor = {
+				if = {
+					limit = { employer ?= { THIS != scope:target_liege } }
+					set_employer = scope:target_liege
+				}
+			}
+		}
+
+		# AI选择几率：
+		ai_chance = {
+			base = 0
+
+			modifier = {
+				scope:target_vassal = { is_ai = no }
+				add = 1000
+			}
+		}
+	}
+
+	after = {
+		scope:target_vassal = {
+			if = {
+				limit = { has_character_flag = FLAG_Vassal_deciding_to_become_governor_or_not }
+				remove_character_flag = FLAG_Vassal_deciding_to_become_governor_or_not
+			}
+		}
+	}
+}
+
+### 007.事件：领主决定让监察官接任，通知【封臣】 ### ————————————————————————————————————————————————————————————————————————————————————————————————————————————————
+EVENT_Feudal_subject_contracts.7 = {
+	type = letter_event
+	opening = "EVENT_Demand_governor_appointment_succession_right.Supervisor_governor.OPENING"
+	desc = "EVENT_Demand_governor_appointment_succession_right.Supervisor_governor.DESC"
+	sender = scope:target_liege
+
+	immediate = {
+		custom_tooltip = TT_Supervisor_takes_power
+	}
+
+	option = {
+		name = "EVENT_Demand_governor_appointment_succession_right.Supervisor_governor.OPTION_A"
+	}
+}
+
+### 008.事件：领主决定剥夺封臣头衔，通知【封臣】 ### ————————————————————————————————————————————————————————————————————————————————————————————————————————————————
+EVENT_Feudal_subject_contracts.8 = {
+	type = letter_event
+	opening = "EVENT_Demand_governor_appointment_succession_right.Vassal_revoked.OPENING"
+	desc = "EVENT_Demand_governor_appointment_succession_right.Vassal_revoked.DESC"
+	sender = scope:target_liege
+
+	immediate = {
+		show_as_tooltip = {
+			create_title_and_vassal_change = {
+				type = revoked
+				save_scope_as = change
+				add_claim_on_loss = yes
+			}
+			every_in_list = {
+				list = LIST_Revoked_titles
+				change_title_holder = {
+					holder = scope:target_liege
+					change = scope:change
+				}
+			}
+			resolve_title_and_vassal_change = scope:change
+		}
+	}
+
+	option = {
+		name = "EVENT_Demand_governor_appointment_succession_right.Vassal_revoked.OPTION_A"
+	}
+}
+
+### 009.事件：领主决定让封臣担任总督，通知【封臣】 ### ————————————————————————————————————————————————————————————————————————————————————————————————————————————————
+EVENT_Feudal_subject_contracts.9 = {
+	type = letter_event
+	opening = "EVENT_Demand_governor_appointment_succession_right.Vassal_governor.OPENING"
+	desc = "EVENT_Demand_governor_appointment_succession_right.Vassal_governor.DESC"
+	sender = scope:target_liege
+
+	immediate = {
+		custom_tooltip = TT_Vassal_remain_as_governor
+	}
+
+	option = {
+		name = "EVENT_Demand_governor_appointment_succession_right.Vassal_governor.OPTION_A"
+	}
+}
+
+### 010.事件：监察官接管权力失败，通知【封臣】 ### ————————————————————————————————————————————————————————————————————————————————————————————————————————————————
+EVENT_Feudal_subject_contracts.10 = {
+	type = character_event
+	title = "EVENT_Demand_governor_appointment_succession_right.Supervisor_failed.TITLE"
+	desc = "EVENT_Demand_governor_appointment_succession_right.Supervisor_failed.DESC"
+	theme = administrative
+	right_portrait = {
+		character = scope:target_supervisor
+		animation = fear
+	}
+
+	immediate = {
+		show_as_tooltip = {
+			# 封臣囚禁监察官
+			scope:target_vassal = {
+				imprison = {
+					target = scope:target_supervisor
+					type = house_arrest
+				}
+			}
+		}
+	}
+
+	option = {
+		name = "EVENT_Demand_governor_appointment_succession_right.Supervisor_failed.OPTION_A"
+	}
+}

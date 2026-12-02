@@ -1,0 +1,250 @@
+﻿### 连接到原版触发器 ### ============================================================================================================================================
+
+# 战争开始时
+on_war_started = {
+	on_actions = {
+		ON_Autonomous_vassal_liege_War_starts
+		ON_Autonomous_vassal_War_starts
+	}
+	# ROOT（战争的主要攻击方）
+	# scope:war（战争本身）
+	# scope:attacker（战争的主要进攻方）
+	# scope:defender（战争的主要防御方）
+}
+
+### 自定义触发器 ### ============================================================================================================================================
+
+# 领主召唤所有自治封臣进入战争
+ON_Autonomous_vassal_liege_War_starts = {
+	trigger = {
+		OR = {
+			scope:attacker = {
+				is_independent_ruler = yes
+				any_tributary = {
+					has_subject_contract_group = SCONTRACT_GROUP_Feudal_autonomous
+					NOR = {
+						is_participant_in_war = scope:war
+						is_at_war_with = scope:war.primary_attacker
+					}
+				}
+			}
+			scope:defender = {
+				is_independent_ruler = yes
+				any_tributary = {
+					has_subject_contract_group = SCONTRACT_GROUP_Feudal_autonomous
+					NOR = {
+						is_participant_in_war = scope:war
+						is_at_war_with = scope:war.primary_attacker
+					}
+				}
+			}
+		}
+	}
+	effect = {
+		scope:defender = {
+			set_variable = {
+				name = war_needed_support
+				value = scope:war
+			}
+		}
+		scope:attacker  = {
+			set_variable = {
+				name = war_needed_support
+				value = scope:war
+			}
+			# 和主要进攻方领地接壤的防守方自治封臣
+			every_neighboring_top_liege_realm_owner = {
+				limit = {
+					NOT = { is_in_list = LIST_Already_called_Defender }
+					is_tributary_of = scope:defender
+					has_subject_contract_group = SCONTRACT_GROUP_Feudal_autonomous
+					subject_contract_has_flag = FLAG_Vassal_support_wars_FORCED
+					NOR = {
+						is_participant_in_war = scope:war
+						is_at_war_with = scope:attacker
+					}
+				}
+				run_interaction = {
+					interaction = INTERACTION_Call_autonomous_vassal
+					actor = scope:defender
+					recipient = THIS
+					send_threshold = decline
+				}
+				add_to_list = LIST_Already_called_Defender
+			}
+			# 和进攻方自治封臣接壤的防守方自治封臣
+			every_tributary = {
+				limit = { has_subject_contract_group = SCONTRACT_GROUP_Feudal_autonomous }
+				every_neighboring_top_liege_realm_owner = {
+					limit = {
+						NOT = { is_in_list = LIST_Already_called_Defender }
+						is_tributary_of = scope:defender
+						has_subject_contract_group = SCONTRACT_GROUP_Feudal_autonomous
+						subject_contract_has_flag = FLAG_Vassal_support_wars_FORCED
+						NOR = {
+							is_participant_in_war = scope:war
+							is_at_war_with = scope:attacker
+						}
+					}
+					run_interaction = {
+						interaction = INTERACTION_Call_autonomous_vassal
+						actor = scope:defender
+						recipient = THIS
+						send_threshold = decline
+					}
+					add_to_list = LIST_Already_called_Defender
+				}
+			}
+		}
+		scope:defender = {
+			# 把和防守方接壤的主要进攻方的边区自治封臣召唤进战争进攻方
+			every_neighboring_top_liege_realm_owner = {
+				limit = {
+					NOT = { is_in_list = LIST_Already_called_Attacker }
+					is_tributary_of = scope:attacker
+					has_subject_contract_group = SCONTRACT_GROUP_Feudal_autonomous
+					subject_contract_has_flag = FLAG_Vassal_support_wars_FORCED
+					NOR = {
+						is_participant_in_war = scope:war
+						is_at_war_with = scope:defender
+					}
+				}
+				run_interaction = {
+					interaction = INTERACTION_Call_autonomous_vassal
+					actor = scope:attacker
+					recipient = THIS
+					send_threshold = decline
+				}
+				add_to_list = LIST_Already_called_Attacker
+			}
+			every_tributary = {
+				limit = { has_subject_contract_group = SCONTRACT_GROUP_Feudal_autonomous }
+				every_neighboring_top_liege_realm_owner = {
+					limit = {
+						NOT = { is_in_list = LIST_Already_called_Attacker }
+						is_tributary_of = scope:attacker
+						has_subject_contract_group = SCONTRACT_GROUP_Feudal_autonomous
+						subject_contract_has_flag = FLAG_Vassal_support_wars_FORCED
+						NOR = {
+							is_participant_in_war = scope:war
+							is_at_war_with = scope:defender
+						}
+					}
+					run_interaction = {
+						interaction = INTERACTION_Call_autonomous_vassal
+						actor = scope:attacker
+						recipient = THIS
+						send_threshold = decline
+					}
+					add_to_list = LIST_Already_called_Attacker
+				}
+			}
+		}
+	}
+}
+
+# 自治封臣召唤领主进入战争
+ON_Autonomous_vassal_War_starts = {
+	trigger = {
+		scope:defender = {
+			is_tributary = yes
+			has_subject_contract_group = SCONTRACT_GROUP_Feudal_autonomous
+			subject_contract_has_flag = FLAG_Liege_offer_protection_FORCED
+		}
+	}
+	effect = {
+		scope:war = {
+			if = {
+				limit = {
+					# 领主不能已经在这场战争中了
+					scope:defender.suzerain = { NOT = { is_participant_in_war = scope:war } }
+					# 同领地自治封臣内战不会呼叫领主
+					scope:attacker = {
+						trigger_if = {
+							limit = {
+								is_tributary = yes
+								has_subject_contract_group = SCONTRACT_GROUP_Feudal_autonomous
+							}
+							suzerain != scope:defender.suzerain
+						}
+						trigger_else = {
+							top_liege != scope:defender.suzerain
+						}
+					}
+					# 不是内战
+					using_civil_war_cb_trigger = no
+				}
+				scope:defender = {
+					set_variable = {
+						name = war_needed_protection
+						value = scope:war
+					}
+				}
+				run_interaction = {
+					interaction = INTERACTION_Autonomous_vassal_call_liege
+					actor = scope:defender
+					recipient = scope:defender.suzerain
+					send_threshold = decline
+				}
+			}
+		}
+	}
+}
+
+# 转移自治封臣
+ON_Autonomous_vassals_transfer = {
+	trigger = {
+		list_size = {
+			name = LIST_Autonomous_vassals_transfer
+			value > 0
+		}
+	}
+	effect = {
+		# 恢复朝贡关系 #COPF
+		hidden_effect = {
+			create_title_and_vassal_change = {
+				type = independency
+				save_scope_as = change
+				add_claim_on_loss = no
+			}
+			every_in_list = {
+				list = LIST_Autonomous_vassals_transfer
+				becomes_independent = {
+					change = scope:change
+				}
+			}
+			resolve_title_and_vassal_change = scope:change
+			every_in_list = {
+				list = LIST_Autonomous_vassals_transfer
+				start_tributary = {
+					contract_group = SCONTRACT_GROUP_Feudal_autonomous
+					suzerain = PREV
+				}
+				if = {
+					limit = { has_variable = contract_feudal_autonomous_taxes_previous }
+					tributary_contract_set_obligation_level = {
+						type = SCONTRACT_Feudal_autonomous_taxes
+						level = var:contract_feudal_autonomous_taxes_previous
+					}
+					remove_variable = contract_feudal_autonomous_taxes_previous
+				}
+				if = {
+					limit = { has_variable = contract_feudal_liege_offer_protection_previous }
+					tributary_contract_set_obligation_level = {
+						type = SCONTRACT_Feudal_liege_offer_protection
+						level = var:contract_feudal_liege_offer_protection_previous
+					}
+					remove_variable = contract_feudal_liege_offer_protection_previous
+				}
+				if = {
+					limit = { has_variable = contract_feudal_vassal_support_war_previous }
+					tributary_contract_set_obligation_level = {
+						type = SCONTRACT_Feudal_vassal_support_wars
+						level = var:contract_feudal_vassal_support_war_previous
+					}
+					remove_variable = contract_feudal_vassal_support_war_previous
+				}
+			}
+		}
+	}
+}

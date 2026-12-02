@@ -1,0 +1,775 @@
+﻿### 记录实权摄政和领主的支持者 ### ————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
+EFFECT_Records_to_dfp_regent_or_liege_supporters_list = {
+	$target_dfp_regent$ = { save_scope_as = effect_target_regent }
+	$target_liege$ = { save_scope_as = effect_target_liege }
+
+	##【实权摄政】支持者
+	if = {
+		limit = {
+			primary_title.tier >= tier_county
+			TRIGGER_Is_dfp_regent_supporter = {
+				target_regent = scope:effect_target_regent
+				target_liege = scope:effect_target_liege
+			}
+		}
+		# 实权摄政强力封臣支持者
+		if = {
+			limit = {
+				OR = {
+					is_powerful_vassal = yes
+					any_powerful_family = {
+						house_head = prev
+					}
+				}
+			}
+			scope:effect_target_regent = {
+				add_to_variable_list = {
+					name = list_normalize_regent_power_regent_powerful_supporter
+					target = prev
+				}
+			}
+			scope:effect_target_liege = {
+				add_to_variable_list = {
+					name = list_normalize_regent_power_regent_powerful_supporter
+					target = prev
+				}
+			}
+		}
+		# 实权摄政其他封臣支持者
+		else = {
+			scope:effect_target_regent = {
+				add_to_variable_list = {
+					name = list_normalize_regent_power_regent_supporter
+					target = prev
+				}
+			}
+			scope:effect_target_liege = {
+				add_to_variable_list = {
+					name = list_normalize_regent_power_regent_supporter
+					target = prev
+				}
+			}
+		}
+		
+	}
+	##【领主】支持者
+	else_if = {
+		limit = {
+			primary_title.tier >= tier_county
+			TRIGGER_Is_liege_supporter = {
+				target_regent = scope:effect_target_regent
+				target_liege = scope:effect_target_liege
+			}
+		}
+		# 领主强力封臣支持者
+		if = {
+			limit = {
+				OR = {
+					is_powerful_vassal = yes
+					any_powerful_family = {
+						house_head = prev
+					}
+				}
+			}
+			scope:effect_target_regent = {
+				add_to_variable_list = {
+					name = list_normalize_regent_power_liege_powerful_supporter
+					target = prev
+				}
+			}
+			scope:effect_target_liege = {
+				add_to_variable_list = {
+					name = list_normalize_regent_power_liege_powerful_supporter
+					target = prev
+				}
+			}
+		}
+		# 领主其他封臣支持者
+		else = {
+			scope:effect_target_regent = {
+				add_to_variable_list = {
+					name = list_normalize_regent_power_liege_supporter
+					target = prev
+				}
+			}
+			scope:effect_target_liege = {
+				add_to_variable_list = {
+					name = list_normalize_regent_power_liege_supporter
+					target = prev
+				}
+			}
+		}
+	}
+	## 中立者
+	else_if = {
+		limit = {
+			primary_title.tier >= tier_county
+		}
+		scope:effect_target_regent = {
+			add_to_variable_list = {
+				name = list_normalize_regent_power_neutral
+				target = prev
+			}
+		}
+		scope:effect_target_liege = {
+			add_to_variable_list = {
+				name = list_normalize_regent_power_neutral
+				target = prev
+			}
+		}
+	}
+}
+
+### 效果：取代实权摄政 ### ————————————————————————————————————————————————————————————————————————————————————————————————————————————————
+EFFECT_Replace_dfp_regent = {
+	$old_dfp_regent$ = { save_scope_as = old_dfp_regent }
+	$new_dfp_regent$ = { save_scope_as = new_dfp_regent }
+
+	custom_tooltip = {
+		text = TT_Replace_dfp_regent
+		EFFECT_Usurp_liege_ruling_power = {
+			old_liege = scope:old_dfp_regent
+			new_liege = scope:new_dfp_regent
+		}
+	}
+	# 转移故事
+	scope:old_dfp_regent = {
+		every_owned_story = {
+			limit = { story_type = STORYCYCLE_Dfp_regent_power_struggle }
+			make_story_owner = scope:new_dfp_regent
+			if = {
+				limit = { has_variable = dfp_regency_stability }
+				set_variable = {
+					name = dfp_regency_stability
+					value = {
+						value = var:dfp_regency_stability
+						add = -50
+					}
+				}
+			}
+		}
+	}
+	scope:new_dfp_regent = {
+		if = {
+			limit = { NOT = { has_character_flag = FLAG_Dfp_regent } }
+			add_character_flag = FLAG_Dfp_regent
+		}
+		# 囚禁前任实权摄政
+		imprison = {
+			target = scope:old_dfp_regent
+			type = house_arrest
+		}
+	}
+}
+
+### 效果：礼节性领主复政 ### ————————————————————————————————————————————————————————————————————————————————————————————————————————————————
+EFFECT_Restore_ceremonial_liege = {
+	$regent$ = { save_scope_as = effect_target_regent }
+	$liege$ = { save_scope_as = effect_target_liege }
+
+	# 记录领主的领地法律
+	EFFECT_Record_realm_laws = {
+		RECORD_SOURCE = scope:effect_target_liege
+		RECORD_TARGET = scope:effect_target_liege
+	}
+	scope:effect_target_regent = {
+		# 为摄政创建世族
+		if = {
+			limit = { NOT = { any_held_title = { is_noble_family_title = yes } } }
+			if = {
+				limit = {
+					OR = {
+						government_has_flag = government_is_feudal
+						government_has_flag = FLAG_Government_is_Feudal
+					}
+					NOT = { government_has_flag = FLAG_Government_is_Feudal_admin }
+				}
+				give_noble_family_title = {
+					name = noble_family_name
+					tier = county
+					article = DEFAULT_TITLE_NAME_ARTICLE
+					government = feudal_government
+					liege = scope:effect_target_liege
+					save_scope_as = new_title
+				}
+			}
+			else_if = {
+				limit = { government_has_flag = FLAG_Government_is_Feudal_admin }
+				give_noble_family_title = {
+					name = noble_family_name
+					tier = county
+					article = DEFAULT_TITLE_NAME_ARTICLE
+					government = GOVERNMENT_Feudal_admin
+					liege = scope:effect_target_liege
+					save_scope_as = new_title
+				}
+			}
+			scope:new_title = { set_coa = holder.house }
+			domicile ?= { move_domicile = prev.capital_province }
+		}
+		custom_tooltip = TT_Returns_all_titles_back_to_liege
+		hidden_effect = {
+			create_title_and_vassal_change = {
+				type = returned
+				save_scope_as = change
+				add_claim_on_loss = no
+			}
+			# 转移摄政的所有头衔给领主
+			every_held_title = {
+				limit = {
+					tier >= tier_county
+				}
+				change_title_holder = {
+					holder = scope:effect_target_liege
+					change = scope:change
+				}
+			}
+			# 转移摄政的所有封臣给领主
+			every_vassal = {
+				change_liege = {
+					liege = scope:effect_target_liege
+					change = scope:change
+				}
+			}
+			# 确保实权摄政依然是领主的封臣
+			scope:effect_target_regent = {
+				change_liege = {
+					liege = scope:effect_target_liege
+					change = scope:change
+				}
+			}
+			# 标记所有自治封臣
+			every_tributary = {
+				limit = { has_subject_contract_group = SCONTRACT_GROUP_Feudal_autonomous }
+				add_to_temporary_list = autonomous_vassals
+				set_variable = {
+					name = contract_feudal_autonomous_taxes_previous
+					value = vassal_contract_obligation_level:SCONTRACT_Feudal_autonomous_taxes
+				}
+				set_variable = {
+					name = contract_feudal_liege_offer_protection_previous
+					value = vassal_contract_obligation_level:SCONTRACT_Feudal_liege_offer_protection
+				}
+				set_variable = {
+					name = contract_feudal_vassal_support_war_previous
+					value = vassal_contract_obligation_level:SCONTRACT_Feudal_vassal_support_wars
+				}
+			}
+		}
+	}
+	resolve_title_and_vassal_change = scope:change
+	hidden_effect = {
+		# 转移自治封臣给领主
+		every_in_list = {
+			list = autonomous_vassals
+			start_tributary = {
+				contract_group = SCONTRACT_GROUP_Feudal_autonomous
+				suzerain = scope:effect_target_liege
+			}
+			if = {
+				limit = { has_variable = contract_feudal_autonomous_taxes_previous }
+				tributary_contract_set_obligation_level = {
+					type = SCONTRACT_Feudal_autonomous_taxes
+					level = var:contract_feudal_autonomous_taxes_previous
+				}
+				remove_variable = contract_feudal_autonomous_taxes_previous
+			}
+			if = {
+				limit = { has_variable = contract_feudal_liege_offer_protection_previous }
+				tributary_contract_set_obligation_level = {
+					type = SCONTRACT_Feudal_liege_offer_protection
+					level = var:contract_feudal_liege_offer_protection_previous
+				}
+				remove_variable = contract_feudal_liege_offer_protection_previous
+			}
+			if = {
+				limit = { has_variable = contract_feudal_vassal_support_war_previous }
+				tributary_contract_set_obligation_level = {
+					type = SCONTRACT_Feudal_vassal_support_wars
+					level = var:contract_feudal_vassal_support_war_previous
+				}
+				remove_variable = contract_feudal_vassal_support_war_previous
+			}
+		}
+	}
+	# 清理所有实权摄政相关数据
+	scope:effect_target_regent = { EFFECT_Clear_dfp_regency_data = yes }
+	scope:effect_target_liege = { EFFECT_Clear_dfp_regency_data = yes }
+	# 显示摧毁礼节性头衔
+	show_as_tooltip = {
+		destroy_title = scope:effect_target_ceremonial_title
+	}
+	# 囚禁实权摄政
+	rightfully_imprison_character_effect = {
+		TARGET = scope:effect_target_regent
+		IMPRISONER = scope:effect_target_liege
+	}
+	# 恢复领主的领地法律
+	scope:effect_target_liege = {
+		EFFECT_Restore_realm_laws = yes
+		# 把君权恢复成封臣自治
+		if = {
+			limit = {
+				NOT = { TRIGGER_Has_crown_authority_0_or_above = yes }
+			}
+			add_realm_law = crown_authority_0
+		}
+	}
+	
+}
+
+### 效果：创建礼节性领主头衔 ### ————————————————————————————————————————————————————————————————————————————————————————————————————————————————
+EFFECT_Create_ceremonial_liege_title = {
+	$ceremonial_liege$ = { save_scope_as = effect_target_ceremonial_liege }
+	$ruling_title$ = { save_scope_as = effect_target_ruling_title }
+	scope:effect_target_ruling_title.holder = { save_scope_as = effect_target_dfp_regent }
+
+	scope:effect_target_ceremonial_liege = {
+		# 创建礼节性领主头衔
+		if = {
+			limit = { scope:effect_target_ruling_title.tier = tier_kingdom }
+			create_dynamic_title = {
+				tier = duchy
+				name = Ruling_title_NAME
+			}
+		}
+		else_if = {
+			limit = { scope:effect_target_ruling_title.tier = tier_empire }
+			create_dynamic_title = {
+				tier = kingdom
+				name = Ruling_title_NAME
+			}
+		}
+		else_if = {
+			limit = { scope:effect_target_ruling_title.tier = tier_hegemony }
+			create_dynamic_title = {
+				tier = empire
+				name = Ruling_title_NAME
+			}
+		}
+		else = {}
+
+		create_title_and_vassal_change = {
+			type = created
+			save_scope_as = change
+		}
+		scope:new_title = {
+			set_landless_title = yes
+			set_destroy_on_gain_same_tier = no
+			set_destroy_if_invalid_heir = yes
+			set_no_automatic_claims = yes
+			set_can_be_named_after_dynasty = no
+			set_coa = scope:effect_target_ruling_title
+			set_definitive_form = yes
+			save_scope_as = target_ceremonial_title
+			change_title_holder = {
+				holder = scope:effect_target_ceremonial_liege
+				change = scope:change
+			}
+			set_variable = { # 原版使用的变量
+				name = ceremonial_title
+				value = scope:effect_target_ruling_title
+			}
+			set_variable = {
+				name = TITLE_Ceremonial_title_TARGET_Ruling_title
+				value = scope:effect_target_ruling_title
+			}
+		}
+		# 确保领主成为摄政的封臣
+		if = {
+			limit = { liege != scope:effect_target_dfp_regent }
+			change_liege = {
+				liege = scope:effect_target_dfp_regent
+				change = scope:change
+			}
+		}
+		add_character_flag = ceremonial_liege_flag #原版游戏某些地方会检测这个Flag来判定是否是礼仪性君主
+		add_character_flag = FLAG_Ceremonial_liege
+		resolve_title_and_vassal_change = scope:change
+		add_realm_law = crown_authority_N1
+		end_diarchy = yes
+	}
+	scope:effect_target_ruling_title = {
+		set_variable = { # 原版使用的变量，会在行政制面板显示最高领主为摄政家族而非皇族
+			name = administrative_ui_special_title
+			value = scope:new_title
+		}
+		set_variable = {
+			name = TITLE_Ruling_dfp_regent_title_TARGET_Ceremonial_title
+			value = scope:new_title
+		}
+		# 给礼仪性领主头衔加上旧头衔的上有的头衔继承法
+		if = {
+			limit = { has_title_law_flag = elective_succession_law }
+			if = {
+				limit = { has_title_law = feudal_elective_succession_law }
+				scope:target_ceremonial_title = { add_title_law = feudal_elective_succession_law }
+			}
+			if = {
+				limit = { has_title_law = princely_elective_succession_law }
+				scope:target_ceremonial_title = { add_title_law = princely_elective_succession_law }
+			}
+			if = {
+				limit = { has_title_law = saxon_elective_succession_law }
+				scope:target_ceremonial_title = { add_title_law = saxon_elective_succession_law }
+			}
+			if = {
+				limit = { has_title_law = scandinavian_elective_succession_law }
+				scope:target_ceremonial_title = { add_title_law = scandinavian_elective_succession_law }
+			}
+			if = {
+				limit = { has_title_law = gaelic_elective_succession_law }
+				scope:target_ceremonial_title = { add_title_law = gaelic_elective_succession_law }
+			}
+			if = {
+				limit = { has_title_law = tribal_elective_succession_law }
+				scope:target_ceremonial_title = { add_title_law = tribal_elective_succession_law }
+			}
+			if = {
+				limit = { has_title_law = confederation_elective_succession_law }
+				scope:target_ceremonial_title = { add_title_law = confederation_elective_succession_law }
+			}
+		}
+		# 给旧头衔加上实权摄政选举继承法
+		clear_title_laws = yes
+		add_title_law = LAW_Title_succession_Feudal_dfp_regent_election
+	}
+	scope:effect_target_dfp_regent = {
+		# 给实权摄政加上相关FLAG
+		add_character_flag = FLAG_Dfp_regent
+		add_character_flag = FLAG_Dfp_regent_title_creator
+		# 给旧头衔同级头衔加上实权摄政附属继承法
+		every_held_title = {
+			limit = {
+				THIS != scope:effect_target_ruling_title
+				tier = scope:effect_target_ruling_title.tier
+			}
+			set_variable = {
+				name = TITLE_Affiliated_title_TARGET_Ruling_dfp_regent_title
+				value = scope:effect_target_ruling_title
+			}
+			clear_title_laws = yes
+			add_title_law = LAW_Title_succession_Feudal_dfp_regent_affiliated
+		}
+	}
+	scope:effect_target_ceremonial_liege = {
+		hidden_effect = {
+			vassal_contract_set_obligation_level = {
+				type = SCONTRACT_Feudal_ceremonial_liege_power
+				level = OBLIGATION_Feudal_ceremonial_liege_power_CEREMONIAL_ONLY
+			}
+			vassal_contract_set_obligation_level = {
+				type = feudal_government_taxes
+				level = feudal_tax_extortionate
+			}
+			vassal_contract_set_obligation_level = {
+				type = feudal_government_levies
+				level = feudal_levies_extortionate
+			}
+		}
+		# 如果有保留直辖领地条件，则给予领主禁止剥夺头衔特权
+		if = {
+			limit = {
+				scope:effect_target_dfp_regent = {
+					has_variable = dfp_regent_power_liege_condition
+					var:dfp_regent_power_liege_condition ?= flag:keep_domain
+				}
+			}
+			hidden_effect = {
+				vassal_contract_set_obligation_level = {
+					type = title_revocation_rights
+					level = title_revocation_rights_protected
+				}
+			}
+		}
+	}
+}
+
+### 效果：创建常设实权摄政头衔 ### ————————————————————————————————————————————————————————————————————————————————————————————————————————————————
+EFFECT_Create_standing_dfp_regent_title = {
+	this = { save_scope_as = effect_target_regent }
+	$target_liege$ = { save_scope_as = effect_target_liege }
+
+	# 创建头衔
+	if = {
+		limit = { scope:effect_target_liege.primary_title.tier = tier_kingdom }
+		create_dynamic_title = {
+			tier = duchy
+			name = RULING_LIEGE_TITLE_NAME
+		}
+	}
+	else_if = {
+		limit = { scope:effect_target_liege.primary_title.tier = tier_empire }
+		create_dynamic_title = {
+			tier = kingdom
+			name = RULING_LIEGE_TITLE_NAME
+		}
+	}
+	else_if = {
+		limit = { scope:effect_target_liege.primary_title.tier = tier_hegemony }
+		create_dynamic_title = {
+			tier = empire
+			name = RULING_LIEGE_TITLE_NAME
+		}
+	}
+	else = {}
+
+	create_title_and_vassal_change = {
+		type = created
+		save_scope_as = change
+	}
+	scope:new_title = {
+		set_de_jure_liege_title = scope:effect_target_liege.primary_title
+		set_capital_county = scope:effect_target_regent.capital_county
+		set_landless_title = yes
+		set_destroy_on_gain_same_tier = no
+		set_destroy_if_invalid_heir = yes
+		set_no_automatic_claims = yes
+		set_can_be_named_after_dynasty = no
+		set_coa = scope:effect_target_liege.primary_title
+		set_definitive_form = yes
+		change_title_holder = {
+			holder = scope:effect_target_regent
+			change = scope:change
+		}
+	}
+	# 确保摄政还是领主的封臣
+	change_liege = {
+		liege = scope:effect_target_liege
+		change = scope:change
+	}
+	resolve_title_and_vassal_change = scope:change
+	set_primary_title_to = scope:new_title
+	scope:effect_target_liege.primary_title = {
+		set_variable = {
+			name = TITLE_Ruling_ceremonial_title_TARGET_Standing_dfp_regent_title
+			value = scope:new_title
+		}
+	}
+	scope:new_title = {
+		set_variable = {
+			name = TITLE_Standing_dfp_regent_title_TARGET_Ruling_ceremonial_title
+			value = scope:effect_target_liege.primary_title
+		}
+		add_title_law = LAW_Title_succession_Feudal_dfp_regent_election
+		holder = { add_character_flag = FLAG_Dfp_regent }
+	}
+	# 转换领主的摄政类型
+	scope:effect_target_liege = {
+		save_scope_value_as = {
+			name = current_diarchy_swing
+			value = diarchy_swing
+		}
+		end_diarchy = yes
+		try_start_diarchy = DIARCHY_Standing_dfp_regent
+		set_diarchy_swing = scope:current_diarchy_swing
+		set_diarch = scope:effect_target_regent
+	}
+}
+
+### 效果：应用实权摄政斗争稳定度变化【战争】### ————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
+EFFECT_Apply_dfp_regent_stability_change_ON_WAR = {
+	if = {
+		limit = { scope:winner = { owns_story_of_type = STORYCYCLE_Dfp_regent_power_struggle } }
+		scope:winner = {
+			every_owned_story = {
+				limit = { story_type = STORYCYCLE_Dfp_regent_power_struggle }
+				save_scope_as = target_story
+			}
+		}
+		scope:target_story = {
+			if = {
+				limit = { has_variable = dfp_regency_stability }
+				set_variable = {
+					name = dfp_regency_stability
+					value = {
+						value = var:dfp_regency_stability
+						add = {
+							if = {
+								limit = {
+									scope:war = {
+										OR = {
+											using_civil_war_cb_trigger = yes
+											using_cb = CASUSBELLI_Faction_war_Restore_ceremonial_liege
+											using_cb = CASUSBELLI_Faction_war_Replace_ceremonial_regent
+										}
+										
+									}
+								}
+								value = 50
+							}
+							else = {
+								value = 10
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	if = {
+		limit = { scope:loser = { owns_story_of_type = STORYCYCLE_Dfp_regent_power_struggle } }
+		scope:loser = {
+			every_owned_story = {
+				limit = { story_type = STORYCYCLE_Dfp_regent_power_struggle }
+				save_scope_as = target_story
+			}
+		}
+		scope:target_story = {
+			if = {
+				limit = { has_variable = dfp_regency_stability }
+				set_variable = {
+					name = dfp_regency_stability
+					value = {
+						value = var:dfp_regency_stability
+						add = {
+							if = {
+								limit = {
+									scope:war = {
+										OR = {
+											using_civil_war_cb_trigger = yes
+											using_cb = CASUSBELLI_Faction_war_Restore_ceremonial_liege
+											using_cb = CASUSBELLI_Faction_war_Replace_ceremonial_regent
+										}
+									}
+								}
+								value = -60
+							}
+							else = {
+								value = -30
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+### 效果：设置实权摄政相关Scope【实权摄政触发】### ————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
+EFFECT_Set_dfp_regency_scopes_BY_DFP_REGENT = {
+	hidden_effect = {
+		save_scope_as = target_dfp_regent
+		every_held_title = {
+			limit = { has_variable = TITLE_Ruling_dfp_regent_title_TARGET_Ceremonial_title }
+			save_scope_as = target_ruling_title
+			var:TITLE_Ruling_dfp_regent_title_TARGET_Ceremonial_title ?= {
+				save_scope_as = target_ceremonial_title
+				holder ?= {
+					save_scope_as = target_ceremonial_liege
+					every_owned_story = {
+						limit = { story_type = STORYCYCLE_Dfp_regent_power_struggle_liege }
+						save_scope_as = target_story_cycle_ceremonial_liege
+					}
+				}
+			}
+		}
+		every_owned_story = {
+			limit = { story_type = STORYCYCLE_Dfp_regent_power_struggle }
+			save_scope_as = target_story_cycle_dfp_regent
+		}
+	}
+}
+
+### 效果：设置实权摄政相关Scope【礼节性君主触发】### ————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
+EFFECT_Set_dfp_regency_scopes_BY_CEREMONIAL_LIEGE = {
+	hidden_effect = {
+		save_scope_as = target_ceremonial_liege
+		every_held_title = {
+			limit = { has_variable = TITLE_Ceremonial_title_TARGET_Ruling_title }
+			save_scope_as = target_ceremonial_title
+			var:TITLE_Ceremonial_title_TARGET_Ruling_title ?= {
+				save_scope_as = target_ruling_title
+				holder ?= {
+					save_scope_as = target_dfp_regent
+					every_owned_story = {
+						limit = { story_type = STORYCYCLE_Dfp_regent_power_struggle }
+						save_scope_as = target_story_cycle_dfp_regent
+					}
+				}
+			}
+		}
+		every_owned_story = {
+			limit = { story_type = STORYCYCLE_Dfp_regent_power_struggle_liege }
+			save_scope_as = target_story_cycle_ceremonial_liege
+		}
+	}
+}
+
+### 效果：清理实权摄政相关数据 ### ————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
+EFFECT_Clear_dfp_regency_data = {
+	hidden_effect = {
+		# 清理礼节性君主角色FLAG
+		if = {
+			limit = { has_character_flag = FLAG_Ceremonial_liege }
+			remove_character_flag = FLAG_Ceremonial_liege
+		}
+		if = {
+			limit = { has_character_flag = ceremonial_liege_flag }
+			remove_character_flag = ceremonial_liege_flag
+		}
+		# 清理实权摄政角色FLAG
+		if = {
+			limit = { has_character_flag = FLAG_Dfp_regent }
+			remove_character_flag = FLAG_Dfp_regent
+		}
+		if = {
+			limit = { has_variable = dfp_regent_power_liege_condition }
+			remove_variable = dfp_regent_power_liege_condition
+		}
+		# 清理头衔
+		every_held_title = {
+			limit = { tier >= tier_duchy }
+			# 清理礼节性头衔
+			if = {
+				limit = {
+					OR = {
+						has_variable = ceremonial_title
+						has_variable = TITLE_Ceremonial_title_TARGET_Ruling_title
+					}
+				}
+				save_scope_as = effect_target_ceremonial_title
+			}
+			# 清理实权头衔
+			if = {
+				limit = { has_variable = TITLE_Ruling_dfp_regent_title_TARGET_Ceremonial_title }
+				remove_variable = TITLE_Ruling_dfp_regent_title_TARGET_Ceremonial_title
+			}
+			if = {
+				limit = { has_variable = administrative_ui_special_title }
+				remove_variable = administrative_ui_special_title
+			}
+			if = {
+				limit = { has_variable = dfp_regent_power_liege_condition_on_title }
+				remove_variable = dfp_regent_power_liege_condition_on_title
+			}
+			if = {
+				limit = { has_variable = TITLE_Affiliated_title_TARGET_Ruling_dfp_regent_title }
+				remove_variable = TITLE_Affiliated_title_TARGET_Ruling_dfp_regent_title
+			}
+			if = {
+				limit = { has_title_law = LAW_Title_succession_Feudal_dfp_regent_election }
+				remove_title_law = LAW_Title_succession_Feudal_dfp_regent_election
+			}
+			else_if = {
+				limit = { has_title_law = LAW_Title_succession_Feudal_dfp_regent_appointment }
+				remove_title_law = LAW_Title_succession_Feudal_dfp_regent_appointment
+			}
+		}
+		# 销毁礼节性头衔
+		if = {
+			limit = { exists = scope:effect_target_ceremonial_title }
+			destroy_title = scope:effect_target_ceremonial_title
+		}
+		# 结束故事
+		every_owned_story = {
+			limit = {
+				OR = {
+					story_type = STORYCYCLE_Dfp_regent_power_struggle
+					story_type = STORYCYCLE_Dfp_regent_power_struggle_liege
+				}
+			}
+			end_story = yes
+		}
+	}
+}

@@ -1,0 +1,1195 @@
+﻿EFFECT_Record_realm_laws = {
+	$RECORD_SOURCE$ = { save_scope_as = record_source }
+	$RECORD_TARGET$ = { save_scope_as = record_target }
+
+	scope:record_target = {
+		# 1.记录：封臣契约
+		if = {
+			limit = { scope:record_source = { is_independent_ruler = no } }
+			set_variable = {
+				name = feudal_government_succession_rights_previous
+				value = scope:record_source.vassal_contract_obligation_level:SCONTRACT_Feudal_succession_rights
+			}
+			set_variable = {
+				name = feudal_admin_government_candidate_preference_previous
+				value = scope:record_source.vassal_contract_obligation_level:SCONTRACT_Feudal_admin_candidate_preference
+			}
+			set_variable = {
+				name = feudal_ceremonial_liege_power_previous
+				value = scope:record_source.vassal_contract_obligation_level:SCONTRACT_Feudal_ceremonial_liege_power
+			}
+			set_variable = { 
+				name = feudal_government_taxes_previous
+				value = scope:record_source.vassal_contract_obligation_level:feudal_government_taxes
+			}
+			set_variable = { 
+				name = feudal_government_levies_previous
+				value = scope:record_source.vassal_contract_obligation_level:feudal_government_levies
+			}
+			set_variable = { 
+				name = special_contract_previous
+				value = scope:record_source.vassal_contract_obligation_level:special_contract
+			}
+			set_variable = { 
+				name = religious_rights_previous
+				value = scope:record_source.vassal_contract_obligation_level:religious_rights
+			}
+			set_variable = { 
+				name = fortification_rights_previous
+				value = scope:record_source.vassal_contract_obligation_level:fortification_rights
+			}
+			set_variable = { 
+				name = coinage_rights_previous
+				value = scope:record_source.vassal_contract_obligation_level:coinage_rights
+			}
+			set_variable = { 
+				name = war_declaration_rights_previous
+				value = scope:record_source.vassal_contract_obligation_level:war_declaration_rights
+			}
+			set_variable = { 
+				name = council_rights_previous
+				value = scope:record_source.vassal_contract_obligation_level:council_rights
+			}
+			set_variable = { 
+				name = title_revocation_rights_previous
+				value = scope:record_source.vassal_contract_obligation_level:title_revocation_rights
+			}
+		}
+		# 2.记录：君权
+		if = {
+			limit = {
+				scope:record_source = {
+					OR = {
+						realm_law_use_crown_authority = yes
+						government_has_flag = government_is_feudal
+						government_has_flag = FLAG_Government_is_Feudal
+						government_has_flag = FLAG_Government_is_Feudal_admin
+					}
+				}
+			}
+			if = {
+				limit = { scope:record_source = { has_realm_law = crown_authority_N2 } }
+				set_variable = {
+					name = crown_authority_previous
+					value = -2
+				}
+			}
+			else_if = {
+				limit = { scope:record_source = { has_realm_law = crown_authority_N1 } }
+				set_variable = {
+					name = crown_authority_previous
+					value = -1
+				}
+			}
+			else_if = {
+				limit = { scope:record_source = { has_realm_law = crown_authority_0 } }
+				set_variable = {
+					name = crown_authority_previous
+					value = 0
+				}
+			}
+			else_if = {
+				limit = { scope:record_source = { has_realm_law = crown_authority_1 } }
+				set_variable = {
+					name = crown_authority_previous
+					value = 1
+				}
+			}
+			else_if = {
+				limit = { scope:record_source = { has_realm_law = crown_authority_2 } }
+				set_variable = {
+					name = crown_authority_previous
+					value = 2
+				}
+			}
+			else_if = {
+				limit = { scope:record_source = { has_realm_law = crown_authority_3 } }
+				set_variable = {
+					name = crown_authority_previous
+					value = 3
+				}
+			}
+		}
+		# 3.记录：加冕法
+		if = {
+			limit = {
+				scope:record_source = {
+					OR = {
+						government_has_flag = government_is_feudal
+						government_has_flag = FLAG_Government_is_Feudal
+						government_has_flag = FLAG_Government_is_Feudal_admin
+					}
+				}
+			}
+			if = {
+				limit = { scope:record_source = { has_realm_law = uncrowned } }
+				set_variable = {
+					name = crowned_laws_previous
+					value = 0
+				}
+			}
+			else_if = {
+				limit = { scope:record_source = { has_realm_law = crowned_king } }
+				set_variable = {
+					name = crowned_laws_previous
+					value = 1
+				}
+			}
+			else_if = {
+				limit = { scope:record_source = { has_realm_law = crowned_emperor } }
+				set_variable = {
+					name = crowned_laws_previous
+					value = 2
+				}
+			}
+		}
+		# 4.记录：继承法
+		if = {
+			limit = { always = yes }
+			if = {
+				limit = { scope:record_source = { has_realm_law = LAW_Succession_Feudal_governor_appointment } }
+				set_variable = {
+					name = succession_order_laws_previous
+					value = flag:FLAG_LAW_Succession_Feudal_governor_appointment
+				}
+			}
+			else_if = {
+				limit = { scope:record_source = { has_realm_law = LAW_Succession_Feudal_bureaucrat_promotion } }
+				set_variable = {
+					name = succession_order_laws_previous
+					value = flag:FLAG_LAW_Succession_Feudal_bureaucrat_promotion
+				}
+			}
+			else_if = {
+				limit = { scope:record_source = { has_realm_law = confederate_partition_succession_law } }
+				set_variable = {
+					name = succession_order_laws_previous
+					value = flag:confederate_partition_succession_law
+				}
+			}
+			else_if = {
+				limit = { scope:record_source = { has_realm_law = partition_succession_law } }
+				set_variable = {
+					name = succession_order_laws_previous
+					value = flag:partition_succession_law
+				}
+			}
+			else_if = {
+				limit = { scope:record_source = { has_realm_law = high_partition_succession_law } }
+				set_variable = {
+					name = succession_order_laws_previous
+					value = flag:high_partition_succession_law
+				}
+			}
+			else_if = {
+				limit = { scope:record_source = { has_realm_law = single_heir_succession_law } }
+				set_variable = {
+					name = succession_order_laws_previous
+					value = flag:single_heir_succession_law
+				}
+			}
+			else_if = {
+				limit = { scope:record_source = { has_realm_law = single_heir_succession_law_youngest } }
+				set_variable = {
+					name = succession_order_laws_previous
+					value = flag:single_heir_succession_law_youngest
+				}
+			}
+			else_if = {
+				limit = { scope:record_source = { has_realm_law = single_heir_dynasty_house } }
+				set_variable = {
+					name = succession_order_laws_previous
+					value = flag:single_heir_dynasty_house
+				}
+			}
+			else_if = {
+				limit = { scope:record_source = { has_realm_law = acclamation_succession_law } }
+				set_variable = {
+					name = succession_order_laws_previous
+					value = flag:acclamation_succession_law
+				}
+			}
+			else_if = {
+				limit = { scope:record_source = { has_realm_law = appointment_succession_law } }
+				set_variable = {
+					name = succession_order_laws_previous
+					value = flag:appointment_succession_law
+				}
+			}
+		}
+		# 5.记录：继承权政策
+		if = {
+			limit = {
+				scope:record_source = {
+					has_realm_law_flag = FLAG_LAW_Feudal_Vassal_succession_rights_policy
+				}
+			}
+			if = {
+				limit = { scope:record_source = { has_realm_law = LAW_Feudal_Vassal_succession_rights_policy_HEREDITARY } }
+				set_variable = {
+					name = vassal_succession_rights_policy_previous
+					value = 0
+				}
+			}
+			else_if = {
+				limit = { scope:record_source = { has_realm_law = LAW_Feudal_Vassal_succession_rights_policy_FORCED_PARTITION } }
+				set_variable = {
+					name = vassal_succession_rights_policy_previous
+					value = 1
+				}
+			}
+			else_if = {
+				limit = { scope:record_source = { has_realm_law = LAW_Feudal_Vassal_succession_rights_policy_GRANT_RECOGNITION } }
+				set_variable = {
+					name = vassal_succession_rights_policy_previous
+					value = 2
+				}
+			}
+			else_if = {
+				limit = { scope:record_source = { has_realm_law = LAW_Feudal_Vassal_succession_rights_policy_COURT_SUPERVISION } }
+				set_variable = {
+					name = vassal_succession_rights_policy_previous
+					value = 3
+				}
+			}
+			else_if = {
+				limit = { scope:record_source = { has_realm_law = LAW_Feudal_Vassal_succession_rights_policy_GOVERNOR_APPOINTMENT } }
+				set_variable = {
+					name = vassal_succession_rights_policy_previous
+					value = 4
+				}
+			}
+		}
+		# 6.记录：总督候选人偏好政策
+		if = {
+			limit = {
+				scope:record_source = { has_realm_law_flag = FLAG_LAW_Feudal_Governor_candidate_preference_policy }
+			}
+			if = {
+				limit = { scope:record_source = { has_realm_law = LAW_Feudal_Governor_candidate_preference_policy_POWERFUL_GENTRY } }
+				set_variable = {
+					name = vassal_candidate_preference_policy_feudal_governor_previous
+					value = 0
+				}
+			}
+			else_if = {
+				limit = { scope:record_source = { has_realm_law = LAW_Feudal_Governor_candidate_preference_policy_LOCAL_TALENT } }
+				set_variable = {
+					name = vassal_candidate_preference_policy_feudal_governor_previous
+					value = 1
+				}
+			}
+			else_if = {
+				limit = { scope:record_source = { has_realm_law = LAW_Feudal_Governor_candidate_preference_policy_COURT_NEPOTISM } }
+				set_variable = {
+					name = vassal_candidate_preference_policy_feudal_governor_previous
+					value = 2
+				}
+			}
+			else_if = {
+				limit = { scope:record_source = { has_realm_law = LAW_Feudal_Governor_candidate_preference_policy_MERITOCRACY } }
+				set_variable = {
+					name = vassal_candidate_preference_policy_feudal_governor_previous
+					value = 3
+				}
+			}
+			else_if = {
+				limit = { scope:record_source = { has_realm_law = LAW_Feudal_Governor_candidate_preference_policy_BUREAUCRAT_PROMOTION } }
+				set_variable = {
+					name = vassal_candidate_preference_policy_feudal_governor_previous
+					value = 4
+				}
+			}
+		}
+		# 7.记录：封臣头衔领地外继承政策
+		if = {
+			limit = {
+				scope:record_source = { has_realm_law_flag = FLAG_LAW_Feudal_Vassal_title_leave_realm_policy }
+			}
+			if = {
+				limit = { scope:record_source = { has_realm_law = LAW_Feudal_Vassal_title_leave_realm_policy_ALLOWED } }
+				set_variable = {
+					name = vassal_title_leave_realm_policy_previous
+					value = 0
+				}
+			}
+			else_if = {
+				limit = { scope:record_source = { has_realm_law = LAW_Feudal_Vassal_title_leave_realm_policy_RESTRICTED } }
+				set_variable = {
+					name = vassal_title_leave_realm_policy_previous
+					value = 1
+				}
+			}
+		}
+		# 8.记录：封臣头衔剥夺政策
+		if = {
+			limit = {
+				scope:record_source = { has_realm_law_flag = FLAG_LAW_Feudal_Vassal_revoke_title_policy }
+			}
+			if = {
+				limit = { scope:record_source = { has_realm_law = LAW_Feudal_Vassal_revoke_title_policy_PROHIBIT_REVOKE } }
+				set_variable = {
+					name = vassal_revoke_title_policy_previous
+					value = 0
+				}
+			}
+			else_if = {
+				limit = { scope:record_source = { has_realm_law = LAW_Feudal_Vassal_revoke_title_policy_ALLOW_REVOKE } }
+				set_variable = {
+					name = vassal_revoke_title_policy_previous
+					value = 1
+				}
+			}
+		}
+		# 9.记录：封臣战争政策
+		if = {
+			limit = {
+				scope:record_source = { has_realm_law_flag = FLAG_LAW_Feudal_Vassal_war_policy }
+			}
+			if = {
+				limit = { scope:record_source = { has_realm_law = LAW_Feudal_Vassal_war_policy_NO_RESTRICTION } }
+				set_variable = {
+					name = vassal_war_policy_previous
+					value = 0
+				}
+			}
+			else_if = {
+				limit = { scope:record_source = { has_realm_law = LAW_Feudal_Vassal_war_policy_PROHIBIT_INTERNAL_WARS } }
+				set_variable = {
+					name = vassal_war_policy_previous
+					value = 1
+				}
+			}
+			else_if = {
+				limit = { scope:record_source = { has_realm_law = LAW_Feudal_Vassal_war_policy_PROHIBIT_ALL_WARS } }
+				set_variable = {
+					name = vassal_war_policy_previous
+					value = 2
+				}
+			}
+		}
+	}	
+}
+
+EFFECT_Restore_realm_laws = {
+	# 1.恢复：封臣契约
+	if = {
+		limit = { is_independent_ruler = no }
+		if = { # 继承权
+			limit = {
+				has_variable = feudal_government_succession_rights_previous
+				NOT = { vassal_contract_obligation_level:SCONTRACT_Feudal_succession_rights = var:feudal_government_succession_rights_previous }
+			}
+			vassal_contract_set_obligation_level = {
+				type = SCONTRACT_Feudal_succession_rights
+				level = var:feudal_government_succession_rights_previous
+			}
+			remove_variable = feudal_government_succession_rights_previous
+		}
+		if = { # 总督候选人偏好
+			limit = {
+				has_variable = feudal_admin_government_candidate_preference_previous
+				NOT = { vassal_contract_obligation_level:SCONTRACT_Feudal_admin_candidate_preference = var:feudal_admin_government_candidate_preference_previous }
+			}
+			vassal_contract_set_obligation_level = {
+				type = SCONTRACT_Feudal_admin_candidate_preference
+				level = var:feudal_admin_government_candidate_preference_previous
+			}
+			remove_variable = feudal_admin_government_candidate_preference_previous
+		}
+		if = { # 名义君主权力
+			limit = {
+				has_variable = feudal_ceremonial_liege_power_previous
+				NOT = { vassal_contract_obligation_level:SCONTRACT_Feudal_ceremonial_liege_power = var:feudal_ceremonial_liege_power_previous }
+			}
+			vassal_contract_set_obligation_level = {
+				type = SCONTRACT_Feudal_ceremonial_liege_power
+				level = var:feudal_ceremonial_liege_power_previous
+			}
+			remove_variable = feudal_ceremonial_liege_power_previous
+		}
+		if = { # 税收
+			limit = {
+				has_variable = feudal_government_taxes_previous
+				NOT = { vassal_contract_obligation_level:feudal_government_taxes = var:feudal_government_taxes_previous }
+			}
+			vassal_contract_set_obligation_level = {
+				type = feudal_government_taxes
+				level = var:feudal_government_taxes_previous
+			}
+			remove_variable = feudal_government_taxes_previous
+		}
+		if = { # 征召兵
+			limit = {
+				has_variable = feudal_government_levies_previous
+				NOT = { vassal_contract_obligation_level:feudal_government_levies = var:feudal_government_levies_previous }
+			}
+			vassal_contract_set_obligation_level = {
+				type = feudal_government_levies
+				level = var:feudal_government_levies_previous
+			}
+			remove_variable = feudal_government_levies_previous
+		}
+		if = { # 特殊契约
+			limit = {
+				has_variable = special_contract_previous
+				NOT = { vassal_contract_obligation_level:special_contract = var:special_contract_previous }
+			}
+			vassal_contract_set_obligation_level = {
+				type = special_contract
+				level = var:special_contract_previous
+			}
+			remove_variable = special_contract_previous
+		}
+		if = { # 宗教特权
+			limit = {
+				has_variable = religious_rights_previous
+				NOT = { vassal_contract_obligation_level:religious_rights = var:religious_rights_previous }
+			}
+			vassal_contract_set_obligation_level = {
+				type = religious_rights
+				level = var:religious_rights_previous
+			}
+			remove_variable = religious_rights_previous
+		}
+		if = { # 筑城权
+			limit = {
+				has_variable = fortification_rights_previous
+				NOT = { vassal_contract_obligation_level:fortification_rights = var:fortification_rights_previous }
+			}
+			vassal_contract_set_obligation_level = {
+				type = fortification_rights
+				level = var:fortification_rights_previous
+			}
+			remove_variable = fortification_rights_previous
+		}
+		if = { # 铸币权
+			limit = {
+				has_variable = coinage_rights_previous
+				NOT = { vassal_contract_obligation_level:coinage_rights = var:coinage_rights_previous }
+			}
+			vassal_contract_set_obligation_level = {
+				type = coinage_rights
+				level = var:coinage_rights_previous
+			}
+			remove_variable = coinage_rights_previous
+		}
+		if = { # 宣战权
+			limit = {
+				has_variable = war_declaration_rights_previous
+				NOT = { vassal_contract_obligation_level:war_declaration_rights = var:war_declaration_rights_previous }
+			}
+			vassal_contract_set_obligation_level = {
+				type = war_declaration_rights
+				level = var:war_declaration_rights_previous
+			}
+			remove_variable = war_declaration_rights_previous
+		}
+		if = { # 内阁权
+			limit = {
+				has_variable = council_rights_previous
+				NOT = { vassal_contract_obligation_level:council_rights = var:council_rights_previous }
+			}
+			vassal_contract_set_obligation_level = {
+				type = council_rights
+				level = var:council_rights_previous
+			}
+			remove_variable = council_rights_previous
+		}
+		if = { # 头衔剥夺权
+			limit = {
+				has_variable = title_revocation_rights_previous
+				NOT = { vassal_contract_obligation_level:title_revocation_rights = var:title_revocation_rights_previous }
+			}
+			vassal_contract_set_obligation_level = {
+				type = title_revocation_rights
+				level = var:title_revocation_rights_previous
+			}
+			remove_variable = title_revocation_rights_previous
+		}
+	}
+	# 2.恢复：君权
+	if = {
+		limit = {
+			has_variable = crown_authority_previous
+		}
+		if = {
+			limit = { 
+				var:crown_authority_previous ?= -2
+				NOT = { has_realm_law = crown_authority_N2 }
+			}
+			add_realm_law = crown_authority_N2
+		}
+		else_if = {
+			limit = { 
+				var:crown_authority_previous ?= -1
+				NOT = { has_realm_law = crown_authority_N1 }
+			}
+			add_realm_law = crown_authority_N1
+		}
+		else_if = {
+			limit = { 
+				var:crown_authority_previous ?= 0
+				NOT = { has_realm_law = crown_authority_0 }
+			}
+			add_realm_law = crown_authority_0
+		}
+		else_if = {
+			limit = { 
+				var:crown_authority_previous ?= 1
+				NOT = { has_realm_law = crown_authority_1 }
+			}
+			add_realm_law = crown_authority_1
+		}
+		else_if = {
+			limit = { 
+				var:crown_authority_previous ?= 2
+				NOT = { has_realm_law = crown_authority_2 }
+			}
+			add_realm_law = crown_authority_2
+		}
+		else_if = {
+			limit = { 
+				var:crown_authority_previous ?= 3
+				NOT = { has_realm_law = crown_authority_3 }
+			}
+			add_realm_law = crown_authority_3
+		}
+		remove_variable = crown_authority_previous
+	}
+	# 3.恢复：加冕法
+	if = {
+		limit = {
+			has_variable = crowned_laws_previous
+		}
+		if = {
+			limit = { 
+				var:crowned_laws_previous ?= 0
+				NOT = { has_realm_law = uncrowned }
+			}
+			add_realm_law = uncrowned
+		}
+		else_if = {
+			limit = { 
+				var:crowned_laws_previous ?= 1
+				NOT = { has_realm_law = crowned_king }
+			}
+			add_realm_law = crowned_king
+		}
+		else_if = {
+			limit = { 
+				var:crowned_laws_previous ?= 2
+				NOT = { has_realm_law = crowned_emperor }
+			}
+			add_realm_law = crowned_emperor
+		}
+		remove_variable = crowned_laws_previous
+	}
+	# 4.恢复：继承法
+	if = {
+		limit = {
+			has_variable = succession_order_laws_previous
+		}
+		if = {
+			limit = {
+				var:succession_order_laws_previous ?= flag:FLAG_LAW_Succession_Feudal_governor_appointment
+				NOT = { has_realm_law = LAW_Succession_Feudal_governor_appointment }
+			}
+			add_realm_law = LAW_Succession_Feudal_governor_appointment
+		}
+		else_if = {
+			limit = {
+				var:succession_order_laws_previous ?= flag:FLAG_LAW_Succession_Feudal_bureaucrat_promotion
+				NOT = { has_realm_law = LAW_Succession_Feudal_bureaucrat_promotion }
+			}
+			add_realm_law = LAW_Succession_Feudal_bureaucrat_promotion
+		}
+		else_if = {
+			limit = {
+				var:succession_order_laws_previous ?= flag:confederate_partition_succession_law
+				NOT = { has_realm_law = confederate_partition_succession_law }
+			}
+			add_realm_law = confederate_partition_succession_law
+		}
+		else_if = {
+			limit = {
+				var:succession_order_laws_previous ?= flag:partition_succession_law
+				NOT = { has_realm_law = partition_succession_law }
+			}
+			add_realm_law = partition_succession_law
+		}
+		else_if = {
+			limit = {
+				var:succession_order_laws_previous ?= flag:high_partition_succession_law
+				NOT = { has_realm_law = high_partition_succession_law }
+			}
+			add_realm_law = high_partition_succession_law
+		}
+		else_if = {
+			limit = {
+				var:succession_order_laws_previous ?= flag:single_heir_succession_law
+				NOT = { has_realm_law = single_heir_succession_law }
+			}
+			add_realm_law = single_heir_succession_law
+		}
+		else_if = {
+			limit = {
+				var:succession_order_laws_previous ?= flag:single_heir_succession_law_youngest
+				NOT = { has_realm_law = single_heir_succession_law_youngest }
+			}
+			add_realm_law = single_heir_succession_law_youngest
+		}
+
+		else_if = {
+			limit = {
+				var:succession_order_laws_previous ?= flag:single_heir_dynasty_house
+				NOT = { has_realm_law = single_heir_dynasty_house }
+			}
+			add_realm_law = single_heir_dynasty_house
+		}
+		else_if = {
+			limit = {
+				var:succession_order_laws_previous ?= flag:acclamation_succession_law
+				NOT = { has_realm_law = acclamation_succession_law }
+			}
+			add_realm_law = acclamation_succession_law
+		}
+		else_if = {
+			limit = {
+				var:succession_order_laws_previous ?= flag:appointment_succession_law
+				NOT = { has_realm_law = appointment_succession_law }
+			}
+			add_realm_law = appointment_succession_law
+		}
+		remove_variable = succession_order_laws_previous
+	}
+	# 5.恢复：继承权政策
+	if = {
+		limit = {
+			has_variable = vassal_succession_rights_policy_previous
+		}
+		if = {
+			limit = {
+				var:vassal_succession_rights_policy_previous ?= 0
+				NOT = { has_realm_law = LAW_Feudal_Vassal_succession_rights_policy_HEREDITARY }
+			}
+			add_realm_law = LAW_Feudal_Vassal_succession_rights_policy_HEREDITARY
+		}
+		else_if = {
+			limit = {
+				var:vassal_succession_rights_policy_previous ?= 1
+				NOT = { has_realm_law = LAW_Feudal_Vassal_succession_rights_policy_FORCED_PARTITION }
+			}
+			add_realm_law = LAW_Feudal_Vassal_succession_rights_policy_FORCED_PARTITION
+		}
+		else_if = {
+			limit = {
+				var:vassal_succession_rights_policy_previous ?= 2
+				NOT = { has_realm_law = LAW_Feudal_Vassal_succession_rights_policy_GRANT_RECOGNITION }
+			}
+			add_realm_law = LAW_Feudal_Vassal_succession_rights_policy_GRANT_RECOGNITION
+		}
+		else_if = {
+			limit = {
+				var:vassal_succession_rights_policy_previous ?= 3
+				NOT = { has_realm_law = LAW_Feudal_Vassal_succession_rights_policy_COURT_SUPERVISION }
+			}
+			add_realm_law = LAW_Feudal_Vassal_succession_rights_policy_COURT_SUPERVISION
+		}
+		else_if = {
+			limit = {
+				var:vassal_succession_rights_policy_previous ?= 4
+				NOT = { has_realm_law = LAW_Feudal_Vassal_succession_rights_policy_GOVERNOR_APPOINTMENT }
+			}
+			add_realm_law = LAW_Feudal_Vassal_succession_rights_policy_GOVERNOR_APPOINTMENT
+		}
+		remove_variable = vassal_succession_rights_policy_previous
+	}
+	# 6.恢复：总督候选人偏好政策
+	if = {
+		limit = {
+			has_variable = vassal_candidate_preference_policy_feudal_governor_previous
+		}
+		if = {
+			limit = {
+				var:vassal_candidate_preference_policy_feudal_governor_previous ?= 0
+				NOT = { has_realm_law = LAW_Feudal_Governor_candidate_preference_policy_POWERFUL_GENTRY }
+			}
+			add_realm_law = LAW_Feudal_Governor_candidate_preference_policy_POWERFUL_GENTRY
+		}
+		else_if = {
+			limit = {
+				var:vassal_candidate_preference_policy_feudal_governor_previous ?= 1
+				NOT = { has_realm_law = LAW_Feudal_Governor_candidate_preference_policy_LOCAL_TALENT }
+			}
+			add_realm_law = LAW_Feudal_Governor_candidate_preference_policy_LOCAL_TALENT
+		}
+		else_if = {
+			limit = {
+				var:vassal_candidate_preference_policy_feudal_governor_previous ?= 2
+				NOT = { has_realm_law = LAW_Feudal_Governor_candidate_preference_policy_COURT_NEPOTISM }
+			}
+			add_realm_law = LAW_Feudal_Governor_candidate_preference_policy_COURT_NEPOTISM
+		}
+		else_if = {
+			limit = {
+				var:vassal_candidate_preference_policy_feudal_governor_previous ?= 3
+				NOT = { has_realm_law = LAW_Feudal_Governor_candidate_preference_policy_MERITOCRACY }
+			}
+			add_realm_law = LAW_Feudal_Governor_candidate_preference_policy_MERITOCRACY
+		}
+		else_if = {
+			limit = {
+				var:vassal_candidate_preference_policy_feudal_governor_previous ?= 4
+				NOT = { has_realm_law = LAW_Feudal_Governor_candidate_preference_policy_BUREAUCRAT_PROMOTION }
+			}
+			add_realm_law = LAW_Feudal_Governor_candidate_preference_policy_BUREAUCRAT_PROMOTION
+		}
+		remove_variable = vassal_candidate_preference_policy_feudal_governor_previous
+	}
+	# 7.恢复：封臣头衔领地外继承政策
+	if = {
+		limit = {
+			has_variable = vassal_title_leave_realm_policy_previous
+		}
+		if = {
+			limit = { 
+				var:vassal_title_leave_realm_policy_previous ?= 0
+				NOT = { has_realm_law = LAW_Feudal_Vassal_title_leave_realm_policy_ALLOWED }
+			}
+			add_realm_law = LAW_Feudal_Vassal_title_leave_realm_policy_ALLOWED
+		}
+		else_if = {
+			limit = { 
+				var:vassal_title_leave_realm_policy_previous ?= 1
+				NOT = { has_realm_law = LAW_Feudal_Vassal_title_leave_realm_policy_RESTRICTED }
+			}
+			add_realm_law = LAW_Feudal_Vassal_title_leave_realm_policy_RESTRICTED
+		}
+		remove_variable = vassal_title_leave_realm_policy_previous
+	}
+	# 8.恢复：封臣头衔剥夺政策
+	if = {
+		limit = {
+			has_variable = vassal_revoke_title_policy_previous
+		}
+		if = {
+			limit = { 
+				var:vassal_revoke_title_policy_previous ?= 0
+				NOT = { has_realm_law = LAW_Feudal_Vassal_revoke_title_policy_PROHIBIT_REVOKE }
+			}
+			add_realm_law = LAW_Feudal_Vassal_revoke_title_policy_PROHIBIT_REVOKE
+		}
+		else_if = {
+			limit = { 
+				var:vassal_revoke_title_policy_previous ?= 1
+				NOT = { has_realm_law = LAW_Feudal_Vassal_revoke_title_policy_ALLOW_REVOKE }
+			}
+			add_realm_law = LAW_Feudal_Vassal_revoke_title_policy_ALLOW_REVOKE
+		}
+		remove_variable = vassal_revoke_title_policy_previous
+	}
+	# 9.恢复：封臣战争政策
+	if = {
+		limit = {
+			has_variable = vassal_war_policy_previous
+		}
+		if = {
+			limit = { 
+				var:vassal_war_policy_previous ?= 0
+				NOT = { has_realm_law = LAW_Feudal_Vassal_war_policy_NO_RESTRICTION }
+			}
+			add_realm_law = LAW_Feudal_Vassal_war_policy_NO_RESTRICTION
+		}
+		else_if = {
+			limit = { 
+				var:vassal_war_policy_previous ?= 1
+				NOT = { has_realm_law = LAW_Feudal_Vassal_war_policy_PROHIBIT_INTERNAL_WARS }
+			}
+			add_realm_law = LAW_Feudal_Vassal_war_policy_PROHIBIT_INTERNAL_WARS
+		}
+		else_if = {
+			limit = { 
+				var:vassal_war_policy_previous ?= 2
+				NOT = { has_realm_law = LAW_Feudal_Vassal_war_policy_PROHIBIT_ALL_WARS }
+			}
+			add_realm_law = LAW_Feudal_Vassal_war_policy_PROHIBIT_ALL_WARS
+		}
+		remove_variable = vassal_war_policy_previous
+	}
+}
+
+EFFECT_Restore_realm_laws_except_succession_law = {
+	# 1.恢复：封臣契约
+	if = {
+		limit = { is_independent_ruler = no }
+		if = { # 继承权
+			limit = {
+				has_variable = feudal_government_succession_rights_previous
+				NOT = { vassal_contract_obligation_level:SCONTRACT_Feudal_succession_rights = var:feudal_government_succession_rights_previous }
+			}
+			vassal_contract_set_obligation_level = {
+				type = SCONTRACT_Feudal_succession_rights
+				level = var:feudal_government_succession_rights_previous
+			}
+			remove_variable = feudal_government_succession_rights_previous
+		}
+		if = { # 总督候选人偏好
+			limit = {
+				has_variable = feudal_admin_government_candidate_preference_previous
+				NOT = { vassal_contract_obligation_level:SCONTRACT_Feudal_admin_candidate_preference = var:feudal_admin_government_candidate_preference_previous }
+			}
+			vassal_contract_set_obligation_level = {
+				type = SCONTRACT_Feudal_admin_candidate_preference
+				level = var:feudal_admin_government_candidate_preference_previous
+			}
+			remove_variable = feudal_admin_government_candidate_preference_previous
+		}
+		if = { # 名义君主权力
+			limit = {
+				has_variable = feudal_ceremonial_liege_power_previous
+				NOT = { vassal_contract_obligation_level:SCONTRACT_Feudal_ceremonial_liege_power = var:feudal_ceremonial_liege_power_previous }
+			}
+			vassal_contract_set_obligation_level = {
+				type = SCONTRACT_Feudal_ceremonial_liege_power
+				level = var:feudal_ceremonial_liege_power_previous
+			}
+			remove_variable = feudal_ceremonial_liege_power_previous
+		}
+		if = { # 税收
+			limit = {
+				has_variable = feudal_government_taxes_previous
+				NOT = { vassal_contract_obligation_level:feudal_government_taxes = var:feudal_government_taxes_previous }
+			}
+			vassal_contract_set_obligation_level = {
+				type = feudal_government_taxes
+				level = var:feudal_government_taxes_previous
+			}
+			remove_variable = feudal_government_taxes_previous
+		}
+		if = { # 征召兵
+			limit = {
+				has_variable = feudal_government_levies_previous
+				NOT = { vassal_contract_obligation_level:feudal_government_levies = var:feudal_government_levies_previous }
+			}
+			vassal_contract_set_obligation_level = {
+				type = feudal_government_levies
+				level = var:feudal_government_levies_previous
+			}
+			remove_variable = feudal_government_levies_previous
+		}
+		if = { # 特殊契约
+			limit = {
+				has_variable = special_contract_previous
+				NOT = { vassal_contract_obligation_level:special_contract = var:special_contract_previous }
+			}
+			vassal_contract_set_obligation_level = {
+				type = special_contract
+				level = var:special_contract_previous
+			}
+			remove_variable = special_contract_previous
+		}
+		if = { # 宗教特权
+			limit = {
+				has_variable = religious_rights_previous
+				NOT = { vassal_contract_obligation_level:religious_rights = var:religious_rights_previous }
+			}
+			vassal_contract_set_obligation_level = {
+				type = religious_rights
+				level = var:religious_rights_previous
+			}
+			remove_variable = religious_rights_previous
+		}
+		if = { # 筑城权
+			limit = {
+				has_variable = fortification_rights_previous
+				NOT = { vassal_contract_obligation_level:fortification_rights = var:fortification_rights_previous }
+			}
+			vassal_contract_set_obligation_level = {
+				type = fortification_rights
+				level = var:fortification_rights_previous
+			}
+			remove_variable = fortification_rights_previous
+		}
+		if = { # 铸币权
+			limit = {
+				has_variable = coinage_rights_previous
+				NOT = { vassal_contract_obligation_level:coinage_rights = var:coinage_rights_previous }
+			}
+			vassal_contract_set_obligation_level = {
+				type = coinage_rights
+				level = var:coinage_rights_previous
+			}
+			remove_variable = coinage_rights_previous
+		}
+		if = { # 宣战权
+			limit = {
+				has_variable = war_declaration_rights_previous
+				NOT = { vassal_contract_obligation_level:war_declaration_rights = var:war_declaration_rights_previous }
+			}
+			vassal_contract_set_obligation_level = {
+				type = war_declaration_rights
+				level = var:war_declaration_rights_previous
+			}
+			remove_variable = war_declaration_rights_previous
+		}
+		if = { # 内阁权
+			limit = {
+				has_variable = council_rights_previous
+				NOT = { vassal_contract_obligation_level:council_rights = var:council_rights_previous }
+			}
+			vassal_contract_set_obligation_level = {
+				type = council_rights
+				level = var:council_rights_previous
+			}
+			remove_variable = council_rights_previous
+		}
+		if = { # 头衔剥夺权
+			limit = {
+				has_variable = title_revocation_rights_previous
+				NOT = { vassal_contract_obligation_level:title_revocation_rights = var:title_revocation_rights_previous }
+			}
+			vassal_contract_set_obligation_level = {
+				type = title_revocation_rights
+				level = var:title_revocation_rights_previous
+			}
+			remove_variable = title_revocation_rights_previous
+		}
+	}
+	# 2.恢复：君权
+	if = {
+		limit = {
+			has_variable = crown_authority_previous
+		}
+		if = {
+			limit = { 
+				var:crown_authority_previous ?= -2
+				NOT = { has_realm_law = crown_authority_N2 }
+			}
+			add_realm_law = crown_authority_N2
+		}
+		else_if = {
+			limit = { 
+				var:crown_authority_previous ?= -1
+				NOT = { has_realm_law = crown_authority_N1 }
+			}
+			add_realm_law = crown_authority_N1
+		}
+		else_if = {
+			limit = { 
+				var:crown_authority_previous ?= 0
+				NOT = { has_realm_law = crown_authority_0 }
+			}
+			add_realm_law = crown_authority_0
+		}
+		else_if = {
+			limit = { 
+				var:crown_authority_previous ?= 1
+				NOT = { has_realm_law = crown_authority_1 }
+			}
+			add_realm_law = crown_authority_1
+		}
+		else_if = {
+			limit = { 
+				var:crown_authority_previous ?= 2
+				NOT = { has_realm_law = crown_authority_2 }
+			}
+			add_realm_law = crown_authority_2
+		}
+		else_if = {
+			limit = { 
+				var:crown_authority_previous ?= 3
+				NOT = { has_realm_law = crown_authority_3 }
+			}
+			add_realm_law = crown_authority_3
+		}
+		remove_variable = crown_authority_previous
+	}
+	# 3.恢复：加冕法
+	if = {
+		limit = {
+			has_variable = crowned_laws_previous
+		}
+		if = {
+			limit = { 
+				var:crowned_laws_previous ?= 0
+				NOT = { has_realm_law = uncrowned }
+			}
+			add_realm_law = uncrowned
+		}
+		else_if = {
+			limit = { 
+				var:crowned_laws_previous ?= 1
+				NOT = { has_realm_law = crowned_king }
+			}
+			add_realm_law = crowned_king
+		}
+		else_if = {
+			limit = { 
+				var:crowned_laws_previous ?= 2
+				NOT = { has_realm_law = crowned_emperor }
+			}
+			add_realm_law = crowned_emperor
+		}
+		remove_variable = crowned_laws_previous
+	}
+	# 4.不恢复：继承法（仅移除记录用变量）
+	if = {
+		limit = { has_variable = succession_order_laws_previous }
+		remove_variable = succession_order_laws_previous
+	}
+	# 5.恢复：继承权政策
+	if = {
+		limit = {
+			has_variable = vassal_succession_rights_policy_previous
+		}
+		if = {
+			limit = {
+				var:vassal_succession_rights_policy_previous ?= 0
+				NOT = { has_realm_law = LAW_Feudal_Vassal_succession_rights_policy_HEREDITARY }
+			}
+			add_realm_law = LAW_Feudal_Vassal_succession_rights_policy_HEREDITARY
+		}
+		else_if = {
+			limit = {
+				var:vassal_succession_rights_policy_previous ?= 1
+				NOT = { has_realm_law = LAW_Feudal_Vassal_succession_rights_policy_FORCED_PARTITION }
+			}
+			add_realm_law = LAW_Feudal_Vassal_succession_rights_policy_FORCED_PARTITION
+		}
+		else_if = {
+			limit = {
+				var:vassal_succession_rights_policy_previous ?= 2
+				NOT = { has_realm_law = LAW_Feudal_Vassal_succession_rights_policy_GRANT_RECOGNITION }
+			}
+			add_realm_law = LAW_Feudal_Vassal_succession_rights_policy_GRANT_RECOGNITION
+		}
+		else_if = {
+			limit = {
+				var:vassal_succession_rights_policy_previous ?= 3
+				NOT = { has_realm_law = LAW_Feudal_Vassal_succession_rights_policy_COURT_SUPERVISION }
+			}
+			add_realm_law = LAW_Feudal_Vassal_succession_rights_policy_COURT_SUPERVISION
+		}
+		else_if = {
+			limit = {
+				var:vassal_succession_rights_policy_previous ?= 4
+				NOT = { has_realm_law = LAW_Feudal_Vassal_succession_rights_policy_GOVERNOR_APPOINTMENT }
+			}
+			add_realm_law = LAW_Feudal_Vassal_succession_rights_policy_GOVERNOR_APPOINTMENT
+		}
+		remove_variable = vassal_succession_rights_policy_previous
+	}
+	# 6.恢复：总督候选人偏好政策
+	if = {
+		limit = {
+			has_variable = vassal_candidate_preference_policy_feudal_governor_previous
+		}
+		if = {
+			limit = {
+				var:vassal_candidate_preference_policy_feudal_governor_previous ?= 0
+				NOT = { has_realm_law = LAW_Feudal_Governor_candidate_preference_policy_POWERFUL_GENTRY }
+			}
+			add_realm_law = LAW_Feudal_Governor_candidate_preference_policy_POWERFUL_GENTRY
+		}
+		else_if = {
+			limit = {
+				var:vassal_candidate_preference_policy_feudal_governor_previous ?= 1
+				NOT = { has_realm_law = LAW_Feudal_Governor_candidate_preference_policy_LOCAL_TALENT }
+			}
+			add_realm_law = LAW_Feudal_Governor_candidate_preference_policy_LOCAL_TALENT
+		}
+		else_if = {
+			limit = {
+				var:vassal_candidate_preference_policy_feudal_governor_previous ?= 2
+				NOT = { has_realm_law = LAW_Feudal_Governor_candidate_preference_policy_COURT_NEPOTISM }
+			}
+			add_realm_law = LAW_Feudal_Governor_candidate_preference_policy_COURT_NEPOTISM
+		}
+		else_if = {
+			limit = {
+				var:vassal_candidate_preference_policy_feudal_governor_previous ?= 3
+				NOT = { has_realm_law = LAW_Feudal_Governor_candidate_preference_policy_MERITOCRACY }
+			}
+			add_realm_law = LAW_Feudal_Governor_candidate_preference_policy_MERITOCRACY
+		}
+		else_if = {
+			limit = {
+				var:vassal_candidate_preference_policy_feudal_governor_previous ?= 4
+				NOT = { has_realm_law = LAW_Feudal_Governor_candidate_preference_policy_BUREAUCRAT_PROMOTION }
+			}
+			add_realm_law = LAW_Feudal_Governor_candidate_preference_policy_BUREAUCRAT_PROMOTION
+		}
+		remove_variable = vassal_candidate_preference_policy_feudal_governor_previous
+	}
+	# 7.恢复：封臣头衔领地外继承政策
+	if = {
+		limit = {
+			has_variable = vassal_title_leave_realm_policy_previous
+		}
+		if = {
+			limit = { 
+				var:vassal_title_leave_realm_policy_previous ?= 0
+				NOT = { has_realm_law = LAW_Feudal_Vassal_title_leave_realm_policy_ALLOWED }
+			}
+			add_realm_law = LAW_Feudal_Vassal_title_leave_realm_policy_ALLOWED
+		}
+		else_if = {
+			limit = { 
+				var:vassal_title_leave_realm_policy_previous ?= 1
+				NOT = { has_realm_law = LAW_Feudal_Vassal_title_leave_realm_policy_RESTRICTED }
+			}
+			add_realm_law = LAW_Feudal_Vassal_title_leave_realm_policy_RESTRICTED
+		}
+		remove_variable = vassal_title_leave_realm_policy_previous
+	}
+	# 8.恢复：封臣头衔剥夺政策
+	if = {
+		limit = {
+			has_variable = vassal_revoke_title_policy_previous
+		}
+		if = {
+			limit = { 
+				var:vassal_revoke_title_policy_previous ?= 0
+				NOT = { has_realm_law = LAW_Feudal_Vassal_revoke_title_policy_PROHIBIT_REVOKE }
+			}
+			add_realm_law = LAW_Feudal_Vassal_revoke_title_policy_PROHIBIT_REVOKE
+		}
+		else_if = {
+			limit = { 
+				var:vassal_revoke_title_policy_previous ?= 1
+				NOT = { has_realm_law = LAW_Feudal_Vassal_revoke_title_policy_ALLOW_REVOKE }
+			}
+			add_realm_law = LAW_Feudal_Vassal_revoke_title_policy_ALLOW_REVOKE
+		}
+		remove_variable = vassal_revoke_title_policy_previous
+	}
+	# 9.恢复：封臣战争政策
+	if = {
+		limit = {
+			has_variable = vassal_war_policy_previous
+		}
+		if = {
+			limit = { 
+				var:vassal_war_policy_previous ?= 0
+				NOT = { has_realm_law = LAW_Feudal_Vassal_war_policy_NO_RESTRICTION }
+			}
+			add_realm_law = LAW_Feudal_Vassal_war_policy_NO_RESTRICTION
+		}
+		else_if = {
+			limit = { 
+				var:vassal_war_policy_previous ?= 1
+				NOT = { has_realm_law = LAW_Feudal_Vassal_war_policy_PROHIBIT_INTERNAL_WARS }
+			}
+			add_realm_law = LAW_Feudal_Vassal_war_policy_PROHIBIT_INTERNAL_WARS
+		}
+		else_if = {
+			limit = { 
+				var:vassal_war_policy_previous ?= 2
+				NOT = { has_realm_law = LAW_Feudal_Vassal_war_policy_PROHIBIT_ALL_WARS }
+			}
+			add_realm_law = LAW_Feudal_Vassal_war_policy_PROHIBIT_ALL_WARS
+		}
+		remove_variable = vassal_war_policy_previous
+	}
+}

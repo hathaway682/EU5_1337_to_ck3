@@ -1,0 +1,728 @@
+﻿### 决议：常态化宫相权力 ### ————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
+DECISION_Normalize_dfp_regent_power = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_knight_kneeling.dds"
+	}
+	title = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { liege ?= { primary_title = { has_title_law = princely_elective_succession_law } } }
+				desc = DECISION_Normalize_dfp_regent_power.TITLE_HRE
+			}
+			desc = DECISION_Normalize_dfp_regent_power.TITLE
+		}
+	}
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { liege ?= { primary_title = { has_title_law = princely_elective_succession_law } } }
+				desc = DECISION_Normalize_dfp_regent_power.DESC_HRE
+			}
+			desc = DECISION_Normalize_dfp_regent_power.DESC
+		}
+	}
+	selection_tooltip = {
+		desc = DECISION_Normalize_dfp_regent_power.TOOLTIP
+	}
+	confirm_text = {
+		desc = DECISION_Normalize_dfp_regent_power.CONFRIM
+	}
+	decision_group_type = dfp_regency
+	sort_order = 90
+
+	# 是否显示：
+	is_shown = {
+		NOT = { any_held_title = { has_variable = TITLE_Standing_dfp_regent_title_TARGET_Ruling_ceremonial_title } }
+		OR = {
+			government_has_flag = government_is_feudal
+			government_has_flag = FLAG_Government_is_Feudal
+			government_has_flag = FLAG_Government_is_Feudal_admin
+		}
+		top_liege != THIS
+		liege ?= {
+			highest_held_title_tier >= tier_kingdom
+			has_diarchy_type = DIARCHY_Dfp_regent
+			diarch ?= prev
+			# 如果领主自己也是实权摄政，则禁用此决议
+			NOR = {
+				has_character_flag = FLAG_Dfp_regent
+				any_held_title = {
+					has_variable = TITLE_Ruling_dfp_regent_title_TARGET_Ceremonial_title
+				}
+			}
+		}
+		NOT = { has_character_flag = FLAG_In_normalizing_dfp_regent_power }
+	}
+	# 是否可用：
+	is_valid = {
+		# 你是否是领主的宫相
+		is_diarch = yes
+		# 选帝侯制度神罗的实权摄政
+		trigger_if = {
+			limit = { liege ?= { primary_title = { has_title_law = princely_elective_succession_law } } }
+			OR = {
+				years_as_diarch >= 10
+				AND = {
+					years_as_diarch >= 4
+					liege = { years_in_diarchy >= 10 }
+				}
+				custom_tooltip = {
+					text = diarch_attempt_to_overthrow_liege_bypass
+					has_character_flag = laid_coup_groundwork_flag
+				}
+			}
+		}
+		# 普通实权摄政
+		trigger_else = {
+			OR = {
+				years_as_diarch >= 5
+				AND = {
+					years_as_diarch >= 3
+					liege = { years_in_diarchy >= 5 }
+				}
+				custom_tooltip = {
+					text = diarch_attempt_to_overthrow_liege_bypass
+					has_character_flag = laid_coup_groundwork_flag
+				}
+			}
+		}
+	}
+	# 是否可用（仅提示不可用原因）：
+	is_valid_showing_failures_only = {
+		is_at_war = no
+		NOT = { has_active_diarchy = yes }
+	}
+	# 选择后效果：
+	effect = {
+		save_scope_as = target_dfp_regent
+		liege = { save_scope_as = target_ceremonial_liege }
+		custom_tooltip = TT_Normalize_dfp_regent_power_consequence
+		start_travel_plan = {
+			destination = scope:target_ceremonial_liege.capital_province
+			on_arrival_destinations = first
+			on_arrival_event = EVENT_Dfp_regent_power.002
+			on_travel_planner_cancel_on_action = ON_Normalize_dfp_regent_trip_Cancel
+			return_trip = yes
+		}
+		scope:target_dfp_regent = { add_character_flag = FLAG_In_normalizing_dfp_regent_power }
+	}
+	
+	# 是AI目标：
+	ai_goal = yes	
+	# AI考虑可能：
+	ai_potential = {
+		is_ai = yes
+	}
+}
+
+### 决议：破坏实权摄政管理 ### ————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
+DECISION_Sabotage_dfp_regent_administration = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_spend_money.dds"
+	}
+	title = {
+		desc = DECISION_Sabotage_dfp_regent_administration.TITLE
+	}
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					has_character_flag = FLAG_Ceremonial_liege
+				}
+				desc = DECISION_Sabotage_dfp_regent_administration.DESC_CEREMONIAL_LIEGE
+			}
+			desc = DECISION_Sabotage_dfp_regent_administration.DESC
+		}
+	}
+	selection_tooltip = {
+		desc = DECISION_Sabotage_dfp_regent_administration.TOOLTIP
+	}
+	confirm_text = {
+		desc = DECISION_Sabotage_dfp_regent_administration.CONFIRM
+	}
+	decision_group_type = dfp_regency
+	sort_order = 100
+
+	# 是否显示：
+	is_shown = {
+		top_liege != this
+		liege = {
+			owns_story_of_type = STORYCYCLE_Dfp_regent_power_struggle
+		}
+	}
+	# 是否可用：
+	is_valid = {
+		trigger_if = {
+			limit = {
+				OR = {
+					has_character_flag = FLAG_Ceremonial_liege
+					any_held_title = {
+						has_variable = TITLE_Ceremonial_title_TARGET_Ruling_title
+					}
+				}
+			}
+			custom_tooltip = {
+				text = TT_Ceremonial_liege_has_ceremonial_only_or_above
+				NOR = {
+					subject_contract_has_flag = FLAG_Ceremonial_liege_power_STRINGED_PUPPET
+					subject_contract_has_flag = FLAG_Ceremonial_liege_power_NEGLIGIBLE_FIGURE
+					subject_contract_has_flag = FLAG_Titular_liege_power_HIDDEN
+				}
+			}
+		}
+		sub_realm_size >= 2
+	}
+	# 是否可用（仅提示不可用原因）：
+	is_valid_showing_failures_only = {
+		is_at_war = no
+		NOT = { is_imprisoned_by = liege }	
+		custom_tooltip = {
+			text = TT_Sabotage_dfp_regent_admin_cooldown
+			NOT = { has_variable = COOLDOWN_Sabotage_dfp_regent_admin }
+		}
+	}
+	# 选择后效果：
+	effect = {
+		liege = {
+			every_owned_story = {
+				limit = { story_type = STORYCYCLE_Dfp_regent_power_struggle }
+				save_scope_as = target_story_cycle
+			}
+		}
+		custom_tooltip = {
+			text = DECISION.Sabotage_dfp_regent_administration.Effect_1
+			scope:target_story_cycle = {
+				if = {
+					limit = { has_variable = dfp_regency_stability }
+					set_variable = {
+						name = dfp_regency_stability
+						value = {
+							value = var:dfp_regency_stability
+							subtract = 5
+						}
+					}
+				}
+			}
+		}
+		set_variable = {
+			name = COOLDOWN_Sabotage_dfp_regent_admin
+			value = yes
+			years = 5
+		}
+	}
+	cost = {
+		gold = 75
+		prestige = 200
+	}
+	
+	# AI考虑可能
+	ai_potential = {
+		is_ai = yes
+		is_imprisoned = no
+		NOT = {
+			has_dread_level_towards = {
+				target = liege
+				level = 2
+			}
+		}
+		sub_realm_size >= 2
+	}
+	# AI考虑频率（月）
+	ai_check_interval = 24
+	# AI使用决议几率
+	ai_will_do = {
+		base = 25
+		modifier = {
+			add = -1000
+			OR = {
+				opinion = {
+					target = liege
+					value >= 50
+				}
+				has_trait = content
+				has_trait = craven
+			}
+			NOT = { has_trait = loyal }
+		}
+		modifier = {
+			add = 1000
+			OR = {
+				opinion = {
+					target = liege
+					value <= -25
+				}
+				has_trait = loyal
+				has_trait = ambitious
+			}
+			NOR = {
+				has_trait = content
+				has_trait = craven
+			}
+		}
+	}
+}
+
+### 决议：废黜礼节性君主 ### ————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
+DECISION_Dethrone_ceremonial_liege = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/fp2_decision_struggle_hostility.dds"
+	}
+	title = {
+		desc = DECISION_Dethrone_ceremonial_liege_TITLE
+	}
+	desc = {
+		desc = DECISION_Dethrone_ceremonial_liege_DESC
+	}
+	selection_tooltip = {
+		desc = DECISION_Dethrone_ceremonial_liege_TOOLTIP
+	}
+	confirm_text = {
+		desc = DECISION_Dethrone_ceremonial_liege_CONFRIM
+	}
+	decision_group_type = dfp_regency
+	sort_order = 200
+
+	## 是否显示：
+	is_shown = {
+		any_held_title = {
+			has_variable = TITLE_Ruling_dfp_regent_title_TARGET_Ceremonial_title
+		}
+		NOT = { has_character_flag = IN_EVENT_CHAIN_Dethrone_ceremonial_liege }
+	}
+	## 是否可用：
+	is_valid = {
+		trigger_if = {
+			limit = {
+				OR = {
+					government_has_flag = government_is_feudal
+					government_has_flag = FLAG_Government_is_Feudal
+					government_has_flag = FLAG_Government_is_Feudal_admin
+				}
+			}
+			TRIGGER_Has_crown_authority_1_or_above = yes
+		}
+		OR = {
+			custom_tooltip = {
+				text = TT_Ceremonial_liege_not_has_legitimate_authority
+				any_held_title = {
+					has_variable = TITLE_Ruling_dfp_regent_title_TARGET_Ceremonial_title
+					var:TITLE_Ruling_dfp_regent_title_TARGET_Ceremonial_title.holder = {
+						NOT = { subject_contract_has_flag = FLAG_Ceremonial_liege_power_LEGITIMATE_AUTHORITY }
+					}
+				}
+			}
+			custom_tooltip = {
+				text = TT_Ceremonial_liege_imprisoned_by_dfp_regent
+				any_held_title = {
+					has_variable = TITLE_Ruling_dfp_regent_title_TARGET_Ceremonial_title
+					var:TITLE_Ruling_dfp_regent_title_TARGET_Ceremonial_title.holder = {
+						is_imprisoned_by = ROOT
+					}
+				}
+			}
+		}
+	}
+	## 是否可用（仅提示不可用原因）：
+	is_valid_showing_failures_only = {
+		is_at_war = no
+		NOT = { exists = diarch }
+	}
+	## 选择后效果：
+	effect = {
+		# 设置实权摄政相关Scope
+		EFFECT_Set_dfp_regency_scopes_BY_DFP_REGENT = yes
+		# scope:target_dfp_regent					【实权摄政】
+		# scope:target_ruling_title					【实权头衔】
+		# scope:target_ceremonial_liege				【礼节性君主】
+		# scope:target_ceremonial_title				【礼节性头衔】
+		# scope:target_story_cycle_dfp_regent		【实权摄政故事】
+		# scope:target_story_cycle_ceremonial_liege	【礼节性君主故事】
+		every_owned_story = {
+			limit = { story_type = STORYCYCLE_Dfp_regent_power_struggle }
+			save_scope_as = target_story_cycle
+		}
+		scope:target_dfp_regent = { add_character_flag = IN_EVENT_CHAIN_Dethrone_ceremonial_liege }
+		
+		custom_tooltip = DECISION_Dethrone_ceremonial_liege_EFFECT_1
+		# 为了视觉效果提前显示
+		show_as_tooltip = {
+			if = {
+				limit = { exists = scope:target_ceremonial_title }
+				destroy_title = scope:target_ceremonial_title
+			}
+		}
+		# 软禁礼节性君主
+		scope:target_dfp_regent = {
+			imprison = {
+				target = scope:target_ceremonial_liege
+				type = house_arrest
+			}
+		}
+		# 应用政治奖励：已完成常态化
+		if = {
+			limit = { 
+				OR = {
+					has_character_flag = FLAG_Fully_normalized_dfp_regent
+					NOT = { owns_story_of_type = STORYCYCLE_Dfp_regent_power_struggle }
+				}
+			}
+			# 加威望和正统性，数值取决于名义君主权力等级
+			custom_tooltip = DECISION_Dethrone_ceremonial_liege_EFFECT_2
+			# 如果名义君主权利是【大权未定】
+			if = {
+				limit = {
+					scope:target_ceremonial_title.holder = {
+						subject_contract_has_flag = FLAG_Ceremonial_liege_power_SHIFTING_POWER
+					}
+				}
+				add_legitimacy = {
+					value = 150
+				}
+				add_prestige = {
+					value = 375
+				}
+			}
+			# 如果名义君主权利是【权落仪轨】
+			else_if = {
+				limit = {
+					scope:target_ceremonial_title.holder = {
+						subject_contract_has_flag = FLAG_Ceremonial_liege_power_CEREMONIAL_ONLY
+					}
+				}
+				add_legitimacy = {
+					value = 200
+				}
+				add_prestige = {
+					value = 500
+				}
+			}
+			# 如果名义君主权利是【提线傀儡】
+			else_if = {
+				limit = {
+					scope:target_ceremonial_title.holder = {
+						subject_contract_has_flag = FLAG_Ceremonial_liege_power_STRINGED_PUPPET
+					}
+				}
+				add_legitimacy = {
+					value = 250
+				}
+				add_prestige = {
+					value = 625
+				}
+			}
+			# 如果名义君主权利是【微不足道】
+			else_if = {
+				limit = {
+					scope:target_ceremonial_title.holder = {
+						subject_contract_has_flag = FLAG_Ceremonial_liege_power_NEGLIGIBLE_FIGURE
+					}
+				}
+				add_legitimacy = {
+					value = 300
+				}
+				add_prestige = {
+					value = 750
+				}
+			}
+		}
+		# 应用政治惩罚：未完成常态化
+		else = {
+			# 减威望和正统性，加暴政，数值取决于常态化程度和名义君主权力等级
+			custom_tooltip = DECISION_Dethrone_ceremonial_liege_EFFECT_3
+			# 如果名义君主权利是【大权未定】
+			if = {
+				limit = {
+					scope:target_ceremonial_title.holder = {
+						subject_contract_has_flag = FLAG_Ceremonial_liege_power_SHIFTING_POWER
+					}
+				}
+				add_tyranny = {
+					value = 1
+					multiply = {
+						value = 100
+						subtract = scope:target_story_cycle.var:dfp_regency_normalization_level
+					}
+					multiply = 1.5
+				}
+				add_legitimacy = {
+					value = -10
+					multiply = {
+						value = 100
+						subtract = scope:target_story_cycle.var:dfp_regency_normalization_level
+					}
+					multiply = 1.5
+				}
+				add_prestige = {
+					value = -10
+					multiply = {
+						value = 100
+						subtract = scope:target_story_cycle.var:dfp_regency_normalization_level
+					}
+					multiply = 1.5
+				}
+				add_prestige_level = -1
+			}
+			# 如果名义君主权利是【权落仪轨】
+			else_if = {
+				limit = {
+					scope:target_ceremonial_title.holder = {
+						subject_contract_has_flag = FLAG_Ceremonial_liege_power_CEREMONIAL_ONLY
+					}
+				}
+				add_tyranny = {
+					value = 1
+					multiply = {
+						value = 100
+						subtract = scope:target_story_cycle.var:dfp_regency_normalization_level
+					}
+				}
+				add_legitimacy = {
+					value = -10
+					multiply = {
+						value = 100
+						subtract = scope:target_story_cycle.var:dfp_regency_normalization_level
+					}
+				}
+				add_prestige = {
+					value = -10
+					multiply = {
+						value = 100
+						subtract = scope:target_story_cycle.var:dfp_regency_normalization_level
+					}
+				}
+				add_prestige_level = -1
+			}
+			# 如果名义君主权利是【提线傀儡】
+			else_if = {
+				limit = {
+					scope:target_ceremonial_title.holder = {
+						subject_contract_has_flag = FLAG_Ceremonial_liege_power_STRINGED_PUPPET
+					}
+				}
+				add_tyranny = {
+					value = 1
+					multiply = {
+						value = 100
+						subtract = scope:target_story_cycle.var:dfp_regency_normalization_level
+					}
+					multiply = 0.75
+				}
+				add_legitimacy = {
+					value = -10
+					multiply = {
+						value = 100
+						subtract = scope:target_story_cycle.var:dfp_regency_normalization_level
+					}
+					multiply = 0.75
+				}
+				add_prestige = {
+					value = -10
+					multiply = {
+						value = 100
+						subtract = scope:target_story_cycle.var:dfp_regency_normalization_level
+					}
+					multiply = 0.75
+				}
+			}
+			# 如果名义君主权利是【微不足道】
+			else_if = {
+				limit = {
+					scope:target_ceremonial_title.holder = {
+						subject_contract_has_flag = FLAG_Ceremonial_liege_power_NEGLIGIBLE_FIGURE
+					}
+				}
+				add_tyranny = {
+					value = 1
+					multiply = {
+						value = 100
+						subtract = scope:target_story_cycle.var:dfp_regency_normalization_level
+					}
+					multiply = 0.5
+				}
+				add_legitimacy = {
+					value = -10
+					multiply = {
+						value = 100
+						subtract = scope:target_story_cycle.var:dfp_regency_normalization_level
+					}
+					multiply = 0.5
+				}
+				add_prestige = {
+					value = -10
+					multiply = {
+						value = 100
+						subtract = scope:target_story_cycle.var:dfp_regency_normalization_level
+					}
+					multiply = 0.5
+				}
+			}
+		}
+		# 清理所有实权摄政相关数据
+		scope:target_dfp_regent = { EFFECT_Clear_dfp_regency_data = yes }
+		scope:target_ceremonial_liege = { EFFECT_Clear_dfp_regency_data = yes }
+		# 销毁礼节性头衔
+		hidden_effect = {
+			if = {
+				limit = { exists = scope:target_ceremonial_title }
+				destroy_title = scope:target_ceremonial_title
+			}
+		}
+		# 启用未加冕加冕法
+		hidden_effect = {
+			if = {
+				limit = {
+					NOR = {
+						has_realm_law = uncrowned
+						has_realm_law = crowned_king
+						has_realm_law = crowned_emperor
+					}
+				}
+				add_realm_law = uncrowned
+			}
+		}
+	}
+	
+	## AI考虑频率（月）
+	ai_check_interval = 24	
+	## AI考虑可能
+	ai_potential = {
+		is_at_war = no
+	}
+	# AI考虑意愿
+	ai_will_do = {
+		base = -25
+		# 好感度影响
+		opinion_modifier = {
+			who = this
+			opinion_target = primary_title.var:TITLE_Ruling_dfp_regent_title_TARGET_Ceremonial_title.holder
+			multiplier = -0.8
+			desc = AI_OPINION_REASON
+		}
+		# 不会试图废黜关系亲密者
+		modifier = {
+			OR = {
+				has_relation_friend = primary_title.var:TITLE_Ruling_dfp_regent_title_TARGET_Ceremonial_title.holder
+				has_relation_best_friend = primary_title.var:TITLE_Ruling_dfp_regent_title_TARGET_Ceremonial_title.holder
+				has_relation_lover = primary_title.var:TITLE_Ruling_dfp_regent_title_TARGET_Ceremonial_title.holder
+				has_relation_soulmate = primary_title.var:TITLE_Ruling_dfp_regent_title_TARGET_Ceremonial_title.holder
+				is_parent_of = primary_title.var:TITLE_Ruling_dfp_regent_title_TARGET_Ceremonial_title.holder
+				is_grandparent_of = primary_title.var:TITLE_Ruling_dfp_regent_title_TARGET_Ceremonial_title.holder
+				is_great_grandparent_of = primary_title.var:TITLE_Ruling_dfp_regent_title_TARGET_Ceremonial_title.holder
+			}
+			add = -1000
+		}
+		# 常态化程度（低于50减意愿，高于则反之）
+		modifier = {
+			owns_story_of_type = STORYCYCLE_Dfp_regent_power_struggle
+			any_owned_story = {
+				type = STORYCYCLE_Dfp_regent_power_struggle
+				save_temporary_scope_as = target_story
+			}
+			scope:target_story = { has_variable = dfp_regency_normalization_level }
+			add = {
+				value = scope:target_story.var:dfp_regency_normalization_level
+				subtract = 50
+			}
+		}
+		# 性格：野心勃勃（+20)
+		modifier = {
+			has_trait = ambitious
+			add = 20
+		}
+		# 性格：愤世嫉俗（+10)
+		modifier = {
+			has_trait = cynical
+			add = 10
+		}
+		# 性格：傲慢（+10)
+		modifier = {
+			has_trait = arrogant
+			add = 10
+		}
+		# 性格：专断（+10)
+		modifier = {
+			has_trait = arbitrary
+			add = 10
+		}
+		# 性格：忠信（-1000)
+		modifier = {
+			has_trait = loyal
+			add = -1000
+		}
+		# 性格：安于现状/懦弱（-100)
+		modifier = {
+			OR = {
+				has_trait = content
+				has_trait = craven
+			}
+			add = -100
+		}
+		# 性格：慈悲（-10)
+		modifier = {
+			has_trait = compassionate
+			add = -10
+		}
+	}
+}
+
+
+### 决议：礼节性君主复政
+# DECISION_Restore_ceremonial_liege = {
+# 	picture = {
+# 		reference = "gfx/interface/illustrations/decisions/decision_family_tree.dds"
+# 	}
+# 	title = {
+# 		desc = DECISION_Restore_ceremonial_liege.TITLE
+# 	}
+# 	desc = {
+# 		desc = DECISION_Restore_ceremonial_liege.DESC
+# 	}
+# 	selection_tooltip = {
+# 		desc = DECISION_Restore_ceremonial_liege.TOOLTIP
+# 	}
+# 	confirm_text = {
+# 		desc = DECISION_Restore_ceremonial_liege.CONFRIM
+# 	}
+# 	decision_group_type = dfp_regency
+# 	sort_order = 200
+
+# 	## 是否显示：
+# 	is_shown = {
+# 		any_held_title = {
+# 			has_variable = TITLE_Ceremonial_title_TARGET_Ruling_title
+# 		}
+# 		NOT = { has_character_flag = IN_EVENT_CHAIN_Restore_ceremonial_liege }
+# 	}
+# 	## 是否可用：
+# 	is_valid = {
+# 		TRIGGER_Has_crown_authority_1_or_above = yes
+# 		custom_tooltip = {
+# 			text = TT_Ceremonial_liege_has_shifting_power_or_above
+# 			OR = {
+# 				subject_contract_has_flag = FLAG_Ceremonial_liege_power_SHIFTING_POWER
+# 				subject_contract_has_flag = FLAG_Ceremonial_liege_power_LEGITIMATE_AUTHORITY
+# 			}
+# 		}
+# 		is_imprisoned = no
+# 	}
+# 	## 是否可用（仅提示不可用原因）：
+# 	is_valid_showing_failures_only = {
+# 		is_at_war = no
+# 		NOT = { exists = diarch }
+# 	}
+# 	## 选择后效果：
+# 	effect = {
+# 		EFFECT_Set_dfp_regency_scopes_BY_CEREMONIAL_LIEGE = yes
+# 		add_character_flag = IN_EVENT_CHAIN_Restore_ceremonial_liege
+
+# 		custom_tooltip = DECISION_Restore_ceremonial_liege.EFFECT_1
+# 		custom_tooltip = DECISION_Restore_ceremonial_liege.EFFECT_2
+# 	}
+	
+# 	# 是AI目标：
+# 	ai_goal = yes	
+# 	# AI考虑可能：
+# 	ai_potential = {
+# 		is_ai = yes
+# 	}
+# }

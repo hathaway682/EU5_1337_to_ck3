@@ -776,16 +776,29 @@ on_game_start = {
 		title:b_coimbra.title_province = { add_special_district_slot = generic_university_district }
 
 		title:b_milano.title_province = { add_special_district_slot = generic_university_district }
-		title:b_vienna.title_province = { add_special_district_slot = generic_university_district }
+		#title:b_vienna.title_province = { add_special_district_slot = generic_university_district } # Replaced by Belvedere Palace (eu5_belvedere_palace_01)
 		title:b_slany.title_province = { add_special_district_slot = generic_university_district }
 		title:b_perugia.title_province = { add_special_district_slot = generic_university_district }
-		title:b_pisa.title_province = { add_special_district_slot = generic_university_district }
+		title:b_pisa.title_province = {
+			if = {
+				limit = {
+					has_special_district_slot = no
+				}
+				add_special_district_slot = generic_university_district
+			}
+		}
 		title:b_angadippuram.title_province = { add_special_district_slot = generic_university_district }
 		title:b_janakpur_nepal.title_province = { add_special_district_slot = generic_university_district }
 
 
 		title:b_tebourba.title_province = { add_special_district_slot = generic_university_district } # Technically should be Tunis, but that's occupied by a cathedral
-		title:b_nimvar.title_province = { add_special_district_slot = generic_university_district } # Technically should be Isfahan, but that's occupied by the Friday Mosque
+		title:b_nimvar.title_province = {
+			if = {
+				limit = { has_holding = no }
+				set_holding_type = city_holding
+			}
+			add_special_district_slot = generic_university_district
+		} # Technically should be Isfahan, but that's occupied by the Friday Mosque
 		title:b_baqubah.title_province = { add_special_district_slot = generic_university_district } # Technically should be Baghdad, but that's occupied by the House of Wisdom
 		title:b_speyer.title_province = { add_special_district_slot = generic_university_district } # 1350ish, should be in Heidelberg but that's a church
 		title:b_krakow.title_province = { add_special_district_slot = generic_university_district } # 1364
@@ -798,12 +811,24 @@ on_game_start = {
 			limit = {
 				has_cp3_dlc_trigger = yes
 			}
-			title:b_sitges.title_province = { add_special_district_slot = generic_university_district } # Should be Barcelona but that location has another building now
+			title:b_sitges.title_province = {
+				if = {
+					limit = { has_holding = no }
+					set_holding_type = city_holding
+				}
+				add_special_district_slot = generic_university_district
+			} # Should be Barcelona but that location has another building now
 		}
 		else = {
 			title:b_barcelona.title_province = { add_special_district_slot = generic_university_district } # 1450ish, but still fun to build
 		}
-		title:b_dumbarton.title_province = { add_special_district_slot = generic_university_district } # 1450ish, but still fun to build
+		title:b_dumbarton.title_province = {
+			if = {
+				limit = { has_holding = no }
+				set_holding_type = city_holding
+			}
+			add_special_district_slot = generic_university_district
+		} # 1450ish, but still fun to build
 		title:b_bidar.title_province = { add_special_district_slot = generic_university_district } # 1450ish, but still fun to build
 		if = {
 			limit = {
@@ -2978,6 +3003,16 @@ on_game_start = {
 		if = {
 			limit = { has_global_variable = pam_great_schism_decision_taken }
 			faith:christian_faith = { remove_doctrine = special_doctrine_has_clerical_electors }
+			if = {
+				limit = {
+					has_pam_dlc_trigger = yes
+					title:k_papal_state.holder ?= {
+						should_use_theocratic_elective_succession_law_trigger = yes
+						NOT = { has_realm_law = theocratic_elective_succession_law }
+					}
+				}
+				title:k_papal_state.holder = { add_realm_law_skip_effects = theocratic_elective_succession_law }
+			}
 			faith:catholic = { pam_seed_cardinals_effect = yes }
 		}
 		else_if = {

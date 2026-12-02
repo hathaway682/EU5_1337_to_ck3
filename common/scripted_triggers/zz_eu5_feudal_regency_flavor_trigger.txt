@@ -1,0 +1,87 @@
+﻿TRIGGER_Feudal_dfp_regent_name_cultural_flavor = {
+	$Representing_Culture$ = { save_temporary_scope_as = trigger_target_culture }
+
+	trigger_if = {
+		limit = {
+			OR = {
+				any_held_title = {
+					has_variable = TITLE_Ruling_dfp_regent_title_TARGET_Ceremonial_title
+					exists = var:TITLE_Ruling_dfp_regent_title_TARGET_Ceremonial_title.holder
+				}
+				any_spouse = {
+					any_held_title = {
+						has_variable = TITLE_Ruling_dfp_regent_title_TARGET_Ceremonial_title
+						exists = var:TITLE_Ruling_dfp_regent_title_TARGET_Ceremonial_title.holder
+					}
+				}
+				any_parent = {
+					any_held_title = {
+						has_variable = TITLE_Ruling_dfp_regent_title_TARGET_Ceremonial_title
+						exists = var:TITLE_Ruling_dfp_regent_title_TARGET_Ceremonial_title.holder
+					}
+				}
+			}
+		}
+		OR = {
+			any_held_title = {
+				var:TITLE_Ruling_dfp_regent_title_TARGET_Ceremonial_title.holder ?= { culture = { has_same_culture_heritage = scope:trigger_target_culture } }
+				# 此处使用has_same_culture_heritage，是因为不带culture_pillar:前缀的文化支柱无法被保存为scope，而带了culture_pillar:前缀的文化支柱没法用在has_cultural_pillar里
+			}
+			any_spouse = {
+				any_held_title = {
+					var:TITLE_Ruling_dfp_regent_title_TARGET_Ceremonial_title.holder ?= { culture = { has_same_culture_heritage = scope:trigger_target_culture } }
+				}
+			}
+			any_parent = {
+				any_held_title = {
+					var:TITLE_Ruling_dfp_regent_title_TARGET_Ceremonial_title.holder ?= { culture = { has_same_culture_heritage = scope:trigger_target_culture } }
+				}
+			}
+		}
+	}
+	trigger_else_if = {
+		limit = {
+			OR = {
+				any_held_title = { has_variable = TITLE_Standing_dfp_regent_title_TARGET_Ruling_ceremonial_title }
+				any_spouse = {
+					any_held_title = { has_variable = TITLE_Standing_dfp_regent_title_TARGET_Ruling_ceremonial_title }
+				}
+				any_parent = {
+					any_held_title = { has_variable = TITLE_Standing_dfp_regent_title_TARGET_Ruling_ceremonial_title }
+				}
+			}
+		}
+		OR = {
+			any_held_title = {
+				has_variable = TITLE_Standing_dfp_regent_title_TARGET_Ruling_ceremonial_title
+				var:TITLE_Standing_dfp_regent_title_TARGET_Ruling_ceremonial_title.holder ?= { culture = { has_same_culture_heritage = scope:trigger_target_culture } }
+			}
+			any_spouse = {
+				any_held_title = {
+					has_variable = TITLE_Standing_dfp_regent_title_TARGET_Ruling_ceremonial_title
+					var:TITLE_Standing_dfp_regent_title_TARGET_Ruling_ceremonial_title.holder ?= { culture = { has_same_culture_heritage = scope:trigger_target_culture } }
+				}
+			}
+			any_parent = {
+				any_held_title = {
+					has_variable = TITLE_Standing_dfp_regent_title_TARGET_Ruling_ceremonial_title
+					var:TITLE_Standing_dfp_regent_title_TARGET_Ruling_ceremonial_title.holder ?= { culture = { has_same_culture_heritage = scope:trigger_target_culture } }
+				}
+			}
+		}
+	}
+	trigger_else_if = {
+		limit = {
+			is_landed = no
+			top_liege != liege
+		}
+		liege.liege ?= { culture = { has_same_culture_heritage = scope:trigger_target_culture } }
+	}
+	trigger_else_if = {
+		limit = { is_independent_ruler = no }
+		liege = { culture = { has_same_culture_heritage = scope:trigger_target_culture } }
+	}
+	trigger_else = {
+		always = no
+	}
+}

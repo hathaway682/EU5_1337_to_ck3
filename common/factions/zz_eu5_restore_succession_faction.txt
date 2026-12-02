@@ -1,0 +1,250 @@
+﻿FACTION_Restore_succession_rights = {
+	casus_belli = CASUSBELLI_Faction_war_Restore_succession_rights
+	short_effect_desc = FACTION_Restore_succession_rights.SHORT_EFFECT_DESC
+	sort_order = 4
+	show_special_title = no
+	multiple_targeting = no
+	county_allow_join = no
+	county_allow_create = no
+	## 军力阈值：
+	power_threshold = {
+		base = 80
+		# Hard rule perk
+		modifier = {
+			add = 20
+			faction_target = { has_perk = hard_rule_perk }
+			desc = "FACTION_POWER_HARD_RULE"
+		}
+		#Lower the threshold depending on the state of other factions
+		dynamic_power_threshold_scripted_modifier = {
+			FACTION_TYPE1 = claimant_faction
+			FACTION_TYPE2 = independence_faction
+			FACTION_TYPE3 = populist_faction
+		}
+	}
+	## 不满进度：
+	discontent_progress = {
+		base = 0
+		common_discontent_progress_modifier = yes
+	}
+
+	## 是否可见：
+	is_shown = {
+		OR = {
+			government_has_flag = government_is_feudal
+			government_has_flag = FLAG_Government_is_Feudal
+			government_has_flag = FLAG_Government_is_Feudal_admin
+		}
+		vassal_contract_obligation_level:SCONTRACT_Feudal_succession_rights > 0
+	}
+
+	## 派系目标是否有效：
+	is_character_valid = {
+		common_character_validity_trigger = { FACTION_TARGET = scope:faction.faction_target }
+	}
+	## 成为派系领袖条件：
+	can_character_become_leader = {
+		can_become_leader_of_faction_trigger = yes
+	}
+	## 创建派系条件UI显示：
+	can_character_create_ui = {
+		common_can_character_create_trigger = { FACTION_TARGET = scope:target }
+		vassal_contract_obligation_level:SCONTRACT_Feudal_succession_rights > 0
+	}
+	## 创建派系条件：
+	can_character_create = {
+		common_can_character_create_trigger = { FACTION_TARGET = scope:target }
+		vassal_contract_obligation_level:SCONTRACT_Feudal_succession_rights > 0
+	}
+	## 角色加入条件：
+	can_character_join = {
+		common_can_character_join_trigger = { FACTION_TARGET = scope:faction.faction_target }
+		NOR = {
+			house ?= {
+				this = scope:faction.faction_target.house
+				house_head ?= { is_allied_to = scope:faction.faction_target }
+			}
+			is_allied_to = scope:faction.faction_target
+		}
+		vassal_contract_obligation_level:SCONTRACT_Feudal_succession_rights > 0
+	}
+	
+	## 派系创建时效果：
+	on_creation = {
+		save_scope_as = faction
+		scope:faction ?= {
+			random_faction_member = {
+				save_scope_as = faction_leader_scope
+			}
+		}
+		# 给流浪者营地生成合同
+		if = {
+			limit = {
+				any_player = {
+					is_landless_adventurer = yes
+					is_within_diplo_range = { CHARACTER = scope:faction.faction_target }
+					OR = {
+						has_contact = scope:faction_leader_scope
+						NOT = { has_contact = scope:faction.faction_target }
+					}
+					any_character_task_contract = {
+						has_task_contract_type = laamp_join_faction_contract
+						count <= 3
+					}
+					can_create_task_contract = {
+						type_name = laamp_join_faction_contract
+						employer = scope:faction_leader_scope
+					}
+					save_temporary_scope_as = player_laamp
+				}
+			}
+			scope:player_laamp = {
+				create_task_contract = {
+					task_contract_type = laamp_join_faction_contract
+					task_contract_tier = scope:faction_leader_scope.task_contract_tier_value
+					location = scope:faction_leader_scope.primary_title.title_province
+					task_contract_employer = scope:faction_leader_scope
+					target = scope:faction.faction_target
+				}
+			}
+		}
+	}
+	## 发送要求时效果：
+	demand = {
+		save_scope_as = faction
+		faction_leader = { save_scope_as = faction_leader }
+		faction_target = { save_scope_as = faction_target }
+		# 通知人类玩家
+		every_faction_member = {
+			limit = {
+				is_ai = no
+				NOT = { this = scope:faction_leader }
+			}
+			trigger_event = EVENT_Faction_Feudal_government.4
+		}
+		# 发送诉求给实权摄政
+		faction_target = {
+			trigger_event = {
+				id = EVENT_Faction_Feudal_government.1
+				days = 5
+			}
+		}
+	}
+	## 内战爆发时效果：
+	on_war_start = {
+		every_faction_member = {
+			limit = { var:gathered_support_for_faction ?= root }
+			spawn_army = {
+				name = gathered_support_for_faction_army
+				levies = {
+					value = this.massive_influence_value
+					multiply = 3
+				}
+				men_at_arms = {
+					type = light_footmen
+					stacks = 2
+				}
+				location = this.location
+				war = root.faction_war
+				inheritable = yes
+			}
+		}
+	}
+
+	## AI创建派系几率：
+	ai_create_score = {
+		base = 0
+
+		common_create_faction_blockers = {
+			FACTION_TARGET = scope:target
+			FLAG = recent_restore_ceremonial_liege_faction_war
+		}
+		common_faction_modifiers = {
+			FACTION_TARGET = scope:target
+			OPINION_MULTIPLIER = -1
+			MAX_OPINION = 0
+			POWER = 0
+			THRESHOLD = 80
+		}
+		# 封建继承权等级越高越倾向于创建
+		modifier = {
+			desc = "MODIFIER_Feudal_succession_right_level"
+			add = {
+				value = 10
+				multiply = vassal_contract_obligation_level:SCONTRACT_Feudal_succession_rights
+			}
+		}
+		# 封建总督一般不倾向于在稳定时期要求恢复世袭权力
+		modifier = {
+			desc = "MODIFIER_Is_feudal_governor"
+			add = -40
+			subject_contract_has_flag = FLAG_Succession_rights_GOVERNOR_APPOINTMENT
+		}
+	}
+	## AI加入派系几率：
+	ai_join_score = {
+		base = 0
+
+		common_join_faction_blockers = { FACTION_TARGET = scope:faction.faction_target }
+		common_faction_modifiers = {
+			FACTION_TARGET = scope:faction.faction_target
+			OPINION_MULTIPLIER = -1
+			MAX_OPINION = 0
+			POWER = scope:faction.faction_power
+			THRESHOLD = scope:faction.faction_power_threshold
+		}
+		#House Hostility from Armenian tradition
+	    modifier = {
+			desc = "FACTION_REASON_HOUSE_HOSTILITY"
+			NOT = { scope:faction.faction_target.house ?= root.house }
+			culture = { has_cultural_parameter = house_hostility_more_common }
+			factor = 1.25
+	    }
+		#EP3 admin legitimacy event
+		modifier = {
+			desc = "FACTION_REASON_LOW_LEGITIMACY_CHALLENGER"
+			add = 25
+			scope:faction = {
+				any_faction_member = { has_character_flag = low_legitimacy_admin_factions_flag }
+			}
+		}
+		# 封建继承权等级越高越倾向于加入
+		modifier = {
+			desc = "MODIFIER_Feudal_succession_right_level"
+			add = {
+				value = 10
+				multiply = vassal_contract_obligation_level:SCONTRACT_Feudal_succession_rights
+			}
+		}
+		# 封建总督一般不倾向于在稳定时期要求恢复世袭权力
+		modifier = {
+			desc = "MODIFIER_Is_feudal_governor"
+			add = -40
+			subject_contract_has_flag = FLAG_Succession_rights_GOVERNOR_APPOINTMENT
+		}
+	}
+	## AI发送要求几率：
+	ai_demand_chance = {
+		base = 0
+		# 30% base chance at minimum power (80%), increasing linearly
+		compare_modifier = {
+			value = faction_power
+			multiplier = 0.375
+		}
+		# Once the faction has a good chance to win (10% stronger than liege) demand chance increases much more rapidly.
+		compare_modifier = {
+			trigger = {	faction_power > 110 }
+			value = faction_power
+			multiplier = 0.75
+		}
+		# Less likely if already in a war with an external ruler - the Liberty Faction is pretty sporting
+		modifier = {
+			add = -75
+			faction_target = {
+				any_war_enemy = {
+					NOT = { target_is_liege_or_above = root.faction_target }
+				}
+			}
+		}
+	}
+}

@@ -4,6 +4,7 @@
 		scope:recipient ?= { tnh_non_wilderness_character_trigger = yes }
 	}
 
+	common_interaction = yes
 	category = interaction_category_diplomacy
 	desc = call_ally_interaction_desc
 	interface_priority = 60
@@ -17,9 +18,19 @@
 	notification_text = CALL_ALLY_NOTIFICATION
 
 	cost = {
+		# 召唤已经拒绝或者不符合条件的自治封臣进入战争需要花费威望 #COPF
 		prestige = {
 			value = 0
 			if = {
+				limit = {
+					scope:recipient = {
+						is_tributary_of = scope:actor
+						has_subject_contract_group = SCONTRACT_GROUP_Feudal_autonomous
+					}
+				}
+				add = 200
+			}
+			else_if = {
 				limit = {
 					scope:recipient = {
 						gdp_callable_only_through_trade_league_trigger = { ACTOR = scope:actor }
@@ -27,6 +38,7 @@
 				}
 				add = medium_prestige_value
 			}
+			else = {}
 		}
 	}
 
@@ -53,8 +65,11 @@
 						NOT = { is_allied_to = scope:actor }
 					}
 				}
-				has_realm_law_flag = can_call_tributaries_for_piety
-				piety >= 50
+				trigger_if = { #COPF
+					limit = { scope:recipient = { NOT = { has_subject_contract_group = SCONTRACT_GROUP_Feudal_autonomous } } }
+					piety >= 50
+					has_realm_law_flag = can_call_tributaries_for_piety
+				}
 			}
 			NAND = { #If you can call them as a House Member then do that
 				house ?= scope:recipient.house # Required by that interaction's is_shown, and far cheaper than building it
@@ -79,13 +94,25 @@
 				}
 				scope:actor = {
 					is_tributary_of = prev
-					subject_contract_has_flag = tributary_contract_suzerain_guarantee_override
+					trigger_if = { #COPF
+						limit = { has_subject_contract_group = SCONTRACT_GROUP_Feudal_autonomous }
+						subject_contract_has_flag = FLAG_Liege_offer_protection_FORCED
+					}
+					trigger_else = {
+						subject_contract_has_flag = tributary_contract_suzerain_guarantee_override
+					}
 				}
 				AND = {
 					is_tributary_of = scope:actor
-					scope:actor = {
-						piety >= 50
-						has_realm_law_flag = can_call_tributaries_for_piety
+					trigger_if = { #COPF
+						limit = { has_subject_contract_group = SCONTRACT_GROUP_Feudal_autonomous }
+						subject_contract_has_flag = FLAG_Vassal_support_wars_FORCED
+					}
+					trigger_else = {
+						scope:actor = {
+							piety >= 50
+							has_realm_law_flag = can_call_tributaries_for_piety
+						}
 					}
 				}
 				AND = {
@@ -227,6 +254,26 @@
 		can_potentially_call_ally_trigger = {
 			WARRIOR = scope:actor
 			JOINER = scope:recipient
+		}
+
+		scope:recipient = { #COPF
+			trigger_if = { # 如果：【接收者】是【发起者】的朝贡臣属
+				limit = { is_tributary_of = scope:actor }
+				custom_tooltip = {
+					text = MODIFIER_Autonomous_vassal_no_war_obligation
+					subject_contract_has_flag = FLAG_Vassal_support_wars_FORCED
+				}
+			}
+			trigger_else_if = { # 如果：【接收者】是【发起者】的宗主
+				limit = { scope:actor.suzerain = scope:recipient }
+				scope:actor = {
+					custom_tooltip = {
+						text = MODIFIER_Autonomous_vassal_no_war_obligation
+						subject_contract_has_flag = FLAG_Liege_offer_protection_FORCED
+					}
+				}
+			}
+			trigger_else = {}
 		}
 	}
 
@@ -954,7 +1001,10 @@
 			add = -200
 			scope:actor = {
 				is_tributary_of = scope:recipient
-				NOT = { subject_contract_has_flag = tributary_contract_suzerain_guarantee_override }
+				NOR = {
+					subject_contract_has_flag = tributary_contract_suzerain_guarantee_override
+					subject_contract_has_flag = FLAG_Liege_offer_protection_FORCED #COPF
+				}
 			}
 			scope:recipient = {
 				NOR = {
@@ -1019,6 +1069,7 @@
 			scope:actor = {
 				is_tributary_of = scope:recipient
 				subject_contract_has_flag = tributary_contract_suzerain_guarantee_override
+				NOT = { subject_contract_has_flag = FLAG_Liege_offer_protection_FORCED } #COPF
 			}
 			desc = MANDALA_GUARANTEE_REASON
 		}
@@ -1045,8 +1096,87 @@
 			desc = GG_WAR_IS_IRRELEVANT_TO_LL
 		}
 
-		fp3_struggle_resist_allied_wars_modifier = yes
+		modifier = { #COPF
+			add = 100
+			scope:actor = {
+				is_tributary_of = scope:recipient
+				subject_contract_has_flag = FLAG_Liege_offer_protection_FORCED
+			}
+			# 不能是内战（农民或民粹派系除外）
+			scope:target = {
+				trigger_if = {
+					limit = {
+						NOR = {
+							using_cb = peasant_war
+							using_cb = populist_war
+						}
+					}
+					using_civil_war_cb_trigger = no
+				}
+			}
+			desc = MODIFIER_Has_liege_offer_protection_scontract
+		}
+		# 领主不愿意加入非农民或者民粹派系战争 #COPF
+		modifier = {
+			add = -200
+			scope:actor = {
+				is_tributary_of = scope:recipient
+				subject_contract_has_flag = FLAG_Liege_offer_protection_FORCED
+			}
+			scope:target = {
+				trigger_if = {
+					limit = {
+						NOR = {
+							using_cb = peasant_war
+							using_cb = populist_war
+						}
+					}
+					using_civil_war_cb_trigger = yes
+				}
+			}
+			desc = MODIFIER_Liege_refuse_to_join_faction_wars
+		}
 		
+		fp3_struggle_resist_allied_wars_modifier = yes
+
+		# 自治封臣有“封臣支援战争”契约 #COPF
+		modifier = {
+			desc = MODIFIER_Autonomous_vassal_support_war_forced
+
+			scope:recipient = {
+				is_tributary_of = scope:actor
+				has_subject_contract_group = SCONTRACT_GROUP_Feudal_autonomous
+				subject_contract_has_flag = FLAG_Vassal_support_wars_FORCED
+			}
+			add = 25
+		}
+		# 自治封臣没有“封臣支援战争”契约（以防万一将来改动） #COPF
+		modifier = {
+			desc = MODIFIER_Autonomous_vassal_no_war_obligation
+
+			scope:recipient = {
+				is_tributary_of = scope:actor
+				has_subject_contract_group = SCONTRACT_GROUP_Feudal_autonomous
+				NOT = { subject_contract_has_flag = FLAG_Vassal_support_wars_FORCED }
+			}
+			add = -200
+		}
+		# 【自治封臣】和【领主】军力对比 #COPF
+		modifier = {
+			desc = MODIFIER_Autonomous_vassal_army_strength_relative_to_liege
+
+			scope:recipient = {
+				is_tributary_of = scope:actor
+				has_subject_contract_group = SCONTRACT_GROUP_Feudal_autonomous
+			}
+			# 【自治封臣】军力一旦高于【领主】军力的75%，之后每多10%就-10意愿
+			add = {
+				value = scope:recipient.max_military_strength
+				divide = scope:actor.max_military_strength
+				subtract = 0.75
+				multiply = -100
+			}
+		}
 	}
 
 	# Score above 0 means the AI will call this ally. Note that DESIRED_WAR_SIDE_STRENGTH still applies and can prevent calling the ally
@@ -1127,6 +1257,17 @@
 		modifier = {
 			scope:actor = { subject_contract_has_flag = tributary_contract_suzerain_guarantee_override }
 			scope:recipient = scope:actor.suzerain
+			add = 500
+		}
+
+		modifier = { #COPF
+			scope:actor = { subject_contract_has_flag = FLAG_Liege_offer_protection_FORCED }
+			scope:recipient = scope:actor.suzerain
+			add = 500
+		}
+		modifier = { #COPF
+			scope:recipient = { subject_contract_has_flag = FLAG_Liege_offer_protection_FORCED }
+			scope:actor = scope:recipient.suzerain
 			add = 500
 		}
 	}
@@ -2384,9 +2525,9 @@ join_war_interaction = {
 				subject = scope:recipient
 				scope:recipient = {
 					any_war_enemy = { is_leading_faction_type = peasant_faction }
+					}
 				}
 			}
-		}
 		#Same side in the Guelphs & Ghibellines
 		trigger_else_if = {
 			limit = { 
@@ -2525,10 +2666,27 @@ join_war_interaction = {
 				limit = {
 					scope:actor = { is_tributary_of = scope:recipient }
 				}
-				custom_tooltip = {
-					text = join_war_interaction_recipient_tributary_no_defensive_war
-					scope:recipient = {
-						any_character_war = { primary_defender = scope:recipient }
+				trigger_if = { #COPF
+					limit = { scope:actor = { has_subject_contract_group = SCONTRACT_GROUP_Feudal_autonomous } }
+					custom_tooltip = {
+						text = TT_Autonomous_vassal_need_obligation_to_join_war
+						scope:actor = { subject_contract_has_flag = FLAG_Vassal_support_wars_FORCED }
+						scope:recipient = {
+							any_character_war = {
+								OR = {
+									primary_attacker = scope:recipient
+									primary_defender = scope:recipient
+								}
+							}
+						}
+					}
+				}
+				trigger_else = {
+					custom_tooltip = {
+						text = join_war_interaction_recipient_tributary_no_defensive_war
+						scope:recipient = {
+							any_character_war = { primary_defender = scope:recipient }
+						}
 					}
 				}
 			}
@@ -2788,6 +2946,24 @@ join_war_interaction = {
 			# making the default behavior explicit if no other trigger_(else_)ifs are valid
 			trigger_else = {
 				always = yes
+			}
+
+			# 不允许领主主动加入自治封臣的派系战争（除非是农民或民粹派系） #COPF
+			trigger_if = {
+				limit = {
+					scope:recipient = {
+						is_tributary_of = scope:actor
+						subject_contract_has_flag = FLAG_Liege_offer_protection_FORCED
+					}
+				}
+				custom_tooltip = {
+					text = TT_Liege_refuse_to_join_faction_wars
+					OR = {
+						using_cb = peasant_war
+						using_cb = populist_war
+						using_civil_war_cb_trigger = no
+					}
+				}
 			}
 		}
 

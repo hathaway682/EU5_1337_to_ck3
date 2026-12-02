@@ -1,0 +1,82 @@
+﻿namespace = eu5_new_decisions
+
+##################################################
+# Forming the Nethlands Republic
+##################################################
+
+eu5_new_decisions.0001 = {
+	type = character_event
+	title = eu5_new_decisions.0001.t
+	desc = eu5_new_decisions.0001.desc
+	theme = realm
+	left_portrait = {
+		character = root
+		animation = personality_bold
+	}
+	right_portrait = {
+		character = scope:scoped_emperor
+		animation = shock
+	}
+
+	immediate = {
+		play_music_cue = "mx_cue_epic_sacral_moment"
+		form_netherlands_scripted_effect = yes
+		legend_seed_new_title_effect = yes
+	}
+	option = {
+		name = eu5_new_decisions.0001.a
+
+		# Send narrative fluff to other players (if any).
+		every_player = {
+			limit = {
+				this != root
+				top_liege = scope:scoped_emperor
+			}
+			trigger_event = eu5_new_decisions.0002
+		}
+	}
+}
+
+eu5_new_decisions.0002 = {
+	type = character_event
+	title = eu5_new_decisions.0001.t
+	desc = {
+		first_valid = {
+			# Emperor's reaction.
+			triggered_desc = {
+				trigger = {
+					has_title = title:e_hre
+				}
+				desc = eu5_new_decisions.0002.desc.emperor
+			}
+			# Everybody else's.
+			triggered_desc = {
+				trigger = {
+					NOT = { has_title = title:e_hre }
+				}
+				desc = eu5_new_decisions.0002.desc.vassals
+			}
+		}
+	}
+	theme = realm
+	left_portrait = {
+		character = scope:scoped_ruler
+		animation = personality_bold
+	}
+	right_portrait = {
+		character = scope:scoped_emperor
+		animation = shock
+	}
+
+	immediate = {
+		#The Emperor hears the future!
+		if = {
+			limit = { has_title = title:e_hre }
+			play_music_cue = "mx_cue_combat_2"
+		}
+		title:e_hre.holder = { save_scope_as = scoped_emperor }
+	}
+	option = {
+		name = eu5_new_decisions.0002.a
+	}
+}

@@ -1,0 +1,180 @@
+﻿# The entry should be named in the same way that the elective succession law is named to define it's voter's logic.
+# Root scope - Elector, the character voting in the election.
+# scope:candidate scope - Candidate, Character considered for the title.
+# scope:title scope - Title, The title the nomination is for.
+# scope:holder scope - Ruler, The ruler currently holding the title.
+# scope:holder_candidate scope - Favored Candidate, The title owner's candidate.
+# The voter will vote for the top score candidate calculated from this script.
+
+ELECTION_Feudal_dfp_regent = {
+	# 选举人名额
+	electors = {
+		max = 12
+		# 选举人来源
+		character_sets = {
+			# 实权摄政本人
+			Feudal_dfp_regent_Current = {
+				type = holder
+			}
+			# 实权摄政内阁成员
+			Feudal_dfp_regent_Council_members = {
+				type = holder_council_members
+				limit = { is_clergy = no }
+			}
+			# 直属封臣
+			Feudal_dfp_regent_Direct_vassals = {
+				type = holder_direct_vassals
+				limit = { TRIGGER_Feudal_ruling_dfp_regent_elector_limit_direct_vassals = yes }
+			}
+		}
+		# 选举人限制
+		limit = {
+			# 不是礼节性君主
+			NOR = {
+				has_character_flag = FLAG_Ceremonial_liege
+				has_character_flag = ceremonial_liege_flag
+			}
+		}
+		# 选举人选取优先度
+		priority_value = {
+			add = 1
+			add = max_military_strength
+
+			if = {
+				limit = { THIS = scope:holder }
+				add = 200
+			}
+			if = {
+				limit = { is_powerful_vassal_of = scope:holder }
+				add = 50
+			}
+			if = {
+				limit = { is_diarch_of_target = scope:holder }
+				add = 50
+			}
+		}
+	}
+	# 选举人投票力量
+	elector_vote_strength = {
+		base = 1
+		modifier = {
+			desc = TT_Is_regent_title_holder
+			add = 5
+			this = scope:holder
+		}
+		modifier = {
+			desc = TT_Is_regent_title_creator
+			add = 5
+			this = scope:holder
+			has_character_flag = FLAG_Dfp_regent_title_creator
+		}
+		modifier = { #Imperial Dignity
+			desc = tooltip_feudal_vote_strength_emperor_tier
+			add = 3
+			highest_held_title_tier = 5
+		}
+		modifier = { #Royal Dignity
+			desc = tooltip_feudal_vote_strength_king_tier
+			add = 2
+			highest_held_title_tier = 4
+		}
+		modifier = { #Princely Dignity
+			desc = tooltip_feudal_vote_strength_duke_tier
+			add = 1
+			highest_held_title_tier = 3
+		}
+		modifier = { #Powerful Vassal
+			desc = tooltip_feudal_vote_strength_powerful_vassal
+			add = {
+				value = 1
+				if = { #Additional point if the vassal is more powerful than the current ruler (Vassal King who meets this condition will have more voting power than the Emperor himself (1+1+1+2 = 5))
+					limit = {
+						max_military_strength > scope:holder.max_military_strength
+					}
+					add = 1
+				}
+			}
+			this != scope:holder
+			is_powerful_vassal = yes
+			liege = scope:holder
+		}
+		modifier = { #Regent Influence
+			desc = tooltip_feudal_vote_strength_is_diarch
+			add = 1
+			is_diarch_of_target = scope:holder
+		}
+	}
+	# 候选人名额
+	candidates = {
+		# 候选人来源
+		character_sets = {
+			# 实权摄政的亲属
+			Feudal_dfp_regent_Current_Family = {
+				type = holder_close_or_extended_family
+			}
+			# 实权摄政内阁成员
+			Feudal_dfp_regent_Council_members = {
+				type = holder_council_members
+				limit = { is_clergy = no }
+			}
+			# 直属封臣
+			Feudal_dfp_regent_Direct_vassals = {
+				type = holder_direct_vassals
+				limit = {
+					is_adult = yes
+					TRIGGER_Feudal_ruling_dfp_regent_elector_limit_direct_vassals = yes
+				}
+			}
+		}
+		# 候选人限制
+		limit = {
+			# 不是礼节性君主
+			NOR = {
+				has_character_flag = FLAG_Ceremonial_liege
+				has_character_flag = ceremonial_liege_flag
+			}
+		}
+		# 候选人选取优先度
+		priority_value = {
+			add = 1
+			add = max_military_strength
+
+			if = {
+				limit = { THIS = scope:holder }
+				add = 200
+			}
+			if = {
+				limit = { is_powerful_vassal_of = scope:holder }
+				add = 50
+			}
+			if = {
+				limit = { is_diarch_of_target = scope:holder }
+				add = 50
+			}
+		}
+	}
+	# 候选人分数
+	candidate_score = {
+		base = 0
+		######################	Elector self-voting pattern	##########################
+		elector_self_voting_pattern_feudal_elective_modifier = yes
+
+		##########################	Holder voting pattern	##########################
+		holder_voting_pattern_feudal_elective_modifier = yes
+
+		##########################	Elector voting patterns (circumstances)	##########################
+		elector_voting_pattern_circumstances_feudal_elective_modifier = yes
+
+		##########################	Elector voting patterns (prestige/piety)	##########################
+		elector_voting_pattern_prestige_piety_feudal_elective_modifier = yes
+
+		##########################	Elector voting patterns (traits)	##########################
+		elector_voting_pattern_traits_feudal_elective_modifier = yes
+
+		##########################	Elector voting patterns (opinion)	##########################
+		elector_voting_pattern_opinion_feudal_elective_modifier = yes
+
+		##########################	Elector voting patterns (misc)	##########################
+		elector_voting_pattern_circumstances_misc_elective_modifier = yes
+	}
+}

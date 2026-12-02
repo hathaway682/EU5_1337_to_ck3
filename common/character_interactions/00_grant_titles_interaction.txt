@@ -47,18 +47,39 @@ grant_titles_interaction = {
 		scope:recipient = {
 			OR = {
 				target_is_liege_or_above = scope:puppet_or_actor
+				trigger_if = { #COPF
+					limit = { is_tributary_of = scope:puppet_or_actor }
+					has_subject_contract_group = SCONTRACT_GROUP_Feudal_autonomous
+				}
 				is_pool_guest_of = scope:puppet_or_actor
 				AND = {
 					scope:puppet_or_actor.faith.religious_head ?= scope:recipient
 					top_liege ?= this
 				}
 			}
-		}
-		trigger_if = {
-			limit = {
-				scope:puppet_or_actor = { government_has_mechanic = administrative }
+			trigger_if = { #COPF
+				limit = {
+					scope:puppet_or_actor = { government_has_flag = FLAG_Government_is_Feudal_admin }
+					OR = {
+						is_courtier_of = scope:puppet_or_actor
+						is_foreign_court_or_pool_guest = yes
+					}
+				}
+				always = no
 			}
-			scope:recipient = { NOT = { government_has_mechanic = administrative } }
+			trigger_else_if = { #COPF
+				limit = {
+					OR = {
+						scope:puppet_or_actor = { government_has_flag = FLAG_Government_is_Feudal_admin }
+						government_has_flag = FLAG_Government_is_Feudal_admin
+					}
+					is_ruler = yes
+				}
+				NOT = { subject_contract_has_flag = FLAG_Succession_rights_GOVERNOR_APPOINTMENT }
+			}
+			trigger_else = {
+				NOT = { government_has_mechanic = administrative }
+			}
 		}
 		trigger_if = {
 			limit = {
@@ -1607,6 +1628,46 @@ grant_titles_interaction = {
 				claimant_rivalry_mercy_effect = yes
 			}
 		}
+		# 如果领主是封建制，且封臣也是封建制无地廷臣或者世族成员 #COPF
+		scope:puppet_or_actor = {
+			if = {
+				limit = {
+					OR = {
+						government_has_flag = government_is_feudal
+						government_has_flag = FLAG_Government_is_Feudal
+						government_has_flag = FLAG_Government_is_Feudal_admin
+					}
+					scope:recipient = {
+						is_landed = no
+						trigger_if = {
+							limit = { any_held_title = { is_noble_family_title = yes } }
+							OR = {
+								government_has_flag = government_is_feudal
+								government_has_flag = FLAG_Government_is_Feudal
+								government_has_flag = FLAG_Government_is_Feudal_admin
+							}
+						}
+					}
+				}
+				# 标记为新封臣
+				scope:recipient = { add_character_flag = FLAG_Newly_granted_vassal }
+				# 如果是高君权或绝对军权则给予领主对封臣的牵制（在此仅显示，实际操作在On Action里）
+				if = {
+					limit = {
+						OR = {
+							has_realm_law = crown_authority_2
+							has_realm_law = crown_authority_3
+						}
+					}
+					show_as_tooltip = {
+						add_hook = {
+							type = favor_hook
+							target = scope:recipient
+						}
+					}
+				}
+			}
+		}
 	}
 }
 
@@ -1670,9 +1731,41 @@ grant_governorship_interaction = {
 				target_is_liege_or_above = scope:puppet_or_actor
 				is_pool_guest_of = scope:puppet_or_actor
 			}
+			trigger_if = { #COPF
+				limit = {
+					scope:puppet_or_actor = { government_has_flag = FLAG_Government_is_Feudal_admin }
+					OR = {
+						is_courtier_of = scope:puppet_or_actor
+						is_foreign_court_or_pool_guest_of = scope:puppet_or_actor
+					}
+				}
+				always = yes
+			}
+			trigger_else_if = { #COPF
+				limit = {
+					OR = {
+						scope:puppet_or_actor = { government_has_flag = FLAG_Government_is_Feudal_admin }
+						government_has_flag = FLAG_Government_is_Feudal_admin
+					}
+					is_ruler = yes
+				}
+				subject_contract_has_flag = FLAG_Succession_rights_GOVERNOR_APPOINTMENT
+			}
+			trigger_else = {
+				government_has_mechanic = administrative
+			}
 		}
-		scope:puppet_or_actor ?= {
-			government_has_mechanic = administrative
+		scope:puppet_or_actor = {
+			trigger_if = { #COPF
+				limit = {
+					NOR = {
+						government_has_flag = government_is_feudal
+						government_has_flag = FLAG_Government_is_Feudal
+						government_has_flag = FLAG_Government_is_Feudal_admin
+					}
+				}
+				government_has_mechanic = administrative
+			}
 			highest_held_title_tier >= tier_county
 		}
 
@@ -1709,7 +1802,18 @@ grant_governorship_interaction = {
 				limit = { is_ruler = no }
 				is_imprisoned = no
 			}
-			government_has_mechanic = administrative
+			trigger_if = { #COPF
+				limit = {
+					scope:puppet_or_actor = {
+						NOR = {
+							government_has_flag = government_is_feudal
+							government_has_flag = FLAG_Government_is_Feudal
+							government_has_flag = FLAG_Government_is_Feudal_admin
+						}
+					}
+				}
+				government_has_mechanic = administrative
+			}
 			# Only the preferred gender can be appointed unless they hold titles already
 			trigger_if = {
 				limit = {
@@ -1785,7 +1889,11 @@ grant_governorship_interaction = {
 			trigger_if = { # Governors can only be appointed to certain titles
 				limit = {
 					is_governor = yes
-					scope:target = { is_noble_family_title = no } # For tooltip reasons, so we don't show more than necessary
+					trigger_if = { # 人类玩家给封建行政制总督授予头衔时不受限制 #COPF
+						limit = { scope:puppet_or_actor = { is_ai = no } }
+						NOT = { government_has_flag = FLAG_Government_is_Feudal_admin }
+					}
+					scope:target = { is_noble_family_title = no } # For tooltip reasons, so we don't show more than necessar
 				}
 				custom_tooltip = { # Only one province of highest rank
 					text = only_one_province_of_highest_rank_tt
@@ -1862,11 +1970,17 @@ grant_governorship_interaction = {
 			is_leased_out = no
 
 			scope:recipient = {
-				trigger_if = { # Governors can only be appointed to certain titles
+				# 行政制总督的特殊限制：
+				trigger_if = {
 					limit = {
 						is_governor = yes
+						trigger_if = { # 人类玩家给封建行政制总督授予头衔时不受限制 #COPF
+							limit = { scope:puppet_or_actor = { is_ai = no } }
+							NOT = { government_has_flag = FLAG_Government_is_Feudal_admin }
+						}
 						scope:target = { is_noble_family_title = no } # For tooltip reasons, so we don't show more than necessary
 					}
+					# 不能授予和最高等级头衔同级的头衔，除非已经在目标头衔的法理里拥有至少一个伯爵领
 					custom_tooltip = { # Only one province of highest rank
 						text = only_one_province_of_highest_rank_tt
 						NAND = {
@@ -1888,6 +2002,7 @@ grant_governorship_interaction = {
 							}
 						}
 					}
+					# 只能获得相邻公爵领的头衔
 					custom_tooltip = {
 						text = admin_must_be_de_jure_or_neighboring
 						any_held_title = {
@@ -1918,6 +2033,7 @@ grant_governorship_interaction = {
 						}
 					}
 				}
+				# 如果被册封者无地或者只有世族头衔，那么被授予头衔必须大于等于政体的主要行政等级
 				trigger_if = { # If recipient is landless and only have a family title, target title must be a duchy or above
 					limit = {
 						is_landless_ruler = yes
@@ -1926,6 +2042,7 @@ grant_governorship_interaction = {
 					}
 					primary_title.tier <= scope:target.tier
 				}
+				# 伯爵级封臣只能获得其法理公国内的伯爵领
 				trigger_if = { # If recipient is a count, they can get only get counties within the same duchy
 					limit = {
 						highest_held_title_tier = tier_county
@@ -1938,6 +2055,7 @@ grant_governorship_interaction = {
 						any_held_title = { duchy = scope:target.duchy }
 					}
 				}
+				# 不能给礼节性领主授予头衔
 				tgp_is_ceremonial_liege_trigger = no
 			}
 
@@ -1960,10 +2078,17 @@ grant_governorship_interaction = {
 					always = no
 				}
 			}
-
+			# 不能一次给行政制封臣超过1个头衔
 			trigger_if = {
 				limit = {
 					list_size:target_titles > 0
+					scope:recipient = { # 不适用于封建行政制 #COPF
+						NOR = {
+							government_has_flag = government_is_feudal
+							government_has_flag = FLAG_Government_is_Feudal
+							government_has_flag = FLAG_Government_is_Feudal_admin
+						}
+					}
 				}
 				custom_tooltip = {
 					text = GRANT_TITLES_ITEM_ADMIN_CANT_GIVE_MORE_THAN_ONE
@@ -2702,6 +2827,46 @@ grant_governorship_interaction = {
 					save_scope_as = highest_denied_claim
 				}
 				claimant_rivalry_mercy_effect = yes
+			}
+		}
+		# 如果领主是封建制，且封臣也是封建制无地廷臣或者世族成员 #COPF
+		scope:puppet_or_actor = {
+			if = {
+				limit = {
+					OR = {
+						government_has_flag = government_is_feudal
+						government_has_flag = FLAG_Government_is_Feudal
+						government_has_flag = FLAG_Government_is_Feudal_admin
+					}
+					scope:recipient = {
+						is_landed = no
+						trigger_if = {
+							limit = { any_held_title = { is_noble_family_title = yes } }
+							OR = {
+								government_has_flag = government_is_feudal
+								government_has_flag = FLAG_Government_is_Feudal
+								government_has_flag = FLAG_Government_is_Feudal_admin
+							}
+						}
+					}
+				}
+				# 标记为新封臣
+				scope:recipient = { add_character_flag = FLAG_Newly_granted_vassal }
+				# 如果是高君权或绝对军权则给予领主对封臣的牵制（在此仅显示，实际操作在On Action里）
+				if = {
+					limit = {
+						OR = {
+							has_realm_law = crown_authority_2
+							has_realm_law = crown_authority_3
+						}
+					}
+					show_as_tooltip = {
+						add_hook = {
+							type = favor_hook
+							target = scope:recipient
+						}
+					}
+				}
 			}
 		}
 	}

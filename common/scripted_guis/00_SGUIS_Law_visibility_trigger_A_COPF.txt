@@ -1,0 +1,38 @@
+﻿province_law_visibility_trigger = {
+	scope = character
+	
+	is_shown = {
+		OR = {
+			realm_law_use_imperial_bureaucracy = yes
+			government_has_mechanic = administrative
+			government_has_flag = FLAG_Government_is_Feudal_admin
+			trigger_if = {
+				limit = {
+					OR = {
+						government_has_flag = government_is_feudal
+						government_has_flag = FLAG_Government_is_Feudal
+					}
+				}
+				TRIGGER_Any_vassals_are_Governor_or_admin = yes
+			}
+		}
+	}
+}
+
+top_liege_only_province_law_trigger = {
+	scope = character
+	
+	is_shown = {
+		OR = {
+			realm_law_use_imperial_bureaucracy = yes
+			government_has_mechanic = administrative
+		}
+		OR = {
+			government_has_flag = FLAG_Government_is_Feudal_admin
+			trigger_if = {
+				limit = { has_variable_list = LIST_Valid_direct_subjects }
+				TRIGGER_Any_vassals_are_Governor_or_admin = yes
+			}
+		}
+	}
+}

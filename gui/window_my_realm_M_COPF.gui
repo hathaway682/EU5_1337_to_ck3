@@ -1,0 +1,938 @@
+﻿@realm_header_text_width = 190
+
+# 领地界面：页眉
+types MyRealmWindow_Header_COPF
+{	
+	# 权威图标
+	type authority_icon = vbox {
+		# 游牧权威
+		hbox = {
+			visible = "[IsNomad( Character )]"
+
+			icon = {
+				visible = "[EqualTo_int32( Law.GetIndexInLawGroup, '(int32)0')]"
+				size = { 30 30 }
+				texture = "gfx/interface/icons/dominance_01.dds"
+
+				tooltipwidget = {
+					general_law_tooltip = {}
+				}
+			}
+
+			icon = {
+				visible = "[EqualTo_int32( Law.GetIndexInLawGroup, '(int32)1')]"
+				size = { 30 30 }
+				texture = "gfx/interface/icons/dominance_02.dds"
+
+				tooltipwidget = {
+					general_law_tooltip = {}
+				}
+			}
+
+			icon = {
+				visible = "[EqualTo_int32( Law.GetIndexInLawGroup, '(int32)2')]"
+				size = { 30 30 }
+				texture = "gfx/interface/icons/dominance_03.dds"
+
+				tooltipwidget = {
+					general_law_tooltip = {}
+				}
+			}
+
+			icon = {
+				visible = "[EqualTo_int32( Law.GetIndexInLawGroup, '(int32)3')]"
+				size = { 30 30 }
+				texture = "gfx/interface/icons/dominance_04.dds"
+
+				tooltipwidget = {
+					general_law_tooltip = {}
+				}
+			}
+
+			icon = {
+				visible = "[EqualTo_int32( Law.GetIndexInLawGroup, '(int32)4')]"
+				size = { 30 30 }
+				texture = "gfx/interface/icons/dominance_05.dds"
+
+				tooltipwidget = {
+					general_law_tooltip = {}
+				}
+			}
+		}
+		# 君权
+		hbox = {
+			visible = "[And(And(Not(IsNomad( Character )),Not(Character.GetGovernment.HasGovernmentFlag( 'government_is_tribal' ))),Character.GetActiveLawInGroupWithFlag( 'FLAG_LAWGROUP_Crown_authority' ).GetLawGroup.HasFlag( 'FLAG_LAWGROUP_Crown_authority' ))]"
+			datacontext = "[Character.GetActiveLawInGroupWithFlag( 'FLAG_LAWGROUP_Crown_authority' )]" #COPF
+
+			button_icon = { #COPF
+				visible = "[EqualTo_int32( Law.GetIndexInLawGroup, '(int32)0')]"
+				size = { 30 30 }
+				texture = "gfx/interface/icons/laws/crown_authority_N2.dds"
+
+				tooltipwidget = {
+					general_law_tooltip = {}
+					#copf_crown_authority_N2_law_tooltip = {}
+				}
+			}
+
+			button_icon = { #COPF
+				visible = "[EqualTo_int32( Law.GetIndexInLawGroup, '(int32)1')]"
+				size = { 30 30 }
+				texture = "gfx/interface/icons/laws/crown_authority_N1.dds"
+
+				tooltipwidget = {
+					general_law_tooltip = {}
+					#copf_crown_authority_N1_law_tooltip = {}
+				}
+			}
+
+			button_icon = {
+				visible = "[EqualTo_int32( Law.GetIndexInLawGroup, '(int32)2')]"
+				size = { 30 30 }
+				texture = "gfx/interface/icons/laws/crown_authority_0.dds"
+
+				tooltipwidget = {
+					general_law_tooltip = {}
+				}
+			}
+
+			button_icon = {
+				visible = "[EqualTo_int32( Law.GetIndexInLawGroup, '(int32)3')]"
+				size = { 30 30 }
+				texture = "gfx/interface/icons/laws/crown_authority_1.dds"
+
+				tooltipwidget = {
+					general_law_tooltip = {}
+				}
+			}
+
+			button_icon = {
+				visible = "[EqualTo_int32( Law.GetIndexInLawGroup, '(int32)4')]"
+				size = { 30 30 }
+				texture = "gfx/interface/icons/laws/crown_authority_2.dds"
+
+				tooltipwidget = {
+					general_law_tooltip = {}
+				}
+			}
+
+			button_icon = {
+				visible = "[EqualTo_int32( Law.GetIndexInLawGroup, '(int32)5')]"
+				size = { 30 30 }
+				texture = "gfx/interface/icons/laws/crown_authority_3.dds"
+
+				tooltipwidget = {
+					general_law_tooltip = {}
+				}
+			}
+		}
+		# 非君权
+		hbox = {
+			visible = "[And(And(And( Not(IsNomad( Character )),Not(Character.GetGovernment.HasGovernmentFlag( 'government_is_tribal' )) ), Not(Character.GetActiveLawInGroupWithFlag( 'FLAG_LAWGROUP_Crown_authority' ).GetLawGroup.HasFlag( 'FLAG_LAWGROUP_Crown_authority' )) ), Not(Character.GetActiveLawInGroupWithFlag( 'FLAG_LAWGROUP_Crown_authority_extended' ).GetLawGroup.HasFlag( 'FLAG_LAWGROUP_Crown_authority_extended' )) )]"
+			datacontext = "[Character.GetActiveLawInGroupWithFlag( 'realm_law' )]" #COPF
+
+			button_icon = {
+				visible = "[EqualTo_int32( Law.GetIndexInLawGroup, '(int32)0')]"
+				size = { 30 30 }
+				texture = "gfx/interface/icons/laws/crown_authority_0.dds"
+
+				tooltipwidget = {
+					general_law_tooltip = {}
+				}
+			}
+
+			button_icon = {
+				visible = "[EqualTo_int32( Law.GetIndexInLawGroup, '(int32)1')]"
+				size = { 30 30 }
+				texture = "gfx/interface/icons/laws/crown_authority_1.dds"
+
+				tooltipwidget = {
+					general_law_tooltip = {}
+				}
+			}
+
+			button_icon = {
+				visible = "[EqualTo_int32( Law.GetIndexInLawGroup, '(int32)2')]"
+				size = { 30 30 }
+				texture = "gfx/interface/icons/laws/crown_authority_2.dds"
+
+				tooltipwidget = {
+					general_law_tooltip = {}
+				}
+			}
+
+			button_icon = {
+				visible = "[EqualTo_int32( Law.GetIndexInLawGroup, '(int32)3')]"
+				size = { 30 30 }
+				texture = "gfx/interface/icons/laws/crown_authority_3.dds"
+
+				tooltipwidget = {
+					general_law_tooltip = {}
+				}
+			}
+		}
+		# 部落权威
+		hbox = {
+			visible = "[Character.GetGovernment.HasGovernmentFlag( 'government_is_tribal' )]"
+
+			button_icon = {
+				visible = "[EqualTo_int32( Law.GetIndexInLawGroup, '(int32)0')]"
+				size = { 30 30 }
+				texture = "gfx/interface/icons/laws/tribal_authority_0.dds"
+
+				tooltipwidget = {
+					general_law_tooltip = {}
+				}
+			}
+
+			button_icon = {
+				visible = "[EqualTo_int32( Law.GetIndexInLawGroup, '(int32)1')]"
+				size = { 30 30 }
+				texture = "gfx/interface/icons/laws/tribal_authority_1.dds"
+
+				tooltipwidget = {
+					general_law_tooltip = {}
+				}
+			}
+
+			button_icon = {
+				visible = "[EqualTo_int32( Law.GetIndexInLawGroup, '(int32)2')]"
+				size = { 30 30 }
+				texture = "gfx/interface/icons/laws/tribal_authority_2.dds"
+
+				tooltipwidget = {
+					general_law_tooltip = {}
+				}
+			}
+
+			button_icon = {
+				visible = "[EqualTo_int32( Law.GetIndexInLawGroup, '(int32)3')]"
+				size = { 30 30 }
+				texture = "gfx/interface/icons/laws/tribal_authority_3.dds"
+
+				tooltipwidget = {
+					general_law_tooltip = {}
+				}
+			}
+		}
+	}
+	# 领地界面页眉
+	type widget_my_realm_header = widget_header_with_picture {
+		layoutpolicy_horizontal = expanding
+
+		blockoverride "header_size"
+		{
+			visible = no
+		}
+
+		blockoverride "illustration_texture" {
+			texture = "gfx/interface/skinned/illustrations/header_illustrations/header_my_realm.dds"
+
+			modify_texture = {
+				texture = "gfx/interface/component_masks/mask_fade_vertical_up.dds"
+				blend_mode = alphamultiply
+			}
+		}
+
+		blockoverride "button_close"
+		{
+			visible = no
+		}
+
+		vbox = {
+			parentanchor = center
+
+			### MY_REALM HEADER CENTER
+			vbox = {
+				layoutpolicy_horizontal = expanding
+				layoutpolicy_vertical = expanding
+
+				### SUBTITLE
+				vbox = {
+					layoutpolicy_horizontal = expanding
+					block "header_subtitle"
+					{
+						hbox = {
+							datacontext = "[GetPlayer.GetActiveLawInGroupWithFlag( 'realm_law' )]"
+							layoutpolicy_horizontal = expanding
+							margin = { 15 15 }
+							spacing = 10
+
+							vbox = {
+								layoutpolicy_vertical = expanding
+								coa_realm_small_crown = {}
+								expand = {}
+							}
+
+							vbox = {
+								visible = "[Character.GetActiveLawInGroupWithFlag( 'realm_law' ).IsValid]"
+								layoutpolicy_horizontal = expanding
+								layoutpolicy_vertical = expanding
+								spacing = 5
+
+								hbox = {
+									layoutpolicy_horizontal = expanding
+
+									hbox = {
+										spacing = 5
+
+										background = {
+											using = Background_Title
+											margin = { 40 0 }
+										}
+
+										button_icon_highlight = {
+											visible = "[And( Not(IsNomad( Character )), Character.GetActiveLawInGroupWithFlag( 'realm_law' ).IsValid )]"
+											datacontext = "[Character.GetActiveLawInGroupWithFlag( 'realm_law' )]"
+											size = { 32 32 }
+											texture = "[Law.GetIcon]"
+											tooltipwidget = { general_law_tooltip = {} }
+											using = tooltip_ws
+										}
+
+										icon = {
+											visible = "[And( IsNomad( Character ), Character.GetActiveLawInGroupWithFlag( 'realm_law' ).IsValid )]"
+											datacontext = "[Character.GetActiveLawInGroupWithFlag( 'realm_law' )]"
+											size = { 32 32 }
+											texture = "[Law.GetIcon]"
+											tooltipwidget = { general_law_tooltip = {} }
+											using = tooltip_ws
+										}
+
+										text_single = {
+											name = "realm_name"
+											text = "[GetPlayer.GetPrimaryTitle.GetNameNoTooltip|U]"
+											max_width = @realm_header_text_width
+											align = nobaseline
+										}
+									}
+
+									expand = {}
+								}
+
+								hbox = {
+									layoutpolicy_horizontal = expanding
+									spacing = 5
+
+									icon = {
+										size = { 26 26 }
+										texture = "[Character.GetGovernment.GetIcon]"
+									}
+
+									text_single = {
+										name = "realm_type"
+										text = "MY_REALM_WINDOW_TYPE"
+										max_width = @realm_header_text_width
+										align = nobaseline
+									}
+
+									expand = {}
+								}
+
+								## TERM LIMIT (a.k.a. In power at least until..)
+								hbox = {
+									visible = "[GetPlayer.HasRealmTermEndDate]"
+									layoutpolicy_horizontal = expanding
+
+									text_single = {
+										text = "MY_REALM_WINDOW_TERM_END_DATE"
+										default_format = "#weak"
+									}
+									expand = {}
+								}
+
+								hbox = {
+									visible = "[Not( GetPlayer.HasRealmTermEndDate )]"
+									layoutpolicy_horizontal = expanding
+
+								text_single = {
+									text = "REALM_WINDOW_SIZE"
+									align = nobaseline
+										max_width = @realm_header_text_width
+									tooltip = "REALM_WINDOW_SIZE_TT"
+								}
+									expand = {}
+
+								}
+
+								expand = {}
+							}
+
+							vbox = {
+								visible = "[Not( Character.GetActiveLawInGroupWithFlag( 'realm_law' ).IsValid )]"
+								layoutpolicy_vertical = expanding
+								layoutpolicy_horizontal = expanding
+
+								hbox = {
+									layoutpolicy_horizontal = expanding
+
+									hbox = {
+										spacing = 5
+										margin = { 0 6 }
+
+										background = {
+											using = Background_Title
+											margin = { 40 0 }
+										}
+
+										text_single = {
+											name = "realm_name"
+											text = "[GetPlayer.GetPrimaryTitle.GetNameNoTooltip|U]"
+											max_width = @realm_header_text_width
+											align = nobaseline
+										}
+									}
+
+									expand = {}
+								}
+
+								hbox = {
+									layoutpolicy_horizontal = expanding
+									spacing = 5
+
+									icon = {
+										size = { 24 24 }
+										texture = "[Character.GetGovernment.GetIcon]"
+									}
+
+									text_single = {
+										name = "realm_type"
+										text = "MY_REALM_WINDOW_TYPE"
+										max_width = @realm_header_text_width
+										align = nobaseline
+									}
+									expand = {}
+								}
+
+								## TERM LIMIT (a.k.a. In power at least until..)
+								hbox = {
+									visible = "[GetPlayer.HasRealmTermEndDate]"
+									layoutpolicy_horizontal = expanding
+									
+									text_single = {
+										text = "MY_REALM_WINDOW_TERM_END_DATE"
+										default_format = "#weak" # TODO_CD_TGP: investigate why this was debug pink
+									}
+									expand = {}
+								}
+
+								hbox = {
+									visible = "[Not( GetPlayer.HasRealmTermEndDate )]"
+									layoutpolicy_horizontal = expanding
+									text_single = {
+										text = "REALM_WINDOW_SIZE"
+										align = nobaseline
+										max_width = @realm_header_text_width
+										tooltip = "REALM_WINDOW_SIZE_TT"
+									}
+									expand = {}
+								}
+
+								expand = {}
+							}
+
+							expand = {}
+
+							## OVERLORD INFO
+							vbox = {
+								name = "overlord"
+								layoutpolicy_vertical = expanding
+								layoutpolicy_horizontal = expanding
+								spacing = 4
+
+								hbox = {
+									block "show_overlord"
+									{
+										visible = no
+									}
+
+									datacontext = "[MyRealmWindow.GetCharacter.GetOverlord]"
+									layoutpolicy_horizontal = expanding
+
+									hbox = {
+										background = {
+											using = Background_Title
+											margin = { 40 0 }
+										}
+
+										button_icon_highlight = { #领主君权：封建 #COPF
+											visible = "[And(And( Not(IsNomad( Character )), Character.GetActiveLawInGroupWithFlag( 'FLAG_LAWGROUP_Crown_authority' ).GetLawGroup.HasFlag( 'FLAG_LAWGROUP_Crown_authority' )),Not(Character.GetActiveLawInGroupWithFlag( 'FLAG_LAWGROUP_Crown_authority_extended' ).GetLawGroup.HasFlag( 'FLAG_LAWGROUP_Crown_authority_extended' )))]"
+											datacontext = "[Character.GetActiveLawInGroupWithFlag( 'FLAG_LAWGROUP_Crown_authority' )]"
+											size = { 32 32 }
+											texture = "[Law.GetIcon]"
+											tooltipwidget = { general_law_tooltip = {} }
+											using = tooltip_ws
+										}
+
+										button_icon_highlight = { #领主君权：非君权 #COPF
+											visible = "[And(And( Not(IsNomad( Character )), Not(Character.GetActiveLawInGroupWithFlag( 'FLAG_LAWGROUP_Crown_authority' ).GetLawGroup.HasFlag( 'FLAG_LAWGROUP_Crown_authority' )) ),Not(Character.GetActiveLawInGroupWithFlag( 'FLAG_LAWGROUP_Crown_authority_extended' ).GetLawGroup.HasFlag( 'FLAG_LAWGROUP_Crown_authority_extended' )))]"
+											datacontext = "[Character.GetActiveLawInGroupWithFlag( 'realm_law' )]"
+											size = { 32 32 }
+											texture = "[Law.GetIcon]"
+											tooltipwidget = { general_law_tooltip = {} }
+											using = tooltip_ws
+										}	
+
+										icon = {
+											visible = "[And( IsNomad( Character ), Character.GetActiveLawInGroupWithFlag( 'realm_law' ).IsValid )]"
+											datacontext = "[Character.GetActiveLawInGroupWithFlag( 'realm_law' )]"
+											size = { 32 32 }
+											texture = "[Law.GetIcon]"
+											tooltipwidget = { general_law_tooltip = {} }
+											using = tooltip_ws
+										}
+
+										text_single = {
+											visible = "[GetPlayer.HasLiege]"
+											text = "MY_REALM_WINDOW_LIEGE_NAME"
+											align = nobaseline
+											max_width = @realm_header_text_width
+										}
+
+										text_single = {
+											visible = "[GetPlayer.HasSuzerain]"
+											text = "MY_REALM_WINDOW_SUZERAIN_NAME"
+											align = nobaseline
+											max_width = @realm_header_text_width
+										}
+									}
+
+									expand = {}
+								}
+
+								## REGENCY / DIARCHY
+								hbox = {
+									datacontext = "[MyRealmWindow.GetCharacter]"
+										datacontext = "[MyRealmWindow.GetKurultaiSuccession]"
+									layoutpolicy_horizontal = expanding
+
+									block "show_diarchy"
+									{
+										visible = no
+									}
+
+									hbox = {
+										spacing = 5
+
+										background = {
+											using = Background_Title
+											margin = { 40 0 }
+											alpha = 0.6
+										}
+
+										button_round = {
+											name = "open_future_diarchy_tutorial_uses_this"
+											widgetid = "open_future_diarchy_tutorial_uses_this"
+											size = { 32 32 }
+
+											onclick = "[ToggleGameViewData( 'diarchy', Character.GetID )]"
+											tooltip = "DIARCHY_WINDOW_OPEN_TOOLTIP"
+
+											button_icon = {
+												parentanchor = center
+												position = { 0 -1 }
+												size = { 24 24 }
+												alwaystransparent = yes
+												texture = "gfx/interface/window_regency/scale_of_power.dds"
+											}
+										}
+
+										hbox = {
+											datacontext = "[Character.GetDiarchy]"
+											visible = "[KurultaiSuccession.IsValid]"
+
+											text_single = {
+												visible = "[Diarchy.IsValid]"
+
+												text = "DIARCHY_WINDOW_STATUS_ACTIVE_DIARCHY"
+												align = nobaseline
+												max_width = @realm_header_text_width
+											}
+
+											text_single = {
+												visible = "[Not( Diarchy.IsValid )]"
+
+												text = "DIARCHY_WINDOW_STATUS_INACTIVE_DIARCHY"
+												align = nobaseline
+												max_width = @realm_header_text_width
+											}
+										}
+
+										hbox = {
+											datacontext = "[Character.GetDiarchy]"
+											visible = "[Not( KurultaiSuccession.IsValid )]"
+
+											text_multi = {
+												visible = "[Diarchy.IsValid]"
+												autoresize = yes
+												max_width = @realm_header_text_width
+												max_height = 60
+
+												text = "DIARCHY_WINDOW_STATUS_ACTIVE_DIARCHY"
+												align = nobaseline
+											}
+
+											text_multi = {
+												visible = "[Not( Diarchy.IsValid )]"
+												autoresize = yes
+												max_width = @realm_header_text_width
+												max_height = 60
+
+												text = "DIARCHY_WINDOW_STATUS_INACTIVE_DIARCHY"
+												align = nobaseline
+											}
+										}
+									}
+
+									expand = {}
+								}
+
+								hbox = {
+									name = "kurultai_succession_stability"
+									datacontext = "[MyRealmWindow.GetKurultaiSuccession]"
+									visible = "[KurultaiSuccession.IsValid]"
+									layoutpolicy_horizontal = expanding
+									spacing = 5
+
+									tooltipwidget = {
+										widget_kurultai_succession_tooltip = {}
+									}
+
+									### HEADER RIGHT WIDGET
+									widget = {
+										size = { 32 32 }
+										allow_outside = yes
+
+										### KURULTAI SUCCESSION ICON PEACEFUL
+										widget = {
+											visible = "[KurultaiSuccession.IsStable]"
+											parentanchor = center
+											size = { 100% 100% }
+
+											icon = {
+												parentanchor = center
+												size = { 100% 100% }
+												texture = "gfx/interface/window_realm/succession_icon_background_peaceful.dds"
+											}
+
+											icon_flat_standard = {
+												parentanchor = center
+												size = { 22 22 }
+												texture = "gfx/interface/icons/flat_icons/succession_peaceful.dds"
+											}
+										}
+
+										### KURULTAI SUCCESSION ICON CHAOTIC
+										widget = {
+											visible = "[Not( KurultaiSuccession.IsStable )]"
+											parentanchor = center
+											size = { 100% 100% }
+
+											icon = {
+												parentanchor = center
+												size = { 100% 100% }
+												texture = "gfx/interface/window_realm/succession_icon_background_chaotic.dds"
+											}
+
+											icon_flat_standard_red = {
+												parentanchor = center
+												size = { 22 22 }
+												texture = "gfx/interface/icons/flat_icons/succession_chaotic.dds"
+											}
+										}
+									}
+
+									text_single = {
+										visible = "[KurultaiSuccession.IsStable]"
+										max_width = @realm_header_text_width
+										text = "MY_REALM_WINDOW_KURULTAI_STABLE"
+										align = nobaseline
+									}
+
+									text_single = {
+										visible = "[Not( KurultaiSuccession.IsStable )]"
+										max_width = @realm_header_text_width
+										text = "MY_REALM_WINDOW_KURULTAI_CHAOTIC"
+										align = nobaseline
+									}
+
+									expand = {}
+								}
+
+								expand = {}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+# 领地界面：法律 # 暂时用不上
+# types MyRealmWindow_Laws_COPF
+# {
+# 	type vbox_my_realm_laws_body = vbox {
+# 		using = Animation_Tab_Switch
+
+# 		### LAWS TOP AND PROGRESS BAR
+# 		vbox = {
+# 			visible = "[And( And( GreaterThan_int32( MyRealmWindow.GetPowerfulVassalLawVoteCount, '(int32)0' ), Not( IsNomad( GetPlayer ) ) ), Not( GetPlayer.GetGovernment.HasRule( 'deny_powerful_vassal' )))]"
+# 			margin_top = 15
+# 			spacing = 5
+
+# 			text_single = {
+# 				text = "MY_REALM_WINDOW_LAWS_PROGRESS_BAR_TITLE"
+# 				align = nobaseline
+# 				max_width = 500
+# 			}
+
+# 			### POWERFUL VASSALS PROGRESS BAR
+# 			vbox = {
+# 				layoutpolicy_horizontal = expanding
+# 				margin = { 20 0 }
+
+# 				hbox = {
+# 					layoutpolicy_horizontal = expanding
+# 					spacing = 10
+
+# 					text_single = {
+# 						text = "MY_REALM_WINDOW_LAWS_PROGRESS_BAR_APPROVES"
+# 						align = nobaseline
+# 						max_width = 150
+# 					}
+
+# 					progressbar_standard = {
+# 						layoutpolicy_horizontal = expanding
+# 						size = { 140 20 }
+
+# 						using = Animation_ShowHide_Standard
+
+# 						max = "[IntToFloat( MyRealmWindow.GetPowerfulVassalLawVoteCount )]"
+# 						value = "[IntToFloat( MyRealmWindow.GetPowerfulVassalLawApproves )]"
+# 					}
+
+# 					text_single = {
+# 						text = "MY_REALM_WINDOW_LAWS_PROGRESS_BAR_OPPOSES"
+# 						align = nobaseline
+# 						max_width = 150
+# 					}
+# 				}
+# 			}
+
+# 			text_multi = {
+# 				text = "MY_REALM_WINDOW_LAWS_PROGRESS_BAR_DESC"
+# 				align = center|nobaseline
+# 				autoresize = yes
+# 				default_format = "#weak"
+# 				max_width = 500
+# 			}
+# 		}
+
+# 		### KURULTAI PROGRESS BAR
+# 		vbox = {
+# 			datacontext = "[MyRealmWindow.GetKurultaiSuccession]"
+# 			visible = "[And( GreaterThan_int32( KurultaiSuccession.GetVoteCount, '(int32)0' ), IsNomad( GetPlayer ) )]"
+# 			layoutpolicy_horizontal = expanding
+
+# 			margin_top = 15
+
+# 			hbox = {
+# 				layoutpolicy_horizontal = expanding
+# 				spacing = 10
+
+# 				text_single = {
+# 					text = "MY_REALM_WINDOW_KURULTAI_APPROVES"
+# 					align = nobaseline
+# 					max_width = 150
+# 				}
+
+# 				progressbar_standard = {
+# 					name = "kurultai_votes"
+# 					layoutpolicy_horizontal = expanding
+# 					size = { 200 20 }
+
+# 					using = Animation_ShowHide_Standard
+
+# 					max = "[IntToFloat( KurultaiSuccession.GetVoteCount )]"
+# 					value = "[IntToFloat( KurultaiSuccession.GetObedientCount )]"
+# 				}
+
+# 				text_single = {
+# 					text = "MY_REALM_WINDOW_KURULTAI_OPPOSES"
+# 					align = nobaseline
+# 					max_width = 150
+# 				}
+# 			}
+
+# 			text_multi = {
+# 				text = "MY_REALM_WINDOW_KURULTAI_OBEDIENT"
+# 				autoresize = yes
+# 				default_format = "#italic"
+# 				align = center
+# 				max_width = 500
+# 				margin = { 0 5 }
+# 			}
+# 		}
+
+# 		vbox = {
+# 			layoutpolicy_horizontal = expanding
+# 			margin_top = 10
+# 			spacing = 18
+
+# 			# Company Purpose
+# 			vbox = {
+# 				visible = "[IsLandlessMerchant( GetPlayer )]"
+# 				datacontext = "[GetPlayer.GetActiveLawInGroupWithFlag('company_purpose')]"
+
+# 				button_instant_law = {
+# 					name = "merchant_company_purpose_tutorial_uses_this"
+# 					onclick = "[GetVariableSystem.Toggle('change_company_purpose')]"
+# 					down = "[GetVariableSystem.Exists('change_company_purpose')]"
+
+# 					blockoverride "call_to_action" {
+# 						text_single = {
+# 							layoutpolicy_horizontal = expanding
+# 							text = "CHANGE_COMPANY_PURPOSE_CALL_TO_ACTION"
+# 							margin_bottom = 16
+# 						}
+# 					}
+# 				}
+# 			}
+
+# 			### REALM LAWS (except the flag 'realm_law' as those are reserved for Crown Authority)
+# 			vbox_law_item = {
+# 				blockoverride "item_title"
+# 				{
+# 					visible = no
+# 				}
+
+# 				blockoverride "show_law"
+# 				{
+# 					visible = "[And( GuiLawGroup.IsAvailable, Or4( GuiLawGroup.GetLawGroup.HasFlag( 'succession_order_laws' ), GuiLawGroup.GetLawGroup.HasFlag( 'succession_gender_laws' ), GuiLawGroup.GetLawGroup.HasFlag( 'imperial_policy' ), GuiLawGroup.GetLawGroup.HasFlag( 'church_policy' ) ) )]"
+# 				}
+# 			}
+
+# 			### PRIMARY TITLE ELECTION (if exists)
+# 			flowcontainer = {
+# 				name = "primary_title_election"
+# 				datacontext = "[GetPlayer]"
+# 				datamodel = "[MyRealmWindow.GetTitlesCanVote]"
+# 				visible = "[MyRealmWindow.CanVote]"
+
+# 				ignoreinvisible = yes
+
+# 				item = {
+# 					button_standard = {
+# 						datacontext = "[TitleItem.GetTitle]"
+# 						visible = "[ObjectsEqual( Title.Self, Character.GetPrimaryTitle.Self )]"
+# 						text = "MY_REALM_WINDOW_VOTE"
+
+# 						onclick = "[OpenGameViewData( 'title_election', Title.Self )]"
+# 						tooltip = "MY_REALM_WINDOW_VOTE_TOOLTIP"
+# 					}
+# 				}
+# 			}
+
+# 			#### ELECTIONS BUTTON
+# 			vbox = {
+# 				visible = "[MyRealmWindow.CanVote]"
+# 				layoutpolicy_horizontal = expanding
+
+# 				text_label_left = {
+# 					layoutpolicy_horizontal = expanding
+# 					text = "MY_REALM_WINDOW_LAWS_SPECIFIC_SUCCESSION_LAWS"
+# 				}
+
+# 				vbox = {
+# 					name = "elections"
+# 					datacontext = "[GetPlayer]"
+# 					datamodel = "[MyRealmWindow.GetTitlesCanVote]"
+# 					layoutpolicy_horizontal = expanding
+# 					ignoreinvisible = yes
+
+# 					margin_top = 5
+
+# 					item = {
+# 						vbox_election_title_law_item = {
+# 							visible = "[Not( ObjectsEqual( Title.Self, Character.GetPrimaryTitle.Self ) )]"
+# 						}
+# 					}
+# 				}
+# 			}
+
+# 			### PROVINCIAL LAWS
+# 			vbox_law_item = {
+# 				datacontext = "[GetPlayer]"
+# 				visible = "[ProvincialLawCharacter( Character )]"
+
+# 				blockoverride "item_title"
+# 				{
+# 					text = "MY_REALM_WINDOW_LAWS_PROVINCIAL_LAWS"
+# 				}
+
+# 				blockoverride "item_desc"
+# 				{
+# 					text = "MY_REALM_WINDOW_LAWS_PROVINCIAL_LAWS_DESC"
+# 				}
+
+# 				blockoverride "show_law"
+# 				{
+# 					visible = "[And( GuiLawGroup.IsAvailable, GuiLawGroup.GetLawGroup.HasFlag( 'admin_law' ) )]"
+# 				}
+# 				blockoverride "law_enabled" {
+# 					enabled = "[Or( Not(Character.HasOverlord), Not(GetScriptedGui('top_liege_only_province_law_trigger').IsShown(GuiScope.SetRoot(Character.MakeScope).End)) )]" #COPF
+# 				}
+# 				blockoverride "law_tooltip_disabled" {
+# 					tooltip = "MY_REALM_WINDOW_LAWS_PROVINCIAL_LAWS_DESC_DISABLED"
+# 					tooltip_visible = "[Character.HasOverlord]"
+# 				}
+# 			}
+
+# 			### TREASURY BUDGET LAWS
+# 			vbox_law_item = {
+# 				datacontext = "[GetPlayer]"
+# 				visible = "[And( Character.HasTreasury, MyRealmWindow.HasBudgetLaws )]"
+
+# 				blockoverride "item_title"
+# 				{
+# 					text = "MY_REALM_WINDOW_LAWS_TREASURY_BUDGET_LAWS"
+# 				}
+
+# 				blockoverride "show_law"
+# 				{
+# 					visible = "[And( GuiLawGroup.IsAvailable, GuiLawGroup.GetLawGroup.HasFlag( 'treasury_budget_law' ) )]"
+# 				}
+# 			}
+
+# 			button_standard = {
+# 				visible = "[And3( Character.IsIndependentRuler, Character.HasTreasury, Not( Character.GetGovernment.HasGovernmentFlag( 'government_is_ecclesiastical' ) ) )]"
+# 				size = { 320 44 }
+
+# 				onclick = "[OpenGameViewData( 'treasury_budget_change', GetPlayer.Self )]"
+
+# 				tooltip = "TREASURY_BUDGET_TT"
+# 				using = tooltip_ws
+
+# 				hbox = {
+# 					layoutpolicy_horizontal = expanding
+# 					spacing = 12
+
+# 					expand = {}
+
+# 					icon = {
+# 						size = { 32 32 }
+# 						texture = "gfx/interface/icons/icon_imperial_treasury.dds"
+# 					}
+
+# 					text_single = {
+# 						text = "MY_REALM_WINDOW_MANAGE_TREASURY_BUDGET"
+# 						align = nobaseline
+# 						default_format = "#clickable"
+# 					}
+# 					expand = {}
+# 				}
+# 			}
+# 		}
+# 	}
+# }

@@ -1,0 +1,115 @@
+﻿STORYCYCLE_Dfp_regent_power_struggle_liege = {
+	visible = yes
+	icon = {
+		reference = "gfx/interface/icons/story_cycles/story_icon_palace_politics.dds"
+	}
+	background = {
+		reference = "gfx/interface/illustrations/event_scenes/councilchamber.dds"
+	}
+	
+	visualization = {
+		custom_string_key = "STORYCYCLE_Dfp_regent_power_struggle_liege_VASSALS_INFO"
+		character = {
+			variable_name = "struggle_ruling_dfp_regent"
+			label = "STORYCYCLE_Dfp_regent_power_struggle_RULING_DFP_REGENT_LABEL"
+		}
+		title = {
+			variable_name = struggle_ruling_title
+			label = "STORYCYCLE_Dfp_regent_power_struggle_RULING_TITLE_LABEL"
+		}
+		tug_of_war_counter = {
+			variable_name = "dfp_regency_stability"
+			min = -100
+			max = 100
+			label = "dfp_regency_stability_LABEL"
+			min_label = "dfp_regency_stability_liege_MIN_LABEL"
+		}
+		basic_counter = {
+			variable_name = "dfp_regency_normalization_level"
+			min = 0
+			max = 100
+			label = "dfp_regency_normalization_level_LABEL"
+			min_label = "dfp_regency_normalization_level_liege_MIN_LABEL"
+		}
+	}
+	
+	on_setup = {
+		story_owner = {
+			save_scope_as = sc_ceremonial_liege
+			every_held_title = {
+				limit = { has_variable = TITLE_Ceremonial_title_TARGET_Ruling_title }
+				save_scope_as = sc_ceremonial_title
+			}
+		}
+		scope:sc_ceremonial_title = {
+			var:TITLE_Ceremonial_title_TARGET_Ruling_title = {
+				save_scope_as = sc_ruling_title
+				holder = { save_scope_as = sc_dfp_regent }
+			}
+		}
+		scope:story = {
+			set_variable = {
+				name = struggle_ruling_title
+				value = scope:sc_ruling_title
+			}
+			set_variable = {
+				name = struggle_ceremonial_title
+				value = scope:sc_ceremonial_title
+			}
+		}
+	}
+	on_owner_death = {
+		make_story_owner = var:struggle_ceremonial_title.current_heir
+	}
+	# 效果组1：检测局势是否应该结束
+	effect_group = {
+		months = 1
+		first_valid = {
+			# 领地头衔或者礼节性头衔不存在
+			triggered_effect = {
+				trigger = {
+					NOR = {
+						exists = var:struggle_ruling_title
+						exists = var:struggle_ceremonial_title
+					}
+				}
+				effect = {
+					scope:story = {
+						end_story = yes
+					}
+				}
+			}
+			
+		}
+	}
+	# 效果组2：更新显示的实权摄政角色
+	effect_group = {
+		months = 1
+		first_valid = {
+			triggered_effect = {
+				effect = {
+					scope:story = {
+						set_variable = {
+							name = struggle_ruling_dfp_regent
+							value = var:dfp_regent_story_cycle.story_owner
+						}
+					}
+				}
+			}
+		}
+	}
+	# 效果组3：确保故事的拥有者是礼节性君主
+	effect_group = {
+		months = 1
+		first_valid = {
+			triggered_effect = {
+				trigger = {
+					story_owner != var:struggle_ceremonial_title.holder
+				}
+				effect = {
+					make_story_owner = var:struggle_ceremonial_title.holder
+				}
+			}
+		}
+	}
+}
