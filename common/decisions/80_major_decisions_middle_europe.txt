@@ -24,8 +24,6 @@ form_switzerland_kingdom_decision = {
 			culture ?= { has_cultural_pillar = heritage_frankish }
 			culture ?= { has_cultural_pillar = heritage_latin }
 		}
-		#Must be within an empire.
-		top_liege.primary_title.tier >= tier_empire
 		any_sub_realm_county = {
 			OR = {
 				title_province ?= { geographical_region = custom_core_switzerland }
@@ -49,15 +47,35 @@ form_switzerland_kingdom_decision = {
 		#Must have imperial immediacy.
 		liege = top_liege
 		prestige_level >= high_prestige_level
+		gdp_is_trade_league_head_trigger = yes
 		#And the core of the Old Confederacy.
-		completely_controls_region = custom_core_switzerland
+		custom_tooltip = {
+			text = form_switzerland_kingdom_decision_control_tooltip
+			any_county_in_region = {
+				region = custom_core_switzerland
+				count = all
+				OR = {
+					holder = root
+					holder = {
+						is_vassal_or_below_of = root
+					}
+					holder = {
+						confederation ?= root.confederation
+					}
+					holder = {
+						any_liege_or_above = {
+							confederation ?= root.confederation
+						}
+					}
+				}
+			}
+		}
 	}
 
 	is_valid_showing_failures_only = {
 		is_landed = yes
 		is_capable_adult = yes
 		is_imprisoned = no
-		top_liege != this
 		is_at_war = no
 	}
 
@@ -263,7 +281,6 @@ form_austria_kingdom_decision = {
 				target = flag:flag_formed_austria_kingdom
 			}
 		}
-		top_liege != this
 		#Must be within the HRE, else the bid & flavour make no sense.
 		top_overlord ?= { has_title = title:e_hre }
 	}
@@ -279,11 +296,6 @@ form_austria_kingdom_decision = {
 			has_strong_usable_hook = title:e_hre.holder
 			dynasty = title:e_hre.holder.dynasty 
 			has_title = title:e_hre
-		}
-		#Must not be too early
-		OR = {
-			has_realm_law = crown_authority_2
-			has_realm_law = crown_authority_3
 		}
 	}
 
