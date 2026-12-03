@@ -1,0 +1,88 @@
+eu5_timurid_historical_founder_ready_trigger = {
+	is_alive = yes
+	is_adult = yes
+	is_imprisoned = no
+}
+
+eu5_timurid_foundation_county_trigger = {
+	holder ?= { is_ai = yes }
+	is_wilderness_county_trigger = no
+}
+
+# County scope, used before issuing a warning and again when it expires.
+eu5_timurid_border_county_available_trigger = {
+	holder.top_liege ?= {
+		this != scope:timur
+		is_landed = yes
+		NOR = {
+			government_has_flag = government_is_wilderness
+			is_at_war_with = scope:timur
+			is_allied_to = scope:timur
+		}
+	}
+	scope:timur = { NOT = { has_truce = prev.holder.top_liege } }
+	any_neighboring_county = { holder.top_liege ?= { this = scope:timur } }
+}
+
+eu5_timurid_campaign_target_trigger = {
+	exists = kingdom
+	kingdom != title:k_caspian_steppe
+	title_province = {
+		OR = {
+			geographical_region = eu5_timurid_campaign_priority_1
+			geographical_region = eu5_timurid_campaign_priority_2
+			geographical_region = eu5_timurid_campaign_priority_3
+			geographical_region = eu5_timurid_campaign_priority_4
+			AND = {
+				geographical_region = eu5_timurid_campaign_priority_5
+				scope:timur = {
+					any_realm_county = { kingdom = title:k_armenia }
+				}
+			}
+		}
+	}
+}
+
+# County scope. A break-up war can only target the historical empire and its matching objective.
+eu5_timurid_special_frontier_trigger = {
+	holder.top_liege ?= { is_independent_ruler = yes }
+	OR = {
+		AND = {
+			duchy = title:d_northern_caucasus
+			holder.top_liege ?= { has_title = title:e_golden_horde }
+		}
+		AND = {
+			duchy = title:d_punjab
+			holder.top_liege ?= { has_title = title:e_hindustan }
+		}
+	}
+	scope:timur = { eu5_timurid_empire_war_approach_trigger = { GOAL = prev.duchy } }
+}
+
+# Attacker scope. Check realm control at declaration, including player declarations.
+eu5_timurid_empire_war_approach_trigger = {
+	OR = {
+		AND = {
+			$GOAL$ = title:d_northern_caucasus
+			completely_controls = title:k_georgia
+		}
+		AND = {
+			$GOAL$ = title:d_punjab
+			completely_controls = title:k_makran
+		}
+	}
+}
+
+# War scopes. Recheck the title holder if the defending ruler changes during the war.
+eu5_timurid_empire_war_pair_trigger = {
+	OR = {
+		AND = {
+			$GOAL$ = title:d_northern_caucasus
+			title:e_golden_horde.holder ?= { this = scope:defender }
+		}
+		AND = {
+			$GOAL$ = title:d_punjab
+			title:e_hindustan.holder ?= { this = scope:defender }
+		}
+	}
+}

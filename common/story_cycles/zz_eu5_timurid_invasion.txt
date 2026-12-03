@@ -1,0 +1,62 @@
+eu5_story_timurid_invasion = {
+	on_owner_death = {
+		story_owner = { save_scope_as = timur }
+		trigger_event = { id = eu5_timurid_invasion.0013 days = 2 }
+		end_story = yes
+	}
+
+	effect_group = {
+		days = 180
+		triggered_effect = {
+			trigger = {
+				story_owner = {
+					is_ai = yes
+					is_at_war = no
+					is_independent_ruler = yes
+					this = title:e_timurids.holder
+				}
+			}
+			effect = {
+				story_owner = { trigger_event = eu5_timurid_invasion.0010 }
+			}
+		}
+	}
+
+	# Like the Mongol story, consolidate the de jure empire once the founder has a foothold.
+	effect_group = {
+		days = 180
+		trigger = {
+			NOT = { exists = var:eu5_timurid_de_jure_updated }
+			story_owner = { this = title:e_timurids.holder }
+			title:e_chagatai = {
+				any_de_jure_county = {
+					count > 3
+					holder.top_liege = scope:story.story_owner
+				}
+			}
+			story_owner.capital_county.empire ?= {
+				any_de_jure_county = {
+					count > 5
+					holder.top_liege = scope:story.story_owner
+				}
+			}
+		}
+		triggered_effect = {
+			trigger = { always = yes }
+			effect = {
+				title:k_transoxiana = { set_de_jure_liege_title = title:e_timurids }
+				title:k_khorasan = { set_de_jure_liege_title = title:e_timurids }
+				title:k_daylam = { set_de_jure_liege_title = title:e_timurids }
+				title:k_persia = { set_de_jure_liege_title = title:e_timurids }
+				title:k_makran = { set_de_jure_liege_title = title:e_timurids }
+				title:k_mesopotamia = { set_de_jure_liege_title = title:e_timurids }
+				title:k_armenia = { set_de_jure_liege_title = title:e_timurids }
+				title:k_georgia = { set_de_jure_liege_title = title:e_timurids }
+				set_variable = {
+					name = eu5_timurid_de_jure_updated
+					value = yes
+				}
+			}
+		}
+	}
+}

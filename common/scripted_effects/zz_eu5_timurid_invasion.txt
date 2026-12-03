@@ -1,0 +1,173 @@
+# Used only when the founder needs land.
+eu5_timurid_find_foundation_county_effect = {
+	if = {
+		limit = { title:c_samarkand = { eu5_timurid_foundation_county_trigger = yes } }
+		title:c_samarkand = { save_scope_as = timurid_foundation_county }
+	}
+	else_if = {
+		limit = { title:c_bukhara = { eu5_timurid_foundation_county_trigger = yes } }
+		title:c_bukhara = { save_scope_as = timurid_foundation_county }
+	}
+	else = {
+		title:k_transoxiana = {
+			random_de_jure_county = {
+				limit = { eu5_timurid_foundation_county_trigger = yes }
+				save_scope_as = timurid_foundation_county
+			}
+		}
+	}
+	if = {
+		limit = { NOT = { exists = scope:timurid_foundation_county } }
+		title:k_khorasan = {
+			random_de_jure_county = {
+				limit = {
+					eu5_timurid_foundation_county_trigger = yes
+					any_neighboring_county = { kingdom = title:k_transoxiana }
+				}
+				save_scope_as = timurid_foundation_county
+			}
+		}
+	}
+}
+
+eu5_timurid_prepare_campaign_effect = {
+	$COUNTY$.kingdom = { save_scope_as = timurid_target_kingdom }
+	every_player = {
+		limit = { top_liege = scope:timurid_defender }
+		trigger_event = eu5_timurid_invasion.1002
+	}
+	trigger_event = { id = eu5_timurid_invasion.0011 days = 30 }
+}
+
+# Settlement follows Step Away from the Steppe's clan branch.
+eu5_timurid_settle_as_clan_effect = {
+	save_scope_as = actor
+	save_scope_value_as = { name = timurid_settlement_herd value = 0 }
+	if = {
+		limit = { has_government = nomad_government has_domicile = yes }
+		save_scope_value_as = { name = timurid_settlement_herd value = domicile.herd }
+		nomad_domicile_refund_effect = yes
+		nomad_convert_herds_to_gold_special_troops_effect = yes
+	}
+
+	every_sub_realm_county = {
+		limit = {
+			title_province = {
+				OR = {
+					has_holding_type = nomad_holding
+					has_holding_type = herder_holding
+				}
+			}
+		}
+		title_province = {
+			if = {
+				limit = { province_size < nomadic_holding_settle_minimum_province_size }
+				change_province_size_progress = {
+					value = nomadic_holding_settle_minimum_province_size
+					subtract = province_size
+				}
+			}
+			holding_pre_feudalize_effect = yes
+			set_holding_type = castle_holding
+		}
+		add_to_list = timurid_settled_counties
+		random_county_province = {
+			limit = { has_holding = no barony_cannot_construct_holding = no }
+			random = {
+				chance = 50
+				modifier = { add = 50 this.county = scope:actor.capital_county }
+				modifier = { add = { value = scope:timurid_settlement_herd divide = 1000 } }
+				set_holding_type = city_holding
+			}
+		}
+		random_county_province = {
+			limit = { has_holding = no barony_cannot_construct_holding = no }
+			random = {
+				chance = 75
+				modifier = { add = 50 this.county = scope:actor.capital_county }
+				modifier = { add = 50 barony = { is_holy_site_of = scope:actor.faith } }
+				modifier = { add = { value = scope:timurid_settlement_herd divide = 1000 } }
+				set_holding_type = church_holding
+			}
+		}
+	}
+
+	# The heir can already be sedentary, or have inherited a tribal capital.
+	capital_province ?= {
+		if = {
+			limit = { has_holding_type = tribal_holding }
+			holding_convert_tribal_keeping_buildings_effect = { HOLDING = castle_holding }
+		}
+	}
+	if = {
+		limit = { NOT = { has_government = clan_government } }
+		eu5_timurid_remove_nomadic_authority_effect = yes
+		change_government = clan_government
+		if = {
+			limit = { NOT = { has_realm_law = crown_authority_2 } }
+			add_realm_law_skip_effects = crown_authority_2
+		}
+	}
+
+	every_vassal_or_below = {
+		limit = { has_government = nomad_government }
+		eu5_timurid_remove_nomadic_authority_effect = yes
+		nomad_convert_people_to_clan_effect = yes
+	}
+
+	if = {
+		limit = { any_in_list = { list = timurid_settled_counties } }
+		save_scope_value_as = {
+			name = timurid_settlement_building_herd
+			value = scope:timurid_settlement_herd
+		}
+		while = {
+			limit = { scope:timurid_settlement_building_herd >= 2000 }
+			every_in_list = {
+				list = timurid_settled_counties
+				every_county_province = {
+					limit = { has_holding = yes }
+					generate_building = yes
+				}
+			}
+			save_scope_value_as = {
+				name = timurid_settlement_building_herd
+				value = { value = scope:timurid_settlement_building_herd subtract = 2000 }
+			}
+		}
+		while = {
+			limit = { scope:timurid_settlement_herd >= 1000 }
+			random_in_list = {
+				list = timurid_settled_counties
+				change_prosperity_level = 1
+			}
+			save_scope_value_as = {
+				name = timurid_settlement_herd
+				value = { value = scope:timurid_settlement_herd subtract = 1000 }
+			}
+		}
+	}
+}
+
+eu5_timurid_remove_nomadic_authority_effect = {
+	if = {
+		limit = { has_realm_law = nomadic_authority_1 }
+		remove_realm_law = nomadic_authority_1
+	}
+	if = {
+		limit = { has_realm_law = nomadic_authority_2 }
+		remove_realm_law = nomadic_authority_2
+	}
+	if = {
+		limit = { has_realm_law = nomadic_authority_3 }
+		remove_realm_law = nomadic_authority_3
+	}
+	if = {
+		limit = { has_realm_law = nomadic_authority_4 }
+		remove_realm_law = nomadic_authority_4
+	}
+	if = {
+		limit = { has_realm_law = nomadic_authority_5 }
+		remove_realm_law = nomadic_authority_5
+	}
+}

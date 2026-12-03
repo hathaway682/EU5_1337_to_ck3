@@ -1,0 +1,192 @@
+eu5_timurid_invasion_cb = {
+	group = invasion
+	icon = invasion
+	war_name = EU5_TIMURID_INVASION_WAR_NAME
+	war_name_base = INVASION_WAR_NAME_BASE
+	cb_name = EU5_TIMURID_INVASION_CB_NAME
+
+	allowed_for_character = {
+		this = title:e_timurids.holder
+		OR = {
+			has_character_flag = eu5_timurid_founder
+			this = character:chg_timur_lame_borjigin
+		}
+	}
+	allowed_against_character = { scope:attacker.top_liege != scope:defender.top_liege }
+	target_titles = neighbor_land_or_water
+	target_title_tier = kingdom
+	valid_to_start = { scope:target != title:k_caspian_steppe }
+	target_de_jure_regions_above = yes
+	use_de_jure_wargoal_only = yes
+	ignore_effect = change_title_holder
+	should_show_war_goal_subview = yes
+	mutually_exclusive_titles = { always = yes }
+	attacker_wargoal_percentage = 0.8
+	max_attacker_score_from_occupation = 150
+	max_defender_score_from_occupation = 150
+
+	should_invalidate = { war_should_invalidate_defender_lost_target_lands_trigger = yes }
+	on_invalidated_desc = msg_mongol_invasion_war_invalidated_message
+	on_declaration = { on_declared_war = yes }
+
+	on_victory_desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:attacker = { is_local_player = yes } }
+				desc = mongol_invasion_war_victory_desc_attacker
+			}
+			desc = mongol_invasion_war_victory_desc
+		}
+	}
+	on_victory = {
+		on_victory_aggressive_war_effect = yes
+		create_title_and_vassal_change = {
+			type = conquest
+			save_scope_as = change
+			add_claim_on_loss = yes
+		}
+		every_in_list = {
+			list = target_titles
+			custom_tooltip = CONQUEST_CB_TITLE
+			conquest_cb_title_transfer = { RELIGIOUS_WAR = no }
+		}
+		every_in_list = {
+			list = titles_taken
+			change_title_holder = { holder = scope:attacker change = scope:change take_baronies = yes }
+		}
+		every_in_list = {
+			list = vassals_taken
+			change_liege = { liege = scope:attacker change = scope:change }
+		}
+		hidden_effect = { resolve_title_and_vassal_change = scope:change }
+		scope:attacker = { add_prestige = 300 }
+	}
+
+	on_white_peace_desc = { desc = invasion_war_white_peace_desc }
+	on_white_peace = { on_white_peace_effect = yes }
+	on_defeat_desc = { desc = invasion_war_white_peace_desc_defender }
+	on_defeat = {
+		on_defeat_aggressive_war_effect = yes
+		scope:defender = { add_prestige = 300 }
+	}
+
+	transfer_behavior = transfer
+	on_primary_attacker_death = inherit
+	on_primary_defender_death = inherit
+	attacker_allies_inherit = yes
+	defender_allies_inherit = yes
+	# Scripted wars follow the story cycle. A player can declare through the normal interface.
+	ai_score_mult = { value = 0 }
+}
+
+eu5_timurid_empire_breakup_cb = {
+	group = invasion
+	icon = invasion
+	war_name = EU5_TIMURID_EMPIRE_BREAKUP_WAR_NAME
+	war_name_base = INVASION_WAR_NAME_BASE
+	cb_name = EU5_TIMURID_EMPIRE_BREAKUP_CB_NAME
+
+	allowed_for_character = {
+		this = title:e_timurids.holder
+		OR = {
+			has_character_flag = eu5_timurid_founder
+			this = character:chg_timur_lame_borjigin
+		}
+	}
+	allowed_against_character = {
+		scope:defender.top_liege = scope:defender
+		scope:attacker.top_liege != scope:defender
+	}
+	target_titles = neighbor_land_or_water
+	target_title_tier = duchy
+	valid_to_start = {
+		eu5_timurid_empire_war_pair_trigger = { GOAL = scope:target }
+		scope:attacker = { eu5_timurid_empire_war_approach_trigger = { GOAL = scope:target } }
+	}
+	target_de_jure_regions_above = yes
+	use_de_jure_wargoal_only = yes
+	ignore_effect = change_title_holder
+	should_show_war_goal_subview = yes
+	mutually_exclusive_titles = { always = yes }
+	attacker_wargoal_percentage = 0.8
+	max_attacker_score_from_occupation = 150
+	max_defender_score_from_occupation = 150
+
+	should_invalidate = {
+		OR = {
+			war_should_invalidate_defender_lost_target_lands_trigger = yes
+			NOT = {
+				any_in_list = {
+					list = target_titles
+					eu5_timurid_empire_war_pair_trigger = { GOAL = this }
+				}
+			}
+		}
+	}
+	on_invalidated_desc = eu5_timurid_empire_breakup_invalidated
+	on_declaration = { on_declared_war = yes }
+
+	on_victory_desc = { desc = eu5_timurid_empire_breakup_victory }
+	on_victory = {
+		on_victory_aggressive_war_effect = yes
+		every_in_list = {
+			list = target_titles
+			limit = { eu5_timurid_empire_war_pair_trigger = { GOAL = this } }
+			if = {
+				limit = { this = title:d_northern_caucasus }
+				title:e_golden_horde = { save_scope_as = timurid_defeated_empire }
+			}
+			else = { title:e_hindustan = { save_scope_as = timurid_defeated_empire } }
+
+			create_title_and_vassal_change = {
+				type = conquest
+				save_scope_as = timurid_conquest_change
+				add_claim_on_loss = yes
+			}
+			every_de_jure_county = {
+				limit = { holder.top_liege ?= { this = scope:defender } }
+				change_title_holder = {
+					holder = scope:attacker
+					change = scope:timurid_conquest_change
+					take_baronies = yes
+				}
+			}
+			hidden_effect = { resolve_title_and_vassal_change = scope:timurid_conquest_change }
+		}
+
+		if = {
+			limit = { exists = scope:timurid_defeated_empire }
+			scope:defender = {
+				every_vassal = {
+					limit = { highest_held_title_tier >= tier_county }
+					add_to_list = timurid_released_vassals
+				}
+			}
+			every_in_list = {
+				list = timurid_released_vassals
+				hidden_effect = {
+					create_title_and_vassal_change = {
+						type = independency
+						save_scope_as = timurid_independence_change
+						add_claim_on_loss = no
+					}
+					becomes_independent = { change = scope:timurid_independence_change }
+					resolve_title_and_vassal_change = scope:timurid_independence_change
+				}
+			}
+			scope:attacker = { destroy_title = scope:timurid_defeated_empire }
+		}
+	}
+
+	on_white_peace_desc = { desc = invasion_war_white_peace_desc }
+	on_white_peace = { on_white_peace_effect = yes }
+	on_defeat_desc = { desc = invasion_war_white_peace_desc_defender }
+	on_defeat = { on_defeat_aggressive_war_effect = yes }
+
+	transfer_behavior = transfer
+	on_primary_attacker_death = inherit
+	on_primary_defender_death = inherit
+	attacker_allies_inherit = yes
+	defender_allies_inherit = yes
+	ai_score_mult = { value = 0 }
+}
