@@ -1,4 +1,4 @@
-namespace = eu5_timurid_invasion
+﻿namespace = eu5_timurid_invasion
 
 eu5_timurid_invasion.0001 = {
 	scope = none
@@ -66,9 +66,9 @@ eu5_timurid_invasion.0001 = {
 				age = 30
 				gender = male
 				location = scope:timurid_foundation_county.title_province
-				culture = kuzhu_moghol
-				faith = sunni
-				dynasty_house = mb_tribe_house_barlas
+				culture = culture:kuzhu_moghol
+				faith = faith:sunni
+				dynasty_house = house:mb_borjigin_house_timurid
 				martial = 24
 				trait = education_martial_5
 				trait = ambitious
@@ -624,7 +624,7 @@ eu5_timurid_invasion.2002 = {
 		name = eu5_timurid_invasion.2002.join
 		trigger = {
 			scope:timur ?= { is_alive = yes is_landed = yes this = title:e_timurids.holder }
-			OR {
+			OR = {
 				is_vassal_of = scope:timurid_chagatai_ruler
 				is_tributary_of = scope:timurid_chagatai_ruler
 			}
