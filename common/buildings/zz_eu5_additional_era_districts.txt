@@ -66,6 +66,7 @@
 
 		can_be_filled_multiple_times = 4
 		culture_parameter = court_finery_furs_demand
+		not_rite_parameter = leather_forbidden
 
 		modifiers = {
 			province_modifier = {
@@ -242,6 +243,7 @@ eu5_pb_royal_palace_05 = {
 
 		can_be_filled_multiple_times = 4
 		culture_parameter = court_finery_furs_demand
+		not_rite_parameter = leather_forbidden
 
 		modifiers = {
 			province_modifier = {
@@ -418,6 +420,7 @@ eu5_pb_royal_palace_06 = {
 
 		can_be_filled_multiple_times = 4
 		culture_parameter = court_finery_furs_demand
+		not_rite_parameter = leather_forbidden
 
 		modifiers = {
 			province_modifier = {
@@ -594,6 +597,7 @@ eu5_pb_royal_palace_07 = {
 
 		can_be_filled_multiple_times = 4
 		culture_parameter = court_finery_furs_demand
+		not_rite_parameter = leather_forbidden
 
 		modifiers = {
 			province_modifier = {
@@ -770,6 +774,7 @@ eu5_pb_royal_palace_08 = {
 
 		can_be_filled_multiple_times = 4
 		culture_parameter = court_finery_furs_demand
+		not_rite_parameter = leather_forbidden
 
 		modifiers = {
 			province_modifier = {
@@ -2985,7 +2990,7 @@ pb_religious_community_04 = {
 		can_be_filled_multiple_times = 4
 		modifiers = {
 			character_modifier = {
-				monthly_piety = 0.04
+				monthly_piety = 0.01
 			}
 		}
 	}
@@ -3137,7 +3142,7 @@ eu5_pb_religious_community_05 = {
 		can_be_filled_multiple_times = 4
 		modifiers = {
 			character_modifier = {
-				monthly_piety = 0.04
+				monthly_piety = 0.01
 			}
 		}
 	}
@@ -3289,7 +3294,7 @@ eu5_pb_religious_community_06 = {
 		can_be_filled_multiple_times = 4
 		modifiers = {
 			character_modifier = {
-				monthly_piety = 0.04
+				monthly_piety = 0.01
 			}
 		}
 	}
@@ -3441,7 +3446,7 @@ eu5_pb_religious_community_07 = {
 		can_be_filled_multiple_times = 4
 		modifiers = {
 			character_modifier = {
-				monthly_piety = 0.04
+				monthly_piety = 0.01
 			}
 		}
 	}
@@ -3593,7 +3598,7 @@ eu5_pb_religious_community_08 = {
 		can_be_filled_multiple_times = 4
 		modifiers = {
 			character_modifier = {
-				monthly_piety = 0.04
+				monthly_piety = 0.01
 			}
 		}
 	}
@@ -3853,6 +3858,7 @@ pb_patrician_04 = {
 		amount = luxury_resource_need
 		can_be_filled_multiple_times = 4
 		culture_parameter = court_finery_furs_demand
+		not_rite_parameter = leather_forbidden
 
 		modifiers = {
 			province_modifier = {
@@ -3939,6 +3945,7 @@ eu5_pb_patrician_05 = {
 		amount = luxury_resource_need
 		can_be_filled_multiple_times = 4
 		culture_parameter = court_finery_furs_demand
+		not_rite_parameter = leather_forbidden
 
 		modifiers = {
 			province_modifier = {
@@ -4027,6 +4034,7 @@ eu5_pb_patrician_06 = {
 		amount = luxury_resource_need
 		can_be_filled_multiple_times = 4
 		culture_parameter = court_finery_furs_demand
+		not_rite_parameter = leather_forbidden
 
 		modifiers = {
 			province_modifier = {
@@ -4115,6 +4123,7 @@ eu5_pb_patrician_07 = {
 		amount = luxury_resource_need
 		can_be_filled_multiple_times = 4
 		culture_parameter = court_finery_furs_demand
+		not_rite_parameter = leather_forbidden
 
 		modifiers = {
 			province_modifier = {
@@ -4203,6 +4212,7 @@ eu5_pb_patrician_08 = {
 		amount = luxury_resource_need
 		can_be_filled_multiple_times = 4
 		culture_parameter = court_finery_furs_demand
+		not_rite_parameter = leather_forbidden
 
 		modifiers = {
 			province_modifier = {
@@ -4489,11 +4499,37 @@ eu5_governance_district_05 = {
 
 	ai_value = {
 		base = 10
+		ai_control_baseline_building_modifier = { VALUE = 12 }
+		ai_duchy_governance_modifier = yes
 		ai_capital_preference_modifier = yes
 		ai_duchy_district_upgrade_modifier = { LEVEL = 4 }
 	}
 
 	next_building = eu5_governance_district_06
+	market_modifier = {
+		trade_good_dyes_sell_price_mult = price_basic_building_1
+		trade_good_books_paper_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_dyes
+		amount = basic_resource_need
+		can_be_filled_multiple_times = 4
+		modifiers = {
+			character_modifier = {
+				monthly_influence = governance_district_influence_per_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_books_paper
+		amount = basic_resource_need
+		can_be_filled_multiple_times = 4
+		modifiers = {
+			character_modifier = {
+				monthly_influence = governance_district_influence_per_need
+			}
+		}
+	}
 }
 
 eu5_governance_district_06 = {
@@ -4533,11 +4569,37 @@ eu5_governance_district_06 = {
 
 	ai_value = {
 		base = 10
+		ai_control_baseline_building_modifier = { VALUE = 12 }
+		ai_duchy_governance_modifier = yes
 		ai_capital_preference_modifier = yes
 		ai_duchy_district_upgrade_modifier = { LEVEL = 4 }
 	}
 
 	next_building = eu5_governance_district_07
+	market_modifier = {
+		trade_good_dyes_sell_price_mult = price_basic_building_1
+		trade_good_books_paper_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_dyes
+		amount = basic_resource_need
+		can_be_filled_multiple_times = 4
+		modifiers = {
+			character_modifier = {
+				monthly_influence = governance_district_influence_per_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_books_paper
+		amount = basic_resource_need
+		can_be_filled_multiple_times = 4
+		modifiers = {
+			character_modifier = {
+				monthly_influence = governance_district_influence_per_need
+			}
+		}
+	}
 }
 
 eu5_governance_district_07 = {
@@ -4577,11 +4639,37 @@ eu5_governance_district_07 = {
 
 	ai_value = {
 		base = 10
+		ai_control_baseline_building_modifier = { VALUE = 12 }
+		ai_duchy_governance_modifier = yes
 		ai_capital_preference_modifier = yes
 		ai_duchy_district_upgrade_modifier = { LEVEL = 4 }
 	}
 
 	next_building = eu5_governance_district_08
+	market_modifier = {
+		trade_good_dyes_sell_price_mult = price_basic_building_1
+		trade_good_books_paper_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_dyes
+		amount = basic_resource_need
+		can_be_filled_multiple_times = 4
+		modifiers = {
+			character_modifier = {
+				monthly_influence = governance_district_influence_per_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_books_paper
+		amount = basic_resource_need
+		can_be_filled_multiple_times = 4
+		modifiers = {
+			character_modifier = {
+				monthly_influence = governance_district_influence_per_need
+			}
+		}
+	}
 }
 
 eu5_governance_district_08 = {
@@ -4621,8 +4709,34 @@ eu5_governance_district_08 = {
 
 	ai_value = {
 		base = 10
+		ai_control_baseline_building_modifier = { VALUE = 12 }
+		ai_duchy_governance_modifier = yes
 		ai_capital_preference_modifier = yes
 		ai_duchy_district_upgrade_modifier = { LEVEL = 4 }
+	}
+	market_modifier = {
+		trade_good_dyes_sell_price_mult = price_basic_building_1
+		trade_good_books_paper_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_dyes
+		amount = basic_resource_need
+		can_be_filled_multiple_times = 4
+		modifiers = {
+			character_modifier = {
+				monthly_influence = governance_district_influence_per_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_books_paper
+		amount = basic_resource_need
+		can_be_filled_multiple_times = 4
+		modifiers = {
+			character_modifier = {
+				monthly_influence = governance_district_influence_per_need
+			}
+		}
 	}
 }
 

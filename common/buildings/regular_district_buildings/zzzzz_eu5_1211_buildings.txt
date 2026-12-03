@@ -1,0 +1,1629 @@
+guild_apothecaries_5 = {
+	construction_time = construction_time_5_years
+
+	can_construct_potential = {
+	}
+
+	can_construct_showing_failures_only = {
+	}
+
+	can_construct = {
+	}
+
+	show_disabled = yes
+
+	cost_gold = premium_building_cost_tier_5
+	district_level_requirement = 4
+
+	province_modifier = {
+		monthly_artisan_tax = normal_artisan_building_tax_tier_5
+	}
+	market_modifier = {
+		trade_category_comforts_sell_price_mult = price_basic_building_1
+		trade_category_luxury_consumption_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_comforts
+		amount = guild_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_modifier = {
+				trade_good_medicaments_production_add = guild_apothecaries_medicaments_output_per_need
+				prosperity_growth = guild_prosperity_per_production_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_luxury_consumption
+		amount = guild_apothecaries_luxury_consumption_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_modifier = {
+				trade_good_incense_production_add = guild_apothecaries_incense_output_per_need
+				monthly_artisan_tax = guild_apothecaries_incense_artisan_tax
+				prosperity_growth = guild_prosperity_per_production_need
+			}
+		}
+	}
+
+	ai_value = {
+		base = 10
+		ai_economical_building_preference_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_general_building_modifier = yes
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_comforts INPUTS = 2 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_luxury_consumption INPUTS = 2 }
+		ai_urban_output_modifier = { GOOD = trade_good_medicaments }
+		ai_urban_output_modifier = { GOOD = trade_good_incense }
+		ai_income_building_modifier = yes
+		ai_urban_district_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 5 }
+	}
+	next_building = eu5_interior_guild_apothecaries_5_discovery
+}
+
+eu5_interior_guild_apothecaries_5_discovery = {
+	construction_time = construction_time_5_years
+
+	can_construct_potential = {
+	}
+
+	can_construct_showing_failures_only = {
+		culture = { has_innovation = innovation_eu5_construction_speed_discovery }
+	}
+
+	can_construct = {
+	}
+
+	show_disabled = yes
+
+	cost_gold = eu5_interior_scaled_premium_building_cost_tier_5_1
+	district_level_requirement = 5
+
+	province_modifier = {
+		monthly_artisan_tax = eu5_interior_scaled_normal_artisan_building_tax_tier_5_1
+	}
+	market_modifier = {
+		trade_category_comforts_sell_price_mult = price_basic_building_1
+		trade_category_luxury_consumption_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_comforts
+		amount = guild_resource_need
+
+		can_be_filled_multiple_times = 6
+		modifiers = {
+			province_modifier = {
+				trade_good_medicaments_production_add = guild_apothecaries_medicaments_output_per_need
+				prosperity_growth = guild_prosperity_per_production_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_luxury_consumption
+		amount = guild_apothecaries_luxury_consumption_need
+
+		can_be_filled_multiple_times = 6
+		modifiers = {
+			province_modifier = {
+				trade_good_incense_production_add = guild_apothecaries_incense_output_per_need
+				monthly_artisan_tax = guild_apothecaries_incense_artisan_tax
+				prosperity_growth = guild_prosperity_per_production_need
+			}
+		}
+	}
+
+	ai_value = {
+		base = 10
+		ai_economical_building_preference_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_general_building_modifier = yes
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_comforts INPUTS = 2 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_luxury_consumption INPUTS = 2 }
+		ai_urban_output_modifier = { GOOD = trade_good_medicaments }
+		ai_urban_output_modifier = { GOOD = trade_good_incense }
+		ai_income_building_modifier = yes
+		ai_urban_district_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 5 }
+	}
+	next_building = eu5_interior_guild_apothecaries_5_reformation
+	type_icon = "resource_buildings/spice_apothecary.dds"
+}
+
+eu5_interior_guild_apothecaries_5_reformation = {
+	construction_time = construction_time_5_years
+
+	can_construct_potential = {
+	}
+
+	can_construct_showing_failures_only = {
+		culture = { has_innovation = innovation_eu5_construction_speed_reformation }
+	}
+
+	can_construct = {
+	}
+
+	show_disabled = yes
+
+	cost_gold = eu5_interior_scaled_premium_building_cost_tier_5_2
+	district_level_requirement = 6
+
+	province_modifier = {
+		monthly_artisan_tax = eu5_interior_scaled_normal_artisan_building_tax_tier_5_2
+	}
+	market_modifier = {
+		trade_category_comforts_sell_price_mult = price_basic_building_1
+		trade_category_luxury_consumption_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_comforts
+		amount = guild_resource_need
+
+		can_be_filled_multiple_times = 7
+		modifiers = {
+			province_modifier = {
+				trade_good_medicaments_production_add = guild_apothecaries_medicaments_output_per_need
+				prosperity_growth = guild_prosperity_per_production_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_luxury_consumption
+		amount = guild_apothecaries_luxury_consumption_need
+
+		can_be_filled_multiple_times = 7
+		modifiers = {
+			province_modifier = {
+				trade_good_incense_production_add = guild_apothecaries_incense_output_per_need
+				monthly_artisan_tax = guild_apothecaries_incense_artisan_tax
+				prosperity_growth = guild_prosperity_per_production_need
+			}
+		}
+	}
+
+	ai_value = {
+		base = 10
+		ai_economical_building_preference_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_general_building_modifier = yes
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_comforts INPUTS = 2 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_luxury_consumption INPUTS = 2 }
+		ai_urban_output_modifier = { GOOD = trade_good_medicaments }
+		ai_urban_output_modifier = { GOOD = trade_good_incense }
+		ai_income_building_modifier = yes
+		ai_urban_district_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 5 }
+	}
+	next_building = eu5_interior_guild_apothecaries_5_absolutism
+	type_icon = "resource_buildings/spice_apothecary.dds"
+}
+
+eu5_interior_guild_apothecaries_5_absolutism = {
+	construction_time = construction_time_5_years
+
+	can_construct_potential = {
+	}
+
+	can_construct_showing_failures_only = {
+		culture = { has_innovation = innovation_eu5_construction_speed_absolutism }
+	}
+
+	can_construct = {
+	}
+
+	show_disabled = yes
+
+	cost_gold = eu5_interior_scaled_premium_building_cost_tier_5_3
+	district_level_requirement = 7
+
+	province_modifier = {
+		monthly_artisan_tax = eu5_interior_scaled_normal_artisan_building_tax_tier_5_3
+	}
+	market_modifier = {
+		trade_category_comforts_sell_price_mult = price_basic_building_1
+		trade_category_luxury_consumption_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_comforts
+		amount = guild_resource_need
+
+		can_be_filled_multiple_times = 8
+		modifiers = {
+			province_modifier = {
+				trade_good_medicaments_production_add = guild_apothecaries_medicaments_output_per_need
+				prosperity_growth = guild_prosperity_per_production_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_luxury_consumption
+		amount = guild_apothecaries_luxury_consumption_need
+
+		can_be_filled_multiple_times = 8
+		modifiers = {
+			province_modifier = {
+				trade_good_incense_production_add = guild_apothecaries_incense_output_per_need
+				monthly_artisan_tax = guild_apothecaries_incense_artisan_tax
+				prosperity_growth = guild_prosperity_per_production_need
+			}
+		}
+	}
+
+	ai_value = {
+		base = 10
+		ai_economical_building_preference_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_general_building_modifier = yes
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_comforts INPUTS = 2 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_luxury_consumption INPUTS = 2 }
+		ai_urban_output_modifier = { GOOD = trade_good_medicaments }
+		ai_urban_output_modifier = { GOOD = trade_good_incense }
+		ai_income_building_modifier = yes
+		ai_urban_district_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 5 }
+	}
+	next_building = eu5_interior_guild_apothecaries_5_revolutions
+	type_icon = "resource_buildings/spice_apothecary.dds"
+}
+
+eu5_interior_guild_apothecaries_5_revolutions = {
+	construction_time = construction_time_5_years
+
+	can_construct_potential = {
+	}
+
+	can_construct_showing_failures_only = {
+		culture = { has_innovation = innovation_eu5_construction_speed_revolutions }
+	}
+
+	can_construct = {
+	}
+
+	show_disabled = yes
+
+	cost_gold = eu5_interior_scaled_premium_building_cost_tier_5_4
+	district_level_requirement = 8
+
+	province_modifier = {
+		monthly_artisan_tax = eu5_interior_scaled_normal_artisan_building_tax_tier_5_4
+	}
+	market_modifier = {
+		trade_category_comforts_sell_price_mult = price_basic_building_1
+		trade_category_luxury_consumption_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_comforts
+		amount = guild_resource_need
+
+		can_be_filled_multiple_times = 9
+		modifiers = {
+			province_modifier = {
+				trade_good_medicaments_production_add = guild_apothecaries_medicaments_output_per_need
+				prosperity_growth = guild_prosperity_per_production_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_luxury_consumption
+		amount = guild_apothecaries_luxury_consumption_need
+
+		can_be_filled_multiple_times = 9
+		modifiers = {
+			province_modifier = {
+				trade_good_incense_production_add = guild_apothecaries_incense_output_per_need
+				monthly_artisan_tax = guild_apothecaries_incense_artisan_tax
+				prosperity_growth = guild_prosperity_per_production_need
+			}
+		}
+	}
+
+	ai_value = {
+		base = 10
+		ai_economical_building_preference_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_general_building_modifier = yes
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_comforts INPUTS = 2 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_luxury_consumption INPUTS = 2 }
+		ai_urban_output_modifier = { GOOD = trade_good_medicaments }
+		ai_urban_output_modifier = { GOOD = trade_good_incense }
+		ai_income_building_modifier = yes
+		ai_urban_district_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 5 }
+	}
+	type_icon = "resource_buildings/spice_apothecary.dds"
+}
+
+guild_ceramics_5 = {
+	construction_time = construction_time_5_years
+
+	can_construct_potential = {
+	}
+
+	can_construct_showing_failures_only = {
+	}
+
+	can_construct = {
+	}
+
+	show_disabled = yes
+
+	cost_gold = premium_building_cost_tier_5
+	district_level_requirement = 4
+
+	province_modifier = {
+		monthly_artisan_tax = good_artisan_building_tax_tier_5
+	}
+	market_modifier = {
+		trade_good_stone_sell_price_mult = price_basic_building_1
+		trade_good_wood_sell_price_mult = price_basic_building_1
+		trade_good_dyes_sell_price_mult = price_basic_building_1
+		trade_good_salt_sell_price_mult = price_basic_building_1
+		trade_good_copper_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_stone
+		amount = guild_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_modifier = {
+				trade_good_ceramics_production_add = guild_ceramics_output_per_need
+				prosperity_growth = guild_prosperity_per_production_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = guild_ceramics_fuel_need
+		modifiers = {
+			province_modifier = {
+				trade_good_ceramics_production_mult = guild_ceramics_mult_per_fuel_need
+				artisan_tax_mult = tax_mult_per_production_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_dyes
+		amount = guild_ceramics_glaze_need
+		modifiers = {
+			province_modifier = {
+				trade_good_ceramics_production_mult = guild_ceramics_mult_per_glaze_need
+				artisan_tax_mult = tax_mult_per_production_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_salt
+		amount = guild_ceramics_glaze_need
+		modifiers = {
+			province_modifier = {
+				trade_good_ceramics_production_mult = guild_ceramics_mult_per_glaze_need
+				artisan_tax_mult = tax_mult_per_production_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_copper
+		amount = guild_ceramics_glaze_need
+		modifiers = {
+			province_modifier = {
+				trade_good_ceramics_production_mult = guild_ceramics_mult_per_glaze_need
+				artisan_tax_mult = tax_mult_per_production_need
+			}
+		}
+	}
+
+	ai_value = {
+		base = 10
+		ai_economical_building_preference_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_general_building_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_stone INPUTS = 1 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_wood EXTRAS = 4 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_dyes EXTRAS = 4 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_salt EXTRAS = 4 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_copper EXTRAS = 4 }
+		ai_urban_output_modifier = { GOOD = trade_good_ceramics }
+		ai_income_building_modifier = yes
+		ai_urban_district_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 5 }
+	}
+	next_building = eu5_interior_guild_ceramics_5_discovery
+}
+
+eu5_interior_guild_ceramics_5_discovery = {
+	construction_time = construction_time_5_years
+
+	can_construct_potential = {
+	}
+
+	can_construct_showing_failures_only = {
+		culture = { has_innovation = innovation_eu5_construction_speed_discovery }
+	}
+
+	can_construct = {
+	}
+
+	show_disabled = yes
+
+	cost_gold = eu5_interior_scaled_premium_building_cost_tier_5_1
+	district_level_requirement = 5
+
+	province_modifier = {
+		monthly_artisan_tax = eu5_interior_scaled_good_artisan_building_tax_tier_5_1
+	}
+	market_modifier = {
+		trade_good_stone_sell_price_mult = price_basic_building_1
+		trade_good_wood_sell_price_mult = price_basic_building_1
+		trade_good_dyes_sell_price_mult = price_basic_building_1
+		trade_good_salt_sell_price_mult = price_basic_building_1
+		trade_good_copper_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_stone
+		amount = guild_resource_need
+
+		can_be_filled_multiple_times = 6
+		modifiers = {
+			province_modifier = {
+				trade_good_ceramics_production_add = guild_ceramics_output_per_need
+				prosperity_growth = guild_prosperity_per_production_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = guild_ceramics_fuel_need
+		modifiers = {
+			province_modifier = {
+				trade_good_ceramics_production_mult = guild_ceramics_mult_per_fuel_need
+				artisan_tax_mult = tax_mult_per_production_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_dyes
+		amount = guild_ceramics_glaze_need
+		modifiers = {
+			province_modifier = {
+				trade_good_ceramics_production_mult = guild_ceramics_mult_per_glaze_need
+				artisan_tax_mult = tax_mult_per_production_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_salt
+		amount = guild_ceramics_glaze_need
+		modifiers = {
+			province_modifier = {
+				trade_good_ceramics_production_mult = guild_ceramics_mult_per_glaze_need
+				artisan_tax_mult = tax_mult_per_production_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_copper
+		amount = guild_ceramics_glaze_need
+		modifiers = {
+			province_modifier = {
+				trade_good_ceramics_production_mult = guild_ceramics_mult_per_glaze_need
+				artisan_tax_mult = tax_mult_per_production_need
+			}
+		}
+	}
+
+	ai_value = {
+		base = 10
+		ai_economical_building_preference_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_general_building_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_stone INPUTS = 1 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_wood EXTRAS = 4 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_dyes EXTRAS = 4 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_salt EXTRAS = 4 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_copper EXTRAS = 4 }
+		ai_urban_output_modifier = { GOOD = trade_good_ceramics }
+		ai_income_building_modifier = yes
+		ai_urban_district_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 5 }
+	}
+	next_building = eu5_interior_guild_ceramics_5_reformation
+	type_icon = "resource_buildings/porcelain_buildings.dds"
+}
+
+eu5_interior_guild_ceramics_5_reformation = {
+	construction_time = construction_time_5_years
+
+	can_construct_potential = {
+	}
+
+	can_construct_showing_failures_only = {
+		culture = { has_innovation = innovation_eu5_construction_speed_reformation }
+	}
+
+	can_construct = {
+	}
+
+	show_disabled = yes
+
+	cost_gold = eu5_interior_scaled_premium_building_cost_tier_5_2
+	district_level_requirement = 6
+
+	province_modifier = {
+		monthly_artisan_tax = eu5_interior_scaled_good_artisan_building_tax_tier_5_2
+	}
+	market_modifier = {
+		trade_good_stone_sell_price_mult = price_basic_building_1
+		trade_good_wood_sell_price_mult = price_basic_building_1
+		trade_good_dyes_sell_price_mult = price_basic_building_1
+		trade_good_salt_sell_price_mult = price_basic_building_1
+		trade_good_copper_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_stone
+		amount = guild_resource_need
+
+		can_be_filled_multiple_times = 7
+		modifiers = {
+			province_modifier = {
+				trade_good_ceramics_production_add = guild_ceramics_output_per_need
+				prosperity_growth = guild_prosperity_per_production_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = guild_ceramics_fuel_need
+		modifiers = {
+			province_modifier = {
+				trade_good_ceramics_production_mult = guild_ceramics_mult_per_fuel_need
+				artisan_tax_mult = tax_mult_per_production_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_dyes
+		amount = guild_ceramics_glaze_need
+		modifiers = {
+			province_modifier = {
+				trade_good_ceramics_production_mult = guild_ceramics_mult_per_glaze_need
+				artisan_tax_mult = tax_mult_per_production_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_salt
+		amount = guild_ceramics_glaze_need
+		modifiers = {
+			province_modifier = {
+				trade_good_ceramics_production_mult = guild_ceramics_mult_per_glaze_need
+				artisan_tax_mult = tax_mult_per_production_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_copper
+		amount = guild_ceramics_glaze_need
+		modifiers = {
+			province_modifier = {
+				trade_good_ceramics_production_mult = guild_ceramics_mult_per_glaze_need
+				artisan_tax_mult = tax_mult_per_production_need
+			}
+		}
+	}
+
+	ai_value = {
+		base = 10
+		ai_economical_building_preference_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_general_building_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_stone INPUTS = 1 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_wood EXTRAS = 4 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_dyes EXTRAS = 4 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_salt EXTRAS = 4 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_copper EXTRAS = 4 }
+		ai_urban_output_modifier = { GOOD = trade_good_ceramics }
+		ai_income_building_modifier = yes
+		ai_urban_district_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 5 }
+	}
+	next_building = eu5_interior_guild_ceramics_5_absolutism
+	type_icon = "resource_buildings/porcelain_buildings.dds"
+}
+
+eu5_interior_guild_ceramics_5_absolutism = {
+	construction_time = construction_time_5_years
+
+	can_construct_potential = {
+	}
+
+	can_construct_showing_failures_only = {
+		culture = { has_innovation = innovation_eu5_construction_speed_absolutism }
+	}
+
+	can_construct = {
+	}
+
+	show_disabled = yes
+
+	cost_gold = eu5_interior_scaled_premium_building_cost_tier_5_3
+	district_level_requirement = 7
+
+	province_modifier = {
+		monthly_artisan_tax = eu5_interior_scaled_good_artisan_building_tax_tier_5_3
+	}
+	market_modifier = {
+		trade_good_stone_sell_price_mult = price_basic_building_1
+		trade_good_wood_sell_price_mult = price_basic_building_1
+		trade_good_dyes_sell_price_mult = price_basic_building_1
+		trade_good_salt_sell_price_mult = price_basic_building_1
+		trade_good_copper_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_stone
+		amount = guild_resource_need
+
+		can_be_filled_multiple_times = 8
+		modifiers = {
+			province_modifier = {
+				trade_good_ceramics_production_add = guild_ceramics_output_per_need
+				prosperity_growth = guild_prosperity_per_production_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = guild_ceramics_fuel_need
+		modifiers = {
+			province_modifier = {
+				trade_good_ceramics_production_mult = guild_ceramics_mult_per_fuel_need
+				artisan_tax_mult = tax_mult_per_production_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_dyes
+		amount = guild_ceramics_glaze_need
+		modifiers = {
+			province_modifier = {
+				trade_good_ceramics_production_mult = guild_ceramics_mult_per_glaze_need
+				artisan_tax_mult = tax_mult_per_production_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_salt
+		amount = guild_ceramics_glaze_need
+		modifiers = {
+			province_modifier = {
+				trade_good_ceramics_production_mult = guild_ceramics_mult_per_glaze_need
+				artisan_tax_mult = tax_mult_per_production_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_copper
+		amount = guild_ceramics_glaze_need
+		modifiers = {
+			province_modifier = {
+				trade_good_ceramics_production_mult = guild_ceramics_mult_per_glaze_need
+				artisan_tax_mult = tax_mult_per_production_need
+			}
+		}
+	}
+
+	ai_value = {
+		base = 10
+		ai_economical_building_preference_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_general_building_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_stone INPUTS = 1 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_wood EXTRAS = 4 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_dyes EXTRAS = 4 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_salt EXTRAS = 4 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_copper EXTRAS = 4 }
+		ai_urban_output_modifier = { GOOD = trade_good_ceramics }
+		ai_income_building_modifier = yes
+		ai_urban_district_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 5 }
+	}
+	next_building = eu5_interior_guild_ceramics_5_revolutions
+	type_icon = "resource_buildings/porcelain_buildings.dds"
+}
+
+eu5_interior_guild_ceramics_5_revolutions = {
+	construction_time = construction_time_5_years
+
+	can_construct_potential = {
+	}
+
+	can_construct_showing_failures_only = {
+		culture = { has_innovation = innovation_eu5_construction_speed_revolutions }
+	}
+
+	can_construct = {
+	}
+
+	show_disabled = yes
+
+	cost_gold = eu5_interior_scaled_premium_building_cost_tier_5_4
+	district_level_requirement = 8
+
+	province_modifier = {
+		monthly_artisan_tax = eu5_interior_scaled_good_artisan_building_tax_tier_5_4
+	}
+	market_modifier = {
+		trade_good_stone_sell_price_mult = price_basic_building_1
+		trade_good_wood_sell_price_mult = price_basic_building_1
+		trade_good_dyes_sell_price_mult = price_basic_building_1
+		trade_good_salt_sell_price_mult = price_basic_building_1
+		trade_good_copper_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_stone
+		amount = guild_resource_need
+
+		can_be_filled_multiple_times = 9
+		modifiers = {
+			province_modifier = {
+				trade_good_ceramics_production_add = guild_ceramics_output_per_need
+				prosperity_growth = guild_prosperity_per_production_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = guild_ceramics_fuel_need
+		modifiers = {
+			province_modifier = {
+				trade_good_ceramics_production_mult = guild_ceramics_mult_per_fuel_need
+				artisan_tax_mult = tax_mult_per_production_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_dyes
+		amount = guild_ceramics_glaze_need
+		modifiers = {
+			province_modifier = {
+				trade_good_ceramics_production_mult = guild_ceramics_mult_per_glaze_need
+				artisan_tax_mult = tax_mult_per_production_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_salt
+		amount = guild_ceramics_glaze_need
+		modifiers = {
+			province_modifier = {
+				trade_good_ceramics_production_mult = guild_ceramics_mult_per_glaze_need
+				artisan_tax_mult = tax_mult_per_production_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_copper
+		amount = guild_ceramics_glaze_need
+		modifiers = {
+			province_modifier = {
+				trade_good_ceramics_production_mult = guild_ceramics_mult_per_glaze_need
+				artisan_tax_mult = tax_mult_per_production_need
+			}
+		}
+	}
+
+	ai_value = {
+		base = 10
+		ai_economical_building_preference_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_general_building_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_stone INPUTS = 1 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_wood EXTRAS = 4 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_dyes EXTRAS = 4 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_salt EXTRAS = 4 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_copper EXTRAS = 4 }
+		ai_urban_output_modifier = { GOOD = trade_good_ceramics }
+		ai_income_building_modifier = yes
+		ai_urban_district_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 5 }
+	}
+	type_icon = "resource_buildings/porcelain_buildings.dds"
+}
+
+guild_lacquerware_5 = {
+	construction_time = construction_time_5_years
+
+	can_construct_potential = {
+	}
+
+	can_construct_showing_failures_only = {
+		culture = { has_innovation = innovation_lacquerware }
+	}
+
+	can_construct = {
+	}
+
+	show_disabled = yes
+
+	cost_gold = premium_building_cost_tier_5
+	district_level_requirement = 4
+
+	province_modifier = {
+		monthly_artisan_tax = good_artisan_building_tax_tier_5
+	}
+	market_modifier = {
+		trade_good_wood_sell_price_mult = price_basic_building_1
+		trade_good_dyes_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = guild_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_modifier = {
+				trade_good_lacquerware_production_add = guild_lacquerware_output_per_need
+				prosperity_growth = guild_prosperity_per_production_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_dyes
+		amount = guild_lacquerware_dyes_need
+		modifiers = {
+			province_modifier = {
+				trade_good_lacquerware_production_mult = guild_lacquerware_mult_per_dyes_need
+				artisan_tax_mult = tax_mult_per_production_need
+			}
+		}
+	}
+
+	ai_value = {
+		base = 10
+		ai_economical_building_preference_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_general_building_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_wood INPUTS = 1 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_dyes EXTRAS = 1 }
+		ai_urban_output_modifier = { GOOD = trade_good_lacquerware }
+		ai_income_building_modifier = yes
+		ai_urban_district_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 5 }
+	}
+	next_building = eu5_interior_guild_lacquerware_5_discovery
+}
+
+eu5_interior_guild_lacquerware_5_discovery = {
+	construction_time = construction_time_5_years
+
+	can_construct_potential = {
+	}
+
+	can_construct_showing_failures_only = {
+		culture = { has_innovation = innovation_eu5_construction_speed_discovery }
+		culture = { has_innovation = innovation_lacquerware }
+	}
+
+	can_construct = {
+	}
+
+	show_disabled = yes
+
+	cost_gold = eu5_interior_scaled_premium_building_cost_tier_5_1
+	district_level_requirement = 5
+
+	province_modifier = {
+		monthly_artisan_tax = eu5_interior_scaled_good_artisan_building_tax_tier_5_1
+	}
+	market_modifier = {
+		trade_good_wood_sell_price_mult = price_basic_building_1
+		trade_good_dyes_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = guild_resource_need
+
+		can_be_filled_multiple_times = 6
+		modifiers = {
+			province_modifier = {
+				trade_good_lacquerware_production_add = guild_lacquerware_output_per_need
+				prosperity_growth = guild_prosperity_per_production_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_dyes
+		amount = guild_lacquerware_dyes_need
+		modifiers = {
+			province_modifier = {
+				trade_good_lacquerware_production_mult = guild_lacquerware_mult_per_dyes_need
+				artisan_tax_mult = tax_mult_per_production_need
+			}
+		}
+	}
+
+	ai_value = {
+		base = 10
+		ai_economical_building_preference_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_general_building_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_wood INPUTS = 1 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_dyes EXTRAS = 1 }
+		ai_urban_output_modifier = { GOOD = trade_good_lacquerware }
+		ai_income_building_modifier = yes
+		ai_urban_district_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 5 }
+	}
+	next_building = eu5_interior_guild_lacquerware_5_reformation
+	type_icon = "resource_buildings/lacquerware_workshop.dds"
+}
+
+eu5_interior_guild_lacquerware_5_reformation = {
+	construction_time = construction_time_5_years
+
+	can_construct_potential = {
+	}
+
+	can_construct_showing_failures_only = {
+		culture = { has_innovation = innovation_eu5_construction_speed_reformation }
+		culture = { has_innovation = innovation_lacquerware }
+	}
+
+	can_construct = {
+	}
+
+	show_disabled = yes
+
+	cost_gold = eu5_interior_scaled_premium_building_cost_tier_5_2
+	district_level_requirement = 6
+
+	province_modifier = {
+		monthly_artisan_tax = eu5_interior_scaled_good_artisan_building_tax_tier_5_2
+	}
+	market_modifier = {
+		trade_good_wood_sell_price_mult = price_basic_building_1
+		trade_good_dyes_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = guild_resource_need
+
+		can_be_filled_multiple_times = 7
+		modifiers = {
+			province_modifier = {
+				trade_good_lacquerware_production_add = guild_lacquerware_output_per_need
+				prosperity_growth = guild_prosperity_per_production_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_dyes
+		amount = guild_lacquerware_dyes_need
+		modifiers = {
+			province_modifier = {
+				trade_good_lacquerware_production_mult = guild_lacquerware_mult_per_dyes_need
+				artisan_tax_mult = tax_mult_per_production_need
+			}
+		}
+	}
+
+	ai_value = {
+		base = 10
+		ai_economical_building_preference_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_general_building_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_wood INPUTS = 1 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_dyes EXTRAS = 1 }
+		ai_urban_output_modifier = { GOOD = trade_good_lacquerware }
+		ai_income_building_modifier = yes
+		ai_urban_district_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 5 }
+	}
+	next_building = eu5_interior_guild_lacquerware_5_absolutism
+	type_icon = "resource_buildings/lacquerware_workshop.dds"
+}
+
+eu5_interior_guild_lacquerware_5_absolutism = {
+	construction_time = construction_time_5_years
+
+	can_construct_potential = {
+	}
+
+	can_construct_showing_failures_only = {
+		culture = { has_innovation = innovation_eu5_construction_speed_absolutism }
+		culture = { has_innovation = innovation_lacquerware }
+	}
+
+	can_construct = {
+	}
+
+	show_disabled = yes
+
+	cost_gold = eu5_interior_scaled_premium_building_cost_tier_5_3
+	district_level_requirement = 7
+
+	province_modifier = {
+		monthly_artisan_tax = eu5_interior_scaled_good_artisan_building_tax_tier_5_3
+	}
+	market_modifier = {
+		trade_good_wood_sell_price_mult = price_basic_building_1
+		trade_good_dyes_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = guild_resource_need
+
+		can_be_filled_multiple_times = 8
+		modifiers = {
+			province_modifier = {
+				trade_good_lacquerware_production_add = guild_lacquerware_output_per_need
+				prosperity_growth = guild_prosperity_per_production_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_dyes
+		amount = guild_lacquerware_dyes_need
+		modifiers = {
+			province_modifier = {
+				trade_good_lacquerware_production_mult = guild_lacquerware_mult_per_dyes_need
+				artisan_tax_mult = tax_mult_per_production_need
+			}
+		}
+	}
+
+	ai_value = {
+		base = 10
+		ai_economical_building_preference_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_general_building_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_wood INPUTS = 1 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_dyes EXTRAS = 1 }
+		ai_urban_output_modifier = { GOOD = trade_good_lacquerware }
+		ai_income_building_modifier = yes
+		ai_urban_district_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 5 }
+	}
+	next_building = eu5_interior_guild_lacquerware_5_revolutions
+	type_icon = "resource_buildings/lacquerware_workshop.dds"
+}
+
+eu5_interior_guild_lacquerware_5_revolutions = {
+	construction_time = construction_time_5_years
+
+	can_construct_potential = {
+	}
+
+	can_construct_showing_failures_only = {
+		culture = { has_innovation = innovation_eu5_construction_speed_revolutions }
+		culture = { has_innovation = innovation_lacquerware }
+	}
+
+	can_construct = {
+	}
+
+	show_disabled = yes
+
+	cost_gold = eu5_interior_scaled_premium_building_cost_tier_5_4
+	district_level_requirement = 8
+
+	province_modifier = {
+		monthly_artisan_tax = eu5_interior_scaled_good_artisan_building_tax_tier_5_4
+	}
+	market_modifier = {
+		trade_good_wood_sell_price_mult = price_basic_building_1
+		trade_good_dyes_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = guild_resource_need
+
+		can_be_filled_multiple_times = 9
+		modifiers = {
+			province_modifier = {
+				trade_good_lacquerware_production_add = guild_lacquerware_output_per_need
+				prosperity_growth = guild_prosperity_per_production_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_dyes
+		amount = guild_lacquerware_dyes_need
+		modifiers = {
+			province_modifier = {
+				trade_good_lacquerware_production_mult = guild_lacquerware_mult_per_dyes_need
+				artisan_tax_mult = tax_mult_per_production_need
+			}
+		}
+	}
+
+	ai_value = {
+		base = 10
+		ai_economical_building_preference_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_general_building_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_wood INPUTS = 1 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_dyes EXTRAS = 1 }
+		ai_urban_output_modifier = { GOOD = trade_good_lacquerware }
+		ai_income_building_modifier = yes
+		ai_urban_district_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 5 }
+	}
+	type_icon = "resource_buildings/lacquerware_workshop.dds"
+}
+
+manor_retinue_barrack_5 = {
+	cost_gold = regular_building_cost_tier_5
+	construction_time = construction_time_5_years
+	levy = poor_building_levy_tier_5
+	district_level_requirement = 4
+	can_construct_potential = {
+	}
+	can_construct = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	province_modifier = {
+		monthly_civic_tax = poor_building_tax_tier_5
+		stationed_pikemen_damage_mult = low_maa_damage_tier_5
+		stationed_pikemen_toughness_mult = low_maa_toughness_tier_5
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_carpentry_supplies
+		amount = rural_resource_need
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_modifier = {
+				stationed_pikemen_toughness_mult = low_maa_toughness_tier_1
+			}
+		}
+	}
+	ai_value = {
+		base = 10
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_carpentry_supplies INPUTS = 1 }
+		ai_military_context_modifier = yes
+		directive_to_build_military_modifier = yes
+		ai_general_building_modifier = yes
+		ai_rural_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 5 }
+	}
+	next_building = eu5_interior_manor_retinue_barrack_5_discovery
+}
+
+eu5_interior_manor_retinue_barrack_5_discovery = {
+	cost_gold = eu5_interior_scaled_regular_building_cost_tier_5_1
+	construction_time = construction_time_5_years
+	levy = eu5_interior_scaled_poor_building_levy_tier_5_1
+	district_level_requirement = 5
+	can_construct_potential = {
+	}
+	can_construct = {
+	}
+	can_construct_showing_failures_only = {
+		culture = { has_innovation = innovation_eu5_construction_speed_discovery }
+	}
+	province_modifier = {
+		monthly_civic_tax = eu5_interior_scaled_poor_building_tax_tier_5_1
+		stationed_pikemen_damage_mult = eu5_interior_scaled_low_maa_damage_tier_5_1
+		stationed_pikemen_toughness_mult = eu5_interior_scaled_low_maa_toughness_tier_5_1
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_carpentry_supplies
+		amount = rural_resource_need
+		can_be_filled_multiple_times = 6
+		modifiers = {
+			province_modifier = {
+				stationed_pikemen_toughness_mult = low_maa_toughness_tier_1
+			}
+		}
+	}
+	ai_value = {
+		base = 10
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_carpentry_supplies INPUTS = 1 }
+		ai_military_context_modifier = yes
+		directive_to_build_military_modifier = yes
+		ai_general_building_modifier = yes
+		ai_rural_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 5 }
+	}
+	next_building = eu5_interior_manor_retinue_barrack_5_reformation
+	type_icon = regular_buildings/barracks.dds
+}
+
+eu5_interior_manor_retinue_barrack_5_reformation = {
+	cost_gold = eu5_interior_scaled_regular_building_cost_tier_5_2
+	construction_time = construction_time_5_years
+	levy = eu5_interior_scaled_poor_building_levy_tier_5_2
+	district_level_requirement = 6
+	can_construct_potential = {
+	}
+	can_construct = {
+	}
+	can_construct_showing_failures_only = {
+		culture = { has_innovation = innovation_eu5_construction_speed_reformation }
+	}
+	province_modifier = {
+		monthly_civic_tax = eu5_interior_scaled_poor_building_tax_tier_5_2
+		stationed_pikemen_damage_mult = eu5_interior_scaled_low_maa_damage_tier_5_2
+		stationed_pikemen_toughness_mult = eu5_interior_scaled_low_maa_toughness_tier_5_2
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_carpentry_supplies
+		amount = rural_resource_need
+		can_be_filled_multiple_times = 7
+		modifiers = {
+			province_modifier = {
+				stationed_pikemen_toughness_mult = low_maa_toughness_tier_1
+			}
+		}
+	}
+	ai_value = {
+		base = 10
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_carpentry_supplies INPUTS = 1 }
+		ai_military_context_modifier = yes
+		directive_to_build_military_modifier = yes
+		ai_general_building_modifier = yes
+		ai_rural_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 5 }
+	}
+	next_building = eu5_interior_manor_retinue_barrack_5_absolutism
+	type_icon = regular_buildings/barracks.dds
+}
+
+eu5_interior_manor_retinue_barrack_5_absolutism = {
+	cost_gold = eu5_interior_scaled_regular_building_cost_tier_5_3
+	construction_time = construction_time_5_years
+	levy = eu5_interior_scaled_poor_building_levy_tier_5_3
+	district_level_requirement = 7
+	can_construct_potential = {
+	}
+	can_construct = {
+	}
+	can_construct_showing_failures_only = {
+		culture = { has_innovation = innovation_eu5_construction_speed_absolutism }
+	}
+	province_modifier = {
+		monthly_civic_tax = eu5_interior_scaled_poor_building_tax_tier_5_3
+		stationed_pikemen_damage_mult = eu5_interior_scaled_low_maa_damage_tier_5_3
+		stationed_pikemen_toughness_mult = eu5_interior_scaled_low_maa_toughness_tier_5_3
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_carpentry_supplies
+		amount = rural_resource_need
+		can_be_filled_multiple_times = 8
+		modifiers = {
+			province_modifier = {
+				stationed_pikemen_toughness_mult = low_maa_toughness_tier_1
+			}
+		}
+	}
+	ai_value = {
+		base = 10
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_carpentry_supplies INPUTS = 1 }
+		ai_military_context_modifier = yes
+		directive_to_build_military_modifier = yes
+		ai_general_building_modifier = yes
+		ai_rural_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 5 }
+	}
+	next_building = eu5_interior_manor_retinue_barrack_5_revolutions
+	type_icon = regular_buildings/barracks.dds
+}
+
+eu5_interior_manor_retinue_barrack_5_revolutions = {
+	cost_gold = eu5_interior_scaled_regular_building_cost_tier_5_4
+	construction_time = construction_time_5_years
+	levy = eu5_interior_scaled_poor_building_levy_tier_5_4
+	district_level_requirement = 8
+	can_construct_potential = {
+	}
+	can_construct = {
+	}
+	can_construct_showing_failures_only = {
+		culture = { has_innovation = innovation_eu5_construction_speed_revolutions }
+	}
+	province_modifier = {
+		monthly_civic_tax = eu5_interior_scaled_poor_building_tax_tier_5_4
+		stationed_pikemen_damage_mult = eu5_interior_scaled_low_maa_damage_tier_5_4
+		stationed_pikemen_toughness_mult = eu5_interior_scaled_low_maa_toughness_tier_5_4
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_carpentry_supplies
+		amount = rural_resource_need
+		can_be_filled_multiple_times = 9
+		modifiers = {
+			province_modifier = {
+				stationed_pikemen_toughness_mult = low_maa_toughness_tier_1
+			}
+		}
+	}
+	ai_value = {
+		base = 10
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_carpentry_supplies INPUTS = 1 }
+		ai_military_context_modifier = yes
+		directive_to_build_military_modifier = yes
+		ai_general_building_modifier = yes
+		ai_rural_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 5 }
+	}
+	type_icon = regular_buildings/barracks.dds
+}
+
+village_militia_5 = {
+	triggered_name = {
+		trigger = {
+			culture ?= {
+				OR = {
+					this = culture:anglo_saxon
+					any_parent_culture_or_above = { this = culture:anglo_saxon }
+				}
+			}
+		}
+		reference = "village_militia_fyrdhouse_5"
+	}
+	cost_gold = regular_building_cost_tier_5
+	construction_time = construction_time_5_years
+	levy = poor_building_levy_tier_5
+	district_level_requirement = 4
+	can_construct = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	show_disabled = yes
+	province_modifier = {
+		stationed_pikemen_damage_mult = low_maa_damage_tier_5
+	}
+	market_modifier = {
+		trade_category_comforts_sell_price_mult = price_village_building_need
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_comforts
+		amount = rural_resource_need
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_modifier = {
+				levy_size = village_militia_levy_size_per_comforts_need
+			}
+		}
+	}
+	ai_value = {
+		base = 10
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_comforts INPUTS = 1 }
+		ai_military_context_modifier = yes
+		directive_to_build_military_modifier = yes
+		ai_general_building_modifier = yes
+		ai_rural_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 5 }
+	}
+	next_building = eu5_interior_village_militia_5_discovery
+}
+
+eu5_interior_village_militia_5_discovery = {
+	triggered_name = {
+		trigger = {
+			culture ?= {
+				OR = {
+					this = culture:anglo_saxon
+					any_parent_culture_or_above = { this = culture:anglo_saxon }
+				}
+			}
+		}
+		reference = "village_militia_fyrdhouse_5"
+	}
+	cost_gold = eu5_interior_scaled_regular_building_cost_tier_5_1
+	construction_time = construction_time_5_years
+	levy = eu5_interior_scaled_poor_building_levy_tier_5_1
+	district_level_requirement = 5
+	can_construct = {
+	}
+	can_construct_showing_failures_only = {
+		culture = { has_innovation = innovation_eu5_construction_speed_discovery }
+	}
+	show_disabled = yes
+	province_modifier = {
+		stationed_pikemen_damage_mult = eu5_interior_scaled_low_maa_damage_tier_5_1
+	}
+	market_modifier = {
+		trade_category_comforts_sell_price_mult = price_village_building_need
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_comforts
+		amount = rural_resource_need
+		can_be_filled_multiple_times = 6
+		modifiers = {
+			province_modifier = {
+				levy_size = village_militia_levy_size_per_comforts_need
+			}
+		}
+	}
+	ai_value = {
+		base = 10
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_comforts INPUTS = 1 }
+		ai_military_context_modifier = yes
+		directive_to_build_military_modifier = yes
+		ai_general_building_modifier = yes
+		ai_rural_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 5 }
+	}
+	next_building = eu5_interior_village_militia_5_reformation
+	type_icon = old_buildings/military_camps.dds
+}
+
+eu5_interior_village_militia_5_reformation = {
+	triggered_name = {
+		trigger = {
+			culture ?= {
+				OR = {
+					this = culture:anglo_saxon
+					any_parent_culture_or_above = { this = culture:anglo_saxon }
+				}
+			}
+		}
+		reference = "village_militia_fyrdhouse_5"
+	}
+	cost_gold = eu5_interior_scaled_regular_building_cost_tier_5_2
+	construction_time = construction_time_5_years
+	levy = eu5_interior_scaled_poor_building_levy_tier_5_2
+	district_level_requirement = 6
+	can_construct = {
+	}
+	can_construct_showing_failures_only = {
+		culture = { has_innovation = innovation_eu5_construction_speed_reformation }
+	}
+	show_disabled = yes
+	province_modifier = {
+		stationed_pikemen_damage_mult = eu5_interior_scaled_low_maa_damage_tier_5_2
+	}
+	market_modifier = {
+		trade_category_comforts_sell_price_mult = price_village_building_need
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_comforts
+		amount = rural_resource_need
+		can_be_filled_multiple_times = 7
+		modifiers = {
+			province_modifier = {
+				levy_size = village_militia_levy_size_per_comforts_need
+			}
+		}
+	}
+	ai_value = {
+		base = 10
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_comforts INPUTS = 1 }
+		ai_military_context_modifier = yes
+		directive_to_build_military_modifier = yes
+		ai_general_building_modifier = yes
+		ai_rural_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 5 }
+	}
+	next_building = eu5_interior_village_militia_5_absolutism
+	type_icon = old_buildings/military_camps.dds
+}
+
+eu5_interior_village_militia_5_absolutism = {
+	triggered_name = {
+		trigger = {
+			culture ?= {
+				OR = {
+					this = culture:anglo_saxon
+					any_parent_culture_or_above = { this = culture:anglo_saxon }
+				}
+			}
+		}
+		reference = "village_militia_fyrdhouse_5"
+	}
+	cost_gold = eu5_interior_scaled_regular_building_cost_tier_5_3
+	construction_time = construction_time_5_years
+	levy = eu5_interior_scaled_poor_building_levy_tier_5_3
+	district_level_requirement = 7
+	can_construct = {
+	}
+	can_construct_showing_failures_only = {
+		culture = { has_innovation = innovation_eu5_construction_speed_absolutism }
+	}
+	show_disabled = yes
+	province_modifier = {
+		stationed_pikemen_damage_mult = eu5_interior_scaled_low_maa_damage_tier_5_3
+	}
+	market_modifier = {
+		trade_category_comforts_sell_price_mult = price_village_building_need
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_comforts
+		amount = rural_resource_need
+		can_be_filled_multiple_times = 8
+		modifiers = {
+			province_modifier = {
+				levy_size = village_militia_levy_size_per_comforts_need
+			}
+		}
+	}
+	ai_value = {
+		base = 10
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_comforts INPUTS = 1 }
+		ai_military_context_modifier = yes
+		directive_to_build_military_modifier = yes
+		ai_general_building_modifier = yes
+		ai_rural_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 5 }
+	}
+	next_building = eu5_interior_village_militia_5_revolutions
+	type_icon = old_buildings/military_camps.dds
+}
+
+eu5_interior_village_militia_5_revolutions = {
+	triggered_name = {
+		trigger = {
+			culture ?= {
+				OR = {
+					this = culture:anglo_saxon
+					any_parent_culture_or_above = { this = culture:anglo_saxon }
+				}
+			}
+		}
+		reference = "village_militia_fyrdhouse_5"
+	}
+	cost_gold = eu5_interior_scaled_regular_building_cost_tier_5_4
+	construction_time = construction_time_5_years
+	levy = eu5_interior_scaled_poor_building_levy_tier_5_4
+	district_level_requirement = 8
+	can_construct = {
+	}
+	can_construct_showing_failures_only = {
+		culture = { has_innovation = innovation_eu5_construction_speed_revolutions }
+	}
+	show_disabled = yes
+	province_modifier = {
+		stationed_pikemen_damage_mult = eu5_interior_scaled_low_maa_damage_tier_5_4
+	}
+	market_modifier = {
+		trade_category_comforts_sell_price_mult = price_village_building_need
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_comforts
+		amount = rural_resource_need
+		can_be_filled_multiple_times = 9
+		modifiers = {
+			province_modifier = {
+				levy_size = village_militia_levy_size_per_comforts_need
+			}
+		}
+	}
+	ai_value = {
+		base = 10
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_comforts INPUTS = 1 }
+		ai_military_context_modifier = yes
+		directive_to_build_military_modifier = yes
+		ai_general_building_modifier = yes
+		ai_rural_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 5 }
+	}
+	type_icon = old_buildings/military_camps.dds
+}
