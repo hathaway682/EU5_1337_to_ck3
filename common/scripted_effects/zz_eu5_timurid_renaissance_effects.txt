@@ -39,6 +39,31 @@ eu5_sponsor_timurid_renaissance_effect = {
 				limit = { NOT = { has_cultural_tradition = tradition_fp3_beacon_of_learning } }
 				add_culture_tradition = tradition_fp3_beacon_of_learning
 			}
+		}
+	}
+}
+
+eu5_reform_timurid_diwan_effect = {
+	title:e_timurids = { save_scope_as = timurid_empire }
+	eu5_timurid_settle_as_clan_effect = yes
+	custom_tooltip = eu5_reform_timurid_diwan_de_jure_tt
+	hidden_effect = {
+		every_kingdom = {
+			limit = {
+				is_titular = no
+				is_landless_type_title = no
+				de_jure_liege != title:e_timurids
+				OR = {
+					holder ?= root
+					root = { completely_controls = prev }
+				}
+			}
+			set_de_jure_liege_title = title:e_timurids
+		}
+	}
+	culture = {
+		if = {
+			limit = { root = { has_fp3_dlc_trigger = yes } }
 			if = {
 				limit = { NOT = { has_cultural_tradition = tradition_fp3_enlightened_magnates } }
 				add_culture_tradition = tradition_fp3_enlightened_magnates
