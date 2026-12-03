@@ -5334,3 +5334,445 @@ eu5_sanssouci_01 = {
 	flag = travel_point_of_interest_wonder
 	flag = travel_point_of_interest_learning
 }
+
+##########
+# Kuk-Saray Palace (Samarkand - Timurid Renaissance)
+##########
+eu5_kuk_saray_01 = {
+	construction_time = very_slow_construction_time
+
+	type_icon = "special_buildings/aljaferia.dds"
+	asset = {
+		type = pdxmesh
+		name = "fp3_building_special_palace_of_ctesiphon_01_a_mesh"
+	}
+
+	can_construct_potential = {
+		building_requirement_tribal = no
+	}
+
+	cost_gold = 2200
+
+	character_modifier = {
+		learning = 1
+		stewardship = 1
+		monthly_prestige = 0.5
+		court_grandeur_baseline_add = 6
+	}
+
+	county_modifier = {
+		civic_tax_mult = 0.15
+		prosperity_growth = 0.15
+		control_baseline_add = 5
+	}
+
+	province_modifier = {
+		building_slots_for_host_district = 3
+		monthly_civic_tax = 1.5
+		fort_level = 2
+		province_size_baseline_add = special_building_province_size_baseline
+	}
+
+	market_modifier = {
+		trade_good_ceramics_sell_price_mult = special_building_need_sell_price
+		trade_good_silk_sell_price_mult = special_building_need_sell_price
+	}
+
+	ai_value = {
+		base = 10
+		modifier = { # Fill all building slots before going for special buildings
+			factor = 0
+			free_building_slots > 0
+		}
+		ai_special_district_modifier = { LEVEL = 1 }
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_ceramics
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			county_modifier = {
+				prosperity_growth_factor = special_building_need_prosperity_high
+			}
+		}
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_silk
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			province_modifier = {
+				monthly_civic_tax = special_building_need_tax
+			}
+		}
+	}
+
+	flag = travel_point_of_interest_wonder
+	flag = travel_point_of_interest_learning
+}
+
+eu5_kuk_saray_madrasa_01 = {
+	construction_time = slow_construction_time
+
+	type_icon = "special_buildings/university.dds"
+
+	can_construct_potential = {
+		building_requirement_tribal = no
+	}
+
+	can_construct = {
+		scope:holder = {
+			has_trait = lifestyle_scholar
+		}
+	}
+
+	show_disabled = yes
+
+	cost_gold = 1200
+
+	character_modifier = {
+		learning = 2
+		monthly_piety = 0.25
+		cultural_head_fascination_mult = 0.1
+		monthly_learning_lifestyle_xp_gain_mult = 0.15
+	}
+
+	county_modifier = {
+		prosperity_growth = 0.1
+	}
+
+	province_modifier = {
+		monthly_religious_tax = 1
+	}
+
+	market_modifier = {
+		trade_category_books_sell_price_mult = special_building_need_sell_price
+		trade_good_incense_sell_price_mult = special_building_need_sell_price
+	}
+
+	ai_value = {
+		base = 10
+		ai_pious_building_preference_modifier = yes
+		ai_special_district_modifier = { LEVEL = 1 }
+	}
+
+	trade_good_need = {
+		trade_good_category = trade_category_books
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			county_modifier = {
+				prosperity_growth_factor = special_building_need_prosperity_high
+			}
+		}
+	}
+
+	flag = religious_studies_location
+	flag = travel_point_of_interest_learning
+}
+
+eu5_kuk_saray_observatory_01 = {
+	construction_time = slow_construction_time
+
+	type_icon = "special_buildings/dengfeng_observatory.dds"
+
+	can_construct_potential = {
+		building_requirement_tribal = no
+	}
+
+	can_construct = {
+		scope:holder = {
+			has_trait = lifestyle_scholar
+		}
+	}
+
+	show_disabled = yes
+
+	cost_gold = 1500
+
+	character_modifier = {
+		learning = 3
+		cultural_head_fascination_mult = 0.15
+		monthly_learning_lifestyle_xp_gain_mult = 0.2
+		different_culture_opinion = 5
+	}
+
+	county_modifier = {
+		prosperity_growth = 0.1
+	}
+
+	province_modifier = {
+		monthly_civic_tax = 1
+	}
+
+	market_modifier = {
+		trade_category_books_sell_price_mult = special_building_need_sell_price
+		trade_good_stone_sell_price_mult = special_building_need_sell_price
+	}
+
+	ai_value = {
+		base = 10
+		ai_special_district_modifier = { LEVEL = 1 }
+	}
+
+	trade_good_need = {
+		trade_good_category = trade_category_books
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			county_modifier = {
+				prosperity_growth_factor = special_building_need_prosperity_high
+			}
+		}
+	}
+
+	flag = travel_point_of_interest_learning
+}
+
+eu5_kuk_saray_shah_i_zinda_01 = {
+	construction_time = slow_construction_time
+
+	type_icon = "special_buildings/great_mosque_of_samarra.dds"
+
+	can_construct_potential = {
+		building_requirement_tribal = no
+	}
+
+	cost_gold = 1000
+
+	character_modifier = {
+		learning = 1
+		monthly_piety = 0.3
+		monthly_dynasty_prestige_mult = 0.05
+		same_faith_opinion = 5
+	}
+
+	county_modifier = {
+		religious_tax_mult = 0.1
+		prosperity_growth = 0.1
+	}
+
+	province_modifier = {
+		monthly_religious_tax = 1
+	}
+
+	market_modifier = {
+		trade_good_ceramics_sell_price_mult = special_building_need_sell_price
+		trade_good_incense_sell_price_mult = special_building_need_sell_price
+	}
+
+	ai_value = {
+		base = 10
+		ai_pious_building_preference_modifier = yes
+		ai_special_district_modifier = { LEVEL = 1 }
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_ceramics
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			province_modifier = {
+				monthly_religious_tax = special_building_need_tax
+			}
+		}
+	}
+
+	next_building = eu5_kuk_saray_shah_i_zinda_02
+
+	flag = holy_building
+	flag = travel_point_of_interest_religious
+}
+
+eu5_kuk_saray_shah_i_zinda_02 = {
+	construction_time = very_slow_construction_time
+
+	type_icon = "special_buildings/great_mosque_of_cordoba.dds"
+
+	can_construct_potential = {
+		building_requirement_tribal = no
+	}
+
+	cost_gold = 1600
+
+	character_modifier = {
+		learning = 2
+		monthly_piety = 0.5
+		monthly_dynasty_prestige_mult = 0.1
+		same_faith_opinion = 10
+		court_grandeur_baseline_add = 4
+	}
+
+	county_modifier = {
+		religious_tax_mult = 0.2
+		prosperity_growth = 0.15
+	}
+
+	province_modifier = {
+		monthly_religious_tax = 1.5
+	}
+
+	market_modifier = {
+		trade_good_ceramics_sell_price_mult = special_building_need_sell_price
+		trade_good_incense_sell_price_mult = special_building_need_sell_price
+	}
+
+	ai_value = {
+		base = 10
+		ai_pious_building_preference_modifier = yes
+		ai_special_district_modifier = { LEVEL = 2 }
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_ceramics
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			province_modifier = {
+				monthly_religious_tax = special_building_need_tax
+			}
+		}
+	}
+
+	flag = holy_building
+	flag = travel_point_of_interest_religious
+}
+
+##########
+# Ak-Saray Palace (Kesh - Timurid Renaissance)
+##########
+eu5_ak_saray_01 = {
+	construction_time = very_slow_construction_time
+
+	type_icon = "special_buildings/ghana_palace.dds"
+	asset = {
+		type = pdxmesh
+		name = "fp3_building_special_palace_of_ctesiphon_01_a_mesh"
+	}
+
+	can_construct_potential = {
+		building_requirement_tribal = no
+	}
+
+	cost_gold = 2000
+
+	character_modifier = {
+		stewardship = 2
+		monthly_prestige = 0.5
+		dread_baseline_add = 5
+		court_grandeur_baseline_add = 5
+	}
+
+	county_modifier = {
+		civic_tax_mult = 0.15
+		prosperity_growth = 0.15
+		control_baseline_add = 5
+	}
+
+	province_modifier = {
+		building_slots_for_host_district = 1
+		monthly_civic_tax = 1.5
+		fort_level = 2
+		province_size_baseline_add = special_building_province_size_baseline
+	}
+
+	market_modifier = {
+		trade_good_stone_sell_price_mult = special_building_need_sell_price
+		trade_good_ceramics_sell_price_mult = special_building_need_sell_price
+	}
+
+	ai_value = {
+		base = 10
+		modifier = { # Fill all building slots before going for special buildings
+			factor = 0
+			free_building_slots > 0
+		}
+		ai_special_district_modifier = { LEVEL = 1 }
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_stone
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			county_modifier = {
+				control_growth_factor = special_building_need_control
+			}
+		}
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_ceramics
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			province_modifier = {
+				monthly_civic_tax = special_building_need_tax
+			}
+		}
+	}
+
+	flag = travel_point_of_interest_wonder
+}
+
+eu5_ak_saray_timurid_mausoleum_01 = {
+	construction_time = slow_construction_time
+
+	type_icon = "special_buildings/goguryeo_tomb.dds"
+
+	can_construct_potential = {
+		building_requirement_tribal = no
+	}
+
+	cost_gold = 1400
+
+	character_modifier = {
+		monthly_prestige = 0.35
+		monthly_dynasty_prestige_mult = 0.15
+		legitimacy_gain_mult = 0.1
+		short_reign_duration_mult = -0.15
+	}
+
+	county_modifier = {
+		popular_opinion_add = 5
+		prosperity_growth = 0.1
+	}
+
+	province_modifier = {
+		monthly_civic_tax = 0.5
+	}
+
+	market_modifier = {
+		trade_good_incense_sell_price_mult = special_building_need_sell_price
+		trade_good_stone_sell_price_mult = special_building_need_sell_price
+	}
+
+	ai_value = {
+		base = 10
+		ai_special_district_modifier = { LEVEL = 1 }
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_incense
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			county_modifier = {
+				prosperity_growth_factor = special_building_need_prosperity_high
+			}
+		}
+	}
+
+	flag = travel_point_of_interest_wonder
+}
