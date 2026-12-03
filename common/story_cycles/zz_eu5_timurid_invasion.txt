@@ -91,6 +91,21 @@ story_timur_invasion = {
 					}
 					title:k_georgia = { set_de_jure_liege_title = title:e_timurids }
 				}
+				if = {
+					limit = {
+						NOT = { exists = var:eu5_timurid_settled_after_unification }
+						title:k_transoxiana.de_jure_liege = title:e_timurids
+						title:k_khorasan.de_jure_liege = title:e_timurids
+						title:k_daylam.de_jure_liege = title:e_timurids
+						title:k_persia.de_jure_liege = title:e_timurids
+						title:k_makran.de_jure_liege = title:e_timurids
+						title:k_mesopotamia.de_jure_liege = title:e_timurids
+						title:k_armenia.de_jure_liege = title:e_timurids
+						title:k_georgia.de_jure_liege = title:e_timurids
+					}
+					set_variable = { name = eu5_timurid_settled_after_unification value = yes }
+					story_owner = { trigger_event = eu5_timurid_invasion.1005 }
+				}
 			}
 		}
 	}

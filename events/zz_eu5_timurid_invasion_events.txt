@@ -639,3 +639,18 @@ eu5_timurid_invasion.2002 = {
 		hidden_effect = { remove_character_flag = eu5_timurid_transfer_pending }
 	}
 }
+
+# The founder settles after all intended kingdoms have joined the de jure empire.
+eu5_timurid_invasion.1005 = {
+	type = character_event
+	title = eu5_timurid_invasion.1005.t
+	desc = eu5_timurid_invasion.1005.desc
+	theme = realm
+	immediate = {
+		eu5_timurid_settle_as_clan_effect = yes
+	}
+	option = {
+		name = eu5_timurid_invasion.1005.a
+		custom_tooltip = eu5_timurid_invasion.1003.settlement.tt
+	}
+}
