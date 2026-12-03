@@ -1,0 +1,32 @@
+---
+name: codex-codegen
+description: >-
+  Delegate code or script implementation to the local Codex CLI (`codex exec`)
+  after Gemini completes the solution design and copywriting. Use whenever a
+  task requires writing or modifying code/scripts under the Gemini-designs,
+  Codex-codes collaboration workflow.
+---
+
+# Codex Codegen Workflow
+
+Use this workflow when delegating code or script changes to the local `codex` CLI while retaining design, copywriting, and verification in Gemini.
+
+## Division of Responsibilities
+
+1. **Gemini owns**: requirements breakdown, technical design, file/scope boundaries, all narrative/localization copy (such as CK3 `desc` text), and final review/testing.
+2. **Codex owns**: implementing the specified code or script edits within the assigned scope.
+
+## Execution Steps
+
+1. **Prepare the design brief** before invoking Codex:
+   - State the exact goal, target files/directories, interfaces or behavior expected, and any exact copy/text strings Codex must insert verbatim.
+   - Explicitly include applicable `AGENTS.md` constraints (e.g., execute strictly within scope, no unsolicited backups or defensive bloat).
+2. **Invoke Codex non-interactively**:
+   - Pass the prompt to `codex exec` (via argument or stdin `-`):
+     ```powershell
+     codex exec -C "<workspace_path>" -s workspace-write -o "<scratch_last_msg.txt>" "<prompt>"
+     ```
+   - Add `--skip-git-repo-check` if the target directory is not a Git repository.
+   - Note: `codex exec` requires outbound API access; attempt in standard mode first, and use unsandboxed execution if network access is blocked.
+3. **Verify the result**:
+   - Inspect changed files (`git diff` or `read_file`) and run only the relevant verification command/test for the requested change before reporting completion.
