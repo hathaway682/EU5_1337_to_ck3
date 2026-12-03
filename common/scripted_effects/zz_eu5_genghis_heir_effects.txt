@@ -1,0 +1,123 @@
+eu5_become_genghis_heir_effect = {
+	save_scope_as = eu5_genghis_heir_founder
+	house ?= { save_scope_as = eu5_genghis_heir_house }
+
+	add_character_modifier = {
+		modifier = eu5_heir_of_genghis_modifier
+	}
+	custom_tooltip = eu5_become_genghis_heir_enable_cbs_tt
+	custom_tooltip = eu5_become_genghis_heir_empire_tt
+	custom_tooltip = eu5_become_genghis_heir_unlock_decisions_tt
+
+	hidden_effect = {
+		if = {
+			limit = { exists = scope:eu5_genghis_heir_house }
+			create_dynamic_title = {
+				tier = empire
+				name = EU5_GENGHIS_HEIR_EMPIRE_NAME
+				adj = EU5_GENGHIS_HEIR_EMPIRE_ADJ
+			}
+		}
+		else = {
+			create_dynamic_title = {
+				tier = empire
+				name = EU5_GENGHIS_HEIR_EMPIRE_FALLBACK_NAME
+				adj = EU5_GENGHIS_HEIR_EMPIRE_FALLBACK_ADJ
+			}
+		}
+		scope:new_title = {
+			set_variable = {
+				name = eu5_genghis_heir_empire_var
+				value = yes
+			}
+			if = {
+				limit = { exists = scope:eu5_genghis_heir_house }
+				set_variable = {
+					name = eu5_genghis_heir_empire_house
+					value = scope:eu5_genghis_heir_house
+				}
+				set_coa = scope:eu5_genghis_heir_house
+			}
+			else = {
+				set_coa = scope:eu5_genghis_heir_founder.primary_title
+			}
+			set_color_from_title = scope:eu5_genghis_heir_founder.primary_title
+			set_capital_county = scope:eu5_genghis_heir_founder.capital_county
+			set_can_be_named_after_dynasty = no
+		}
+		create_title_and_vassal_change = {
+			type = created
+			save_scope_as = eu5_genghis_heir_title_change
+			add_claim_on_loss = no
+		}
+		scope:new_title = {
+			change_title_holder = {
+				holder = root
+				change = scope:eu5_genghis_heir_title_change
+			}
+		}
+		resolve_title_and_vassal_change = scope:eu5_genghis_heir_title_change
+		set_primary_title_to = scope:new_title
+	}
+}
+
+eu5_reform_genghis_heir_diwan_effect = {
+	random_held_title = {
+		limit = {
+			tier = tier_empire
+			has_variable = eu5_genghis_heir_empire_var
+		}
+		save_scope_as = genghis_heir_empire
+	}
+	eu5_timurid_settle_as_clan_effect = yes
+	custom_tooltip = eu5_reform_genghis_heir_diwan_de_jure_tt
+	hidden_effect = {
+		if = {
+			limit = { exists = scope:genghis_heir_empire }
+			every_kingdom = {
+				limit = {
+					is_titular = no
+					is_landless_type_title = no
+					de_jure_liege != scope:genghis_heir_empire
+					OR = {
+						holder ?= root
+						root = { completely_controls = prev }
+					}
+				}
+				set_de_jure_liege_title = scope:genghis_heir_empire
+			}
+		}
+	}
+	culture = {
+		if = {
+			limit = { root = { has_fp3_dlc_trigger = yes } }
+			if = {
+				limit = { NOT = { has_cultural_tradition = tradition_fp3_enlightened_magnates } }
+				add_culture_tradition = tradition_fp3_enlightened_magnates
+			}
+		}
+	}
+}
+
+eu5_sponsor_genghis_heir_renaissance_effect = {
+	capital_province = {
+		if = {
+			limit = { has_holding = no }
+			set_holding_type = castle_holding
+		}
+		if = {
+			limit = { has_special_district_slot = no }
+			add_special_district_slot = eu5_blue_palace_01_district
+		}
+		add_special_district = eu5_blue_palace_01_district
+	}
+	culture = {
+		if = {
+			limit = { root = { has_fp3_dlc_trigger = yes } }
+			if = {
+				limit = { NOT = { has_cultural_tradition = tradition_fp3_beacon_of_learning } }
+				add_culture_tradition = tradition_fp3_beacon_of_learning
+			}
+		}
+	}
+}
