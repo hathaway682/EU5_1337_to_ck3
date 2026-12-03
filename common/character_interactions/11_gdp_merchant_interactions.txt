@@ -1235,16 +1235,12 @@ patron_request_interaction = {
 ##################
 
 merchant_purchase_land_interaction = {
-	is_valid = {
-		scope:actor ?= { tnh_non_wilderness_character_trigger = yes }
-		scope:recipient ?= { tnh_non_wilderness_character_trigger = yes }
-	}
-
 	category = interaction_category_diplomacy
 	filter_tags = { market_owner }
 	interface_priority = 30
 	icon = purchase_land_interaction
 	desc = merchant_purchase_land_interaction_desc
+	common_interaction = yes
 	target_type = title
 	target_filter = recipient_de_jure_titles
 
@@ -1265,7 +1261,7 @@ merchant_purchase_land_interaction = {
 			}
 			triggered_desc = {
 				trigger = {
-					scope:recipient.top_liege != this
+					scope:recipient = { is_independent_ruler = no }
 					scope:target = {
 						trigger_if = {
 							limit = { tier = tier_duchy }
@@ -1323,15 +1319,8 @@ merchant_purchase_land_interaction = {
 		}
 		scope:recipient = {
 			is_landed = yes
-			# Need to own the land/cannot directly buy a governorship (merchant_procure_estate_interaction first)
-			NOR = {
-				government_has_flag = government_is_administrative
-				government_has_flag = government_is_japan_administrative
-				government_has_flag = government_is_japan_feudal
-				government_has_flag = government_is_celestial
-				government_has_flag = government_is_meritocratic
-				government_has_flag = government_is_republic # use merchant_join_republic_interaction instead
-			}
+			# Administrative-type realms need permission (merchant_request_land_purchase_permission_interaction), checked in is_valid_showing_failures_only
+			NOT = { government_has_flag = government_is_republic } # use merchant_join_republic_interaction instead
 		}
 	}
 
@@ -1448,6 +1437,8 @@ merchant_purchase_land_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		scope:actor ?= { tnh_non_wilderness_character_trigger = yes }
+		scope:recipient ?= { tnh_non_wilderness_character_trigger = yes }
 		custom_tooltip = {
 			text = purchase_land_no_land_tt
 			scope:recipient = {
@@ -1469,6 +1460,30 @@ merchant_purchase_land_interaction = {
 							barony.trade_market ?= scope:company_market_temp
 						}
 					}
+				}
+			}
+		}
+		trigger_if = {
+			limit = {
+				scope:recipient = { gdp_merchant_land_purchase_requires_permission_trigger = yes }
+			}
+			custom_description = {
+				text = merchant_purchase_land_permission_needed_tt
+				object = scope:recipient.top_liege
+				gdp_merchant_has_land_purchase_permission_trigger = {
+					MERCHANT = scope:actor
+					RULER = scope:recipient.top_liege
+				}
+			}
+			# Republic charters are already county-only
+			trigger_if = {
+				limit = {
+					exists = scope:target
+					scope:noble_standing = yes
+				}
+				custom_description = {
+					text = merchant_purchase_land_admin_county_only_tt
+					scope:target.tier = tier_county
 				}
 			}
 		}
@@ -1502,8 +1517,8 @@ merchant_purchase_land_interaction = {
 				scope:target.tier = tier_county
 			}
 		}
-		# Vassal republics can only be founded within kingdom+ tier realms (they are always duchies)
-		# Count and duke sellers hand the republic to their nearest kingdom+ tier liege
+		# Vassal republics are duchies, so they need a liege of kingdom rank or higher
+		# Count and duke sellers hand the republic to that liege
 		trigger_if = {
 			limit = {
 				exists = scope:target
@@ -10928,5 +10943,815 @@ share_market_competitiveness_interaction = {
  			HOUSE_2_MEMBER = scope:recipient
  			MULTIPLIER = 0.5
  		}
+	}
+}
+
+merchant_request_land_purchase_permission_interaction = {
+	category = interaction_category_diplomacy
+	filter_tags = { market_owner }
+	interface_priority = 30
+	icon = purchase_land_interaction
+	greeting = positive
+	desc = merchant_request_land_purchase_permission_interaction_desc
+	common_interaction = yes
+
+	cooldown_against_recipient = { years = 10 }
+
+	notification_text = MERCHANT_REQUEST_LAND_PURCHASE_PERMISSION_PROPOSAL
+
+	popup_on_receive = yes
+	pause_on_receive = yes
+
+	ai_min_reply_days = 4
+	ai_max_reply_days = 9
+
+	send_options_exclusive = no
+
+	is_available = {
+		government_has_flag = government_is_merchant
+	}
+
+	is_shown = {
+		scope:actor ?= { tnh_non_wilderness_character_trigger = yes }
+		scope:recipient ?= { tnh_non_wilderness_character_trigger = yes }
+		scope:actor = {
+			this != scope:recipient
+		}
+		scope:recipient = {
+			is_landed = yes
+			top_liege = this
+			gdp_merchant_land_purchase_requires_permission_trigger = yes
+		}
+		NOT = {
+			gdp_merchant_has_land_purchase_permission_trigger = {
+				MERCHANT = scope:actor
+				RULER = scope:recipient
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		scope:actor ?= { tnh_non_wilderness_character_trigger = yes }
+		scope:recipient ?= { tnh_non_wilderness_character_trigger = yes }
+		scope:actor = {
+			top_liege = this
+			custom_tooltip = {
+				text = merchant_request_land_purchase_permission_company_size_tt
+				company_size_value >= 3 # company_size_large
+			}
+			custom_tooltip = {
+				text = merchant_request_land_purchase_permission_market_tt
+				domicile.domicile_location.barony.trade_market ?= {
+					save_temporary_scope_as = company_market_temp
+				}
+				scope:recipient = {
+					any_sub_realm_county = {
+						is_landless_type_title = no
+						any_county_province = {
+							barony.trade_market ?= scope:company_market_temp
+						}
+					}
+				}
+			}
+		}
+		trigger_if = {
+			limit = {
+				scope:actor = { is_at_war_with = scope:recipient }
+			}
+			custom_description = {
+				text = procure_estate_at_war_tt
+				always = no
+			}
+		}
+		scope:recipient = {
+			NOT = { has_strong_hook = scope:actor }
+		}
+	}
+
+	auto_accept = {
+		custom_description = {
+			text = merchant_procure_estate_hook_auto_accept_tt
+			object = scope:recipient
+			scope:hook = yes
+		}
+	}
+
+	should_use_extra_icon = {
+		scope:actor = { has_usable_hook = scope:recipient }
+	}
+	extra_icon = "gfx/interface/icons/character_interactions/hook_icon.dds"
+
+	send_option = {
+		flag = hook
+		is_valid = {
+			scope:actor = { has_usable_hook = scope:recipient }
+		}
+		localization = GENERIC_SPEND_A_HOOK
+	}
+
+	send_option = {
+		flag = offer_gold
+		localization = merchant_request_land_purchase_permission_interaction_offer_gold
+		current_description = merchant_request_land_purchase_permission_interaction_offer_gold_desc
+	}
+
+	cost = {
+		gold = {
+			add = {
+				value = scope:actor.merchant_join_realm_cost_value
+				desc = BASE
+			}
+			if = {
+				limit = { scope:offer_gold = yes }
+				multiply = 2
+			}
+		}
+	}
+
+	on_accept = {
+		if = {
+			limit = { scope:hook = yes }
+			scope:actor = { use_hook = scope:recipient }
+		}
+		scope:recipient = {
+			add_gold = {
+				value = scope:actor.merchant_join_realm_cost_value
+				if = {
+					limit = { scope:offer_gold = yes }
+					multiply = 2
+				}
+			}
+		}
+		scope:actor = {
+			send_interface_toast = {
+				type = event_toast_effect_good
+				title = merchant_request_land_purchase_permission_accepted_toast
+				right_icon = scope:recipient
+				add_to_variable_list = {
+					name = gdp_merchant_land_purchase_permission
+					target = scope:recipient
+				}
+				custom_tooltip = merchant_request_land_purchase_permission_granted_tt
+				custom_tooltip = merchant_request_land_purchase_permission_no_land_tt
+			}
+		}
+	}
+
+	on_decline = {
+		scope:actor = {
+			send_interface_toast = {
+				type = event_toast_effect_bad
+				title = merchant_request_land_purchase_permission_declined_toast
+				right_icon = scope:recipient
+				add_gold = {
+					value = merchant_join_realm_cost_value
+					if = {
+						limit = { scope:offer_gold = yes }
+						multiply = 2
+					}
+				}
+			}
+		}
+	}
+
+	ai_accept = {
+		base = -50
+		opinion_modifier = { # Opinion Factor
+			who = scope:recipient
+			opinion_target = scope:actor
+			multiplier = 1
+			desc = AI_OPINION_REASON
+		}
+		modifier = { # An outsider with no roots in the realm
+			add = -30
+			desc = MERCHANT_PROCURE_ESTATE_OUTSIDER_REASON
+			NOR = {
+				scope:actor.house ?= {
+					any_house_member = {
+						is_close_or_extended_family_of = scope:recipient
+					}
+				}
+				scope:actor = {
+					any_close_or_extended_family_member = {
+						is_close_or_extended_family_of = scope:recipient
+					}
+				}
+				scope:actor.dynasty ?= scope:recipient.dynasty
+			}
+		}
+		modifier = {
+			add = -20
+			desc = MERCHANT_PROCURE_ESTATE_STATE_FAITH_REASON
+			exists = scope:recipient.top_liege.primary_title.state_faith
+			scope:actor.faith = {
+				this != scope:recipient.top_liege.primary_title.state_faith
+			}
+		}
+		modifier = {
+			add = 10
+			desc = MERCHANT_PROCURE_ESTATE_LOCAL_CULTURE_REASON
+			scope:recipient.capital_county.culture = { this = scope:actor.culture }
+		}
+		modifier = {
+			add = {
+				value = scope:actor.dynasty.dynasty_prestige_level
+				multiply = 5
+			}
+			exists = scope:actor.dynasty
+			desc = MERCHANT_PROCURE_ESTATE_DYNASTY_REASON
+		}
+		modifier = { # A wealthy company is a welcome landholder
+			add = 20
+			scope:actor.company_size_value >= 4 # company_size_huge
+			desc = MERCHANT_PROCURE_ESTATE_COMPANY_REASON
+		}
+		modifier = {
+			add = 60
+			scope:actor = {
+				has_any_moderate_good_relationship_with_character_trigger = { CHARACTER = scope:recipient }
+			}
+			desc = MERCHANT_PROCURE_ESTATE_RELATIONSHIP_REASON
+		}
+		modifier = {
+			add = 40
+			scope:offer_gold = yes
+			desc = PURCHASE_LAND_DOUBLE_GOLD_REASON
+		}
+		modifier = {
+			add = 160
+			scope:hook = yes
+			desc = YOU_HAVE_HOOK_REASON
+		}
+
+		## Dealbreaker
+		modifier = {
+			add = -100
+			desc = AI_OPINION_DEALBREAKER_ACTOR
+			scope:actor = {
+				is_known_dealbreaker_trigger = { KNOWER = scope:recipient }
+			}
+		}
+	}
+}
+
+sell_loan_interaction = {
+	category = interaction_category_diplomacy
+	interface_priority = 105
+	icon = sell_loan_interaction
+	desc = sell_loan_interaction_desc
+	prompt = SELL_LOAN_SELECT_DEBTOR
+	notification_text = SELL_LOAN_INTERACTION_NOTIFICATION
+
+	popup_on_receive = yes
+	pause_on_receive = yes
+
+	ai_min_reply_days = 0
+	ai_max_reply_days = 0
+
+	cooldown_against_recipient = { years = 1 }
+
+	ai_frequency_by_tier = {
+		barony = 0
+		county = 120 # Merchant tier
+		duchy = 0
+		kingdom = 0
+		empire = 0
+		hegemony = 0
+	}
+
+	populate_actor_list = {
+		scope:actor = {
+			every_in_list = {
+				variable = owes_me_money
+				limit = {
+					has_existing_loan_from_trigger = { LENDER = scope:actor }
+				}
+				add_to_list = characters
+			}
+		}
+	}
+
+	can_be_picked = {
+		this != scope:recipient
+		has_existing_loan_from_trigger = { LENDER = scope:actor }
+		custom_tooltip = {
+			text = sell_loan_interaction_afford_tt
+			scope:recipient.gold >= gdp_sell_loan_owed_value
+		}
+	}
+
+	is_available = {
+		gdp_is_landless_merchant_or_patrician_trigger = yes
+		any_in_list = { variable = owes_me_money }
+	}
+
+	is_shown = {
+		scope:actor ?= { tnh_non_wilderness_character_trigger = yes }
+		scope:recipient ?= { tnh_non_wilderness_character_trigger = yes }
+		scope:recipient = {
+			this != scope:actor
+			gdp_is_landless_merchant_or_patrician_trigger = yes
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		scope:actor ?= { tnh_non_wilderness_character_trigger = yes }
+		scope:recipient ?= { tnh_non_wilderness_character_trigger = yes }
+		gdp_merchant_diplo_range_trigger = {
+			TARGET = scope:recipient
+			MERCHANT = scope:actor
+		}
+		scope:recipient = {
+			is_available_quick = {
+				adult = yes
+				imprisoned = no
+				incapable = no
+			}
+			NOR = {
+				is_at_war_with = scope:actor
+				has_relation_rival = scope:actor
+				house_has_feud_relation_with_trigger = { TARGET = scope:actor }
+			}
+		}
+		trigger_if = {
+			limit = { exists = scope:secondary_actor }
+			scope:secondary_actor = {
+				is_alive = yes
+				this != scope:recipient
+				has_existing_loan_from_trigger = { LENDER = scope:actor }
+			}
+			scope:recipient = {
+				custom_tooltip = {
+					text = sell_loan_interaction_afford_tt
+					gold >= scope:secondary_actor.gdp_sell_loan_owed_value
+				}
+			}
+		}
+		trigger_else_if = {
+			limit = {
+				scope:actor = {
+					any_in_list = {
+						variable = owes_me_money
+						count < 2
+						has_existing_loan_from_trigger = { LENDER = scope:actor }
+					}
+				}
+			}
+			custom_tooltip = {
+				text = sell_loan_interaction_afford_single_tt
+				scope:actor = {
+					any_in_list = {
+						variable = owes_me_money
+						has_existing_loan_from_trigger = { LENDER = scope:actor }
+						scope:recipient.gold >= gdp_sell_loan_owed_value
+					}
+				}
+			}
+		}
+		trigger_else = {
+			custom_tooltip = {
+				text = sell_loan_interaction_afford_any_tt
+				scope:actor = {
+					any_in_list = {
+						variable = owes_me_money
+						has_existing_loan_from_trigger = { LENDER = scope:actor }
+						scope:recipient.gold >= gdp_sell_loan_owed_value
+					}
+				}
+			}
+		}
+	}
+
+	on_accept = {
+		scope:secondary_actor = {
+			save_scope_as = debtor
+			save_scope_value_as = {
+				name = loan_owed
+				value = gdp_sell_loan_owed_value
+			}
+		}
+		if = {
+			limit = {
+				scope:recipient = {
+					any_secret = {
+						type = secret_disguised_usury
+						secret_target = scope:debtor
+					}
+				}
+			}
+			save_scope_value_as = {
+				name = buyer_had_usury_secret
+				value = yes
+			}
+		}
+		# The buyer may uncover disguised interest while going over the books
+		if = {
+			limit = {
+				scope:actor = {
+					any_secret = {
+						type = secret_disguised_usury
+						secret_target = scope:debtor
+						NOT = { is_known_by = scope:recipient }
+					}
+				}
+			}
+			hidden_effect = {
+				random = {
+					chance = gdp_sell_loan_discovery_chance_value
+					save_scope_value_as = {
+						name = usury_discovered
+						value = yes
+					}
+					scope:actor = {
+						add_character_flag = {
+							flag = gdp_sell_loan_usury_exposure
+							days = 1
+						}
+						random_secret = {
+							type = secret_disguised_usury
+							limit = { secret_target = scope:debtor }
+							expose_secret = scope:recipient
+						}
+						remove_character_flag = gdp_sell_loan_usury_exposure
+					}
+				}
+			}
+		}
+		scope:actor = {
+			send_interface_toast = {
+				type = event_toast_effect_good
+				title = sell_loan_interaction_toast
+				left_icon = scope:recipient
+				right_icon = scope:debtor
+				scope:recipient = {
+					pay_short_term_gold = {
+						target = scope:actor
+						gold = scope:loan_owed
+					}
+				}
+				custom_description = {
+					text = sell_loan_transferred_tt
+					subject = scope:debtor
+					object = scope:recipient
+					value = scope:loan_owed
+				}
+				if = {
+					limit = {
+						is_ai = no
+						any_secret = {
+							type = secret_disguised_usury
+							secret_target = scope:debtor
+						}
+					}
+					custom_tooltip = sell_loan_usury_secret_lost_tt
+				}
+			}
+		}
+		scope:recipient = {
+			hidden_effect = {
+				send_interface_toast = {
+					type = event_toast_effect_neutral
+					title = sell_loan_interaction_toast
+					left_icon = scope:debtor
+					right_icon = scope:actor
+					show_as_tooltip = {
+						pay_short_term_gold = {
+							target = scope:actor
+							gold = scope:loan_owed
+						}
+					}
+					custom_description = {
+						text = sell_loan_transferred_tt
+						subject = scope:debtor
+						object = scope:recipient
+						value = scope:loan_owed
+					}
+				}
+			}
+		}
+		scope:debtor = {
+			hidden_effect = {
+				send_interface_toast = {
+					type = event_toast_effect_neutral
+					title = sell_loan_interaction_toast
+					left_icon = scope:actor
+					right_icon = scope:recipient
+					custom_description = {
+						text = sell_loan_transferred_tt
+						subject = scope:debtor
+						object = scope:recipient
+						value = scope:loan_owed
+					}
+				}
+				every_owned_story = {
+					limit = {
+						story_type = story_cycle_loan
+						var:lender ?= scope:actor
+					}
+					save_scope_as = sold_loan
+					transfer_loan_effect = {
+						OLD_LOAN = scope:sold_loan
+						NEW_LENDER = scope:recipient
+						NEW_DEBTOR = scope:debtor
+					}
+				}
+			}
+		}
+		# Exposed interest is no longer a secret for the buyer to keep
+		if = {
+			limit = {
+				exists = scope:usury_discovered
+				NOT = { exists = scope:buyer_had_usury_secret }
+			}
+			scope:recipient = {
+				hidden_effect = {
+					random_secret = {
+						type = secret_disguised_usury
+						limit = { secret_target = scope:debtor }
+						remove_secret = yes
+					}
+				}
+			}
+		}
+		# Discovery is rolled before the transfer moves the secret to the buyer, but is listed last
+		if = {
+			limit = {
+				scope:actor = {
+					is_ai = no
+					any_secret = {
+						type = secret_disguised_usury
+						secret_target = scope:debtor
+						NOT = { is_known_by = scope:recipient }
+					}
+				}
+			}
+			show_as_tooltip = {
+				random = {
+					chance = gdp_sell_loan_discovery_chance_value
+					custom_tooltip = sell_loan_usury_exposure_risk_tt
+					gdp_sell_loan_usury_exposed_effect = {
+						SELLER = scope:actor
+						BUYER = scope:recipient
+					}
+				}
+			}
+		}
+	}
+
+	can_send_despite_rejection = no
+
+	ai_targets = {
+		ai_recipients = nearby_domicile_owners
+		max = 10
+	}
+
+	ai_accept = {
+		base = -15
+
+		# Relationships
+		opinion_modifier = {
+			who = scope:recipient
+			opinion_target = scope:actor
+			multiplier = 0.5
+			desc = AI_OPINION_REASON
+		}
+		house_relation_ai_accept_modifiers = {
+			HOUSE_1_MEMBER = scope:actor
+			HOUSE_2_MEMBER = scope:recipient
+			MULTIPLIER = 0.5
+		}
+		modifier = {
+			add = 25
+			scope:recipient = { has_relation_friend = scope:actor }
+			desc = SELL_LOAN_ACTOR_FRIEND_REASON
+		}
+		modifier = {
+			add = 10
+			scope:recipient = { is_close_family_of = scope:actor }
+			desc = AI_ACTOR_RECIPIENT_CLOSE_FAMILY_REASON
+		}
+		modifier = {
+			add = 15
+			scope:recipient = { has_relation_rival = scope:secondary_actor }
+			desc = SELL_LOAN_DEBTOR_RIVAL_REASON
+		}
+		modifier = {
+			add = -15
+			scope:recipient = {
+				OR = {
+					has_relation_friend = scope:secondary_actor
+					has_relation_lover = scope:secondary_actor
+				}
+			}
+			desc = SELL_LOAN_DEBTOR_FRIEND_REASON
+		}
+		modifier = {
+			exists = scope:recipient.house
+			exists = scope:secondary_actor.house
+			scope:recipient.house != scope:secondary_actor.house
+			scope:recipient.house = {
+				any_house_relation = {
+					any_relation_house = { this = scope:secondary_actor.house }
+					NOT = { has_house_relation_level = neutral }
+				}
+			}
+			add = {
+				value = 0
+				scope:recipient.house = {
+					every_house_relation = {
+						limit = {
+							any_relation_house = { this = scope:secondary_actor.house }
+						}
+						if = {
+							limit = { has_house_relation_level = feud }
+							add = 20
+						}
+						else_if = {
+							limit = { has_house_relation_level = rivalry }
+							add = 10
+						}
+						else_if = {
+							limit = { has_house_relation_level = quarrel }
+							add = 5
+						}
+						else_if = {
+							limit = { has_house_relation_level = cordial }
+							add = -5
+						}
+						else_if = {
+							limit = { has_house_relation_level = friendly }
+							add = -10
+						}
+						else_if = {
+							limit = { has_house_relation_level = amity }
+							add = -20
+						}
+					}
+				}
+			}
+			desc = SELL_LOAN_DEBTOR_HOUSE_RELATION_REASON
+		}
+		modifier = {
+			add = -50
+			scope:recipient = { is_at_war_with = scope:secondary_actor }
+			desc = SELL_LOAN_DEBTOR_AT_WAR_REASON
+		}
+
+		# Interest
+		modifier = {
+			add = -40
+			scope:secondary_actor = {
+				has_existing_loan_from_with_instrument_trigger = {
+					LENDER = scope:actor
+					INSTRUMENT = flag:open
+				}
+			}
+			scope:recipient = {
+				gdp_usury_condemns_loan_trigger = { BORROWER = scope:secondary_actor }
+				gdp_usury_untroubled_by_sin_trigger = no
+			}
+			desc = SELL_LOAN_USURY_SIN_REASON
+		}
+		modifier = {
+			add = -20
+			scope:secondary_actor = {
+				has_existing_loan_from_with_instrument_trigger = {
+					LENDER = scope:actor
+					INSTRUMENT = flag:open
+				}
+			}
+			scope:recipient = {
+				gdp_usury_forbids_loan_trigger = { BORROWER = scope:secondary_actor }
+				gdp_usury_untroubled_by_sin_trigger = no
+			}
+			desc = SELL_LOAN_USURY_FORBIDDEN_REASON
+		}
+
+		# Debtor
+		modifier = {
+			add = 10
+			scope:secondary_actor.gold >= scope:secondary_actor.gdp_sell_loan_owed_value
+			desc = SELL_LOAN_DEBTOR_CAN_REPAY_REASON
+		}
+		modifier = {
+			add = -20
+			scope:secondary_actor.gold < 0
+			desc = SELL_LOAN_DEBTOR_IN_DEBT_REASON
+		}
+		modifier = {
+			add = -50
+			scope:secondary_actor = { has_character_flag = gdp_debt_repudiator }
+			desc = SELL_LOAN_DEBTOR_REPUDIATOR_REASON
+		}
+		modifier = {
+			add = -25
+			scope:secondary_actor = {
+				gdp_usury_rite_voids_debts_trigger = yes
+				has_existing_loan_from_with_instrument_trigger = {
+					LENDER = scope:actor
+					INSTRUMENT = flag:open
+				}
+			}
+			desc = SELL_LOAN_DEBTOR_CAN_REPUDIATE_REASON
+		}
+
+		# Personality
+		modifier = {
+			add = 15
+			has_trait = trusting
+			desc = INTERACTION_TRUSTING
+		}
+		modifier = {
+			add = -20
+			has_trait = paranoid
+			desc = INTERACTION_PARANOID
+		}
+		modifier = {
+			add = -15
+			has_trait = impatient
+			desc = INTERACTION_IMPATIENT
+		}
+		modifier = {
+			add = 15
+			has_trait = patient
+			desc = INTERACTION_PATIENT
+		}
+		modifier = {
+			add = -10
+			has_trait = content
+			desc = INTERACTION_CONTENT
+		}
+		modifier = {
+			add = -10
+			has_trait = lazy
+			desc = INTERACTION_LAZY
+		}
+
+		## Dealbreaker
+		modifier = {
+			add = -100
+			desc = AI_OPINION_DEALBREAKER_ACTOR
+			scope:actor = {
+				is_known_dealbreaker_trigger = { KNOWER = scope:recipient }
+			}
+		}
+	}
+
+	ai_will_do = {
+		base = -25
+
+		# Mainly sell when short on gold
+		modifier = {
+			add = 35
+			scope:actor.gold < scope:actor.minor_gold_value
+		}
+		modifier = {
+			add = 50
+			scope:actor.gold < 0
+		}
+
+		# Personality
+		modifier = {
+			add = 15
+			scope:actor = { has_trait = impatient }
+		}
+		modifier = {
+			add = -15
+			scope:actor = { has_trait = patient }
+		}
+		modifier = {
+			add = 10
+			scope:actor = { has_trait = paranoid }
+		}
+		modifier = {
+			add = -10
+			scope:actor = { has_trait = trusting }
+		}
+		modifier = {
+			add = 10
+			scope:actor = { has_trait = ambitious }
+		}
+		modifier = {
+			add = -10
+			scope:actor = { has_trait = content }
+		}
+
+		modifier = {
+			add = -50
+			scope:actor = {
+				any_secret = {
+					type = secret_disguised_usury
+					secret_target = scope:secondary_actor
+				}
+			}
+		}
+
+		# Slight preference to do this towards players
+		modifier = {
+			add = 30
+			scope:recipient = {
+				is_ai = no
+			}
+		}
 	}
 }

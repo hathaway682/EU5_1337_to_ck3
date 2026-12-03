@@ -9455,3 +9455,460 @@ gdp_republic_request_patrician_support_interaction = {
 		}
 	}
 }
+
+gdp_invite_to_republic_interaction = {
+	icon = join_republic
+	category = interaction_category_diplomacy
+	desc = gdp_invite_to_republic_interaction_desc
+	common_interaction = yes
+
+	popup_on_receive = yes
+	pause_on_receive = yes
+	greeting = positive
+	notification_text = gdp_invite_to_republic_interaction_notification
+
+	interface_priority = 50
+	cooldown = { years = 5 }
+	cooldown_against_recipient = { years = 15 }
+
+	is_available = {
+		government_has_flag = government_is_republic
+		highest_liege_matching_rule:uses_assembly = this
+		has_gdp_dlc_trigger = yes
+		# Additional AI triggers
+		trigger_if = {
+			limit = { is_ai = yes }
+			# Is the ruler someone who would want to invite merchants?
+			OR = {
+				ai_has_economical_boom_personality = yes
+				AND = {
+					has_trait = gregarious
+					OR = {
+						has_trait = generous
+						has_trait = compassionate
+					}
+				}
+				any_relation = {
+					type = friend
+					government_has_flag = government_is_merchant
+				}
+			}
+			# Don't invite if we have enough patricians for our tier
+			trigger_if = {
+				limit = { highest_held_title_tier >= tier_empire }
+				NOT = {
+					any_vassal_or_below = {
+						count > 12
+						gdp_is_patrician_trigger = yes
+					}
+				}
+			}
+			trigger_else_if = {
+				limit = { highest_held_title_tier >= tier_kingdom }
+				NOT = {
+					any_vassal_or_below = {
+						count > 8
+						gdp_is_patrician_trigger = yes
+					}
+				}
+			}
+			trigger_else = {
+				NOT = {
+					any_vassal_or_below = {
+						count > 6
+						gdp_is_patrician_trigger = yes
+					}
+				}
+			}
+		}
+	}
+
+	is_shown = {
+		scope:actor ?= { tnh_non_wilderness_character_trigger = yes }
+		scope:recipient ?= { tnh_non_wilderness_character_trigger = yes }
+		scope:recipient = {
+			government_has_flag = government_is_merchant
+		}
+	}
+
+	is_valid = {
+		scope:actor ?= { tnh_non_wilderness_character_trigger = yes }
+		scope:recipient ?= { tnh_non_wilderness_character_trigger = yes }
+	}
+
+	is_valid_showing_failures_only = {
+		scope:actor = {
+			is_available_quick = {
+				at_war = no
+				adult = yes
+				imprisoned = no
+			}
+		}
+		scope:recipient = {
+			is_available_quick = {
+				at_war = no
+				adult = yes
+				imprisoned = no
+			}
+			custom_tooltip = {
+				text = recipient_house_has_noble_family_in_realm_tt
+				house ?= {
+					NOT = {
+						any_house_member = {
+							this != scope:recipient
+							top_liege = scope:actor.top_liege
+							any_held_title = { is_noble_family_title = yes }
+						}
+					}
+				}
+			}
+		}
+	}
+
+	send_option = {
+		is_valid = {
+			scope:actor = {
+				short_term_gold >= major_gold_value
+			}
+		}
+		flag = offer_gold
+		localization = GENERIC_OFFER_GOLD
+	}
+
+	send_option = {
+		is_valid = {
+			scope:recipient = {
+				can_add_hook = {
+					target = scope:actor
+					type = favor_hook
+				}
+			}
+		}
+		flag = offer_hook
+		localization = GENERIC_OFFER_A_HOOK
+	}
+
+	send_option = {
+		is_valid = {
+			scope:actor = {
+				prestige >= major_prestige_value
+			}
+		}
+		flag = patrician_privileges
+		localization = GENERIC_OFFER_PATRICIAN_PRIVILEGES
+	}
+
+	send_options_exclusive = no
+
+	on_accept = {
+		scope:actor = {
+			# Pay gold if promised
+			if = {
+				limit = { scope:offer_gold = yes }
+				pay_short_term_gold = {
+					target = scope:recipient
+					gold = major_gold_value
+				}
+			}
+			# Pay for the privileges if promised
+			if = {
+				limit = { scope:patrician_privileges = yes }
+				add_prestige = major_prestige_loss
+			}
+			primary_title = { save_scope_as = republic_title }
+		}
+		scope:recipient = {
+			# Have them join the republic
+			custom_tooltip = recipient_merchant_join_republic_patrician_tt
+			custom_tooltip = recipient_merchant_patron_arrangement_ends_tt
+			if = {
+				limit = {
+					any_in_list = { variable = owes_me_money }
+				}
+				custom_tooltip = recipient_merchant_debtors_forgiven_tt
+			}
+			if = {
+				limit = {
+					any_character_artifact = { has_variable = charter_patron }
+				}
+				custom_tooltip = recipient_merchant_join_republic_charter_lost_tt
+			}
+			scope:actor = { gdp_save_patrician_liege_effect = yes }
+			hidden_effect = {
+				gdp_merchant_becomes_patrician_effect = { LIEGE = scope:patrician_liege }
+				save_scope_as = joining_patrician
+				scope:patrician_liege ?= {
+					send_interface_message = {
+						type = msg_patrician_joined
+						title = msg_patrician_joined_republic_title
+						desc = msg_patrician_joined_republic_desc
+						left_icon = scope:joining_patrician
+					}
+				}
+			}
+			# Give hook if offered
+			if = {
+				limit = { scope:offer_hook = yes }
+				add_hook = {
+					target = scope:actor
+					type = favor_hook
+				}
+			}
+			# Gain privileges if promised
+			if = {
+				limit = { scope:patrician_privileges = yes }
+				add_character_modifier = {
+					modifier = gdp_patrician_privileges_modifier
+					years = 10
+				}
+			}
+			# Add some opinion
+			if = {
+				limit = { is_ai = yes }
+				add_opinion = {
+					modifier = pleased_opinion
+					opinion = 10
+					target = scope:actor
+				}
+			}
+		}
+	}
+
+	on_decline = {
+		scope:actor = {
+			if = {
+				limit = { # Add opinion penalty if actor is AI
+					is_ai = yes
+				}
+				add_opinion = {
+					target = scope:recipient
+					modifier = disappointed_opinion
+					opinion = -10
+				}
+			}
+		}
+	}
+
+	ai_frequency_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 72
+		kingdom = 60
+		empire = 48
+		hegemony = 36
+	}
+
+	ai_target_quick_trigger = {
+		adult = yes
+	}
+
+	ai_targets = {
+		ai_recipients = nearby_domicile_owners
+		ai_recipients = sub_realm_domicile_owners
+		max = 10
+	}
+
+	ai_will_do = {
+		base = 0
+
+		modifier = {
+			has_same_culture_as = scope:recipient
+			add = 20
+		}
+		modifier = {
+			culture ?= {
+				has_same_culture_heritage = scope:recipient.culture
+			}
+			add = 5
+		}
+		modifier = {
+			culture ?= {
+				this != scope:recipient.culture
+				cultural_acceptance = { target = scope:recipient.culture value > 10 }
+			}
+			add = {
+				value = "culture.cultural_acceptance(scope:recipient.culture)"
+				multiply = 0.25
+			}
+		}
+		modifier = {
+			rite ?= scope:recipient.rite
+			add = 20
+		}
+		modifier = {
+			faith ?= scope:recipient.faith
+			add = 10
+		}
+		modifier = {
+			faith.religion ?= scope:recipient.faith.religion
+			add = 5
+		}
+		modifier = {
+			has_relation_friend = scope:recipient
+			add = 25
+		}
+	}
+
+	ai_accept = {
+		base = 0
+
+		# Opinion
+		opinion_modifier = {
+			opinion_target = scope:actor
+			multiplier = 0.5
+		}
+
+		# Religious reasons
+		recipient_faith_consideration_modifiers = { BASE_VALUE = -10 }
+
+		# Cultural reasons
+		modifier = {
+			has_same_culture_as = scope:actor
+			add = 10
+			desc = SAME_CULTURE
+		}
+		modifier = {
+			NOT = { has_same_culture_as = scope:actor }
+			culture ?= {
+				cultural_acceptance = { target = scope:actor.culture value <= 90 }
+			}
+			add = offer_vassalage_acceptance_value
+			desc = cultural_acceptance_interaction_reason
+		}
+
+		# Personality
+		modifier = {
+			add = 10
+			has_trait = trusting
+			desc = INTERACTION_TRUSTING
+		}
+		modifier = {
+			add = 5
+			has_trait = arrogant
+			desc = INTERACTION_ARROGANT
+		}
+		modifier = {
+			add = -5
+			has_trait = content
+			desc = INTERACTION_CONTENT
+		}
+		modifier = {
+			add = -10
+			has_trait = paranoid
+			desc = INTERACTION_PARANOID
+		}
+
+		# The republic's tier
+		modifier = {
+			add = 10
+			scope:actor.primary_title.tier = tier_kingdom
+			desc = YOUR_TIER_IS_KINGDOM
+		}
+		modifier = {
+			add = 20
+			scope:actor.primary_title.tier = tier_empire
+			desc = YOUR_TIER_IS_EMPIRE
+		}
+		modifier = {
+			add = 30
+			scope:actor.primary_title.tier = tier_hegemony
+			desc = YOUR_TIER_IS_HEGEMONY
+		}
+
+		# Company size
+		modifier = {
+			add = {
+				value = -10
+				multiply = {
+					value = company_size_value
+					subtract = 1
+				}
+			}
+			company_size_value >= 2
+			desc = recipient_company_size_value_desc
+		}
+		modifier = {
+			add = 10
+			company_size_value = 1
+			desc = recipient_company_size_value_desc
+		}
+
+		# Recipient is within the republic
+		modifier = {
+			add = {
+				value = 10
+				if = { # Extra score if it's in the capital
+					limit = { domicile.domicile_location = scope:actor.capital_province }
+					add = 10
+				}
+			}
+			domicile.domicile_location.county.holder ?= {
+				OR = {
+					this = scope:actor
+					any_liege_or_above = { this = scope:actor }
+				}
+			}
+			desc = RECIPIENT_COMPANY_IS_IN_REALM
+		}
+
+		# Hooks are useful
+		modifier = {
+			add = {
+				value = 10
+				if = {
+					limit = {
+						has_trait = deceitful
+					}
+					add = 5
+				}
+			}
+			scope:offer_hook = yes
+			desc = FAVOR_POSITIVE_REASON
+		}
+
+		# Gold is great
+		modifier = {
+			add = {
+				value = 30
+				multiply = {
+					value = ai_greed
+					divide = 100
+					min = 0.2
+				}
+				if = {
+					limit = {
+						debt_level > 0
+					}
+					add = {
+						value = 5
+						multiply = debt_level
+					}
+				}
+				round = yes
+			}
+			scope:offer_gold = yes
+			desc = GOLD_POSITIVE_REASON
+		}
+
+		# Privileges are tempting
+		modifier = {
+			add = {
+				value = 10
+				if = {
+					limit = {
+						has_trait = ambitious
+					}
+					add = 10
+				}
+				if = {
+					limit = {
+						has_trait = arrogant
+					}
+					add = 10
+				}
+			}
+			scope:patrician_privileges = yes
+			desc = PATRICIAN_PRIVILEGES_POSITIVE_REASON
+		}
+	}
+}
