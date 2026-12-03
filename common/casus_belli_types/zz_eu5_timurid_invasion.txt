@@ -13,9 +13,21 @@ eu5_timurid_invasion_cb = {
 		}
 	}
 	allowed_against_character = { scope:attacker.top_liege != scope:defender.top_liege }
-	target_titles = neighbor_land_or_water
+	# Scripted batches can reach any defender in the selected region.
+	target_titles = all
 	target_title_tier = kingdom
-	valid_to_start = { scope:target != title:k_caspian_steppe }
+	combine_into_one = yes
+	valid_to_start = {
+		scope:target != title:k_caspian_steppe
+		scope:attacker = {
+			trigger_if = {
+				limit = { is_ai = no }
+				any_character_to_title_neighboring_and_across_water_kingdom = {
+					this = scope:target
+				}
+			}
+		}
+	}
 	target_de_jure_regions_above = yes
 	use_de_jure_wargoal_only = yes
 	ignore_effect = change_title_holder
@@ -29,36 +41,11 @@ eu5_timurid_invasion_cb = {
 	on_invalidated_desc = msg_mongol_invasion_war_invalidated_message
 	on_declaration = { on_declared_war = yes }
 
-	on_victory_desc = {
-		first_valid = {
-			triggered_desc = {
-				trigger = { scope:attacker = { is_local_player = yes } }
-				desc = mongol_invasion_war_victory_desc_attacker
-			}
-			desc = mongol_invasion_war_victory_desc
-		}
-	}
+	on_victory_desc = { desc = eu5_timurid_full_conquest_victory }
 	on_victory = {
 		on_victory_aggressive_war_effect = yes
-		create_title_and_vassal_change = {
-			type = conquest
-			save_scope_as = change
-			add_claim_on_loss = yes
-		}
-		every_in_list = {
-			list = target_titles
-			custom_tooltip = CONQUEST_CB_TITLE
-			conquest_cb_title_transfer = { RELIGIOUS_WAR = no }
-		}
-		every_in_list = {
-			list = titles_taken
-			change_title_holder = { holder = scope:attacker change = scope:change take_baronies = yes }
-		}
-		every_in_list = {
-			list = vassals_taken
-			change_liege = { liege = scope:attacker change = scope:change }
-		}
-		hidden_effect = { resolve_title_and_vassal_change = scope:change }
+		eu5_timurid_devastate_defender_effect = yes
+		eu5_timurid_annex_defender_effect = yes
 		scope:attacker = { add_prestige = 300 }
 	}
 
@@ -94,14 +81,15 @@ eu5_timurid_empire_breakup_cb = {
 		}
 	}
 	allowed_against_character = {
-		scope:defender.top_liege = scope:defender
+		scope:defender = { eu5_timurid_empire_war_defender_trigger = yes }
 		scope:attacker.top_liege != scope:defender
 	}
-	target_titles = neighbor_land_or_water
+	target_titles = all
 	target_title_tier = duchy
 	valid_to_start = {
-		eu5_timurid_empire_war_pair_trigger = { GOAL = scope:target }
-		scope:attacker = { eu5_timurid_empire_war_approach_trigger = { GOAL = scope:target } }
+		scope:target = {
+			eu5_timurid_empire_war_goal_trigger = { ATTACKER = scope:attacker DEFENDER = scope:defender }
+		}
 	}
 	target_de_jure_regions_above = yes
 	use_de_jure_wargoal_only = yes
@@ -115,47 +103,57 @@ eu5_timurid_empire_breakup_cb = {
 	should_invalidate = {
 		OR = {
 			war_should_invalidate_defender_lost_target_lands_trigger = yes
-			NOT = {
-				any_in_list = {
-					list = target_titles
-					eu5_timurid_empire_war_pair_trigger = { GOAL = this }
-				}
+			AND = {
+				exists = scope:war.var:timurid_defeated_empire
+				NOT = { scope:war.var:timurid_defeated_empire.holder ?= { this = scope:defender } }
+			}
+			AND = {
+				NOT = { exists = scope:war.var:timurid_defeated_empire }
+				NOT = { scope:defender = { eu5_timurid_empire_war_defender_trigger = yes } }
 			}
 		}
 	}
 	on_invalidated_desc = eu5_timurid_empire_breakup_invalidated
-	on_declaration = { on_declared_war = yes }
+	on_declaration = {
+		on_declared_war = yes
+		eu5_timurid_select_defeated_empire_effect = yes
+		if = {
+			limit = { exists = scope:timurid_defeated_empire }
+			scope:war ?= {
+				set_variable = { name = timurid_defeated_empire value = scope:timurid_defeated_empire }
+			}
+		}
+	}
 
 	on_victory_desc = { desc = eu5_timurid_empire_breakup_victory }
 	on_victory = {
 		on_victory_aggressive_war_effect = yes
-		every_in_list = {
-			list = target_titles
-			limit = { eu5_timurid_empire_war_pair_trigger = { GOAL = this } }
-			if = {
-				limit = { this = title:d_northern_caucasus }
-				title:e_golden_horde = { save_scope_as = timurid_defeated_empire }
-			}
-			else = { title:e_hindustan = { save_scope_as = timurid_defeated_empire } }
-
-			create_title_and_vassal_change = {
-				type = conquest
-				save_scope_as = timurid_conquest_change
-				add_claim_on_loss = yes
-			}
-			every_de_jure_county = {
-				limit = { holder.top_liege ?= { this = scope:defender } }
-				change_title_holder = {
-					holder = scope:attacker
-					change = scope:timurid_conquest_change
-					take_baronies = yes
-				}
-			}
-			hidden_effect = { resolve_title_and_vassal_change = scope:timurid_conquest_change }
-		}
-
+		eu5_timurid_devastate_defender_effect = yes
 		if = {
-			limit = { exists = scope:timurid_defeated_empire }
+			limit = { exists = scope:war.var:timurid_defeated_empire }
+			scope:war.var:timurid_defeated_empire = { save_scope_as = timurid_defeated_empire }
+		}
+		else = { eu5_timurid_select_defeated_empire_effect = yes }
+		if = {
+			limit = { scope:timurid_defeated_empire.holder ?= { this = scope:defender } }
+			every_in_list = {
+				list = target_titles
+				create_title_and_vassal_change = {
+					type = conquest
+					save_scope_as = timurid_conquest_change
+					add_claim_on_loss = yes
+				}
+				every_de_jure_county = {
+					limit = { holder.top_liege ?= { this = scope:defender } }
+					change_title_holder = {
+						holder = scope:attacker
+						change = scope:timurid_conquest_change
+						take_baronies = yes
+					}
+				}
+				hidden_effect = { resolve_title_and_vassal_change = scope:timurid_conquest_change }
+			}
+
 			scope:defender = {
 				every_vassal = {
 					limit = { highest_held_title_tier >= tier_county }
@@ -174,7 +172,10 @@ eu5_timurid_empire_breakup_cb = {
 					resolve_title_and_vassal_change = scope:timurid_independence_change
 				}
 			}
-			scope:attacker = { destroy_title = scope:timurid_defeated_empire }
+			if = {
+				limit = { scope:timurid_defeated_empire.holder ?= { this = scope:defender } }
+				scope:attacker = { destroy_title = scope:timurid_defeated_empire }
+			}
 		}
 	}
 
