@@ -501,18 +501,11 @@ eu5_timurid_invasion.0012 = {
 	}
 }
 
-# Resolve on the title's post-succession holder, once for the whole realm.
+# Notify players on the founder's death without auto-settling.
 eu5_timurid_invasion.0013 = {
 	scope = none
 	hidden = yes
 	immediate = {
-		title:e_timurids.holder ?= {
-			if = {
-				limit = { is_alive = yes is_landed = yes }
-				eu5_timurid_settle_as_clan_effect = yes
-				save_scope_as = timurid_settled_ruler
-			}
-		}
 		every_player = { trigger_event = eu5_timurid_invasion.1003 }
 	}
 }

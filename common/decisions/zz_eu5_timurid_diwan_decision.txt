@@ -1,0 +1,66 @@
+eu5_reform_timurid_diwan_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_realm.dds"
+	}
+	decision_group_type = major
+	desc = eu5_reform_timurid_diwan_decision_desc
+
+	sort_order = 201
+
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 0
+		kingdom = 0
+		empire = 6
+		hegemony = 6
+	}
+
+	is_shown = {
+		has_title = title:e_timurids
+		NOT = {
+			is_target_in_global_variable_list = {
+				name = unavailable_unique_decisions
+				target = flag:flag_eu5_reform_timurid_diwan
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		is_landed = yes
+		is_capable_adult = yes
+		is_imprisoned = no
+	}
+
+	effect = {
+		add_to_global_variable_list = {
+			name = unavailable_unique_decisions
+			target = flag:flag_eu5_reform_timurid_diwan
+		}
+		eu5_reform_timurid_diwan_effect = yes
+	}
+
+	ai_potential = {
+		always = yes
+	}
+
+	ai_will_do = {
+		base = 0
+		modifier = {
+			add = 100
+			OR = {
+				NOT = { has_character_modifier = eu5_scourge_of_central_asia_modifier }
+				AND = {
+					completely_controls = title:k_transoxiana
+					completely_controls = title:k_khorasan
+					completely_controls = title:k_daylam
+					completely_controls = title:k_persia
+					completely_controls = title:k_makran
+					completely_controls = title:k_mesopotamia
+					completely_controls = title:k_armenia
+					completely_controls = title:k_georgia
+				}
+			}
+		}
+	}
+}
