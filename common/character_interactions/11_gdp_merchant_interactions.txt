@@ -4301,7 +4301,7 @@ request_trade_monopoly_for_character_interaction = {
 		scope:recipient ?= { tnh_non_wilderness_character_trigger = yes }
 		scope:recipient = {
 			any_held_trade_market = {
-				trade_market_owner.holder = scope:recipient
+				trade_market_owner = scope:recipient
 				NOT = { has_complete_trade_monopoly = yes }
 			}
 		}
@@ -4339,7 +4339,7 @@ request_trade_monopoly_for_character_interaction = {
 			limit = { exists = scope:trade_market }
 			custom_tooltip = {
 				text = request_trade_monopoly_for_character_interaction_market_owner_tt
-				scope:trade_market.trade_market_owner.county.holder ?= {
+				scope:trade_market.trade_market_owner ?= {
 					OR = {
 						this = scope:recipient
 						is_vassal_or_below_of = scope:recipient
@@ -10052,7 +10052,7 @@ request_toll_exception_interaction = {
 		scope:recipient ?= { tnh_non_wilderness_character_trigger = yes }
 		scope:recipient = {
 			any_held_trade_market = {
-				trade_market_owner.holder = scope:recipient
+				trade_market_owner = scope:recipient
 				NOT = { is_exempt_from_tolls = scope:actor }
 			}
 		}
@@ -10085,7 +10085,7 @@ request_toll_exception_interaction = {
 			limit = { exists = scope:trade_market }
 			custom_tooltip = {
 				text = toll_exception_market_owner_tt
-				scope:trade_market.trade_market_owner.holder ?= scope:recipient
+				scope:trade_market.trade_market_owner ?= scope:recipient
 			}
 			custom_tooltip = {
 				text = request_toll_exception_already_exempt_tt
@@ -10351,7 +10351,7 @@ revoke_toll_exception_interaction = {
 		scope:recipient ?= { tnh_non_wilderness_character_trigger = yes }
 		scope:actor = {
 			any_held_trade_market = {
-				trade_market_owner.holder = scope:actor
+				trade_market_owner = scope:actor
 				has_toll_exception = scope:recipient
 			}
 		}
@@ -10379,7 +10379,7 @@ revoke_toll_exception_interaction = {
 			limit = { exists = scope:trade_market }
 			custom_tooltip = {
 				text = toll_exception_own_market_tt
-				scope:trade_market.trade_market_owner.holder ?= scope:actor
+				scope:trade_market.trade_market_owner ?= scope:actor
 			}
 		}
 	}
@@ -10454,7 +10454,7 @@ grant_toll_exception_interaction = {
 		}
 		scope:actor = {
 			any_held_trade_market = {
-				trade_market_owner.holder = scope:actor
+				trade_market_owner = scope:actor
 				NOT = { is_exempt_from_tolls = scope:recipient }
 			}
 		}
@@ -10482,7 +10482,7 @@ grant_toll_exception_interaction = {
 			text = grant_toll_exception_no_tolls_to_lower_tt
 			scope:actor = {
 				any_held_trade_market = {
-					trade_market_owner.holder = scope:actor
+					trade_market_owner = scope:actor
 					NOT = { is_exempt_from_tolls = scope:recipient }
 					toll_tier_in_market = {
 						target = scope:recipient
@@ -10496,7 +10496,7 @@ grant_toll_exception_interaction = {
 			limit = { exists = scope:trade_market }
 			custom_tooltip = {
 				text = toll_exception_own_market_tt
-				scope:trade_market.trade_market_owner.holder ?= scope:actor
+				scope:trade_market.trade_market_owner ?= scope:actor
 			}
 			trigger_if = {
 				limit = {
