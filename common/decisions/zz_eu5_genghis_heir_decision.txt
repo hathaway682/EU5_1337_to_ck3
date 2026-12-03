@@ -61,46 +61,159 @@ become_greatest_of_khans_decision = {
 	}
 
 	effect = {
-		gain_heroic_legend_seed_tooltip_effect = yes
 		#Can only happen once
 		add_to_global_variable_list = {
 			name = unavailable_unique_decisions
 			target = flag:become_greatest_of_khans_decision
 		}
 
-		show_as_tooltip = {
-			add_trait = greatest_of_khans
-			give_nickname = nick_genghis_khan
+		eu5_become_genghis_heir_effect = yes
+	}
+
+	ai_potential = {
+		always = no
+	}
+
+	ai_will_do = {
+		base = 0
+	}
+}
+
+eu5_reform_genghis_heir_diwan_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_realm.dds"
+	}
+	decision_group_type = major
+	desc = eu5_reform_genghis_heir_diwan_decision_desc
+
+	sort_order = 201
+
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 0
+		kingdom = 0
+		empire = 6
+		hegemony = 6
+	}
+
+	is_shown = {
+		any_held_title = {
+			tier = tier_empire
+			has_variable = eu5_genghis_heir_empire_var
+		}
+		NOT = {
+			is_target_in_global_variable_list = {
+				name = unavailable_unique_decisions
+				target = flag:flag_eu5_reform_genghis_heir_diwan
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		is_landed = yes
+		is_capable_adult = yes
+		is_imprisoned = no
+	}
+
+	effect = {
+		add_to_global_variable_list = {
+			name = unavailable_unique_decisions
+			target = flag:flag_eu5_reform_genghis_heir_diwan
+		}
+		eu5_reform_genghis_heir_diwan_effect = yes
+	}
+
+	ai_potential = {
+		always = yes
+	}
+
+	ai_will_do = {
+		base = 0
+		modifier = {
+			add = 100
+			NOT = { has_character_modifier = eu5_heir_of_genghis_modifier }
+		}
+	}
+}
+
+eu5_sponsor_genghis_heir_renaissance_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_destiny_goal.dds"
+	}
+	decision_group_type = major
+	desc = eu5_sponsor_genghis_heir_renaissance_decision_desc
+
+	sort_order = 200
+
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 0
+		kingdom = 0
+		empire = 12
+		hegemony = 12
+	}
+
+	is_shown = {
+		any_held_title = {
+			tier = tier_empire
+			has_variable = eu5_genghis_heir_empire_var
+		}
+		NOT = {
+			is_target_in_global_variable_list = {
+				name = unavailable_unique_decisions
+				target = flag:flag_eu5_genghis_heir_renaissance
+			}
+		}
+	}
+
+	is_valid = {
+		custom_tooltip = {
+			text = eu5_capital_no_special_district_slot_tt
+			capital_province = { has_special_district_slot = no }
+		}
+		NOT = { government_has_flag = government_is_nomadic }
+		is_at_war = no
+		prestige_level >= 4
+	}
+
+	is_valid_showing_failures_only = {
+		is_landed = yes
+		is_capable_adult = yes
+		is_imprisoned = no
+	}
+
+	cost = {
+		gold = {
+			value = 0
 			if = {
-				limit = {
-					prestige_level < 5
-				}
-				add_prestige_level = 1
+				limit = { has_treasury = no }
+				add = 1000
 			}
-			custom_tooltip = become_greatest_of_khans_decision_enable_mongol_invasion_cb
-			custom_tooltip = become_greatest_of_khans_decision_gain_mongol_empire
-			add_realm_law_skip_effects = high_partition_succession_law
-			spawn_mongol_troops_condensed_effect = yes
 		}
-
-		save_scope_as = genghis_khan
-
-		trigger_event = central_asia.0001 #I became the Genghis Khan
-		add_to_temporary_list = received_notification
-
-		every_vassal_or_below = {
-			trigger_event = central_asia.0002 #My ruler became the Genghis Khan
-			add_to_temporary_list = received_notification
-		}
-
-		every_ruler = {
-			limit = {
-				NOT = {
-					is_in_list = received_notification
-				}
+		treasury = {
+			value = 0
+			if = {
+				limit = { has_treasury = yes }
+				add = 1000
 			}
-
-			trigger_event = central_asia.0003 #Someone has become Genghis Khan
 		}
+	}
+
+	effect = {
+		add_to_global_variable_list = {
+			name = unavailable_unique_decisions
+			target = flag:flag_eu5_genghis_heir_renaissance
+		}
+		eu5_sponsor_genghis_heir_renaissance_effect = yes
+	}
+
+	ai_potential = {
+		always = yes
+	}
+
+	ai_will_do = {
+		base = 100
 	}
 }
