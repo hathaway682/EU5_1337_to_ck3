@@ -3941,6 +3941,14 @@ on_game_start_after_lobby = {
 						add_title_law = noble_family_succession_law
 					}
 				}
+				# Include the ruler's own title and historical patrician vassals.
+				every_held_title = {
+					limit = {
+						is_noble_family_title = yes
+						exists = holder.house
+					}
+					set_coa = holder.house
+				}
 			}
 
 			if = {

@@ -1,0 +1,124 @@
+﻿# Shared by the occupation event and the coalition victory settlement.
+eu5_scaliger_grant_padua_effect = {
+	if = {
+		limit = {
+			scope:scaliger_war ?= { has_variable = eu5_padua_defected }
+			title:c_padua.holder ?= { dynasty = dynasty:carrara_dynasty }
+		}
+		title:c_padua.holder = { save_scope_as = padua_successor }
+	}
+	else_if = {
+		limit = { character:pad_marsiglio_carrara = { is_alive = yes } }
+		character:pad_marsiglio_carrara = { save_scope_as = padua_successor }
+	}
+	else = {
+		title:c_merchant_eu5_ver_carrara.holder = { save_scope_as = padua_successor }
+	}
+
+	create_title_and_vassal_change = {
+		type = granted
+		save_scope_as = padua_grant
+		add_claim_on_loss = no
+	}
+	if = {
+		limit = { NOT = { title:d_commune_padua.holder ?= scope:padua_successor } }
+		title:d_commune_padua = {
+			change_title_holder_include_vassals = {
+				holder = scope:padua_successor
+				government_base = title:c_padua.holder
+				change = scope:padua_grant
+			}
+		}
+	}
+	if = {
+		limit = { title:c_padua.holder != scope:padua_successor }
+		title:c_padua = {
+			change_title_holder_include_vassals = {
+				holder = scope:padua_successor
+				government_base = title:c_padua.holder
+				change = scope:padua_grant
+			}
+		}
+	}
+	resolve_title_and_vassal_change = scope:padua_grant
+
+	scope:padua_successor = { set_primary_title_to = title:d_commune_padua }
+	if = {
+		limit = { scope:padua_successor = { is_independent_ruler = no } }
+		create_title_and_vassal_change = {
+			type = independency
+			save_scope_as = padua_independence
+			add_claim_on_loss = no
+		}
+		scope:padua_successor = { becomes_independent = { change = scope:padua_independence } }
+		resolve_title_and_vassal_change = scope:padua_independence
+	}
+	create_title_and_vassal_change = {
+		type = swear_fealty
+		save_scope_as = padua_fealty
+	}
+	title:c_merchant_eu5_ver_carrara = { add_to_list = padua_families }
+	title:c_merchant_eu5_pad_forzate = { add_to_list = padua_families }
+	title:c_merchant_eu5_ver_scrovegni = { add_to_list = padua_families }
+	title:c_merchant_eu5_ver_lozzo = { add_to_list = padua_families }
+	title:c_merchant_eu5_ver_camposampiero = { add_to_list = padua_families }
+	every_in_list = {
+		list = padua_families
+		holder ?= {
+			if = {
+				limit = {
+					primary_title = prev
+					NOR = {
+						this = scope:padua_successor
+						liege = scope:padua_successor
+					}
+				}
+				change_liege = {
+					liege = scope:padua_successor
+					change = scope:padua_fealty
+				}
+			}
+		}
+	}
+	resolve_title_and_vassal_change = scope:padua_fealty
+}
+
+# A defensive victory reverses the wartime defection, including Padua's vassals.
+eu5_scaliger_reclaim_padua_effect = {
+	title:c_padua.holder = { save_scope_as = padua_displaced_ruler }
+	create_title_and_vassal_change = {
+		type = conquest
+		save_scope_as = padua_reconquest
+		add_claim_on_loss = yes
+	}
+	title:d_commune_padua = {
+		change_title_holder_include_vassals = {
+			holder = scope:defender
+			change = scope:padua_reconquest
+		}
+	}
+	title:c_padua = {
+		change_title_holder_include_vassals = {
+			holder = scope:defender
+			change = scope:padua_reconquest
+		}
+	}
+	resolve_title_and_vassal_change = scope:padua_reconquest
+	if = {
+		limit = {
+			scope:padua_displaced_ruler = {
+				this != scope:defender
+				highest_held_title_tier >= tier_county
+				highest_held_title_tier < scope:defender.highest_held_title_tier
+			}
+		}
+		create_title_and_vassal_change = {
+			type = swear_fealty
+			save_scope_as = padua_restored_fealty
+		}
+		scope:padua_displaced_ruler = {
+			change_liege = { liege = scope:defender change = scope:padua_restored_fealty }
+		}
+		resolve_title_and_vassal_change = scope:padua_restored_fealty
+	}
+}

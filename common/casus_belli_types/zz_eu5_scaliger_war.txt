@@ -18,6 +18,7 @@
 	valid_to_start = { scope:target = title:c_padua }
 	on_declaration = { on_declared_war = yes }
 	should_invalidate = {
+		war = { NOT = { has_variable = eu5_padua_defected } }
 		OR = {
 			NOT = {
 				title:c_padua.holder ?= {
@@ -37,6 +38,7 @@
 
 	on_victory_desc = { desc = eu5_scaliger_war_victory_desc }
 	on_victory = {
+		custom_tooltip = eu5_scaliger_war_settlement_tt
 		on_victory_aggressive_war_effect = yes
 		scope:attacker = { accolade_attacker_war_end_glory_gain_med_effect = yes }
 		setup_claim_cb = {
@@ -56,70 +58,8 @@
 			WINNER_ALLY_FAME_SCALE = 10
 			LOSER_ALLY_FAME_SCALE = 10
 		}
-		if = {
-			limit = { character:pad_marsiglio_carrara = { is_alive = yes } }
-			character:pad_marsiglio_carrara = { save_scope_as = padua_successor }
-		}
-		else = {
-			title:c_merchant_eu5_ver_carrara.holder = { save_scope_as = padua_successor }
-		}
-
-		create_title_and_vassal_change = {
-			type = granted
-			save_scope_as = padua_grant
-			add_claim_on_loss = no
-		}
-		if = {
-			limit = { NOT = { title:d_commune_padua.holder ?= scope:padua_successor } }
-			title:d_commune_padua = {
-				change_title_holder_include_vassals = {
-					holder = scope:padua_successor
-					government_base = title:c_padua.holder
-					change = scope:padua_grant
-				}
-			}
-		}
-		if = {
-			limit = { title:c_padua.holder != scope:padua_successor }
-			title:c_padua = {
-				change_title_holder_include_vassals = {
-					holder = scope:padua_successor
-					government_base = title:c_padua.holder
-					change = scope:padua_grant
-				}
-			}
-		}
-		resolve_title_and_vassal_change = scope:padua_grant
-
-		scope:padua_successor = { set_primary_title_to = title:d_commune_padua }
-		create_title_and_vassal_change = {
-			type = swear_fealty
-			save_scope_as = padua_fealty
-		}
-		title:c_merchant_eu5_ver_carrara = { add_to_list = padua_families }
-		title:c_merchant_eu5_pad_forzate = { add_to_list = padua_families }
-		title:c_merchant_eu5_ver_scrovegni = { add_to_list = padua_families }
-		title:c_merchant_eu5_ver_lozzo = { add_to_list = padua_families }
-		title:c_merchant_eu5_ver_camposampiero = { add_to_list = padua_families }
-		every_in_list = {
-			list = padua_families
-			holder ?= {
-				if = {
-					limit = {
-						primary_title = prev
-						NOR = {
-							this = scope:padua_successor
-							liege = scope:padua_successor
-						}
-					}
-					change_liege = {
-						liege = scope:padua_successor
-						change = scope:padua_fealty
-					}
-				}
-			}
-		}
-		resolve_title_and_vassal_change = scope:padua_fealty
+		war = { save_scope_as = scaliger_war }
+		eu5_scaliger_grant_padua_effect = yes
 
 		if = {
 			limit = {
@@ -171,6 +111,102 @@
 			}
 		}
 
+		title:k_venice.holder ?= { save_scope_as = venetian_ruler }
+		if = {
+			limit = {
+				exists = scope:venetian_ruler
+				war = { is_attacker = scope:venetian_ruler }
+				OR = {
+					title:c_veneto.holder ?= {
+						target_is_same_character_or_above = scope:defender
+					}
+					war = { is_defender = title:c_veneto.holder }
+				}
+			}
+			create_title_and_vassal_change = {
+				type = conquest
+				save_scope_as = veneto_cession
+				add_claim_on_loss = yes
+			}
+			title:c_veneto = {
+				if = {
+					limit = {
+						holder = {
+							NOT = { this = scope:defender }
+							NOT = {
+								any_held_title = {
+									tier = tier_county
+									is_titular = no
+									NOT = { this = title:c_veneto }
+								}
+							}
+						}
+					}
+					holder = {
+						change_liege = {
+							liege = scope:venetian_ruler
+							change = scope:veneto_cession
+						}
+					}
+				}
+				else = {
+					change_title_holder_include_vassals = {
+						holder = scope:venetian_ruler
+						change = scope:veneto_cession
+					}
+				}
+			}
+			resolve_title_and_vassal_change = scope:veneto_cession
+		}
+
+		title:d_commune_firenze.holder ?= { save_scope_as = florentine_ruler }
+		if = {
+			limit = {
+				exists = scope:florentine_ruler
+				war = { is_attacker = scope:florentine_ruler }
+				OR = {
+					title:c_lucca.holder ?= {
+						target_is_same_character_or_above = scope:defender
+					}
+					war = { is_defender = title:c_lucca.holder }
+				}
+			}
+			create_title_and_vassal_change = {
+				type = conquest
+				save_scope_as = lucca_cession
+				add_claim_on_loss = yes
+			}
+			title:c_lucca = {
+				if = {
+					limit = {
+						holder = {
+							NOT = { this = scope:defender }
+							NOT = {
+								any_held_title = {
+									tier = tier_county
+									is_titular = no
+									NOT = { this = title:c_lucca }
+								}
+							}
+						}
+					}
+					holder = {
+						change_liege = {
+							liege = scope:florentine_ruler
+							change = scope:lucca_cession
+						}
+					}
+				}
+				else = {
+					change_title_holder_include_vassals = {
+						holder = scope:florentine_ruler
+						change = scope:lucca_cession
+					}
+				}
+			}
+			resolve_title_and_vassal_change = scope:lucca_cession
+		}
+
 		title:d_commune_milan.holder ?= { save_scope_as = milanese_ruler }
 		if = {
 			limit = {
@@ -186,17 +222,92 @@
 				add_claim_on_loss = yes
 			}
 			title:c_brescia = {
-				change_title_holder_include_vassals = {
-					holder = scope:milanese_ruler
-					change = scope:brescia_cession
+				if = {
+					limit = {
+						holder = {
+							NOT = { this = scope:defender }
+							NOT = {
+								any_held_title = {
+									tier = tier_county
+									is_titular = no
+									NOT = { this = title:c_brescia }
+								}
+							}
+						}
+					}
+					holder = {
+						change_liege = {
+							liege = scope:milanese_ruler
+							change = scope:brescia_cession
+						}
+					}
+				}
+				else = {
+					change_title_holder_include_vassals = {
+						holder = scope:milanese_ruler
+						change = scope:brescia_cession
+					}
 				}
 			}
+		}
+
+		if = {
+			limit = {
+				exists = scope:milanese_ruler
+				war = { is_attacker = scope:milanese_ruler }
+				title:c_parma.holder ?= {
+					target_is_same_character_or_above = scope:defender
+				}
+			}
+			create_title_and_vassal_change = {
+				type = conquest
+				save_scope_as = parma_cession
+				add_claim_on_loss = yes
+			}
+			title:c_parma = {
+				if = {
+					limit = {
+						holder = {
+							NOT = { this = scope:defender }
+							NOT = {
+								any_held_title = {
+									tier = tier_county
+									is_titular = no
+									NOT = { this = title:c_parma }
+								}
+							}
+						}
+					}
+					holder = {
+						change_liege = {
+							liege = scope:milanese_ruler
+							change = scope:parma_cession
+						}
+					}
+				}
+				else = {
+					change_title_holder_include_vassals = {
+						holder = scope:milanese_ruler
+						change = scope:parma_cession
+					}
+				}
+			}
+		}
+
+		# Assess both counties before resolving either cession.
+		if = {
+			limit = { exists = scope:brescia_cession }
 			resolve_title_and_vassal_change = scope:brescia_cession
+		}
+		if = {
+			limit = { exists = scope:parma_cession }
+			resolve_title_and_vassal_change = scope:parma_cession
 		}
 	}
 
 	on_white_peace_desc = { desc = eu5_scaliger_war_status_quo_desc }
 	on_white_peace = {
+		custom_tooltip = eu5_scaliger_war_white_peace_tt
 		on_white_peace_effect = yes
 		scope:defender = { accolade_defender_war_end_glory_gain_low_effect = yes }
 		setup_claim_cb = {
@@ -222,6 +333,7 @@
 	}
 	on_defeat_desc = { desc = eu5_scaliger_war_defeat_desc }
 	on_defeat = {
+		custom_tooltip = eu5_scaliger_war_defeat_tt
 		on_defeat_aggressive_war_effect = yes
 		scope:defender = { accolade_defender_war_end_glory_gain_med_effect = yes }
 		scope:attacker = {
@@ -243,6 +355,10 @@
 			LOSER_FAME_SCALE = -10
 			WINNER_ALLY_FAME_SCALE = 10
 			LOSER_ALLY_FAME_SCALE = 10
+		}
+		if = {
+			limit = { war = { has_variable = eu5_padua_defected } }
+			eu5_scaliger_reclaim_padua_effect = yes
 		}
 	}
 
