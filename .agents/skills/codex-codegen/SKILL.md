@@ -1,15 +1,16 @@
 ---
 name: codex-codegen
 description: >-
-  Delegate code or script implementation to the local Codex CLI (`codex exec`)
-  after Gemini completes the solution design and copywriting. Use whenever a
-  task requires writing or modifying code/scripts under the Gemini-designs,
-  Codex-codes collaboration workflow.
+  Delegate substantial or long code/script implementation tasks to the local
+  Codex CLI (`codex exec`) after Gemini completes the solution design and
+  copywriting. Use only for long/complex coding tasks (e.g., multi-file or
+  substantial feature/script work); handle short tasks and small edits
+  directly in Gemini.
 ---
 
 # Codex Codegen Workflow
 
-Use this workflow when delegating code or script changes to the local `codex` CLI while retaining design, copywriting, and verification in Gemini.
+Use this workflow only for long or substantial code/script tasks when delegating implementation to the local `codex` CLI while retaining design, copywriting, and verification in Gemini. For short tasks or small edits, implement directly in Gemini without invoking Codex.
 
 ## Division of Responsibilities
 

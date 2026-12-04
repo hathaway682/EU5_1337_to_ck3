@@ -1,0 +1,4628 @@
+# The linked Silk Road sub-region determines the construction time.
+eu5_set_silk_road_road_phase_effect = {
+	save_temporary_scope_as = eu5_silk_road_path
+	remove_all_road_modifier_instances = silk_road_exceptional_bounty_road_modifier
+	remove_all_road_modifier_instances = silk_road_steady_trading_road_modifier
+	remove_all_road_modifier_instances = silk_road_hardship_road_modifier
+	situation:silk_road_situation ?= {
+		situation_sub_region:$SUB_REGION$ = {
+
+			if = {
+				limit = { sub_region_current_phase = phase_exceptional_bounty }
+				scope:eu5_silk_road_path = { add_road_modifier = silk_road_exceptional_bounty_road_modifier }
+			}
+			else_if = {
+				limit = { sub_region_current_phase = phase_steady_trading }
+				scope:eu5_silk_road_path = { add_road_modifier = silk_road_steady_trading_road_modifier }
+			}
+			else_if = {
+				limit = { sub_region_current_phase = phase_hardship }
+				scope:eu5_silk_road_path = { add_road_modifier = silk_road_hardship_road_modifier }
+			}
+		}
+	}
+}
+
+# Exact province-set matching keeps neighboring and crossing roads out of the phase change.
+# Names and paths follow the existing market branch road network.
+eu5_refresh_silk_road_road_modifiers_effect = {
+	province:3690 = {
+		# eu5_road_3690_3698
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:3690
+						this = province:3698
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:3692 = {
+		# eu5_road_3692_3695
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:3692
+						this = province:3695
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:3693 = {
+		# eu5_road_3693_5723
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:3693
+						this = province:5723
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:3695 = {
+		# eu5_road_3693_3695
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:3693
+						this = province:3695
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:3698 = {
+		# eu5_road_3692_3698
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:3692
+						this = province:3698
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:3710 = {
+		# eu5_market_road_d_armenian_highlands_d_georgia
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 13 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:3709
+						this = province:3710
+						this = province:3712
+						this = province:3713
+						this = province:3715
+						this = province:3716
+						this = province:3719
+						this = province:3721
+						this = province:3722
+						this = province:3773
+						this = province:3777
+						this = province:3796
+						this = province:3798
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:3725 = {
+		# eu5_global_land_00315
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 7 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:3690
+						this = province:3691
+						this = province:3710
+						this = province:3715
+						this = province:3725
+						this = province:5912
+						this = province:5914
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:3726 = {
+		# eu5_market_road_d_armenia_d_azerbaijan
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 10 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:3725
+						this = province:3726
+						this = province:3737
+						this = province:3738
+						this = province:3745
+						this = province:3748
+						this = province:6531
+						this = province:6532
+						this = province:6541
+						this = province:6548
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:3727 = {
+		# eu5_global_land_00319
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 10 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:3725
+						this = province:3727
+						this = province:3741
+						this = province:3744
+						this = province:3768
+						this = province:3771
+						this = province:3772
+						this = province:3819
+						this = province:3823
+						this = province:4128
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:3750 = {
+		# eu5_global_land_00321
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:3750
+						this = province:3751
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:3759 = {
+		# eu5_market_road_d_georgia_d_matrega
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 17 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:3750
+						this = province:3751
+						this = province:3753
+						this = province:3759
+						this = province:3762
+						this = province:3766
+						this = province:3773
+						this = province:3775
+						this = province:3789
+						this = province:3790
+						this = province:3794
+						this = province:3873
+						this = province:3874
+						this = province:3876
+						this = province:3878
+						this = province:3879
+						this = province:3880
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:3766 = {
+		# eu5_market_road_d_georgia_d_pontus
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 10 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:3762
+						this = province:3766
+						this = province:3773
+						this = province:3775
+						this = province:3791
+						this = province:3792
+						this = province:5912
+						this = province:5915
+						this = province:5916
+						this = province:5917
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:3773 = {
+		# eu5_market_road_d_georgia_d_shirvan
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 10 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:3754
+						this = province:3756
+						this = province:3771
+						this = province:3773
+						this = province:3829
+						this = province:3830
+						this = province:3835
+						this = province:3836
+						this = province:3838
+						this = province:3853
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:3777 = {
+		# eu5_market_road_d_armenia_d_georgia
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 5 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:3725
+						this = province:3728
+						this = province:3773
+						this = province:3777
+						this = province:3796
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:3875 = {
+		# eu5_global_land_00328
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 11 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:3814
+						this = province:3873
+						this = province:3874
+						this = province:3875
+						this = province:3879
+						this = province:3882
+						this = province:3884
+						this = province:4123
+						this = province:4124
+						this = province:4128
+						this = province:4131
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_transcaspia }
+		}
+	}
+	province:4017 = {
+		# eu5_market_road_d_azov_d_matrega
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 9 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:3873
+						this = province:3874
+						this = province:3876
+						this = province:3886
+						this = province:3887
+						this = province:4012
+						this = province:4016
+						this = province:4017
+						this = province:4019
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_transcaspia }
+		}
+	}
+	province:4068 = {
+		# eu5_global_land_00350
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 9 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:4040
+						this = province:4058
+						this = province:4063
+						this = province:4066
+						this = province:4068
+						this = province:4082
+						this = province:4092
+						this = province:4094
+						this = province:4099
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_transcaspia }
+		}
+	}
+	province:4087 = {
+		# eu5_global_land_00351
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 9 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:4040
+						this = province:4058
+						this = province:4063
+						this = province:4066
+						this = province:4086
+						this = province:4087
+						this = province:4106
+						this = province:4107
+						this = province:4151
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_transcaspia }
+		}
+	}
+	province:4101 = {
+		# eu5_market_road_d_astrakhan_d_azov
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 11 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:4012
+						this = province:4013
+						this = province:4019
+						this = province:4025
+						this = province:4026
+						this = province:4029
+						this = province:4086
+						this = province:4097
+						this = province:4099
+						this = province:4101
+						this = province:4102
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_transcaspia }
+		}
+	}
+	province:4103 = {
+		# eu5_market_road_d_astrakhan_d_lower_yik
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 6 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:4086
+						this = province:4103
+						this = province:4104
+						this = province:4105
+						this = province:4151
+						this = province:4152
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_transcaspia }
+		}
+	}
+	province:4153 = {
+		# eu5_global_land_00356
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 4 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:4151
+						this = province:4153
+						this = province:5354
+						this = province:5375
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_transcaspia }
+		}
+	}
+	province:5354 = {
+		# eu5_global_land_00448
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 18 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:5354
+						this = province:5355
+						this = province:5462
+						this = province:5464
+						this = province:5465
+						this = province:5466
+						this = province:5469
+						this = province:5470
+						this = province:5485
+						this = province:5486
+						this = province:5487
+						this = province:5488
+						this = province:5490
+						this = province:5503
+						this = province:5504
+						this = province:5560
+						this = province:5570
+						this = province:5572
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_transcaspia }
+		}
+	}
+	province:5364 = {
+		# eu5_market_road_d_desht_kipchak_d_zhetysu
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 17 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:5343
+						this = province:5344
+						this = province:5346
+						this = province:5347
+						this = province:5364
+						this = province:5384
+						this = province:5385
+						this = province:5386
+						this = province:5394
+						this = province:5396
+						this = province:5410
+						this = province:5411
+						this = province:5412
+						this = province:5650
+						this = province:5652
+						this = province:5654
+						this = province:5691
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_transcaspia }
+		}
+	}
+	province:5367 = {
+		# eu5_market_road_d_desht_kipchak_d_khwarazm
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 20 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:5340
+						this = province:5341
+						this = province:5342
+						this = province:5355
+						this = province:5356
+						this = province:5358
+						this = province:5364
+						this = province:5367
+						this = province:5397
+						this = province:5398
+						this = province:5464
+						this = province:5467
+						this = province:5468
+						this = province:5471
+						this = province:5473
+						this = province:5485
+						this = province:5486
+						this = province:5487
+						this = province:5488
+						this = province:5490
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_transcaspia }
+		}
+	}
+	province:5430 = {
+		# eu5_road_5430_5433
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:5430
+						this = province:5433
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_india }
+		}
+	}
+	province:5433 = {
+		# eu5_road_5433_5434
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:5433
+						this = province:5434
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_india }
+		}
+	}
+	province:5434 = {
+		# eu5_road_5434_6971
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:5434
+						this = province:6971
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_india }
+		}
+	}
+	province:5437 = {
+		# eu5_road_5430_5437
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:5430
+						this = province:5437
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_india }
+		}
+	}
+	province:5438 = {
+		# eu5_market_road_d_eastern_khorasan_d_transoxiana
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 10 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:5417
+						this = province:5418
+						this = province:5438
+						this = province:5459
+						this = province:5460
+						this = province:5461
+						this = province:5500
+						this = province:5510
+						this = province:5512
+						this = province:5516
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+		# eu5_market_road_d_eastern_khorasan_d_western_khorasan
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 6 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:5438
+						this = province:5443
+						this = province:5619
+						this = province:5621
+						this = province:5633
+						this = province:5635
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:5440 = {
+		# eu5_road_5440_5441
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:5440
+						this = province:5441
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:5441 = {
+		# eu5_road_5437_5441
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:5437
+						this = province:5441
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:5444 = {
+		# eu5_road_5440_5444
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:5440
+						this = province:5444
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+		# eu5_road_5444_6942
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:5444
+						this = province:6942
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:5468 = {
+		# eu5_road_5468_5470
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:5468
+						this = province:5470
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_transcaspia }
+		}
+	}
+	province:5469 = {
+		# eu5_road_5469_5502
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:5469
+						this = province:5502
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_transcaspia }
+		}
+	}
+	province:5470 = {
+		# eu5_road_5469_5470
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:5469
+						this = province:5470
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_transcaspia }
+		}
+	}
+	province:5471 = {
+		# eu5_road_5471_5473
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:5471
+						this = province:5473
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_transcaspia }
+		}
+	}
+	province:5473 = {
+		# eu5_road_5468_5473
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:5468
+						this = province:5473
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_transcaspia }
+		}
+	}
+	province:5502 = {
+		# eu5_road_5500_5502
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:5500
+						this = province:5502
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_central_asia }
+		}
+	}
+	province:5514 = {
+		# eu5_global_land_00457
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 10 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:5459
+						this = province:5500
+						this = province:5512
+						this = province:5514
+						this = province:5545
+						this = province:5570
+						this = province:5617
+						this = province:5618
+						this = province:5619
+						this = province:5629
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_central_asia }
+		}
+	}
+	province:5518 = {
+		# eu5_global_land_00458
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 16 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:5518
+						this = province:5521
+						this = province:5522
+						this = province:5538
+						this = province:5570
+						this = province:5571
+						this = province:5573
+						this = province:5650
+						this = province:5652
+						this = province:5654
+						this = province:5662
+						this = province:5663
+						this = province:5693
+						this = province:5703
+						this = province:5706
+						this = province:5707
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_transcaspia }
+		}
+	}
+	province:5523 = {
+		# eu5_global_land_00459
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 14 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:5315
+						this = province:5494
+						this = province:5495
+						this = province:5499
+						this = province:5505
+						this = province:5507
+						this = province:5523
+						this = province:5528
+						this = province:5538
+						this = province:5570
+						this = province:5571
+						this = province:5573
+						this = province:10110
+						this = province:10137
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_transcaspia }
+		}
+	}
+	province:5536 = {
+		# eu5_road_5536_5561
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:5536
+						this = province:5561
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_central_asia }
+		}
+	}
+	province:5537 = {
+		# eu5_road_5536_5537
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:5536
+						this = province:5537
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_central_asia }
+		}
+	}
+	province:5538 = {
+		# eu5_road_5538_5539
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:5538
+						this = province:5539
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_central_asia }
+		}
+	}
+	province:5539 = {
+		# eu5_road_5537_5539
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:5537
+						this = province:5539
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_central_asia }
+		}
+	}
+	province:5561 = {
+		# eu5_road_5561_5570
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:5561
+						this = province:5570
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_central_asia }
+		}
+	}
+	province:5572 = {
+		# eu5_road_5570_5572
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:5570
+						this = province:5572
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_central_asia }
+		}
+	}
+	province:5598 = {
+		# eu5_road_5598_5628
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:5598
+						this = province:5628
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:5619 = {
+		# eu5_road_5619_5623
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:5619
+						this = province:5623
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:5623 = {
+		# eu5_road_5623_5625
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:5623
+						this = province:5625
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:5625 = {
+		# eu5_road_5598_5625
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:5598
+						this = province:5625
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:5628 = {
+		# eu5_road_5628_6871
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:5628
+						this = province:6871
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:5723 = {
+		# eu5_road_5723_5740
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:5723
+						this = province:5740
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:5727 = {
+		# eu5_road_5727_5744
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:5727
+						this = province:5744
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:5728 = {
+		# eu5_global_land_00465
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 13 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:5713
+						this = province:5714
+						this = province:5717
+						this = province:5727
+						this = province:5728
+						this = province:5773
+						this = province:5775
+						this = province:5776
+						this = province:5865
+						this = province:5866
+						this = province:5883
+						this = province:5900
+						this = province:5904
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:5741 = {
+		# eu5_road_5741_5743
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:5741
+						this = province:5743
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:5743 = {
+		# eu5_road_5740_5743
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:5740
+						this = province:5743
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:5744 = {
+		# eu5_road_5744_5747
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:5744
+						this = province:5747
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:5747 = {
+		# eu5_road_5740_5747
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:5740
+						this = province:5747
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:5821 = {
+		# eu5_road_5741_5821
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:5741
+						this = province:5821
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:5823 = {
+		# eu5_road_5821_5823
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:5821
+						this = province:5823
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:5867 = {
+		# eu5_global_land_00439
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 3 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:5145
+						this = province:5865
+						this = province:5867
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:5883 = {
+		# eu5_market_road_d_marmara_d_pontus
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 20 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:5866
+						this = province:5875
+						this = province:5877
+						this = province:5881
+						this = province:5883
+						this = province:5885
+						this = province:5888
+						this = province:5890
+						this = province:5892
+						this = province:5893
+						this = province:5896
+						this = province:5899
+						this = province:5902
+						this = province:5905
+						this = province:5908
+						this = province:5909
+						this = province:5910
+						this = province:5911
+						this = province:5912
+						this = province:5913
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:5912 = {
+		# eu5_global_land_00479
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 14 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:3693
+						this = province:3697
+						this = province:3699
+						this = province:3702
+						this = province:3708
+						this = province:5912
+						this = province:5914
+						this = province:6023
+						this = province:6027
+						this = province:6032
+						this = province:6043
+						this = province:6049
+						this = province:6051
+						this = province:6057
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:5966 = {
+		# eu5_road_5966_5969
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:5966
+						this = province:5969
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+		# eu5_road_5966_6008
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:5966
+						this = province:6008
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:5968 = {
+		# eu5_road_5968_5994
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:5968
+						this = province:5994
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:5969 = {
+		# eu5_road_5968_5969
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:5968
+						this = province:5969
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:5991 = {
+		# eu5_road_5991_6854
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:5991
+						this = province:6854
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:5994 = {
+		# eu5_road_5991_5994
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:5991
+						this = province:5994
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:6008 = {
+		# eu5_road_6008_6010
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:6008
+						this = province:6010
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:6010 = {
+		# eu5_road_6010_6035
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:6010
+						this = province:6035
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:6023 = {
+		# eu5_road_5823_6023
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:5823
+						this = province:6023
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:6025 = {
+		# eu5_market_road_d_jazira_d_levant
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 23 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:6021
+						this = province:6022
+						this = province:6025
+						this = province:6027
+						this = province:6031
+						this = province:6037
+						this = province:6040
+						this = province:6049
+						this = province:6052
+						this = province:6058
+						this = province:6059
+						this = province:6074
+						this = province:6075
+						this = province:6092
+						this = province:6094
+						this = province:6097
+						this = province:6107
+						this = province:6108
+						this = province:6109
+						this = province:6113
+						this = province:6124
+						this = province:6127
+						this = province:6128
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:6033 = {
+		# eu5_road_6033_6034
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:6033
+						this = province:6034
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:6034 = {
+		# eu5_road_6034_6036
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:6034
+						this = province:6036
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:6035 = {
+		# eu5_road_6033_6035
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:6033
+						this = province:6035
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:6036 = {
+		# eu5_road_6036_6078
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:6036
+						this = province:6078
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:6074 = {
+		# eu5_road_6074_6075
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:6074
+						this = province:6075
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:6078 = {
+		# eu5_road_6078_6082
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:6078
+						this = province:6082
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:6080 = {
+		# eu5_road_6080_6138
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:6080
+						this = province:6138
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:6082 = {
+		# eu5_road_6080_6082
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:6080
+						this = province:6082
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:6084 = {
+		# eu5_road_6084_6122
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:6084
+						this = province:6122
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:6086 = {
+		# eu5_road_6086_14560
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:6086
+						this = province:14560
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:6088 = {
+		# eu5_road_6084_6088
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:6084
+						this = province:6088
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+		# eu5_road_6088_6089
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:6088
+						this = province:6089
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:6089 = {
+		# eu5_road_6086_6089
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:6086
+						this = province:6089
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:6092 = {
+		# eu5_road_6092_6094
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:6092
+						this = province:6094
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+		# eu5_road_6092_6097
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:6092
+						this = province:6097
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:6094 = {
+		# eu5_road_6074_6094
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:6074
+						this = province:6094
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:6097 = {
+		# eu5_road_6097_6109
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:6097
+						this = province:6109
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:6107 = {
+		# eu5_road_6107_6139
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:6107
+						this = province:6139
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:6108 = {
+		# eu5_road_6107_6108
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:6107
+						this = province:6108
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:6109 = {
+		# eu5_road_6108_6109
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:6108
+						this = province:6109
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:6113 = {
+		# eu5_road_6107_6113
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:6107
+						this = province:6113
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:6124 = {
+		# eu5_port_road_d_levant
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 4 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:6104
+						this = province:6121
+						this = province:6122
+						this = province:6124
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+		# eu5_road_6104_6124
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:6104
+						this = province:6124
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+		# eu5_road_6124_6128
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:6124
+						this = province:6128
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:6127 = {
+		# eu5_road_6113_6127
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:6113
+						this = province:6127
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:6128 = {
+		# eu5_road_6127_6128
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:6127
+						this = province:6128
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:6138 = {
+		# eu5_road_6137_6138
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:6137
+						this = province:6138
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:6139 = {
+		# eu5_road_6137_6139
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:6137
+						this = province:6139
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:6536 = {
+		# eu5_road_6536_6537
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:6536
+						this = province:6537
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:6537 = {
+		# eu5_road_6537_6753
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:6537
+						this = province:6753
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:6541 = {
+		# eu5_market_road_d_azerbaijan_d_kordestan
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 13 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:6523
+						this = province:6525
+						this = province:6527
+						this = province:6541
+						this = province:6543
+						this = province:6545
+						this = province:6548
+						this = province:6845
+						this = province:6848
+						this = province:6850
+						this = province:6851
+						this = province:6858
+						this = province:6859
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+		# eu5_global_land_00510
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 12 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:6536
+						this = province:6537
+						this = province:6541
+						this = province:6546
+						this = province:6752
+						this = province:6753
+						this = province:6844
+						this = province:6846
+						this = province:6850
+						this = province:6851
+						this = province:6856
+						this = province:6866
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+		# eu5_road_6541_6546
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:6541
+						this = province:6546
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:6546 = {
+		# eu5_road_6536_6546
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:6536
+						this = province:6546
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:6703 = {
+		# eu5_road_6703_6707
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:6703
+						this = province:6707
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:6707 = {
+		# eu5_road_6707_6729
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:6707
+						this = province:6729
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:6723 = {
+		# eu5_road_6723_6744
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:6723
+						this = province:6744
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:6729 = {
+		# eu5_road_6723_6729
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:6723
+						this = province:6729
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:6739 = {
+		# eu5_road_6739_6744
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:6739
+						this = province:6744
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:6741 = {
+		# eu5_road_6739_6741
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:6739
+						this = province:6741
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:6744 = {
+		# eu5_road_6737_6744
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:6737
+						this = province:6744
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:6854 = {
+		# eu5_road_6851_6854
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:6851
+						this = province:6854
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:6858 = {
+		# eu5_road_6703_6858
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:6703
+						this = province:6858
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:6870 = {
+		# eu5_road_6870_6873
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:6870
+						this = province:6873
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:6871 = {
+		# eu5_road_6870_6871
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:6870
+						this = province:6871
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:6872 = {
+		# eu5_road_6741_6872
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:6741
+						this = province:6872
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:6873 = {
+		# eu5_road_6873_6874
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:6873
+						this = province:6874
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:6874 = {
+		# eu5_road_6872_6874
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:6872
+						this = province:6874
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:6942 = {
+		# eu5_road_5438_6942
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:5438
+						this = province:6942
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:6974 = {
+		# eu5_road_6974_6977
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:6974
+						this = province:6977
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_india }
+		}
+	}
+	province:6975 = {
+		# eu5_road_6974_6975
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:6974
+						this = province:6975
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_india }
+		}
+	}
+	province:6977 = {
+		# eu5_road_6971_6977
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:6971
+						this = province:6977
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_india }
+		}
+	}
+	province:7058 = {
+		# eu5_global_land_00535
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 12 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:7058
+						this = province:7068
+						this = province:7070
+						this = province:7081
+						this = province:7082
+						this = province:7091
+						this = province:9094
+						this = province:9097
+						this = province:9099
+						this = province:9100
+						this = province:9101
+						this = province:9118
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_china }
+		}
+	}
+	province:7204 = {
+		# eu5_market_road_d_hubei_d_hunan
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 9 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:7058
+						this = province:7089
+						this = province:7091
+						this = province:7104
+						this = province:7107
+						this = province:7108
+						this = province:7170
+						this = province:7198
+						this = province:7204
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_china }
+		}
+	}
+	province:7345 = {
+		# eu5_market_road_d_jiangnan_d_jiangxi
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 15 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:7258
+						this = province:7259
+						this = province:7260
+						this = province:7262
+						this = province:7270
+						this = province:7273
+						this = province:7277
+						this = province:7312
+						this = province:7314
+						this = province:7316
+						this = province:7331
+						this = province:7332
+						this = province:7345
+						this = province:7346
+						this = province:7349
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_china }
+		}
+	}
+	province:7383 = {
+		# eu5_market_road_d_huaidong_d_jiangnan
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 3 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:7345
+						this = province:7383
+						this = province:7385
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_china }
+		}
+	}
+	province:7418 = {
+		# eu5_market_road_d_huaixi_d_jiangnan
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 6 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:7345
+						this = province:7396
+						this = province:7399
+						this = province:7401
+						this = province:7417
+						this = province:7418
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_china }
+		}
+	}
+	province:7431 = {
+		# eu5_global_land_00559
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 8 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:7417
+						this = province:7429
+						this = province:7431
+						this = province:8709
+						this = province:8711
+						this = province:8743
+						this = province:8747
+						this = province:8748
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_china }
+		}
+	}
+	province:8542 = {
+		# eu5_road_8542_8545
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:8542
+						this = province:8545
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_china }
+		}
+	}
+	province:8545 = {
+		# eu5_road_8545_8632
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:8545
+						this = province:8632
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_china }
+		}
+	}
+	province:8581 = {
+		# eu5_port_road_d_yannan
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 9 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:8542
+						this = province:8546
+						this = province:8558
+						this = province:8559
+						this = province:8560
+						this = province:8564
+						this = province:8581
+						this = province:8583
+						this = province:8586
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_china }
+		}
+	}
+	province:8630 = {
+		# eu5_road_8630_8650
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:8630
+						this = province:8650
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_china }
+		}
+	}
+	province:8632 = {
+		# eu5_road_8630_8632
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:8630
+						this = province:8632
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_china }
+		}
+	}
+	province:8650 = {
+		# eu5_road_8650_8651
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:8650
+						this = province:8651
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_china }
+		}
+	}
+	province:8651 = {
+		# eu5_road_8648_8651
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:8648
+						this = province:8651
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_china }
+		}
+	}
+	province:8678 = {
+		# eu5_global_land_00661
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 6 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:8678
+						this = province:8679
+						this = province:8681
+						this = province:8682
+						this = province:8743
+						this = province:8745
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_china }
+		}
+		# eu5_global_land_00663
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 8 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:8678
+						this = province:8846
+						this = province:8859
+						this = province:8861
+						this = province:8862
+						this = province:8875
+						this = province:8891
+						this = province:8906
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_china }
+		}
+	}
+	province:8684 = {
+		# eu5_market_road_d_hebei_d_yannan
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 9 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:8567
+						this = province:8570
+						this = province:8571
+						this = province:8576
+						this = province:8578
+						this = province:8581
+						this = province:8678
+						this = province:8684
+						this = province:8688
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_china }
+		}
+	}
+	province:8736 = {
+		# eu5_road_8736_8741
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:8736
+						this = province:8741
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_china }
+		}
+		# eu5_market_road_d_henan_d_shaanxi
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 11 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:8736
+						this = province:8742
+						this = province:8772
+						this = province:8773
+						this = province:8775
+						this = province:8776
+						this = province:9833
+						this = province:9834
+						this = province:9836
+						this = province:9855
+						this = province:9859
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_china }
+		}
+	}
+	province:8738 = {
+		# eu5_road_8738_8801
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:8738
+						this = province:8801
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_china }
+		}
+	}
+	province:8741 = {
+		# eu5_road_8738_8741
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:8738
+						this = province:8741
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_china }
+		}
+	}
+	province:8799 = {
+		# eu5_road_8799_8805
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:8799
+						this = province:8805
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_china }
+		}
+	}
+	province:8801 = {
+		# eu5_road_8799_8801
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:8799
+						this = province:8801
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_china }
+		}
+	}
+	province:8805 = {
+		# eu5_road_8743_8805
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:8743
+						this = province:8805
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_china }
+		}
+	}
+	province:8859 = {
+		# eu5_market_road_d_hebei_d_shandong
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 7 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:8678
+						this = province:8859
+						this = province:8860
+						this = province:8871
+						this = province:8874
+						this = province:8885
+						this = province:8886
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_china }
+		}
+	}
+	province:9332 = {
+		# eu5_market_road_d_dali_d_kham
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 10 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:9332
+						this = province:9339
+						this = province:9341
+						this = province:9344
+						this = province:9345
+						this = province:9349
+						this = province:9351
+						this = province:9530
+						this = province:9545
+						this = province:9599
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_china }
+		}
+	}
+	province:9530 = {
+		# eu5_road_9530_9532
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:9530
+						this = province:9532
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_tibet }
+		}
+		# eu5_global_land_00708
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 14 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:9530
+						this = province:9532
+						this = province:9533
+						this = province:9534
+						this = province:9538
+						this = province:9541
+						this = province:9546
+						this = province:9577
+						this = province:9580
+						this = province:9954
+						this = province:9973
+						this = province:9975
+						this = province:9990
+						this = province:9992
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_tibet }
+		}
+	}
+	province:9534 = {
+		# eu5_market_road_d_chuannan_d_kham
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 17 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:9530
+						this = province:9532
+						this = province:9534
+						this = province:9535
+						this = province:9536
+						this = province:9537
+						this = province:9546
+						this = province:9547
+						this = province:9548
+						this = province:9550
+						this = province:9551
+						this = province:9581
+						this = province:9596
+						this = province:9597
+						this = province:9598
+						this = province:9940
+						this = province:9957
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_tibet }
+		}
+	}
+	province:9536 = {
+		# eu5_road_9536_9537
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:9536
+						this = province:9537
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_tibet }
+		}
+	}
+	province:9537 = {
+		# eu5_road_9537_9546
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:9537
+						this = province:9546
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_tibet }
+		}
+	}
+	province:9546 = {
+		# eu5_road_9532_9546
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:9532
+						this = province:9546
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_tibet }
+		}
+	}
+	province:9548 = {
+		# eu5_road_9548_10024
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:9548
+						this = province:10024
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_tibet }
+		}
+	}
+	province:9571 = {
+		# eu5_market_road_d_kham_d_u
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 14 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:9530
+						this = province:9566
+						this = province:9569
+						this = province:9571
+						this = province:9575
+						this = province:9576
+						this = province:9675
+						this = province:9677
+						this = province:9679
+						this = province:9680
+						this = province:9681
+						this = province:9683
+						this = province:9685
+						this = province:9688
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_tibet }
+		}
+	}
+	province:9608 = {
+		# eu5_global_land_00706
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 12 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:9514
+						this = province:9608
+						this = province:9627
+						this = province:9631
+						this = province:9633
+						this = province:9634
+						this = province:11072
+						this = province:11303
+						this = province:11304
+						this = province:11312
+						this = province:11315
+						this = province:11319
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_tibet }
+		}
+	}
+	province:9610 = {
+		# eu5_market_road_d_ngari_d_tarim
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 11 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:9608
+						this = province:9610
+						this = province:9630
+						this = province:9632
+						this = province:9635
+						this = province:9637
+						this = province:9639
+						this = province:10101
+						this = province:10103
+						this = province:10104
+						this = province:10118
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_tibet }
+		}
+		# eu5_market_road_d_ngari_d_punjab
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 11 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:9608
+						this = province:9610
+						this = province:9637
+						this = province:11130
+						this = province:11131
+						this = province:11134
+						this = province:11141
+						this = province:11144
+						this = province:11146
+						this = province:11148
+						this = province:11150
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_tibet }
+		}
+	}
+	province:9624 = {
+		# eu5_market_road_d_nepal_d_ngari
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 9 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:9608
+						this = province:9620
+						this = province:9621
+						this = province:9622
+						this = province:9624
+						this = province:9626
+						this = province:9628
+						this = province:11297
+						this = province:11301
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_tibet }
+		}
+	}
+	province:9627 = {
+		# eu5_global_land_00707
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 12 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:9514
+						this = province:9620
+						this = province:9621
+						this = province:9622
+						this = province:9624
+						this = province:9627
+						this = province:9628
+						this = province:9631
+						this = province:9633
+						this = province:9634
+						this = province:11297
+						this = province:11301
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_tibet }
+		}
+	}
+	province:9648 = {
+		# eu5_road_9645_9648
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:9645
+						this = province:9648
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_tibet }
+		}
+		# eu5_road_9648_9657
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:9648
+						this = province:9657
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_tibet }
+		}
+	}
+	province:9657 = {
+		# eu5_global_land_00717
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 8 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:9620
+						this = province:9622
+						this = province:9648
+						this = province:9649
+						this = province:9656
+						this = province:9657
+						this = province:11297
+						this = province:11301
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_tibet }
+		}
+		# eu5_road_9656_9657
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:9656
+						this = province:9657
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_tibet }
+		}
+	}
+	province:9660 = {
+		# eu5_global_land_00718
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 5 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:9656
+						this = province:9660
+						this = province:9675
+						this = province:9685
+						this = province:9686
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_tibet }
+		}
+	}
+	province:9689 = {
+		# eu5_market_road_d_gansu_d_longyou
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 13 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:9689
+						this = province:9694
+						this = province:9712
+						this = province:9714
+						this = province:9716
+						this = province:9773
+						this = province:9775
+						this = province:9777
+						this = province:9792
+						this = province:9794
+						this = province:9795
+						this = province:9796
+						this = province:9800
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_central_asia }
+		}
+		# eu5_market_road_d_gansu_d_tarim
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 17 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:9689
+						this = province:9695
+						this = province:9696
+						this = province:9698
+						this = province:9702
+						this = province:9703
+						this = province:9704
+						this = province:9705
+						this = province:10095
+						this = province:10096
+						this = province:10097
+						this = province:10099
+						this = province:10118
+						this = province:10120
+						this = province:10121
+						this = province:10122
+						this = province:10131
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_central_asia }
+		}
+	}
+	province:9695 = {
+		# eu5_road_9695_10077
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:9695
+						this = province:10077
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_central_asia }
+		}
+	}
+	province:9703 = {
+		# eu5_global_land_00649
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 6 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:8454
+						this = province:8456
+						this = province:8521
+						this = province:9689
+						this = province:9703
+						this = province:9704
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_central_asia }
+		}
+	}
+	province:9708 = {
+		# eu5_global_land_00701
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 9 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:9466
+						this = province:9706
+						this = province:9708
+						this = province:9774
+						this = province:9775
+						this = province:9778
+						this = province:9783
+						this = province:9792
+						this = province:9800
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_central_asia }
+		}
+	}
+	province:9794 = {
+		# eu5_global_land_00642
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 7 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:8443
+						this = province:9466
+						this = province:9706
+						this = province:9708
+						this = province:9743
+						this = province:9745
+						this = province:9794
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_central_asia }
+		}
+	}
+	province:9802 = {
+		# eu5_road_9800_9802
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:9800
+						this = province:9802
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_china }
+		}
+	}
+	province:9816 = {
+		# eu5_road_9816_9824
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:9816
+						this = province:9824
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_china }
+		}
+	}
+	province:9824 = {
+		# eu5_road_9802_9824
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:9802
+						this = province:9824
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_china }
+		}
+	}
+	province:9880 = {
+		# eu5_global_land_00728
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 6 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:9880
+						this = province:9894
+						this = province:9990
+						this = province:9994
+						this = province:10029
+						this = province:10030
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_china }
+		}
+	}
+	province:9892 = {
+		# eu5_road_9880_9892
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:9880
+						this = province:9892
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_china }
+		}
+	}
+	province:9897 = {
+		# eu5_market_road_d_chuandong_d_chuanxi
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 13 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:9880
+						this = province:9892
+						this = province:9894
+						this = province:9897
+						this = province:9900
+						this = province:9901
+						this = province:9904
+						this = province:9914
+						this = province:9990
+						this = province:10012
+						this = province:10030
+						this = province:10031
+						this = province:10032
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_china }
+		}
+		# eu5_road_9897_9904
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:9897
+						this = province:9904
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_china }
+		}
+	}
+	province:9900 = {
+		# eu5_road_9900_9914
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:9900
+						this = province:9914
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_china }
+		}
+	}
+	province:9901 = {
+		# eu5_road_9900_9901
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:9900
+						this = province:9901
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_china }
+		}
+	}
+	province:9902 = {
+		# eu5_market_road_d_chuandong_d_hubei
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 11 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:7166
+						this = province:7169
+						this = province:7170
+						this = province:7184
+						this = province:7186
+						this = province:7187
+						this = province:7196
+						this = province:7204
+						this = province:7224
+						this = province:9897
+						this = province:9902
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_china }
+		}
+	}
+	province:9904 = {
+		# eu5_road_9901_9904
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:9901
+						this = province:9904
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_china }
+		}
+	}
+	province:9914 = {
+		# eu5_road_9892_9914
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:9892
+						this = province:9914
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_china }
+		}
+	}
+	province:9993 = {
+		# eu5_market_road_d_chuanxi_d_shaanxi
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 18 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:9816
+						this = province:9821
+						this = province:9823
+						this = province:9825
+						this = province:9826
+						this = province:9828
+						this = province:9832
+						this = province:9838
+						this = province:9855
+						this = province:9856
+						this = province:9857
+						this = province:9990
+						this = province:9993
+						this = province:10001
+						this = province:10004
+						this = province:10008
+						this = province:10010
+						this = province:10011
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_china }
+		}
+	}
+	province:10012 = {
+		# eu5_road_9990_10012
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:9990
+						this = province:10012
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_china }
+		}
+	}
+	province:10021 = {
+		# eu5_road_10021_10025
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:10021
+						this = province:10025
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_china }
+		}
+	}
+	province:10024 = {
+		# eu5_road_10021_10024
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:10021
+						this = province:10024
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_china }
+		}
+	}
+	province:10025 = {
+		# eu5_road_9993_10025
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:9993
+						this = province:10025
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_china }
+		}
+	}
+	province:10077 = {
+		# eu5_road_10077_10079
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:10077
+						this = province:10079
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_central_asia }
+		}
+	}
+	province:10078 = {
+		# eu5_road_10078_10081
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:10078
+						this = province:10081
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_central_asia }
+		}
+	}
+	province:10081 = {
+		# eu5_road_10079_10081
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:10079
+						this = province:10081
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_central_asia }
+		}
+	}
+	province:10105 = {
+		# eu5_global_land_00712
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 10 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:9611
+						this = province:9612
+						this = province:9630
+						this = province:10101
+						this = province:10103
+						this = province:10105
+						this = province:10110
+						this = province:10115
+						this = province:10135
+						this = province:10136
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_tibet }
+		}
+	}
+	province:10107 = {
+		# eu5_global_land_00731
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 13 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:10078
+						this = province:10088
+						this = province:10090
+						this = province:10091
+						this = province:10092
+						this = province:10106
+						this = province:10107
+						this = province:10108
+						this = province:10110
+						this = province:10111
+						this = province:10112
+						this = province:10126
+						this = province:10127
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_central_asia }
+		}
+	}
+	province:10110 = {
+		# eu5_road_10110_10115
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:10110
+						this = province:10115
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_central_asia }
+		}
+	}
+	province:10115 = {
+		# eu5_road_10115_10136
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:10115
+						this = province:10136
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_central_asia }
+		}
+	}
+	province:10136 = {
+		# eu5_road_10135_10136
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:10135
+						this = province:10136
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_central_asia }
+		}
+	}
+	province:11018 = {
+		# eu5_market_road_d_awadh_d_bhojpur
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 5 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:11018
+						this = province:11019
+						this = province:11066
+						this = province:11069
+						this = province:11070
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_india }
+		}
+	}
+	province:11020 = {
+		# eu5_global_land_00797
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 6 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:11018
+						this = province:11020
+						this = province:11032
+						this = province:11034
+						this = province:11072
+						this = province:11075
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_india }
+		}
+		# eu5_global_land_00798
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 11 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:11018
+						this = province:11020
+						this = province:11041
+						this = province:11095
+						this = province:11711
+						this = province:11749
+						this = province:11751
+						this = province:11755
+						this = province:11757
+						this = province:11759
+						this = province:11766
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_india }
+		}
+	}
+	province:11033 = {
+		# eu5_market_road_d_awadh_d_doab
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 10 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:11018
+						this = province:11032
+						this = province:11033
+						this = province:11035
+						this = province:11093
+						this = province:11096
+						this = province:11097
+						this = province:11101
+						this = province:11108
+						this = province:11109
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_india }
+		}
+	}
+	province:11069 = {
+		# eu5_market_road_d_bhojpur_d_nepal
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 10 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:11048
+						this = province:11050
+						this = province:11055
+						this = province:11057
+						this = province:11060
+						this = province:11064
+						this = province:11066
+						this = province:11069
+						this = province:11070
+						this = province:11297
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_india }
+		}
+	}
+	province:11095 = {
+		# eu5_market_road_d_bhojpur_d_doab
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 14 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:11066
+						this = province:11071
+						this = province:11087
+						this = province:11088
+						this = province:11089
+						this = province:11090
+						this = province:11091
+						this = province:11093
+						this = province:11095
+						this = province:11096
+						this = province:11097
+						this = province:11101
+						this = province:11108
+						this = province:11109
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_india }
+		}
+	}
+	province:11111 = {
+		# eu5_market_road_d_doab_d_punjab
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 10 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:11108
+						this = province:11111
+						this = province:11115
+						this = province:11116
+						this = province:11118
+						this = province:11119
+						this = province:11120
+						this = province:11124
+						this = province:11148
+						this = province:11150
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_india }
+		}
+	}
+	province:11148 = {
+		# eu5_global_land_00811
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 16 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:11148
+						this = province:11153
+						this = province:11167
+						this = province:11169
+						this = province:11174
+						this = province:11190
+						this = province:11196
+						this = province:11197
+						this = province:11882
+						this = province:11883
+						this = province:11884
+						this = province:11887
+						this = province:11895
+						this = province:11900
+						this = province:11904
+						this = province:11913
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_india }
+		}
+	}
+	province:11149 = {
+		# eu5_global_land_00810
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 7 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:11148
+						this = province:11149
+						this = province:11158
+						this = province:11198
+						this = province:11199
+						this = province:11277
+						this = province:11282
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_india }
+		}
+	}
+	province:11198 = {
+		# eu5_market_road_d_punjab_d_upper_indus
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 9 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:11148
+						this = province:11155
+						this = province:11158
+						this = province:11198
+						this = province:11208
+						this = province:11277
+						this = province:11278
+						this = province:11284
+						this = province:11285
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_tibet }
+		}
+		# eu5_road_11158_11198
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:11158
+						this = province:11198
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_tibet }
+		}
+	}
+	province:11208 = {
+		# eu5_road_11198_11208
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:11198
+						this = province:11208
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_tibet }
+		}
+	}
+	province:11224 = {
+		# eu5_global_land_00446
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 15 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:5291
+						this = province:5293
+						this = province:5294
+						this = province:5432
+						this = province:5436
+						this = province:6972
+						this = province:6975
+						this = province:6977
+						this = province:11224
+						this = province:11226
+						this = province:11258
+						this = province:11277
+						this = province:11278
+						this = province:11285
+						this = province:11286
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_india }
+		}
+		# eu5_road_6975_11224
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:6975
+						this = province:11224
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_india }
+		}
+	}
+	province:11257 = {
+		# eu5_market_road_d_badakhshan_d_upper_indus
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 22 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:5291
+						this = province:5293
+						this = province:5294
+						this = province:5295
+						this = province:5325
+						this = province:5326
+						this = province:5328
+						this = province:11257
+						this = province:11259
+						this = province:11260
+						this = province:11262
+						this = province:11263
+						this = province:11264
+						this = province:11265
+						this = province:11267
+						this = province:11268
+						this = province:11269
+						this = province:11270
+						this = province:11277
+						this = province:11278
+						this = province:11279
+						this = province:11287
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_india }
+		}
+	}
+	province:11264 = {
+		# eu5_road_11226_11264
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:11226
+						this = province:11264
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_india }
+		}
+	}
+	province:11284 = {
+		# eu5_road_11208_11284
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:11208
+						this = province:11284
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_india }
+		}
+	}
+	province:11285 = {
+		# eu5_road_11284_11285
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:11284
+						this = province:11285
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_india }
+		}
+	}
+	province:11297 = {
+		# eu5_market_road_d_nepal_d_tsang
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 9 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:9645
+						this = province:9648
+						this = province:9656
+						this = province:9657
+						this = province:11297
+						this = province:11327
+						this = province:11339
+						this = province:11342
+						this = province:11344
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_india }
+		}
+	}
+	province:11327 = {
+		# eu5_road_9645_11327
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:9645
+						this = province:11327
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_india }
+		}
+	}
+	province:11342 = {
+		# eu5_market_road_d_bengal_d_nepal
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 11 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:11297
+						this = province:11326
+						this = province:11328
+						this = province:11329
+						this = province:11341
+						this = province:11342
+						this = province:11344
+						this = province:11402
+						this = province:11403
+						this = province:11404
+						this = province:11405
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_india }
+		}
+	}
+	province:11405 = {
+		# eu5_market_road_d_bengal_d_mithila
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 8 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:11405
+						this = province:11498
+						this = province:11502
+						this = province:11503
+						this = province:11504
+						this = province:11514
+						this = province:11515
+						this = province:11517
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_india }
+		}
+	}
+	province:11504 = {
+		# eu5_market_road_d_mithila_d_nepal
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 5 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:11297
+						this = province:11344
+						this = province:11504
+						this = province:11505
+						this = province:11507
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_india }
+		}
+	}
+	province:11516 = {
+		# eu5_road_11516_11517
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:11516
+						this = province:11517
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_india }
+		}
+	}
+	province:11640 = {
+		# eu5_road_11640_11645
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:11640
+						this = province:11645
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_india }
+		}
+		# eu5_road_11640_11647
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:11640
+						this = province:11647
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_india }
+		}
+	}
+	province:11647 = {
+		# eu5_road_11647_11648
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:11647
+						this = province:11648
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_india }
+		}
+	}
+	province:11648 = {
+		# eu5_road_11648_11879
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:11648
+						this = province:11879
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_india }
+		}
+	}
+	province:11650 = {
+		# eu5_road_11650_11651
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:11650
+						this = province:11651
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_india }
+		}
+	}
+	province:11651 = {
+		# eu5_road_11651_11652
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:11651
+						this = province:11652
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_india }
+		}
+	}
+	province:11652 = {
+		# eu5_road_11652_11654
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:11652
+						this = province:11654
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_india }
+		}
+	}
+	province:11654 = {
+		# eu5_road_11640_11654
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:11640
+						this = province:11654
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_india }
+		}
+	}
+	province:11749 = {
+		# eu5_road_11650_11749
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:11650
+						this = province:11749
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_india }
+		}
+	}
+	province:11879 = {
+		# eu5_road_11879_11880
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:11879
+						this = province:11880
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_india }
+		}
+	}
+	province:11880 = {
+		# eu5_road_11871_11880
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:11871
+						this = province:11880
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_india }
+		}
+	}
+	province:12254 = {
+		# eu5_market_road_d_arakhan_d_bengal
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 14 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:11395
+						this = province:11399
+						this = province:11405
+						this = province:11406
+						this = province:11407
+						this = province:11429
+						this = province:11431
+						this = province:11447
+						this = province:11451
+						this = province:12248
+						this = province:12251
+						this = province:12254
+						this = province:12255
+						this = province:12260
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_india }
+		}
+	}
+	province:14484 = {
+		# eu5_road_14484_14562
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:14484
+						this = province:14562
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:14492 = {
+		# eu5_road_14492_14496
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:14492
+						this = province:14496
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:14496 = {
+		# eu5_road_14496_14497
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:14496
+						this = province:14497
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:14497 = {
+		# eu5_road_14497_14498
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:14497
+						this = province:14498
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:14498 = {
+		# eu5_road_14484_14498
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:14484
+						this = province:14498
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:14560 = {
+		# eu5_road_14560_14563
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:14560
+						this = province:14563
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+	province:14563 = {
+		# eu5_road_14562_14563
+		every_road_in_province = {
+			limit = {
+				any_road_province = { count = 2 always = yes }
+				any_road_province = {
+					count = all
+					OR = {
+						this = province:14562
+						this = province:14563
+					}
+				}
+			}
+			eu5_set_silk_road_road_phase_effect = { SUB_REGION = region_silk_road_proper_occident }
+		}
+	}
+}

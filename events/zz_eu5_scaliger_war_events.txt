@@ -1,0 +1,62 @@
+﻿namespace = eu5_scaliger
+
+# Resolve the defection immediately; the visible events only report the result.
+eu5_scaliger.0001 = {
+	hidden = yes
+	trigger = {
+		scope:scaliger_war ?= {
+			using_cb = eu5_scaliger_war_cb
+			NOT = { has_variable = eu5_padua_defected }
+		}
+	}
+	immediate = {
+		scope:scaliger_war.primary_defender = {
+			save_scope_as = scaliger_defender
+			dynasty = { save_scope_as = target_dynasty }
+		}
+		title:c_padua = { save_scope_as = target_location }
+		title:d_commune_padua = { save_scope_as = target_country }
+		character:ver_cangrande_scala = { save_scope_as = target_character2 }
+		scope:scaliger_war = { set_variable = eu5_padua_defected }
+		eu5_scaliger_grant_padua_effect = yes
+		scope:padua_successor = { save_scope_as = target_character }
+		scope:scaliger_war = {
+			if = {
+				limit = { is_defender = scope:padua_successor }
+				remove_participant = scope:padua_successor
+			}
+			if = {
+				limit = { NOT = { is_attacker = scope:padua_successor } }
+				add_attacker = scope:padua_successor
+			}
+		}
+		trigger_event = eu5_scaliger.0002
+		scope:scaliger_defender = { trigger_event = eu5_scaliger.0003 }
+	}
+}
+
+# EU5 flavor_ver.1003.
+eu5_scaliger.0002 = {
+	type = character_event
+	title = eu5_scaliger.0002.t
+	desc = eu5_scaliger.0002.desc
+	theme = war
+	left_portrait = { character = scope:target_character animation = personality_bold }
+	option = {
+		name = eu5_scaliger.0002.a
+		custom_tooltip = eu5_scaliger_padua_defection_tt
+	}
+}
+
+# EU5 flavor_ver.1005.
+eu5_scaliger.0003 = {
+	type = character_event
+	title = eu5_scaliger.0003.t
+	desc = eu5_scaliger.0003.desc
+	theme = war
+	left_portrait = { character = scope:target_character animation = personality_bold }
+	option = {
+		name = eu5_scaliger.0003.a
+		custom_tooltip = eu5_scaliger_padua_defection_tt
+	}
+}

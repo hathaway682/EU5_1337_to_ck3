@@ -7577,7 +7577,7 @@ request_trade_monopoly_for_republic_interaction = {
 		scope:recipient = {
 			# Recipient is the market owner of a market
 			any_held_trade_market = {
-				trade_market_owner.holder = scope:recipient
+				trade_market_owner = scope:recipient
 			}
 		}
 	}
@@ -7607,7 +7607,7 @@ request_trade_monopoly_for_republic_interaction = {
 			custom_tooltip = {
 				text = no_trade_markets_without_complete_monopolies_desc
 				any_held_trade_market = {
-					trade_market_owner.holder = scope:recipient
+					trade_market_owner = scope:recipient
 					NOT = { has_complete_trade_monopoly = yes }
 				}
 			}
@@ -7616,7 +7616,7 @@ request_trade_monopoly_for_republic_interaction = {
 			limit = { exists = scope:trade_market }
 			custom_tooltip = {
 				text = request_trade_monopoly_for_character_interaction_market_owner_tt
-				scope:trade_market.trade_market_owner.county.holder ?= {
+				scope:trade_market.trade_market_owner ?= {
 					OR = {
 						this = scope:recipient
 						is_vassal_or_below_of = scope:recipient
@@ -8047,7 +8047,7 @@ request_trade_monopoly_for_trade_league_interaction = {
 		scope:recipient = {
 			# Recipient is the market owner of a market
 			any_held_trade_market = {
-				trade_market_owner.holder = scope:recipient
+				trade_market_owner = scope:recipient
 			}
 		}
 	}
@@ -8083,7 +8083,7 @@ request_trade_monopoly_for_trade_league_interaction = {
 			custom_tooltip = {
 				text = no_trade_markets_without_complete_monopolies_desc
 				any_held_trade_market = {
-					trade_market_owner.holder = scope:recipient
+					trade_market_owner = scope:recipient
 					NOT = { has_complete_trade_monopoly = yes }
 				}
 			}
@@ -8092,7 +8092,7 @@ request_trade_monopoly_for_trade_league_interaction = {
 			limit = { exists = scope:trade_market }
 			custom_tooltip = {
 				text = request_trade_monopoly_for_character_interaction_market_owner_tt
-				scope:trade_market.trade_market_owner.county.holder ?= {
+				scope:trade_market.trade_market_owner ?= {
 					OR = {
 						this = scope:recipient
 						is_vassal_or_below_of = scope:recipient
@@ -8446,7 +8446,7 @@ rescind_trade_monopoly_interaction = {
 	is_available = {
 		# Any ruler who is the market owner of a trade market has the power to rescind monopolies
 		any_held_trade_market = {
-			trade_market_owner.holder = root
+			trade_market_owner = root
 		}
 	}
 
@@ -8456,7 +8456,7 @@ rescind_trade_monopoly_interaction = {
 		scope:actor = {
 			# Any market where the actor is the market owner must have a monopoly held by recipient
 			any_held_trade_market = {
-				trade_market_owner.holder = scope:actor
+				trade_market_owner = scope:actor
 				any_trade_monopoly_for_market = {
 					trigger_if = {
 						limit = {
@@ -8503,7 +8503,7 @@ rescind_trade_monopoly_interaction = {
 					text = destroy_recipients_every_monopoly_in_market_desc
 					every_held_trade_market = {
 						limit = {
-							trade_market_owner.holder = scope:actor
+							trade_market_owner = scope:actor
 						}
 						every_trade_monopoly_for_market = {
 							limit = {
@@ -8643,7 +8643,7 @@ rescind_trade_monopoly_interaction = {
 		modifier = {
 			add = -25
 			any_held_trade_market = {
-				trade_market_owner.holder = scope:actor
+				trade_market_owner = scope:actor
 				any_trade_monopoly_for_market = {
 					exists = confederation_owner
 					confederation_owner.confederation_type = confederation_type:trade_league
