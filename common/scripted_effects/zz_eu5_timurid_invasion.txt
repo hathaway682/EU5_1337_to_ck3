@@ -105,16 +105,7 @@ eu5_timurid_start_transoxiana_wars_effect = {
 			government_has_flag = government_is_herder
 			is_ai = yes
 		}
-		create_title_and_vassal_change = {
-			type = swear_fealty
-			save_scope_as = timurid_herder_change
-			add_claim_on_loss = no
-		}
-		change_liege = {
-			liege = scope:timurid_founder
-			change = scope:timurid_herder_change
-		}
-		resolve_title_and_vassal_change = scope:timurid_herder_change
+		eu5_timurid_vassalize_herder_effect = yes
 	}
 }
 
@@ -195,6 +186,15 @@ eu5_timurid_campaign_batch_effect = {
 		if = {
 			limit = { scope:timurid_defender = { highest_held_title_tier >= tier_empire } }
 			eu5_timurid_declare_empire_war_effect = yes
+		}
+		else_if = {
+			limit = {
+				scope:timurid_defender = {
+					government_has_flag = government_is_herder
+					is_ai = yes
+				}
+			}
+			scope:timurid_defender = { eu5_timurid_vassalize_herder_effect = yes }
 		}
 		else = {
 			scope:timurid_defender = {
@@ -447,6 +447,24 @@ eu5_timurid_remove_nomadic_authority_effect = {
 		limit = { has_realm_law = nomadic_authority_5 }
 		remove_realm_law = nomadic_authority_5
 	}
+}
+
+# Recipient scope. Vassalize an AI herder neighbor directly without war.
+eu5_timurid_vassalize_herder_effect = {
+	if = {
+		limit = { is_tributary = yes }
+		end_tributary = yes
+	}
+	create_title_and_vassal_change = {
+		type = swear_fealty
+		save_scope_as = timurid_herder_change
+		add_claim_on_loss = no
+	}
+	change_liege = {
+		liege = scope:timur
+		change = scope:timurid_herder_change
+	}
+	resolve_title_and_vassal_change = scope:timurid_herder_change
 }
 
 # Recipient scope. Transfer the whole realm, ending an existing tributary contract first.
