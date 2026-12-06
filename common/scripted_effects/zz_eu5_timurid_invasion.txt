@@ -96,29 +96,6 @@ eu5_timurid_start_transoxiana_wars_effect = {
 		}
 		resolve_title_and_vassal_change = scope:timurid_herder_change
 	}
-	ordered_in_list = {
-		list = timurid_initial_targets
-		max = 1
-		check_range_bounds = no
-		limit = {
-			this != scope:timurid_founder
-			top_liege != scope:timurid_founder
-			NOT = { is_in_list = timurid_chagatai_subjects }
-			NAND = {
-				government_has_flag = government_is_herder
-				is_ai = yes
-			}
-		}
-		order_by = current_military_strength
-		save_temporary_scope_as = timurid_initial_defender
-		scope:timurid_founder = {
-			start_war = {
-				cb = eu5_timurid_invasion_cb
-				target = scope:timurid_initial_defender
-				target_title = title:k_transoxiana
-			}
-		}
-	}
 }
 
 eu5_timurid_war_target_evaluation_and_declaration_effect = {
