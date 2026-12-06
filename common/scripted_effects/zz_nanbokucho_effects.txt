@@ -112,3 +112,167 @@ nanbokucho_unification_effect = {
     }
     situation:nanbokucho = { end_situation = yes }
 }
+
+# Situation scope. Fill a vacant leadership from eligible supporters.
+nanbokucho_leadership_review_effect = {
+    if = {
+        limit = {
+            NOT = { any_situation_participant = { has_variable = nanbokucho_north_leader } }
+            situation_participant_group:nanbokucho_north ?= {
+                any_situation_group_participant = {
+                    is_landed = yes
+                    is_adult = yes
+                    NOT = { nanbokucho_is_emperor_trigger = yes }
+                }
+            }
+        }
+        every_ruler = {
+            limit = { has_variable = nanbokucho_north_leader }
+            remove_variable = nanbokucho_north_leader
+        }
+        situation_participant_group:nanbokucho_north = {
+            ordered_situation_group_participant = {
+                limit = {
+                    is_landed = yes
+                    is_adult = yes
+                    NOT = { nanbokucho_is_emperor_trigger = yes }
+                }
+                order_by = primary_title.tier
+                set_variable = nanbokucho_north_leader
+                recalculate_participant_group = situation:nanbokucho
+            }
+        }
+    }
+    if = {
+        limit = {
+            NOT = { any_situation_participant = { has_variable = nanbokucho_south_leader } }
+            situation_participant_group:nanbokucho_south ?= {
+                any_situation_group_participant = {
+                    is_landed = yes
+                    is_adult = yes
+                    NOT = { nanbokucho_is_emperor_trigger = yes }
+                }
+            }
+        }
+        every_ruler = {
+            limit = { has_variable = nanbokucho_south_leader }
+            remove_variable = nanbokucho_south_leader
+        }
+        situation_participant_group:nanbokucho_south = {
+            ordered_situation_group_participant = {
+                limit = {
+                    is_landed = yes
+                    is_adult = yes
+                    NOT = { nanbokucho_is_emperor_trigger = yes }
+                }
+                order_by = primary_title.tier
+                set_variable = nanbokucho_south_leader
+                recalculate_participant_group = situation:nanbokucho
+            }
+        }
+    }
+}
+
+# Character scope. The shogun's crown authority rises by one step.
+nanbokucho_north_unification_effect = {
+    title:e_japan.holder ?= {
+        if = { limit = { has_realm_law = crown_authority_N2 } add_realm_law = crown_authority_N1 }
+        else_if = { limit = { has_realm_law = crown_authority_N1 } add_realm_law = crown_authority_0 }
+        else_if = { limit = { has_realm_law = crown_authority_0 } add_realm_law = crown_authority_1 }
+        else_if = { limit = { has_realm_law = crown_authority_1 } add_realm_law = crown_authority_2 }
+        else_if = { limit = { has_realm_law = crown_authority_2 } add_realm_law = crown_authority_3 }
+    }
+    title:k_nancho_throne.holder ?= { destroy_title = title:k_nancho_throne }
+    situation:nanbokucho = { end_situation = yes }
+}
+
+# Character scope. Restore the Japanese realm and imperial title to the southern emperor.
+nanbokucho_south_unification_effect = {
+    title:k_nancho_throne.holder = { save_scope_as = nanbokucho_restored_emperor }
+    create_title_and_vassal_change = {
+        type = faction_demand
+        save_scope_as = nanbokucho_restoration_change
+        add_claim_on_loss = no
+    }
+    if = {
+        limit = { title:e_japan.holder != scope:nanbokucho_restored_emperor }
+        title:e_japan = {
+            change_title_holder_include_vassals = {
+                holder = scope:nanbokucho_restored_emperor
+                change = scope:nanbokucho_restoration_change
+            }
+        }
+    }
+    if = {
+        limit = { NOT = { title:k_chrysanthemum_throne.holder ?= scope:nanbokucho_restored_emperor } }
+        title:k_chrysanthemum_throne = {
+            change_title_holder = {
+                holder = scope:nanbokucho_restored_emperor
+                change = scope:nanbokucho_restoration_change
+            }
+        }
+    }
+    resolve_title_and_vassal_change = scope:nanbokucho_restoration_change
+    scope:nanbokucho_restored_emperor = { destroy_title = title:k_nancho_throne }
+    title:e_japan = {
+        set_variable = { name = administrative_ui_special_title value = title:k_chrysanthemum_throne }
+    }
+    title:e_japan.holder = {
+        every_vassal_or_below = {
+            add_to_list = nanbokucho_japan_vassals
+        }
+        nanbokucho_convert_to_ritsuryo_effect = yes
+        every_in_list = {
+            list = nanbokucho_japan_vassals
+            nanbokucho_convert_to_ritsuryo_effect = yes
+        }
+    }
+    situation:nanbokucho = { end_situation = yes }
+    scope:nanbokucho_restored_emperor = { trigger_event = tgp_japan_decision.9301 }
+}
+
+# Character scope.
+nanbokucho_convert_to_ritsuryo_effect = {
+    if = {
+        limit = { NOT = { government_has_flag = government_is_japan_administrative } }
+        change_to_administrative_holding_effect = yes
+        tgp_domicile_conversion_when_changing_government_type = {
+            NEW_DOMICILE_TYPE = japanese_manor
+            NEW_GOVERNMENT_TYPE = japan_administrative_government
+        }
+        change_government = japan_administrative_government
+    }
+}
+
+# Character scope. Destroy the Southern Court title, transfer the Chrysanthemum Throne to the Southern Emperor, and establish a mutual truce with Japan's holder.
+nanbokucho_peace_accord_effect = {
+    title:k_nancho_throne.holder = { save_scope_as = nanbokucho_southern_emperor }
+    title:e_japan.holder = { save_scope_as = nanbokucho_japan_holder }
+    if = {
+        limit = { NOT = { title:k_chrysanthemum_throne.holder ?= scope:nanbokucho_southern_emperor } }
+        create_title_and_vassal_change = {
+            type = faction_demand
+            save_scope_as = nanbokucho_peace_change
+            add_claim_on_loss = no
+        }
+        title:k_chrysanthemum_throne = {
+            change_title_holder = {
+                holder = scope:nanbokucho_southern_emperor
+                change = scope:nanbokucho_peace_change
+            }
+        }
+        resolve_title_and_vassal_change = scope:nanbokucho_peace_change
+    }
+    scope:nanbokucho_southern_emperor = {
+        destroy_title = title:k_nancho_throne
+        if = {
+            limit = { this != scope:nanbokucho_japan_holder }
+            add_truce_both_ways = {
+                character = scope:nanbokucho_japan_holder
+                years = 10
+                name = truce_nanbokucho_peace_accord
+            }
+        }
+    }
+    situation:nanbokucho = { end_situation = yes }
+}

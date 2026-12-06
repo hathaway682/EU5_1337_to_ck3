@@ -35,3 +35,14 @@ nanbokucho_opposing_courts_trigger = {
         }
     }
 }
+
+nanbokucho_peace_partner_aligned_trigger = {
+    OR = {
+        has_relation_friend = $ACTOR$
+        has_relation_best_friend = $ACTOR$
+        has_relation_lover = $ACTOR$
+        has_relation_soulmate = $ACTOR$
+        $ACTOR$ = { has_hook = prev }
+        puppeteer ?= $ACTOR$
+    }
+}
