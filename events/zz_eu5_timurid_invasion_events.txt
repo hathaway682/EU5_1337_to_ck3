@@ -595,6 +595,10 @@ eu5_timurid_invasion.2001 = {
 		hidden_effect = {
 			remove_character_flag = eu5_timurid_subjugation_pending
 			save_scope_as = timurid_defender
+			if = {
+				limit = { NOT = { exists = scope:timurid_campaign_kingdom } }
+				scope:timurid_target_county.kingdom ?= { save_scope_as = timurid_campaign_kingdom }
+			}
 			scope:timur = { eu5_timurid_campaign_batch_effect = { REFUSAL = yes } }
 		}
 		ai_chance = { base = 300 }
