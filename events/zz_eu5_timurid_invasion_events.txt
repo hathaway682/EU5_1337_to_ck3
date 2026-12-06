@@ -218,87 +218,6 @@ eu5_timurid_invasion.0001 = {
 						inheritable = yes
 						name = mongol_event_troops
 						men_at_arms = {
-							type = mangudai
-							stacks = 10
-						}
-						men_at_arms = {
-							type = horse_archers
-							stacks = 10
-						}
-						men_at_arms = {
-							type = steppe_raiders
-							stacks = 10
-						}
-						men_at_arms = {
-							type = steppe_raiders
-							stacks = 10
-						}
-						men_at_arms = {
-							type = nomad_lancers
-							stacks = 3
-						}
-						men_at_arms = {
-							type = bombard
-							stacks = 5
-						}
-						location = capital_province
-						origin = capital_province
-					}
-					spawn_army = {
-						uses_supply = no
-						inheritable = yes
-						name = mongol_event_troops
-						men_at_arms = {
-							type = mangudai
-							stacks = 10
-						}
-						men_at_arms = {
-							type = horse_archers
-							stacks = 10
-						}
-						men_at_arms = {
-							type = heavy_horse_archers
-							stacks = 10
-						}
-						men_at_arms = {
-							type = steppe_raiders
-							stacks = 10
-						}
-						men_at_arms = {
-							type = nomad_lancers
-							stacks = 3
-						}
-						men_at_arms = {
-							type = bombard
-							stacks = 5
-						}
-						location = capital_province
-						origin = capital_province
-					}
-					spawn_army = {
-						uses_supply = no
-						inheritable = yes
-						name = mongol_event_troops
-						men_at_arms = {
-							type = horse_archers
-							stacks = 5
-						}
-						men_at_arms = {
-							type = steppe_raiders
-							stacks = 20
-						}
-						men_at_arms = {
-							type = torch_bearers
-							stacks = 5
-						}
-						location = capital_province
-						origin = capital_province
-					}
-					spawn_army = {
-						uses_supply = no
-						inheritable = yes
-						name = mongol_event_troops
-						men_at_arms = {
 							type = horse_archers
 							stacks = 5
 						}
@@ -338,74 +257,6 @@ eu5_timurid_invasion.0001 = {
 						men_at_arms = {
 							type = bombard
 							stacks = 5
-						}
-						men_at_arms = {
-							type = bombard
-							stacks = 5
-						}
-						location = capital_province
-						origin = capital_province
-					}
-					spawn_army = {
-						uses_supply = no
-						inheritable = no
-						name = mongol_event_troops
-						levies = {
-							value = 5000
-						}
-						men_at_arms = {
-							type = horse_archers
-							stacks = 10
-						}
-						men_at_arms = {
-							type = horse_archers
-							stacks = 10
-						}
-						men_at_arms = {
-							type = light_horsemen
-							stacks = 10
-						}
-						men_at_arms = {
-							type = light_horsemen
-							stacks = 10
-						}
-						men_at_arms = {
-							type = armored_horsemen
-							stacks = 3
-						}
-						men_at_arms = {
-							type = bombard
-							stacks = 5
-						}
-						location = capital_province
-						origin = capital_province
-					}
-					spawn_army = {
-						uses_supply = no
-						inheritable = no
-						name = mongol_event_troops
-						levies = {
-							value = 5000
-						}
-						men_at_arms = {
-							type = horse_archers
-							stacks = 10
-						}
-						men_at_arms = {
-							type = horse_archers
-							stacks = 10
-						}
-						men_at_arms = {
-							type = light_horsemen
-							stacks = 10
-						}
-						men_at_arms = {
-							type = light_horsemen
-							stacks = 10
-						}
-						men_at_arms = {
-							type = armored_horsemen
-							stacks = 3
 						}
 						men_at_arms = {
 							type = bombard
@@ -576,6 +427,7 @@ eu5_timurid_invasion.2001 = {
 		}
 		ai_chance = {
 			base = 100
+			modifier = { add = 10000 government_has_flag = government_is_herder }
 			modifier = { add = 300 highest_held_title_tier = tier_county }
 			modifier = { add = 100 highest_held_title_tier = tier_duchy }
 			modifier = { add = 200 culture = { has_cultural_pillar = heritage_mongolic } }
@@ -601,7 +453,10 @@ eu5_timurid_invasion.2001 = {
 			}
 			scope:timur = { eu5_timurid_campaign_batch_effect = { REFUSAL = yes } }
 		}
-		ai_chance = { base = 300 }
+		ai_chance = {
+			base = 300
+			modifier = { factor = 0 government_has_flag = government_is_herder }
+		}
 	}
 
 	option = {
