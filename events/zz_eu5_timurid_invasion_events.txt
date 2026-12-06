@@ -638,6 +638,83 @@ eu5_timurid_invasion.2002 = {
 	}
 }
 
+eu5_timurid_invasion.2003 = {
+	type = character_event
+	title = eu5_timurid_invasion.2003.t
+	desc = eu5_timurid_invasion.2003.desc
+	theme = war
+	left_portrait = { character = scope:timur animation = personality_bold }
+
+	option = {
+		name = eu5_timurid_invasion.2003.surrender
+		trigger = {
+			scope:timur ?= {
+				is_alive = yes
+				is_landed = yes
+				this = title:e_timurids.holder
+			}
+			any_held_title = {
+				tier = tier_county
+				is_landless_type_title = no
+				kingdom = title:k_transoxiana
+			}
+		}
+		custom_tooltip = eu5_timurid_invasion.2003.surrender.tt
+		hidden_effect = {
+			remove_character_flag = eu5_timurid_chagatai_domain_pending
+			eu5_timurid_take_chagatai_transoxiana_domain_effect = yes
+		}
+	}
+
+	option = {
+		name = eu5_timurid_invasion.2003.refuse
+		trigger = {
+			scope:timur ?= {
+				is_alive = yes
+				is_landed = yes
+				this = title:e_timurids.holder
+			}
+			NOT = { is_at_war_with = scope:timur }
+		}
+		custom_tooltip = eu5_timurid_invasion.2003.refuse.tt
+		add_internal_flag = dangerous
+		hidden_effect = {
+			remove_character_flag = eu5_timurid_chagatai_domain_pending
+			scope:timur = {
+				start_war = {
+					cb = eu5_timurid_invasion_cb
+					target = root
+					target_title = title:k_transoxiana
+				}
+			}
+		}
+	}
+
+	option = {
+		name = eu5_timurid_invasion.2003.expired
+		trigger = {
+			OR = {
+				NOT = {
+					scope:timur ?= {
+						is_alive = yes
+						is_landed = yes
+						this = title:e_timurids.holder
+					}
+				}
+				NOT = {
+					any_held_title = {
+						tier = tier_county
+						is_landless_type_title = no
+						kingdom = title:k_transoxiana
+					}
+				}
+				is_at_war_with = scope:timur
+			}
+		}
+		hidden_effect = { remove_character_flag = eu5_timurid_chagatai_domain_pending }
+	}
+}
+
 # The founder settles after all intended kingdoms have joined the de jure empire.
 eu5_timurid_invasion.1005 = {
 	type = character_event
