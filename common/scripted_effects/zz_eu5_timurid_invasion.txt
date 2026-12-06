@@ -82,28 +82,40 @@ eu5_timurid_start_transoxiana_wars_effect = {
 			this != scope:timurid_founder
 			top_liege != scope:timurid_founder
 			NOT = { is_in_list = timurid_chagatai_subjects }
+			government_has_flag = government_is_herder
+			is_ai = yes
 		}
-		if = {
-			limit = { government_has_flag = government_is_herder is_ai = yes }
-			create_title_and_vassal_change = {
-				type = swear_fealty
-				save_scope_as = timurid_herder_change
-				add_claim_on_loss = no
-			}
-			change_liege = {
-				liege = scope:timurid_founder
-				change = scope:timurid_herder_change
-			}
-			resolve_title_and_vassal_change = scope:timurid_herder_change
+		create_title_and_vassal_change = {
+			type = swear_fealty
+			save_scope_as = timurid_herder_change
+			add_claim_on_loss = no
 		}
-		else = {
-			save_temporary_scope_as = timurid_initial_defender
-			scope:timurid_founder = {
-				start_war = {
-					cb = eu5_timurid_invasion_cb
-					target = scope:timurid_initial_defender
-					target_title = title:k_transoxiana
-				}
+		change_liege = {
+			liege = scope:timurid_founder
+			change = scope:timurid_herder_change
+		}
+		resolve_title_and_vassal_change = scope:timurid_herder_change
+	}
+	ordered_in_list = {
+		list = timurid_initial_targets
+		max = 1
+		check_range_bounds = no
+		limit = {
+			this != scope:timurid_founder
+			top_liege != scope:timurid_founder
+			NOT = { is_in_list = timurid_chagatai_subjects }
+			NAND = {
+				government_has_flag = government_is_herder
+				is_ai = yes
+			}
+		}
+		order_by = current_military_strength
+		save_temporary_scope_as = timurid_initial_defender
+		scope:timurid_founder = {
+			start_war = {
+				cb = eu5_timurid_invasion_cb
+				target = scope:timurid_initial_defender
+				target_title = title:k_transoxiana
 			}
 		}
 	}
@@ -165,9 +177,9 @@ eu5_timurid_war_target_evaluation_and_declaration_effect = {
 	}
 }
 
-# A campaign covers the kingdom containing its chosen border county.
+# A campaign targets only the chosen border ruler and their kingdom.
 eu5_timurid_campaign_batch_effect = {
-	scope:timurid_campaign_anchor.kingdom = { save_scope_as = timurid_campaign_kingdom }
+	scope:timurid_campaign_anchor.kingdom ?= { save_scope_as = timurid_campaign_kingdom }
 	if = {
 		limit = { always = $REFUSAL$ }
 		if = {
@@ -183,37 +195,14 @@ eu5_timurid_campaign_batch_effect = {
 		}
 	}
 	else = {
-		scope:timurid_campaign_kingdom = {
-			every_de_jure_county = {
-				limit = { eu5_timurid_campaign_enemy_county_trigger = yes }
-				add_to_temporary_list = timurid_campaign_counties
-			}
+		if = {
+			limit = { scope:timurid_defender = { highest_held_title_tier >= tier_empire } }
+			eu5_timurid_declare_empire_war_effect = yes
 		}
-		every_in_list = {
-			list = timurid_campaign_counties
-			limit = {
-				holder.top_liege = {
-					NOR = {
-						is_in_list = timurid_campaign_defenders
-						is_at_war_with = scope:timur
-						has_character_flag = eu5_timurid_subjugation_pending
-					}
-				}
-			}
-			save_scope_as = timurid_target_county
-			holder.top_liege = {
-				save_scope_as = timurid_defender
-				add_to_temporary_list = timurid_campaign_defenders
-			}
-			if = {
-				limit = { scope:timurid_defender = { highest_held_title_tier >= tier_empire } }
-				scope:timur = { eu5_timurid_declare_empire_war_effect = yes }
-			}
-			else = {
-				scope:timurid_defender = {
-					add_character_flag = { flag = eu5_timurid_subjugation_pending days = 180 }
-					trigger_event = eu5_timurid_invasion.2001
-				}
+		else = {
+			scope:timurid_defender = {
+				add_character_flag = { flag = eu5_timurid_subjugation_pending days = 180 }
+				trigger_event = eu5_timurid_invasion.2001
 			}
 		}
 	}
@@ -231,6 +220,7 @@ eu5_timurid_declare_empire_war_effect = {
 				limit = {
 					holder.top_liege = scope:timurid_defender
 					kingdom != title:k_caspian_steppe
+					any_neighboring_county = { holder.top_liege ?= scope:timur }
 				}
 				order_by = {
 					value = 0
@@ -243,6 +233,13 @@ eu5_timurid_declare_empire_war_effect = {
 				check_range_bounds = no
 				kingdom = { save_scope_as = timurid_ilkhanate_goal }
 			}
+		}
+		if = {
+			limit = {
+				NOT = { exists = scope:timurid_ilkhanate_goal }
+				scope:timurid_target_county.kingdom ?= { this != title:k_caspian_steppe }
+			}
+			scope:timurid_target_county.kingdom = { save_scope_as = timurid_ilkhanate_goal }
 		}
 		if = {
 			limit = { exists = scope:timurid_ilkhanate_goal }
