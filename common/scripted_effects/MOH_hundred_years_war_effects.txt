@@ -1,0 +1,919 @@
+﻿##################################################
+# 英法百年战争局势
+##################################################
+
+# Situation scope. Sends the phase message to players and records the history entry.
+moh_hyw_phase_started_effect = {
+	if = {
+		limit = {
+			trigger_if = {
+				limit = { exists = var:moh_hyw_last_phase }
+				NOT = { var:moh_hyw_last_phase = flag:$PHASE$ }
+			}
+			trigger_else = { always = yes }
+		}
+		record_situation_special_event = {
+			key = moh_hyw_$PHASE$_situation_phase_entry
+			phase = $PHASE$
+		}
+		set_variable = {
+			name = moh_hyw_last_phase
+			value = flag:$PHASE$
+		}
+		every_situation_participant = {
+			limit = { is_ai = no }
+			send_interface_message = {
+				type = msg_moh_hyw_phase
+				title = $PHASE$
+				desc = moh_hyw_phase_changed_to_$PHASE$_tt
+			}
+		}
+	}
+}
+
+# Situation scope
+moh_hyw_change_phase_effect = {
+	every_situation_sub_region = {
+		change_phase = $PHASE$
+	}
+}
+
+# Situation scope. Score-driven moves between Contention and the two Advantage phases.
+moh_hyw_monthly_phase_review_effect = {
+	save_temporary_scope_value_as = { name = moh_hyw_english_power value = moh_hyw_english_score }
+	save_temporary_scope_value_as = { name = moh_hyw_french_power value = moh_hyw_french_score }
+	save_temporary_scope_value_as = { name = moh_hyw_advantage_power value = moh_hyw_score_advantage_threshold }
+	save_temporary_scope_value_as = { name = moh_hyw_keep_power value = moh_hyw_score_advantage_keep_threshold }
+	if = {
+		limit = { situation_current_phase = moh_hyw_contention }
+		if = {
+			limit = { scope:moh_hyw_english_power >= scope:moh_hyw_advantage_power }
+			moh_hyw_change_phase_effect = { PHASE = moh_hyw_english_advantage }
+		}
+		else_if = {
+			limit = { scope:moh_hyw_french_power >= scope:moh_hyw_advantage_power }
+			moh_hyw_change_phase_effect = { PHASE = moh_hyw_french_advantage }
+		}
+	}
+	else_if = {
+		limit = { situation_current_phase = moh_hyw_english_advantage }
+		if = {
+			limit = { scope:moh_hyw_french_power >= scope:moh_hyw_advantage_power }
+			moh_hyw_change_phase_effect = { PHASE = moh_hyw_french_advantage }
+		}
+		else_if = {
+			limit = { scope:moh_hyw_english_power < scope:moh_hyw_keep_power }
+			moh_hyw_change_phase_effect = { PHASE = moh_hyw_contention }
+		}
+	}
+	else_if = {
+		limit = { situation_current_phase = moh_hyw_french_advantage }
+		if = {
+			limit = { scope:moh_hyw_english_power >= scope:moh_hyw_advantage_power }
+			moh_hyw_change_phase_effect = { PHASE = moh_hyw_english_advantage }
+		}
+		else_if = {
+			limit = { scope:moh_hyw_french_power < scope:moh_hyw_keep_power }
+			moh_hyw_change_phase_effect = { PHASE = moh_hyw_contention }
+		}
+	}
+}
+
+# Situation scope. Holds off the hostility decay for a year.
+moh_hyw_record_hostility_effect = {
+	set_variable = {
+		name = moh_hyw_recent_hostility
+		years = 1
+	}
+}
+
+# Hostile catalyst between two characters of opposite sides
+moh_hyw_triggered_catalyst_effect = {
+	if = {
+		limit = {
+			moh_hyw_first_and_second_are_opposite_sides_trigger = { FIRST = $ACTOR$ SECOND = $RECIPIENT$ }
+			situation:moh_hundred_years_war ?= { situation_top_has_catalyst = $CATALYST$ }
+		}
+		custom_tooltip = {
+			text = $CATALYST$_triggered_tt
+			situation:moh_hundred_years_war ?= {
+				trigger_situation_catalyst = $CATALYST$
+				moh_hyw_record_hostility_effect = yes
+			}
+		}
+		$ACTOR$ = { moh_hyw_add_involvement_effect = { AMOUNT = moh_hyw_involvement_catalyst_value } }
+	}
+}
+
+# Reconciling catalyst. Between two AI rulers it only counts once a year, so routine diplomacy
+# cannot hold the conflict back on its own.
+moh_hyw_reconciliation_catalyst_effect = {
+	if = {
+		limit = {
+			moh_hyw_first_and_second_are_opposite_sides_trigger = { FIRST = $ACTOR$ SECOND = $RECIPIENT$ }
+			situation:moh_hundred_years_war ?= { situation_top_has_catalyst = $CATALYST$ }
+			trigger_if = {
+				limit = {
+					$ACTOR$ = { is_ai = yes }
+					$RECIPIENT$ = { is_ai = yes }
+				}
+				situation:moh_hundred_years_war ?= {
+					NOT = { has_variable = moh_hyw_recent_$CATALYST$ }
+				}
+			}
+		}
+		custom_tooltip = {
+			text = $CATALYST$_triggered_tt
+			situation:moh_hundred_years_war ?= {
+				if = {
+					limit = {
+						$ACTOR$ = { is_ai = yes }
+						$RECIPIENT$ = { is_ai = yes }
+					}
+					set_variable = {
+						name = moh_hyw_recent_$CATALYST$
+						years = 1
+					}
+				}
+				trigger_situation_catalyst = $CATALYST$
+			}
+		}
+	}
+}
+
+# Catalyst without a counterpart
+moh_hyw_untargeted_catalyst_effect = {
+	if = {
+		limit = {
+			situation:moh_hundred_years_war ?= { situation_top_has_catalyst = $CATALYST$ }
+		}
+		custom_tooltip = {
+			text = $CATALYST$_triggered_tt
+			situation:moh_hundred_years_war ?= {
+				trigger_situation_catalyst = $CATALYST$
+				moh_hyw_record_hostility_effect = yes
+			}
+		}
+	}
+}
+
+# Character scope
+moh_hyw_add_involvement_effect = {
+	if = {
+		limit = {
+			has_variable = moh_hyw_involvement
+			exists = situation:moh_hundred_years_war
+		}
+		change_variable = {
+			name = moh_hyw_involvement
+			add = $AMOUNT$
+		}
+		if = {
+			limit = { has_character_modifier = moh_hyw_involvement_modifier }
+			remove_character_modifier = moh_hyw_involvement_modifier
+		}
+		if = {
+			limit = { var:moh_hyw_involvement >= moh_hyw_involvement_modifier_cap }
+			add_character_modifier = moh_hyw_involvement_modifier
+		}
+	}
+}
+
+# Character scope. Sets an allegiance and refreshes the participant group.
+moh_hyw_set_side_effect = {
+	if = {
+		limit = { moh_hyw_natural_side_is_$SIDE$_trigger = yes }
+		remove_variable = moh_hyw_side
+	}
+	else = {
+		set_variable = {
+			name = moh_hyw_side
+			value = flag:$SIDE$
+		}
+	}
+	situation:moh_hundred_years_war ?= {
+		save_temporary_scope_as = moh_hyw_situation
+	}
+	if = {
+		limit = { exists = scope:moh_hyw_situation }
+		recalculate_participant_group = scope:moh_hyw_situation
+		every_vassal_or_below = {
+			limit = { NOT = { has_variable = moh_hyw_side } }
+			recalculate_participant_group = scope:moh_hyw_situation
+		}
+	}
+}
+
+# War hooks. Expects scope:attacker and scope:defender.
+moh_hyw_war_declared_effect = {
+	if = {
+		limit = {
+			exists = situation:moh_hundred_years_war
+			moh_hyw_first_and_second_are_opposite_sides_trigger = { FIRST = scope:attacker SECOND = scope:defender }
+		}
+		# A war between the crowns ends any truce at once.
+		if = {
+			limit = {
+				moh_hyw_first_and_second_are_leaders_trigger = { FIRST = scope:attacker SECOND = scope:defender }
+			}
+			moh_hyw_enter_contention_effect = yes
+		}
+		else = {
+			moh_hyw_triggered_catalyst_effect = {
+				ACTOR = scope:attacker
+				RECIPIENT = scope:defender
+				CATALYST = catalyst_moh_hyw_war_declared
+			}
+		}
+	}
+}
+
+moh_hyw_war_won_effect = {
+	if = {
+		limit = {
+			exists = situation:moh_hundred_years_war
+			moh_hyw_first_and_second_are_opposite_sides_trigger = { FIRST = $WINNER$ SECOND = $LOSER$ }
+		}
+		moh_hyw_triggered_catalyst_effect = {
+			ACTOR = $WINNER$
+			RECIPIENT = $LOSER$
+			CATALYST = catalyst_moh_hyw_war_won
+		}
+		$WINNER$ = { moh_hyw_add_involvement_effect = { AMOUNT = moh_hyw_involvement_war_victory_value } }
+		$LOSER$ = { moh_hyw_add_involvement_effect = { AMOUNT = moh_hyw_involvement_war_defeat_value } }
+		scope:war ?= {
+			every_war_participant = {
+				limit = {
+					NOR = {
+						this = $WINNER$
+						this = $LOSER$
+					}
+					moh_hyw_is_partisan_trigger = yes
+				}
+				moh_hyw_add_involvement_effect = { AMOUNT = moh_hyw_involvement_war_participant_value }
+			}
+		}
+	}
+}
+
+##################################################
+# 罗贝尔·德·阿图瓦启动事件链（移植自EU5）
+##################################################
+moh_hyw_enter_contention_effect = {
+	situation:moh_hundred_years_war ?= {
+		if = {
+			limit = { situation_current_phase = moh_hyw_truce }
+			moh_hyw_change_phase_effect = { PHASE = moh_hyw_contention }
+		}
+	}
+}
+
+moh_hyw_initialize_robert_artois_effect = {
+	if = {
+		limit = {
+			NOT = { has_game_rule = Hundred_Years_War_struggle_disabled }
+			NOT = { has_global_variable = moh_hyw_ending_resolved }
+			moh_hyw_crowns_trigger = yes
+		}
+		# Ensure Robert III d'Artois is at the English court on 1337.4.1 start.
+		if = {
+			limit = {
+				character:eng_robert_iii_artois ?= {
+					is_alive = yes
+					is_landed = no
+					is_imprisoned = no
+					NOT = { is_courtier_of = title:k_england.holder }
+				}
+			}
+			title:k_england.holder = {
+				add_courtier = character:eng_robert_iii_artois
+			}
+		}
+		if = {
+			limit = {
+				exists = situation:moh_hundred_years_war
+				NOT = { has_global_variable = moh_hyw_robert_chain_started }
+				game_start_date < 1340.1.1
+				moh_hyw_robert_alive_in_england_trigger = yes
+				title:k_france.holder = { NOT = { is_at_war_with = title:k_england.holder } }
+			}
+			set_global_variable = moh_hyw_robert_chain_started
+			title:k_france.holder = {
+				trigger_event = {
+					id = Hundred_Years_War_struggle.1100
+					days = { 20 35 }
+				}
+			}
+		}
+	}
+	# Introduce the situation to the players present at the start.
+	situation:moh_hundred_years_war ?= {
+		every_situation_participant = {
+			limit = { is_ai = no }
+			trigger_event = Hundred_Years_War_struggle.0501
+		}
+	}
+}
+
+moh_hyw_review_robert_artois_effect = {
+	if = {
+		limit = {
+			NOT = { has_global_variable = moh_hyw_robert_artois_rewarded }
+			has_global_variable = moh_hyw_robert_provoked_war
+			moh_hyw_crowns_trigger = yes
+			title:k_england.holder = { is_at_war = no }
+			moh_hyw_robert_alive_in_england_trigger = yes
+			moh_hyw_england_holds_artois_trigger = yes
+		}
+		set_global_variable = moh_hyw_robert_artois_rewarded
+		title:k_england.holder = {
+			trigger_event = Hundred_Years_War_struggle.1105
+		}
+	}
+}
+
+moh_hyw_grant_artois_claims_to_england_effect = {
+	if = {
+		limit = { NOT = { has_claim_on = title:k_france } }
+		add_pressed_claim = title:k_france
+	}
+	if = {
+		limit = { NOT = { has_claim_on = title:c_lower_artois } }
+		add_pressed_claim = title:c_lower_artois
+	}
+	if = {
+		limit = { NOT = { has_claim_on = title:c_upper_artois } }
+		add_pressed_claim = title:c_upper_artois
+	}
+	if = {
+		limit = { NOT = { has_claim_on = title:c_amienois } }
+		add_pressed_claim = title:c_amienois
+	}
+	if = {
+		limit = { NOT = { has_claim_on = title:c_vermandois } }
+		add_pressed_claim = title:c_vermandois
+	}
+	if = {
+		limit = { NOT = { has_claim_on = title:c_beauvaisis } }
+		add_pressed_claim = title:c_beauvaisis
+	}
+}
+
+moh_hyw_grant_guyenne_claims_to_france_effect = {
+	if = {
+		limit = { NOT = { has_claim_on = title:d_guyenne } }
+		add_pressed_claim = title:d_guyenne
+	}
+	if = {
+		limit = { NOT = { has_claim_on = title:d_gascony } }
+		add_pressed_claim = title:d_gascony
+	}
+	title:d_poitou = {
+		every_de_jure_county = {
+			limit = {
+				holder ?= { top_liege = scope:moh_hyw_england }
+				root = { NOT = { has_claim_on = prev } }
+			}
+			root = { add_pressed_claim = prev }
+		}
+	}
+	title:d_guyenne = {
+		every_de_jure_county = {
+			limit = {
+				holder ?= { top_liege = scope:moh_hyw_england }
+				root = { NOT = { has_claim_on = prev } }
+			}
+			root = { add_pressed_claim = prev }
+		}
+	}
+	title:d_gascony = {
+		every_de_jure_county = {
+			limit = {
+				holder ?= { top_liege = scope:moh_hyw_england }
+				root = { NOT = { has_claim_on = prev } }
+			}
+			root = { add_pressed_claim = prev }
+		}
+	}
+}
+
+moh_hyw_grant_artois_to_robert_effect = {
+	create_title_and_vassal_change = {
+		type = granted
+		save_scope_as = moh_hyw_artois_change
+		add_claim_on_loss = no
+	}
+	if = {
+		limit = {
+			title:c_lower_artois.holder ?= {
+				top_liege = $LIEGE$
+				OR = {
+					this = $LIEGE$
+					is_ai = yes
+				}
+			}
+			$LIEGE$.capital_county != title:c_lower_artois
+		}
+		title:c_lower_artois = {
+			change_title_holder = {
+				holder = $RECIPIENT$
+				change = scope:moh_hyw_artois_change
+			}
+		}
+	}
+	if = {
+		limit = {
+			title:c_upper_artois.holder ?= {
+				top_liege = $LIEGE$
+				OR = {
+					this = $LIEGE$
+					is_ai = yes
+				}
+			}
+			$LIEGE$.capital_county != title:c_upper_artois
+		}
+		title:c_upper_artois = {
+			change_title_holder = {
+				holder = $RECIPIENT$
+				change = scope:moh_hyw_artois_change
+			}
+		}
+	}
+	if = {
+		limit = {
+			$INCLUDE_PONTHIEU$ = yes
+			title:c_ponthieu.holder ?= $LIEGE$
+			$LIEGE$.capital_county != title:c_ponthieu
+		}
+		title:c_ponthieu = {
+			change_title_holder = {
+				holder = $RECIPIENT$
+				change = scope:moh_hyw_artois_change
+			}
+		}
+	}
+	resolve_title_and_vassal_change = scope:moh_hyw_artois_change
+	if = {
+		limit = {
+			$RECIPIENT$ = {
+				is_landed = yes
+				OR = {
+					is_independent_ruler = yes
+					liege != $LIEGE$
+				}
+			}
+		}
+		create_title_and_vassal_change = {
+			type = swear_fealty
+			save_scope_as = moh_hyw_artois_liege_change
+			add_claim_on_loss = no
+		}
+		$RECIPIENT$ = {
+			change_liege = {
+				liege = $LIEGE$
+				change = scope:moh_hyw_artois_liege_change
+			}
+		}
+		resolve_title_and_vassal_change = scope:moh_hyw_artois_liege_change
+	}
+}
+
+##################################################
+# 和约
+##################################################
+# Expects scope:actor (the stronger crown) and scope:recipient
+moh_hyw_peace_treaty_effect = {
+	scope:actor = {
+		add_truce_both_ways = {
+			character = scope:recipient
+			years = 30
+			name = truce_hundred_years_war_ended
+		}
+		pay_short_term_gold = {
+			target = scope:recipient
+			gold = moh_hyw_treaty_pension_value
+		}
+		add_prestige = major_prestige_gain
+	}
+	scope:recipient = {
+		add_prestige = medium_prestige_gain
+	}
+	# The English crown gives up its title to France; France gives up its claims on the English-held land of the region.
+	title:k_england.holder ?= {
+		save_scope_as = moh_hyw_treaty_england
+		if = {
+			limit = { has_claim_on = title:k_france }
+			remove_claim = title:k_france
+		}
+		every_child = {
+			limit = { has_claim_on = title:k_france }
+			remove_claim = title:k_france
+		}
+	}
+	title:k_france.holder ?= {
+		every_claim = {
+			limit = {
+				tier = tier_county
+				title_province = { geographical_region = MOH_Hundred_Years_War_struggle_region }
+				exists = scope:moh_hyw_treaty_england
+				holder.top_liege ?= scope:moh_hyw_treaty_england
+			}
+			add_to_list = moh_hyw_treaty_claims
+		}
+		every_in_list = {
+			list = moh_hyw_treaty_claims
+			save_temporary_scope_as = moh_hyw_treaty_claim
+			title:k_france.holder = { remove_claim = scope:moh_hyw_treaty_claim }
+		}
+	}
+	moh_hyw_ending_involvement_renown_effect = yes
+}
+
+##################################################
+# 结局
+##################################################
+# Situation participants are rewarded for their Involvement when the war ends.
+# Expects scope:struggle_ender.
+moh_hyw_ending_involvement_renown_effect = {
+	situation:moh_hundred_years_war ?= {
+		every_situation_participant = {
+			limit = {
+				has_variable = moh_hyw_involvement
+				var:moh_hyw_involvement > 0
+				moh_hyw_is_partisan_trigger = yes
+				exists = dynasty
+			}
+			if = {
+				limit = { moh_hyw_is_leader_trigger = yes }
+				dynasty = { add_dynasty_prestige = prev.moh_hyw_leader_involvement_renown }
+			}
+			else = {
+				dynasty = { add_dynasty_prestige = prev.moh_hyw_member_involvement_renown }
+			}
+		}
+	}
+}
+
+# Ends the situation once an ending has been settled
+moh_hyw_end_situation_effect = {
+	situation:moh_hundred_years_war ?= { end_situation = yes }
+}
+
+# 法兰西完全胜利：将安茹帝国拆分给法兰西帝国与不列颠尼亚帝国；若持有或控制勃艮第王国50%以上法理伯爵领，一并纳入法兰西帝国法理
+moh_hyw_french_victory_de_jure_effect = {
+	title:k_france = { set_de_jure_liege_title = title:e_france }
+	title:k_brittany = { set_de_jure_liege_title = title:e_france }
+	title:k_england = { set_de_jure_liege_title = title:e_britannia }
+	title:k_wales = { set_de_jure_liege_title = title:e_britannia }
+	title:k_scotland = { set_de_jure_liege_title = title:e_britannia }
+	title:k_ireland = { set_de_jure_liege_title = title:e_britannia }
+	if = {
+		limit = { moh_hyw_french_controls_burgundy_trigger = yes }
+		title:k_burgundy = { set_de_jure_liege_title = title:e_france }
+	}
+}
+
+MOH_france_england_union_effect = {
+	add_prestige = medium_prestige_gain
+	add_piety = medium_piety_gain
+
+	title:e_angevin = {
+		save_scope_as = angevin_title
+	}
+	create_title_and_vassal_change = {
+		type = created
+		save_scope_as = change
+		add_claim_on_loss = no
+	}
+	title:e_angevin = {
+		change_title_holder = {
+			holder = root
+			change = scope:change
+		}
+	}
+	# title:k_france = {
+	# 	set_de_jure_liege_title = title:e_angevin
+	# }
+	# title:k_england = {
+	# 	set_de_jure_liege_title = title:e_angevin
+	# }
+	# title:k_wales = {
+	# 	set_de_jure_liege_title = title:e_angevin
+	# }
+	# title:k_burgundy = {
+	# 	set_de_jure_liege_title = title:e_angevin
+	# }
+	# title:k_brittany = {
+	# 	set_de_jure_liege_title = title:e_angevin
+	# }
+	resolve_title_and_vassal_change = scope:change
+	hidden_effect = { set_primary_title_to = title:e_angevin }
+
+	# 文化混合部分
+	culture = { save_scope_as = former_culture }
+	capital_county.title_province.culture = { save_scope_as = capital_culture }
+
+	# 如果首都文化是法兰克传承，且当前文化不是法兰克传承，则以首都文化为基础混合
+	if = {
+		limit = {
+			scope:capital_culture != scope:former_culture
+			NOT = { scope:former_culture = { has_cultural_pillar = heritage_frankish } }
+			scope:capital_culture = { has_cultural_pillar = heritage_frankish }
+			culture = {
+				OR = {
+					is_hybrid_culture = no
+					AND = {
+						NOT = { has_cultural_pillar = heritage_frankish }
+						NOT = { any_parent_culture = { has_cultural_pillar = heritage_frankish } }
+					}
+				}
+			}
+		}
+		scope:capital_culture = { save_scope_as = hybrid_culture }
+		create_hybrid_culture = scope:capital_culture
+	}
+
+	# 如果当前文化不是法兰克传承，则以法兰西文化为基础混合
+	else_if = {
+		limit = {
+			NOT = { scope:former_culture = { has_cultural_pillar = heritage_frankish } }
+			culture = {
+				OR = {
+					is_hybrid_culture = no
+					AND = {
+						NOT = { has_cultural_pillar = heritage_frankish }
+						NOT = { any_parent_culture = { has_cultural_pillar = heritage_frankish } }
+					}
+				}
+			}
+		}
+		culture:french = { save_scope_as = hybrid_culture }
+		create_hybrid_culture = culture:french
+	}
+
+	# 如果当前文化已经是法兰克传承（如法兰西），则以英格兰文化为基础混合
+	else_if = {
+		limit = {
+			culture = {
+				OR = {
+					is_hybrid_culture = no
+					AND = {
+						NOT = { has_cultural_pillar = heritage_frankish }
+						NOT = { any_parent_culture = { has_cultural_pillar = heritage_frankish } }
+					}
+				}
+			}
+		}
+		culture:english = { save_scope_as = hybrid_culture }
+		create_hybrid_culture = culture:english
+	}
+
+	# 如果已经是混合文化，则直接保存
+	else = {
+		scope:former_culture = { save_scope_as = new_culture }
+	}
+
+	if = {
+		limit = { exists = scope:new_culture }
+		capital_county = { set_county_culture = scope:new_culture }
+		scope:new_culture = {
+			# 如果混合文化包含法兰克传承，设置安茹姓名列表
+			if = {
+				limit = {
+					OR = {
+						has_cultural_pillar = heritage_frankish
+						any_parent_culture = { has_cultural_pillar = heritage_frankish }
+					}
+				}
+				set_name_list = name_list_angevin
+			}
+			hidden_effect = {
+				# 保留当前文化的语言
+				if = {
+					limit = {
+						NOT = { has_same_culture_language = scope:former_culture }
+					}
+					set_language_from = scope:former_culture
+				}
+				# 如果存在混合文化，保留其传承
+				if = {
+					limit = {
+						exists = scope:hybrid_culture
+						NOT = { has_same_culture_heritage = scope:hybrid_culture }
+					}
+					set_heritage_from = scope:hybrid_culture
+				}
+			}
+		}
+	}
+	else = {
+		show_as_tooltip = {
+			if = {
+				limit = { exists = scope:hybrid_culture }
+				custom_tooltip = angevin_decision_hybrid_tt
+			}
+		}
+	}
+}
+
+MOH_Hundred_Years_War_struggle_de_jure_change_roman_effect = {
+	if = {
+		limit = {
+			has_title = title:h_roman_empire
+		}
+		every_kingdom = {
+			limit = {
+				is_titular = no
+				title_capital_county.title_province = { geographical_region = MOH_Hundred_Years_War_struggle_region }
+			}
+			set_de_jure_liege_title = title:h_roman_empire
+		}
+	}
+	else_if = {
+		limit = {
+			has_title = title:e_byzantium
+		}
+		every_kingdom = {
+			limit = {
+				is_titular = no
+				title_capital_county.title_province = { geographical_region = MOH_Hundred_Years_War_struggle_region }
+			}
+			set_de_jure_liege_title = title:e_byzantium
+		}
+	}
+	else_if = {
+		limit = {
+			has_title = title:e_western_roman_empire
+		}
+		every_kingdom = {
+			limit = {
+				is_titular = no
+				title_capital_county.title_province = { geographical_region = MOH_Hundred_Years_War_struggle_region }
+			}
+			set_de_jure_liege_title = title:e_western_roman_empire
+		}
+	}
+}
+
+MOH_Hundred_Years_War_struggle_de_jure_change_persian_effect = {
+	if = {
+		limit = {
+			has_title = title:e_persia
+		}
+		every_kingdom = {
+			limit = {
+				is_titular = no
+				title_capital_county.title_province = { geographical_region = MOH_Hundred_Years_War_struggle_region }
+			}
+			set_de_jure_liege_title = title:e_persia
+		}
+	}
+}
+
+MOH_Hundred_Years_War_struggle_de_jure_change_regional_effect = {
+	every_kingdom = {
+		limit = {
+			is_titular = no
+			root = { completely_controls = prev }
+			title_capital_county.title_province = {
+				geographical_region = MOH_Hundred_Years_War_struggle_region
+			}
+		}
+		set_de_jure_liege_title = root.primary_title
+	}
+}
+
+##################################################
+# 百年战争特色
+##################################################
+# Situation scope, yearly. Standing bonuses that follow the crowns rather than the person.
+moh_hyw_yearly_crown_bonuses_effect = {
+	# 敕令军
+	if = {
+		limit = { has_global_variable = moh_hyw_ordonnance_established }
+		every_situation_participant = {
+			limit = { moh_hyw_is_french_leader_trigger = yes }
+			add_character_modifier = {
+				modifier = moh_hyw_compagnies_dordonnance_modifier
+				years = 1
+			}
+		}
+	}
+	# 加来羊毛集散地
+	every_situation_participant = {
+		limit = {
+			moh_hyw_is_english_leader_trigger = yes
+			title:c_guines.holder ?= {
+				OR = {
+					this = prev
+					top_liege = prev
+				}
+			}
+		}
+		add_character_modifier = {
+			modifier = moh_hyw_calais_staple_modifier
+			years = 1
+		}
+	}
+}
+
+# Situation scope. Counts the years of unbroken truce; a generation of quiet ends the war.
+moh_hyw_yearly_truce_review_effect = {
+	if = {
+		limit = { situation_current_phase = moh_hyw_truce }
+		change_variable = {
+			name = moh_hyw_truce_years
+			add = 1
+		}
+		if = {
+			limit = { var:moh_hyw_truce_years >= moh_hyw_truce_fade_years }
+			every_situation_participant = {
+				limit = { is_ai = no }
+				trigger_event = Hundred_Years_War_struggle.2010
+			}
+			moh_hyw_ending_involvement_renown_effect = yes
+			set_global_variable = moh_hyw_ending_resolved
+			end_situation = yes
+		}
+	}
+	else = {
+		remove_variable = moh_hyw_truce_years
+	}
+}
+
+##################################################
+# 历史走向：两顶王冠都由AI控制时
+# 1449年图尔停战期满后法军收复诺曼底，1451年转攻加斯科涅，
+# 英格兰在大陆只剩加来时，战争于1453年前后以法兰西胜利告终。
+##################################################
+# Situation scope, monthly
+moh_hyw_ai_historical_course_effect = {
+	if = {
+		limit = {
+			current_date >= 1449.4.1
+			NOT = { has_global_variable = moh_hyw_ending_resolved }
+			moh_hyw_ai_historical_course_trigger = yes
+		}
+		# 收复诺曼底
+		if = {
+			limit = {
+				NOT = { has_global_variable = moh_hyw_normandy_campaign }
+				moh_hyw_england_holds_in_duchy_trigger = { DUCHY = title:d_normandy }
+				moh_hyw_french_campaign_possible_trigger = yes
+			}
+			set_global_variable = {
+				name = moh_hyw_normandy_campaign
+				years = 5
+			}
+			moh_hyw_start_french_campaign_effect = { DUCHY = title:d_normandy }
+		}
+		# 收复加斯科涅
+		else_if = {
+			limit = {
+				current_date >= 1451.1.1
+				NOT = { has_global_variable = moh_hyw_gascony_campaign }
+				NOT = { moh_hyw_england_holds_in_duchy_trigger = { DUCHY = title:d_normandy } }
+				moh_hyw_england_holds_in_duchy_trigger = { DUCHY = title:d_gascogne }
+				moh_hyw_french_campaign_possible_trigger = yes
+			}
+			set_global_variable = {
+				name = moh_hyw_gascony_campaign
+				years = 5
+			}
+			moh_hyw_start_french_campaign_effect = { DUCHY = title:d_gascogne }
+		}
+		# 卡斯蒂永之后
+		if = {
+			limit = {
+				current_date >= 1453.7.17
+				moh_hyw_france_english_footholds_cleared_trigger = yes
+				title:k_france.holder = { NOT = { is_at_war_with = title:k_england.holder } }
+			}
+			title:k_france.holder = { trigger_event = Hundred_Years_War_struggle.1000 }
+		}
+	}
+}
+
+moh_hyw_start_french_campaign_effect = {
+	title:k_england.holder = {
+		save_scope_as = moh_hyw_england
+		if = {
+			limit = { NOT = { has_character_modifier = moh_hyw_lancastrian_crisis_modifier } }
+			add_character_modifier = {
+				modifier = moh_hyw_lancastrian_crisis_modifier
+				years = 10
+			}
+		}
+	}
+	title:k_france.holder = {
+		add_character_modifier = {
+			modifier = moh_hyw_french_reconquest_modifier
+			years = 5
+		}
+		start_war = {
+			casus_belli = individual_duchy_de_jure_cb
+			target = scope:moh_hyw_england
+			target_title = $DUCHY$
+		}
+	}
+}

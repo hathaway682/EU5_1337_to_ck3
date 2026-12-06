@@ -1,0 +1,37 @@
+﻿nanbokucho_is_emperor_trigger = {
+    OR = {
+        this = title:k_chrysanthemum_throne.holder
+        this = title:k_nancho_throne.holder
+    }
+}
+
+nanbokucho_is_north_trigger = {
+    top_participant_group:nanbokucho ?= {
+        OR = {
+            participant_group_type = nanbokucho_north
+            participant_group_type = nanbokucho_north_leader
+        }
+    }
+}
+
+nanbokucho_is_south_trigger = {
+    top_participant_group:nanbokucho ?= {
+        OR = {
+            participant_group_type = nanbokucho_south
+            participant_group_type = nanbokucho_south_leader
+        }
+    }
+}
+
+nanbokucho_opposing_courts_trigger = {
+    OR = {
+        AND = {
+            $FIRST$ = { nanbokucho_is_north_trigger = yes }
+            $SECOND$ = { nanbokucho_is_south_trigger = yes }
+        }
+        AND = {
+            $FIRST$ = { nanbokucho_is_south_trigger = yes }
+            $SECOND$ = { nanbokucho_is_north_trigger = yes }
+        }
+    }
+}

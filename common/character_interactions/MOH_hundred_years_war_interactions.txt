@@ -1,0 +1,234 @@
+﻿# 英法百年战争局势：缔结和约
+# The crown with the upper hand offers a lasting peace; it buys the other crown off with a
+# pension, as at Picquigny, and both sides drop their claims. The situation ends.
+moh_hyw_peace_treaty_interaction = {
+	icon = gg_compromise_interaction
+	category = interaction_category_situation
+
+	ai_maybe = yes
+	ai_min_reply_days = 4
+	ai_max_reply_days = 9
+	popup_on_receive = yes
+	pause_on_receive = yes
+
+	common_interaction = yes
+
+	desc = moh_hyw_peace_treaty_interaction_desc
+
+	greeting = positive
+	notification_text = MOH_HYW_PEACE_TREATY_INTERACTION_NOTIFICATION
+
+	is_available = {
+		exists = situation:moh_hundred_years_war
+		is_independent_ruler = yes
+		is_at_war = no
+	}
+
+	is_shown = {
+		moh_hyw_first_and_second_are_leaders_trigger = { FIRST = scope:actor SECOND = scope:recipient }
+	}
+
+	is_valid_showing_failures_only = {
+		scope:actor = {
+			custom_tooltip = {
+				text = moh_hyw_not_leader_tt
+				moh_hyw_is_leader_trigger = yes
+			}
+			custom_tooltip = {
+				text = moh_hyw_upper_hand_tt
+				moh_hyw_has_upper_hand_trigger = yes
+			}
+			custom_tooltip = {
+				text = moh_hyw_treaty_leader_has_involvement_tt
+				has_variable = moh_hyw_involvement
+				var:moh_hyw_involvement >= moh_hyw_involvement_minimum_treaty_value
+			}
+			NOT = { is_at_war_with = scope:recipient }
+		}
+	}
+
+	send_option = {
+		is_valid = {
+			scope:actor = { has_usable_hook = scope:recipient }
+			scope:recipient = { is_ai = yes }
+		}
+		flag = hook
+		localization = SCHEME_HOOK
+	}
+	should_use_extra_icon = {
+		scope:actor = { has_strong_usable_hook = scope:recipient }
+	}
+	extra_icon = "gfx/interface/icons/character_interactions/hook_strong.dds"
+
+	send_options_exclusive = no
+
+	cooldown = { years = 5 }
+
+	cost = {
+		prestige = massive_prestige_value
+	}
+
+	on_accept = {
+		scope:actor = {
+			if = {
+				limit = { scope:hook = yes }
+				use_hook = scope:recipient
+			}
+			show_as_tooltip = { moh_hyw_peace_treaty_effect = yes }
+			trigger_event = Hundred_Years_War_struggle.2000
+		}
+		scope:recipient = {
+			trigger_event = Hundred_Years_War_struggle.2000
+		}
+		custom_description_no_bullet = { text = moh_hyw_end_situation_tt }
+		situation:moh_hundred_years_war = {
+			every_situation_participant = {
+				limit = {
+					is_ai = no
+					this != scope:actor
+					this != scope:recipient
+				}
+				trigger_event = Hundred_Years_War_struggle.2001
+			}
+		}
+	}
+
+	on_decline = {
+		scope:actor = { trigger_event = Hundred_Years_War_struggle.2002 }
+	}
+
+	ai_accept = {
+		base = -50
+
+		modifier = { # Weak hook
+			scope:hook = yes
+			add = 100
+			scope:actor = { NOT = { has_strong_hook = scope:recipient } }
+			desc = SCHEME_WEAK_HOOK_USED
+		}
+		modifier = { # Strong Hook
+			scope:hook = yes
+			add = 200
+			scope:actor = { has_strong_hook = scope:recipient }
+			desc = SCHEME_STRONG_HOOK_USED
+		}
+
+		# The weaker the recipient's side, the more welcome the peace
+		modifier = {
+			scope:recipient = { moh_hyw_is_english_trigger = yes }
+			add = {
+				value = 50
+				subtract = moh_hyw_english_score_percentage
+			}
+			desc = MOH_HYW_ENGLISH_SCORE
+		}
+		modifier = {
+			scope:recipient = { moh_hyw_is_french_trigger = yes }
+			add = {
+				value = 50
+				subtract = moh_hyw_french_score_percentage
+			}
+			desc = MOH_HYW_FRENCH_SCORE
+		}
+
+		# A long contention wears down the will to fight
+		modifier = {
+			situation:moh_hundred_years_war ?= {
+				exists = var:moh_hyw_contention_years
+				var:moh_hyw_contention_years >= moh_hyw_contention_weariness_years
+			}
+			add = 25
+			desc = MOH_HYW_WAR_WEARINESS
+		}
+
+		# The English crown has a claim on France to give up
+		modifier = {
+			scope:recipient = { has_claim_on = title:k_france }
+			add = -25
+			desc = MOH_HYW_GIVING_UP_THE_FRENCH_CROWN
+		}
+
+		# Important Relations
+		modifier = {
+			scope:recipient = { has_relation_best_friend = scope:actor }
+			add = 20
+			desc = offer_vassalization_interaction_aibehavior_best_friend_tt
+		}
+		modifier = {
+			scope:recipient = { has_relation_soulmate = scope:actor }
+			add = 20
+			desc = WE_ARE_SOULMATES
+		}
+		modifier = {
+			scope:recipient = { has_relation_rival = scope:actor }
+			add = -20
+			desc = WE_ARE_RIVALS
+		}
+		modifier = {
+			scope:recipient = { has_relation_nemesis = scope:actor }
+			add = -40
+			desc = WE_ARE_NEMESES
+		}
+
+		opinion_modifier = {
+			who = scope:recipient
+			opinion_target = scope:actor
+			multiplier = 1
+			desc = AI_SIMPLE_OPINION_REASON
+		}
+	}
+
+	ai_targets = {
+		ai_recipients = neighboring_rulers
+		ai_recipients = scripted_relations
+		ai_recipients = hooked_characters
+	}
+
+	ai_frequency_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 0
+		kingdom = 24
+		empire = 24
+		hegemony = 24
+	}
+
+	ai_will_do = {
+		base = 0
+		modifier = {
+			add = 25
+			situation:moh_hundred_years_war ?= {
+				exists = var:moh_hyw_contention_years
+				var:moh_hyw_contention_years >= moh_hyw_contention_weariness_years
+			}
+		}
+		modifier = {
+			add = 25
+			ai_compassion > 0
+		}
+		modifier = {
+			scope:recipient = {
+				is_ai = yes
+				opinion = {
+					target = scope:actor
+					value >= 50
+				}
+			}
+			add = 25
+		}
+		modifier = {
+			scope:recipient = { is_ai = yes }
+			scope:actor = { has_strong_hook = scope:recipient }
+			add = 500
+		}
+		modifier = {
+			scope:actor = { has_relation_rival = scope:recipient }
+			add = -50
+		}
+		# Left alone, the AI crowns follow the historical course to 1453
+		modifier = {
+			factor = 0
+			moh_hyw_ai_historical_course_trigger = yes
+		}
+	}
+}

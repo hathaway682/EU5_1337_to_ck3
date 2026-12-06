@@ -1,0 +1,555 @@
+﻿# 英法百年战争
+# 仿照原版归尔甫派与吉伯林派局势：英王与法王各领一派，按双方在局势区域内持有的伯爵领计算势力。
+# 间歇（停息）→ 拉锯（动荡）由诱因推动；拉锯中某方势力达到70%进入该方得势阶段。
+moh_hundred_years_war = {
+	situation_group_type = major
+	is_unique = yes
+	keep_full_history = yes
+	map_mode = participant_groups_inside_realm
+	illustration = "gfx/interface/illustrations/event_story/Hundred_Years_War_struggle.dds"
+	icon = { reference = "gfx/interface/moh_hyw/situation_icon.dds" }
+	sort_order = 50
+
+	##################################################
+	# Regions
+	##################################################
+	sub_regions = {
+		core = {
+			icon = "gfx/interface/moh_hyw/situation_icon.dds"
+			illustration = "gfx/interface/illustrations/event_story/Hundred_Years_War_struggle.dds"
+			geographical_regions = { MOH_Hundred_Years_War_struggle_region }
+		}
+	}
+
+	##################################################
+	# On Actions
+	##################################################
+	on_start = {
+		every_situation_participant = {
+			limit = { NOT = { has_variable = moh_hyw_involvement } }
+			set_variable = {
+				name = moh_hyw_involvement
+				value = moh_hyw_involvement_base_value
+			}
+		}
+	}
+
+	on_end = {
+		every_situation_participant = {
+			remove_variable = moh_hyw_involvement
+			remove_variable = moh_hyw_side
+		}
+	}
+
+	on_monthly = {
+		moh_hyw_review_robert_artois_effect = yes
+		moh_hyw_monthly_phase_review_effect = yes
+		moh_hyw_ai_historical_course_effect = yes
+		# Characters who become participants by gaining a title skip on_join
+		every_situation_participant = {
+			limit = { NOT = { has_variable = moh_hyw_involvement } }
+			set_variable = {
+				name = moh_hyw_involvement
+				value = moh_hyw_involvement_base_value
+			}
+		}
+		# A crown left without any holder ends the situation.
+		if = {
+			limit = {
+				OR = {
+					NOT = { exists = title:k_england.holder }
+					NOT = { exists = title:k_france.holder }
+				}
+			}
+			every_situation_participant = {
+				limit = { is_ai = no }
+				send_interface_message = {
+					type = msg_moh_hyw_phase
+					title = moh_hyw_situation_ended_message
+					desc = moh_hyw_situation_ended_no_crown_desc
+				}
+			}
+			end_situation = yes
+		}
+	}
+
+	on_yearly = {
+		moh_hyw_yearly_crown_bonuses_effect = yes
+		# Hostility only cools after a full year without a hostile catalyst
+		if = {
+			limit = {
+				NOT = { has_variable = moh_hyw_recent_hostility }
+				situation_current_phase = moh_hyw_truce
+				situation_top_has_catalyst = catalyst_moh_hyw_hostility_decay
+				situation_top_sub_region = { phase_takeover_points:moh_hyw_contention > 0 }
+			}
+			trigger_situation_catalyst = catalyst_moh_hyw_hostility_decay
+		}
+		if = {
+			limit = { situation_current_phase = moh_hyw_contention }
+			change_variable = {
+				name = moh_hyw_contention_years
+				add = 1
+			}
+		}
+		# The leader of the side with the upper hand gains Involvement every year
+		if = {
+			limit = { situation_current_phase = moh_hyw_english_advantage }
+			every_situation_participant = {
+				limit = { moh_hyw_is_english_leader_trigger = yes }
+				moh_hyw_add_involvement_effect = { AMOUNT = moh_hyw_involvement_interaction_value }
+			}
+		}
+		if = {
+			limit = { situation_current_phase = moh_hyw_french_advantage }
+			every_situation_participant = {
+				limit = { moh_hyw_is_french_leader_trigger = yes }
+				moh_hyw_add_involvement_effect = { AMOUNT = moh_hyw_involvement_interaction_value }
+			}
+		}
+		# Last, as it can end the situation
+		moh_hyw_yearly_truce_review_effect = yes
+	}
+
+	on_join = {
+		if = {
+			limit = { NOT = { has_variable = moh_hyw_involvement } }
+			set_variable = {
+				name = moh_hyw_involvement
+				value = moh_hyw_involvement_base_value
+			}
+		}
+		if = {
+			limit = { is_ai = no }
+			trigger_event = Hundred_Years_War_struggle.0501
+		}
+	}
+
+	on_leave = {
+		if = {
+			limit = {
+				is_alive = yes
+				has_variable = moh_hyw_involvement
+			}
+			remove_variable = moh_hyw_involvement
+		}
+	}
+
+	##################################################
+	# Groups
+	##################################################
+	participant_groups = {
+		# read order is first valid
+		english_leader = {
+			icon = "gfx/interface/moh_hyw/group_english_leader.dds"
+			require_realm_in_sub_region = yes
+			map_color = { 0.75 0.12 0.12 }
+
+			opposite_participant_group = {
+				french_member french_leader
+			}
+			opposite_participant_group_opinion = -20
+
+			is_character_valid = {
+				has_title = title:k_england
+			}
+		}
+		french_leader = {
+			icon = "gfx/interface/moh_hyw/group_french_leader.dds"
+			require_realm_in_sub_region = yes
+			map_color = { 0.10 0.25 0.70 }
+
+			opposite_participant_group = {
+				english_member english_leader
+			}
+			opposite_participant_group_opinion = -20
+
+			is_character_valid = {
+				has_title = title:k_france
+			}
+		}
+		english_member = {
+			icon = "gfx/interface/moh_hyw/group_english_member.dds"
+			require_realm_in_sub_region = yes
+			require_domicile_in_sub_region = yes
+			map_color = { 0.90 0.45 0.40 }
+
+			opposite_participant_group = {
+				french_member french_leader
+			}
+			opposite_participant_group_opinion = -20
+
+			is_character_valid = {
+				NOT = { government_has_flag = government_is_landless_adventurer }
+				moh_hyw_aligned_english_trigger = yes
+			}
+		}
+		french_member = {
+			icon = "gfx/interface/moh_hyw/group_french_member.dds"
+			require_realm_in_sub_region = yes
+			require_domicile_in_sub_region = yes
+			map_color = { 0.40 0.60 0.95 }
+
+			opposite_participant_group = {
+				english_member english_leader
+			}
+			opposite_participant_group_opinion = -20
+
+			is_character_valid = {
+				NOT = { government_has_flag = government_is_landless_adventurer }
+				moh_hyw_aligned_french_trigger = yes
+			}
+		}
+		# Rulers of the region who owe neither crown
+		undecided = {
+			icon = "gfx/interface/icons/flat_icons/election_preference_over_my_candidate.dds"
+			require_realm_in_sub_region = yes
+			require_domicile_in_sub_region = yes
+			map_color = { 0.85 0.75 0.45 }
+			is_character_valid = {
+				NOT = { government_has_flag = government_is_landless_adventurer }
+			}
+		}
+		# The rest
+		outsider = {
+			icon = "gfx/interface/icons/situations/guelph_ghibelline/outsider_group.dds"
+			require_realm_in_sub_region = yes
+			require_domicile_in_sub_region = yes
+			map_color = { 0.2 0.2 0.2 }
+			is_character_valid = {
+				government_has_flag = government_is_landless_adventurer
+			}
+		}
+	}
+
+	##################################################
+	# Phases
+	##################################################
+	start_phase = moh_hyw_contention
+
+	phases = {
+		# 间歇：停战、使节往返与恢复
+		moh_hyw_truce = {
+			icon = "gfx/interface/icons/struggle_types/struggle_england_france_phase_interlude.dds"
+			illustration = "gfx/interface/illustrations/struggle_backgrounds/struggle_england_france_phase_interlude_bg.dds"
+			on_start = {
+				moh_hyw_phase_started_effect = { PHASE = moh_hyw_truce }
+				remove_variable = moh_hyw_contention_years
+			}
+			parameters = {
+				moh_hyw_truces_longer = yes
+				moh_hyw_involvement_gain = yes
+			}
+			modifier_sets = {
+				moh_hyw_military_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_military.dds"
+					all = {
+						character_modifier = {
+							mercenary_hire_cost_mult = 0.5
+							ai_war_chance = -0.5
+							ai_war_cooldown = 0.5
+						}
+					}
+				}
+				moh_hyw_character_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_character.dds"
+					all = {
+						county_modifier = {
+							prosperity_growth_factor = 0.15
+						}
+					}
+					english_leader = {
+						character_modifier = {
+							civic_tax_mult = 0.15
+							max_political_schemes_add = 1
+						}
+					}
+					english_member = {
+						character_modifier = {
+							civic_tax_mult = 0.1
+						}
+					}
+					french_leader = {
+						character_modifier = {
+							monthly_control_change = 0.1
+							domain_tax_mult = 0.1
+						}
+					}
+					french_member = {
+						character_modifier = {
+							monthly_control_change = 0.1
+						}
+					}
+				}
+				moh_hyw_truce_effects = {
+					icon = "gfx/interface/icons/struggle_types/struggle_england_france_phase_interlude.dds"
+					all = {
+						parameters = {
+							moh_hyw_truces_longer = yes
+							moh_hyw_involvement_gain = yes
+						}
+					}
+				}
+			}
+			future_phases = {
+				moh_hyw_contention = {
+					takeover_type = points
+					takeover_points = 15
+					catalysts = {
+						# Warfare
+						catalyst_moh_hyw_war_declared = 5
+						catalyst_moh_hyw_war_won = 3
+						# Crowns
+						catalyst_moh_hyw_leaders_rivals = 3
+						catalyst_moh_hyw_leader_imprisoned = 3
+						# Political
+						catalyst_moh_hyw_side_changed = 2
+						catalyst_moh_hyw_title_usurped = 2
+						catalyst_moh_hyw_partisan_imprisoned = 1
+						catalyst_moh_hyw_claim_gained = 1
+						# De-escalation
+						catalyst_moh_hyw_cross_alliance = -2
+						catalyst_moh_hyw_cross_marriage = -1
+						catalyst_moh_hyw_hostility_decay = -1
+					}
+				}
+			}
+		}
+		# 拉锯：边境守军与袭扰部队反复交锋
+		moh_hyw_contention = {
+			icon = "gfx/interface/icons/struggle_types/struggle_england_france_phase_contention.dds"
+			illustration = "gfx/interface/illustrations/struggle_backgrounds/struggle_england_france_phase_contention_bg.dds"
+			on_start = {
+				moh_hyw_phase_started_effect = { PHASE = moh_hyw_contention }
+			}
+			parameters = {
+				moh_unlocks_hundred_years_war_border_raid = yes
+				moh_hyw_truces_shorter = yes
+				moh_hyw_involvement_gain_is_double = yes
+			}
+			modifier_sets = {
+				moh_hyw_military_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_military.dds"
+					all = {
+						character_modifier = {
+							mercenary_hire_cost_mult = -0.25
+							levy_reinforcement_rate_friendly_territory = 0.25
+							garrison_size = 0.15
+							defender_advantage = 3
+						}
+					}
+				}
+				moh_hyw_character_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_character.dds"
+					all = {
+						county_modifier = {
+							prosperity_growth_factor = -0.1
+						}
+						character_modifier = {
+							max_hostile_schemes_add = 1
+						}
+					}
+				}
+				moh_hyw_contention_effects = {
+					icon = "gfx/interface/icons/struggle_types/struggle_england_france_phase_contention.dds"
+					all = {
+						parameters = {
+							moh_unlocks_hundred_years_war_border_raid = yes
+							moh_hyw_truces_shorter = yes
+							moh_hyw_involvement_gain_is_double = yes
+						}
+					}
+				}
+			}
+			future_phases = {
+				moh_hyw_english_advantage = {} # Reached when the English side holds 70% of the power
+				moh_hyw_french_advantage = {} # Reached when the French side holds 70% of the power
+				moh_hyw_truce = {} # Reached by a crown's decision or a truce between the crowns
+			}
+		}
+		# 英格兰得势
+		moh_hyw_english_advantage = {
+			icon = "gfx/interface/moh_hyw/phase_english_advantage.dds"
+			illustration = "gfx/interface/illustrations/struggle_backgrounds/struggle_england_france_phase_campaign_bg.dds"
+			on_start = {
+				moh_hyw_phase_started_effect = { PHASE = moh_hyw_english_advantage }
+				remove_variable = moh_hyw_contention_years
+			}
+			parameters = {
+				moh_unlocks_hundred_years_war_border_raid = yes
+				moh_hyw_truces_shorter = yes
+				moh_hyw_involvement_gain_is_double = yes
+			}
+			modifier_sets = {
+				moh_hyw_military_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_military.dds"
+					english_leader = {
+						character_modifier = {
+							army_siege_value_mult = 0.15
+							mercenary_hire_cost_mult = -0.25
+						}
+					}
+					english_member = {
+						character_modifier = {
+							army_siege_value_mult = 0.1
+						}
+					}
+					french_leader = {
+						character_modifier = {
+							levy_reinforcement_rate_friendly_territory = 0.5
+							defender_advantage = 5
+							garrison_size = 0.25
+						}
+					}
+					french_member = {
+						character_modifier = {
+							levy_reinforcement_rate_friendly_territory = 0.25
+							defender_advantage = 3
+						}
+					}
+				}
+				moh_hyw_character_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_character.dds"
+					english_leader = {
+						character_modifier = {
+							monthly_prestige_gain_mult = 0.1
+							monthly_control_change = 0.1
+						}
+					}
+					english_member = {
+						character_modifier = {
+							monthly_prestige_gain_mult = 0.1
+						}
+					}
+					french_leader = {
+						character_modifier = {
+							max_hostile_schemes_add = 1
+						}
+					}
+					french_member = {
+						character_modifier = {
+							max_hostile_schemes_add = 1
+						}
+					}
+				}
+				moh_hyw_english_advantage_effects = {
+					icon = "gfx/interface/moh_hyw/phase_english_advantage.dds"
+					all = {
+						parameters = {
+							moh_unlocks_hundred_years_war_border_raid = yes
+							moh_hyw_truces_shorter = yes
+							moh_hyw_involvement_gain_is_double = yes
+						}
+					}
+				}
+			}
+			future_phases = {
+				moh_hyw_contention = {} # None
+				moh_hyw_french_advantage = {} # None
+				moh_hyw_truce = {} # None
+			}
+		}
+		# 法兰西得势
+		moh_hyw_french_advantage = {
+			icon = "gfx/interface/moh_hyw/phase_french_advantage.dds"
+			illustration = "gfx/interface/illustrations/struggle_backgrounds/struggle_england_france_phase_campaign_bg.dds"
+			on_start = {
+				moh_hyw_phase_started_effect = { PHASE = moh_hyw_french_advantage }
+				remove_variable = moh_hyw_contention_years
+			}
+			parameters = {
+				moh_unlocks_hundred_years_war_border_raid = yes
+				moh_hyw_truces_shorter = yes
+				moh_hyw_involvement_gain_is_double = yes
+			}
+			modifier_sets = {
+				moh_hyw_military_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_military.dds"
+					french_leader = {
+						character_modifier = {
+							army_siege_value_mult = 0.15
+							mercenary_hire_cost_mult = -0.25
+						}
+					}
+					french_member = {
+						character_modifier = {
+							army_siege_value_mult = 0.1
+						}
+					}
+					english_leader = {
+						character_modifier = {
+							levy_reinforcement_rate_friendly_territory = 0.5
+							defender_advantage = 5
+							garrison_size = 0.25
+						}
+					}
+					english_member = {
+						character_modifier = {
+							levy_reinforcement_rate_friendly_territory = 0.25
+							defender_advantage = 3
+						}
+					}
+				}
+				moh_hyw_character_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_character.dds"
+					french_leader = {
+						character_modifier = {
+							monthly_prestige_gain_mult = 0.1
+							monthly_control_change = 0.1
+						}
+					}
+					french_member = {
+						character_modifier = {
+							monthly_prestige_gain_mult = 0.1
+						}
+					}
+					english_leader = {
+						character_modifier = {
+							max_hostile_schemes_add = 1
+						}
+					}
+					english_member = {
+						character_modifier = {
+							max_hostile_schemes_add = 1
+						}
+					}
+				}
+				moh_hyw_french_advantage_effects = {
+					icon = "gfx/interface/moh_hyw/phase_french_advantage.dds"
+					all = {
+						parameters = {
+							moh_unlocks_hundred_years_war_border_raid = yes
+							moh_hyw_truces_shorter = yes
+							moh_hyw_involvement_gain_is_double = yes
+						}
+					}
+				}
+			}
+			future_phases = {
+				moh_hyw_contention = {} # None
+				moh_hyw_english_advantage = {} # None
+				moh_hyw_truce = {} # None
+			}
+		}
+	}
+
+	ending_decisions = {
+		struggle_france_england_ending_france_decision
+		struggle_france_england_ending_england_decision
+		struggle_france_england_ending_union_decision
+		struggle_england_france_ending_outsider_decision
+	}
+	situation_decisions = {
+		moh_hyw_change_phase_decision
+		moh_hyw_claim_french_throne_decision
+		moh_hyw_reclaim_english_lands_decision
+		moh_hyw_choose_side_decision
+		moh_hyw_change_side_decision
+		moh_hyw_ordonnance_decision
+	}
+
+	##################################################
+	# GUI
+	##################################################
+	gui_window_name = window_moh_hundred_years_war
+}

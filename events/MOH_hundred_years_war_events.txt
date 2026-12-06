@@ -1,0 +1,1286 @@
+﻿namespace = Hundred_Years_War_struggle
+
+### 英法百年战争局势 ##############################################################
+# 0501        局势介绍
+# 1000-1007   结局
+# 1100-1105   罗贝尔·德·阿图瓦启动事件链
+# 2000-2002   和约
+# 2100-2103   择定与改换阵营
+###################################################################################
+
+###################################
+# 百年战争
+# 1337 - 1453
+###################################
+Hundred_Years_War_struggle.0501 = { # Fullscreen Intro Event
+	type = character_event
+	window = fullscreen_event
+	queue_icon = "gfx/interface/icons/event_types/type_war.dds"
+	title = Hundred_Years_War_struggle.0501.t
+	desc = {
+		desc = Hundred_Years_War_struggle.0501.desc
+		first_valid = {
+			triggered_desc = {
+				trigger = { moh_hyw_is_english_leader_trigger = yes }
+				desc = Hundred_Years_War_struggle.0501.desc.english_leader
+			}
+			triggered_desc = {
+				trigger = { moh_hyw_is_french_leader_trigger = yes }
+				desc = Hundred_Years_War_struggle.0501.desc.french_leader
+			}
+			triggered_desc = {
+				trigger = { moh_hyw_is_english_trigger = yes }
+				desc = Hundred_Years_War_struggle.0501.desc.english_member
+			}
+			triggered_desc = {
+				trigger = { moh_hyw_is_french_trigger = yes }
+				desc = Hundred_Years_War_struggle.0501.desc.french_member
+			}
+			desc = Hundred_Years_War_struggle.0501.desc.unaligned
+		}
+	}
+	theme = realm
+	trigger = { # we need to prevent this from firing for all players when a new player joins in MP
+		is_ai = no
+		NOT = { has_character_flag = Hundred_Years_War_struggle_intro_event_flag }
+		exists = situation:moh_hundred_years_war
+		MOH_character_any_involvement_Hundred_Years_War_struggle_trigger = yes
+	}
+	override_background = { reference = Hundred_Years_War_struggle }
+	override_sound = { reference = "event:/DLC/FP2/SFX/UI/fp2_struggle_ui_intro_animate" }
+	cooldown = { days = 1 }
+
+	widgets = {
+		widget = {
+			gui = "event_window_widget_situation_info_guelph_ghibelline"
+			container = "dynamic_content_widget"
+			controller = situation_info
+			setup_scope = { situation:moh_hundred_years_war = { save_scope_as = situation } }
+		}
+	}
+	immediate = {
+		add_character_flag = Hundred_Years_War_struggle_intro_event_flag
+	}
+	option = {
+		name = Hundred_Years_War_struggle.0501.a
+		clicksound = "event:/DLC/FP2/SFX/UI/fp2_struggle_start_select"
+	}
+}
+
+# 法国
+Hundred_Years_War_struggle.1000 = { 
+	type = character_event
+	window = fullscreen_event
+	queue_icon = "gfx/interface/icons/event_types/type_war.dds"
+	title = Hundred_Years_War_struggle.1000.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { exists = title:k_england.holder }
+				desc = Hundred_Years_War_struggle.1000.desc
+			}
+			desc = Hundred_Years_War_struggle.1000.desc.no_english_crown
+		}
+	}
+	theme = court
+	override_background = { reference = Hundred_Years_War_struggle }
+	override_sound = { reference = "event:/DLC/FP2/SFX/UI/fp2_struggle_ui_intro_end_animate" }
+
+	trigger = {
+		exists = situation:moh_hundred_years_war
+		NOT = { has_global_variable = moh_hyw_ending_resolved }
+	}
+
+	immediate = {
+		set_global_variable = moh_hyw_ending_resolved
+		save_scope_as = struggle_ender
+		moh_hyw_ending_involvement_renown_effect = yes
+
+		save_scope_as = struggle_ender
+
+
+		dynasty = { add_dynasty_prestige = 10000 }
+		# Settle the English royal claim without removing unrelated French claims.
+		title:k_england.holder ?= {
+			remove_claim = title:k_france
+			every_child = { remove_claim = title:k_france }
+		}
+		add_legitimacy = 2000
+		moh_hyw_french_victory_de_jure_effect = yes
+		if = {
+			limit = { exists = title:k_england.holder }
+			add_truce_both_ways = {
+				character = title:k_england.holder
+				days = 7300
+				name = truce_hundred_years_war_ended
+			}
+		}
+	}
+
+	option = {
+		name = Hundred_Years_War_struggle.1000.a	
+		stress_impact = {
+			compassionate = minor_stress_impact_gain
+			forgiving = minor_stress_impact_gain
+		}
+		set_global_variable = {
+			name = MOH_struggle_england_france_war_victory
+			value = yes
+			days = 15 # Clear out eventually, just in case
+		}
+	}
+
+	after = {	
+		# End the situation
+		moh_hyw_end_situation_effect = yes
+		# Notify
+		every_player = {
+			# limit = {
+			# 	NOT = { this = root }
+			# }
+			trigger_event = Hundred_Years_War_struggle.1001
+		}
+	}
+}
+
+Hundred_Years_War_struggle.1001 = { # Fullscreen Intro Event
+	type = character_event
+	window = fullscreen_event
+	queue_icon = "gfx/interface/icons/event_types/type_war.dds"
+	title = Hundred_Years_War_struggle.1001.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { exists = title:k_england.holder }
+				desc = Hundred_Years_War_struggle.1001.desc
+			}
+			desc = Hundred_Years_War_struggle.1001.desc.no_english_crown
+		}
+		desc = Hundred_Years_War_struggle.1001.desc.closing
+	}
+	theme = court
+	override_background = { reference = Hundred_Years_War_struggle }
+	override_sound = { reference = "event:/DLC/FP2/SFX/UI/fp2_struggle_ui_intro_animate" }
+
+	immediate = {
+	}
+	option = {
+		name = Hundred_Years_War_struggle.1001.a
+	}
+}
+
+# 英国
+Hundred_Years_War_struggle.1002 = { 
+	type = character_event
+	window = fullscreen_event
+	queue_icon = "gfx/interface/icons/event_types/type_war.dds"
+	title = Hundred_Years_War_struggle.1002.t
+	desc = Hundred_Years_War_struggle.1002.desc
+	theme = court
+	override_background = { reference = Hundred_Years_War_struggle }
+	override_sound = { reference = "event:/DLC/FP2/SFX/UI/fp2_struggle_ui_intro_end_animate" }
+
+	trigger = {
+		exists = situation:moh_hundred_years_war
+		NOT = { has_global_variable = moh_hyw_ending_resolved }
+	}
+
+	immediate = {
+		set_global_variable = moh_hyw_ending_resolved
+		save_scope_as = struggle_ender
+		moh_hyw_ending_involvement_renown_effect = yes
+
+		save_scope_as = struggle_ender
+
+
+		dynasty = { add_dynasty_prestige = 10000 }
+		give_nickname = nick_the_conqueror
+		add_pressed_claim = title:k_france
+		every_child = {
+			add_pressed_claim = title:k_france
+		}
+		title:k_france = {
+			every_claimant = {
+				limit = {
+					this != root
+					NOT = {
+						is_child_of = root
+					}
+				}
+				remove_claim = title:k_france
+			}
+		}
+		add_legitimacy = 2000
+	}
+
+	# War victory
+	option = {
+		name = Hundred_Years_War_struggle.1002.a
+		house = {
+			add_house_modifier = {
+				modifier = struggle_england_france_house_war_modifier
+			}
+		}		
+		stress_impact = {
+			compassionate = minor_stress_impact_gain
+			forgiving = minor_stress_impact_gain
+		}
+		set_global_variable = {
+			name = MOH_struggle_england_france_war_victory
+			value = yes
+			days = 15 # Clear out eventually, just in case
+		}
+	}
+
+	# Culture victory
+	option = {
+		name = Hundred_Years_War_struggle.1002.b
+		house = {
+			add_house_modifier = {
+				modifier = struggle_england_france_house_culture_modifier
+			}
+		}
+		stress_impact = {
+			brave = minor_stress_impact_gain
+			wrathful = minor_stress_impact_gain
+		}
+		set_global_variable = {
+			name = MOH_struggle_england_france_culture_victory
+			value = yes
+			days = 15 # Clear out eventually, just in case
+		}
+	}
+
+	# Political victory
+	option = {
+		name = Hundred_Years_War_struggle.1002.c
+		house = {
+			add_house_modifier = {
+				modifier = struggle_england_france_house_politics_modifier
+			}
+		}
+		stress_impact = {
+			arrogant = minor_stress_impact_gain
+			trusting = minor_stress_impact_gain
+		}
+		set_global_variable = {
+			name = MOH_struggle_england_france_politics_victory
+			value = yes
+			days = 15 # Clear out eventually, just in case
+		}
+	}
+
+	after = {	
+		# End the situation
+		moh_hyw_end_situation_effect = yes
+		# Notify
+		every_player = {
+			# limit = {
+			# 	NOT = { this = root }
+			# }
+			trigger_event = Hundred_Years_War_struggle.1003
+		}
+	}
+}
+
+Hundred_Years_War_struggle.1003 = { # Fullscreen Intro Event
+	type = character_event
+	window = fullscreen_event
+	queue_icon = "gfx/interface/icons/event_types/type_war.dds"
+	title = Hundred_Years_War_struggle.1003.t
+	desc = {
+		desc = Hundred_Years_War_struggle.1003.desc
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					has_global_variable = MOH_struggle_england_france_war_victory
+				}
+				desc = Hundred_Years_War_struggle.1003.desc.closing.war
+			}
+			triggered_desc = {
+				trigger = {
+					has_global_variable = MOH_struggle_england_france_culture_victory
+				}
+				desc = Hundred_Years_War_struggle.1003.desc.closing.culture
+			}
+			triggered_desc = {
+				trigger = {
+					has_global_variable = MOH_struggle_england_france_politics_victory
+				}
+				desc = Hundred_Years_War_struggle.1003.desc.closing.politics
+			}
+		}
+		desc = Hundred_Years_War_struggle.1003.desc.closing
+	}
+	theme = court
+	override_background = { reference = Hundred_Years_War_struggle }
+	override_sound = { reference = "event:/DLC/FP2/SFX/UI/fp2_struggle_ui_intro_animate" }
+
+	immediate = {
+		scope:struggle_ender = {
+			show_as_tooltip = {
+				if = {
+					limit = {
+						has_global_variable = MOH_struggle_england_france_war_victory
+					}
+					house = {
+						add_house_modifier = {
+							modifier = struggle_england_france_house_war_modifier
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						has_global_variable = MOH_struggle_england_france_culture_victory
+					}
+					house = {
+						add_house_modifier = {
+							modifier = struggle_england_france_house_culture_modifier
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						has_global_variable = MOH_struggle_england_france_politics_victory
+					}
+					house = {
+						add_house_modifier = {
+							modifier = struggle_england_france_house_politics_modifier
+						}
+					}
+				}
+			}			
+		}
+	}
+	option = {
+		name = Hundred_Years_War_struggle.1003.a
+	}
+}
+
+
+
+
+# 英法共治
+Hundred_Years_War_struggle.1004 = { 
+	type = character_event
+	window = fullscreen_event
+	queue_icon = "gfx/interface/icons/event_types/type_war.dds"
+	title = Hundred_Years_War_struggle.1004.t
+	desc = Hundred_Years_War_struggle.1004.desc
+	theme = court
+	override_background = { reference = Hundred_Years_War_struggle }
+	override_sound = { reference = "event:/DLC/FP2/SFX/UI/fp2_struggle_ui_intro_end_animate" }
+
+	trigger = {
+		exists = situation:moh_hundred_years_war
+		NOT = { has_global_variable = moh_hyw_ending_resolved }
+	}
+
+	immediate = {
+		set_global_variable = moh_hyw_ending_resolved
+		save_scope_as = struggle_ender
+		moh_hyw_ending_involvement_renown_effect = yes
+
+
+		dynasty = { add_dynasty_prestige = 20000 }
+		add_legitimacy = 2000
+		give_nickname = nick_the_great
+
+		save_scope_as = struggle_ender
+
+		hidden_effect = {
+			MOH_france_england_union_effect = yes			
+		}
+	}
+
+	# War victory
+	option = {
+		name = Hundred_Years_War_struggle.1004.a
+		house = {
+			add_house_modifier = {
+				modifier = struggle_england_france_house_war_modifier
+			}
+		}		
+		stress_impact = {
+			compassionate = minor_stress_impact_gain
+			forgiving = minor_stress_impact_gain
+		}
+		set_global_variable = {
+			name = MOH_struggle_england_france_war_victory
+			value = yes
+			days = 15 # Clear out eventually, just in case
+		}
+	}
+
+	# Culture victory
+	option = {
+		name = Hundred_Years_War_struggle.1004.b
+		house = {
+			add_house_modifier = {
+				modifier = struggle_england_france_house_culture_modifier
+			}
+		}
+		stress_impact = {
+			brave = minor_stress_impact_gain
+			wrathful = minor_stress_impact_gain
+		}
+		set_global_variable = {
+			name = MOH_struggle_england_france_culture_victory
+			value = yes
+			days = 15 # Clear out eventually, just in case
+		}
+	}
+
+	# Political victory
+	option = {
+		name = Hundred_Years_War_struggle.1004.c
+		house = {
+			add_house_modifier = {
+				modifier = struggle_england_france_house_politics_modifier
+			}
+		}
+		stress_impact = {
+			arrogant = minor_stress_impact_gain
+			trusting = minor_stress_impact_gain
+		}
+		set_global_variable = {
+			name = MOH_struggle_england_france_politics_victory
+			value = yes
+			days = 15 # Clear out eventually, just in case
+		}
+	}
+
+	after = {
+		every_held_title = { #Should shift all dejure of all Empires owned at the time.
+			title_tier = kingdom
+
+			set_de_jure_liege_title = title:e_angevin
+		}
+		every_held_title = {
+			limit = {
+				tier = tier_empire
+				NOT = { this = title:e_angevin }
+			}
+			root = { destroy_title = prev }
+		}
+		# End the situation
+		moh_hyw_end_situation_effect = yes
+		# Notify
+		every_player = {
+			# limit = {
+			# 	NOT = { this = root }
+			# }
+			trigger_event = Hundred_Years_War_struggle.1005
+		}
+	}
+}
+
+Hundred_Years_War_struggle.1005 = { # Fullscreen Intro Event
+	type = character_event
+	window = fullscreen_event
+	queue_icon = "gfx/interface/icons/event_types/type_war.dds"
+	title = Hundred_Years_War_struggle.1005.t
+	desc = {
+		desc = Hundred_Years_War_struggle.1005.desc
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					has_global_variable = MOH_struggle_england_france_war_victory
+				}
+				desc = Hundred_Years_War_struggle.1005.desc.closing.war
+			}
+			triggered_desc = {
+				trigger = {
+					has_global_variable = MOH_struggle_england_france_culture_victory
+				}
+				desc = Hundred_Years_War_struggle.1005.desc.closing.culture
+			}
+			triggered_desc = {
+				trigger = {
+					has_global_variable = MOH_struggle_england_france_politics_victory
+				}
+				desc = Hundred_Years_War_struggle.1005.desc.closing.politics
+			}
+		}
+		desc = Hundred_Years_War_struggle.1005.desc.closing
+	}
+	theme = court
+	override_background = { reference = Hundred_Years_War_struggle }
+	override_sound = { reference = "event:/DLC/FP2/SFX/UI/fp2_struggle_ui_intro_animate" }
+
+	immediate = {
+		scope:struggle_ender = {
+			show_as_tooltip = {
+				if = {
+					limit = {
+						has_global_variable = MOH_struggle_england_france_war_victory
+					}
+					house = {
+						add_house_modifier = {
+							modifier = struggle_england_france_house_war_modifier
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						has_global_variable = MOH_struggle_england_france_culture_victory
+					}
+					house = {
+						add_house_modifier = {
+							modifier = struggle_england_france_house_culture_modifier
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						has_global_variable = MOH_struggle_england_france_politics_victory
+					}
+					house = {
+						add_house_modifier = {
+							modifier = struggle_england_france_house_politics_modifier
+						}
+					}
+				}
+			}			
+		}
+	}
+	option = {
+		name = Hundred_Years_War_struggle.1005.a
+	}
+}
+
+
+# 天上来敌
+Hundred_Years_War_struggle.1006 = { 
+	type = character_event
+	window = fullscreen_event
+	queue_icon = "gfx/interface/icons/event_types/type_war.dds"
+	title = Hundred_Years_War_struggle.1006.t
+	desc = Hundred_Years_War_struggle.1006.desc
+	theme = court
+	override_background = { reference = Hundred_Years_War_struggle }
+	override_sound = { reference = "event:/DLC/FP2/SFX/UI/fp2_struggle_ui_intro_end_animate" }
+
+	trigger = {
+		exists = situation:moh_hundred_years_war
+		NOT = { has_global_variable = moh_hyw_ending_resolved }
+	}
+
+	immediate = {
+		set_global_variable = moh_hyw_ending_resolved
+		save_scope_as = struggle_ender
+		moh_hyw_ending_involvement_renown_effect = yes
+
+
+		dynasty = { add_dynasty_prestige = 5000 }
+
+		save_scope_as = struggle_ender
+		custom_tooltip = struggle_england_france_outsider_victory_tt
+		hidden_effect = {
+			MOH_Hundred_Years_War_struggle_de_jure_change_regional_effect = yes			
+		}
+	}
+
+	# War victory
+	option = {
+		name = Hundred_Years_War_struggle.1006.a
+	}
+
+	after = {
+		# End the situation
+		moh_hyw_end_situation_effect = yes
+		# Notify
+		every_player = {
+			# limit = {
+			# 	NOT = { this = root }
+			# }
+			trigger_event = Hundred_Years_War_struggle.1007
+		}
+	}
+}
+
+Hundred_Years_War_struggle.1007 = { # Fullscreen Intro Event
+	type = character_event
+	window = fullscreen_event
+	queue_icon = "gfx/interface/icons/event_types/type_war.dds"
+	title = Hundred_Years_War_struggle.1007.t
+	desc = Hundred_Years_War_struggle.1007.desc
+	theme = court
+	override_background = { reference = Hundred_Years_War_struggle }
+	override_sound = { reference = "event:/DLC/FP2/SFX/UI/fp2_struggle_ui_intro_animate" }
+
+	immediate = {
+		custom_tooltip = struggle_england_france_outsier_victory_notification_tt
+	}
+	option = {
+		name = Hundred_Years_War_struggle.1007.a
+	}
+}
+
+# 罗贝尔·德·阿图瓦事件链（移植自EU5 hundred_years_war.200-205）
+# 1100: 法兰西得知罗贝尔逃往英格兰，决定是否要求引渡
+Hundred_Years_War_struggle.1100 = {
+	type = character_event
+	title = Hundred_Years_War_struggle.1100.t
+	desc = Hundred_Years_War_struggle.1100.desc
+	theme = diplomacy
+	left_portrait = { character = root }
+	right_portrait = { character = scope:moh_hyw_england }
+	lower_right_portrait = { character = scope:fugitive_robert_de_artois }
+
+	trigger = {
+		moh_hyw_crowns_trigger = yes
+		this = title:k_france.holder
+		moh_hyw_robert_alive_in_england_trigger = yes
+		NOT = { has_global_variable = moh_hyw_robert_chain_resolved }
+	}
+
+	immediate = {
+		title:k_france.holder = { save_scope_as = moh_hyw_france }
+		title:k_england.holder = { save_scope_as = moh_hyw_england }
+		character:eng_robert_iii_artois = { save_scope_as = fugitive_robert_de_artois }
+	}
+
+	# 要求英王交还叛逃的罗贝尔
+	option = {
+		name = Hundred_Years_War_struggle.1100.a
+		custom_tooltip = Hundred_Years_War_struggle.1100.a.tt
+		add_prestige = medium_prestige_gain
+		hidden_effect = {
+			set_global_variable = {
+				name = moh_hyw_robert_fugitive_demanded
+				years = 30
+			}
+			scope:moh_hyw_england = {
+				trigger_event = {
+					id = Hundred_Years_War_struggle.1101
+					days = { 3 5 }
+				}
+			}
+		}
+		ai_chance = { base = 80 }
+	}
+
+	# 不值得为此触怒英格兰宫廷
+	option = {
+		name = Hundred_Years_War_struggle.1100.b
+		custom_tooltip = Hundred_Years_War_struggle.1100.b.tt
+		add_legitimacy = miniscule_legitimacy_loss
+		add_prestige = minor_prestige_loss
+		hidden_effect = {
+			set_global_variable = {
+				name = moh_hyw_france_no_robert_interest
+				years = 30
+			}
+			scope:moh_hyw_england = {
+				trigger_event = {
+					id = Hundred_Years_War_struggle.1104
+					days = { 45 75 }
+				}
+			}
+		}
+		ai_chance = { base = 20 }
+	}
+}
+
+# 1101: 英格兰收到法方的引渡要求
+Hundred_Years_War_struggle.1101 = {
+	type = character_event
+	title = Hundred_Years_War_struggle.1101.t
+	desc = Hundred_Years_War_struggle.1101.desc
+	theme = diplomacy
+	left_portrait = { character = root }
+	right_portrait = { character = scope:fugitive_robert_de_artois }
+	lower_right_portrait = { character = scope:moh_hyw_france }
+
+	trigger = {
+		moh_hyw_crowns_trigger = yes
+		this = title:k_england.holder
+		has_global_variable = moh_hyw_robert_fugitive_demanded
+		moh_hyw_robert_alive_in_england_trigger = yes
+	}
+
+	immediate = {
+		title:k_france.holder = { save_scope_as = moh_hyw_france }
+		title:k_england.holder = { save_scope_as = moh_hyw_england }
+		character:eng_robert_iii_artois = { save_scope_as = fugitive_robert_de_artois }
+	}
+
+	# 拒绝引渡并准备对法战争
+	option = {
+		name = Hundred_Years_War_struggle.1101.a
+		custom_tooltip = Hundred_Years_War_struggle.1101.a.tt
+		add_character_modifier = {
+			modifier = moh_hyw_invasion_preparation_modifier
+			years = 2
+		}
+		moh_hyw_grant_artois_claims_to_england_effect = yes
+		scope:moh_hyw_france = {
+			add_opinion = {
+				target = root
+				modifier = moh_hyw_refused_robert_opinion
+			}
+		}
+		hidden_effect = {
+			remove_global_variable = moh_hyw_robert_fugitive_demanded
+			set_global_variable = moh_hyw_robert_not_returned
+			set_global_variable = moh_hyw_robert_provoked_war
+			scope:moh_hyw_france = {
+				trigger_event = {
+					id = Hundred_Years_War_struggle.1102
+					days = { 3 5 }
+				}
+			}
+		}
+		ai_chance = { base = 90 }
+	}
+
+	# 交还罗贝尔以维持现状
+	option = {
+		name = Hundred_Years_War_struggle.1101.b
+		custom_tooltip = Hundred_Years_War_struggle.1101.b.tt
+		add_legitimacy = minor_legitimacy_gain
+		add_prestige = major_prestige_loss
+		scope:moh_hyw_france = {
+			add_courtier = scope:fugitive_robert_de_artois
+			add_opinion = {
+				target = root
+				modifier = moh_hyw_surrendered_robert_opinion
+			}
+		}
+		add_opinion = {
+			target = scope:moh_hyw_france
+			modifier = moh_hyw_surrendered_robert_opinion
+		}
+		hidden_effect = {
+			remove_global_variable = moh_hyw_robert_fugitive_demanded
+			set_global_variable = moh_hyw_robert_returned
+			scope:moh_hyw_france = {
+				trigger_event = {
+					id = Hundred_Years_War_struggle.1103
+					days = { 3 5 }
+				}
+			}
+		}
+		ai_chance = { base = 10 }
+	}
+}
+
+# 1102: 英格兰拒绝交还罗贝尔，法兰西决定是否收回吉耶讷并正式转入拉锯阶段
+Hundred_Years_War_struggle.1102 = {
+	type = character_event
+	title = Hundred_Years_War_struggle.1102.t
+	desc = Hundred_Years_War_struggle.1102.desc
+	theme = war
+	left_portrait = { character = root }
+	right_portrait = { character = scope:moh_hyw_england }
+	lower_right_portrait = {
+		character = scope:fugitive_robert_de_artois
+		trigger = { exists = scope:fugitive_robert_de_artois }
+	}
+
+	trigger = {
+		moh_hyw_crowns_trigger = yes
+		this = title:k_france.holder
+		has_global_variable = moh_hyw_robert_not_returned
+	}
+
+	immediate = {
+		title:k_france.holder = { save_scope_as = moh_hyw_france }
+		title:k_england.holder = { save_scope_as = moh_hyw_england }
+		character:eng_robert_iii_artois ?= { save_scope_as = fugitive_robert_de_artois }
+	}
+
+	# 收回吉耶讷并升起战旗（阶段转为拉锯）
+	option = {
+		name = Hundred_Years_War_struggle.1102.a
+		add_prestige = major_prestige_gain
+		moh_hyw_grant_guyenne_claims_to_france_effect = yes
+		moh_hyw_enter_contention_effect = yes
+		custom_tooltip = moh_hyw_phase_changed_to_moh_hyw_contention_tt
+		hidden_effect = {
+			remove_global_variable = moh_hyw_robert_not_returned
+			set_global_variable = moh_hyw_robert_chain_resolved
+		}
+		ai_chance = { base = 90 }
+	}
+
+	# 暂不扩大冲突
+	option = {
+		name = Hundred_Years_War_struggle.1102.b
+		custom_tooltip = Hundred_Years_War_struggle.1102.b.tt
+		add_prestige = major_prestige_loss
+		hidden_effect = {
+			remove_global_variable = moh_hyw_robert_not_returned
+			set_global_variable = moh_hyw_robert_chain_resolved
+		}
+		ai_chance = { base = 10 }
+	}
+}
+
+# 1103: 英格兰交还罗贝尔，法兰西处置罗贝尔
+Hundred_Years_War_struggle.1103 = {
+	type = character_event
+	title = Hundred_Years_War_struggle.1103.t
+	desc = Hundred_Years_War_struggle.1103.desc
+	theme = diplomacy
+	left_portrait = { character = root }
+	right_portrait = { character = scope:fugitive_robert_de_artois }
+
+	trigger = {
+		moh_hyw_crowns_trigger = yes
+		this = title:k_france.holder
+		has_global_variable = moh_hyw_robert_returned
+		character:eng_robert_iii_artois ?= { is_alive = yes }
+	}
+
+	immediate = {
+		title:k_france.holder = { save_scope_as = moh_hyw_france }
+		title:k_england.holder = { save_scope_as = moh_hyw_england }
+		character:eng_robert_iii_artois = { save_scope_as = fugitive_robert_de_artois }
+	}
+
+	# 软禁罗贝尔
+	option = {
+		name = Hundred_Years_War_struggle.1103.a
+		custom_tooltip = Hundred_Years_War_struggle.1103.a.tt
+		imprison = {
+			target = scope:fugitive_robert_de_artois
+			type = house_arrest
+		}
+		add_legitimacy = minor_legitimacy_gain
+		ai_chance = { base = 20 }
+	}
+
+	# 处决罗贝尔
+	option = {
+		name = Hundred_Years_War_struggle.1103.b
+		add_prestige = minor_prestige_gain
+		scope:fugitive_robert_de_artois = {
+			death = {
+				death_reason = death_execution
+				killer = root
+			}
+		}
+		ai_chance = { base = 70 }
+	}
+
+	# 宽恕并让他在宫廷效力赎罪
+	option = {
+		name = Hundred_Years_War_struggle.1103.c
+		add_legitimacy = major_legitimacy_loss
+		add_prestige = major_prestige_loss
+		scope:fugitive_robert_de_artois = {
+			add_character_modifier = {
+				modifier = moh_hyw_robert_redeeming_modifier
+				years = 20
+			}
+		}
+		ai_chance = { base = 10 }
+	}
+
+	# 将阿图瓦封给他
+	option = {
+		name = Hundred_Years_War_struggle.1103.d
+		trigger = {
+			moh_hyw_france_can_grant_artois_trigger = yes
+		}
+		add_legitimacy = minor_legitimacy_loss
+		add_prestige = minor_prestige_loss
+		moh_hyw_grant_artois_to_robert_effect = {
+			RECIPIENT = scope:fugitive_robert_de_artois
+			LIEGE = root
+			INCLUDE_PONTHIEU = no
+		}
+		ai_chance = { base = 0 }
+	}
+
+	after = {
+		hidden_effect = {
+			remove_global_variable = moh_hyw_robert_returned
+			set_global_variable = moh_hyw_robert_chain_resolved
+		}
+	}
+}
+
+# 1104: 法兰西未索要罗贝尔时，罗贝尔在英格兰宫廷鼓动英王争夺法王位
+Hundred_Years_War_struggle.1104 = {
+	type = character_event
+	title = Hundred_Years_War_struggle.1104.t
+	desc = Hundred_Years_War_struggle.1104.desc
+	theme = crown
+	left_portrait = { character = root }
+	right_portrait = { character = scope:fugitive_robert_de_artois }
+	lower_right_portrait = { character = scope:moh_hyw_france }
+
+	trigger = {
+		moh_hyw_crowns_trigger = yes
+		this = title:k_england.holder
+		has_global_variable = moh_hyw_france_no_robert_interest
+		moh_hyw_robert_alive_in_england_trigger = yes
+		NOT = { has_global_variable = moh_hyw_robert_chain_resolved }
+	}
+
+	immediate = {
+		title:k_france.holder = { save_scope_as = moh_hyw_france }
+		title:k_england.holder = { save_scope_as = moh_hyw_england }
+		character:eng_robert_iii_artois = { save_scope_as = fugitive_robert_de_artois }
+	}
+
+	# 采纳罗贝尔之议，宣称法兰西王位并转入拉锯阶段
+	option = {
+		name = Hundred_Years_War_struggle.1104.a
+		add_character_modifier = {
+			modifier = moh_hyw_invasion_preparation_modifier
+			years = 2
+		}
+		add_prestige = major_prestige_gain
+		moh_hyw_grant_artois_claims_to_england_effect = yes
+		moh_hyw_enter_contention_effect = yes
+		custom_tooltip = moh_hyw_phase_changed_to_moh_hyw_contention_tt
+		hidden_effect = {
+			set_global_variable = moh_hyw_robert_provoked_war
+			remove_global_variable = moh_hyw_france_no_robert_interest
+			set_global_variable = moh_hyw_robert_chain_resolved
+		}
+		ai_chance = { base = 80 }
+	}
+
+	# 暂不与法兰西开战
+	option = {
+		name = Hundred_Years_War_struggle.1104.b
+		custom_tooltip = Hundred_Years_War_struggle.1102.b.tt
+		add_legitimacy = miniscule_legitimacy_gain
+		add_prestige = major_prestige_loss
+		hidden_effect = {
+			remove_global_variable = moh_hyw_france_no_robert_interest
+			set_global_variable = moh_hyw_robert_chain_resolved
+		}
+		ai_chance = { base = 15 }
+	}
+
+	# 处决野心勃勃的罗贝尔
+	option = {
+		name = Hundred_Years_War_struggle.1104.c
+		custom_tooltip = Hundred_Years_War_struggle.1102.b.tt
+		add_legitimacy = minor_legitimacy_gain
+		scope:fugitive_robert_de_artois = {
+			death = {
+				death_reason = death_execution
+				killer = root
+			}
+		}
+		hidden_effect = {
+			remove_global_variable = moh_hyw_france_no_robert_interest
+			set_global_variable = moh_hyw_robert_chain_resolved
+		}
+		ai_chance = { base = 5 }
+	}
+}
+
+# 1105: 英格兰夺得阿图瓦后封赏罗贝尔
+Hundred_Years_War_struggle.1105 = {
+	type = character_event
+	title = Hundred_Years_War_struggle.1105.t
+	desc = Hundred_Years_War_struggle.1105.desc
+	theme = diplomacy
+	left_portrait = { character = root }
+	right_portrait = { character = scope:fugitive_robert_de_artois }
+
+	trigger = {
+		moh_hyw_crowns_trigger = yes
+		this = title:k_england.holder
+		is_at_war = no
+		moh_hyw_robert_alive_in_england_trigger = yes
+		moh_hyw_england_holds_artois_trigger = yes
+	}
+
+	immediate = {
+		title:k_france.holder = { save_scope_as = moh_hyw_france }
+		title:k_england.holder = { save_scope_as = moh_hyw_england }
+		character:eng_robert_iii_artois = { save_scope_as = fugitive_robert_de_artois }
+	}
+
+	# 将阿图瓦（含蓬蒂厄/加来）全境封给他
+	option = {
+		name = Hundred_Years_War_struggle.1105.a
+		add_legitimacy = minor_legitimacy_gain
+		moh_hyw_grant_artois_to_robert_effect = {
+			RECIPIENT = scope:fugitive_robert_de_artois
+			LIEGE = root
+			INCLUDE_PONTHIEU = yes
+		}
+		ai_chance = { base = 30 }
+	}
+
+	# 封给他阿图瓦，但保留蓬蒂厄（加来）直辖
+	option = {
+		name = Hundred_Years_War_struggle.1105.b
+		trigger = {
+			title:c_ponthieu.holder ?= root
+			capital_county != title:c_ponthieu
+		}
+		add_prestige = minor_prestige_gain
+		moh_hyw_grant_artois_to_robert_effect = {
+			RECIPIENT = scope:fugitive_robert_de_artois
+			LIEGE = root
+			INCLUDE_PONTHIEU = no
+		}
+		ai_chance = { base = 50 }
+	}
+
+	# 由王室直接管理
+	option = {
+		name = Hundred_Years_War_struggle.1105.c
+		add_prestige = minor_prestige_loss
+		ai_chance = { base = 20 }
+	}
+}
+
+
+
+
+
+###################################
+# 和约
+###################################
+# scope:actor = the crown offering peace, scope:recipient = the crown accepting it
+Hundred_Years_War_struggle.2000 = {
+	type = character_event
+	window = fullscreen_event
+	queue_icon = "gfx/interface/icons/event_types/type_diplomacy.dds"
+	title = Hundred_Years_War_struggle.2000.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { this = scope:actor }
+				desc = Hundred_Years_War_struggle.2000.desc.actor
+			}
+			desc = Hundred_Years_War_struggle.2000.desc.recipient
+		}
+	}
+	theme = diplomacy
+	override_background = { reference = Hundred_Years_War_struggle }
+	override_sound = { reference = "event:/DLC/FP2/SFX/UI/fp2_struggle_ui_intro_end_animate" }
+
+	immediate = {
+		if = {
+			limit = { this = scope:actor }
+			moh_hyw_peace_treaty_effect = yes
+		}
+		else = {
+			show_as_tooltip = { moh_hyw_peace_treaty_effect = yes }
+		}
+		custom_description_no_bullet = { text = moh_hyw_end_situation_tt }
+	}
+
+	option = {
+		name = Hundred_Years_War_struggle.2000.a
+	}
+
+	after = {
+		if = {
+			limit = { this = scope:actor }
+			moh_hyw_end_situation_effect = yes
+		}
+	}
+}
+
+# Notify the other players
+Hundred_Years_War_struggle.2001 = {
+	type = character_event
+	window = fullscreen_event
+	queue_icon = "gfx/interface/icons/event_types/type_diplomacy.dds"
+	title = Hundred_Years_War_struggle.2000.t
+	desc = Hundred_Years_War_struggle.2001.desc
+	theme = diplomacy
+	override_background = { reference = Hundred_Years_War_struggle }
+	override_sound = { reference = "event:/DLC/FP2/SFX/UI/fp2_struggle_ui_intro_animate" }
+
+	immediate = {
+	}
+
+	option = {
+		name = Hundred_Years_War_struggle.2001.a
+	}
+}
+
+# The offer was turned down
+Hundred_Years_War_struggle.2002 = {
+	type = character_event
+	title = Hundred_Years_War_struggle.2002.t
+	desc = Hundred_Years_War_struggle.2002.desc
+	theme = diplomacy
+	left_portrait = { character = root }
+	right_portrait = { character = scope:recipient }
+
+	option = {
+		name = Hundred_Years_War_struggle.2002.a
+	}
+}
+
+###################################
+# 择定与改换阵营
+###################################
+# An undecided ruler declares for one of the crowns
+Hundred_Years_War_struggle.2100 = {
+	type = character_event
+	title = Hundred_Years_War_struggle.2100.t
+	desc = Hundred_Years_War_struggle.2100.desc
+	theme = diplomacy
+	left_portrait = {
+		character = title:k_france.holder
+		trigger = { exists = title:k_france.holder }
+	}
+	right_portrait = {
+		character = title:k_england.holder
+		trigger = { exists = title:k_england.holder }
+	}
+
+	trigger = {
+		moh_hyw_is_undecided_trigger = yes
+	}
+
+	immediate = {
+		title:k_england.holder ?= { save_scope_as = moh_hyw_england }
+		title:k_france.holder ?= { save_scope_as = moh_hyw_france }
+	}
+
+	# For England
+	option = {
+		name = Hundred_Years_War_struggle.2100.a
+		trigger = { exists = scope:moh_hyw_england }
+		save_scope_as = moh_hyw_partisan
+		moh_hyw_set_side_effect = { SIDE = english }
+		scope:moh_hyw_england = {
+			add_opinion = {
+				target = root
+				modifier = moh_hyw_joined_side_opinion
+			}
+			if = {
+				limit = { is_ai = no }
+				trigger_event = Hundred_Years_War_struggle.2103
+			}
+		}
+		moh_hyw_add_involvement_effect = { AMOUNT = moh_hyw_involvement_interaction_value }
+		ai_chance = {
+			base = 10
+			modifier = {
+				add = 40
+				any_ally = { this = scope:moh_hyw_england }
+			}
+			opinion_modifier = {
+				opinion_target = scope:moh_hyw_england
+				multiplier = 1
+			}
+			modifier = {
+				add = 20
+				culture = scope:moh_hyw_england.culture
+			}
+			modifier = {
+				factor = 0
+				is_at_war_with = scope:moh_hyw_england
+			}
+		}
+	}
+
+	# For France
+	option = {
+		name = Hundred_Years_War_struggle.2100.b
+		trigger = { exists = scope:moh_hyw_france }
+		save_scope_as = moh_hyw_partisan
+		moh_hyw_set_side_effect = { SIDE = french }
+		scope:moh_hyw_france = {
+			add_opinion = {
+				target = root
+				modifier = moh_hyw_joined_side_opinion
+			}
+			if = {
+				limit = { is_ai = no }
+				trigger_event = Hundred_Years_War_struggle.2103
+			}
+		}
+		moh_hyw_add_involvement_effect = { AMOUNT = moh_hyw_involvement_interaction_value }
+		ai_chance = {
+			base = 10
+			modifier = {
+				add = 40
+				any_ally = { this = scope:moh_hyw_france }
+			}
+			opinion_modifier = {
+				opinion_target = scope:moh_hyw_france
+				multiplier = 1
+			}
+			modifier = {
+				add = 20
+				culture = scope:moh_hyw_france.culture
+			}
+			modifier = {
+				factor = 0
+				is_at_war_with = scope:moh_hyw_france
+			}
+		}
+	}
+
+	# Stay out of it
+	option = {
+		name = Hundred_Years_War_struggle.2100.c
+		ai_chance = {
+			base = 50
+			modifier = {
+				add = 25
+				ai_boldness < 0
+			}
+		}
+	}
+}
+
+# Former leader learns of a defection (player only)
+Hundred_Years_War_struggle.2102 = {
+	type = character_event
+	title = Hundred_Years_War_struggle.2102.t
+	desc = Hundred_Years_War_struggle.2102.desc
+	theme = diplomacy
+	left_portrait = { character = root }
+	right_portrait = { character = scope:moh_hyw_partisan }
+
+	option = {
+		name = Hundred_Years_War_struggle.2102.a
+	}
+}
+
+# A leader gains a new partisan (player only)
+Hundred_Years_War_struggle.2103 = {
+	type = character_event
+	title = Hundred_Years_War_struggle.2103.t
+	desc = Hundred_Years_War_struggle.2103.desc
+	theme = diplomacy
+	left_portrait = { character = root }
+	right_portrait = { character = scope:moh_hyw_partisan }
+
+	option = {
+		name = Hundred_Years_War_struggle.2103.a
+	}
+}
+
+###################################
+# 战火渐熄
+###################################
+# A generation of unbroken truce ends the war without a victor
+Hundred_Years_War_struggle.2010 = {
+	type = character_event
+	window = fullscreen_event
+	queue_icon = "gfx/interface/icons/event_types/type_diplomacy.dds"
+	title = Hundred_Years_War_struggle.2010.t
+	desc = Hundred_Years_War_struggle.2010.desc
+	theme = diplomacy
+	override_background = { reference = Hundred_Years_War_struggle }
+	override_sound = { reference = "event:/DLC/FP2/SFX/UI/fp2_struggle_ui_intro_end_animate" }
+
+	immediate = {
+	}
+
+	option = {
+		name = Hundred_Years_War_struggle.2010.a
+	}
+}

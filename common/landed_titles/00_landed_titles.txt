@@ -60281,11 +60281,16 @@ e_deccan = {
 	}
 }
 
-e_france = {
-	color = { 11 22 170 }
-	capital = c_pays_france
+e_angevin = {
+	color = { 20 20 80 }
+	capital = c_anjou
 
 	can_create = {
+		custom_tooltip = {
+			text = form_angevin_must_end_situation_tt
+			NOT = { exists = situation:moh_hundred_years_war }
+		}
+
 		rule_title_creation_imperial_power_projection_title_creation_trigger = yes
 	}
 
@@ -69350,6 +69355,57 @@ e_france = {
 					color = {187 186 26}
 				}
 			}
+		}
+	}
+}
+
+e_france = {
+	color = { 11 22 170 }
+
+	capital = c_ile_de_france
+
+	can_create = {
+		rule_title_creation_imperial_power_projection_title_creation_trigger = yes
+	}
+
+	ai_primary_priority = {
+		if = {
+			limit = {
+				culture = culture:french
+			}
+			add = @correct_culture_primary_score
+		}
+		if = {
+			limit = {
+				OR = {
+					culture = culture:norman
+					culture = culture:occitan
+				}
+			}
+			add = @better_than_the_alternatives_score
+		}
+	}
+}
+
+e_britannia = {
+	color = { 172 22 22 }
+
+	capital = c_middlesex
+
+	can_create = {
+		rule_title_creation_imperial_power_projection_title_creation_trigger = yes
+	}
+
+	ai_primary_priority = {
+		if = {
+			limit = {
+				OR = {
+					culture = { has_cultural_pillar = heritage_west_germanic }
+					culture = { has_cultural_pillar = heritage_goidelic }
+					culture = { has_cultural_pillar = heritage_brythonic }
+				}
+			}
+			add = @correct_culture_primary_score
 		}
 	}
 }

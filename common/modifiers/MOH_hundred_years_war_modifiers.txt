@@ -1,0 +1,89 @@
+﻿# 英法百年战争局势
+moh_hyw_involvement_modifier = {
+	icon = gg_involvement_positive
+
+	monthly_prestige_gain_mult = 0.01
+	monthly_dynasty_prestige_mult = 0.025
+	owned_legend_spread_mult = 0.025
+
+	scale = {
+		value = {
+			add = var:moh_hyw_involvement
+			divide = moh_hyw_involvement_modifier_cap
+			floor = yes
+			max = moh_hyw_involvement_modifier_cap
+		}
+		desc = moh_hyw_modifier_value_per_involvement_increment
+		display_mode = scaled
+	}
+}
+
+# 敕令军：法王的常备军，由局势每年为现任法王续期
+moh_hyw_compagnies_dordonnance_modifier = {
+	icon = martial_positive
+	men_at_arms_limit = 1
+	men_at_arms_maintenance = -0.1
+	knight_effectiveness_mult = 0.1
+}
+
+# 加来羊毛集散地：英王的领土包含加来时每年续期
+moh_hyw_calais_staple_modifier = {
+	icon = stewardship_positive
+	monthly_income = 1
+	domain_tax_mult = 0.05
+}
+
+# 历史走向：两顶王冠均由AI控制时，1449年起的法军收复战役
+moh_hyw_french_reconquest_modifier = {
+	icon = martial_positive
+	army_siege_value_mult = 0.3
+	levy_reinforcement_rate = 0.25
+	knight_effectiveness_mult = 0.2
+}
+
+moh_hyw_lancastrian_crisis_modifier = {
+	icon = martial_negative
+	levy_size = -0.2
+	levy_reinforcement_rate = -0.25
+	vassal_opinion = -10
+}
+
+struggle_england_france_house_war_modifier = {
+	icon = prowess_positive
+	advantage = 4
+	men_at_arms_maintenance = -0.1
+	martial = 1
+	monthly_prestige = 0.2
+}
+
+struggle_england_france_house_culture_modifier = {
+	icon = grandeur_positive
+	build_gold_cost = -0.05
+	monthly_lifestyle_xp_gain_mult = 0.03
+	stewardship = 1
+	monthly_piety = 0.2
+}
+
+struggle_england_france_house_politics_modifier = {
+	icon = letter_positive
+	vassal_tax_mult = 0.05
+	vassal_levy_contribution_mult = 0.1
+	diplomacy = 1
+	monthly_prestige = 0.1
+	monthly_piety = 0.1
+}
+
+# 移植自EU5罗贝尔·德·阿图瓦事件链
+moh_hyw_invasion_preparation_modifier = {
+	icon = martial_positive
+	embarkation_cost_mult = -0.3
+	movement_speed = 0.1
+	naval_movement_speed_mult = 0.2
+}
+
+moh_hyw_robert_redeeming_modifier = {
+	icon = stewardship_positive
+	diplomacy = 2
+	stewardship = 2
+	intrigue = 2
+}

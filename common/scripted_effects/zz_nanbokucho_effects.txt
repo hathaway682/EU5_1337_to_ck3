@@ -1,0 +1,114 @@
+﻿# Situation scope.
+nanbokucho_phase_started_effect = {
+    if = {
+        limit = { NOT = { var:nanbokucho_last_phase ?= flag:$PHASE$ } }
+        set_variable = { name = nanbokucho_last_phase value = flag:$PHASE$ }
+        record_situation_special_event = {
+            key = $PHASE$_history
+            phase = $PHASE$
+        }
+        every_situation_participant = {
+            limit = { is_ai = no }
+            send_interface_message = {
+                type = msg_nanbokucho_phase
+                title = $PHASE$
+                desc = $PHASE$_history
+            }
+        }
+    }
+}
+
+nanbokucho_change_phase_effect = {
+    every_situation_sub_region = { change_phase = $PHASE$ }
+}
+
+nanbokucho_monthly_phase_review_effect = {
+    save_temporary_scope_value_as = { name = nb_north value = nanbokucho_north_power }
+    save_temporary_scope_value_as = { name = nb_south value = nanbokucho_south_power }
+    save_temporary_scope_value_as = { name = nb_total value = nanbokucho_total_power }
+    save_temporary_scope_value_as = { name = nb_advantage value = nanbokucho_advantage_threshold }
+    save_temporary_scope_value_as = { name = nb_keep value = nanbokucho_advantage_keep_threshold }
+    if = {
+        limit = {
+            situation_current_phase = nanbokucho_warfare
+            scope:nb_total > 0
+            scope:nb_north >= scope:nb_advantage
+        }
+        nanbokucho_change_phase_effect = { PHASE = nanbokucho_north_advantage }
+    }
+    else_if = {
+        limit = {
+            situation_current_phase = nanbokucho_warfare
+            scope:nb_total > 0
+            scope:nb_south >= scope:nb_advantage
+        }
+        nanbokucho_change_phase_effect = { PHASE = nanbokucho_south_advantage }
+    }
+    else_if = {
+        limit = {
+            situation_current_phase = nanbokucho_north_advantage
+            OR = {
+                scope:nb_total <= 0
+                scope:nb_north < scope:nb_keep
+                AND = { scope:nb_total > 0 scope:nb_south >= scope:nb_advantage }
+            }
+        }
+        if = {
+            limit = { scope:nb_total > 0 scope:nb_south >= scope:nb_advantage }
+            nanbokucho_change_phase_effect = { PHASE = nanbokucho_south_advantage }
+        }
+        else = { nanbokucho_change_phase_effect = { PHASE = nanbokucho_warfare } }
+    }
+    else_if = {
+        limit = {
+            situation_current_phase = nanbokucho_south_advantage
+            OR = {
+                scope:nb_total <= 0
+                scope:nb_south < scope:nb_keep
+                AND = { scope:nb_total > 0 scope:nb_north >= scope:nb_advantage }
+            }
+        }
+        if = {
+            limit = { scope:nb_total > 0 scope:nb_north >= scope:nb_advantage }
+            nanbokucho_change_phase_effect = { PHASE = nanbokucho_north_advantage }
+        }
+        else = { nanbokucho_change_phase_effect = { PHASE = nanbokucho_warfare } }
+    }
+}
+
+# Record hostile and diplomatic actions only while their catalyst is applicable.
+nanbokucho_cross_court_catalyst_effect = {
+    if = {
+        limit = {
+            nanbokucho_opposing_courts_trigger = { FIRST = $FIRST$ SECOND = $SECOND$ }
+            situation:nanbokucho ?= { situation_top_has_catalyst = $CATALYST$ }
+        }
+        situation:nanbokucho = { trigger_situation_catalyst = $CATALYST$ }
+    }
+}
+
+# Alliances and marriages share one annual reconciliation entry.
+nanbokucho_diplomacy_effect = {
+    if = {
+        limit = {
+            nanbokucho_opposing_courts_trigger = { FIRST = $FIRST$ SECOND = $SECOND$ }
+            situation:nanbokucho ?= {
+                situation_top_has_catalyst = catalyst_nanbokucho_diplomacy
+                NOT = { has_variable = nanbokucho_recent_diplomacy }
+            }
+        }
+        situation:nanbokucho = {
+            set_variable = { name = nanbokucho_recent_diplomacy years = 1 }
+            trigger_situation_catalyst = catalyst_nanbokucho_diplomacy
+        }
+    }
+}
+
+# Character scope. The rival crown may already be vacant or held by the winner.
+nanbokucho_unification_effect = {
+    if = {
+        limit = { exists = title:$RIVAL$.holder }
+        title:$RIVAL$.holder = { destroy_title = title:$RIVAL$ }
+    }
+    situation:nanbokucho = { end_situation = yes }
+}

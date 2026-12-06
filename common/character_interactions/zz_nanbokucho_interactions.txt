@@ -1,0 +1,66 @@
+﻿nanbokucho_court_truce_interaction = {
+    icon = gg_compromise_interaction
+    category = interaction_category_situation
+    common_interaction = yes
+    ai_maybe = yes
+    ai_min_reply_days = 4
+    ai_max_reply_days = 9
+    popup_on_receive = yes
+    desc = nanbokucho_court_truce_interaction_desc
+    greeting = positive
+    notification_text = NANBOKUCHO_COURT_TRUCE_NOTIFICATION
+
+    is_shown = {
+        exists = situation:nanbokucho
+        scope:actor = { nanbokucho_is_emperor_trigger = yes }
+        scope:recipient = { nanbokucho_is_emperor_trigger = yes }
+        nanbokucho_opposing_courts_trigger = { FIRST = scope:actor SECOND = scope:recipient }
+    }
+
+    is_valid_showing_failures_only = {
+        custom_tooltip = {
+            text = nanbokucho_truce_phase_tt
+            situation:nanbokucho ?= { NOT = { situation_current_phase = nanbokucho_divided } }
+        }
+        scope:actor = {
+            NOT = { is_at_war_with = scope:recipient }
+            NOT = { has_truce = scope:recipient }
+        }
+    }
+
+    cooldown = { years = 3 }
+    cost = { prestige = 100 }
+
+    on_accept = {
+        scope:actor = {
+            add_truce_both_ways = {
+                character = scope:recipient
+                years = 3
+                name = truce_nanbokucho_courts
+            }
+        }
+        custom_tooltip = nanbokucho_truce_effect_tt
+        hidden_effect = {
+            situation:nanbokucho ?= {
+                nanbokucho_change_phase_effect = { PHASE = nanbokucho_divided }
+            }
+        }
+    }
+
+    ai_accept = {
+        base = 20
+        modifier = {
+            add = -30
+            OR = {
+                AND = {
+                    scope:recipient = { nanbokucho_is_north_trigger = yes }
+                    situation:nanbokucho ?= { situation_current_phase = nanbokucho_north_advantage }
+                }
+                AND = {
+                    scope:recipient = { nanbokucho_is_south_trigger = yes }
+                    situation:nanbokucho ?= { situation_current_phase = nanbokucho_south_advantage }
+                }
+            }
+        }
+    }
+}
