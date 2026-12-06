@@ -29,36 +29,11 @@ eu5_timurid_invasion_cb = {
 	on_invalidated_desc = msg_mongol_invasion_war_invalidated_message
 	on_declaration = { on_declared_war = yes }
 
-	on_victory_desc = {
-		first_valid = {
-			triggered_desc = {
-				trigger = { scope:attacker = { is_local_player = yes } }
-				desc = mongol_invasion_war_victory_desc_attacker
-			}
-			desc = mongol_invasion_war_victory_desc
-		}
-	}
+	on_victory_desc = { desc = eu5_timurid_full_conquest_victory }
 	on_victory = {
 		on_victory_aggressive_war_effect = yes
-		create_title_and_vassal_change = {
-			type = conquest
-			save_scope_as = change
-			add_claim_on_loss = yes
-		}
-		every_in_list = {
-			list = target_titles
-			custom_tooltip = CONQUEST_CB_TITLE
-			conquest_cb_title_transfer = { RELIGIOUS_WAR = no }
-		}
-		every_in_list = {
-			list = titles_taken
-			change_title_holder = { holder = scope:attacker change = scope:change take_baronies = yes }
-		}
-		every_in_list = {
-			list = vassals_taken
-			change_liege = { liege = scope:attacker change = scope:change }
-		}
-		hidden_effect = { resolve_title_and_vassal_change = scope:change }
+		eu5_timurid_devastate_defender_effect = yes
+		eu5_timurid_annex_defender_effect = yes
 		scope:attacker = { add_prestige = 300 }
 	}
 
