@@ -376,3 +376,33 @@ nanbokucho_all_counties_in_yamana_grant_trigger = {
         }
     }
 }
+
+# Confederation scope. During Nanbokucho, use the leading house head's court.
+nanbokucho_bloc_defensive_support_enabled_trigger = {
+    trigger_if = {
+        limit = {
+            exists = situation:nanbokucho
+            exists = leading_house.house_head
+        }
+        NOR = {
+            AND = {
+                leading_house.house_head = { nanbokucho_effective_north_trigger = yes }
+                situation:nanbokucho = {
+                    OR = {
+                        situation_current_phase = nanbokucho_warfare
+                        situation_current_phase = nanbokucho_north_advantage
+                    }
+                }
+            }
+            AND = {
+                leading_house.house_head = { nanbokucho_effective_south_trigger = yes }
+                situation:nanbokucho = {
+                    OR = {
+                        situation_current_phase = nanbokucho_warfare
+                        situation_current_phase = nanbokucho_south_advantage
+                    }
+                }
+            }
+        }
+    }
+}

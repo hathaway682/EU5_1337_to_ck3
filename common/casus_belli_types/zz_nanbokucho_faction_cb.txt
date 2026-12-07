@@ -139,18 +139,6 @@ nanbokucho_restore_south_emperor_faction_war = {
 			add_dread = medium_dread_gain
 			add_achievement_flag_effect = { FLAG = achievement_know_your_place_flag }
 		}
-		if = {
-			limit = {
-				exists = title:k_nancho_throne.holder
-				title:k_nancho_throne.holder = {
-					is_alive = yes
-					this != scope:defender
-				}
-			}
-			title:k_nancho_throne.holder = {
-				depose_effect = { DEPOSER = scope:defender }
-			}
-		}
 	}
 
 	on_invalidated_desc = msg_invalidate_war_title
