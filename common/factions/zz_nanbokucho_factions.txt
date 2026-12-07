@@ -128,6 +128,33 @@ nanbokucho_restore_south_emperor_faction = {
 		exists = situation:nanbokucho
 		nanbokucho_is_south_trigger = yes
 		common_character_validity_trigger = { FACTION_TARGET = scope:faction.faction_target }
+		trigger_if = {
+			limit = {
+				government_is_japanese_trigger = yes
+				exists = scope:faction.faction_leader
+			}
+			OR = {
+				this = house.house_confederation.leading_house.house_head
+				scope:faction = {
+					any_faction_member = {
+						this = root.house.house_confederation.leading_house.house_head
+					}
+				}
+			}
+			house.house_confederation ?= {
+				OR = {
+					leading_house.house_head ?= scope:faction.faction_leader
+					leading_house.house_head ?= { this = title:k_nancho_throne.holder }
+					this = scope:faction.faction_leader.house.house_confederation
+				}
+				OR = {
+					has_cohesion_level_parameter = bloc_leader_unlocks_restore_emperor_faction
+					root.joined_faction ?= {
+						faction_is_at_war = yes
+					}
+				}
+			}
+		}
 	}
 
 	can_character_become_leader = {

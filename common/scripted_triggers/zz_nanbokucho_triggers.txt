@@ -275,8 +275,8 @@ nanbokucho_has_replacement_candidate_trigger = {
 }
 
 # Southern Court Taisei Hokan faction creation trigger.
-# Mirrors vanilla restore_ceremonial_liege_faction_can_create_trigger without the peaceful bloc-cohesion gate,
-# so Southern bloc members and loyalist lords can rally directly around the Southern Emperor.
+# Mirrors vanilla restore_ceremonial_liege_faction_can_create_trigger (Service aspiration + 75 cohesion).
+# Requires both 75 bloc cohesion and bloc_leader_unlocks_restore_emperor_faction.
 nanbokucho_restore_south_emperor_can_create_trigger = {
     exists = situation:nanbokucho
     exists = title:k_nancho_throne.holder
@@ -284,6 +284,27 @@ nanbokucho_restore_south_emperor_can_create_trigger = {
     NOT = { has_truce = scope:target }
     common_character_validity_trigger = { FACTION_TARGET = scope:target }
     NOT = { scope:target = { immune_to_factions_trigger = yes } }
+    trigger_if = {
+        limit = { government_is_japanese_trigger = yes }
+        custom_tooltip = {
+            text = house_head_create_faction_cohesion_hard_tt
+            OR = {
+                house.house_confederation ?= { cohesion >= 75 }
+                joined_faction ?= {
+                    faction_is_at_war = yes
+                }
+            }
+        }
+        custom_tooltip = {
+            text = bloc_leader_unlocks_restore_emperor_faction_tt
+            OR = {
+                house.house_confederation ?= { has_cohesion_level_parameter = bloc_leader_unlocks_restore_emperor_faction }
+                joined_faction ?= {
+                    faction_is_at_war = yes
+                }
+            }
+        }
+    }
     is_adult = yes
     OR = {
         this = title:k_nancho_throne.holder
@@ -372,36 +393,6 @@ nanbokucho_all_counties_in_yamana_grant_trigger = {
                 this = title:c_mimasaka
                 this = title:c_tanba
                 this = title:c_tango
-            }
-        }
-    }
-}
-
-# Confederation scope. During Nanbokucho, use the leading house head's court.
-nanbokucho_bloc_defensive_support_enabled_trigger = {
-    trigger_if = {
-        limit = {
-            exists = situation:nanbokucho
-            exists = leading_house.house_head
-        }
-        NOR = {
-            AND = {
-                leading_house.house_head = { nanbokucho_effective_north_trigger = yes }
-                situation:nanbokucho = {
-                    OR = {
-                        situation_current_phase = nanbokucho_warfare
-                        situation_current_phase = nanbokucho_north_advantage
-                    }
-                }
-            }
-            AND = {
-                leading_house.house_head = { nanbokucho_effective_south_trigger = yes }
-                situation:nanbokucho = {
-                    OR = {
-                        situation_current_phase = nanbokucho_warfare
-                        situation_current_phase = nanbokucho_south_advantage
-                    }
-                }
             }
         }
     }
