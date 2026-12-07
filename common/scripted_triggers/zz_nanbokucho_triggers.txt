@@ -46,3 +46,59 @@ nanbokucho_peace_partner_aligned_trigger = {
         puppeteer ?= $ACTOR$
     }
 }
+
+# Character scope; STARTER is the recruiting participant.
+nanbokucho_can_recruit_trigger = {
+    exists = situation:nanbokucho
+    exists = house
+    is_house_head = yes
+    is_alive = yes
+    is_at_war = no
+    NOT = { nanbokucho_is_emperor_trigger = yes }
+    NOT = { has_variable = nanbokucho_recently_recruited }
+    house ?= {
+        NOR = {
+            this = house:house_ashikaga
+            this = house:house_daikakuji
+        }
+    }
+    OR = {
+        AND = {
+            $STARTER$ = { nanbokucho_is_north_trigger = yes }
+            NOT = { nanbokucho_is_north_trigger = yes }
+            NOT = { has_variable = nanbokucho_south_leader }
+        }
+        AND = {
+            $STARTER$ = { nanbokucho_is_south_trigger = yes }
+            NOT = { nanbokucho_is_south_trigger = yes }
+            NOT = { has_variable = nanbokucho_north_leader }
+        }
+    }
+    exists = top_participant_group:nanbokucho
+}
+
+# Candidate character scope; target is the ruler whose realm contains the manor.
+nanbokucho_replacement_candidate_trigger = {
+    is_landless_ruler = yes
+    is_alive = yes
+    is_imprisoned = no
+    this != $TARGET$
+    this != $ACTOR$
+    NOT = { nanbokucho_is_emperor_trigger = yes }
+    NOT = { has_variable = nanbokucho_north_leader }
+    NOT = { has_variable = nanbokucho_south_leader }
+    domicile ?= { is_domicile_type = japanese_manor }
+    domicile.domicile_location.county.holder ?= {
+        OR = {
+            this = $TARGET$
+            is_vassal_or_below_of = $TARGET$
+        }
+    }
+}
+
+# Target ruler scope.
+nanbokucho_has_replacement_candidate_trigger = {
+    any_ruler = {
+        nanbokucho_replacement_candidate_trigger = { TARGET = $TARGET$ ACTOR = $ACTOR$ }
+    }
+}

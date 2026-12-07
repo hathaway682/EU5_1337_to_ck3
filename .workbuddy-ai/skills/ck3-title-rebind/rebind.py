@@ -24,6 +24,7 @@ Usage:
   python rebind.py --mod "<mod>" --export "<export>" --all-capital-duchy [--dry-run]
 """
 import argparse, csv, io, os, re, shutil, sys, datetime, importlib.util
+GEN_DEBUG = r"F:/Global_modern_map/EU5_Modern_Borders_noshape_auxiliary/gen_debug"
 
 BLOCK = re.compile(r"(?ms)^([A-Za-z0-9_-]+) = \{\n(.*?)^\}\n")
 ENTRY = re.compile(r"(?ms)^(\t\d+\.\d+\.\d+) = \{\n(.*?)^\t\}\n")
@@ -122,7 +123,7 @@ def do_sync(mod, export, rows, fields, by_tag, dry_run, vassals_of=()):
         if o:
             held[o] += 1
     ov = {}
-    for row in csv.reader(io.open(os.path.join(mod, "gen_debug", "_title_overrides.csv"),
+    for row in csv.reader(io.open(os.path.join(GEN_DEBUG, "_title_overrides.csv"),
                                   encoding="utf-8-sig")):
         if len(row) >= 4 and row[0] == "country" and row[2] == "title_key":
             ov[row[1]] = row[3]
@@ -191,7 +192,7 @@ def do_sync(mod, export, rows, fields, by_tag, dry_run, vassals_of=()):
             print("   ", c)
     if dry_run or not changes:
         return
-    with io.open(os.path.join(mod, "gen_debug", "eu5_ck3_title_map.csv"),
+    with io.open(os.path.join(GEN_DEBUG, "eu5_ck3_title_map.csv"),
                  "w", encoding="utf-8-sig", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=fields)
         w.writeheader()
@@ -219,7 +220,7 @@ def main():
     args = ap.parse_args()
     mod = args.mod
 
-    map_path = os.path.join(mod, "gen_debug", "eu5_ck3_title_map.csv")
+    map_path = os.path.join(GEN_DEBUG, "eu5_ck3_title_map.csv")
     rows = list(csv.DictReader(io.open(map_path, encoding="utf-8-sig", newline="")))
     fields = list(rows[0].keys())
     by_tag = {r["eu5_tag"]: r for r in rows if r["kind"] == "country"}
@@ -238,7 +239,7 @@ def main():
         # k_mediterranean_sea, Eretna -> k_eretnid, the Ottomans -> k_ottoman) keeps its
         # kingdom: a stale d_eu5_* row in the title map does not make it a duchy.
         ov_key = {}
-        for row in csv.reader(io.open(os.path.join(mod, "gen_debug", "_title_overrides.csv"),
+        for row in csv.reader(io.open(os.path.join(GEN_DEBUG, "_title_overrides.csv"),
                                       encoding="utf-8-sig")):
             if len(row) >= 4 and row[0] == "country" and row[2] == "title_key":
                 ov_key[row[1]] = row[3]
@@ -435,7 +436,7 @@ def main():
     print(f"title map updated: {os.path.relpath(map_path, mod)}")
 
     # 4. overrides (durable binding for the patch)
-    ovp = os.path.join(mod, "gen_debug", "_title_overrides.csv")
+    ovp = os.path.join(GEN_DEBUG, "_title_overrides.csv")
     ovt = io.open(ovp, encoding="utf-8-sig", newline="").read()
     nl = "\r\n" if "\r\n" in ovt else "\n"
     if not ovt.endswith(nl):

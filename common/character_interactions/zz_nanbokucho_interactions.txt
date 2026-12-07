@@ -64,3 +64,270 @@
         }
     }
 }
+
+nanbokucho_recruit_partisan_interaction = {
+    icon = recruit_partisan_guelph_interaction
+    category = interaction_category_situation
+    common_interaction = yes
+    ai_maybe = yes
+    ai_min_reply_days = 4
+    ai_max_reply_days = 9
+    popup_on_receive = yes
+    desc = nanbokucho_recruit_partisan_interaction_desc
+    greeting = positive
+    notification_text = nanbokucho_recruit_notification
+    is_available = {
+        exists = situation:nanbokucho
+        is_adult = yes
+        OR = { nanbokucho_is_north_trigger = yes nanbokucho_is_south_trigger = yes }
+    }
+    is_shown = {
+        scope:recipient = { nanbokucho_can_recruit_trigger = { STARTER = scope:actor } }
+    }
+    cost = { prestige = medium_prestige_value }
+    cooldown = { years = 2 }
+    on_accept = {
+        scope:actor = { save_scope_as = nanbokucho_recruiter }
+        scope:recipient = {
+            if = {
+                limit = { nanbokucho_can_recruit_trigger = { STARTER = scope:nanbokucho_recruiter } }
+                custom_tooltip = {
+                    text = nanbokucho_recruit_house_tt
+                    nanbokucho_recruit_house_effect = yes
+                }
+                scope:nanbokucho_recruiter = { nanbokucho_add_involvement_effect = { AMOUNT = 2 } }
+            }
+        }
+    }
+    ai_accept = {
+        base = -20
+        modifier = { add = 30 scope:recipient = { opinion = { target = scope:actor value >= 50 } } }
+    }
+}
+
+start_nanbokucho_switch_sides_interaction = {
+    icon = recruit_partisan_ghibelline_interaction
+    category = interaction_category_situation
+    common_interaction = yes
+    send_name = START_SCHEME
+    scheme = nanbokucho_switch_sides
+    ignores_pending_interaction_block = yes
+    ai_targets = {
+        ai_recipients = liege
+        ai_recipients = suzerain
+        ai_recipients = neighboring_rulers
+        max = 10
+    }
+    ai_targets = {
+        ai_recipients = vassals
+        ai_recipients = peer_vassals
+        max = 10
+    }
+    ai_frequency_by_tier = {
+        barony = 0
+        county = 36
+        duchy = 12
+        kingdom = 12
+        empire = 12
+        hegemony = 12
+    }
+    desc = start_nanbokucho_switch_sides_interaction_desc
+    is_available = {
+        exists = situation:nanbokucho
+        is_adult = yes
+        OR = { nanbokucho_is_north_trigger = yes nanbokucho_is_south_trigger = yes }
+    }
+    is_shown = {
+        scope:recipient = {
+            is_ai = yes
+            NOT = { has_title = title:e_japan }
+            nanbokucho_can_recruit_trigger = { STARTER = scope:actor }
+            OR = { nanbokucho_is_north_trigger = yes nanbokucho_is_south_trigger = yes }
+        }
+    }
+    is_valid_showing_failures_only = {
+        scope:actor = {
+            can_start_scheme = { type = nanbokucho_switch_sides target_character = scope:recipient }
+        }
+        scope:recipient = {
+            custom_tooltip = {
+                text = nanbokucho_switch_sides_interaction_cooldown_active_tt
+                NOT = {
+                    has_opinion_modifier = {
+                        modifier = nanbokucho_switch_sides_denied_opinion
+                        target = scope:actor
+                    }
+                }
+            }
+        }
+        trigger_if = {
+            limit = { scope:actor = { has_variable = no_scheming_allowed_var } }
+            custom_tooltip = {
+                text = no_scheming_allowed_var_tt
+                scope:actor.var:no_scheming_allowed_var != scope:recipient
+            }
+        }
+    }
+    on_accept = {
+        scope:actor = {
+            send_interface_toast = {
+                type = event_toast_effect_neutral
+                title = nanbokucho_switch_sides_interaction_notification
+                left_icon = scope:actor
+                right_icon = scope:recipient
+                begin_scheme_basic_effect = {
+                    SCHEME_TYPE = nanbokucho_switch_sides
+                    TARGET_TYPE = target_character
+                    TARGET_SCOPE = scope:recipient
+                }
+            }
+        }
+    }
+    auto_accept = yes
+    ai_will_do = {
+        base = 10
+        modifier = {
+            add = 25
+            has_any_mild_bad_relationship_with_character_trigger = { CHARACTER = scope:recipient }
+        }
+        modifier = {
+            add = 50
+            has_any_moderate_bad_relationship_with_character_trigger = { CHARACTER = scope:recipient }
+        }
+        modifier = {
+            add = 100
+            has_any_worst_bad_relationship_with_character_trigger = { CHARACTER = scope:recipient }
+        }
+        modifier = {
+            add = -25
+            has_any_mild_good_relationship_with_character_trigger = { CHARACTER = scope:recipient }
+        }
+        modifier = {
+            add = -50
+            has_any_moderate_good_relationship_with_character_trigger = { CHARACTER = scope:recipient }
+        }
+        modifier = {
+            factor = 0
+            has_any_best_good_relationship_with_character_trigger = { CHARACTER = scope:recipient }
+        }
+        modifier = {
+            add = 20
+            scope:actor.primary_title.tier >= scope:recipient.primary_title.tier
+        }
+        modifier = {
+            add = -25
+            scope:actor.primary_title.tier < scope:recipient.primary_title.tier
+        }
+    }
+}
+
+start_nanbokucho_replace_ruler_interaction = {
+    icon = icon_scheme_depose
+    category = interaction_category_situation
+    common_interaction = yes
+    send_name = START_SCHEME
+    interface_priority = 75
+    scheme = nanbokucho_replace_ruler
+    ignores_pending_interaction_block = yes
+    desc = start_nanbokucho_replace_ruler_interaction_desc
+
+    ai_targets = {
+        ai_recipients = liege
+        ai_recipients = suzerain
+        ai_recipients = neighboring_rulers
+        max = 10
+    }
+    ai_targets = {
+        ai_recipients = vassals
+        ai_recipients = peer_vassals
+        max = 10
+    }
+    ai_frequency_by_tier = { barony = 0 county = 36 duchy = 12 kingdom = 12 empire = 12 hegemony = 12 }
+
+    is_available = {
+        exists = situation:nanbokucho
+        is_adult = yes
+        OR = { nanbokucho_is_north_trigger = yes nanbokucho_is_south_trigger = yes }
+    }
+    is_shown = {
+        nanbokucho_opposing_courts_trigger = { FIRST = scope:actor SECOND = scope:recipient }
+        scope:recipient = {
+            is_ai = yes
+            NOT = { has_title = title:e_japan }
+            NOT = { nanbokucho_is_emperor_trigger = yes }
+            NOT = { has_variable = nanbokucho_north_leader }
+            NOT = { has_variable = nanbokucho_south_leader }
+        }
+    }
+    is_valid_showing_failures_only = {
+        scope:actor = {
+            can_start_scheme = { type = nanbokucho_replace_ruler target_character = scope:recipient }
+        }
+        scope:recipient = {
+            is_at_war = no
+            custom_tooltip = {
+                text = nanbokucho_replace_ruler_interaction_cooldown_active_tt
+                NOT = {
+                    has_opinion_modifier = {
+                        modifier = nanbokucho_replace_ruler_denied_opinion
+                        target = scope:actor
+                    }
+                }
+            }
+            custom_tooltip = {
+                text = nanbokucho_replace_candidate_required_tt
+                nanbokucho_has_replacement_candidate_trigger = { TARGET = scope:recipient ACTOR = scope:actor }
+            }
+        }
+        trigger_if = {
+            limit = { scope:actor = { has_variable = no_scheming_allowed_var } }
+            custom_tooltip = {
+                text = no_scheming_allowed_var_tt
+                scope:actor.var:no_scheming_allowed_var != scope:recipient
+            }
+        }
+    }
+    on_accept = {
+        scope:actor = {
+            send_interface_toast = {
+                type = event_toast_effect_neutral
+                title = nanbokucho_replace_ruler_interaction_notification
+                left_icon = scope:actor
+                right_icon = scope:recipient
+                begin_scheme_basic_effect = {
+                    SCHEME_TYPE = nanbokucho_replace_ruler
+                    TARGET_TYPE = target_character
+                    TARGET_SCOPE = scope:recipient
+                }
+            }
+        }
+    }
+    auto_accept = yes
+    ai_will_do = {
+        base = 10
+        modifier = {
+            add = 25
+            has_any_mild_bad_relationship_with_character_trigger = { CHARACTER = scope:recipient }
+        }
+        modifier = {
+            add = 50
+            has_any_moderate_bad_relationship_with_character_trigger = { CHARACTER = scope:recipient }
+        }
+        modifier = {
+            add = 100
+            has_any_worst_bad_relationship_with_character_trigger = { CHARACTER = scope:recipient }
+        }
+        modifier = {
+            add = -25
+            has_any_mild_good_relationship_with_character_trigger = { CHARACTER = scope:recipient }
+        }
+        modifier = {
+            add = -50
+            has_any_moderate_good_relationship_with_character_trigger = { CHARACTER = scope:recipient }
+        }
+        modifier = {
+            factor = 0
+            has_any_best_good_relationship_with_character_trigger = { CHARACTER = scope:recipient }
+        }
+    }
+}

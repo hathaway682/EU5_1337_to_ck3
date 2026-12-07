@@ -14,16 +14,28 @@
     # Like the Guelph-Ghibelline situation, enter advantage at 70% and retain it at 60%.
     # Scores count only participating house heads, each by their own house power.
     on_monthly = {
+        every_situation_participant = {
+            limit = { NOT = { has_variable = nanbokucho_involvement } }
+            set_variable = { name = nanbokucho_involvement value = 0 }
+        }
         nanbokucho_leadership_review_effect = yes
         nanbokucho_monthly_phase_review_effect = yes
     }
     on_end = {
         every_situation_participant = {
+            remove_character_modifier = nanbokucho_involvement_modifier
+            remove_variable = nanbokucho_involvement
+            remove_variable = nanbokucho_replacement_north
+            remove_variable = nanbokucho_replacement_south
             remove_variable = nanbokucho_north_leader
             remove_variable = nanbokucho_south_leader
         }
     }
     on_join = {
+        if = {
+            limit = { NOT = { has_variable = nanbokucho_involvement } }
+            set_variable = { name = nanbokucho_involvement value = 0 }
+        }
         if = {
             limit = {
                 is_ai = no
@@ -31,6 +43,10 @@
             }
             trigger_event = nanbokucho_situation.0001
         }
+    }
+    on_leave = {
+        remove_character_modifier = nanbokucho_involvement_modifier
+        remove_variable = nanbokucho_involvement
     }
     participant_groups = {
         nanbokucho_north_leader = {
@@ -62,17 +78,24 @@
                 NOT = { this = title:k_nancho_throne.holder }
                 OR = {
                     this = title:k_chrysanthemum_throne.holder
-                    house ?= {
-                        OR = {
-                            this = house:house_ashikaga
-                            AND = {
-                                has_variable = nanbokucho_support_north
-                                NOT = { this = house:house_daikakuji }
-                            }
-                            AND = {
-                                NOT = { has_variable = nanbokucho_support_south }
-                                exists = house_confederation
-                                house_confederation ?= house:house_ashikaga.house_confederation
+                    AND = {
+                        has_variable = nanbokucho_replacement_north
+                        NOT = { nanbokucho_is_emperor_trigger = yes }
+                    }
+                    AND = {
+                        NOT = { has_variable = nanbokucho_replacement_south }
+                        house ?= {
+                            OR = {
+                                this = house:house_ashikaga
+                                AND = {
+                                    has_variable = nanbokucho_support_north
+                                    NOT = { this = house:house_daikakuji }
+                                }
+                                AND = {
+                                    NOT = { has_variable = nanbokucho_support_south }
+                                    exists = house_confederation
+                                    house_confederation ?= house:house_ashikaga.house_confederation
+                                }
                             }
                         }
                     }
@@ -90,14 +113,21 @@
                 NOT = { this = title:k_chrysanthemum_throne.holder }
                 OR = {
                     this = title:k_nancho_throne.holder
-                    house ?= {
-                        OR = {
-                            this = house:house_daikakuji
-                            has_variable = nanbokucho_support_south
-                            AND = {
-                                NOT = { has_variable = nanbokucho_support_north }
-                                exists = house_confederation
-                                house_confederation ?= house:house_daikakuji.house_confederation
+                    AND = {
+                        has_variable = nanbokucho_replacement_south
+                        NOT = { nanbokucho_is_emperor_trigger = yes }
+                    }
+                    AND = {
+                        NOT = { has_variable = nanbokucho_replacement_north }
+                        house ?= {
+                            OR = {
+                                this = house:house_daikakuji
+                                has_variable = nanbokucho_support_south
+                                AND = {
+                                    NOT = { has_variable = nanbokucho_support_north }
+                                    exists = house_confederation
+                                    house_confederation ?= house:house_daikakuji.house_confederation
+                                }
                             }
                         }
                     }
@@ -116,7 +146,7 @@
     phases = {
         nanbokucho_divided = {
             on_start = { nanbokucho_phase_started_effect = { PHASE = nanbokucho_divided } }
-            icon = "gfx/interface/icons/situations/guelph_ghibelline/guelph_ghibelline_dictatus_papae.dds"
+            icon = "gfx/interface/icons/situations/nanbokucho/divided_phase.dds"
             modifier_sets = {
                 nanbokucho_military_effects = {
                     icon = "gfx/interface/icons/situations/situation_modifier_military.dds"
@@ -130,7 +160,7 @@
                     nanbokucho_south_leader = { character_modifier = { monthly_prestige_gain_mult = 0.05 } }
                 }
                 nanbokucho_situation_effects = {
-                    icon = "gfx/interface/icons/situations/guelph_ghibelline/situation_modifier_dictatus_papae.dds"
+                    icon = "gfx/interface/icons/situations/nanbokucho/divided_modifier.dds"
                     all = { parameters = { nanbokucho_courts_hostile = yes } }
                 }
             }
@@ -150,7 +180,7 @@
         }
         nanbokucho_warfare = {
             on_start = { nanbokucho_phase_started_effect = { PHASE = nanbokucho_warfare } }
-            icon = "gfx/interface/icons/situations/guelph_ghibelline/guelph_ghibelline_agitation.dds"
+            icon = "gfx/interface/icons/situations/nanbokucho/warfare_phase.dds"
             modifier_sets = {
                 nanbokucho_military_effects = {
                     icon = "gfx/interface/icons/situations/situation_modifier_military.dds"
@@ -161,7 +191,7 @@
                     all = { character_modifier = { max_hostile_schemes_add = 1 } }
                 }
                 nanbokucho_situation_effects = {
-                    icon = "gfx/interface/icons/situations/guelph_ghibelline/situation_modifier_agitation.dds"
+                    icon = "gfx/interface/icons/situations/nanbokucho/warfare_modifier.dds"
                     nanbokucho_north = { county_modifier = { prosperity_growth_factor = -0.1 } }
                     nanbokucho_north_leader = { county_modifier = { prosperity_growth_factor = -0.1 } }
                     nanbokucho_south = { county_modifier = { prosperity_growth_factor = -0.1 } }
@@ -169,23 +199,14 @@
                 }
             }
             future_phases = {
-                nanbokucho_divided = {
-                    takeover_type = points
-                    takeover_points = 6
-                    catalysts = {
-                        catalyst_nanbokucho_reconciliation = 2
-                        catalyst_nanbokucho_diplomacy = 1
-                        catalyst_nanbokucho_war = -2
-                        catalyst_nanbokucho_victory = -2
-                    }
-                }
+                nanbokucho_divided = {}
                 nanbokucho_north_advantage = {}
                 nanbokucho_south_advantage = {}
             }
         }
         nanbokucho_north_advantage = {
             on_start = { nanbokucho_phase_started_effect = { PHASE = nanbokucho_north_advantage } }
-            icon = "gfx/interface/icons/situations/guelph_ghibelline/ghibelline_advantage.dds"
+            icon = "gfx/interface/icons/situations/nanbokucho/north_advantage_phase.dds"
             modifier_sets = {
                 nanbokucho_military_effects = {
                     icon = "gfx/interface/icons/situations/situation_modifier_military.dds"
@@ -200,7 +221,7 @@
                     nanbokucho_south_leader = { character_modifier = { max_hostile_schemes_add = 1 } }
                 }
                 nanbokucho_situation_effects = {
-                    icon = "gfx/interface/icons/situations/guelph_ghibelline/situation_modifier_ghibelline_advantage.dds"
+                    icon = "gfx/interface/icons/situations/nanbokucho/north_advantage_modifier.dds"
                     nanbokucho_south = { county_modifier = { prosperity_growth_factor = -0.1 } }
                     nanbokucho_south_leader = { county_modifier = { prosperity_growth_factor = -0.1 } }
                 }
@@ -209,7 +230,7 @@
         }
         nanbokucho_south_advantage = {
             on_start = { nanbokucho_phase_started_effect = { PHASE = nanbokucho_south_advantage } }
-            icon = "gfx/interface/icons/situations/guelph_ghibelline/guelph_advantage.dds"
+            icon = "gfx/interface/icons/situations/nanbokucho/south_advantage_phase.dds"
             modifier_sets = {
                 nanbokucho_military_effects = {
                     icon = "gfx/interface/icons/situations/situation_modifier_military.dds"
@@ -224,7 +245,7 @@
                     nanbokucho_north_leader = { character_modifier = { max_hostile_schemes_add = 1 } }
                 }
                 nanbokucho_situation_effects = {
-                    icon = "gfx/interface/icons/situations/guelph_ghibelline/situation_modifier_guelph_advantage.dds"
+                    icon = "gfx/interface/icons/situations/nanbokucho/south_advantage_modifier.dds"
                     nanbokucho_north = { county_modifier = { prosperity_growth_factor = -0.1 } }
                     nanbokucho_north_leader = { county_modifier = { prosperity_growth_factor = -0.1 } }
                 }

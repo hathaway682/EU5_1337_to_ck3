@@ -1,4 +1,4 @@
-﻿window = {
+window = {
 	name = "window_nanbokucho"
 	widgetid = "window_nanbokucho"
 	datacontext = "[SituationWindow.GetSituation]"
@@ -88,10 +88,10 @@
 					widget = {
 						size = { 560 225 }
 
-						### Ghibellines Pattern
+						### Northern Court Background
 						background = {
 							texture = "gfx/interface/colors/white.dds"
-							color = { 0.32 0.25 0.1 1 }
+							color = { 0.1 0.16 0.25 1 }
 							margin = { 0 12 }
 
 							alpha = 0.5
@@ -123,7 +123,7 @@
 						}
 
 						background = {
-							texture = "gfx/interface/window_guelph_ghibelline/ghibelline_pattern.dds"
+							texture = "gfx/interface/icons/situations/nanbokucho/north_background_pattern.dds"
 							margin = { 0 12 }
 
 							texture_density = 5
@@ -150,10 +150,10 @@
 							using = Mask_Rough_Edges
 						}
 
-						### Guelph Pattern
+						### Southern Court Background
 						background = {
 							texture = "gfx/interface/colors/white.dds"
-							color = { 0.1 0.16 0.25 1 }
+							color = { 0.32 0.25 0.1 1 }
 							alpha = 0.5
 							margin = { 0 12 }
 
@@ -191,12 +191,12 @@
 						}
 
 						background = {
-							texture = "gfx/interface/window_guelph_ghibelline/guelph_pattern.dds"
+							texture = "gfx/interface/icons/situations/nanbokucho/south_background_pattern.dds"
 							margin = { 0 12 }
 							texture_density = 5
 							spriteType = Corneredtiled
 
-							alpha = 0.16
+							alpha = 0.35
 
 							modify_texture = {
 								texture = "gfx/interface/component_masks/mask_fade_horizontal.dds"
@@ -242,11 +242,11 @@
 								text = "NANBOKUCHO_SOUTH_LABEL"
 							}
 							blockoverride "group_icon" {
-								texture = "gfx/interface/icons/situations/nanbokucho/south_member_group.dds"
+								texture = "gfx/interface/icons/situations/nanbokucho/south_court_icon.dds"
 							}
 							blockoverride "group_banner_texture" {
 								texture = "gfx/interface/window_guelph_ghibelline/group_banner.dds"
-								color = { 0.4 0.5 0.6 1}
+								color = { 0.65 0.55 0.4 1}
 							}
 						}
 
@@ -260,22 +260,21 @@
 								text = "NANBOKUCHO_NORTH_LABEL"
 							}
 							blockoverride "group_icon" {
-								texture = "gfx/interface/icons/situations/nanbokucho/north_member_group.dds"
+								texture = "gfx/interface/icons/situations/nanbokucho/north_court_icon.dds"
 							}
 							blockoverride "group_banner_texture" {
 								texture = "gfx/interface/window_guelph_ghibelline/group_banner.dds"
-								color = { 0.65 0.55 0.4 1}
+								color = { 0.4 0.5 0.6 1}
 							}
 						}
 
 
 						widget = {
 							size = { 50% 100% }
-							datacontext = "[GetTitleByKey( 'k_nancho_throne' )]"
-							datacontext = "[Title.GetHolder]"
-							visible = "[Character.IsValid]"
+							datamodel = "[SituationParticipantGroup.GetCharacters]"
+							datacontext = "[GetSituation('nanbokucho').GetTopParticipantGroupByKey('nanbokucho_south_leader')]"
 
-
+							item = {
 								widget = {
 									size = { 100% 100% }
 
@@ -316,7 +315,7 @@
 
 												widget = {
 													size = { 50 70 }
-													position = { 0 -46 }
+													position = { 110 -15 }
 													allow_outside = yes
 
 													vbox = {
@@ -328,30 +327,6 @@
 															}
 														}
 
-														button_round = {
-															visible = "[Not( ObjectsEqual( Character.Self, GetPlayer.Self ) )]"
-															onclick = "[ToggleFilteredCharacterInteractionMenu(Character.Self, 'interaction_category_situation')]"
-															tooltip = "SITUATION_INTERACTION_BUTTON"
-
-															button_icon = {
-																alwaystransparent = yes
-																parentanchor = center
-																size = { 30 30 }
-																texture = "gfx/interface/icons/flat_icons/character_interactions.dds"
-															}
-
-															text_single = {
-																position = { 0 -8 }
-																parentanchor = top|hcenter
-																text = "[GetNumberOfValidInteractionsWithFilter(Character.Self, 'interaction_category_situation')]"
-																default_format = "#glow_color:{0.1,0.1,0.1,1.0}"
-
-																background = {
-																	margin = { 6 0 }
-																	using = Background_Area_Dark
-																}
-															}
-														}
 													}
 												}
 											}
@@ -361,12 +336,14 @@
 												size = { 34 20 }
 
 												coa_realm_tiny_crown = {
-													position = { 0 -24 }
+													position = { 0 -26 }
 													visible = "[Character.HasLandedTitles]"
 												}
 											}
 
 											text_single = {
+												max_width = 160
+
 												text = "[Character.GetShortUINameNoTooltip]"
 												default_format = "#glow_color:{0.1,0.1,0.1,1.0}"
 												align = nobaseline
@@ -381,18 +358,17 @@
 										}
 									}
 								}
-							
+							}
 						}
 
 						widget = {
 							size = { 50% 100% }
-							datacontext = "[GetTitleByKey( 'k_chrysanthemum_throne' )]"
-							datacontext = "[Title.GetHolder]"
-							visible = "[Character.IsValid]"
+							datamodel = "[SituationParticipantGroup.GetCharacters]"
+							datacontext = "[GetSituation('nanbokucho').GetTopParticipantGroupByKey('nanbokucho_north_leader')]"
 							parentanchor = right
 							position = { 0 0}
 
-
+							item = {
 
 								widget = {
 									size = { 100% 100% }
@@ -429,6 +405,8 @@
 											expand = {}
 
 											text_single = {
+												max_width = 160
+
 												text = "[Character.GetShortUINameNoTooltip]"
 												default_format = "#glow_color:{0.1,0.1,0.1,1.0}"
 												align = nobaseline
@@ -446,7 +424,7 @@
 												size = { 34 20 }
 
 												coa_realm_tiny_crown = {
-													position = { 0 -24 }
+													position = { 0 -26 }
 													visible = "[Character.HasLandedTitles]"
 												}
 											}
@@ -457,42 +435,18 @@
 
 												widget = {
 													size = { 50 70 }
-													position = { 0 -46 }
+													position = { -110 -15 }
 													allow_outside = yes
 
 													vbox = {
 														spacing = 8
-														layoutpolicy_vertical = expanding
+														layoutpolicy_v ertical = expanding
 														portrait_opinion = {
 															blockoverride "opinion_bg_alpha" {
 																alpha = 0.6
 															}
 														}
 
-														button_round = {
-															visible = "[Not( ObjectsEqual( Character.Self, GetPlayer.Self ) )]"
-															onclick = "[ToggleFilteredCharacterInteractionMenu(Character.Self, 'interaction_category_situation')]"
-															tooltip = "SITUATION_INTERACTION_BUTTON"
-
-															button_icon = {
-																alwaystransparent = yes
-																parentanchor = center
-																size = { 30 30 }
-																texture = "gfx/interface/icons/flat_icons/character_interactions.dds"
-															}
-
-															text_single = {
-																position = { 0 -8 }
-																parentanchor = top|hcenter
-																text = "[GetNumberOfValidInteractionsWithFilter(Character.Self, 'interaction_category_situation')]"
-																default_format = "#glow_color:{0.1,0.1,0.1,1.0}"
-
-																background = {
-																	margin = { 6 0 }
-																	using = Background_Area_Dark
-																}
-															}
-														}
 													}
 												}
 											}
@@ -500,7 +454,23 @@
 										}
 									}
 								}
-							
+							}
+						}
+						portrait_head_small = {
+							parentanchor = top|left
+							position = { 14 120 }
+							scale = 1.0
+							datacontext = "[GetTitleByKey( 'k_nancho_throne' )]"
+							datacontext = "[Title.GetHolder]"
+							visible = "[Character.IsValid]"
+						}
+						portrait_head_small = {
+							parentanchor = top|right
+							position = { -14 120 }
+							scale = 1.0
+							datacontext = "[GetTitleByKey( 'k_chrysanthemum_throne' )]"
+							datacontext = "[Title.GetHolder]"
+							visible = "[Character.IsValid]"
 						}
 					}
 
@@ -619,7 +589,7 @@
 
 													datamodel = "[SituationSubRegion.GetCurrentPhase.GetType.GetModifierNamedSets]"
 													item = {
-														button_phase_named_set_item = {}
+														button_phase_nanbokucho_named_set_item = {}
 													}
 												}
 											}
@@ -646,8 +616,8 @@
 
 							blockoverride "progress_textures"
 							{
-								progresstexture = "gfx/interface/progressbars/progress_standard.dds"
-								noprogresstexture = "gfx/interface/progressbars/progress_domicile_banner.dds"
+								progresstexture = "gfx/interface/progressbars/progress_domicile_banner.dds"
+								noprogresstexture = "gfx/interface/progressbars/progress_standard.dds"
 							}
 
 							value = "[EmptyScope.ScriptValue('nanbokucho_south_power')]"
@@ -681,7 +651,7 @@
 						icon = {
 							size = { 132 25 }
 							position = { 58 15 }
-							texture = "gfx/interface/window_guelph_ghibelline/guelph_wall.dds"
+							texture = "gfx/interface/window_guelph_ghibelline/ghibelline_wall.dds"
 						}
 
 						group_score = {
@@ -704,7 +674,7 @@
 							size = { 132 25 }
 							position = { -58 15 }
 							parentanchor = right
-							texture = "gfx/interface/window_guelph_ghibelline/ghibelline_wall.dds"
+							texture = "gfx/interface/window_guelph_ghibelline/guelph_wall.dds"
 						}
 
 						icon = {
@@ -854,310 +824,308 @@
 	
 				}
 
-				scrollbox = {
-					name = "sub_region_scrollbox"
 
-					visible = "[Situation.HasMultipleSubRegions]"
+                vbox = {
+                    datacontext = "[SituationWindow.GetSelectedSubRegion]"
+                    datacontext = "[SituationSubRegion.GetCurrentPhase]"
+                    layoutpolicy_horizontal = expanding
+                    layoutpolicy_vertical = expanding
 
-					using = Animation_Tab_Switch
-
+                    vbox = { #PERSONAL SCORE
+					visible = "[Situation.IsParticipant(GetPlayer)]"
 					layoutpolicy_horizontal = expanding
-					layoutpolicy_vertical = expanding
+					margin = { 2 2 }
+					margin_bottom = 5
 
-					min_height = 185
-					max_height = 185
-
-					blockoverride "scrollbox_content"
-					{
+					hbox = {
 						layoutpolicy_horizontal = expanding
-						layoutpolicy_vertical = expanding
+						margin = { 2 2 }
+						margin_bottom = 3
 
-						vbox = {
-							name = "sub_regions"
+						divider_light = {
 							layoutpolicy_horizontal = expanding
-							spacing = 2
+						}
+					}
 
-							datamodel = "[Situation.GetSubRegions]"
+					hbox = {
+						layoutpolicy_horizontal = expanding
+						margin = { 10 2 }
+						margin_bottom = 3
 
-							item = {
-								button_situation_subregion = { }
-							}
+						background = {
+							using = Background_Area_Solid
+							alpha = 0.4
 						}
 
-						blockoverride "scrollbox_expand" {
-							expand = {}
+						text_multi = {
+							layoutpolicy_horizontal = expanding
+							text = "NANBOKUCHO_INVOLVEMENT"
+							using = Font_Size_Medium
+							align = left
+						}
+
+						text_multi = {
+							layoutpolicy_horizontal = expanding
+							visible = "[GreaterThanOrEqualTo_CFixedPoint( GetPlayer.MakeScope.Var('nanbokucho_involvement').GetValue, '(CFixedPoint)1' )]"
+							text = "NANBOKUCHO_RANK"
+							using = Font_Size_Medium
+							align = right
+						}
+
+					}
+
+					hbox = {
+						layoutpolicy_horizontal = expanding
+						margin = { 2 2 }
+						margin_top = 5
+
+						divider_light = {
+							layoutpolicy_horizontal = expanding
 						}
 					}
 				}
 
-
-				scrollbox = {
-					layoutpolicy_horizontal = expanding
-					layoutpolicy_vertical = expanding
-					blockoverride "scrollbox_content" {
-						vbox = {
-						layoutpolicy_horizontal = expanding
-
-				vbox = {
-					name = "current_sub_region"
-					margin_top = 2
+                    vbox = { # Participant Groups
 					layoutpolicy_horizontal = expanding
 
-					datacontext = "[SituationWindow.GetSelectedSubRegion]"
-					datacontext = "[SituationSubRegion.GetCurrentPhase]"
+					min_height = 75
 
-					visible = "[SituationSubRegion.IsValid]"
+					margin = { 15 15 }
 
-					text_label_center = {
-						layoutpolicy_horizontal = expanding
-						margin = { 10 5 }
-						using = Background_Area_Dark
-						visible = "[Situation.HasMultipleSubRegions]"
+					datacontext = "[SituationSubRegion.GetCharacterParticipantGroup( GetPlayer )]"
 
-						text = "[SituationSubRegion.GetNameNoTooltip]"
-						using = Font_Size_Medium
-						align = nobaseline
+					background = {
+						using = Background_Area_Solid
+						alpha = 0.4
 					}
 
-					vbox = {
+					hbox = {
 						layoutpolicy_horizontal = expanding
 						layoutpolicy_vertical = expanding
 
-						min_height = 75
+						text_multi = {
+							visible = "[Not( SituationParticipantGroup.IsValid )]"
+							layoutpolicy_horizontal = expanding
 
-						margin = { 15 15 }
-
-						datacontext = "[SituationSubRegion.GetCharacterParticipantGroup( GetPlayer )]"
-
-						background = {
-							using = Background_Area
+							text = "SITUATION_WINDOW_NO_REGION_PARTICIPANT_GROUP"
+							default_format = "#low"
+							align = nobaseline
 						}
 
-						hbox = {
-							layoutpolicy_horizontal = expanding
-							layoutpolicy_vertical = expanding
+						widget = {
+							size = { 46 46 }
 
-							text_multi = {
-								visible = "[Not( SituationParticipantGroup.IsValid )]"
-								layoutpolicy_horizontal = expanding
-
-								text = "SITUATION_WINDOW_NO_REGION_PARTICIPANT_GROUP"
-								default_format = "#low"
-								align = nobaseline
+							icon = {
+								framesize = { 100 100 }
+								parentanchor = center
+								texture = "gfx/interface/buttons/button_tab_round.dds"
+								size = { 100% 100% }
+								color = { 0.6 0.75 0.9 1 }
 							}
 
 							icon = {
 								visible = "[SituationParticipantGroup.IsValid]"
-
-								size = { 40 40 }
+								parentanchor = center
+								size = { 80% 80% }
 								texture = "[SituationParticipantGroup.GetType.GetIcon]"
 
-								background = {
-									texture = "gfx/interface/buttons/button_lifestyles_base.dds"
-									margin = { 5 5 }
+								modify_texture = {
+									texture = "gfx/interface/colors/colors_textured.dds"
+									framesize = { 96 96 }
+									frame = 7
 								}
 							}
+						}
 
-							vbox = {
-								visible = "[SituationParticipantGroup.IsValid]"
+						vbox = {
+							visible = "[SituationParticipantGroup.IsValid]"
 
-								margin_left = 10
-								text_single = {
-									layoutpolicy_horizontal = expanding
-									text = "[SituationParticipantGroup.GetName]"
-									align = nobaseline
-								}
-
-								text_single = {
-									layoutpolicy_horizontal = expanding
-
-									text = "[SelectLocalization( Situation.HasMultipleSubRegions, 'SITUATION_WINDOW_YOUR_PARTICIPANT_GROUP_MULTI_SUBREGION', 'SITUATION_WINDOW_YOUR_PARTICIPANT_GROUP' ) ]"
-
-									align = nobaseline
-									default_format = "#Weak"
-								}
+							margin_left = 10
+							text_single = {
+								layoutpolicy_horizontal = expanding
+								text = "[SituationParticipantGroup.GetName]"
+								align = nobaseline
 							}
 
-							expand = {}
+							text_single = {
+								layoutpolicy_horizontal = expanding
 
-							button_standard_small = {
-								text = "NANBOKUCHO_HISTORY"
-								down = "[GetVariableSystem.Exists( 'nanbokucho_history' )]"
-								onclick = "[GetVariableSystem.Toggle( 'nanbokucho_history' )]"
+								text = "[SelectLocalization( Situation.HasMultipleSubRegions, 'SITUATION_WINDOW_YOUR_PARTICIPANT_GROUP_MULTI_SUBREGION', 'SITUATION_WINDOW_YOUR_PARTICIPANT_GROUP' ) ]"
+
+								align = nobaseline
+								default_format = "#Weak"
 							}
+						}
+
+						expand = {}
+
+						vbox = {
+							spacing = 4
 
 							button_standard_small = {
 								onclick = "[SituationWindow.AccessParticipantCharacterList.Toggle]"
 								text = "SITUATION_WINDOW_VIEW_PARTICIPANT_GROUPS"
 							}
+
+							button_standard_small = {
+								name = "catalyst_history_toggle"
+
+								text = "NANBOKUCHO_HISTORY"
+								down = "[GetVariableSystem.Exists( 'nanbokucho_history', )]"
+								onclick = "[GetVariableSystem.Toggle( 'nanbokucho_history' )]"
+							}
 						}
 					}
-
-
-                    # Potential phases, following the dedicated Guelph-Ghibelline window.
-                    vbox = {
-                        layoutpolicy_horizontal = expanding
-                        margin = { 15 10 }
-                        background = { using = Background_Area_Solid alpha = 0.4 }
-                        hbox = {
-                            layoutpolicy_horizontal = expanding
-                            divider_light = { layoutpolicy_horizontal = expanding }
-                            button_primary = {
-                                margin = { 12 4 }
-                                text = "NANBOKUCHO_SEE_ENDINGS"
-                                visible = "[Not( GetVariableSystem.Exists( 'nanbokucho_endings' ) )]"
-                                onclick = "[GetVariableSystem.Set( 'nanbokucho_endings', 'true' )]"
-                            }
-                            button_primary = {
-                                margin = { 12 4 }
-                                text = "NANBOKUCHO_SEE_PHASES"
-                                visible = "[GetVariableSystem.Exists( 'nanbokucho_endings' )]"
-                                onclick = "[GetVariableSystem.Clear( 'nanbokucho_endings' )]"
-                            }
-                            divider_light = { layoutpolicy_horizontal = expanding }
-                        }
-                        vbox = {
-                            visible = "[Not( GetVariableSystem.Exists( 'nanbokucho_endings' ) )]"
-                            layoutpolicy_horizontal = expanding
-                            text_label_center = { layoutpolicy_horizontal = expanding text = "POTENTIAL_PHASES_HEADER" }
-                            widget = {
-                                size = { 560 40 }
-                                progressbar_standard = {
-                                    size = { 420 24 }
-                                    parentanchor = center
-                                    value = "[SituationSubRegion.GetCurrentPhase.GetPhaseRelativeProgressPercent]"
-                                    visible = "[Or( ObjectsEqual( SituationSubRegion.GetCurrentPhase.GetType, GetSituationType('nanbokucho').GetPhaseType('nanbokucho_divided') ), ObjectsEqual( SituationSubRegion.GetCurrentPhase.GetType, GetSituationType('nanbokucho').GetPhaseType('nanbokucho_warfare') ) )]"
-                                    text_single = {
-                                        datacontext = "[SituationSubRegion.GetCurrentPhase.GetFuturePhaseByType( GetSituationType('nanbokucho').GetPhaseType('nanbokucho_warfare') )]"
-                                        visible = "[ObjectsEqual( SituationSubRegion.GetCurrentPhase.GetType, GetSituationType('nanbokucho').GetPhaseType('nanbokucho_divided') )]"
-                                        text = "NANBOKUCHO_CATALYST_COUNT"
-                                        parentanchor = center
-                                        align = nobaseline
-                                    }
-                                    text_single = {
-                                        datacontext = "[SituationSubRegion.GetCurrentPhase.GetFuturePhaseByType( GetSituationType('nanbokucho').GetPhaseType('nanbokucho_divided') )]"
-                                        visible = "[ObjectsEqual( SituationSubRegion.GetCurrentPhase.GetType, GetSituationType('nanbokucho').GetPhaseType('nanbokucho_warfare') )]"
-                                        text = "NANBOKUCHO_CATALYST_COUNT"
-                                        parentanchor = center
-                                        align = nobaseline
-                                    }
-                                    blockoverride "progress_textures" {
-                                        progresstexture = "gfx/interface/progressbars/progress_grandeur_decrease.dds"
-                                        noprogresstexture = "gfx/interface/progressbars/progress_gray_bg.dds"
-                                    }
-                                }
-                                widget = {
-                                    size = { 42 42 }
-                                    position = { 36 0 }
-                                    datacontext = "[GetSituationType('nanbokucho').GetPhaseType('nanbokucho_divided')]"
-                                    tooltipwidget = { using = situation_phase_type_tooltip }
-                                    background = { texture = "gfx/interface/window_regency/regency_level_bg.dds" margin = { 5 5 } }
-                                    icon = { size = { 38 38 } parentanchor = center texture = "[SituationPhaseType.GetIcon]" }
-                                }
-                                widget = {
-                                    size = { 42 42 }
-                                    parentanchor = right
-                                    position = { -36 0 }
-                                    datacontext = "[GetSituationType('nanbokucho').GetPhaseType('nanbokucho_warfare')]"
-                                    tooltipwidget = { using = situation_phase_type_tooltip }
-                                    background = { texture = "gfx/interface/window_regency/regency_level_bg.dds" margin = { 5 5 } }
-                                    icon = { size = { 38 38 } parentanchor = center texture = "[SituationPhaseType.GetIcon]" }
-                                }
-                            }
-                            hbox = {
-                                margin_top = 8
-                                spacing = 12
-                                expand = {}
-                                button_decision_entry = {
-                                    datacontext = "[GetDecisionWithKey('nanbokucho_seek_peace_decision')]"
-                                    visible = "[Decision.IsShownForPlayer]"
-                                    onclick = "[SituationWindow.OnDecisionClick( Decision.Self )]"
-                                    size = { 180 30 }
-                                    using = tooltip_se
-                                    blockoverride "size_illustration" {}
-                                    blockoverride "text" { text = "[Decision.GetTitleForPlayer]" }
-                                }
-                                button_standard = {
-                                    size = { 180 30 }
-                                    text = "NANBOKUCHO_CATALYSTS"
-                                    onclick = "[GetVariableSystem.Toggle( 'nanbokucho_catalysts' )]"
-                                }
-                                expand = {}
-                            }
-                            hbox = {
-                                margin = { 20 12 }
-                                spacing = 20
-                                text_multi = { text = "NANBOKUCHO_ADVANTAGE_EXPLANATION" max_width = 350 autoresize = yes align = right }
-                                vbox = {
-                                    spacing = 8
-                                    icon = {
-                                        size = { 38 38 }
-                                        datacontext = "[GetSituationType('nanbokucho').GetPhaseType('nanbokucho_south_advantage')]"
-                                        texture = "[SituationPhaseType.GetIcon]"
-                                        tooltipwidget = { using = situation_phase_type_tooltip }
-                                        background = { texture = "gfx/interface/window_regency/regency_level_bg.dds" margin = { 5 5 } }
-                                    }
-                                    icon = {
-                                        size = { 38 38 }
-                                        datacontext = "[GetSituationType('nanbokucho').GetPhaseType('nanbokucho_north_advantage')]"
-                                        texture = "[SituationPhaseType.GetIcon]"
-                                        tooltipwidget = { using = situation_phase_type_tooltip }
-                                        background = { texture = "gfx/interface/window_regency/regency_level_bg.dds" margin = { 5 5 } }
-                                    }
-                                }
-                            }
-                            text_label_center = { layoutpolicy_horizontal = expanding using = Background_Area_Dark text = "RELATED_ACTIONS_SITUATION" }
-                            button_standard = {
-                                datacontext = "[GetTitleByKey('k_nancho_throne').GetHolder]"
-                                visible = "[And( Character.IsValid, ObjectsEqual( GetPlayer, GetTitleByKey('k_chrysanthemum_throne').GetHolder ) )]"
-                                enabled = "[Character.IsPlayerInteractionValid( 'nanbokucho_court_truce_interaction' )]"
-                                text = "nanbokucho_court_truce_interaction"
-                                tooltip = "[Character.GetPlayerInteractionTooltip( 'nanbokucho_court_truce_interaction' )]"
-                                onclick = "[Character.OpenPlayerInteraction( 'nanbokucho_court_truce_interaction' )]"
-                            }
-                            button_standard = {
-                                datacontext = "[GetTitleByKey('k_chrysanthemum_throne').GetHolder]"
-                                visible = "[And( Character.IsValid, ObjectsEqual( GetPlayer, GetTitleByKey('k_nancho_throne').GetHolder ) )]"
-                                enabled = "[Character.IsPlayerInteractionValid( 'nanbokucho_court_truce_interaction' )]"
-                                text = "nanbokucho_court_truce_interaction"
-                                tooltip = "[Character.GetPlayerInteractionTooltip( 'nanbokucho_court_truce_interaction' )]"
-                                onclick = "[Character.OpenPlayerInteraction( 'nanbokucho_court_truce_interaction' )]"
-                            }
-                            vbox = {
-                                datamodel = "[SituationWindow.GetSituationDecisions]"
-                                layoutpolicy_horizontal = expanding
-                                item = {
-                                    button_decision_entry = {
-                                        visible = "[Decision.IsShownForPlayer]"
-                                        onclick = "[SituationWindow.OnDecisionClick( Decision.Self )]"
-                                        size = { 360 30 }
-                                        blockoverride "size_illustration" {}
-                                        blockoverride "text" { text = "[Decision.GetTitleForPlayer]" }
-                                    }
-                                }
-                            }
-                        }
-                        vbox = {
-                            visible = "[GetVariableSystem.Exists( 'nanbokucho_endings' )]"
-                            layoutpolicy_horizontal = expanding
-                            text_label_center = { layoutpolicy_horizontal = expanding text = "NANBOKUCHO_ENDINGS_HEADER" }
-                            vbox = {
-                                datamodel = "[SituationWindow.GetEndingDecisions]"
-                                layoutpolicy_horizontal = expanding
-                                item = {
-                                    button_decision_entry = {
-                                        onclick = "[SituationWindow.OnDecisionClick( Decision.Self )]"
-                                        size = { 360 30 }
-                                        blockoverride "size_illustration" {}
-                                        blockoverride "text" { text = "[Decision.GetTitleForPlayer]" }
-                                    }
-                                }
-                            }
-                        }
-                    }
 				}
 
+                    hbox = {
+                        layoutpolicy_horizontal = expanding
+                        margin = { 12 8 }
+                        divider_light = { layoutpolicy_horizontal = expanding }
+                        spacer = { size = { 12 1 } }
+                        button_primary = {
+                            margin = { 12 4 }
+                            text = "NANBOKUCHO_SEE_ENDINGS"
+                            visible = "[Not( GetVariableSystem.Exists( 'nanbokucho_endings' ) )]"
+                            onclick = "[GetVariableSystem.Set( 'nanbokucho_endings', 'true' )]"
+                        }
+                        button_primary = {
+                            margin = { 12 4 }
+                            text = "NANBOKUCHO_SEE_PHASES"
+                            visible = "[GetVariableSystem.Exists( 'nanbokucho_endings' )]"
+                            onclick = "[GetVariableSystem.Clear( 'nanbokucho_endings' )]"
+                        }
+                        spacer = { size = { 12 1 } }
+                        divider_light = { layoutpolicy_horizontal = expanding }
+                    }
 
+                    scrollbox = {
+                        layoutpolicy_horizontal = expanding
+                        layoutpolicy_vertical = expanding
+                        blockoverride "scrollbox_margins" {}
+                        blockoverride "scrollbox_content" {
+                            vbox = {
+                                layoutpolicy_horizontal = expanding
+                                visible = "[Not( GetVariableSystem.Exists( 'nanbokucho_endings' ) )]"
+                                vbox = {
+                                    datacontext = "[SituationSubRegion.GetCurrentPhase]"
+                                    datacontext = "[GetPlayer]"
+                                    layoutpolicy_horizontal = expanding
+                                    margin = { 0 8 }
+                                    background = { using = Background_Area_Solid alpha = 0.4 }
+                                    text_label_center = {
+                                        layoutpolicy_horizontal = expanding
+                                        text = "POTENTIAL_PHASES_HEADER"
+                                    }
+                                    widget = {
+                                        size = { 560 40 }
+                                        progressbar_standard = {
+                                            size = { 420 24 }
+                                            parentanchor = center
+                                            value = "[SituationSubRegion.GetCurrentPhase.GetPhaseRelativeProgressPercent]"
+                                            visible = "[ObjectsEqual( SituationSubRegion.GetCurrentPhase.GetType, GetSituationType('nanbokucho').GetPhaseType('nanbokucho_divided') )]"
+                                            blockoverride "progress_textures" {
+                                                progresstexture = "gfx/interface/progressbars/progress_grandeur_decrease.dds"
+                                                noprogresstexture = "gfx/interface/progressbars/progress_gray_bg.dds"
+                                            }
+                                            text_single = {
+                                                datacontext = "[SituationSubRegion.GetCurrentPhase.GetFuturePhaseByType( GetSituationType('nanbokucho').GetPhaseType('nanbokucho_warfare') )]"
+                                                visible = "[ObjectsEqual( SituationSubRegion.GetCurrentPhase.GetType, GetSituationType('nanbokucho').GetPhaseType('nanbokucho_divided') )]"
+                                                text = "NANBOKUCHO_CATALYST_COUNT"
+                                                parentanchor = center
+                                                align = nobaseline
+                                            }
+                                        }
+                                        progressbar_standard = {
+                                            size = { 420 24 }
+                                            parentanchor = center
+                                            value = 100
+                                            visible = "[Not( ObjectsEqual( SituationSubRegion.GetCurrentPhase.GetType, GetSituationType('nanbokucho').GetPhaseType('nanbokucho_divided') ) )]"
+                                            enabled = no
+                                            blockoverride "progress_textures" {
+                                                progresstexture = "gfx/interface/progressbars/progress_grandeur_increase.dds"
+                                                noprogresstexture = "gfx/interface/progressbars/progress_grandeur_decrease.dds"
+                                            }
+                                        }
+                                        widget = {
+                                            size = { 42 42 }
+                                            position = { 36 0 }
+                                            datacontext = "[GetSituationType('nanbokucho').GetPhaseType('nanbokucho_divided')]"
+                                            tooltipwidget = { using = situation_phase_type_tooltip }
+                                            background = { texture = "gfx/interface/window_regency/regency_level_bg.dds" margin = { 5 5 } }
+                                            icon = { size = { 30 30 } parentanchor = center texture = "[SituationPhaseType.GetIcon]" }
+                                        }
+                                        widget = {
+                                            size = { 42 42 }
+                                            parentanchor = right
+                                            position = { -36 0 }
+                                            datacontext = "[GetSituationType('nanbokucho').GetPhaseType('nanbokucho_warfare')]"
+                                            tooltipwidget = { using = situation_phase_type_tooltip }
+                                            background = { texture = "gfx/interface/window_regency/regency_level_bg.dds" margin = { 5 5 } }
+                                            icon = { size = { 38 38 } parentanchor = center texture = "[SituationPhaseType.GetIcon]" }
+                                        }
+                                    }
+                                    hbox = {
+                                        margin_top = 8
+                                        spacing = -5
+                                        icon = {
+                                            texture = "gfx/interface/icons/flat_icons/arrow.dds"
+                                            size = { 26 36 }
+                                            mirror = horizontal
+                                        }
+                                        button_decision_entry = {
+                                            datacontext = "[GetDecisionWithKey('nanbokucho_seek_peace_decision')]"
+                                            visible = "[Decision.IsShownForPlayer]"
+                                            onclick = "[SituationWindow.OnDecisionClick( Decision.Self )]"
+                                            size = { 180 30 }
+                                            using = tooltip_se
+                                            blockoverride "size_illustration" {}
+                                            blockoverride "text" { text = "[Decision.GetTitleForPlayer]" }
+                                        }
+                                        button_standard = {
+                                            datacontext = "[GetDecisionWithKey('nanbokucho_seek_peace_decision')]"
+                                            visible = "[Not( Decision.IsShownForPlayer )]"
+                                            enabled = no
+                                            size = { 180 30 }
+                                            text = "nanbokucho_seek_peace_decision"
+                                            default_format = disabled
+                                        }
+                                        spacer = { size = { 28 1 } }
+                                        button_standard = {
+                                            size = { 180 30 }
+                                            text = "NANBOKUCHO_CATALYSTS"
+                                            onclick = "[GetVariableSystem.Toggle( 'nanbokucho_catalysts' )]"
+                                        }
+                                        icon = { texture = "gfx/interface/icons/flat_icons/arrow.dds" size = { 26 36 } }
+                                    }
+                                    hbox = {
+                                        spacing = 32
+                                        margin_top = 12
+                                        text_multi = {
+                                            text = "NANBOKUCHO_ADVANTAGE_EXPLANATION"
+                                            autoresize = yes
+                                            max_width = 320
+                                            align = right
+                                        }
+                                        vbox = {
+                                            spacing = 8
+                                            widget = {
+                                                size = { 42 42 }
+                                                datacontext = "[GetSituationType('nanbokucho').GetPhaseType('nanbokucho_south_advantage')]"
+                                                tooltipwidget = { using = situation_phase_type_tooltip }
+                                                background = { texture = "gfx/interface/window_regency/regency_level_bg.dds" margin = { 5 5 } }
+                                                icon = { size = { 38 38 } parentanchor = center texture = "[SituationPhaseType.GetIcon]" }
+                                            }
+                                            widget = {
+                                                size = { 42 42 }
+                                                datacontext = "[GetSituationType('nanbokucho').GetPhaseType('nanbokucho_north_advantage')]"
+                                                tooltipwidget = { using = situation_phase_type_tooltip }
+                                                background = { texture = "gfx/interface/window_regency/regency_level_bg.dds" margin = { 5 5 } }
+                                                icon = { size = { 38 38 } parentanchor = center texture = "[SituationPhaseType.GetIcon]" }
+                                            }
+                                        }
+                                    }
+                                }
 				vbox = {
 					layoutpolicy_horizontal = expanding
 					layoutpolicy_vertical = expanding
@@ -1310,14 +1278,70 @@
 						}
 					}
 				}
+                                vbox = {
+                                    layoutpolicy_horizontal = expanding
+                                    text_label_center = {
+                                        layoutpolicy_horizontal = expanding
+                                        using = Background_Area_Dark
+                                        text = "RELATED_ACTIONS_SITUATION"
+                                        using = Font_Size_Medium
+                                    }
+                                    vbox = {
+                                        layoutpolicy_horizontal = expanding
+                                        margin = { 8 8 }
+                                        spacing = 2
+                                        button_standard = {
+                                            datacontext = "[GetTitleByKey('k_nancho_throne').GetHolder]"
+                                            visible = "[And( Character.IsValid, ObjectsEqual( GetPlayer, GetTitleByKey('k_chrysanthemum_throne').GetHolder ) )]"
+                                            layoutpolicy_horizontal = expanding
+                                            enabled = "[Character.IsPlayerInteractionValid( 'nanbokucho_court_truce_interaction' )]"
+                                            text = "nanbokucho_court_truce_interaction"
+                                            tooltip = "[Character.GetPlayerInteractionTooltip( 'nanbokucho_court_truce_interaction' )]"
+                                            onclick = "[Character.OpenPlayerInteraction( 'nanbokucho_court_truce_interaction' )]"
+                                        }
+                                        button_standard = {
+                                            datacontext = "[GetTitleByKey('k_chrysanthemum_throne').GetHolder]"
+                                            visible = "[And( Character.IsValid, ObjectsEqual( GetPlayer, GetTitleByKey('k_nancho_throne').GetHolder ) )]"
+                                            layoutpolicy_horizontal = expanding
+                                            enabled = "[Character.IsPlayerInteractionValid( 'nanbokucho_court_truce_interaction' )]"
+                                            text = "nanbokucho_court_truce_interaction"
+                                            tooltip = "[Character.GetPlayerInteractionTooltip( 'nanbokucho_court_truce_interaction' )]"
+                                            onclick = "[Character.OpenPlayerInteraction( 'nanbokucho_court_truce_interaction' )]"
+                                        }
+                                        vbox = {
+                                            name = "situation_decisions_container"
+                                            layoutpolicy_horizontal = expanding
+                                            spacing = 2
+                                            datamodel = "[SituationWindow.GetSituationDecisions]"
+                                            item = {
+                                                button_decision_entry = {
+                                                    visible = "[Decision.IsShownForPlayer]"
+                                                    onclick = "[SituationWindow.OnDecisionClick( Decision.Self )]"
+                                                    blockoverride "button_size" { layoutpolicy_horizontal = expanding }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                            hbox = {
+                                visible = "[GetVariableSystem.Exists( 'nanbokucho_endings' )]"
+                                margin = { 0 12 }
+                                fixedgridbox = {
+                                    name = "situation_ending_decisions"
+                                    datamodel = "[SituationWindow.GetEndingDecisions]"
+                                    addcolumn = 190
+                                    addrow = 300
+                                    maxhorizontalslots = 3
+                                    flipdirection = yes
+                                    item = { nanbokucho_ending_picture = {} }
+                                }
+                            }
+                            expand = {}
+                        }
+                    }
+                }
 
-						}
-					}
-				}
-
-				expand = {
-					visible = "[IsDataModelEmpty( SituationWindow.GetCatalystsForSelectedPhase )]"
-				}
 			}
 		}
 	}
@@ -1389,6 +1413,130 @@
 		blockoverride "header_text"
 		{
 			text = "[SituationWindow.GetParticipationWindowHeader]"
+		}
+	}
+}
+
+
+types NanbokuchoSituationTypes
+{
+
+	type button_phase_nanbokucho_named_set_item = button {
+		datacontext = "[GetPlayer]"
+
+		icon = {
+			framesize = { 100 100 }
+			parentanchor = center
+			texture = "gfx/interface/buttons/button_tab_round.dds"
+			size = { 90% 90% }
+			color = { 0.6 0.75 0.9 1 }
+		}
+
+		icon = {
+			size = { 70% 70% }
+			parentanchor = center
+			alwaystransparent = yes
+
+			texture = "[SituationModifierNamedSet.GetIcon]"
+		}
+
+		tooltipwidget = {
+			using = situation_modifier_named_set_tooltip
+		}
+	}
+
+	type nanbokucho_ending_picture = button_standard_clean {
+		size = { 180 300 }
+		onclick = "[SituationWindow.OnDecisionClick( Decision.Self )]"
+
+		tooltipwidget = {
+			decision_tooltip = {}
+		}
+
+		vbox = {
+			layoutpolicy_horizontal = expanding
+			layoutpolicy_vertical = expanding
+
+			background = {
+				name = "decision_background"
+				texture = "[Decision.GetExtraPicture]"
+				using = Mask_Rough_Edges
+				fittype = centercrop
+				alpha = "[Select_float(And( Decision.IsShownForPlayer, Decision.IsPossibleForPlayer ), '(float)1', '(float)0.4')]"
+
+				margin = { -1 -1 }
+
+				modify_texture = {
+					texture = "gfx/interface/component_masks/mask_fade_vertical.dds"
+					blend_mode = alphamultiply
+					translate_uv = { 0 -0.1 }
+				}
+			}
+
+			hbox = {
+				visible = "[Not(And( Decision.IsShownForPlayer, Decision.IsPossibleForPlayer ))]"
+				layoutpolicy_horizontal = expanding
+
+				margin = { 0 5 }
+
+				warning_icon = {
+					size = { 30 30 }
+					name = "not_possible"
+				}
+
+				background = {
+					using = Background_Area_Dark
+				}
+			}
+
+			expand = {}
+
+			hbox = {
+				layoutpolicy_horizontal = growing
+
+				background =  {
+					using = Background_Area_Dark
+
+					modify_texture = {
+						texture = "gfx/interface/component_masks/mask_fade_vertical.dds"
+						blend_mode = alphamultiply
+						mirror = vertical
+					}
+				}
+
+				background = {
+					texture ="gfx/interface/skinned/mask_pattern.dds"
+					texture_density = 3
+					spriteType = Corneredtiled
+					color = { 0.6 0.7 0.65 0.2 }
+					alpha = 0.7
+
+					modify_texture = {
+						texture = "gfx/interface/component_masks/mask_fade_vertical_up.dds"
+						blend_mode = alphamultiply
+					}
+				}
+
+				text_single = {
+					visible = "[And( Decision.IsShownForPlayer, Decision.IsPossibleForPlayer )]"
+					max_width = 170
+					margin = { 0 15 }
+
+					text = "[Decision.GetTitleForPlayer]"
+					default_format = "#clickable"
+					align = center
+				}
+
+				text_single = {
+					visible = "[Not(And( Decision.IsShownForPlayer, Decision.IsPossibleForPlayer ))]"
+					max_width = 170
+					margin = { 0 15 }
+
+					text = "[Decision.GetTitleForPlayer]"
+					default_format = "#low"
+					align = center
+				}
+			}
 		}
 	}
 }

@@ -6,7 +6,7 @@ CK3 的宗教地图模式按 faith 上色，`rite` 决定显示哪个教会/学�
 
 用法：
     python religion_snapshot.py save [标签]
-        在当前状态下打一个保存点，存到 gen_debug/religion_checkpoints/
+        在当前状态下打一个保存点，存到 <aux>/gen_debug/religion_checkpoints/
         文件名 faith_<时间戳>[_标签].json
         结构 {"format": 2, "created": ..., "faith": {ID: faith}, "rite": {ID: rite}}
 
@@ -30,8 +30,8 @@ CK3 的宗教地图模式按 faith 上色，`rite` 决定显示哪个教会/学�
 兼容：format 1（老快照，扁平 {ID: faith}）只还原 faith，不动 rite——
 因为老快照里「没有 rite 字段」不等于「当时没有 rite 行」。
 
-2026-11-14 从 gen_debug/_religion_checkpoint.py 移入本 skill，逻辑未改，
-只是路径改用 _common，保存点仍落在 gen_debug/religion_checkpoints/。
+2026-11-14 从 <aux>/gen_debug/_religion_checkpoint.py 移入本 skill，逻辑未改，
+只是路径改用 _common，保存点仍落在 <aux>/gen_debug/religion_checkpoints/。
 """
 import io
 import json
@@ -41,8 +41,9 @@ import time
 from collections import Counter
 
 import _common as C
+GEN_DEBUG = r"F:/Global_modern_map/EU5_Modern_Borders_noshape_auxiliary/gen_debug"
 
-SNAPDIR = os.path.join(C.MOD, "gen_debug", "religion_checkpoints")
+SNAPDIR = os.path.join(GEN_DEBUG, "religion_checkpoints")
 SRC = C.PROV
 
 

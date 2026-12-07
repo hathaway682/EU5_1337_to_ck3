@@ -24,6 +24,11 @@ nanbokucho_on_war_won_attacker = {
         exists = scope:defender
     }
     effect = {
+        if = {
+            limit = { nanbokucho_opposing_courts_trigger = { FIRST = scope:attacker SECOND = scope:defender } }
+            scope:attacker = { nanbokucho_add_involvement_effect = { AMOUNT = 7 } }
+            scope:defender = { nanbokucho_add_involvement_effect = { AMOUNT = 2 } }
+        }
         nanbokucho_cross_court_catalyst_effect = {
             FIRST = scope:attacker
             SECOND = scope:defender
@@ -41,6 +46,11 @@ nanbokucho_on_war_won_defender = {
         exists = scope:attacker
     }
     effect = {
+        if = {
+            limit = { nanbokucho_opposing_courts_trigger = { FIRST = scope:defender SECOND = scope:attacker } }
+            scope:defender = { nanbokucho_add_involvement_effect = { AMOUNT = 7 } }
+            scope:attacker = { nanbokucho_add_involvement_effect = { AMOUNT = 2 } }
+        }
         nanbokucho_cross_court_catalyst_effect = {
             FIRST = scope:defender
             SECOND = scope:attacker

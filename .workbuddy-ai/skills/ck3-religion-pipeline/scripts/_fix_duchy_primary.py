@@ -17,8 +17,8 @@
   - 已经指向同一头衔的条目原样保留；指向别的才改。
 
 用法：
-  python gen_debug/_fix_duchy_primary.py            # dry run
-  python gen_debug/_fix_duchy_primary.py --apply
+  python F:/Global_modern_map/EU5_Modern_Borders_noshape_auxiliary/gen_debug/_fix_duchy_primary.py            # dry run
+  python F:/Global_modern_map/EU5_Modern_Borders_noshape_auxiliary/gen_debug/_fix_duchy_primary.py --apply
 """
 import argparse
 import glob

@@ -84,6 +84,7 @@ nanbokucho_cross_court_catalyst_effect = {
             situation:nanbokucho ?= { situation_top_has_catalyst = $CATALYST$ }
         }
         situation:nanbokucho = { trigger_situation_catalyst = $CATALYST$ }
+        $FIRST$ = { nanbokucho_add_involvement_effect = { AMOUNT = 1 } }
     }
 }
 
@@ -101,6 +102,7 @@ nanbokucho_diplomacy_effect = {
             set_variable = { name = nanbokucho_recent_diplomacy years = 1 }
             trigger_situation_catalyst = catalyst_nanbokucho_diplomacy
         }
+        $FIRST$ = { nanbokucho_add_involvement_effect = { AMOUNT = 1 } }
     }
 }
 
@@ -183,6 +185,7 @@ nanbokucho_north_unification_effect = {
         else_if = { limit = { has_realm_law = crown_authority_2 } add_realm_law = crown_authority_3 }
     }
     title:k_nancho_throne.holder ?= { destroy_title = title:k_nancho_throne }
+    hidden_effect = { nanbokucho_ending_involvement_renown_effect = yes }
     situation:nanbokucho = { end_situation = yes }
 }
 
@@ -227,6 +230,7 @@ nanbokucho_south_unification_effect = {
             nanbokucho_convert_to_ritsuryo_effect = yes
         }
     }
+    hidden_effect = { nanbokucho_ending_involvement_renown_effect = yes }
     situation:nanbokucho = { end_situation = yes }
     scope:nanbokucho_restored_emperor = { trigger_event = tgp_japan_decision.9301 }
 }
@@ -274,5 +278,115 @@ nanbokucho_peace_accord_effect = {
             }
         }
     }
+    hidden_effect = { nanbokucho_ending_involvement_renown_effect = yes }
     situation:nanbokucho = { end_situation = yes }
+}
+
+# Rewards aligned Nanbokucho participants with dynasty prestige scaled by their involvement before ending the situation.
+nanbokucho_ending_involvement_renown_effect = {
+    situation:nanbokucho ?= {
+        every_situation_participant = {
+            limit = {
+                has_variable = nanbokucho_involvement
+                var:nanbokucho_involvement > 0
+                OR = {
+                    nanbokucho_is_north_trigger = yes
+                    nanbokucho_is_south_trigger = yes
+                }
+                exists = dynasty
+            }
+            if = {
+                limit = {
+                    OR = {
+                        has_variable = nanbokucho_north_leader
+                        has_variable = nanbokucho_south_leader
+                        nanbokucho_is_emperor_trigger = yes
+                    }
+                }
+                dynasty = { add_dynasty_prestige = prev.nanbokucho_leader_involvement_renown }
+            }
+            else = {
+                dynasty = { add_dynasty_prestige = prev.nanbokucho_member_involvement_renown }
+            }
+        }
+    }
+}
+
+# Character scope. Involvement is personal, not house power.
+nanbokucho_add_involvement_effect = {
+    if = {
+        limit = { exists = situation:nanbokucho }
+        if = {
+            limit = { NOT = { has_variable = nanbokucho_involvement } }
+            set_variable = { name = nanbokucho_involvement value = 0 }
+        }
+        change_variable = {
+            name = nanbokucho_involvement
+            add = {
+                value = $AMOUNT$
+                if = {
+                    limit = {
+                        situation:nanbokucho ?= {
+                            OR = {
+                                situation_current_phase = nanbokucho_warfare
+                                situation_current_phase = nanbokucho_north_advantage
+                                situation_current_phase = nanbokucho_south_advantage
+                            }
+                        }
+                    }
+                    multiply = 2
+                }
+            }
+        }
+        if = {
+            limit = { has_character_modifier = nanbokucho_involvement_modifier }
+            remove_character_modifier = nanbokucho_involvement_modifier
+        }
+        if = {
+            limit = { var:nanbokucho_involvement >= 10 }
+            add_character_modifier = nanbokucho_involvement_modifier
+        }
+    }
+}
+
+# The recruiting character is saved as scope:nanbokucho_recruiter.
+nanbokucho_recruit_house_effect = {
+    house = {
+        if = {
+            limit = { scope:nanbokucho_recruiter = { nanbokucho_is_north_trigger = yes } }
+            remove_variable = nanbokucho_support_south
+            set_variable = { name = nanbokucho_support_north value = yes }
+        }
+        else = {
+            remove_variable = nanbokucho_support_north
+            set_variable = { name = nanbokucho_support_south value = yes }
+        }
+        every_house_member = {
+            limit = { is_alive = yes }
+            remove_variable = nanbokucho_replacement_north
+            remove_variable = nanbokucho_replacement_south
+            recalculate_participant_group = situation:nanbokucho
+        }
+    }
+    set_variable = { name = nanbokucho_recently_recruited years = 2 }
+}
+
+# Scheme scope. Reuse the standard critical-moment entry point.
+nanbokucho_switch_sides_prep_effect = {
+    save_scope_as = scheme
+    save_scope_value_as = { name = follow_up_event value = event_id:nanbokucho_scheme.0001 }
+    if = {
+        limit = { NOT = { exists = scope:suppress_next_event } }
+        scheme_owner = { trigger_event = scheme_critical_moments.0002 }
+    }
+}
+
+# Scheme scope; standard player/AI critical-moment preparation.
+nanbokucho_replace_ruler_prep_effect = {
+    save_scope_as = scheme
+    save_scope_value_as = { name = follow_up_event value = event_id:nanbokucho_scheme.0010 }
+    if = {
+        limit = { NOT = { exists = scope:suppress_next_event } }
+        scheme_owner = { trigger_event = scheme_critical_moments.0002 }
+    }
 }

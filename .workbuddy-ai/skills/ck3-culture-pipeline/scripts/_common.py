@@ -16,6 +16,7 @@ _here = os.path.dirname(os.path.abspath(__file__))
 # <MOD>/.workbuddy-ai/skills/ck3-culture-pipeline/scripts -> 上四级
 _DEFAULT_MOD = os.path.abspath(os.path.join(_here, "..", "..", "..", ".."))
 MOD = os.environ.get("MOD_ROOT", _DEFAULT_MOD)
+GEN_DEBUG = r"F:/Global_modern_map/EU5_Modern_Borders_noshape_auxiliary/gen_debug"
 EU5 = os.environ.get("EU5_GAME",
                      r"D:\Program Files (x86)\Steam\steamapps\common\Europa Universalis V\game")
 CK3 = os.environ.get("CK3_GAME",
@@ -27,8 +28,8 @@ EU5_CULT_DIR = os.path.join(EU5, "in_game", "common", "cultures")
 EU5_GROUP_LOC = os.path.join(EU5, "main_menu", "localization", "simp_chinese",
                              "culture_groups_l_simp_chinese.yml")
 
-CLASSIF = os.path.join(MOD, "gen_debug", "_culture_classification.csv")
-RULES = os.path.join(MOD, "gen_debug", "_classify_cultures.py")
+CLASSIF = os.path.join(GEN_DEBUG, "_culture_classification.csv")
+RULES = os.path.join(GEN_DEBUG, "_classify_cultures.py")
 PROV = os.path.join(MOD, "history", "provinces", "00_generated_provinces.txt")
 LANDED = os.path.join(MOD, "common", "landed_titles", "00_landed_titles.txt")
 

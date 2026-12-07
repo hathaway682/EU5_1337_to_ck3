@@ -17,10 +17,10 @@
   4. 写定义文件 + 本地化文件，更新 CSV target
 
 本脚本**不写省份、不写人物**。跑完按提示再执行：
-    python ../../../gen_debug/_apply_province_pop_culture.py --cats <cat> \\
+    python F:/Global_modern_map/EU5_Modern_Borders_noshape_auxiliary/gen_debug/_apply_province_pop_culture.py --cats <cat> \\
         --continents <大洲> --only-selected --apply
     然后跑 culture_remap.py 的 people 环节，或直接用
-    gen_debug/_apply_people_culture.py --apply
+    F:/Global_modern_map/EU5_Modern_Borders_noshape_auxiliary/gen_debug/_apply_people_culture.py --apply
 """
 import collections
 import io
@@ -212,10 +212,10 @@ def main():
 
     cats = sorted({r["category"] for r in target_rows})
     print("\n下一步（省份）：")
-    print("  python gen_debug/_apply_province_pop_culture.py --cats %s "
+    print("  python F:/Global_modern_map/EU5_Modern_Borders_noshape_auxiliary/gen_debug/_apply_province_pop_culture.py --cats %s "
           "--continents %s --only-selected --apply" % (",".join(cats), ",".join(conts)))
     print("下一步（人物）：")
-    print("  python gen_debug/_apply_people_culture.py --apply")
+    print("  python F:/Global_modern_map/EU5_Modern_Borders_noshape_auxiliary/gen_debug/_apply_people_culture.py --apply")
 
 
 if __name__ == "__main__":

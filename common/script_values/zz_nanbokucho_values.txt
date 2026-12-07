@@ -49,3 +49,32 @@ nanbokucho_south_share = {
 
 # A non-zero maximum is required by the display bar when no house is eligible.
 nanbokucho_gui_total_power = { value = nanbokucho_total_power min = 1 }
+
+nanbokucho_leader_involvement_renown = {
+    value = var:nanbokucho_involvement
+    multiply = 10
+}
+
+nanbokucho_member_involvement_renown = {
+    value = var:nanbokucho_involvement
+    multiply = 5
+}
+
+nanbokucho_involvement_position = {
+    save_temporary_scope_as = nanbokucho_rank_character
+    if = {
+        limit = { has_variable = nanbokucho_involvement }
+        situation:nanbokucho ?= {
+            every_situation_participant = {
+                limit = {
+                    has_variable = nanbokucho_involvement
+                    var:nanbokucho_involvement > scope:nanbokucho_rank_character.var:nanbokucho_involvement
+                }
+                add = 1
+            }
+        }
+        add = 1
+    }
+    min = 1
+    round = yes
+}
