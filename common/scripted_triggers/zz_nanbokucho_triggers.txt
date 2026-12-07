@@ -204,18 +204,20 @@ nanbokucho_can_join_recruiter_bloc_trigger = {
 # JOINER is the joining house head; DESTINATION belongs to the destination bloc.
 nanbokucho_house_can_join_bloc_trigger = {
     NOT = {
-        exists = situation:nanbokucho
-        $JOINER$.house = {
-            any_house_member = {
-                is_alive = yes
-                OR = {
-                    nanbokucho_is_emperor_trigger = yes
-                    has_variable = nanbokucho_north_leader
-                    has_variable = nanbokucho_south_leader
-                }
-                OR = {
-                    AND = { nanbokucho_effective_north_trigger = yes $DESTINATION$ = { nanbokucho_effective_south_trigger = yes } }
-                    AND = { nanbokucho_effective_south_trigger = yes $DESTINATION$ = { nanbokucho_effective_north_trigger = yes } }
+        AND = {
+            exists = situation:nanbokucho
+            $JOINER$.house = {
+                any_house_member = {
+                    is_alive = yes
+                    OR = {
+                        nanbokucho_is_emperor_trigger = yes
+                        has_variable = nanbokucho_north_leader
+                        has_variable = nanbokucho_south_leader
+                    }
+                    OR = {
+                        AND = { nanbokucho_effective_north_trigger = yes $DESTINATION$ = { nanbokucho_effective_south_trigger = yes } }
+                        AND = { nanbokucho_effective_south_trigger = yes $DESTINATION$ = { nanbokucho_effective_north_trigger = yes } }
+                    }
                 }
             }
         }
@@ -310,5 +312,67 @@ nanbokucho_restore_south_emperor_can_create_trigger = {
         has_title = title:e_japan
         is_independent_ruler = yes
         this != title:k_nancho_throne.holder
+    }
+}
+
+# Character scope. True if the character holds any title promised to Ouchi or Yamana in the return deal.
+nanbokucho_leader_holds_oouchi_yamana_grant_land_trigger = {
+    any_held_title = {
+        OR = {
+            this = title:d_sanyoudou
+            this = title:d_sanindou
+            this = title:c_suou
+            this = title:c_nagato
+            this = title:c_houki
+            this = title:c_inaba
+            this = title:c_mimasaka
+            this = title:c_tanba
+            this = title:c_tango
+        }
+    }
+}
+
+# Character scope. True if a count-tier ruler's entire landed domain lies within Ouchi's grant scope (Suo, Nagato).
+nanbokucho_all_counties_in_oouchi_grant_trigger = {
+    highest_held_title_tier = tier_county
+    any_held_title = {
+        tier = tier_county
+        is_landless_type_title = no
+        is_noble_family_title = no
+    }
+    NOT = {
+        any_held_title = {
+            tier = tier_county
+            is_landless_type_title = no
+            is_noble_family_title = no
+            NOR = {
+                this = title:c_suou
+                this = title:c_nagato
+            }
+        }
+    }
+}
+
+# Character scope. True if a count-tier ruler's entire landed domain lies within Yamana's grant scope (Hoki, Inaba, Mimasaka, Tamba, Tango).
+nanbokucho_all_counties_in_yamana_grant_trigger = {
+    highest_held_title_tier = tier_county
+    any_held_title = {
+        tier = tier_county
+        is_landless_type_title = no
+        is_noble_family_title = no
+    }
+    NOT = {
+        any_held_title = {
+            tier = tier_county
+            is_landless_type_title = no
+            is_noble_family_title = no
+            NOR = {
+                this = title:c_houki
+                this = title:c_inaba
+                this = title:c_mimasaka
+                this = title:c_tanba
+                this = title:c_tango
+            }
+        }
     }
 }

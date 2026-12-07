@@ -1,0 +1,332 @@
+# Helper scripted effects for historical Nanbokucho house bloc defection events.
+
+# House scope. Updates Nanbokucho alignment variables for non-imperial/non-Ashikaga houses and refreshes members.
+nanbokucho_set_house_court_effect = {
+	$HOUSE$ = {
+		if = {
+			limit = {
+				NOR = {
+					this = house:house_ashikaga
+					this = house:house_daikakuji
+				}
+			}
+			remove_variable = nanbokucho_support_north
+			remove_variable = nanbokucho_support_south
+			set_variable = {
+				name = nanbokucho_support_$COURT$
+				value = yes
+			}
+		}
+		every_house_member = {
+			limit = { is_alive = yes }
+			remove_variable = nanbokucho_replacement_north
+			remove_variable = nanbokucho_replacement_south
+			nanbokucho_recalculate_bloc_character_effect = yes
+		}
+	}
+}
+
+# Confederation scope. Switches all member houses of the bloc to support the Southern Court.
+nanbokucho_switch_bloc_to_south_effect = {
+	every_confederation_member_house = {
+		nanbokucho_set_house_court_effect = {
+			HOUSE = this
+			COURT = south
+		}
+	}
+}
+
+# Confederation scope. Switches all member houses of the bloc to support the Northern Court.
+nanbokucho_switch_bloc_to_north_effect = {
+	every_confederation_member_house = {
+		nanbokucho_set_house_court_effect = {
+			HOUSE = this
+			COURT = north
+		}
+	}
+}
+
+# House scope. Ensures the house head has a noble family title if required for bloc membership.
+nanbokucho_ensure_noble_family_for_bloc_effect = {
+	house_head ?= {
+		if = {
+			limit = {
+				government_allows = noble_families
+				NOT = { any_held_title = { is_noble_family_title = yes } }
+			}
+			create_noble_family_effect = { GOVERNMENT_GIVER = this }
+		}
+	}
+}
+
+# House scope. Moves a house into the Southern Emperor's house bloc and aligns it with the Southern Court.
+nanbokucho_join_south_emperor_bloc_effect = {
+	save_scope_as = nanbokucho_joining_house
+	if = {
+		limit = { exists = title:k_nancho_throne.holder.house }
+		title:k_nancho_throne.holder.house = {
+			save_scope_as = nanbokucho_target_emperor_house
+			if = {
+				limit = { NOT = { exists = house_confederation } }
+				tgp_create_house_bloc_effect = { TYPE = service }
+			}
+		}
+		scope:nanbokucho_joining_house = {
+			nanbokucho_ensure_noble_family_for_bloc_effect = yes
+			tgp_join_house_bloc_effect = {
+				INVITER = scope:nanbokucho_target_emperor_house
+				OPINION = flag:yes
+			}
+			nanbokucho_set_house_court_effect = {
+				HOUSE = this
+				COURT = south
+			}
+		}
+	}
+}
+
+# House scope. Moves a house into the Shogun's (e_japan holder's) house bloc and aligns it with the Northern Court.
+nanbokucho_join_shogun_bloc_effect = {
+	save_scope_as = nanbokucho_joining_house
+	if = {
+		limit = { exists = title:e_japan.holder.house }
+		title:e_japan.holder.house = {
+			save_scope_as = nanbokucho_target_shogun_house
+			if = {
+				limit = { NOT = { exists = house_confederation } }
+				tgp_create_house_bloc_effect = { TYPE = strength }
+			}
+		}
+		scope:nanbokucho_joining_house = {
+			nanbokucho_ensure_noble_family_for_bloc_effect = yes
+			tgp_join_house_bloc_effect = {
+				INVITER = scope:nanbokucho_target_shogun_house
+				OPINION = flag:yes
+			}
+			nanbokucho_set_house_court_effect = {
+				HOUSE = this
+				COURT = north
+			}
+		}
+	}
+}
+
+# Grants a duchy title directly if unheld or held by Shogun/AI inside the realm,
+# or marks a player vassal holder to receive the transfer prompt event.
+nanbokucho_process_shugo_duchy_grant_effect = {
+	if = {
+		limit = {
+			NOT = { exists = $DUCHY$.holder }
+		}
+		create_title_and_vassal_change = {
+			type = created
+			save_scope_as = nanbokucho_duchy_create_change
+			add_claim_on_loss = no
+		}
+		$DUCHY$ = {
+			change_title_holder = {
+				holder = $RECIPIENT$
+				change = scope:nanbokucho_duchy_create_change
+			}
+		}
+		resolve_title_and_vassal_change = scope:nanbokucho_duchy_create_change
+	}
+	else_if = {
+		limit = {
+			$DUCHY$.holder ?= {
+				this != $RECIPIENT$
+				OR = {
+					this = $SHOGUN$
+					top_liege = $SHOGUN$
+				}
+			}
+		}
+		$DUCHY$.holder = {
+			if = {
+				limit = {
+					OR = {
+						is_ai = yes
+						this = $SHOGUN$
+					}
+				}
+				create_title_and_vassal_change = {
+					type = granted
+					save_scope_as = nanbokucho_duchy_grant_change
+					add_claim_on_loss = no
+				}
+				$DUCHY$ = {
+					change_title_holder = {
+						holder = $RECIPIENT$
+						change = scope:nanbokucho_duchy_grant_change
+					}
+				}
+				resolve_title_and_vassal_change = scope:nanbokucho_duchy_grant_change
+			}
+			else = {
+				add_to_list = $PROMPT_LIST$
+			}
+		}
+	}
+}
+
+# For a granted county: count-tier holders whose entire landed territory is within the grant scope
+# become vassals of RECIPIENT instead of losing their land (when RECIPIENT is duke+);
+# all other eligible holders yield the county (AI/Shogun directly; players via prompt).
+nanbokucho_process_shugo_county_grant_effect = {
+	if = {
+		limit = {
+			$TITLE$.holder ?= {
+				this != $RECIPIENT$
+				OR = {
+					this = $SHOGUN$
+					top_liege = $SHOGUN$
+				}
+			}
+		}
+		$TITLE$.holder = {
+			if = {
+				limit = {
+					this != $SHOGUN$
+					$RECIPIENT$ = { highest_held_title_tier >= tier_duchy }
+					$VASSAL_TRIGGER$ = yes
+				}
+				if = {
+					limit = {
+						liege != $RECIPIENT$
+					}
+					create_title_and_vassal_change = {
+						type = swear_fealty
+						save_scope_as = nanbokucho_vassalize_change
+						add_claim_on_loss = no
+					}
+					change_liege = {
+						liege = $RECIPIENT$
+						change = scope:nanbokucho_vassalize_change
+					}
+					resolve_title_and_vassal_change = scope:nanbokucho_vassalize_change
+					if = {
+						limit = { is_ai = no }
+						trigger_event = $VASSAL_NOTIFY_EVENT$
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					OR = {
+						is_ai = yes
+						this = $SHOGUN$
+					}
+				}
+				create_title_and_vassal_change = {
+					type = granted
+					save_scope_as = nanbokucho_shugo_grant_change
+					add_claim_on_loss = no
+				}
+				$TITLE$ = {
+					change_title_holder = {
+						holder = $RECIPIENT$
+						change = scope:nanbokucho_shugo_grant_change
+					}
+				}
+				resolve_title_and_vassal_change = scope:nanbokucho_shugo_grant_change
+			}
+			else = {
+				add_to_list = $PROMPT_LIST$
+			}
+		}
+	}
+}
+
+# Resolves Suo & Nagato transfers/vassalization for Ouchi.
+nanbokucho_resolve_oouchi_county_grants_effect = {
+	nanbokucho_process_shugo_county_grant_effect = {
+		TITLE = title:c_suou
+		RECIPIENT = scope:oouchi_head
+		SHOGUN = scope:shogun
+		VASSAL_TRIGGER = nanbokucho_all_counties_in_oouchi_grant_trigger
+		VASSAL_NOTIFY_EVENT = nanbokucho_flavor.0307
+		PROMPT_LIST = nanbokucho_oouchi_player_holders
+	}
+	nanbokucho_process_shugo_county_grant_effect = {
+		TITLE = title:c_nagato
+		RECIPIENT = scope:oouchi_head
+		SHOGUN = scope:shogun
+		VASSAL_TRIGGER = nanbokucho_all_counties_in_oouchi_grant_trigger
+		VASSAL_NOTIFY_EVENT = nanbokucho_flavor.0307
+		PROMPT_LIST = nanbokucho_oouchi_player_holders
+	}
+}
+
+# Resolves the Shogun's Sanyodo duchy + Suo/Nagato grants to Ouchi.
+nanbokucho_resolve_oouchi_grants_effect = {
+	nanbokucho_process_shugo_duchy_grant_effect = {
+		DUCHY = title:d_sanyoudou
+		RECIPIENT = scope:oouchi_head
+		SHOGUN = scope:shogun
+		PROMPT_LIST = nanbokucho_oouchi_player_holders
+	}
+	nanbokucho_resolve_oouchi_county_grants_effect = yes
+	every_in_list = {
+		list = nanbokucho_oouchi_player_holders
+		trigger_event = nanbokucho_flavor.0304
+	}
+}
+
+# Resolves Hoki / Inaba / Mimasaka / Tamba / Tango transfers/vassalization for Yamana.
+nanbokucho_resolve_yamana_county_grants_effect = {
+	nanbokucho_process_shugo_county_grant_effect = {
+		TITLE = title:c_houki
+		RECIPIENT = scope:yamana_head
+		SHOGUN = scope:shogun
+		VASSAL_TRIGGER = nanbokucho_all_counties_in_yamana_grant_trigger
+		VASSAL_NOTIFY_EVENT = nanbokucho_flavor.0308
+		PROMPT_LIST = nanbokucho_yamana_player_holders
+	}
+	nanbokucho_process_shugo_county_grant_effect = {
+		TITLE = title:c_inaba
+		RECIPIENT = scope:yamana_head
+		SHOGUN = scope:shogun
+		VASSAL_TRIGGER = nanbokucho_all_counties_in_yamana_grant_trigger
+		VASSAL_NOTIFY_EVENT = nanbokucho_flavor.0308
+		PROMPT_LIST = nanbokucho_yamana_player_holders
+	}
+	nanbokucho_process_shugo_county_grant_effect = {
+		TITLE = title:c_mimasaka
+		RECIPIENT = scope:yamana_head
+		SHOGUN = scope:shogun
+		VASSAL_TRIGGER = nanbokucho_all_counties_in_yamana_grant_trigger
+		VASSAL_NOTIFY_EVENT = nanbokucho_flavor.0308
+		PROMPT_LIST = nanbokucho_yamana_player_holders
+	}
+	nanbokucho_process_shugo_county_grant_effect = {
+		TITLE = title:c_tanba
+		RECIPIENT = scope:yamana_head
+		SHOGUN = scope:shogun
+		VASSAL_TRIGGER = nanbokucho_all_counties_in_yamana_grant_trigger
+		VASSAL_NOTIFY_EVENT = nanbokucho_flavor.0308
+		PROMPT_LIST = nanbokucho_yamana_player_holders
+	}
+	nanbokucho_process_shugo_county_grant_effect = {
+		TITLE = title:c_tango
+		RECIPIENT = scope:yamana_head
+		SHOGUN = scope:shogun
+		VASSAL_TRIGGER = nanbokucho_all_counties_in_yamana_grant_trigger
+		VASSAL_NOTIFY_EVENT = nanbokucho_flavor.0308
+		PROMPT_LIST = nanbokucho_yamana_player_holders
+	}
+}
+
+# Resolves the Shogun's Sanindo duchy + 5 county grants to Yamana.
+nanbokucho_resolve_yamana_grants_effect = {
+	nanbokucho_process_shugo_duchy_grant_effect = {
+		DUCHY = title:d_sanindou
+		RECIPIENT = scope:yamana_head
+		SHOGUN = scope:shogun
+		PROMPT_LIST = nanbokucho_yamana_player_holders
+	}
+	nanbokucho_resolve_yamana_county_grants_effect = yes
+	every_in_list = {
+		list = nanbokucho_yamana_player_holders
+		trigger_event = nanbokucho_flavor.0305
+	}
+}

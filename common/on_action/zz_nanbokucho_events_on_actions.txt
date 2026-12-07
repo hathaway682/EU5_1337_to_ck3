@@ -1,0 +1,150 @@
+yearly_global_pulse = {
+	on_actions = {
+		nanbokucho_tadayoshi_defection_pulse
+		nanbokucho_yamana_defection_pulse
+		nanbokucho_oouchi_yamana_return_pulse
+	}
+}
+
+# 1. Tadayoshi Defects to the Southern Court (EU5 flavor_jap.104 / 105)
+nanbokucho_tadayoshi_defection_pulse = {
+	trigger = {
+		exists = situation:nanbokucho
+		NOT = { has_global_variable = nanbokucho_tadayoshi_event_fired }
+		current_date >= 1345.1.1
+		title:e_japan.holder ?= {
+			is_alive = yes
+			nanbokucho_is_north_trigger = yes
+		}
+		character:jap_ashikaga_tadayoshi ?= {
+			is_alive = yes
+			is_imprisoned = no
+			is_landed = yes
+			this != title:e_japan.holder
+			NOT = { nanbokucho_is_south_trigger = yes }
+		}
+		any_confederation = {
+			has_leading_house = yes
+			OR = {
+				confederation_type = confederation_type:house_bloc_ceremony
+				leading_house ?= { has_house_aspiration_parameter = aspiration_ceremony }
+			}
+			leading_house != character:jap_ashikaga_tadayoshi.house
+			leading_house.house_head ?= {
+				is_alive = yes
+				top_liege ?= title:e_japan.holder
+				this != title:e_japan.holder
+				this != character:jap_ashikaga_tadayoshi
+				nanbokucho_is_north_trigger = yes
+			}
+		}
+	}
+	effect = {
+		if = {
+			limit = { current_date >= 1350.1.1 }
+			set_global_variable = { name = nanbokucho_tadayoshi_event_fired value = yes }
+			character:jap_ashikaga_tadayoshi = { trigger_event = nanbokucho_flavor.0104 }
+		}
+		else = {
+			random = {
+				chance = 40
+				set_global_variable = { name = nanbokucho_tadayoshi_event_fired value = yes }
+				character:jap_ashikaga_tadayoshi = { trigger_event = nanbokucho_flavor.0104 }
+			}
+		}
+	}
+}
+
+# 2. Yamana Turns to the Southern Court (EU5 flavor_jap.106)
+nanbokucho_yamana_defection_pulse = {
+	trigger = {
+		exists = situation:nanbokucho
+		has_global_variable = nanbokucho_tadayoshi_defected
+		NOT = { has_global_variable = nanbokucho_tadayoshi_recent_cooldown }
+		NOT = { has_global_variable = nanbokucho_yamana_event_fired }
+		current_date >= 1353.1.1
+		current_date <= 1370.1.1
+		title:e_japan.holder ?= {
+			is_alive = yes
+			nanbokucho_is_north_trigger = yes
+		}
+		house:house_yamana.house_head ?= {
+			is_alive = yes
+			is_imprisoned = no
+			this != title:e_japan.holder
+			NOT = { nanbokucho_is_south_trigger = yes }
+			exists = house.house_confederation
+			house.house_confederation = {
+				has_leading_house = yes
+				leading_house.house_head ?= {
+					is_alive = yes
+					this != title:e_japan.holder
+					top_liege ?= title:e_japan.holder
+					nanbokucho_is_north_trigger = yes
+				}
+			}
+		}
+	}
+	effect = {
+		if = {
+			limit = { current_date >= 1356.1.1 }
+			set_global_variable = { name = nanbokucho_yamana_event_fired value = yes }
+			house:house_yamana.house_head = { trigger_event = nanbokucho_flavor.0201 }
+		}
+		else = {
+			random = {
+				chance = 45
+				set_global_variable = { name = nanbokucho_yamana_event_fired value = yes }
+				house:house_yamana.house_head = { trigger_event = nanbokucho_flavor.0201 }
+			}
+		}
+	}
+}
+
+# 3. Ouchi and Yamana Return to the Northern Court (EU5 flavor_jap.107)
+nanbokucho_oouchi_yamana_return_pulse = {
+	trigger = {
+		exists = situation:nanbokucho
+		NOT = { has_global_variable = nanbokucho_yamana_recent_cooldown }
+		NOT = { has_global_variable = nanbokucho_oouchi_yamana_event_fired }
+		current_date >= 1361.1.1
+		current_date <= 1390.1.1
+		title:e_japan.holder ?= {
+			is_alive = yes
+			nanbokucho_is_north_trigger = yes
+		}
+		house:house_yamana.house_head ?= {
+			is_alive = yes
+			this != title:e_japan.holder
+		}
+		house:house_oouchi.house_head ?= {
+			is_alive = yes
+			this != title:e_japan.holder
+		}
+		house:house_yamana.house_confederation ?= {
+			save_temporary_scope_as = nanbokucho_south_bloc_check
+			has_leading_house = yes
+			leading_house != title:k_nancho_throne.holder.house
+			leading_house.house_head ?= {
+				is_alive = yes
+				this != title:e_japan.holder
+				nanbokucho_is_south_trigger = yes
+			}
+			house:house_oouchi.house_confederation ?= scope:nanbokucho_south_bloc_check
+		}
+	}
+	effect = {
+		if = {
+			limit = { current_date >= 1363.1.1 }
+			set_global_variable = { name = nanbokucho_oouchi_yamana_event_fired value = yes }
+			title:e_japan.holder = { trigger_event = nanbokucho_flavor.0301 }
+		}
+		else = {
+			random = {
+				chance = 35
+				set_global_variable = { name = nanbokucho_oouchi_yamana_event_fired value = yes }
+				title:e_japan.holder = { trigger_event = nanbokucho_flavor.0301 }
+			}
+		}
+	}
+}
