@@ -1,0 +1,32 @@
+# Vanilla confederation hooks use the joining/leaving character as root and
+# scope:confederation for the affected bloc.
+on_confederation_join = {
+    on_actions = { nanbokucho_house_bloc_membership_changed }
+}
+
+on_confederation_leave = {
+    on_actions = { nanbokucho_house_bloc_membership_changed }
+}
+
+nanbokucho_house_bloc_membership_changed = {
+    trigger = {
+        exists = situation:nanbokucho
+        scope:confederation ?= { is_house_based = yes }
+    }
+    effect = {
+        house ?= {
+            every_house_member = {
+                limit = { is_alive = yes }
+                nanbokucho_recalculate_bloc_character_effect = yes
+            }
+        }
+        scope:confederation ?= {
+            every_confederation_member_house = {
+                every_house_member = {
+                    limit = { is_alive = yes }
+                    nanbokucho_recalculate_bloc_character_effect = yes
+                }
+            }
+        }
+    }
+}

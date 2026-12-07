@@ -1,4 +1,4 @@
-﻿nanbokucho_switch_sides = {
+nanbokucho_switch_sides = {
     skill = intrigue
     desc = nanbokucho_switch_sides_desc_general
     success_desc = NANBOKUCHO_SWITCH_SIDES_SUCCESS_DESC
@@ -21,6 +21,7 @@
     allow = {
         is_adult = yes
         is_imprisoned = no
+        exists = house.house_confederation
         nanbokucho_opposing_courts_trigger = { FIRST = scope:owner SECOND = scope:target }
     }
     valid = {
@@ -31,6 +32,7 @@
             NOT = { has_title = title:e_japan }
             in_diplomatic_range = scope:owner
             nanbokucho_can_recruit_trigger = { STARTER = scope:owner }
+            nanbokucho_can_join_recruiter_bloc_trigger = { STARTER = scope:owner }
         }
         nanbokucho_opposing_courts_trigger = { FIRST = scope:owner SECOND = scope:target }
     }

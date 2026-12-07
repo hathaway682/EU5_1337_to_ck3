@@ -1,4 +1,4 @@
-﻿nanbokucho = {
+nanbokucho = {
     gui_window_name = "window_nanbokucho"
     situation_group_type = minor
     is_unique = yes
@@ -18,6 +18,7 @@
             limit = { NOT = { has_variable = nanbokucho_involvement } }
             set_variable = { name = nanbokucho_involvement value = 0 }
         }
+        nanbokucho_refresh_bloc_participants_monthly_effect = yes
         nanbokucho_leadership_review_effect = yes
         nanbokucho_monthly_phase_review_effect = yes
     }
@@ -56,7 +57,7 @@
             map_color = { 180 35 50 }
             opposite_participant_group = { nanbokucho_south nanbokucho_south_leader }
             opposite_participant_group_opinion = -20
-            is_character_valid = { has_variable = nanbokucho_north_leader NOT = { nanbokucho_is_emperor_trigger = yes } }
+            is_character_valid = { has_variable = nanbokucho_north_leader NOT = { nanbokucho_is_emperor_trigger = yes } nanbokucho_effective_north_trigger = yes }
         }
         nanbokucho_south_leader = {
             icon = "gfx/interface/icons/situations/nanbokucho/south_leader_group.dds"
@@ -65,7 +66,7 @@
             map_color = { 245 210 90 }
             opposite_participant_group = { nanbokucho_north nanbokucho_north_leader }
             opposite_participant_group_opinion = -20
-            is_character_valid = { has_variable = nanbokucho_south_leader NOT = { nanbokucho_is_emperor_trigger = yes } }
+            is_character_valid = { has_variable = nanbokucho_south_leader NOT = { nanbokucho_is_emperor_trigger = yes } nanbokucho_effective_south_trigger = yes }
         }
         nanbokucho_north = {
             icon = "gfx/interface/icons/situations/nanbokucho/north_member_group.dds"
@@ -74,33 +75,7 @@
             map_color = { 180 35 50 }
             opposite_participant_group = { nanbokucho_south nanbokucho_south_leader }
             opposite_participant_group_opinion = -20
-            is_character_valid = {
-                NOT = { this = title:k_nancho_throne.holder }
-                OR = {
-                    this = title:k_chrysanthemum_throne.holder
-                    AND = {
-                        has_variable = nanbokucho_replacement_north
-                        NOT = { nanbokucho_is_emperor_trigger = yes }
-                    }
-                    AND = {
-                        NOT = { has_variable = nanbokucho_replacement_south }
-                        house ?= {
-                            OR = {
-                                this = house:house_ashikaga
-                                AND = {
-                                    has_variable = nanbokucho_support_north
-                                    NOT = { this = house:house_daikakuji }
-                                }
-                                AND = {
-                                    NOT = { has_variable = nanbokucho_support_south }
-                                    exists = house_confederation
-                                    house_confederation ?= house:house_ashikaga.house_confederation
-                                }
-                            }
-                        }
-                    }
-                }
-            }
+            is_character_valid = { nanbokucho_effective_north_trigger = yes }
         }
         nanbokucho_south = {
             icon = "gfx/interface/icons/situations/nanbokucho/south_member_group.dds"
@@ -109,30 +84,7 @@
             map_color = { 245 210 90 }
             opposite_participant_group = { nanbokucho_north nanbokucho_north_leader }
             opposite_participant_group_opinion = -20
-            is_character_valid = {
-                NOT = { this = title:k_chrysanthemum_throne.holder }
-                OR = {
-                    this = title:k_nancho_throne.holder
-                    AND = {
-                        has_variable = nanbokucho_replacement_south
-                        NOT = { nanbokucho_is_emperor_trigger = yes }
-                    }
-                    AND = {
-                        NOT = { has_variable = nanbokucho_replacement_north }
-                        house ?= {
-                            OR = {
-                                this = house:house_daikakuji
-                                has_variable = nanbokucho_support_south
-                                AND = {
-                                    NOT = { has_variable = nanbokucho_support_north }
-                                    exists = house_confederation
-                                    house_confederation ?= house:house_daikakuji.house_confederation
-                                }
-                            }
-                        }
-                    }
-                }
-            }
+            is_character_valid = { nanbokucho_effective_south_trigger = yes }
         }
         nanbokucho_unaligned = {
             icon = "gfx/interface/icons/flat_icons/election_preference_over_my_candidate.dds"
@@ -172,6 +124,8 @@
                         catalyst_nanbokucho_war = 2
                         catalyst_nanbokucho_victory = 2
                         catalyst_nanbokucho_alignment = 1
+                        catalyst_nanbokucho_partisan_poached = 2
+                        catalyst_nanbokucho_undecided_aligned = 1
                         catalyst_nanbokucho_reconciliation = -2
                         catalyst_nanbokucho_diplomacy = -1
                     }

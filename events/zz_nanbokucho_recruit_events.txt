@@ -1,0 +1,14 @@
+namespace = nanbokucho_recruit
+
+nanbokucho_recruit.0001 = {
+    type = letter_event
+    opening = nanbokucho_recruit.0001.opening
+    desc = nanbokucho_recruit.0001.desc
+    sender = { character = scope:recipient animation = dismissal }
+    immediate = {
+        show_as_tooltip = {
+            scope:recipient = { add_opinion = { modifier = nanbokucho_recruit_denied_opinion target = scope:actor years = 5 } }
+        }
+    }
+    option = { name = nanbokucho_recruit.0001.a }
+}

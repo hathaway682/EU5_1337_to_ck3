@@ -349,6 +349,49 @@ nanbokucho_add_involvement_effect = {
     }
 }
 
+# Character scope: a former court leader cannot keep the office after following an opposing bloc.
+nanbokucho_recalculate_bloc_character_effect = {
+    if = {
+        limit = { has_variable = nanbokucho_north_leader NOT = { nanbokucho_effective_north_trigger = yes } }
+        remove_variable = nanbokucho_north_leader
+    }
+    if = {
+        limit = { has_variable = nanbokucho_south_leader NOT = { nanbokucho_effective_south_trigger = yes } }
+        remove_variable = nanbokucho_south_leader
+    }
+    recalculate_participant_group = situation:nanbokucho
+}
+
+# Character scope: refresh every house when a bloc leader changes allegiance.
+nanbokucho_refresh_bloc_participants_effect = {
+    house.house_confederation ?= {
+        every_confederation_member_house = {
+            every_house_member = {
+                limit = { is_alive = yes }
+                nanbokucho_recalculate_bloc_character_effect = yes
+            }
+        }
+    }
+}
+
+# Situation scope: reconcile membership or leadership changes made by other mechanics.
+nanbokucho_refresh_bloc_participants_monthly_effect = {
+    every_situation_participant = {
+        limit = {
+            OR = {
+                AND = { nanbokucho_effective_north_trigger = yes NOT = { nanbokucho_is_north_trigger = yes } }
+                AND = { nanbokucho_effective_south_trigger = yes NOT = { nanbokucho_is_south_trigger = yes } }
+                AND = {
+                    NOT = { nanbokucho_effective_north_trigger = yes }
+                    NOT = { nanbokucho_effective_south_trigger = yes }
+                    OR = { nanbokucho_is_north_trigger = yes nanbokucho_is_south_trigger = yes }
+                }
+            }
+        }
+        nanbokucho_recalculate_bloc_character_effect = yes
+    }
+}
+
 # The recruiting character is saved as scope:nanbokucho_recruiter.
 nanbokucho_recruit_house_effect = {
     house = {
@@ -368,6 +411,7 @@ nanbokucho_recruit_house_effect = {
             recalculate_participant_group = situation:nanbokucho
         }
     }
+    nanbokucho_refresh_bloc_participants_effect = yes
     set_variable = { name = nanbokucho_recently_recruited years = 2 }
 }
 

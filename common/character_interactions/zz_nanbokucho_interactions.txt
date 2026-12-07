@@ -66,42 +66,132 @@
 }
 
 nanbokucho_recruit_partisan_interaction = {
-    icon = recruit_partisan_guelph_interaction
+    icon = { trigger = { scope:actor = { nanbokucho_is_south_trigger = yes } } reference = recruit_partisan_guelph_interaction }
+    icon = recruit_partisan_ghibelline_interaction
     category = interaction_category_situation
     common_interaction = yes
     ai_maybe = yes
     ai_min_reply_days = 4
     ai_max_reply_days = 9
     popup_on_receive = yes
+    pause_on_receive = yes
     desc = nanbokucho_recruit_partisan_interaction_desc
     greeting = positive
     notification_text = nanbokucho_recruit_notification
     is_available = {
         exists = situation:nanbokucho
-        is_adult = yes
         OR = { nanbokucho_is_north_trigger = yes nanbokucho_is_south_trigger = yes }
+        trigger_if = { limit = { is_ai = yes } is_adult = yes }
     }
     is_shown = {
-        scope:recipient = { nanbokucho_can_recruit_trigger = { STARTER = scope:actor } }
+        scope:recipient = {
+            nanbokucho_can_choose_bloc_alignment_trigger = yes
+            nanbokucho_recruit_candidate_trigger = { STARTER = scope:actor }
+        }
     }
+    is_valid_showing_failures_only = {
+        scope:actor = { is_adult = yes }
+        scope:recipient = {
+            is_at_war = no
+            custom_tooltip = {
+                text = nanbokucho_recruit_denied_cooldown_tt
+                NOT = { has_opinion_modifier = { modifier = nanbokucho_recruit_denied_opinion target = scope:actor } }
+            }
+            custom_tooltip = {
+                text = nanbokucho_recently_recruited_tt
+                NOT = { has_variable = nanbokucho_recently_recruited }
+            }
+        }
+    }
+    send_option = {
+        is_valid = { scope:actor = { has_weak_hook = scope:recipient } scope:recipient = { is_ai = yes } NOT = { scope:strong_hook = yes } }
+        flag = hook
+        localization = SCHEME_HOOK
+    }
+    send_option = {
+        is_valid = { scope:actor = { has_strong_usable_hook = scope:recipient } scope:recipient = { is_ai = yes } NOT = { scope:hook = yes } }
+        flag = strong_hook
+        localization = GENERIC_USE_STRONG_HOOK
+    }
+    should_use_extra_icon = { scope:actor = { has_strong_usable_hook = scope:recipient } }
+    extra_icon = "gfx/interface/icons/character_interactions/hook_strong.dds"
+    send_options_exclusive = no
     cost = { prestige = medium_prestige_value }
-    cooldown = { years = 2 }
     on_accept = {
         scope:actor = { save_scope_as = nanbokucho_recruiter }
         scope:recipient = {
             if = {
-                limit = { nanbokucho_can_recruit_trigger = { STARTER = scope:nanbokucho_recruiter } }
-                custom_tooltip = {
-                    text = nanbokucho_recruit_house_tt
-                    nanbokucho_recruit_house_effect = yes
+                limit = { nanbokucho_can_choose_bloc_alignment_trigger = yes nanbokucho_can_recruit_trigger = { STARTER = scope:nanbokucho_recruiter } }
+                scope:actor = {
+                    if = { limit = { OR = { scope:hook = yes scope:strong_hook = yes } has_usable_hook = scope:recipient } use_hook = scope:recipient }
                 }
-                scope:nanbokucho_recruiter = { nanbokucho_add_involvement_effect = { AMOUNT = 2 } }
+                if = {
+                    limit = { OR = { nanbokucho_is_north_trigger = yes nanbokucho_is_south_trigger = yes } }
+                    situation:nanbokucho = { if = { limit = { situation_top_has_catalyst = catalyst_nanbokucho_partisan_poached } trigger_situation_catalyst = catalyst_nanbokucho_partisan_poached } }
+                }
+                else = {
+                    situation:nanbokucho = { if = { limit = { situation_top_has_catalyst = catalyst_nanbokucho_undecided_aligned } trigger_situation_catalyst = catalyst_nanbokucho_undecided_aligned } }
+                }
+                custom_tooltip = { text = nanbokucho_recruit_house_tt nanbokucho_recruit_house_effect = yes }
+                scope:actor = {
+                    nanbokucho_add_involvement_effect = { AMOUNT = 2 }
+                    if = { limit = { nanbokucho_is_north_trigger = yes } increment_variable_effect = { VAR = nanbokucho_recruited_north_num VAL = 1 } }
+                    else = { increment_variable_effect = { VAR = nanbokucho_recruited_south_num VAL = 1 } }
+                }
+                situation:nanbokucho = {
+                    every_situation_participant = {
+                        limit = { is_ai = no NOT = { this = scope:recipient } }
+                        if = {
+                            limit = { scope:actor = { nanbokucho_is_south_trigger = yes } }
+                            send_interface_message = { type = msg_ghibelline_neutral_text title = nanbokucho_recipient_joined_south_t left_icon = scope:actor right_icon = scope:recipient desc = nanbokucho_recipient_joined_south_desc }
+                        }
+                        else = {
+                            send_interface_message = { type = msg_guelph_neutral_text title = nanbokucho_recipient_joined_north_t left_icon = scope:actor right_icon = scope:recipient desc = nanbokucho_recipient_joined_north_desc }
+                        }
+                    }
+                }
             }
         }
     }
+    on_decline = {
+        scope:actor = { trigger_event = nanbokucho_recruit.0001 }
+        scope:recipient = { add_opinion = { modifier = nanbokucho_recruit_denied_opinion target = scope:actor years = 5 } }
+    }
+    auto_accept = {
+        custom_description = {
+            text = "spending_hook"
+            subject = scope:puppet_or_actor
+            object = scope:recipient
+            scope:recipient = { is_ai = yes }
+            scope:strong_hook = yes
+        }
+    }
     ai_accept = {
-        base = -20
-        modifier = { add = 30 scope:recipient = { opinion = { target = scope:actor value >= 50 } } }
+        base = -50
+        modifier = { desc = SCHEME_WEAK_HOOK_USED add = 50 scope:hook ?= yes }
+        modifier = { desc = SCHEME_STRONG_HOOK_USED add = 50 scope:strong_hook ?= yes }
+        modifier = { desc = nanbokucho_recruit_opposing_side add = -50 nanbokucho_opposing_courts_trigger = { FIRST = scope:actor SECOND = scope:recipient } }
+        modifier = { desc = WE_ARE_FRIENDS add = 10 scope:recipient = { has_relation_friend = scope:actor NOT = { has_relation_best_friend = scope:actor } } }
+        modifier = { desc = offer_vassalization_interaction_aibehavior_best_friend_tt add = 20 scope:recipient = { has_relation_best_friend = scope:actor } }
+        modifier = { desc = WE_ARE_LOVERS add = 10 scope:recipient = { has_relation_lover = scope:actor NOT = { has_relation_soulmate = scope:actor } } }
+        modifier = { desc = WE_ARE_SOULMATES add = 20 scope:recipient = { has_relation_soulmate = scope:actor } }
+        modifier = { desc = WE_ARE_RIVALS add = -20 scope:recipient = { has_relation_rival = scope:actor } }
+        modifier = { desc = WE_ARE_NEMESES add = -40 scope:recipient = { has_relation_nemesis = scope:actor } }
+        opinion_modifier = { who = scope:recipient opinion_target = scope:actor multiplier = 1 desc = AI_SIMPLE_OPINION_REASON }
+    }
+    ai_targets = { ai_recipients = neighboring_rulers ai_recipients = hooked_characters ai_recipients = vassals }
+    ai_frequency_by_tier = { barony = 0 county = 36 duchy = 12 kingdom = 12 empire = 0 hegemony = 0 }
+    ai_will_do = {
+        base = 0
+        modifier = {
+            add = 50
+            OR = {
+                AND = { nanbokucho_north_power > nanbokucho_advantage_keep_threshold scope:actor = { nanbokucho_is_north_trigger = yes } }
+                AND = { nanbokucho_south_power > nanbokucho_advantage_keep_threshold scope:actor = { nanbokucho_is_south_trigger = yes } }
+            }
+        }
+        modifier = { add = 1000 scope:recipient = { is_ai = yes } scope:actor = { has_strong_hook = scope:recipient } }
+        modifier = { factor = 0 scope:recipient = { is_ai = no } }
     }
 }
 
@@ -142,6 +232,7 @@ start_nanbokucho_switch_sides_interaction = {
             is_ai = yes
             NOT = { has_title = title:e_japan }
             nanbokucho_can_recruit_trigger = { STARTER = scope:actor }
+            nanbokucho_can_join_recruiter_bloc_trigger = { STARTER = scope:actor }
             OR = { nanbokucho_is_north_trigger = yes nanbokucho_is_south_trigger = yes }
         }
     }
@@ -274,9 +365,18 @@ start_nanbokucho_replace_ruler_interaction = {
                     }
                 }
             }
-            custom_tooltip = {
-                text = nanbokucho_replace_candidate_required_tt
-                nanbokucho_has_replacement_candidate_trigger = { TARGET = scope:recipient ACTOR = scope:actor }
+            trigger_if = {
+                limit = { scope:actor = { is_landless_ruler = yes } }
+                custom_tooltip = {
+                    text = nanbokucho_replace_self_candidate_required_tt
+                    nanbokucho_has_replacement_candidate_trigger = { TARGET = scope:recipient ACTOR = scope:actor }
+                }
+            }
+            trigger_else = {
+                custom_tooltip = {
+                    text = nanbokucho_replace_candidate_required_tt
+                    nanbokucho_has_replacement_candidate_trigger = { TARGET = scope:recipient ACTOR = scope:actor }
+                }
             }
         }
         trigger_if = {
