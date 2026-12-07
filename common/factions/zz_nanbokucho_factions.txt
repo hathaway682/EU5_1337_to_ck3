@@ -1,0 +1,317 @@
+nanbokucho_restore_south_emperor_faction = {
+	casus_belli = nanbokucho_restore_south_emperor_faction_war
+
+	name = FACTION_NANBOKUCHO_RESTORE_SOUTH_EMPEROR_NAME_DYNAMIC
+
+	desc = {
+		desc = nanbokucho_restore_south_emperor_faction_desc
+	}
+	short_effect_desc = nanbokucho_restore_south_emperor_faction_short_effect_desc
+
+	special_character_title = "FACTIONS_WINDOW_NANBOKUCHO_SOUTH_EMPEROR"
+
+	sort_order = 4
+
+	show_special_title = yes
+
+	multiple_targeting = no
+
+	discontent_progress = {
+		base = 0
+		common_discontent_progress_modifier = yes
+	}
+
+	power_threshold = {
+		base = 80
+		# Hard rule perk
+		modifier = {
+			add = 20
+			faction_target = { has_perk = hard_rule_perk }
+			desc = "FACTION_POWER_HARD_RULE"
+		}
+		# Lower the threshold depending on the state of other factions
+		dynamic_power_threshold_scripted_modifier = {
+			FACTION_TYPE1 = claimant_faction
+			FACTION_TYPE2 = independence_faction
+			FACTION_TYPE3 = populist_faction
+		}
+	}
+
+	demand = {
+		save_scope_as = faction
+		faction_leader = { save_scope_as = faction_leader }
+		faction_target = { save_scope_as = faction_target }
+		# Let the human players in the faction know that the demand will be sent
+		every_faction_member = {
+			limit = {
+				is_ai = no
+				NOT = { this = scope:faction.faction_leader }
+			}
+			trigger_event = nanbokucho_faction.0005
+		}
+		# Send the actual demand in 5 days
+		faction_target = {
+			trigger_event = {
+				id = nanbokucho_faction.0001
+				days = 5
+			}
+		}
+	}
+
+	ai_demand_chance = {
+		base = 0
+		# 30% base chance at minimum power (80%), increasing linearly
+		compare_modifier = {
+			value = faction_power
+			multiplier = 0.375
+		}
+		# Once the faction has a good chance to win (10% stronger than liege) demand chance increases much more rapidly.
+		compare_modifier = {
+			trigger = { faction_power > 110 }
+			value = faction_power
+			multiplier = 0.75
+		}
+		# Less likely if already in a war with an external ruler
+		modifier = {
+			add = -75
+			faction_target = {
+				any_war_enemy = {
+					NOT = { target_is_liege_or_above = root.faction_target }
+				}
+			}
+		}
+	}
+
+	on_war_start = {
+		every_faction_member = {
+			limit = { var:gathered_support_for_faction ?= root }
+			spawn_army = {
+				name = gathered_support_for_faction_army
+				levies = {
+					value = this.massive_influence_value
+					multiply = 3
+				}
+				men_at_arms = {
+					type = light_footmen
+					stacks = 2
+				}
+				location = this.location
+				war = root.faction_war
+				inheritable = yes
+			}
+		}
+	}
+
+	is_shown = {
+		exists = situation:nanbokucho
+		exists = title:k_nancho_throne.holder
+		exists = title:e_japan.holder
+		has_dlc_feature = all_under_heaven
+		nanbokucho_is_south_trigger = yes
+		top_liege = {
+			has_title = title:e_japan
+			this != title:k_nancho_throne.holder
+		}
+	}
+
+	is_valid = {
+		exists = situation:nanbokucho
+		exists = title:k_nancho_throne.holder
+		title:k_nancho_throne.holder = { is_alive = yes }
+		faction_target ?= {
+			has_title = title:e_japan
+			this != title:k_nancho_throne.holder
+		}
+	}
+
+	is_character_valid = {
+		exists = situation:nanbokucho
+		nanbokucho_is_south_trigger = yes
+		common_character_validity_trigger = { FACTION_TARGET = scope:faction.faction_target }
+	}
+
+	can_character_become_leader = {
+		is_playable_character = yes
+		OR = {
+			this = title:k_nancho_throne.holder
+			has_variable = nanbokucho_south_leader
+			can_become_leader_of_faction_trigger = yes
+			house.house_confederation.leading_house.house_head ?= title:k_nancho_throne.holder
+		}
+	}
+
+	can_character_create_ui = {
+		base_faction_trigger = { FACTION_TYPE = nanbokucho_restore_south_emperor_faction }
+		nanbokucho_restore_south_emperor_can_create_trigger = yes
+	}
+
+	can_character_create = {
+		nanbokucho_restore_south_emperor_can_create_trigger = yes
+	}
+
+	can_character_join = {
+		exists = situation:nanbokucho
+		exists = title:k_nancho_throne.holder
+		nanbokucho_is_south_trigger = yes
+		common_can_character_join_trigger = { FACTION_TARGET = scope:faction.faction_target }
+		NOR = {
+			house ?= {
+				this = scope:faction.faction_target.house
+				house_head ?= { is_allied_to = scope:faction.faction_target }
+			}
+			is_allied_to = scope:faction.faction_target
+		}
+		scope:faction.faction_target ?= {
+			has_title = title:e_japan
+			is_independent_ruler = yes
+			this != title:k_nancho_throne.holder
+		}
+	}
+
+	ai_create_score = {
+		base = 0
+		############
+		# BLOCKERS #
+		############
+		common_create_faction_blockers = {
+			FACTION_TARGET = scope:target
+			FLAG = recent_nanbokucho_restore_south_emperor_faction_war
+		}
+		#######################
+		# Standard AI Weights #
+		common_faction_modifiers = {
+			FACTION_TARGET = scope:target
+			OPINION_MULTIPLIER = -1
+			MAX_OPINION = 0
+			POWER = 0
+			THRESHOLD = 80
+		}
+		nanbokucho_restore_south_emperor_faction_modifiers = { FACTION_TARGET = scope:target }
+		# House Hostility from Armenian tradition
+		modifier = {
+			desc = "FACTION_REASON_HOUSE_HOSTILITY"
+			NOT = { scope:target.house ?= root.house }
+			culture = { has_cultural_parameter = house_hostility_more_common }
+			factor = 1.25
+		}
+		# Prevent junior bloc houses from spinning up competing factions while Southern Emperor/Leader can create it
+		modifier = {
+			factor = 0
+			exists = house.house_confederation
+			NOT = { house.house_confederation.leading_house ?= house }
+			NOT = { this = title:k_nancho_throne.holder }
+			NOT = { has_variable = nanbokucho_south_leader }
+		}
+	}
+
+	ai_join_score = {
+		base = 0
+		############
+		# BLOCKERS #
+		############
+		common_join_faction_blockers = { FACTION_TARGET = scope:faction.faction_target }
+		#######################
+		# Standard AI Weights #
+		common_faction_modifiers = {
+			FACTION_TARGET = scope:faction.faction_target
+			OPINION_MULTIPLIER = -1
+			MAX_OPINION = 0
+			POWER = scope:faction.faction_power
+			THRESHOLD = scope:faction.faction_power_threshold
+		}
+		nanbokucho_restore_south_emperor_faction_modifiers = { FACTION_TARGET = scope:faction.faction_target }
+		struggle_faction_modifiers = yes
+		# House Hostility from Armenian tradition
+		modifier = {
+			desc = "FACTION_REASON_HOUSE_HOSTILITY"
+			NOT = { scope:faction.faction_target.house ?= root.house }
+			culture = { has_cultural_parameter = house_hostility_more_common }
+			factor = 1.25
+		}
+		# EP3 admin legitimacy event
+		modifier = {
+			desc = "FACTION_REASON_LOW_LEGITIMACY_CHALLENGER"
+			add = 25
+			scope:faction = {
+				any_faction_member = { has_character_flag = low_legitimacy_admin_factions_flag }
+			}
+		}
+	}
+
+	on_creation = {
+		save_scope_as = faction
+		scope:faction ?= {
+			ordered_faction_member = {
+				order_by = highest_held_title_tier
+				save_scope_as = faction_leader_scope
+			}
+		}
+
+		set_special_title = title:e_japan
+		if = {
+			limit = { exists = title:k_nancho_throne.holder }
+			set_special_character = title:k_nancho_throne.holder
+		}
+
+		if = { # Pull bloc members when created by bloc leading house or Southern Emperor's bloc
+			limit = {
+				exists = scope:faction_leader_scope
+				scope:faction_leader_scope.house.house_confederation.leading_house ?= scope:faction_leader_scope.house
+			}
+			scope:faction_leader_scope.house.house_confederation ?= {
+				every_confederation_member = {
+					limit = { can_join_faction = scope:faction }
+					join_faction = scope:faction
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				exists = scope:faction_leader_scope
+				exists = title:k_nancho_throne.holder.house.house_confederation
+				scope:faction_leader_scope.house.house_confederation ?= title:k_nancho_throne.holder.house.house_confederation
+			}
+			title:k_nancho_throne.holder.house.house_confederation = {
+				every_confederation_member = {
+					limit = { can_join_faction = scope:faction }
+					join_faction = scope:faction
+				}
+			}
+		}
+
+		if = {
+			limit = {
+				exists = scope:faction_leader_scope
+				any_player = {
+					is_landless_adventurer = yes
+					is_within_diplo_range = { CHARACTER = scope:faction.faction_target }
+					OR = {
+						has_contact = scope:faction_leader_scope
+						NOT = { has_contact = scope:faction.faction_target }
+					}
+					any_character_task_contract = {
+						has_task_contract_type = laamp_join_faction_contract
+						count <= 3
+					}
+					can_create_task_contract = {
+						type_name = laamp_join_faction_contract
+						employer = scope:faction_leader_scope
+					}
+					save_temporary_scope_as = player_laamp
+				}
+			}
+			scope:player_laamp = {
+				create_task_contract = {
+					task_contract_type = laamp_join_faction_contract
+					task_contract_tier = scope:faction_leader_scope.task_contract_tier_value
+					location = scope:faction_leader_scope.primary_title.title_province
+					task_contract_employer = scope:faction_leader_scope
+					target = scope:faction.faction_target
+				}
+			}
+		}
+	}
+
+	county_allow_join = no
+	county_allow_create = no
+}

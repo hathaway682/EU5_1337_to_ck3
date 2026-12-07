@@ -156,6 +156,8 @@ nanbokucho_recruit_candidate_trigger = {
     is_house_head = yes
     is_alive = yes
     NOT = { nanbokucho_is_emperor_trigger = yes }
+    NOT = { has_variable = nanbokucho_north_leader }
+    NOT = { has_variable = nanbokucho_south_leader }
     house ?= {
         NOR = {
             this = house:house_ashikaga
@@ -196,6 +198,28 @@ nanbokucho_can_join_recruiter_bloc_trigger = {
     any_held_title = { is_noble_family_title = yes }
     tgp_uses_house_blocs_trigger = yes
     top_liege ?= $STARTER$.house.house_confederation.leading_house.house_head.top_liege
+}
+
+# A house containing an emperor or court leader cannot join an opposing bloc.
+# JOINER is the joining house head; DESTINATION belongs to the destination bloc.
+nanbokucho_house_can_join_bloc_trigger = {
+    NOT = {
+        exists = situation:nanbokucho
+        $JOINER$.house = {
+            any_house_member = {
+                is_alive = yes
+                OR = {
+                    nanbokucho_is_emperor_trigger = yes
+                    has_variable = nanbokucho_north_leader
+                    has_variable = nanbokucho_south_leader
+                }
+                OR = {
+                    AND = { nanbokucho_effective_north_trigger = yes $DESTINATION$ = { nanbokucho_effective_south_trigger = yes } }
+                    AND = { nanbokucho_effective_south_trigger = yes $DESTINATION$ = { nanbokucho_effective_north_trigger = yes } }
+                }
+            }
+        }
+    }
 }
 
 # Candidate character scope. A landless schemer can only put themself in power.
@@ -245,5 +269,46 @@ nanbokucho_has_replacement_candidate_trigger = {
                 nanbokucho_replacement_candidate_trigger = { TARGET = $TARGET$ ACTOR = $ACTOR$ }
             }
         }
+    }
+}
+
+# Southern Court Taisei Hokan faction creation trigger.
+# Mirrors vanilla restore_ceremonial_liege_faction_can_create_trigger without the peaceful bloc-cohesion gate,
+# so Southern bloc members and loyalist lords can rally directly around the Southern Emperor.
+nanbokucho_restore_south_emperor_can_create_trigger = {
+    exists = situation:nanbokucho
+    exists = title:k_nancho_throne.holder
+    nanbokucho_is_south_trigger = yes
+    NOT = { has_truce = scope:target }
+    common_character_validity_trigger = { FACTION_TARGET = scope:target }
+    NOT = { scope:target = { immune_to_factions_trigger = yes } }
+    is_adult = yes
+    OR = {
+        this = title:k_nancho_throne.holder
+        has_variable = nanbokucho_south_leader
+        custom_tooltip = {
+            text = is_house_head_of_noble_family_tt
+            is_house_head = yes
+            any_held_title = { is_noble_family_title = yes }
+        }
+        is_landed = yes
+    }
+    trigger_if = {
+        limit = {
+            government_has_flag = government_has_house_blocs
+            scope:target = top_liege
+            is_confederation_member = yes
+        }
+        OR = {
+            this = title:k_nancho_throne.holder
+            has_variable = nanbokucho_south_leader
+            house.house_confederation.leading_house ?= house
+            house.house_confederation.leading_house.house_head ?= title:k_nancho_throne.holder
+        }
+    }
+    scope:target ?= {
+        has_title = title:e_japan
+        is_independent_ruler = yes
+        this != title:k_nancho_throne.holder
     }
 }

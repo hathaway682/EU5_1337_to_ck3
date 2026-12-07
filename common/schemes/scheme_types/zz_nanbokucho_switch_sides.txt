@@ -1,4 +1,4 @@
-nanbokucho_switch_sides = {
+﻿nanbokucho_switch_sides = {
     skill = intrigue
     desc = nanbokucho_switch_sides_desc_general
     success_desc = NANBOKUCHO_SWITCH_SIDES_SUCCESS_DESC
@@ -33,6 +33,7 @@ nanbokucho_switch_sides = {
             in_diplomatic_range = scope:owner
             nanbokucho_can_recruit_trigger = { STARTER = scope:owner }
             nanbokucho_can_join_recruiter_bloc_trigger = { STARTER = scope:owner }
+            nanbokucho_house_can_join_bloc_trigger = { JOINER = scope:target DESTINATION = scope:owner }
         }
         nanbokucho_opposing_courts_trigger = { FIRST = scope:owner SECOND = scope:target }
     }

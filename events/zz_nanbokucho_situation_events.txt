@@ -42,7 +42,15 @@ nanbokucho_situation.1000 = {
     window = fullscreen_event
     queue_icon = "gfx/interface/icons/event_types/type_war.dds"
     title = nanbokucho_situation.1000.t
-    desc = nanbokucho_situation.1000.desc
+    desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = { house ?= house:house_houjou }
+                desc = nanbokucho_situation.1000.desc.houjou
+            }
+            desc = nanbokucho_situation.1000.desc
+        }
+    }
     theme = court
     option = { name = nanbokucho_situation.1000.a }
 }
@@ -52,7 +60,15 @@ nanbokucho_situation.1001 = {
     window = fullscreen_event
     queue_icon = "gfx/interface/icons/event_types/type_war.dds"
     title = nanbokucho_situation.1001.t
-    desc = nanbokucho_situation.1001.desc
+    desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = { house ?= house:house_houjou }
+                desc = nanbokucho_situation.1001.desc.houjou
+            }
+            desc = nanbokucho_situation.1001.desc
+        }
+    }
     theme = court
     option = { name = nanbokucho_situation.1001.a }
 }
@@ -62,9 +78,30 @@ nanbokucho_situation.1002 = {
     window = fullscreen_event
     queue_icon = "gfx/interface/icons/event_types/type_war.dds"
     title = nanbokucho_situation.1002.t
-    desc = nanbokucho_situation.1002.desc
+    desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = { this = character:jap_go_daigo_tenno }
+                desc = nanbokucho_situation.1002.desc.go_daigo
+            }
+            triggered_desc = {
+                trigger = { dynasty ?= dynasty:kusunoki_dynasty }
+                desc = nanbokucho_situation.1002.desc.kusunoki
+            }
+            desc = nanbokucho_situation.1002.desc
+        }
+    }
     theme = court
-    option = { name = nanbokucho_situation.1002.a }
+    option = {
+        name = {
+            trigger = { this = character:jap_go_daigo_tenno }
+            text = nanbokucho_situation.1002.a.go_daigo
+        }
+        name = {
+            trigger = { this != character:jap_go_daigo_tenno }
+            text = nanbokucho_situation.1002.a
+        }
+    }
 }
 
 nanbokucho_situation.1003 = {
@@ -72,9 +109,30 @@ nanbokucho_situation.1003 = {
     window = fullscreen_event
     queue_icon = "gfx/interface/icons/event_types/type_war.dds"
     title = nanbokucho_situation.1003.t
-    desc = nanbokucho_situation.1003.desc
+    desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = { this = character:jap_go_daigo_tenno }
+                desc = nanbokucho_situation.1003.desc.go_daigo
+            }
+            triggered_desc = {
+                trigger = { dynasty ?= dynasty:kusunoki_dynasty }
+                desc = nanbokucho_situation.1003.desc.kusunoki
+            }
+            desc = nanbokucho_situation.1003.desc
+        }
+    }
     theme = court
-    option = { name = nanbokucho_situation.1003.a }
+    option = {
+        name = {
+            trigger = { this = character:jap_go_daigo_tenno }
+            text = nanbokucho_situation.1002.a.go_daigo
+        }
+        name = {
+            trigger = { this != character:jap_go_daigo_tenno }
+            text = nanbokucho_situation.1003.a
+        }
+    }
 }
 
 nanbokucho_situation.1004 = {

@@ -1,0 +1,183 @@
+# Triggers as a result of a Southern Court Taisei Hokan Faction demand being refused
+nanbokucho_restore_south_emperor_faction_war = {
+	icon = dissolution_war
+	group = civil_war
+	ai_only_against_liege = yes
+	allow_hostages = no
+	allowed_for_character = {
+		scope:attacker = { is_leading_faction_type = nanbokucho_restore_south_emperor_faction }
+	}
+
+	allowed_against_character = {
+		scope:attacker.liege = scope:defender
+	}
+
+	target_de_jure_regions_above = yes
+	target_top_liege_if_outside_realm = no
+
+	valid_to_start = {
+	}
+
+	on_declaration = {
+	}
+
+	on_victory_desc = {
+		desc = nanbokucho_restore_south_emperor_faction_war_victory_desc
+	}
+
+	on_victory = {
+		on_victory_faction_war_effect = yes
+
+		scope:attacker = {
+			accolade_attacker_war_end_glory_gain_med_effect = yes
+		}
+
+		scope:defender = {
+			add_prestige = -500
+			add_character_flag = {
+				flag = recent_nanbokucho_restore_south_emperor_faction_war
+				years = liberty_war_victory_cooldown
+			}
+			show_as_tooltip = {
+				nanbokucho_restore_south_emperor_combined_effect = yes
+			}
+		}
+		show_as_tooltip = {
+			scope:attacker = {
+				imprison = {
+					target = scope:defender
+					type = house_arrest
+				}
+			}
+		}
+		hidden_effect = {
+			rightfully_imprison_character_effect = {
+				TARGET = scope:defender
+				IMPRISONER = scope:attacker
+			}
+			scope:attacker = {
+				add_truce_both_ways = {
+					character = scope:defender
+					days = 1825
+					war = root.war
+					result = victory
+				}
+				joined_faction = {
+					save_scope_as = saved_faction
+					add_faction_discontent = -200
+					every_faction_member = {
+						add_to_list = south_faction_allies
+						if = {
+							limit = {
+								exists = scope:attacker.joined_faction
+							}
+							leave_faction_with_cooldown_effect = {
+								FACTION = scope:attacker.joined_faction
+								YEARS = liberty_war_victory_cooldown
+							}
+						}
+						else = {
+							add_faction_cooldown_effect = { YEARS = liberty_war_victory_cooldown }
+						}
+					}
+				}
+				scope:saved_faction ?= { destroy_faction = yes }
+			}
+		}
+
+		if = {
+			limit = {
+				scope:attacker = title:k_nancho_throne.holder
+			}
+			hidden_effect = {
+				nanbokucho_restore_south_emperor_combined_effect = yes
+			}
+		}
+		else = {
+			scope:attacker = {
+				trigger_event = nanbokucho_faction.0006
+			}
+		}
+	}
+
+	on_white_peace_desc = {
+		desc = nanbokucho_restore_south_emperor_faction_war_white_peace_desc
+	}
+
+	on_white_peace = {
+		on_white_peace_faction_war_effect = yes
+		hidden_effect = {
+			scope:attacker = {
+				add_truce_both_ways = {
+					character = scope:defender
+					days = 1825
+					war = root.war
+					result = white_peace
+				}
+			}
+		}
+		scope:defender = {
+			add_character_flag = {
+				flag = recent_nanbokucho_restore_south_emperor_faction_war
+				years = faction_war_white_peace_cooldown
+			}
+		}
+	}
+
+	on_defeat_desc = {
+		desc = nanbokucho_restore_south_emperor_faction_war_defeat_desc
+	}
+
+	on_defeat = {
+		on_defeat_faction_war_effect = yes
+
+		scope:defender = {
+			add_character_flag = {
+				flag = recent_nanbokucho_restore_south_emperor_faction_war
+				years = faction_war_defeat_cooldown
+			}
+			add_dread = medium_dread_gain
+			add_achievement_flag_effect = { FLAG = achievement_know_your_place_flag }
+		}
+		if = {
+			limit = {
+				exists = title:k_nancho_throne.holder
+				title:k_nancho_throne.holder = {
+					is_alive = yes
+					this != scope:defender
+				}
+			}
+			title:k_nancho_throne.holder = {
+				depose_effect = { DEPOSER = scope:defender }
+			}
+		}
+	}
+
+	on_invalidated_desc = msg_invalidate_war_title
+
+	check_attacker_inheritance_validity = no
+
+	on_primary_attacker_death = inherit_faction
+	on_primary_defender_death = inherit
+
+	transfer_behavior = transfer
+
+	attacker_allies_inherit = no
+	defender_allies_inherit = yes
+
+	war_name = "NANBOKUCHO_RESTORE_SOUTH_EMPEROR_FACTION_WAR"
+
+	interface_priority = 80
+
+	use_de_jure_wargoal_only = yes
+
+	attacker_wargoal_percentage = 0.8
+
+	max_attacker_score_from_battles = 100
+	max_defender_score_from_battles = 50
+
+	max_defender_score_from_occupation = 150
+	max_attacker_score_from_occupation = 150
+
+	max_ai_diplo_distance_to_title = 500
+}

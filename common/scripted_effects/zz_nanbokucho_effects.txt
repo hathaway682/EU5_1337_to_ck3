@@ -434,3 +434,79 @@ nanbokucho_replace_ruler_prep_effect = {
         scheme_owner = { trigger_event = scheme_critical_moments.0002 }
     }
 }
+
+# Southern Court Taisei Hokan faction outcome: the Southern Emperor seizes e_japan and Yamashiro (if in the realm)
+# and moves the capital to Yamashiro, without replacing the Southern Court victory unification decision.
+nanbokucho_restore_south_emperor_combined_effect = {
+    if = {
+        limit = {
+            exists = title:k_nancho_throne.holder
+            exists = title:e_japan.holder
+        }
+        custom_tooltip = nanbokucho_restore_south_emperor_effect_tt
+        hidden_effect = {
+            title:k_nancho_throne.holder = { save_scope_as = nanbokucho_restored_emperor }
+            title:e_japan.holder = { save_scope_as = deposed_japan_ruler }
+            create_title_and_vassal_change = {
+                type = faction_demand
+                save_scope_as = nanbokucho_restoration_change
+                add_claim_on_loss = no
+            }
+            if = {
+                limit = { scope:deposed_japan_ruler != scope:nanbokucho_restored_emperor }
+                title:e_japan = {
+                    change_title_holder_include_vassals = {
+                        holder = scope:nanbokucho_restored_emperor
+                        change = scope:nanbokucho_restoration_change
+                    }
+                }
+            }
+            if = {
+                limit = {
+                    title:c_yamashiro.holder ?= {
+                        this != scope:nanbokucho_restored_emperor
+                        OR = {
+                            this = scope:deposed_japan_ruler
+                            top_liege = scope:deposed_japan_ruler
+                        }
+                    }
+                }
+                title:c_yamashiro = {
+                    change_title_holder = {
+                        holder = scope:nanbokucho_restored_emperor
+                        change = scope:nanbokucho_restoration_change
+                    }
+                }
+            }
+            if = {
+                limit = {
+                    scope:deposed_japan_ruler != scope:nanbokucho_restored_emperor
+                    scope:deposed_japan_ruler = {
+                        any_held_title = { is_noble_family_title = yes }
+                    }
+                }
+                scope:deposed_japan_ruler = {
+                    change_liege = {
+                        liege = scope:nanbokucho_restored_emperor
+                        change = scope:nanbokucho_restoration_change
+                    }
+                }
+            }
+            resolve_title_and_vassal_change = scope:nanbokucho_restoration_change
+
+            scope:nanbokucho_restored_emperor = {
+                if = {
+                    limit = {
+                        title:c_yamashiro.holder ?= this
+                        NOT = { capital_county ?= title:c_yamashiro }
+                    }
+                    set_realm_capital = title:c_yamashiro
+                }
+                if = {
+                    limit = { exists = situation:nanbokucho }
+                    nanbokucho_add_involvement_effect = { AMOUNT = 5 }
+                }
+            }
+        }
+    }
+}
