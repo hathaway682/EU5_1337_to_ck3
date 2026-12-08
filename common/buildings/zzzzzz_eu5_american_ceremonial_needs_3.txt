@@ -1,0 +1,2114 @@
+﻿
+
+pb_royal_palace_01 = {
+	construction_time = district_tier_1_construction_time
+	cost_gold = capital_district_tier_1_cost
+	triggered_name = {
+		trigger = { province_owner ?= { government_has_flag = government_is_japan_administrative } }
+		reference = "dairi_01"
+	}
+	triggered_name = {
+		trigger = { province_owner ?= { government_has_flag = government_is_japan_feudal } }
+		reference = "yakata_01"
+	}
+	triggered_name = {
+		trigger = { culture ?= { has_cultural_pillar = heritage_byzantine } }
+		reference = "magnaura_01"
+	}
+	triggered_name = {
+		trigger = { culture ?= { has_cultural_pillar = heritage_iranian } }
+		reference = "ayvan_of_state_01"
+	}
+	triggered_name = {
+		trigger = { culture ?= { has_cultural_pillar = heritage_indo_aryan } }
+		reference = "darbar_hall_01"
+	}
+	triggered_name = {
+		trigger = { culture ?= { has_cultural_pillar = heritage_dravidian } }
+		reference = "darbar_hall_01"
+	}
+	triggered_name = {
+		trigger = { province_owner ?= { highest_held_title_tier >= tier_empire } }
+		reference = "imperial_palace_01"
+	}
+
+	province_modifier = {
+		building_slots_for_host_district = 1
+		province_size_baseline_add = royal_palace_province_size_baseline_tier_1
+		monthly_civic_tax = poor_building_tax_tier_1
+	}
+	province_culture_modifier = {
+		parameter = astute_diplomats_household_building_slot
+		building_slots_for_host_district = 1
+	}
+
+	character_modifier = {
+		monthly_prestige = 0.1
+	}
+	county_modifier = {
+		civic_tax_mult = 0.05
+	}
+
+	can_construct_showing_failures_only = {
+		building_courtly_tribal_trigger = yes
+	}
+
+	market_modifier = {
+		trade_good_jewelry_sell_price_mult = price_basic_building_1
+		trade_category_alcohol_sell_price_mult = price_basic_building_1
+	}
+	market_culture_modifier = {
+		parameter = court_finery_furs_demand
+		trade_good_furs_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_furs
+		amount = luxury_resource_need
+
+		culture_parameter = court_finery_furs_demand
+		not_rite_parameter = leather_forbidden
+
+		modifiers = {
+			province_modifier = {
+				prosperity_growth = low_prosperity_tier_1
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = court_finery_silk_demand
+		trade_good_silk_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_silk
+		amount = luxury_resource_need
+
+		culture_parameter = court_finery_silk_demand
+
+		modifiers = {
+			province_modifier = {
+				prosperity_growth = low_prosperity_tier_1
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = court_finery_textiles_demand
+		trade_good_textiles_sell_price_mult = price_basic_building_1
+	}
+	market_culture_modifier = {
+		parameter = eu5_court_cacao_demand
+		trade_good_cacao_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_textiles
+		amount = luxury_resource_need
+
+		culture_parameter = court_finery_textiles_demand
+
+		modifiers = {
+			province_modifier = {
+				prosperity_growth = low_prosperity_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_cacao
+		amount = luxury_resource_need
+
+		culture_parameter = eu5_court_cacao_demand
+
+		modifiers = {
+			province_modifier = {
+				prosperity_growth = low_prosperity_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_jewelry
+		amount = luxury_resource_need
+
+		not_rite_parameter = luxury_forbidden
+
+		modifiers = {
+			character_modifier = {
+				monthly_legitimacy_add = 0.05
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_jewelry
+		amount = ascetic_rural_resource_need
+
+		rite_parameter = luxury_forbidden
+
+		modifiers = {
+			character_modifier = {
+				monthly_legitimacy_add = 0.05
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_alcohol
+		amount = basic_resource_need
+
+		not_rite_parameter = alcohol_forbidden
+
+		modifiers = {
+			character_modifier = {
+				monthly_prestige = 0.02
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_luxury_consumption
+		amount = luxury_resource_need
+
+		rite_parameter = alcohol_forbidden
+
+		modifiers = {
+			character_modifier = {
+				monthly_prestige = 0.02
+			}
+		}
+	}
+
+	type_icon = "regular_buildings/leisure_palace.dds"
+
+	next_building = pb_royal_palace_02
+
+	ai_value = {
+		base = 11
+		ai_civic_context_modifier = yes
+		ai_economical_building_preference_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_general_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		modifier = {
+			add = ai_building_priority_medium
+			culture ?= { has_cultural_parameter = astute_diplomats_household_building_slot }
+		}
+		modifier = {
+			factor = ai_building_tier_1_factor
+		}
+	}
+}
+
+pb_royal_palace_02 = {
+	construction_time = district_tier_2_construction_time
+	cost_gold = capital_district_tier_2_cost
+	triggered_name = {
+		trigger = { province_owner ?= { government_has_flag = government_is_japan_administrative } }
+		reference = "dairi_02"
+	}
+	triggered_name = {
+		trigger = { province_owner ?= { government_has_flag = government_is_japan_feudal } }
+		reference = "yakata_02"
+	}
+	triggered_name = {
+		trigger = { culture ?= { has_cultural_pillar = heritage_byzantine } }
+		reference = "magnaura_02"
+	}
+	triggered_name = {
+		trigger = { culture ?= { has_cultural_pillar = heritage_iranian } }
+		reference = "ayvan_of_state_02"
+	}
+	triggered_name = {
+		trigger = { culture ?= { has_cultural_pillar = heritage_indo_aryan } }
+		reference = "darbar_hall_02"
+	}
+	triggered_name = {
+		trigger = { culture ?= { has_cultural_pillar = heritage_dravidian } }
+		reference = "darbar_hall_02"
+	}
+	triggered_name = {
+		trigger = { province_owner ?= { highest_held_title_tier >= tier_empire } }
+		reference = "imperial_palace_02"
+	}
+
+	province_modifier = {
+		building_slots_for_host_district = 2
+		province_size_baseline_add = royal_palace_province_size_baseline_tier_2
+		monthly_civic_tax = poor_building_tax_tier_2
+	}
+	province_culture_modifier = {
+		parameter = astute_diplomats_household_building_slot
+		building_slots_for_host_district = 1
+	}
+
+	character_modifier = {
+		monthly_prestige = 0.2
+	}
+	county_modifier = {
+		civic_tax_mult = 0.1
+	}
+
+	can_construct_showing_failures_only = {
+		building_courtly_early_medieval_trigger = yes
+		holding_district_level_2_trigger = yes
+	}
+
+	market_modifier = {
+		trade_good_jewelry_sell_price_mult = price_basic_building_1
+		trade_category_alcohol_sell_price_mult = price_basic_building_1
+	}
+	market_culture_modifier = {
+		parameter = court_finery_furs_demand
+		trade_good_furs_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_furs
+		amount = luxury_resource_need
+
+		can_be_filled_multiple_times = 2
+		culture_parameter = court_finery_furs_demand
+		not_rite_parameter = leather_forbidden
+
+		modifiers = {
+			province_modifier = {
+				prosperity_growth = low_prosperity_tier_1
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = court_finery_silk_demand
+		trade_good_silk_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_silk
+		amount = luxury_resource_need
+
+		can_be_filled_multiple_times = 2
+		culture_parameter = court_finery_silk_demand
+
+		modifiers = {
+			province_modifier = {
+				prosperity_growth = low_prosperity_tier_1
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = court_finery_textiles_demand
+		trade_good_textiles_sell_price_mult = price_basic_building_1
+	}
+	market_culture_modifier = {
+		parameter = eu5_court_cacao_demand
+		trade_good_cacao_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_textiles
+		amount = luxury_resource_need
+
+		can_be_filled_multiple_times = 2
+		culture_parameter = court_finery_textiles_demand
+
+		modifiers = {
+			province_modifier = {
+				prosperity_growth = low_prosperity_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_cacao
+		amount = luxury_resource_need
+
+		can_be_filled_multiple_times = 2
+		culture_parameter = eu5_court_cacao_demand
+
+		modifiers = {
+			province_modifier = {
+				prosperity_growth = low_prosperity_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_jewelry
+		amount = luxury_resource_need
+
+		can_be_filled_multiple_times = 2
+		not_rite_parameter = luxury_forbidden
+
+		modifiers = {
+			character_modifier = {
+				monthly_legitimacy_add = 0.05
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_jewelry
+		amount = ascetic_rural_resource_need
+
+		can_be_filled_multiple_times = 2
+		rite_parameter = luxury_forbidden
+
+		modifiers = {
+			character_modifier = {
+				monthly_legitimacy_add = 0.05
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_alcohol
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 2
+		not_rite_parameter = alcohol_forbidden
+
+		modifiers = {
+			character_modifier = {
+				monthly_prestige = 0.02
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_luxury_consumption
+		amount = luxury_resource_need
+
+		can_be_filled_multiple_times = 2
+		rite_parameter = alcohol_forbidden
+
+		modifiers = {
+			character_modifier = {
+				monthly_prestige = 0.02
+			}
+		}
+	}
+
+	next_building = pb_royal_palace_03
+
+	ai_value = {
+		base = 11
+		ai_civic_context_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_general_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_district_upgrade_modifier = { LEVEL = 2 }
+	}
+}
+
+pb_royal_palace_03 = {
+	construction_time = district_tier_3_construction_time
+	cost_gold = capital_district_tier_3_cost
+	triggered_name = {
+		trigger = { province_owner ?= { government_has_flag = government_is_japan_administrative } }
+		reference = "dairi_03"
+	}
+	triggered_name = {
+		trigger = { province_owner ?= { government_has_flag = government_is_japan_feudal } }
+		reference = "yakata_03"
+	}
+	triggered_name = {
+		trigger = { culture ?= { has_cultural_pillar = heritage_byzantine } }
+		reference = "magnaura_03"
+	}
+	triggered_name = {
+		trigger = { culture ?= { has_cultural_pillar = heritage_iranian } }
+		reference = "ayvan_of_state_03"
+	}
+	triggered_name = {
+		trigger = { culture ?= { has_cultural_pillar = heritage_indo_aryan } }
+		reference = "darbar_hall_03"
+	}
+	triggered_name = {
+		trigger = { culture ?= { has_cultural_pillar = heritage_dravidian } }
+		reference = "darbar_hall_03"
+	}
+	triggered_name = {
+		trigger = { province_owner ?= { highest_held_title_tier >= tier_empire } }
+		reference = "imperial_palace_03"
+	}
+
+	province_modifier = {
+		building_slots_for_host_district = 3
+		province_size_baseline_add = royal_palace_province_size_baseline_tier_3
+		monthly_civic_tax = poor_building_tax_tier_3
+	}
+	province_culture_modifier = {
+		parameter = astute_diplomats_household_building_slot
+		building_slots_for_host_district = 1
+	}
+
+	character_modifier = {
+		monthly_prestige = 0.3
+	}
+	county_modifier = {
+		civic_tax_mult = 0.15
+	}
+
+	can_construct_showing_failures_only = {
+		culture = { has_innovation = innovation_heraldry }
+		holding_district_level_3_trigger = yes
+	}
+
+	market_modifier = {
+		trade_good_jewelry_sell_price_mult = price_basic_building_1
+		trade_category_alcohol_sell_price_mult = price_basic_building_1
+	}
+	market_culture_modifier = {
+		parameter = court_finery_furs_demand
+		trade_good_furs_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_furs
+		amount = luxury_resource_need
+
+		can_be_filled_multiple_times = 3
+		culture_parameter = court_finery_furs_demand
+		not_rite_parameter = leather_forbidden
+
+		modifiers = {
+			province_modifier = {
+				prosperity_growth = low_prosperity_tier_1
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = court_finery_silk_demand
+		trade_good_silk_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_silk
+		amount = luxury_resource_need
+
+		can_be_filled_multiple_times = 3
+		culture_parameter = court_finery_silk_demand
+
+		modifiers = {
+			province_modifier = {
+				prosperity_growth = low_prosperity_tier_1
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = court_finery_textiles_demand
+		trade_good_textiles_sell_price_mult = price_basic_building_1
+	}
+	market_culture_modifier = {
+		parameter = eu5_court_cacao_demand
+		trade_good_cacao_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_textiles
+		amount = luxury_resource_need
+
+		can_be_filled_multiple_times = 3
+		culture_parameter = court_finery_textiles_demand
+
+		modifiers = {
+			province_modifier = {
+				prosperity_growth = low_prosperity_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_cacao
+		amount = luxury_resource_need
+
+		can_be_filled_multiple_times = 3
+		culture_parameter = eu5_court_cacao_demand
+
+		modifiers = {
+			province_modifier = {
+				prosperity_growth = low_prosperity_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_jewelry
+		amount = luxury_resource_need
+
+		can_be_filled_multiple_times = 3
+		not_rite_parameter = luxury_forbidden
+
+		modifiers = {
+			character_modifier = {
+				monthly_legitimacy_add = 0.05
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_jewelry
+		amount = ascetic_rural_resource_need
+
+		can_be_filled_multiple_times = 3
+		rite_parameter = luxury_forbidden
+
+		modifiers = {
+			character_modifier = {
+				monthly_legitimacy_add = 0.05
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_alcohol
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 3
+		not_rite_parameter = alcohol_forbidden
+
+		modifiers = {
+			character_modifier = {
+				monthly_prestige = 0.02
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_luxury_consumption
+		amount = luxury_resource_need
+
+		can_be_filled_multiple_times = 3
+		rite_parameter = alcohol_forbidden
+
+		modifiers = {
+			character_modifier = {
+				monthly_prestige = 0.02
+			}
+		}
+	}
+
+	next_building = pb_royal_palace_04
+
+	ai_value = {
+		base = 11
+		ai_civic_context_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_general_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_district_upgrade_modifier = { LEVEL = 3 }
+	}
+}
+
+pb_temple_01 = {
+	construction_time = district_tier_1_construction_time
+	cost_gold = district_tier_1_cost
+
+	can_construct_showing_failures_only = {
+		trigger_if = {
+			limit = {
+				NOR = {
+					has_holding_type = church_holding
+					has_holding_type = temple_citadel_holding
+					scope:holder = {
+						government_has_flag = government_is_theocracy
+					}
+				}
+			}
+			province_size_level >= 4
+		}
+	}
+
+	triggered_name = {
+		trigger = {
+			faith.religion = religion:christianity_religion
+		}
+		reference = "building_type_pb_temple_01_christian"
+	}
+	triggered_name = {
+		trigger = {
+			faith.religion = religion:islam_religion
+		}
+		reference = "building_type_pb_temple_01_muslim"
+	}
+
+	character_modifier = {
+		monthly_piety = 0.15
+	}
+	character_rite_modifier = {
+		parameter = tenet_philanthropia_district_piety
+		monthly_piety = 0.05
+	}
+
+	province_modifier = {
+		building_slots_for_host_district = 1
+		province_size_baseline_add = temple_primary_province_size_baseline_tier_1
+		popular_opinion_add = 5
+	}
+	province_rite_modifier = {
+		parameter = tenet_be_fruitful_and_multiply_temple_growth
+		province_size_baseline_add = province_size_tier_1
+		monthly_province_size_change_when_below_baseline_add = regular_building_province_size_baseline_increase_tier_1
+	}
+	province_culture_modifier = {
+		parameter = esoteric_power_stationed_skirmisher_control
+		stationed_skirmishers_control_value_add = 1
+	}
+	province_culture_modifier = {
+		parameter = lords_of_the_elephant_temple_elephant_control
+		stationed_elephant_cavalry_control_value_add = 1
+	}
+	province_culture_modifier = {
+		parameter = zealous_people_religious_district_popular_opinion
+		popular_opinion_add = 2.5
+	}
+	province_terrain_modifier = {
+		parameter = sacred_mountains_religious_building_slot
+		terrain = mountains
+		building_slots_for_host_district = 1
+	}
+	province_terrain_modifier = {
+		parameter = sacred_mountains_religious_building_slot
+		terrain = desert_mountains
+		building_slots_for_host_district = 1
+	}
+	province_terrain_modifier = {
+		parameter = sacred_groves_religious_building_slot
+		terrain = jungle
+		building_slots_for_host_district = 1
+	}
+	province_terrain_modifier = {
+		parameter = sacred_groves_religious_building_slot
+		terrain = forest
+		building_slots_for_host_district = 1
+	}
+	province_terrain_modifier = {
+		parameter = sacred_groves_religious_building_slot
+		terrain = taiga
+		building_slots_for_host_district = 1
+	}
+	province_terrain_modifier = {
+		parameter = hydraulic_builders_religious_building_slot
+		terrain = wetlands
+		building_slots_for_host_district = 1
+	}
+	province_terrain_modifier = {
+		parameter = hydraulic_builders_religious_building_slot
+		terrain = terraced_hills
+		building_slots_for_host_district = 1
+	}
+	province_government_modifier = {
+		parameter = government_extra_temple_district_building_slot
+		building_slots_for_host_district = 1
+	}
+
+	county_modifier = {
+		epidemic_resistance = 2.5
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_wine
+		amount = basic_resource_need
+		rite_parameter = communion_wine
+		not_rite_parameter = alcohol_forbidden
+
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = building_tiny_popular_opinion_gain
+			}
+		}
+	}
+	market_rite_modifier = {
+		not_parameter = communion_wine
+		trade_good_incense_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_incense
+		amount = basic_resource_need
+		not_rite_parameter = communion_wine
+
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = building_tiny_popular_opinion_gain
+			}
+		}
+	}
+	market_rite_modifier = {
+		parameter = tenet_legalism_temple_district_control
+		trade_good_books_paper_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_books_paper
+		amount = basic_resource_need
+		rite_parameter = tenet_legalism_temple_district_control
+
+		modifiers = {
+			province_modifier = {
+				control_baseline_add = 5
+			}
+		}
+	}
+	province_rite_modifier = {
+		parameter = clerical_function_temple_district_popular_opinion_penalty
+		popular_opinion_add = clerical_function_temple_district_popular_opinion
+	}
+	market_rite_modifier = {
+		parameter = clerical_function_temple_district_books_control
+		trade_good_books_paper_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_books_paper
+		amount = basic_resource_need
+		rite_parameter = clerical_function_temple_district_books_control
+
+		modifiers = {
+			province_modifier = {
+				control_baseline_add = clerical_function_temple_district_control_per_books_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_oil
+		amount = housing_comfort_need
+		culture_parameter = housing_olive_oil_demand
+		rite_parameter = clerical_function_temple_district_comfort_popular_opinion
+
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = clerical_function_temple_district_popular_opinion_per_comfort_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_tea
+		amount = housing_comfort_need
+		culture_parameter = housing_tea_demand
+		rite_parameter = clerical_function_temple_district_comfort_popular_opinion
+
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = clerical_function_temple_district_popular_opinion_per_comfort_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_fruit
+		amount = housing_comfort_need
+		culture_parameter = housing_fruit_demand
+		rite_parameter = clerical_function_temple_district_comfort_popular_opinion
+
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = clerical_function_temple_district_popular_opinion_per_comfort_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_honey
+		amount = housing_comfort_need
+		culture_parameter = housing_honey_demand
+		rite_parameter = clerical_function_temple_district_comfort_popular_opinion
+
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = clerical_function_temple_district_popular_opinion_per_comfort_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_cheese
+		amount = housing_comfort_need
+		culture_parameter = housing_cheese_demand
+		rite_parameter = clerical_function_temple_district_comfort_popular_opinion
+
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = clerical_function_temple_district_popular_opinion_per_comfort_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_incense
+		amount = votive_offering_need
+		culture_parameter = votive_incense_demand
+		rite_parameter = clerical_function_temple_district_votive_maa_toughness
+
+		modifiers = {
+			province_modifier = {
+				stationed_maa_toughness_mult = clerical_function_temple_district_maa_toughness_per_votive_offering
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_gold
+		amount = votive_offering_need
+		culture_parameter = votive_gold_demand
+		rite_parameter = clerical_function_temple_district_votive_maa_toughness
+
+		modifiers = {
+			province_modifier = {
+				stationed_maa_toughness_mult = clerical_function_temple_district_maa_toughness_per_votive_offering
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_silver
+		amount = votive_offering_need
+		culture_parameter = votive_silver_demand
+		rite_parameter = clerical_function_temple_district_votive_maa_toughness
+
+		modifiers = {
+			province_modifier = {
+				stationed_maa_toughness_mult = clerical_function_temple_district_maa_toughness_per_votive_offering
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_gems
+		amount = votive_offering_need
+		culture_parameter = votive_gems_demand
+		rite_parameter = clerical_function_temple_district_votive_maa_toughness
+
+		modifiers = {
+			province_modifier = {
+				stationed_maa_toughness_mult = clerical_function_temple_district_maa_toughness_per_votive_offering
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_ceramics
+		amount = votive_offering_need
+		culture_parameter = votive_ceramics_demand
+		rite_parameter = clerical_function_temple_district_votive_maa_toughness
+
+		modifiers = {
+			province_modifier = {
+				stationed_maa_toughness_mult = clerical_function_temple_district_maa_toughness_per_votive_offering
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_tobacco
+		amount = votive_offering_need
+		culture_parameter = eu5_votive_tobacco_demand
+		rite_parameter = clerical_function_temple_district_votive_maa_toughness
+
+		modifiers = {
+			province_modifier = {
+				stationed_maa_toughness_mult = clerical_function_temple_district_maa_toughness_per_votive_offering
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_lacquerware
+		amount = votive_offering_need
+		culture_parameter = votive_lacquerware_demand
+		rite_parameter = clerical_function_temple_district_votive_maa_toughness
+
+		modifiers = {
+			province_modifier = {
+				stationed_maa_toughness_mult = clerical_function_temple_district_maa_toughness_per_votive_offering
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_amber
+		amount = votive_offering_need
+		culture_parameter = votive_amber_demand
+		rite_parameter = clerical_function_temple_district_votive_maa_toughness
+
+		modifiers = {
+			province_modifier = {
+				stationed_maa_toughness_mult = clerical_function_temple_district_maa_toughness_per_votive_offering
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_copper
+		amount = votive_offering_need
+		culture_parameter = votive_copper_demand
+		rite_parameter = clerical_function_temple_district_votive_maa_toughness
+
+		modifiers = {
+			province_modifier = {
+				stationed_maa_toughness_mult = clerical_function_temple_district_maa_toughness_per_votive_offering
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_ivory
+		amount = votive_offering_need
+		culture_parameter = votive_ivory_demand
+		rite_parameter = clerical_function_temple_district_votive_maa_toughness
+
+		modifiers = {
+			province_modifier = {
+				stationed_maa_toughness_mult = clerical_function_temple_district_maa_toughness_per_votive_offering
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_spices
+		amount = votive_offering_need
+		culture_parameter = votive_spices_demand
+		rite_parameter = clerical_function_temple_district_votive_maa_toughness
+
+		modifiers = {
+			province_modifier = {
+				stationed_maa_toughness_mult = clerical_function_temple_district_maa_toughness_per_votive_offering
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_medicaments
+		amount = votive_offering_need
+		culture_parameter = votive_medicaments_demand
+		rite_parameter = clerical_function_temple_district_votive_maa_toughness
+
+		modifiers = {
+			province_modifier = {
+				stationed_maa_toughness_mult = clerical_function_temple_district_maa_toughness_per_votive_offering
+			}
+		}
+	}
+
+	type_icon = "district_buildings/temple_district.dds"
+
+	on_complete = {
+		# Religious Patronage: district construction grants piety at a quarter of the holding rate
+		if = {
+			limit = {
+				county.holder.culture ?= {
+					has_cultural_parameter = extra_piety_from_temple_construction
+				}
+			}
+			county.holder = { add_piety = massive_piety_gain }
+		}
+	}
+
+	next_building = pb_temple_02
+
+	ai_value = {
+		base = 10
+		ai_pious_building_preference_modifier = yes
+		ai_opinion_baseline_building_modifier = { VALUE = 5 }
+		ai_urban_input_modifier = { GOOD = trade_good_incense INPUTS = 1 }
+
+		ai_urban_identity_building_modifier = { WEIGHT = ai_building_priority_soft }
+		ai_general_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		modifier = {
+			add = ai_building_priority_medium
+			OR = {
+				culture ?= {
+					OR = {
+						has_cultural_parameter = esoteric_power_stationed_skirmisher_control
+						has_cultural_parameter = lords_of_the_elephant_temple_elephant_control
+						has_cultural_parameter = zealous_people_religious_district_popular_opinion
+					}
+				}
+				AND = {
+					OR = {
+						terrain = desert_mountains
+						terrain = mountains
+					}
+					culture ?= { has_cultural_parameter = sacred_mountains_religious_building_slot }
+				}
+				AND = {
+					OR = {
+						terrain = forest
+						terrain = jungle
+						terrain = taiga
+					}
+					culture ?= { has_cultural_parameter = sacred_groves_religious_building_slot }
+				}
+				AND = {
+					OR = {
+						terrain = terraced_hills
+						terrain = wetlands
+					}
+					culture ?= { has_cultural_parameter = hydraulic_builders_religious_building_slot }
+				}
+			}
+		}
+		modifier = {
+			add = ai_building_priority_medium
+			scope:holder = { government_has_flag = government_is_mandala }
+		}
+		ai_regular_new_district_modifier = yes
+	}
+}
+
+pb_temple_02 = {
+	construction_time = district_tier_2_construction_time
+	cost_gold = district_tier_2_cost
+
+	triggered_name = {
+		trigger = {
+			faith.religion = religion:christianity_religion
+		}
+		reference = "building_type_pb_temple_02_christian"
+	}
+	triggered_name = {
+		trigger = {
+			faith.religion = religion:islam_religion
+		}
+		reference = "building_type_pb_temple_02_muslim"
+	}
+
+	province_modifier = {
+		building_slots_for_host_district = 2
+		province_size_baseline_add = temple_primary_province_size_baseline_tier_2
+		popular_opinion_add = 6
+	}
+	province_rite_modifier = {
+		parameter = tenet_be_fruitful_and_multiply_temple_growth
+		province_size_baseline_add = province_size_tier_2
+		monthly_province_size_change_when_below_baseline_add = regular_building_province_size_baseline_increase_tier_2
+	}
+	province_culture_modifier = {
+		parameter = esoteric_power_stationed_skirmisher_control
+		stationed_skirmishers_control_value_add = 1
+	}
+	province_culture_modifier = {
+		parameter = lords_of_the_elephant_temple_elephant_control
+		stationed_elephant_cavalry_control_value_add = 1
+	}
+	province_culture_modifier = {
+		parameter = zealous_people_religious_district_popular_opinion
+		popular_opinion_add = 5
+	}
+	province_terrain_modifier = {
+		parameter = sacred_mountains_religious_building_slot
+		terrain = mountains
+		building_slots_for_host_district = 1
+	}
+	province_terrain_modifier = {
+		parameter = sacred_mountains_religious_building_slot
+		terrain = desert_mountains
+		building_slots_for_host_district = 1
+	}
+	province_terrain_modifier = {
+		parameter = sacred_groves_religious_building_slot
+		terrain = jungle
+		building_slots_for_host_district = 1
+	}
+	province_terrain_modifier = {
+		parameter = sacred_groves_religious_building_slot
+		terrain = forest
+		building_slots_for_host_district = 1
+	}
+	province_terrain_modifier = {
+		parameter = sacred_groves_religious_building_slot
+		terrain = taiga
+		building_slots_for_host_district = 1
+	}
+	province_terrain_modifier = {
+		parameter = hydraulic_builders_religious_building_slot
+		terrain = wetlands
+		building_slots_for_host_district = 1
+	}
+	province_terrain_modifier = {
+		parameter = hydraulic_builders_religious_building_slot
+		terrain = terraced_hills
+		building_slots_for_host_district = 1
+	}
+	province_government_modifier = {
+		parameter = government_extra_temple_district_building_slot
+		building_slots_for_host_district = 1
+	}
+
+	character_modifier = {
+		monthly_piety = 0.3
+	}
+	character_rite_modifier = {
+		parameter = tenet_philanthropia_district_piety
+		monthly_piety = 0.1
+	}
+
+	county_modifier = {
+		epidemic_resistance = 5
+	}
+
+	can_construct_showing_failures_only = {
+		trigger_if = {
+			limit = {
+				NOT = { culture = { has_cultural_parameter = temple_next_level } }
+			}
+			building_religious_early_medieval_trigger = yes
+			holding_district_level_2_trigger = yes
+		}
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_wine
+		amount = basic_resource_need
+		rite_parameter = communion_wine
+		can_be_filled_multiple_times = 2
+		not_rite_parameter = alcohol_forbidden
+
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = building_tiny_popular_opinion_gain
+			}
+		}
+	}
+	market_rite_modifier = {
+		not_parameter = communion_wine
+		trade_good_incense_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_incense
+		amount = basic_resource_need
+		not_rite_parameter = communion_wine
+		can_be_filled_multiple_times = 2
+
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = building_tiny_popular_opinion_gain
+			}
+		}
+	}
+	market_rite_modifier = {
+		parameter = tenet_legalism_temple_district_control
+		trade_good_books_paper_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_books_paper
+		amount = basic_resource_need
+		rite_parameter = tenet_legalism_temple_district_control
+		can_be_filled_multiple_times = 2
+
+		modifiers = {
+			province_modifier = {
+				control_baseline_add = 5
+			}
+		}
+	}
+	province_rite_modifier = {
+		parameter = clerical_function_temple_district_popular_opinion_penalty
+		popular_opinion_add = clerical_function_temple_district_popular_opinion
+	}
+	market_rite_modifier = {
+		parameter = clerical_function_temple_district_books_control
+		trade_good_books_paper_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_books_paper
+		amount = basic_resource_need
+		rite_parameter = clerical_function_temple_district_books_control
+		can_be_filled_multiple_times = 2
+
+		modifiers = {
+			province_modifier = {
+				control_baseline_add = clerical_function_temple_district_control_per_books_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_oil
+		amount = housing_comfort_need
+		culture_parameter = housing_olive_oil_demand
+		rite_parameter = clerical_function_temple_district_comfort_popular_opinion
+		can_be_filled_multiple_times = 2
+
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = clerical_function_temple_district_popular_opinion_per_comfort_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_tea
+		amount = housing_comfort_need
+		culture_parameter = housing_tea_demand
+		rite_parameter = clerical_function_temple_district_comfort_popular_opinion
+		can_be_filled_multiple_times = 2
+
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = clerical_function_temple_district_popular_opinion_per_comfort_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_fruit
+		amount = housing_comfort_need
+		culture_parameter = housing_fruit_demand
+		rite_parameter = clerical_function_temple_district_comfort_popular_opinion
+		can_be_filled_multiple_times = 2
+
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = clerical_function_temple_district_popular_opinion_per_comfort_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_honey
+		amount = housing_comfort_need
+		culture_parameter = housing_honey_demand
+		rite_parameter = clerical_function_temple_district_comfort_popular_opinion
+		can_be_filled_multiple_times = 2
+
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = clerical_function_temple_district_popular_opinion_per_comfort_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_cheese
+		amount = housing_comfort_need
+		culture_parameter = housing_cheese_demand
+		rite_parameter = clerical_function_temple_district_comfort_popular_opinion
+		can_be_filled_multiple_times = 2
+
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = clerical_function_temple_district_popular_opinion_per_comfort_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_incense
+		amount = votive_offering_need
+		culture_parameter = votive_incense_demand
+		rite_parameter = clerical_function_temple_district_votive_maa_toughness
+		can_be_filled_multiple_times = 2
+
+		modifiers = {
+			province_modifier = {
+				stationed_maa_toughness_mult = clerical_function_temple_district_maa_toughness_per_votive_offering
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_gold
+		amount = votive_offering_need
+		culture_parameter = votive_gold_demand
+		rite_parameter = clerical_function_temple_district_votive_maa_toughness
+		can_be_filled_multiple_times = 2
+
+		modifiers = {
+			province_modifier = {
+				stationed_maa_toughness_mult = clerical_function_temple_district_maa_toughness_per_votive_offering
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_silver
+		amount = votive_offering_need
+		culture_parameter = votive_silver_demand
+		rite_parameter = clerical_function_temple_district_votive_maa_toughness
+		can_be_filled_multiple_times = 2
+
+		modifiers = {
+			province_modifier = {
+				stationed_maa_toughness_mult = clerical_function_temple_district_maa_toughness_per_votive_offering
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_gems
+		amount = votive_offering_need
+		culture_parameter = votive_gems_demand
+		rite_parameter = clerical_function_temple_district_votive_maa_toughness
+		can_be_filled_multiple_times = 2
+
+		modifiers = {
+			province_modifier = {
+				stationed_maa_toughness_mult = clerical_function_temple_district_maa_toughness_per_votive_offering
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_ceramics
+		amount = votive_offering_need
+		culture_parameter = votive_ceramics_demand
+		rite_parameter = clerical_function_temple_district_votive_maa_toughness
+		can_be_filled_multiple_times = 2
+
+		modifiers = {
+			province_modifier = {
+				stationed_maa_toughness_mult = clerical_function_temple_district_maa_toughness_per_votive_offering
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_tobacco
+		amount = votive_offering_need
+		culture_parameter = eu5_votive_tobacco_demand
+		rite_parameter = clerical_function_temple_district_votive_maa_toughness
+		can_be_filled_multiple_times = 2
+
+		modifiers = {
+			province_modifier = {
+				stationed_maa_toughness_mult = clerical_function_temple_district_maa_toughness_per_votive_offering
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_lacquerware
+		amount = votive_offering_need
+		culture_parameter = votive_lacquerware_demand
+		rite_parameter = clerical_function_temple_district_votive_maa_toughness
+		can_be_filled_multiple_times = 2
+
+		modifiers = {
+			province_modifier = {
+				stationed_maa_toughness_mult = clerical_function_temple_district_maa_toughness_per_votive_offering
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_amber
+		amount = votive_offering_need
+		culture_parameter = votive_amber_demand
+		rite_parameter = clerical_function_temple_district_votive_maa_toughness
+		can_be_filled_multiple_times = 2
+
+		modifiers = {
+			province_modifier = {
+				stationed_maa_toughness_mult = clerical_function_temple_district_maa_toughness_per_votive_offering
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_copper
+		amount = votive_offering_need
+		culture_parameter = votive_copper_demand
+		rite_parameter = clerical_function_temple_district_votive_maa_toughness
+		can_be_filled_multiple_times = 2
+
+		modifiers = {
+			province_modifier = {
+				stationed_maa_toughness_mult = clerical_function_temple_district_maa_toughness_per_votive_offering
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_ivory
+		amount = votive_offering_need
+		culture_parameter = votive_ivory_demand
+		rite_parameter = clerical_function_temple_district_votive_maa_toughness
+		can_be_filled_multiple_times = 2
+
+		modifiers = {
+			province_modifier = {
+				stationed_maa_toughness_mult = clerical_function_temple_district_maa_toughness_per_votive_offering
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_spices
+		amount = votive_offering_need
+		culture_parameter = votive_spices_demand
+		rite_parameter = clerical_function_temple_district_votive_maa_toughness
+		can_be_filled_multiple_times = 2
+
+		modifiers = {
+			province_modifier = {
+				stationed_maa_toughness_mult = clerical_function_temple_district_maa_toughness_per_votive_offering
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_medicaments
+		amount = votive_offering_need
+		culture_parameter = votive_medicaments_demand
+		rite_parameter = clerical_function_temple_district_votive_maa_toughness
+		can_be_filled_multiple_times = 2
+
+		modifiers = {
+			province_modifier = {
+				stationed_maa_toughness_mult = clerical_function_temple_district_maa_toughness_per_votive_offering
+			}
+		}
+	}
+
+	next_building = pb_temple_03
+
+	ai_value = {
+		base = 10
+		ai_pious_building_preference_modifier = yes
+		ai_opinion_baseline_building_modifier = { VALUE = 6 }
+		ai_urban_input_modifier = { GOOD = trade_good_incense INPUTS = 1 }
+
+		ai_urban_identity_building_modifier = { WEIGHT = ai_building_priority_soft }
+		ai_general_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_district_upgrade_modifier = { LEVEL = 2 }
+	}
+}
+
+pb_temple_03 = {
+	construction_time = district_tier_3_construction_time
+	cost_gold = district_tier_3_cost
+
+	triggered_name = {
+		trigger = {
+			faith.religion = religion:christianity_religion
+		}
+		reference = "building_type_pb_temple_03_christian"
+	}
+	triggered_name = {
+		trigger = {
+			faith.religion = religion:islam_religion
+		}
+		reference = "building_type_pb_temple_03_muslim"
+	}
+
+	province_modifier = {
+		building_slots_for_host_district = 3
+		province_size_baseline_add = temple_primary_province_size_baseline_tier_3
+		popular_opinion_add = 7
+	}
+	province_rite_modifier = {
+		parameter = tenet_be_fruitful_and_multiply_temple_growth
+		province_size_baseline_add = province_size_tier_3
+		monthly_province_size_change_when_below_baseline_add = regular_building_province_size_baseline_increase_tier_3
+	}
+	province_culture_modifier = {
+		parameter = esoteric_power_stationed_skirmisher_control
+		stationed_skirmishers_control_value_add = 1
+	}
+	province_culture_modifier = {
+		parameter = lords_of_the_elephant_temple_elephant_control
+		stationed_elephant_cavalry_control_value_add = 1
+	}
+	province_culture_modifier = {
+		parameter = zealous_people_religious_district_popular_opinion
+		popular_opinion_add = 7.5
+	}
+	province_terrain_modifier = {
+		parameter = sacred_mountains_religious_building_slot
+		terrain = mountains
+		building_slots_for_host_district = 1
+	}
+	province_terrain_modifier = {
+		parameter = sacred_mountains_religious_building_slot
+		terrain = desert_mountains
+		building_slots_for_host_district = 1
+	}
+	province_terrain_modifier = {
+		parameter = sacred_groves_religious_building_slot
+		terrain = jungle
+		building_slots_for_host_district = 1
+	}
+	province_terrain_modifier = {
+		parameter = sacred_groves_religious_building_slot
+		terrain = forest
+		building_slots_for_host_district = 1
+	}
+	province_terrain_modifier = {
+		parameter = sacred_groves_religious_building_slot
+		terrain = taiga
+		building_slots_for_host_district = 1
+	}
+	province_terrain_modifier = {
+		parameter = hydraulic_builders_religious_building_slot
+		terrain = wetlands
+		building_slots_for_host_district = 1
+	}
+	province_terrain_modifier = {
+		parameter = hydraulic_builders_religious_building_slot
+		terrain = terraced_hills
+		building_slots_for_host_district = 1
+	}
+	province_government_modifier = {
+		parameter = government_extra_temple_district_building_slot
+		building_slots_for_host_district = 1
+	}
+
+	character_modifier = {
+		monthly_piety = 0.45
+	}
+	character_rite_modifier = {
+		parameter = tenet_philanthropia_district_piety
+		monthly_piety = 0.15
+	}
+
+	county_modifier = {
+		epidemic_resistance = 7.5
+	}
+
+	can_construct_showing_failures_only = {
+		trigger_if = {
+			limit = {
+				culture = { has_cultural_parameter = temple_next_level }
+			}
+			building_religious_early_medieval_trigger = yes
+			holding_district_level_2_trigger = yes
+		}
+		trigger_else = {
+			building_stonework_high_medieval_trigger = yes
+			holding_district_level_3_trigger = yes
+		}
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_wine
+		amount = basic_resource_need
+		rite_parameter = communion_wine
+		can_be_filled_multiple_times = 3
+		not_rite_parameter = alcohol_forbidden
+
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = building_tiny_popular_opinion_gain
+			}
+		}
+	}
+	market_rite_modifier = {
+		not_parameter = communion_wine
+		trade_good_incense_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_incense
+		amount = basic_resource_need
+		not_rite_parameter = communion_wine
+		can_be_filled_multiple_times = 3
+
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = building_tiny_popular_opinion_gain
+			}
+		}
+	}
+	market_rite_modifier = {
+		parameter = tenet_legalism_temple_district_control
+		trade_good_books_paper_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_books_paper
+		amount = basic_resource_need
+		rite_parameter = tenet_legalism_temple_district_control
+		can_be_filled_multiple_times = 3
+
+		modifiers = {
+			province_modifier = {
+				control_baseline_add = 5
+			}
+		}
+	}
+	province_rite_modifier = {
+		parameter = clerical_function_temple_district_popular_opinion_penalty
+		popular_opinion_add = clerical_function_temple_district_popular_opinion
+	}
+	market_rite_modifier = {
+		parameter = clerical_function_temple_district_books_control
+		trade_good_books_paper_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_books_paper
+		amount = basic_resource_need
+		rite_parameter = clerical_function_temple_district_books_control
+		can_be_filled_multiple_times = 3
+
+		modifiers = {
+			province_modifier = {
+				control_baseline_add = clerical_function_temple_district_control_per_books_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_oil
+		amount = housing_comfort_need
+		culture_parameter = housing_olive_oil_demand
+		rite_parameter = clerical_function_temple_district_comfort_popular_opinion
+		can_be_filled_multiple_times = 3
+
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = clerical_function_temple_district_popular_opinion_per_comfort_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_tea
+		amount = housing_comfort_need
+		culture_parameter = housing_tea_demand
+		rite_parameter = clerical_function_temple_district_comfort_popular_opinion
+		can_be_filled_multiple_times = 3
+
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = clerical_function_temple_district_popular_opinion_per_comfort_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_fruit
+		amount = housing_comfort_need
+		culture_parameter = housing_fruit_demand
+		rite_parameter = clerical_function_temple_district_comfort_popular_opinion
+		can_be_filled_multiple_times = 3
+
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = clerical_function_temple_district_popular_opinion_per_comfort_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_honey
+		amount = housing_comfort_need
+		culture_parameter = housing_honey_demand
+		rite_parameter = clerical_function_temple_district_comfort_popular_opinion
+		can_be_filled_multiple_times = 3
+
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = clerical_function_temple_district_popular_opinion_per_comfort_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_cheese
+		amount = housing_comfort_need
+		culture_parameter = housing_cheese_demand
+		rite_parameter = clerical_function_temple_district_comfort_popular_opinion
+		can_be_filled_multiple_times = 3
+
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = clerical_function_temple_district_popular_opinion_per_comfort_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_incense
+		amount = votive_offering_need
+		culture_parameter = votive_incense_demand
+		rite_parameter = clerical_function_temple_district_votive_maa_toughness
+		can_be_filled_multiple_times = 3
+
+		modifiers = {
+			province_modifier = {
+				stationed_maa_toughness_mult = clerical_function_temple_district_maa_toughness_per_votive_offering
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_gold
+		amount = votive_offering_need
+		culture_parameter = votive_gold_demand
+		rite_parameter = clerical_function_temple_district_votive_maa_toughness
+		can_be_filled_multiple_times = 3
+
+		modifiers = {
+			province_modifier = {
+				stationed_maa_toughness_mult = clerical_function_temple_district_maa_toughness_per_votive_offering
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_silver
+		amount = votive_offering_need
+		culture_parameter = votive_silver_demand
+		rite_parameter = clerical_function_temple_district_votive_maa_toughness
+		can_be_filled_multiple_times = 3
+
+		modifiers = {
+			province_modifier = {
+				stationed_maa_toughness_mult = clerical_function_temple_district_maa_toughness_per_votive_offering
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_gems
+		amount = votive_offering_need
+		culture_parameter = votive_gems_demand
+		rite_parameter = clerical_function_temple_district_votive_maa_toughness
+		can_be_filled_multiple_times = 3
+
+		modifiers = {
+			province_modifier = {
+				stationed_maa_toughness_mult = clerical_function_temple_district_maa_toughness_per_votive_offering
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_ceramics
+		amount = votive_offering_need
+		culture_parameter = votive_ceramics_demand
+		rite_parameter = clerical_function_temple_district_votive_maa_toughness
+		can_be_filled_multiple_times = 3
+
+		modifiers = {
+			province_modifier = {
+				stationed_maa_toughness_mult = clerical_function_temple_district_maa_toughness_per_votive_offering
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_tobacco
+		amount = votive_offering_need
+		culture_parameter = eu5_votive_tobacco_demand
+		rite_parameter = clerical_function_temple_district_votive_maa_toughness
+		can_be_filled_multiple_times = 3
+
+		modifiers = {
+			province_modifier = {
+				stationed_maa_toughness_mult = clerical_function_temple_district_maa_toughness_per_votive_offering
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_lacquerware
+		amount = votive_offering_need
+		culture_parameter = votive_lacquerware_demand
+		rite_parameter = clerical_function_temple_district_votive_maa_toughness
+		can_be_filled_multiple_times = 3
+
+		modifiers = {
+			province_modifier = {
+				stationed_maa_toughness_mult = clerical_function_temple_district_maa_toughness_per_votive_offering
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_amber
+		amount = votive_offering_need
+		culture_parameter = votive_amber_demand
+		rite_parameter = clerical_function_temple_district_votive_maa_toughness
+		can_be_filled_multiple_times = 3
+
+		modifiers = {
+			province_modifier = {
+				stationed_maa_toughness_mult = clerical_function_temple_district_maa_toughness_per_votive_offering
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_copper
+		amount = votive_offering_need
+		culture_parameter = votive_copper_demand
+		rite_parameter = clerical_function_temple_district_votive_maa_toughness
+		can_be_filled_multiple_times = 3
+
+		modifiers = {
+			province_modifier = {
+				stationed_maa_toughness_mult = clerical_function_temple_district_maa_toughness_per_votive_offering
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_ivory
+		amount = votive_offering_need
+		culture_parameter = votive_ivory_demand
+		rite_parameter = clerical_function_temple_district_votive_maa_toughness
+		can_be_filled_multiple_times = 3
+
+		modifiers = {
+			province_modifier = {
+				stationed_maa_toughness_mult = clerical_function_temple_district_maa_toughness_per_votive_offering
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_spices
+		amount = votive_offering_need
+		culture_parameter = votive_spices_demand
+		rite_parameter = clerical_function_temple_district_votive_maa_toughness
+		can_be_filled_multiple_times = 3
+
+		modifiers = {
+			province_modifier = {
+				stationed_maa_toughness_mult = clerical_function_temple_district_maa_toughness_per_votive_offering
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_medicaments
+		amount = votive_offering_need
+		culture_parameter = votive_medicaments_demand
+		rite_parameter = clerical_function_temple_district_votive_maa_toughness
+		can_be_filled_multiple_times = 3
+
+		modifiers = {
+			province_modifier = {
+				stationed_maa_toughness_mult = clerical_function_temple_district_maa_toughness_per_votive_offering
+			}
+		}
+	}
+
+	next_building = pb_temple_04
+
+	ai_value = {
+		base = 10
+		ai_pious_building_preference_modifier = yes
+		ai_opinion_baseline_building_modifier = { VALUE = 7 }
+		ai_urban_input_modifier = { GOOD = trade_good_incense INPUTS = 1 }
+
+		ai_urban_identity_building_modifier = { WEIGHT = ai_building_priority_soft }
+		ai_general_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_district_upgrade_modifier = { LEVEL = 3 }
+	}
+}
+
+pb_patrician_01 = {
+	construction_time = district_tier_1_construction_time
+	cost_gold = district_tier_1_cost
+
+	province_modifier = {
+		building_slots_for_host_district = 1
+		province_size_baseline_add = patrician_primary_province_size_baseline_tier_1
+		prosperity_per_province_size_level = patrician_primary_prosperity_per_size_tier_1
+	}
+	province_culture_modifier = {
+		parameter = palace_politics_patrician_building_slot
+		building_slots_for_host_district = 1
+	}
+
+	can_construct_showing_failures_only = {
+		province_size_level >= 5
+		building_communal_early_medieval_trigger = yes
+	}
+
+	trade_good_need = {
+		trade_good_category = trade_category_luxury_consumption
+		amount = luxury_resource_need
+		not_rite_parameter = luxury_forbidden
+
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = patrician_primary_popular_opinion_per_luxury_consumption_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_furs
+		amount = luxury_resource_need
+		culture_parameter = court_finery_furs_demand
+		not_rite_parameter = leather_forbidden
+
+		modifiers = {
+			province_modifier = {
+				prosperity_growth = low_prosperity_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_silk
+		amount = luxury_resource_need
+		culture_parameter = court_finery_silk_demand
+
+		modifiers = {
+			province_modifier = {
+				prosperity_growth = low_prosperity_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_textiles
+		amount = luxury_resource_need
+		culture_parameter = court_finery_textiles_demand
+
+		modifiers = {
+			province_modifier = {
+				prosperity_growth = low_prosperity_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_cacao
+		amount = luxury_resource_need
+		culture_parameter = eu5_court_cacao_demand
+
+		modifiers = {
+			province_modifier = {
+				prosperity_growth = low_prosperity_tier_1
+			}
+		}
+	}
+
+	type_icon = "district_buildings/patrician_district.dds"
+
+	next_building = pb_patrician_02
+
+	ai_value = {
+		base = 9.7
+		ai_civic_context_modifier = yes
+		ai_economical_building_preference_modifier = yes
+		ai_urban_building_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_general_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		modifier = {
+			add = ai_building_priority_medium
+			culture ?= { has_cultural_parameter = palace_politics_patrician_building_slot }
+		}
+		ai_regular_new_district_modifier = yes
+	}
+}
+
+pb_patrician_02 = {
+	construction_time = district_tier_2_construction_time
+	cost_gold = district_tier_2_cost
+
+	province_modifier = {
+		building_slots_for_host_district = 2
+		province_size_baseline_add = patrician_primary_province_size_baseline_tier_2
+		prosperity_per_province_size_level = patrician_primary_prosperity_per_size_tier_2
+	}
+	province_culture_modifier = {
+		parameter = palace_politics_patrician_building_slot
+		building_slots_for_host_district = 1
+	}
+
+	can_construct_showing_failures_only = {
+		province_size_level >= 5
+		building_communal_early_medieval_trigger = yes
+		holding_district_level_2_trigger = yes
+	}
+
+	trade_good_need = {
+		trade_good_category = trade_category_luxury_consumption
+		amount = luxury_resource_need
+		can_be_filled_multiple_times = 2
+		not_rite_parameter = luxury_forbidden
+
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = patrician_primary_popular_opinion_per_luxury_consumption_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_furs
+		amount = luxury_resource_need
+		can_be_filled_multiple_times = 2
+		culture_parameter = court_finery_furs_demand
+		not_rite_parameter = leather_forbidden
+
+		modifiers = {
+			province_modifier = {
+				prosperity_growth = low_prosperity_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_silk
+		amount = luxury_resource_need
+		can_be_filled_multiple_times = 2
+		culture_parameter = court_finery_silk_demand
+
+		modifiers = {
+			province_modifier = {
+				prosperity_growth = low_prosperity_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_textiles
+		amount = luxury_resource_need
+		can_be_filled_multiple_times = 2
+		culture_parameter = court_finery_textiles_demand
+
+		modifiers = {
+			province_modifier = {
+				prosperity_growth = low_prosperity_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_cacao
+		amount = luxury_resource_need
+		can_be_filled_multiple_times = 2
+		culture_parameter = eu5_court_cacao_demand
+
+		modifiers = {
+			province_modifier = {
+				prosperity_growth = low_prosperity_tier_1
+			}
+		}
+	}
+
+	next_building = pb_patrician_03
+
+	ai_value = {
+		base = 9.7
+		ai_civic_context_modifier = yes
+		ai_economical_building_preference_modifier = yes
+		ai_urban_building_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_general_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_district_upgrade_modifier = { LEVEL = 2 }
+	}
+}
+
+pb_patrician_03 = {
+	construction_time = district_tier_3_construction_time
+	cost_gold = district_tier_3_cost
+
+	province_modifier = {
+		building_slots_for_host_district = 3
+		province_size_baseline_add = patrician_primary_province_size_baseline_tier_3
+		prosperity_per_province_size_level = patrician_primary_prosperity_per_size_tier_3
+	}
+	province_culture_modifier = {
+		parameter = palace_politics_patrician_building_slot
+		building_slots_for_host_district = 1
+	}
+
+	can_construct_showing_failures_only = {
+		province_size_level >= 5
+		building_urban_high_medieval_trigger = yes
+		holding_district_level_3_trigger = yes
+	}
+
+	trade_good_need = {
+		trade_good_category = trade_category_luxury_consumption
+		amount = luxury_resource_need
+		can_be_filled_multiple_times = 3
+		not_rite_parameter = luxury_forbidden
+
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = patrician_primary_popular_opinion_per_luxury_consumption_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_furs
+		amount = luxury_resource_need
+		can_be_filled_multiple_times = 3
+		culture_parameter = court_finery_furs_demand
+		not_rite_parameter = leather_forbidden
+
+		modifiers = {
+			province_modifier = {
+				prosperity_growth = low_prosperity_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_silk
+		amount = luxury_resource_need
+		can_be_filled_multiple_times = 3
+		culture_parameter = court_finery_silk_demand
+
+		modifiers = {
+			province_modifier = {
+				prosperity_growth = low_prosperity_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_textiles
+		amount = luxury_resource_need
+		can_be_filled_multiple_times = 3
+		culture_parameter = court_finery_textiles_demand
+
+		modifiers = {
+			province_modifier = {
+				prosperity_growth = low_prosperity_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_cacao
+		amount = luxury_resource_need
+		can_be_filled_multiple_times = 3
+		culture_parameter = eu5_court_cacao_demand
+
+		modifiers = {
+			province_modifier = {
+				prosperity_growth = low_prosperity_tier_1
+			}
+		}
+	}
+
+	next_building = pb_patrician_04
+
+	ai_value = {
+		base = 9.7
+		ai_civic_context_modifier = yes
+		ai_economical_building_preference_modifier = yes
+		ai_urban_building_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_general_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_district_upgrade_modifier = { LEVEL = 3 }
+	}
+}
