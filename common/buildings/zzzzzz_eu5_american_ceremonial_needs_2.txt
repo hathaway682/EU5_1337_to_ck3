@@ -1,0 +1,1813 @@
+﻿
+
+clerical_housing_1 = {
+	type_icon = regular_buildings/monastic_schools.dds
+	next_building = clerical_housing_2
+	cost_gold = regular_building_cost_tier_1
+	construction_time = construction_time_6_months
+	district_level_requirement = 2
+	can_construct_potential = {
+	}
+	can_construct = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	province_modifier = {
+		province_size_baseline_add = clerical_housing_province_size_baseline_tier_1
+	}
+	market_modifier = {
+		trade_category_luxury_items_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_luxury_items
+		amount = luxury_resource_need
+		not_rite_parameter = poverty_luxury_modest
+		modifiers = {
+			province_modifier = {
+				monthly_religious_tax = normal_building_tax_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_luxury_items
+		amount = ascetic_rural_resource_need
+		rite_parameter = poverty_luxury_modest
+		modifiers = {
+			province_modifier = {
+				monthly_religious_tax = poor_building_tax_tier_1
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = votive_incense_demand
+		trade_good_incense_sell_price_mult = votive_offering_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_incense
+		amount = votive_offering_need
+
+		culture_parameter = votive_incense_demand
+
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = clerical_housing_province_size_per_votive_offering
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = votive_gold_demand
+		trade_good_gold_sell_price_mult = votive_offering_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_gold
+		amount = votive_offering_need
+
+		culture_parameter = votive_gold_demand
+
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = clerical_housing_province_size_per_votive_offering
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = votive_silver_demand
+		trade_good_silver_sell_price_mult = votive_offering_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_silver
+		amount = votive_offering_need
+
+		culture_parameter = votive_silver_demand
+
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = clerical_housing_province_size_per_votive_offering
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = votive_gems_demand
+		trade_good_gems_sell_price_mult = votive_offering_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_gems
+		amount = votive_offering_need
+
+		culture_parameter = votive_gems_demand
+
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = clerical_housing_province_size_per_votive_offering
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = votive_ceramics_demand
+		trade_good_ceramics_sell_price_mult = votive_offering_price_mult
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_ceramics
+		amount = votive_offering_need
+
+		culture_parameter = votive_ceramics_demand
+
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = clerical_housing_province_size_per_votive_offering
+			}
+		}
+	}
+
+	market_culture_modifier = {
+		parameter = votive_lacquerware_demand
+		trade_good_lacquerware_sell_price_mult = votive_offering_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_lacquerware
+		amount = votive_offering_need
+
+		culture_parameter = votive_lacquerware_demand
+
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = clerical_housing_province_size_per_votive_offering
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = votive_amber_demand
+		trade_good_amber_sell_price_mult = votive_offering_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_amber
+		amount = votive_offering_need
+
+		culture_parameter = votive_amber_demand
+
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = clerical_housing_province_size_per_votive_offering
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = votive_copper_demand
+		trade_good_copper_sell_price_mult = votive_offering_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_copper
+		amount = votive_offering_need
+
+		culture_parameter = votive_copper_demand
+
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = clerical_housing_province_size_per_votive_offering
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = votive_ivory_demand
+		trade_good_ivory_sell_price_mult = votive_offering_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_ivory
+		amount = votive_offering_need
+
+		culture_parameter = votive_ivory_demand
+
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = clerical_housing_province_size_per_votive_offering
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = votive_spices_demand
+		trade_good_spices_sell_price_mult = votive_offering_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_spices
+		amount = votive_offering_need
+
+		culture_parameter = votive_spices_demand
+
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = clerical_housing_province_size_per_votive_offering
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = votive_medicaments_demand
+		trade_good_medicaments_sell_price_mult = votive_offering_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_medicaments
+		amount = votive_offering_need
+
+		culture_parameter = votive_medicaments_demand
+
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = clerical_housing_province_size_per_votive_offering
+			}
+		}
+	}
+
+	ai_value = {
+		base = 10
+		ai_general_building_modifier = yes
+		ai_pious_building_preference_modifier = yes
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_luxury_items INPUTS = 1 }
+		ai_urban_district_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_new_building_modifier = yes
+	}
+}
+
+clerical_housing_2 = {
+	next_building = clerical_housing_3
+	cost_gold = regular_building_cost_tier_2
+	construction_time = construction_time_9_months
+	district_level_requirement = 2
+	can_construct = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	province_modifier = {
+		province_size_baseline_add = clerical_housing_province_size_baseline_tier_2
+	}
+	market_modifier = {
+		trade_category_luxury_items_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_luxury_items
+		amount = luxury_resource_need
+
+		can_be_filled_multiple_times = 2
+		not_rite_parameter = poverty_luxury_modest
+
+		modifiers = {
+			province_modifier = {
+				monthly_religious_tax = normal_building_tax_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_luxury_items
+		amount = ascetic_rural_resource_need
+
+		can_be_filled_multiple_times = 2
+		rite_parameter = poverty_luxury_modest
+
+		modifiers = {
+			province_modifier = {
+				monthly_religious_tax = poor_building_tax_tier_1
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = votive_incense_demand
+		trade_good_incense_sell_price_mult = votive_offering_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_incense
+		amount = votive_offering_need
+
+		can_be_filled_multiple_times = 2
+		culture_parameter = votive_incense_demand
+
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = clerical_housing_province_size_per_votive_offering
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = votive_gold_demand
+		trade_good_gold_sell_price_mult = votive_offering_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_gold
+		amount = votive_offering_need
+
+		can_be_filled_multiple_times = 2
+		culture_parameter = votive_gold_demand
+
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = clerical_housing_province_size_per_votive_offering
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = votive_silver_demand
+		trade_good_silver_sell_price_mult = votive_offering_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_silver
+		amount = votive_offering_need
+
+		can_be_filled_multiple_times = 2
+		culture_parameter = votive_silver_demand
+
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = clerical_housing_province_size_per_votive_offering
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = votive_gems_demand
+		trade_good_gems_sell_price_mult = votive_offering_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_gems
+		amount = votive_offering_need
+
+		can_be_filled_multiple_times = 2
+		culture_parameter = votive_gems_demand
+
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = clerical_housing_province_size_per_votive_offering
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = votive_ceramics_demand
+		trade_good_ceramics_sell_price_mult = votive_offering_price_mult
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_ceramics
+		amount = votive_offering_need
+
+		can_be_filled_multiple_times = 2
+		culture_parameter = votive_ceramics_demand
+
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = clerical_housing_province_size_per_votive_offering
+			}
+		}
+	}
+
+	market_culture_modifier = {
+		parameter = votive_lacquerware_demand
+		trade_good_lacquerware_sell_price_mult = votive_offering_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_lacquerware
+		amount = votive_offering_need
+
+		can_be_filled_multiple_times = 2
+		culture_parameter = votive_lacquerware_demand
+
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = clerical_housing_province_size_per_votive_offering
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = votive_amber_demand
+		trade_good_amber_sell_price_mult = votive_offering_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_amber
+		amount = votive_offering_need
+
+		can_be_filled_multiple_times = 2
+		culture_parameter = votive_amber_demand
+
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = clerical_housing_province_size_per_votive_offering
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = votive_copper_demand
+		trade_good_copper_sell_price_mult = votive_offering_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_copper
+		amount = votive_offering_need
+
+		can_be_filled_multiple_times = 2
+		culture_parameter = votive_copper_demand
+
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = clerical_housing_province_size_per_votive_offering
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = votive_ivory_demand
+		trade_good_ivory_sell_price_mult = votive_offering_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_ivory
+		amount = votive_offering_need
+
+		can_be_filled_multiple_times = 2
+		culture_parameter = votive_ivory_demand
+
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = clerical_housing_province_size_per_votive_offering
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = votive_spices_demand
+		trade_good_spices_sell_price_mult = votive_offering_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_spices
+		amount = votive_offering_need
+
+		can_be_filled_multiple_times = 2
+		culture_parameter = votive_spices_demand
+
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = clerical_housing_province_size_per_votive_offering
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = votive_medicaments_demand
+		trade_good_medicaments_sell_price_mult = votive_offering_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_medicaments
+		amount = votive_offering_need
+
+		can_be_filled_multiple_times = 2
+		culture_parameter = votive_medicaments_demand
+
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = clerical_housing_province_size_per_votive_offering
+			}
+		}
+	}
+
+	ai_value = {
+		base = 10
+		ai_general_building_modifier = yes
+		ai_pious_building_preference_modifier = yes
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_luxury_items INPUTS = 1 }
+		ai_urban_district_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 2 }
+	}
+}
+
+clerical_housing_3 = {
+	next_building = clerical_housing_4
+	cost_gold = regular_building_cost_tier_3
+	construction_time = construction_time_1_year
+	district_level_requirement = 3
+	can_construct = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	province_modifier = {
+		province_size_baseline_add = clerical_housing_province_size_baseline_tier_3
+	}
+	market_modifier = {
+		trade_category_luxury_items_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_luxury_items
+		amount = luxury_resource_need
+
+		can_be_filled_multiple_times = 3
+		not_rite_parameter = poverty_luxury_modest
+
+		modifiers = {
+			province_modifier = {
+				monthly_religious_tax = normal_building_tax_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_luxury_items
+		amount = ascetic_rural_resource_need
+
+		can_be_filled_multiple_times = 3
+		rite_parameter = poverty_luxury_modest
+
+		modifiers = {
+			province_modifier = {
+				monthly_religious_tax = poor_building_tax_tier_1
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = votive_incense_demand
+		trade_good_incense_sell_price_mult = votive_offering_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_incense
+		amount = votive_offering_need
+
+		can_be_filled_multiple_times = 3
+		culture_parameter = votive_incense_demand
+
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = clerical_housing_province_size_per_votive_offering
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = votive_gold_demand
+		trade_good_gold_sell_price_mult = votive_offering_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_gold
+		amount = votive_offering_need
+
+		can_be_filled_multiple_times = 3
+		culture_parameter = votive_gold_demand
+
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = clerical_housing_province_size_per_votive_offering
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = votive_silver_demand
+		trade_good_silver_sell_price_mult = votive_offering_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_silver
+		amount = votive_offering_need
+
+		can_be_filled_multiple_times = 3
+		culture_parameter = votive_silver_demand
+
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = clerical_housing_province_size_per_votive_offering
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = votive_gems_demand
+		trade_good_gems_sell_price_mult = votive_offering_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_gems
+		amount = votive_offering_need
+
+		can_be_filled_multiple_times = 3
+		culture_parameter = votive_gems_demand
+
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = clerical_housing_province_size_per_votive_offering
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = votive_ceramics_demand
+		trade_good_ceramics_sell_price_mult = votive_offering_price_mult
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_ceramics
+		amount = votive_offering_need
+
+		can_be_filled_multiple_times = 3
+		culture_parameter = votive_ceramics_demand
+
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = clerical_housing_province_size_per_votive_offering
+			}
+		}
+	}
+
+	market_culture_modifier = {
+		parameter = votive_lacquerware_demand
+		trade_good_lacquerware_sell_price_mult = votive_offering_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_lacquerware
+		amount = votive_offering_need
+
+		can_be_filled_multiple_times = 3
+		culture_parameter = votive_lacquerware_demand
+
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = clerical_housing_province_size_per_votive_offering
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = votive_amber_demand
+		trade_good_amber_sell_price_mult = votive_offering_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_amber
+		amount = votive_offering_need
+
+		can_be_filled_multiple_times = 3
+		culture_parameter = votive_amber_demand
+
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = clerical_housing_province_size_per_votive_offering
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = votive_copper_demand
+		trade_good_copper_sell_price_mult = votive_offering_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_copper
+		amount = votive_offering_need
+
+		can_be_filled_multiple_times = 3
+		culture_parameter = votive_copper_demand
+
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = clerical_housing_province_size_per_votive_offering
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = votive_ivory_demand
+		trade_good_ivory_sell_price_mult = votive_offering_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_ivory
+		amount = votive_offering_need
+
+		can_be_filled_multiple_times = 3
+		culture_parameter = votive_ivory_demand
+
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = clerical_housing_province_size_per_votive_offering
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = votive_spices_demand
+		trade_good_spices_sell_price_mult = votive_offering_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_spices
+		amount = votive_offering_need
+
+		can_be_filled_multiple_times = 3
+		culture_parameter = votive_spices_demand
+
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = clerical_housing_province_size_per_votive_offering
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = votive_medicaments_demand
+		trade_good_medicaments_sell_price_mult = votive_offering_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_medicaments
+		amount = votive_offering_need
+
+		can_be_filled_multiple_times = 3
+		culture_parameter = votive_medicaments_demand
+
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = clerical_housing_province_size_per_votive_offering
+			}
+		}
+	}
+
+	ai_value = {
+		base = 10
+		ai_general_building_modifier = yes
+		ai_pious_building_preference_modifier = yes
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_luxury_items INPUTS = 1 }
+		ai_urban_district_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 3 }
+	}
+}
+
+clerical_housing_4 = {
+	next_building = clerical_housing_5
+	cost_gold = regular_building_cost_tier_4
+	construction_time = construction_time_3_years
+	district_level_requirement = 4
+	can_construct = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	province_modifier = {
+		province_size_baseline_add = clerical_housing_province_size_baseline_tier_4
+	}
+	market_modifier = {
+		trade_category_luxury_items_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_luxury_items
+		amount = luxury_resource_need
+		not_rite_parameter = poverty_luxury_modest
+		modifiers = {
+			province_modifier = {
+				monthly_religious_tax = normal_building_tax_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_luxury_items
+		amount = ascetic_rural_resource_need
+		rite_parameter = poverty_luxury_modest
+		modifiers = {
+			province_modifier = {
+				monthly_religious_tax = poor_building_tax_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_luxury_consumption
+		amount = luxury_resource_need
+
+		can_be_filled_multiple_times = 4
+		not_rite_parameter = poverty_luxury_modest
+
+		modifiers = {
+			province_modifier = {
+				prosperity_growth = low_prosperity_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_luxury_consumption
+		amount = ascetic_rural_resource_need
+
+		can_be_filled_multiple_times = 4
+		rite_parameter = poverty_luxury_modest
+
+		modifiers = {
+			province_modifier = {
+				prosperity_growth = tiny_prosperity_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_luxury_items
+		amount = luxury_resource_need
+
+		can_be_filled_multiple_times = 3
+		not_rite_parameter = poverty_luxury_modest
+
+		modifiers = {
+			province_modifier = {
+				monthly_religious_tax = normal_building_tax_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_luxury_items
+		amount = ascetic_rural_resource_need
+
+		can_be_filled_multiple_times = 3
+		rite_parameter = poverty_luxury_modest
+
+		modifiers = {
+			province_modifier = {
+				monthly_religious_tax = poor_building_tax_tier_1
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = votive_incense_demand
+		trade_good_incense_sell_price_mult = votive_offering_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_incense
+		amount = votive_offering_need
+
+		can_be_filled_multiple_times = 4
+		culture_parameter = votive_incense_demand
+
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = clerical_housing_province_size_per_votive_offering
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = votive_gold_demand
+		trade_good_gold_sell_price_mult = votive_offering_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_gold
+		amount = votive_offering_need
+
+		can_be_filled_multiple_times = 4
+		culture_parameter = votive_gold_demand
+
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = clerical_housing_province_size_per_votive_offering
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = votive_silver_demand
+		trade_good_silver_sell_price_mult = votive_offering_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_silver
+		amount = votive_offering_need
+
+		can_be_filled_multiple_times = 4
+		culture_parameter = votive_silver_demand
+
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = clerical_housing_province_size_per_votive_offering
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = votive_gems_demand
+		trade_good_gems_sell_price_mult = votive_offering_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_gems
+		amount = votive_offering_need
+
+		can_be_filled_multiple_times = 4
+		culture_parameter = votive_gems_demand
+
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = clerical_housing_province_size_per_votive_offering
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = votive_ceramics_demand
+		trade_good_ceramics_sell_price_mult = votive_offering_price_mult
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_ceramics
+		amount = votive_offering_need
+
+		can_be_filled_multiple_times = 4
+		culture_parameter = votive_ceramics_demand
+
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = clerical_housing_province_size_per_votive_offering
+			}
+		}
+	}
+
+	market_culture_modifier = {
+		parameter = votive_lacquerware_demand
+		trade_good_lacquerware_sell_price_mult = votive_offering_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_lacquerware
+		amount = votive_offering_need
+
+		can_be_filled_multiple_times = 4
+		culture_parameter = votive_lacquerware_demand
+
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = clerical_housing_province_size_per_votive_offering
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = votive_amber_demand
+		trade_good_amber_sell_price_mult = votive_offering_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_amber
+		amount = votive_offering_need
+
+		can_be_filled_multiple_times = 4
+		culture_parameter = votive_amber_demand
+
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = clerical_housing_province_size_per_votive_offering
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = votive_copper_demand
+		trade_good_copper_sell_price_mult = votive_offering_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_copper
+		amount = votive_offering_need
+
+		can_be_filled_multiple_times = 4
+		culture_parameter = votive_copper_demand
+
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = clerical_housing_province_size_per_votive_offering
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = votive_ivory_demand
+		trade_good_ivory_sell_price_mult = votive_offering_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_ivory
+		amount = votive_offering_need
+
+		can_be_filled_multiple_times = 4
+		culture_parameter = votive_ivory_demand
+
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = clerical_housing_province_size_per_votive_offering
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = votive_spices_demand
+		trade_good_spices_sell_price_mult = votive_offering_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_spices
+		amount = votive_offering_need
+
+		can_be_filled_multiple_times = 4
+		culture_parameter = votive_spices_demand
+
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = clerical_housing_province_size_per_votive_offering
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = votive_medicaments_demand
+		trade_good_medicaments_sell_price_mult = votive_offering_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_medicaments
+		amount = votive_offering_need
+
+		can_be_filled_multiple_times = 4
+		culture_parameter = votive_medicaments_demand
+
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = clerical_housing_province_size_per_votive_offering
+			}
+		}
+	}
+
+	ai_value = {
+		base = 10
+		ai_general_building_modifier = yes
+		ai_pious_building_preference_modifier = yes
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_luxury_items INPUTS = 2 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_luxury_consumption INPUTS = 2 }
+		ai_urban_district_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 4 }
+	}
+}
+
+church_treasury_1 = {
+	type_icon = "regular_buildings/church_treasury.dds"
+	next_building = church_treasury_2
+	cost_gold = regular_building_cost_tier_1
+	construction_time = construction_time_6_months
+	district_level_requirement = 3
+	can_construct_potential = {
+	}
+	can_construct = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	province_modifier = {
+		monthly_religious_tax = good_building_tax_tier_1
+		religious_tax_mult = normal_building_tax_mult_tier_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_jewelry
+		amount = luxury_resource_need
+		modifiers = {
+			character_modifier = {
+				monthly_piety = 0.02
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_gold
+		amount = precious_metals_resource_need
+		rite_parameter = sun_disc_gold
+		modifiers = {
+			character_modifier = {
+				monthly_prestige = 0.02
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_gold
+		amount = precious_metals_resource_need
+		rite_parameter = simony_gold
+		modifiers = {
+			province_modifier = {
+				monthly_religious_tax = normal_building_tax_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_incense
+		amount = votive_offering_need
+
+		culture_parameter = votive_incense_demand
+
+		modifiers = {
+			province_modifier = {
+				monthly_religious_tax = normal_building_tax_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_gold
+		amount = votive_offering_need
+
+		culture_parameter = votive_gold_demand
+
+		modifiers = {
+			province_modifier = {
+				monthly_religious_tax = normal_building_tax_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_silver
+		amount = votive_offering_need
+
+		culture_parameter = votive_silver_demand
+
+		modifiers = {
+			province_modifier = {
+				monthly_religious_tax = normal_building_tax_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_gems
+		amount = votive_offering_need
+
+		culture_parameter = votive_gems_demand
+
+		modifiers = {
+			province_modifier = {
+				monthly_religious_tax = normal_building_tax_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_ceramics
+		amount = votive_offering_need
+
+		culture_parameter = votive_ceramics_demand
+
+		modifiers = {
+			province_modifier = {
+				monthly_religious_tax = normal_building_tax_tier_1
+			}
+		}
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_lacquerware
+		amount = votive_offering_need
+
+		culture_parameter = votive_lacquerware_demand
+
+		modifiers = {
+			province_modifier = {
+				monthly_religious_tax = normal_building_tax_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_amber
+		amount = votive_offering_need
+
+		culture_parameter = votive_amber_demand
+
+		modifiers = {
+			province_modifier = {
+				monthly_religious_tax = normal_building_tax_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_copper
+		amount = votive_offering_need
+
+		culture_parameter = votive_copper_demand
+
+		modifiers = {
+			province_modifier = {
+				monthly_religious_tax = normal_building_tax_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_ivory
+		amount = votive_offering_need
+
+		culture_parameter = votive_ivory_demand
+
+		modifiers = {
+			province_modifier = {
+				monthly_religious_tax = normal_building_tax_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_spices
+		amount = votive_offering_need
+
+		culture_parameter = votive_spices_demand
+
+		modifiers = {
+			province_modifier = {
+				monthly_religious_tax = normal_building_tax_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_medicaments
+		amount = votive_offering_need
+
+		culture_parameter = votive_medicaments_demand
+
+		modifiers = {
+			province_modifier = {
+				monthly_religious_tax = normal_building_tax_tier_1
+			}
+		}
+	}
+
+	on_complete = {
+		mandala_built_piety_building_effect = yes
+	}
+
+	ai_value = {
+		base = 10
+		ai_general_building_modifier = yes
+		ai_pious_building_preference_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_jewelry INPUTS = 1 }
+		ai_capital_preference_modifier = yes
+		ai_regular_new_building_modifier = yes
+	}
+}
+
+church_treasury_2 = {
+	next_building = church_treasury_3
+	cost_gold = regular_building_cost_tier_2
+	construction_time = construction_time_9_months
+	district_level_requirement = 3
+	can_construct = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	province_modifier = {
+		monthly_religious_tax = good_building_tax_tier_2
+		religious_tax_mult = normal_building_tax_mult_tier_2
+	}
+	trade_good_need = {
+		trade_good = trade_good_jewelry
+		amount = luxury_resource_need
+
+		can_be_filled_multiple_times = 2
+
+		modifiers = {
+			character_modifier = {
+				monthly_piety = 0.02
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_gold
+		amount = precious_metals_resource_need
+		rite_parameter = sun_disc_gold
+		can_be_filled_multiple_times = 2
+		modifiers = {
+			character_modifier = {
+				monthly_prestige = 0.02
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_gold
+		amount = precious_metals_resource_need
+		rite_parameter = simony_gold
+		can_be_filled_multiple_times = 2
+		modifiers = {
+			province_modifier = {
+				monthly_religious_tax = normal_building_tax_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_incense
+		amount = votive_offering_need
+
+		can_be_filled_multiple_times = 2
+		culture_parameter = votive_incense_demand
+
+		modifiers = {
+			province_modifier = {
+				monthly_religious_tax = normal_building_tax_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_gold
+		amount = votive_offering_need
+
+		can_be_filled_multiple_times = 2
+		culture_parameter = votive_gold_demand
+
+		modifiers = {
+			province_modifier = {
+				monthly_religious_tax = normal_building_tax_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_silver
+		amount = votive_offering_need
+
+		can_be_filled_multiple_times = 2
+		culture_parameter = votive_silver_demand
+
+		modifiers = {
+			province_modifier = {
+				monthly_religious_tax = normal_building_tax_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_gems
+		amount = votive_offering_need
+
+		can_be_filled_multiple_times = 2
+		culture_parameter = votive_gems_demand
+
+		modifiers = {
+			province_modifier = {
+				monthly_religious_tax = normal_building_tax_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_ceramics
+		amount = votive_offering_need
+
+		can_be_filled_multiple_times = 2
+		culture_parameter = votive_ceramics_demand
+
+		modifiers = {
+			province_modifier = {
+				monthly_religious_tax = normal_building_tax_tier_1
+			}
+		}
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_lacquerware
+		amount = votive_offering_need
+
+		can_be_filled_multiple_times = 2
+		culture_parameter = votive_lacquerware_demand
+
+		modifiers = {
+			province_modifier = {
+				monthly_religious_tax = normal_building_tax_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_amber
+		amount = votive_offering_need
+
+		can_be_filled_multiple_times = 2
+		culture_parameter = votive_amber_demand
+
+		modifiers = {
+			province_modifier = {
+				monthly_religious_tax = normal_building_tax_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_copper
+		amount = votive_offering_need
+
+		can_be_filled_multiple_times = 2
+		culture_parameter = votive_copper_demand
+
+		modifiers = {
+			province_modifier = {
+				monthly_religious_tax = normal_building_tax_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_ivory
+		amount = votive_offering_need
+
+		can_be_filled_multiple_times = 2
+		culture_parameter = votive_ivory_demand
+
+		modifiers = {
+			province_modifier = {
+				monthly_religious_tax = normal_building_tax_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_spices
+		amount = votive_offering_need
+
+		can_be_filled_multiple_times = 2
+		culture_parameter = votive_spices_demand
+
+		modifiers = {
+			province_modifier = {
+				monthly_religious_tax = normal_building_tax_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_medicaments
+		amount = votive_offering_need
+
+		can_be_filled_multiple_times = 2
+		culture_parameter = votive_medicaments_demand
+
+		modifiers = {
+			province_modifier = {
+				monthly_religious_tax = normal_building_tax_tier_1
+			}
+		}
+	}
+
+	on_complete = {
+		mandala_built_piety_building_effect = yes
+	}
+
+	ai_value = {
+		base = 10
+		ai_general_building_modifier = yes
+		ai_pious_building_preference_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_jewelry INPUTS = 1 }
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 2 }
+	}
+}
+
+church_treasury_3 = {
+	next_building = church_treasury_4
+	cost_gold = regular_building_cost_tier_3
+	construction_time = construction_time_1_year
+	district_level_requirement = 3
+	can_construct = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	province_modifier = {
+		monthly_religious_tax = good_building_tax_tier_3
+		religious_tax_mult = normal_building_tax_mult_tier_3
+	}
+	trade_good_need = {
+		trade_good = trade_good_jewelry
+		amount = luxury_resource_need
+
+		can_be_filled_multiple_times = 3
+
+		modifiers = {
+			character_modifier = {
+				monthly_piety = 0.02
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_gold
+		amount = precious_metals_resource_need
+		rite_parameter = sun_disc_gold
+		can_be_filled_multiple_times = 3
+		modifiers = {
+			character_modifier = {
+				monthly_prestige = 0.02
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_gold
+		amount = precious_metals_resource_need
+		rite_parameter = simony_gold
+		can_be_filled_multiple_times = 3
+		modifiers = {
+			province_modifier = {
+				monthly_religious_tax = normal_building_tax_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_incense
+		amount = votive_offering_need
+
+		can_be_filled_multiple_times = 3
+		culture_parameter = votive_incense_demand
+
+		modifiers = {
+			province_modifier = {
+				monthly_religious_tax = normal_building_tax_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_gold
+		amount = votive_offering_need
+
+		can_be_filled_multiple_times = 3
+		culture_parameter = votive_gold_demand
+
+		modifiers = {
+			province_modifier = {
+				monthly_religious_tax = normal_building_tax_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_silver
+		amount = votive_offering_need
+
+		can_be_filled_multiple_times = 3
+		culture_parameter = votive_silver_demand
+
+		modifiers = {
+			province_modifier = {
+				monthly_religious_tax = normal_building_tax_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_gems
+		amount = votive_offering_need
+
+		can_be_filled_multiple_times = 3
+		culture_parameter = votive_gems_demand
+
+		modifiers = {
+			province_modifier = {
+				monthly_religious_tax = normal_building_tax_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_ceramics
+		amount = votive_offering_need
+
+		can_be_filled_multiple_times = 3
+		culture_parameter = votive_ceramics_demand
+
+		modifiers = {
+			province_modifier = {
+				monthly_religious_tax = normal_building_tax_tier_1
+			}
+		}
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_lacquerware
+		amount = votive_offering_need
+
+		can_be_filled_multiple_times = 3
+		culture_parameter = votive_lacquerware_demand
+
+		modifiers = {
+			province_modifier = {
+				monthly_religious_tax = normal_building_tax_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_amber
+		amount = votive_offering_need
+
+		can_be_filled_multiple_times = 3
+		culture_parameter = votive_amber_demand
+
+		modifiers = {
+			province_modifier = {
+				monthly_religious_tax = normal_building_tax_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_copper
+		amount = votive_offering_need
+
+		can_be_filled_multiple_times = 3
+		culture_parameter = votive_copper_demand
+
+		modifiers = {
+			province_modifier = {
+				monthly_religious_tax = normal_building_tax_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_ivory
+		amount = votive_offering_need
+
+		can_be_filled_multiple_times = 3
+		culture_parameter = votive_ivory_demand
+
+		modifiers = {
+			province_modifier = {
+				monthly_religious_tax = normal_building_tax_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_spices
+		amount = votive_offering_need
+
+		can_be_filled_multiple_times = 3
+		culture_parameter = votive_spices_demand
+
+		modifiers = {
+			province_modifier = {
+				monthly_religious_tax = normal_building_tax_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_medicaments
+		amount = votive_offering_need
+
+		can_be_filled_multiple_times = 3
+		culture_parameter = votive_medicaments_demand
+
+		modifiers = {
+			province_modifier = {
+				monthly_religious_tax = normal_building_tax_tier_1
+			}
+		}
+	}
+
+	on_complete = {
+		mandala_built_piety_building_effect = yes
+	}
+
+	ai_value = {
+		base = 10
+		ai_general_building_modifier = yes
+		ai_pious_building_preference_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_jewelry INPUTS = 1 }
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 3 }
+	}
+}
+
+church_treasury_4 = {
+	next_building = church_treasury_5
+	cost_gold = regular_building_cost_tier_4
+	construction_time = construction_time_3_years
+	district_level_requirement = 4
+	can_construct = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	province_modifier = {
+		monthly_religious_tax = good_building_tax_tier_4
+		religious_tax_mult = normal_building_tax_mult_tier_4
+	}
+	trade_good_need = {
+		trade_good = trade_good_jewelry
+		amount = luxury_resource_need
+
+		can_be_filled_multiple_times = 4
+
+		modifiers = {
+			character_modifier = {
+				monthly_piety = 0.02
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_gold
+		amount = precious_metals_resource_need
+		rite_parameter = sun_disc_gold
+		can_be_filled_multiple_times = 4
+		modifiers = {
+			character_modifier = {
+				monthly_prestige = 0.02
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_gold
+		amount = precious_metals_resource_need
+		rite_parameter = simony_gold
+		can_be_filled_multiple_times = 4
+		modifiers = {
+			province_modifier = {
+				monthly_religious_tax = normal_building_tax_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_incense
+		amount = votive_offering_need
+
+		can_be_filled_multiple_times = 4
+		culture_parameter = votive_incense_demand
+
+		modifiers = {
+			province_modifier = {
+				monthly_religious_tax = normal_building_tax_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_gold
+		amount = votive_offering_need
+
+		can_be_filled_multiple_times = 4
+		culture_parameter = votive_gold_demand
+
+		modifiers = {
+			province_modifier = {
+				monthly_religious_tax = normal_building_tax_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_silver
+		amount = votive_offering_need
+
+		can_be_filled_multiple_times = 4
+		culture_parameter = votive_silver_demand
+
+		modifiers = {
+			province_modifier = {
+				monthly_religious_tax = normal_building_tax_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_gems
+		amount = votive_offering_need
+
+		can_be_filled_multiple_times = 4
+		culture_parameter = votive_gems_demand
+
+		modifiers = {
+			province_modifier = {
+				monthly_religious_tax = normal_building_tax_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_ceramics
+		amount = votive_offering_need
+
+		can_be_filled_multiple_times = 4
+		culture_parameter = votive_ceramics_demand
+
+		modifiers = {
+			province_modifier = {
+				monthly_religious_tax = normal_building_tax_tier_1
+			}
+		}
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_lacquerware
+		amount = votive_offering_need
+
+		can_be_filled_multiple_times = 4
+		culture_parameter = votive_lacquerware_demand
+
+		modifiers = {
+			province_modifier = {
+				monthly_religious_tax = normal_building_tax_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_amber
+		amount = votive_offering_need
+
+		can_be_filled_multiple_times = 4
+		culture_parameter = votive_amber_demand
+
+		modifiers = {
+			province_modifier = {
+				monthly_religious_tax = normal_building_tax_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_copper
+		amount = votive_offering_need
+
+		can_be_filled_multiple_times = 4
+		culture_parameter = votive_copper_demand
+
+		modifiers = {
+			province_modifier = {
+				monthly_religious_tax = normal_building_tax_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_ivory
+		amount = votive_offering_need
+
+		can_be_filled_multiple_times = 4
+		culture_parameter = votive_ivory_demand
+
+		modifiers = {
+			province_modifier = {
+				monthly_religious_tax = normal_building_tax_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_spices
+		amount = votive_offering_need
+
+		can_be_filled_multiple_times = 4
+		culture_parameter = votive_spices_demand
+
+		modifiers = {
+			province_modifier = {
+				monthly_religious_tax = normal_building_tax_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_medicaments
+		amount = votive_offering_need
+
+		can_be_filled_multiple_times = 4
+		culture_parameter = votive_medicaments_demand
+
+		modifiers = {
+			province_modifier = {
+				monthly_religious_tax = normal_building_tax_tier_1
+			}
+		}
+	}
+
+	on_complete = {
+		mandala_built_piety_building_effect = yes
+	}
+
+	ai_value = {
+		base = 10
+		ai_general_building_modifier = yes
+		ai_pious_building_preference_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_jewelry INPUTS = 1 }
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 4 }
+	}
+}

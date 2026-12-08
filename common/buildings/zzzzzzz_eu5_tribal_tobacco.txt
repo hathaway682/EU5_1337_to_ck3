@@ -1,0 +1,410 @@
+﻿pb_tribal_economy_prestige_01 = {
+	construction_time = district_tier_1_construction_time
+	cost_gold = district_tier_1_cost
+
+	province_modifier = {
+		building_slots_for_host_district = 1
+		monthly_tribal_tax = 0.1
+		province_size_baseline_add = 25
+	}
+	province_terrain_modifier = {
+		parameter = jungle_tribal_economy_building_slot
+		terrain = jungle
+		building_slots_for_host_district = 1
+	}
+
+	character_modifier = {
+		monthly_prestige = 0.15
+	}
+
+	type_icon = "district_buildings/tribal_economy_prestige_district.dds"
+
+	next_building = pb_tribal_economy_prestige_02
+
+	trade_good_need = {
+		trade_good = trade_good_amber
+		amount = amber_amulet_need
+		culture_parameter = amber_amulets
+		modifiers = {
+			character_modifier = {
+				monthly_prestige = amber_amulet_prestige
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_tobacco
+		amount = amber_amulet_need
+		culture_parameter = eu5_tribal_tobacco_demand
+		modifiers = {
+			character_modifier = {
+				monthly_prestige = amber_amulet_prestige
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = dyed_finery_demand
+		trade_good_dyes_sell_price_mult = regional_demand_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_dyes
+		amount = dyed_finery_need
+		culture_parameter = dyed_finery_demand
+		modifiers = {
+			character_modifier = {
+				monthly_prestige = dyed_finery_prestige
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = saharan_salt_reliance
+		trade_good_salt_sell_price_mult = regional_demand_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_salt
+		amount = sahel_salt_need
+		culture_parameter = saharan_salt_reliance
+		modifiers = {
+			province_modifier = {
+				tribal_tax_mult = regional_tax_mult_per_need
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = copper_casting
+		trade_good_copper_sell_price_mult = regional_demand_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_copper
+		amount = west_african_copper_need
+		culture_parameter = copper_casting
+		modifiers = {
+			province_modifier = {
+				tribal_tax_mult = regional_tax_mult_per_need
+			}
+		}
+	}
+	ai_value = {
+		base = 9.7
+		ai_tribal_context_modifier = yes
+		ai_economical_building_preference_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_general_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		modifier = {
+			add = ai_building_priority_medium
+			terrain = jungle
+			culture ?= { has_cultural_parameter = jungle_tribal_economy_building_slot }
+		}
+		ai_regular_new_district_modifier = yes
+	}
+}
+
+pb_tribal_economy_prestige_02 = {
+	construction_time = district_tier_2_construction_time
+	can_construct_showing_failures_only = {
+		building_settlement_tribal_trigger = yes
+		holding_district_level_2_trigger = yes
+	}
+	cost_gold = district_tier_2_cost
+
+	province_modifier = {
+		building_slots_for_host_district = 2
+		monthly_tribal_tax = 0.2
+		province_size_baseline_add = 50
+	}
+	province_terrain_modifier = {
+		parameter = jungle_tribal_economy_building_slot
+		terrain = jungle
+		building_slots_for_host_district = 1
+	}
+
+	character_modifier = {
+		monthly_prestige = 0.3
+	}
+
+	next_building = pb_tribal_economy_prestige_03
+
+	trade_good_need = {
+		trade_good = trade_good_amber
+		amount = amber_amulet_need
+		culture_parameter = amber_amulets
+		can_be_filled_multiple_times = 2
+		modifiers = {
+			character_modifier = {
+				monthly_prestige = amber_amulet_prestige
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_tobacco
+		amount = amber_amulet_need
+		culture_parameter = eu5_tribal_tobacco_demand
+		can_be_filled_multiple_times = 2
+		modifiers = {
+			character_modifier = {
+				monthly_prestige = amber_amulet_prestige
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = dyed_finery_demand
+		trade_good_dyes_sell_price_mult = regional_demand_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_dyes
+		amount = dyed_finery_need
+		culture_parameter = dyed_finery_demand
+		can_be_filled_multiple_times = 2
+		modifiers = {
+			character_modifier = {
+				monthly_prestige = dyed_finery_prestige
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = saharan_salt_reliance
+		trade_good_salt_sell_price_mult = regional_demand_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_salt
+		amount = sahel_salt_need
+		culture_parameter = saharan_salt_reliance
+		can_be_filled_multiple_times = 2
+		modifiers = {
+			province_modifier = {
+				tribal_tax_mult = regional_tax_mult_per_need
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = copper_casting
+		trade_good_copper_sell_price_mult = regional_demand_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_copper
+		amount = west_african_copper_need
+		culture_parameter = copper_casting
+		can_be_filled_multiple_times = 2
+		modifiers = {
+			province_modifier = {
+				tribal_tax_mult = regional_tax_mult_per_need
+			}
+		}
+	}
+	ai_value = {
+		base = 9.7
+		ai_tribal_context_modifier = yes
+		ai_economical_building_preference_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_general_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_district_upgrade_modifier = { LEVEL = 2 }
+	}
+}
+
+pb_tribal_economy_prestige_03 = {
+	construction_time = district_tier_3_construction_time
+	cost_gold = district_tier_3_cost
+
+	province_modifier = {
+		building_slots_for_host_district = 3
+		monthly_tribal_tax = 0.3
+		province_size_baseline_add = 75
+	}
+	province_terrain_modifier = {
+		parameter = jungle_tribal_economy_building_slot
+		terrain = jungle
+		building_slots_for_host_district = 1
+	}
+
+	character_modifier = {
+		monthly_prestige = 0.45
+	}
+
+	can_construct_showing_failures_only = {
+		building_settlement_tribal_trigger = yes
+		holding_district_level_3_trigger = yes
+	}
+
+	next_building = pb_tribal_economy_prestige_04
+
+	trade_good_need = {
+		trade_good = trade_good_amber
+		amount = amber_amulet_need
+		culture_parameter = amber_amulets
+		can_be_filled_multiple_times = 3
+		modifiers = {
+			character_modifier = {
+				monthly_prestige = amber_amulet_prestige
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_tobacco
+		amount = amber_amulet_need
+		culture_parameter = eu5_tribal_tobacco_demand
+		can_be_filled_multiple_times = 3
+		modifiers = {
+			character_modifier = {
+				monthly_prestige = amber_amulet_prestige
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = dyed_finery_demand
+		trade_good_dyes_sell_price_mult = regional_demand_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_dyes
+		amount = dyed_finery_need
+		culture_parameter = dyed_finery_demand
+		can_be_filled_multiple_times = 3
+		modifiers = {
+			character_modifier = {
+				monthly_prestige = dyed_finery_prestige
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = saharan_salt_reliance
+		trade_good_salt_sell_price_mult = regional_demand_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_salt
+		amount = sahel_salt_need
+		culture_parameter = saharan_salt_reliance
+		can_be_filled_multiple_times = 3
+		modifiers = {
+			province_modifier = {
+				tribal_tax_mult = regional_tax_mult_per_need
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = copper_casting
+		trade_good_copper_sell_price_mult = regional_demand_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_copper
+		amount = west_african_copper_need
+		culture_parameter = copper_casting
+		can_be_filled_multiple_times = 3
+		modifiers = {
+			province_modifier = {
+				tribal_tax_mult = regional_tax_mult_per_need
+			}
+		}
+	}
+	ai_value = {
+		base = 9.7
+		ai_tribal_context_modifier = yes
+		ai_economical_building_preference_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_general_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_district_upgrade_modifier = { LEVEL = 3 }
+	}
+}
+
+pb_tribal_economy_prestige_04 = {
+	construction_time = district_tier_4_construction_time
+
+	cost_gold = district_tier_4_cost
+
+	province_modifier = {
+		building_slots_for_host_district = 4
+		monthly_tribal_tax = 0.4
+		province_size_baseline_add = 100
+	}
+	province_terrain_modifier = {
+		parameter = jungle_tribal_economy_building_slot
+		terrain = jungle
+		building_slots_for_host_district = 1
+	}
+
+	character_modifier = {
+		monthly_prestige = 0.6
+	}
+
+	can_construct_showing_failures_only = {
+		building_communal_early_medieval_trigger = yes
+		holding_district_level_4_trigger = yes
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_amber
+		amount = amber_amulet_need
+		culture_parameter = amber_amulets
+		can_be_filled_multiple_times = 4
+		modifiers = {
+			character_modifier = {
+				monthly_prestige = amber_amulet_prestige
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_tobacco
+		amount = amber_amulet_need
+		culture_parameter = eu5_tribal_tobacco_demand
+		can_be_filled_multiple_times = 4
+		modifiers = {
+			character_modifier = {
+				monthly_prestige = amber_amulet_prestige
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = dyed_finery_demand
+		trade_good_dyes_sell_price_mult = regional_demand_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_dyes
+		amount = dyed_finery_need
+		culture_parameter = dyed_finery_demand
+		can_be_filled_multiple_times = 4
+		modifiers = {
+			character_modifier = {
+				monthly_prestige = dyed_finery_prestige
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = saharan_salt_reliance
+		trade_good_salt_sell_price_mult = regional_demand_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_salt
+		amount = sahel_salt_need
+		culture_parameter = saharan_salt_reliance
+		can_be_filled_multiple_times = 4
+		modifiers = {
+			province_modifier = {
+				tribal_tax_mult = regional_tax_mult_per_need
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = copper_casting
+		trade_good_copper_sell_price_mult = regional_demand_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_copper
+		amount = west_african_copper_need
+		culture_parameter = copper_casting
+		can_be_filled_multiple_times = 4
+		modifiers = {
+			province_modifier = {
+				tribal_tax_mult = regional_tax_mult_per_need
+			}
+		}
+	}
+	ai_value = {
+		base = 9.7
+		ai_tribal_context_modifier = yes
+		ai_economical_building_preference_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_general_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_district_upgrade_modifier = { LEVEL = 4 }
+	}
+}

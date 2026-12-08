@@ -23,11 +23,14 @@ Use this workflow only for long or substantial code/script tasks when delegating
    - State the exact goal, target files/directories, interfaces or behavior expected, and any exact copy/text strings Codex must insert verbatim.
    - Explicitly include applicable `AGENTS.md` constraints (e.g., execute strictly within scope, no unsolicited backups or defensive bloat).
 2. **Invoke Codex non-interactively**:
-   - Pass the prompt to `codex exec` (via argument or stdin `-`):
+   - Do **not** run bare `codex` (the global npm `0.122.0` wrapper fails on `~/.codex/config.toml`'s `service_tier = "default"` and `gpt-6.2-sol`). Use the Codex Desktop app's bundled `codex.exe`:
+     `C:\Program Files\WindowsApps\OpenAI.Codex_26.1201.5006.0_x64__2p2nqsd0c76g0\app\resources\codex.exe`
+     (If the WindowsApps version folder updates, look up `CODEX_CLI_PATH` in `C:\Users\DELL\.codex\config.toml` or `(Get-AppxPackage OpenAI.Codex).InstallLocation`.)
+   - Pipe `$null` (or pipe the prompt via stdin with `-`) so PowerShell does not leave stdin open and hang on `Reading additional input from stdin...`, and pass `-c 'approval_policy="never"'` with `-s workspace-write` so file edits/commands are not rejected by `on-request`:
      ```powershell
-     codex exec -C "<workspace_path>" -s workspace-write -o "<scratch_last_msg.txt>" "<prompt>"
+     $null | & 'C:\Program Files\WindowsApps\OpenAI.Codex_26.1201.5006.0_x64__2p2nqsd0c76g0\app\resources\codex.exe' exec -C "<workspace_path>" -s workspace-write -c 'approval_policy="never"' -o "<scratch_last_msg.txt>" "<prompt>"
      ```
-   - Add `--skip-git-repo-check` if the target directory is not a Git repository.
-   - Note: `codex exec` requires outbound API access; attempt in standard mode first, and use unsandboxed execution if network access is blocked.
+   - Add `--skip-git-repo-check` if the target directory is not a Git repository, and `-m <model>` only if overriding the default model in `config.toml`.
+   - Note: `codex.exe exec` needs access to `C:\Users\DELL\.codex\` and outbound API network access, so run it with unsandboxed execution (`BypassSandbox: true`).
 3. **Verify the result**:
    - Inspect changed files (`git diff` or `read_file`) and run only the relevant verification command/test for the requested change before reporting completion.
