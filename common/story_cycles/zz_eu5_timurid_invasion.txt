@@ -1,0 +1,137 @@
+story_timur_invasion = {
+	on_setup = {
+		story_owner = { eu5_timurid_start_transoxiana_wars_effect = yes }
+	}
+
+	on_owner_death = {
+		story_owner = { save_scope_as = timur }
+		trigger_event = { id = eu5_timurid_invasion.0013 days = 2 }
+		end_story = yes
+	}
+
+	effect_group = {
+		days = 180
+		triggered_effect = {
+			trigger = {
+				story_owner = {
+					is_ai = yes
+					is_at_war = no
+					is_independent_ruler = yes
+					this = title:e_timurids.holder
+				}
+			}
+			effect = {
+				story_owner = { eu5_timurid_war_target_evaluation_and_declaration_effect = yes }
+			}
+		}
+	}
+
+	# Incorporate each kingdom only when the ruler controls it completely.
+	effect_group = {
+		days = 180
+		trigger = {
+			story_owner = { this = title:e_timurids.holder }
+		}
+		triggered_effect = {
+			trigger = { always = yes }
+			effect = {
+				if = {
+					limit = {
+						story_owner = { completely_controls = title:k_transoxiana }
+						title:k_transoxiana.de_jure_liege != title:e_timurids
+					}
+					title:k_transoxiana = { set_de_jure_liege_title = title:e_timurids }
+				}
+				if = {
+					limit = {
+						story_owner = { completely_controls = title:k_khorasan }
+						title:k_khorasan.de_jure_liege != title:e_timurids
+					}
+					title:k_khorasan = { set_de_jure_liege_title = title:e_timurids }
+				}
+				if = {
+					limit = {
+						story_owner = { completely_controls = title:k_daylam }
+						title:k_daylam.de_jure_liege != title:e_timurids
+					}
+					title:k_daylam = { set_de_jure_liege_title = title:e_timurids }
+				}
+				if = {
+					limit = {
+						story_owner = { completely_controls = title:k_persia }
+						title:k_persia.de_jure_liege != title:e_timurids
+					}
+					title:k_persia = { set_de_jure_liege_title = title:e_timurids }
+				}
+				if = {
+					limit = {
+						story_owner = { completely_controls = title:k_makran }
+						title:k_makran.de_jure_liege != title:e_timurids
+					}
+					title:k_makran = { set_de_jure_liege_title = title:e_timurids }
+				}
+				if = {
+					limit = {
+						story_owner = { completely_controls = title:k_mesopotamia }
+						title:k_mesopotamia.de_jure_liege != title:e_timurids
+					}
+					title:k_mesopotamia = { set_de_jure_liege_title = title:e_timurids }
+				}
+				if = {
+					limit = {
+						story_owner = { completely_controls = title:k_armenia }
+						title:k_armenia.de_jure_liege != title:e_timurids
+					}
+					title:k_armenia = { set_de_jure_liege_title = title:e_timurids }
+				}
+				if = {
+					limit = {
+						story_owner = { completely_controls = title:k_georgia }
+						title:k_georgia.de_jure_liege != title:e_timurids
+					}
+					title:k_georgia = { set_de_jure_liege_title = title:e_timurids }
+				}
+				if = {
+					limit = {
+						NOT = { exists = var:eu5_timurid_settled_after_unification }
+						title:k_transoxiana.de_jure_liege = title:e_timurids
+						title:k_khorasan.de_jure_liege = title:e_timurids
+						title:k_daylam.de_jure_liege = title:e_timurids
+						title:k_persia.de_jure_liege = title:e_timurids
+						title:k_makran.de_jure_liege = title:e_timurids
+						title:k_mesopotamia.de_jure_liege = title:e_timurids
+						title:k_armenia.de_jure_liege = title:e_timurids
+						title:k_georgia.de_jure_liege = title:e_timurids
+					}
+					set_variable = { name = eu5_timurid_settled_after_unification value = yes }
+					story_owner = { trigger_event = eu5_timurid_invasion.1005 }
+				}
+			}
+		}
+	}
+}
+
+# Migrate existing campaigns and retain their one-time de jure state.
+eu5_story_timurid_invasion = {
+	on_owner_death = {
+		story_owner = { save_scope_as = timur }
+		trigger_event = { id = eu5_timurid_invasion.0013 days = 2 }
+		end_story = yes
+	}
+	effect_group = {
+		days = 1
+		triggered_effect = {
+			trigger = { always = yes }
+			effect = {
+				story_owner = {
+					create_story = { type = story_timur_invasion save_scope_as = timurid_migrated_story }
+				}
+				if = {
+					limit = { exists = var:eu5_timurid_de_jure_updated }
+					scope:timurid_migrated_story = { set_variable = eu5_timurid_de_jure_updated }
+				}
+				end_story = yes
+			}
+		}
+	}
+}

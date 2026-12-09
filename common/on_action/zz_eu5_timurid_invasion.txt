@@ -1,0 +1,10 @@
+on_game_start_after_lobby = { on_actions = { eu5_timurid_invasion_start } }
+yearly_global_pulse = { on_actions = { eu5_timurid_invasion_start } }
+
+eu5_timurid_invasion_start = {
+	trigger = {
+		NOT = { has_global_variable = eu5_timurid_invasion_started }
+		NOT = { exists = title:e_timurids.holder }
+	}
+	effect = { trigger_event = eu5_timurid_invasion.0001 }
+}

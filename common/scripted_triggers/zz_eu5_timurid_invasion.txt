@@ -1,0 +1,125 @@
+eu5_timurid_historical_founder_ready_trigger = {
+	is_alive = yes
+	is_adult = yes
+	is_imprisoned = no
+}
+
+eu5_timurid_foundation_county_trigger = {
+	holder ?= { is_ai = yes }
+	is_wilderness_county_trigger = no
+}
+
+# County scope. Enemy eligibility does not require a shared border.
+eu5_timurid_campaign_enemy_county_trigger = {
+	holder.top_liege ?= {
+		this != scope:timur
+		is_landed = yes
+		NOR = {
+			government_has_flag = government_is_wilderness
+			is_at_war_with = scope:timur
+			is_allied_to = scope:timur
+		}
+	}
+	scope:timur = { NOT = { has_truce = prev.holder.top_liege } }
+}
+
+eu5_timurid_border_county_available_trigger = {
+	eu5_timurid_campaign_enemy_county_trigger = yes
+	any_neighboring_county = { holder.top_liege ?= { this = scope:timur } }
+}
+
+eu5_timurid_campaign_target_trigger = {
+	exists = kingdom
+	kingdom != title:k_caspian_steppe
+	title_province = {
+		OR = {
+			geographical_region = eu5_timurid_campaign_priority_1
+			geographical_region = eu5_timurid_campaign_priority_2
+			geographical_region = eu5_timurid_campaign_priority_3
+			AND = {
+				geographical_region = eu5_timurid_campaign_priority_4
+				scope:timur = {
+					any_realm_county = { kingdom = title:k_armenia }
+				}
+			}
+		}
+	}
+}
+
+eu5_timurid_empire_war_defender_trigger = {
+	is_independent_ruler = yes
+	any_held_title = { tier = tier_empire }
+}
+
+# Duchy scope. The preferred goals can be reached through a border elsewhere in the realm.
+eu5_timurid_preferred_empire_goal_trigger = {
+	OR = {
+		AND = {
+			this = title:d_northern_caucasus
+			$DEFENDER$ = { has_title = title:e_golden_horde }
+		}
+		AND = {
+			this = title:d_punjab
+			$DEFENDER$ = { has_title = title:e_hindustan }
+		}
+	}
+	any_de_jure_county = { holder.top_liege ?= { this = $DEFENDER$ } }
+}
+
+eu5_timurid_empire_war_goal_trigger = {
+	kingdom != title:k_caspian_steppe
+	OR = {
+		AND = {
+			eu5_timurid_preferred_empire_goal_trigger = { DEFENDER = $DEFENDER$ }
+			$ATTACKER$ = { any_neighboring_top_liege_realm_owner = { this = $DEFENDER$ } }
+		}
+		any_de_jure_county = {
+			holder.top_liege ?= { this = $DEFENDER$ }
+			any_neighboring_county = { holder.top_liege ?= { this = $ATTACKER$ } }
+			title_province = {
+				OR = {
+					geographical_region = eu5_timurid_campaign_priority_1
+					geographical_region = eu5_timurid_campaign_priority_2
+					geographical_region = eu5_timurid_campaign_priority_3
+					AND = {
+						geographical_region = eu5_timurid_campaign_priority_4
+						$ATTACKER$ = { any_realm_county = { kingdom = title:k_armenia } }
+					}
+				}
+			}
+		}
+	}
+}
+
+# County scope. A Caspian border can open a war for a preferred goal, but is never a goal itself.
+eu5_timurid_empire_frontier_trigger = {
+	holder.top_liege ?= {
+		eu5_timurid_empire_war_defender_trigger = yes
+		save_temporary_scope_as = timurid_frontier_empire
+	}
+	OR = {
+		AND = {
+			exists = duchy
+			eu5_timurid_campaign_target_trigger = yes
+		}
+		title:d_northern_caucasus = { eu5_timurid_preferred_empire_goal_trigger = { DEFENDER = scope:timurid_frontier_empire } }
+		title:d_punjab = { eu5_timurid_preferred_empire_goal_trigger = { DEFENDER = scope:timurid_frontier_empire } }
+	}
+}
+
+# Recipient scope. A reply can still be resolved after other rulers have gone to war.
+eu5_timurid_demand_valid_trigger = {
+	is_independent_ruler = yes
+	is_landed = yes
+	scope:timur ?= {
+		is_alive = yes
+		is_independent_ruler = yes
+		this = title:e_timurids.holder
+		NOT = { has_truce = root }
+	}
+	scope:timurid_target_county.holder.top_liege ?= { this = root }
+	NOR = {
+		is_at_war_with = scope:timur
+		is_allied_to = scope:timur
+	}
+}

@@ -1,0 +1,656 @@
+namespace = eu5_timurid_invasion
+
+eu5_timurid_invasion.0001 = {
+	scope = none
+	hidden = yes
+	trigger = {
+		NOT = { has_global_variable = eu5_timurid_invasion_started }
+		NOT = { exists = title:e_timurids.holder }
+		OR = {
+			character:chg_timur_lame_borjigin ?= { eu5_timurid_historical_founder_ready_trigger = yes }
+			NOT = { character:chg_timur_lame_borjigin ?= { is_alive = yes } }
+		}
+	}
+
+	immediate = {
+		if = {
+			limit = { character:chg_timur_lame_borjigin ?= { is_alive = yes } }
+			character:chg_timur_lame_borjigin = { save_scope_as = timur }
+			character:chg_taraghai_noyan_borjigin ?= {
+				if = {
+					limit = {
+						is_alive = yes
+						is_landed = yes
+					}
+					save_scope_as = timurid_father
+					if = {
+						limit = { scope:timur = { NOT = { any_held_title = { tier = tier_county } } } }
+						capital_county ?= { save_scope_as = timurid_paternal_capital }
+					}
+					create_title_and_vassal_change = {
+						type = conquest
+						save_scope_as = timurid_paternal_land_change
+						add_claim_on_loss = yes
+					}
+					every_held_title = {
+						limit = { tier >= tier_barony }
+						change_title_holder_include_vassals = {
+							holder = scope:timur
+							government_base = scope:timurid_father
+							change = scope:timurid_paternal_land_change
+						}
+					}
+					resolve_title_and_vassal_change = scope:timurid_paternal_land_change
+					if = {
+						limit = {
+							scope:timurid_paternal_capital ?= { holder = scope:timur }
+						}
+						scope:timur = { set_realm_capital = scope:timurid_paternal_capital }
+					}
+				}
+			}
+		}
+
+		if = {
+			limit = { NOT = { scope:timur ?= { any_held_title = { tier = tier_county } } } }
+			eu5_timurid_find_foundation_county_effect = yes
+		}
+
+		if = {
+			limit = {
+				NOT = { exists = scope:timur }
+				exists = scope:timurid_foundation_county
+			}
+			create_character = {
+				age = 30
+				gender = male
+				location = scope:timurid_foundation_county.title_province
+				culture = kuzhu_moghol
+				faith = sunni
+				dynasty_house = mb_tribe_house_barlas
+				martial = 24
+				trait = education_martial_5
+				trait = ambitious
+				trait = brave
+				save_scope_as = timur
+			}
+		}
+
+		if = {
+			limit = { exists = scope:timur exists = scope:timurid_foundation_county }
+			scope:timur = {
+				create_title_and_vassal_change = {
+					type = conquest
+					save_scope_as = timurid_land_change
+					add_claim_on_loss = yes
+				}
+				scope:timurid_foundation_county = {
+					change_title_holder = {
+						holder = scope:timur
+						government_base = scope:timurid_foundation_county.holder
+						change = scope:timurid_land_change
+						take_baronies = yes
+					}
+				}
+				resolve_title_and_vassal_change = scope:timurid_land_change
+				set_realm_capital = scope:timurid_foundation_county
+				if = {
+					limit = { has_mpo_dlc_trigger = no }
+					capital_province = {
+						if = {
+							limit = { NOT = { has_holding_type = castle_holding } }
+							set_holding_type = castle_holding
+						}
+					}
+					change_government = clan_government
+				}
+				capital_county = { change_county_control = 100 }
+			}
+		}
+
+		if = {
+			limit = { scope:timur ?= { any_held_title = { tier = tier_county } } }
+			set_global_variable = eu5_timurid_invasion_started
+			scope:timur = {
+				eu5_form_timurid_empire_effect = yes
+				if = {
+					limit = { this = character:chg_timur_lame_borjigin }
+					give_nickname = nick_the_lame
+					remove_trait = education_diplomacy_1
+					remove_trait = education_diplomacy_2
+					remove_trait = education_diplomacy_3
+					remove_trait = education_diplomacy_4
+					remove_trait = education_diplomacy_5
+					remove_trait = education_intrigue_1
+					remove_trait = education_intrigue_2
+					remove_trait = education_intrigue_3
+					remove_trait = education_intrigue_4
+					remove_trait = education_intrigue_5
+					remove_trait = education_stewardship_1
+					remove_trait = education_stewardship_2
+					remove_trait = education_stewardship_3
+					remove_trait = education_stewardship_4
+					remove_trait = education_stewardship_5
+					remove_trait = education_learning_1
+					remove_trait = education_learning_2
+					remove_trait = education_learning_3
+					remove_trait = education_learning_4
+					remove_trait = education_learning_5
+					remove_trait = education_martial_1
+					remove_trait = education_martial_2
+					remove_trait = education_martial_3
+					remove_trait = education_martial_4
+					add_trait = education_martial_5
+				}
+				add_character_flag = eu5_timurid_founder
+				add_character_modifier = { modifier = eu5_scourge_of_central_asia_modifier }
+				add_gold = 1800
+				add_prestige = 3000
+				if = {
+					limit = {
+						has_mpo_dlc_trigger = yes
+					}
+					spawn_army = {
+						uses_supply = no
+						inheritable = yes
+						name = mongol_event_troops
+						men_at_arms = {
+							type = mangudai
+							stacks = 14
+						}
+						men_at_arms = {
+							type = heavy_horse_archers
+							stacks = 10
+						}
+						men_at_arms = {
+							type = steppe_raiders
+							stacks = 10
+						}
+						men_at_arms = {
+							type = nomad_lancers
+							stacks = 5
+						}
+						men_at_arms = {
+							type = bombard
+							stacks = 5
+						}
+						men_at_arms = {
+							type = bombard
+							stacks = 5
+						}
+						location = capital_province
+						origin = capital_province
+					}
+					spawn_army = {
+						uses_supply = no
+						inheritable = yes
+						name = mongol_event_troops
+						men_at_arms = {
+							type = mangudai
+							stacks = 10
+						}
+						men_at_arms = {
+							type = horse_archers
+							stacks = 10
+						}
+						men_at_arms = {
+							type = steppe_raiders
+							stacks = 10
+						}
+						men_at_arms = {
+							type = steppe_raiders
+							stacks = 10
+						}
+						men_at_arms = {
+							type = nomad_lancers
+							stacks = 3
+						}
+						men_at_arms = {
+							type = bombard
+							stacks = 5
+						}
+						location = capital_province
+						origin = capital_province
+					}
+					spawn_army = {
+						uses_supply = no
+						inheritable = yes
+						name = mongol_event_troops
+						men_at_arms = {
+							type = mangudai
+							stacks = 10
+						}
+						men_at_arms = {
+							type = horse_archers
+							stacks = 10
+						}
+						men_at_arms = {
+							type = steppe_raiders
+							stacks = 10
+						}
+						men_at_arms = {
+							type = steppe_raiders
+							stacks = 10
+						}
+						men_at_arms = {
+							type = nomad_lancers
+							stacks = 3
+						}
+						men_at_arms = {
+							type = bombard
+							stacks = 5
+						}
+						location = capital_province
+						origin = capital_province
+					}
+					spawn_army = {
+						uses_supply = no
+						inheritable = yes
+						name = mongol_event_troops
+						men_at_arms = {
+							type = mangudai
+							stacks = 10
+						}
+						men_at_arms = {
+							type = horse_archers
+							stacks = 10
+						}
+						men_at_arms = {
+							type = heavy_horse_archers
+							stacks = 10
+						}
+						men_at_arms = {
+							type = steppe_raiders
+							stacks = 10
+						}
+						men_at_arms = {
+							type = nomad_lancers
+							stacks = 3
+						}
+						men_at_arms = {
+							type = bombard
+							stacks = 5
+						}
+						location = capital_province
+						origin = capital_province
+					}
+					spawn_army = {
+						uses_supply = no
+						inheritable = yes
+						name = mongol_event_troops
+						men_at_arms = {
+							type = horse_archers
+							stacks = 5
+						}
+						men_at_arms = {
+							type = steppe_raiders
+							stacks = 20
+						}
+						men_at_arms = {
+							type = torch_bearers
+							stacks = 5
+						}
+						location = capital_province
+						origin = capital_province
+					}
+					spawn_army = {
+						uses_supply = no
+						inheritable = yes
+						name = mongol_event_troops
+						men_at_arms = {
+							type = horse_archers
+							stacks = 5
+						}
+						men_at_arms = {
+							type = steppe_raiders
+							stacks = 20
+						}
+						men_at_arms = {
+							type = torch_bearers
+							stacks = 5
+						}
+						location = capital_province
+						origin = capital_province
+					}
+				}
+				else = {
+					spawn_army = {
+						uses_supply = no
+						inheritable = no
+						name = mongol_event_troops
+						men_at_arms = {
+							type = horse_archers
+							stacks = 14
+						}
+						men_at_arms = {
+							type = light_horsemen
+							stacks = 10
+						}
+						men_at_arms = {
+							type = light_horsemen
+							stacks = 10
+						}
+						men_at_arms = {
+							type = armored_horsemen
+							stacks = 5
+						}
+						men_at_arms = {
+							type = bombard
+							stacks = 5
+						}
+						men_at_arms = {
+							type = bombard
+							stacks = 5
+						}
+						location = capital_province
+						origin = capital_province
+					}
+					spawn_army = {
+						uses_supply = no
+						inheritable = no
+						name = mongol_event_troops
+						levies = {
+							value = 5000
+						}
+						men_at_arms = {
+							type = horse_archers
+							stacks = 10
+						}
+						men_at_arms = {
+							type = horse_archers
+							stacks = 10
+						}
+						men_at_arms = {
+							type = light_horsemen
+							stacks = 10
+						}
+						men_at_arms = {
+							type = light_horsemen
+							stacks = 10
+						}
+						men_at_arms = {
+							type = armored_horsemen
+							stacks = 3
+						}
+						men_at_arms = {
+							type = bombard
+							stacks = 5
+						}
+						location = capital_province
+						origin = capital_province
+					}
+					spawn_army = {
+						uses_supply = no
+						inheritable = no
+						name = mongol_event_troops
+						levies = {
+							value = 5000
+						}
+						men_at_arms = {
+							type = horse_archers
+							stacks = 10
+						}
+						men_at_arms = {
+							type = horse_archers
+							stacks = 10
+						}
+						men_at_arms = {
+							type = light_horsemen
+							stacks = 10
+						}
+						men_at_arms = {
+							type = light_horsemen
+							stacks = 10
+						}
+						men_at_arms = {
+							type = armored_horsemen
+							stacks = 3
+						}
+						men_at_arms = {
+							type = bombard
+							stacks = 5
+						}
+						location = capital_province
+						origin = capital_province
+					}
+					spawn_army = {
+						uses_supply = no
+						inheritable = no
+						name = mongol_event_troops
+						levies = {
+							value = 5000
+						}
+						men_at_arms = {
+							type = horse_archers
+							stacks = 10
+						}
+						men_at_arms = {
+							type = horse_archers
+							stacks = 10
+						}
+						men_at_arms = {
+							type = light_horsemen
+							stacks = 10
+						}
+						men_at_arms = {
+							type = light_horsemen
+							stacks = 10
+						}
+						men_at_arms = {
+							type = armored_horsemen
+							stacks = 3
+						}
+						men_at_arms = {
+							type = bombard
+							stacks = 5
+						}
+						location = capital_province
+						origin = capital_province
+					}
+				}
+				create_story = story_timur_invasion
+			}
+			every_player = { trigger_event = eu5_timurid_invasion.1001 }
+		}
+	}
+}
+
+# Resolve any campaign that had already been queued by an older version.
+eu5_timurid_invasion.0011 = {
+	hidden = yes
+	trigger = {
+		is_ai = yes
+		is_at_war = no
+		is_independent_ruler = yes
+		this = title:e_timurids.holder
+	}
+
+	immediate = {
+		# Older saves may only have the original target county.
+		if = {
+			limit = { NOT = { exists = scope:timurid_campaign_anchor } }
+			scope:timurid_target_county ?= { save_scope_as = timurid_campaign_anchor }
+		}
+		if = {
+			limit = {
+				scope:timurid_campaign_anchor ?= { eu5_timurid_campaign_target_trigger = yes }
+			}
+			eu5_timurid_campaign_batch_effect = { REFUSAL = no }
+		}
+	}
+}
+
+eu5_timurid_invasion.0012 = {
+	hidden = yes
+	trigger = {
+		is_ai = yes
+		is_at_war = no
+		is_independent_ruler = yes
+		this = title:e_timurids.holder
+		scope:timurid_target_county = {
+			holder.top_liege ?= { this = scope:timurid_defender }
+			duchy = scope:timurid_target_duchy
+			eu5_timurid_border_county_available_trigger = yes
+			eu5_timurid_empire_frontier_trigger = yes
+		}
+	}
+
+	immediate = {
+		eu5_timurid_declare_empire_war_effect = yes
+	}
+}
+
+# Resolve on the title's post-succession holder, once for the whole realm.
+eu5_timurid_invasion.0013 = {
+	scope = none
+	hidden = yes
+	immediate = {
+		title:e_timurids.holder ?= {
+			if = {
+				limit = { is_alive = yes is_landed = yes }
+				eu5_timurid_settle_as_clan_effect = yes
+				save_scope_as = timurid_settled_ruler
+			}
+		}
+		every_player = { trigger_event = eu5_timurid_invasion.1003 }
+	}
+}
+
+eu5_timurid_invasion.1001 = {
+	type = character_event
+	title = eu5_timurid_invasion.1001.t
+	desc = eu5_timurid_invasion.1001.desc
+	theme = war
+	left_portrait = { character = scope:timur animation = celebrate_sword }
+	option = { name = eu5_timurid_invasion.1001.a }
+}
+
+eu5_timurid_invasion.1003 = {
+	type = character_event
+	title = eu5_timurid_invasion.1003.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { exists = scope:timurid_successor }
+				desc = eu5_timurid_invasion.1003.succession.desc
+			}
+			desc = eu5_timurid_invasion.1003.desc
+		}
+	}
+	theme = war
+	immediate = {
+		title:e_timurids.holder ?= { save_scope_as = timurid_successor }
+	}
+	option = {
+		name = eu5_timurid_invasion.1003.a
+		if = {
+			limit = { exists = scope:timurid_settled_ruler }
+			custom_tooltip = eu5_timurid_invasion.1003.settlement.tt
+		}
+	}
+}
+
+eu5_timurid_invasion.2001 = {
+	type = letter_event
+	opening = eu5_timurid_invasion.2001.opening
+	desc = eu5_timurid_invasion.2001.desc
+	sender = { character = scope:timur animation = personality_bold }
+
+	trigger = { eu5_timurid_demand_valid_trigger = yes }
+
+	option = {
+		name = eu5_timurid_invasion.2001.submit
+		trigger = {
+			eu5_timurid_demand_valid_trigger = yes
+			highest_held_title_tier < tier_empire
+		}
+		custom_tooltip = eu5_timurid_invasion.2001.submit.tt
+		hidden_effect = {
+			remove_character_flag = eu5_timurid_subjugation_pending
+			save_scope_as = timurid_defender
+			scope:timur = {
+				create_title_and_vassal_change = {
+					type = swear_fealty
+					save_scope_as = timurid_submission_change
+					add_claim_on_loss = no
+				}
+				scope:timurid_defender = {
+					change_liege = { liege = scope:timur change = scope:timurid_submission_change }
+				}
+				resolve_title_and_vassal_change = scope:timurid_submission_change
+			}
+		}
+		ai_chance = {
+			base = 100
+			modifier = { add = 300 highest_held_title_tier = tier_county }
+			modifier = { add = 100 highest_held_title_tier = tier_duchy }
+			modifier = { add = 200 culture = { has_cultural_pillar = heritage_mongolic } }
+			modifier = { factor = 0.2 has_trait = arrogant }
+			modifier = { factor = 0.2 has_trait = brave }
+			modifier = { factor = 1.2 has_trait = craven }
+			modifier = { factor = 0.5 realm_size >= 35 }
+			modifier = { factor = 0 realm_size >= 55 }
+		}
+	}
+
+	option = {
+		name = eu5_timurid_invasion.2001.refuse
+		trigger = { eu5_timurid_demand_valid_trigger = yes }
+		custom_tooltip = eu5_timurid_invasion.2001.refuse.tt
+		add_internal_flag = dangerous
+		hidden_effect = {
+			remove_character_flag = eu5_timurid_subjugation_pending
+			save_scope_as = timurid_defender
+			scope:timur = { eu5_timurid_campaign_batch_effect = { REFUSAL = yes } }
+		}
+		ai_chance = { base = 300 }
+	}
+
+	option = {
+		name = eu5_timurid_invasion.2001.expired
+		trigger = { eu5_timurid_demand_valid_trigger = no }
+		hidden_effect = { remove_character_flag = eu5_timurid_subjugation_pending }
+	}
+}
+
+eu5_timurid_invasion.2002 = {
+	type = character_event
+	title = eu5_timurid_invasion.2002.t
+	desc = eu5_timurid_invasion.2002.desc
+	theme = war
+	left_portrait = { character = scope:timur animation = personality_bold }
+	option = {
+		name = eu5_timurid_invasion.2002.join
+		trigger = {
+			scope:timur ?= { is_alive = yes is_landed = yes this = title:e_timurids.holder }
+			OR {
+				is_vassal_of = scope:timurid_chagatai_ruler
+				is_tributary_of = scope:timurid_chagatai_ruler
+			}
+		}
+		custom_tooltip = eu5_timurid_invasion.2002.join.tt
+		hidden_effect = {
+			remove_character_flag = eu5_timurid_transfer_pending
+			eu5_timurid_chagatai_subject_transfer_effect = yes
+		}
+	}
+	option = {
+		name = eu5_timurid_invasion.2002.stay
+		hidden_effect = { remove_character_flag = eu5_timurid_transfer_pending }
+	}
+}
+
+# The founder settles after all intended kingdoms have joined the de jure empire.
+eu5_timurid_invasion.1005 = {
+	type = character_event
+	title = eu5_timurid_invasion.1005.t
+	desc = eu5_timurid_invasion.1005.desc
+	theme = realm
+	immediate = {
+		eu5_timurid_settle_as_clan_effect = yes
+	}
+	option = {
+		name = eu5_timurid_invasion.1005.a
+		custom_tooltip = eu5_timurid_invasion.1003.settlement.tt
+	}
+}
