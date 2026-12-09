@@ -1,0 +1,235 @@
+# The slot type is known here, while an unbuilt slot has no district scope.
+eu5_record_starting_special_district_slot = {
+	add_special_district_slot = $DISTRICT$
+	if = {
+		limit = { game_start_date = 1337.4.1 }
+		set_variable = {
+			name = eu5_preview_starting_special_district
+			value = district_type:$DISTRICT$
+			days = 1
+		}
+	}
+}
+
+# The vanilla start-up holy-site selection, retaining the exact district it assigns.
+eu5_record_starting_holy_site_slot = {
+	if = {
+		limit = {
+			has_special_district_slot = no
+		}
+		if = {
+			limit = { $FAITH$ = { religion = religion:islam_religion } }
+			eu5_record_starting_special_district_slot = { DISTRICT = holy_site_mosque_01_district }
+		}
+		else_if = {
+			limit = { $FAITH$ = { religion = religion:christianity_religion } }
+			eu5_record_starting_special_district_slot = { DISTRICT = holy_site_cathedral_01_district }
+		}
+		else_if = {
+			limit = { $FAITH$ = { religion = religion:zoroastrianism_religion } }
+			eu5_record_starting_special_district_slot = { DISTRICT = holy_site_fire_temple_01_district }
+		}
+		else_if = {
+			limit = { $FAITH$ = { religion = religion:buddhism_religion } }
+			eu5_record_starting_special_district_slot = { DISTRICT = holy_site_buddhist_grand_temple_01_district }
+		}
+		else_if = {
+			limit = { $FAITH$ = { religion = religion:shintoism_religion } }
+			eu5_record_starting_special_district_slot = { DISTRICT = holy_site_japanese_temple_01_district }
+		}
+		else_if = {
+			limit = {
+				$FAITH$ = {
+					OR = {
+						religion = religion:taoism_religion
+						religion = religion:confucianism_religion
+					}
+				}
+			}
+			eu5_record_starting_special_district_slot = { DISTRICT = holy_site_chinese_temple_01_district }
+		}
+		else_if = {
+			limit = {
+				$FAITH$ = {
+					religion = {
+						OR = {
+							this = religion:hinduism_religion
+							this = religion:jainism_religion
+							this = religion:tani_religion
+							this = religion:bon_religion
+						}
+					}
+				}
+			}
+			eu5_record_starting_special_district_slot = { DISTRICT = holy_site_indian_grand_temple_01_district }
+		}
+		else_if = {
+			limit = {
+				$FAITH$ = {
+					religion = {
+						OR = {
+							this = religion:satsana_phi_religion
+							this = religion:dayawism_religion
+							this = religion:hantuism_religion
+							this = religion:kaharingan_religion
+							this = religion:tolotang_religion
+							this = religion:aluk_religion
+							this = religion:dab_qhuas_religion
+							this = religion:biliku_religion
+						}
+					}
+				}
+			}
+			eu5_record_starting_special_district_slot = { DISTRICT = holy_site_se_asia_pagan_temple_01_district }
+		}
+		else_if = {
+			limit = { $FAITH$ = { religion = { is_in_family = rf_pagan } } }
+			eu5_record_starting_special_district_slot = { DISTRICT = holy_site_pagan_grand_temple_01_district }
+		}
+		else = {
+			eu5_record_starting_special_district_slot = { DISTRICT = holy_site_other_grand_temple_01_district }
+		}
+	}
+}
+
+eu5_instant_special_district_for_preview = {
+	if = {
+		limit = { has_special_district = no }
+		if = {
+			limit = { has_holding = no }
+			set_holding_type = city_holding
+		}
+		add_special_district = $DISTRICT$
+	}
+}
+
+# Empty 1337 slots from province history. The runtime selection takes precedence
+# wherever the start-up scripts assign a slot to the same province.
+eu5_build_historical_special_districts_for_preview = {
+	province:4 = { eu5_instant_special_district_for_preview = { DISTRICT = generic_university_district } }
+	province:32 = { eu5_instant_special_district_for_preview = { DISTRICT = falun_mines_01_district } }
+	province:81 = { eu5_instant_special_district_for_preview = { DISTRICT = visby_ringmur_01_district } }
+	province:109 = { eu5_instant_special_district_for_preview = { DISTRICT = eu5_kronborg_castle_01_district } }
+	province:111 = { eu5_instant_special_district_for_preview = { DISTRICT = eu5_kastellet_01_district } }
+	province:283 = { eu5_instant_special_district_for_preview = { DISTRICT = heddal_stave_church_01_district } }
+	province:580 = { eu5_instant_special_district_for_preview = { DISTRICT = eu5_bock_casemates_01_district } }
+	province:603 = { eu5_instant_special_district_for_preview = { DISTRICT = eu5_hanseatic_town_hall_01_district } }
+	province:635 = { eu5_instant_special_district_for_preview = { DISTRICT = eu5_berlin_palace_01_district } }
+	province:642 = { eu5_instant_special_district_for_preview = { DISTRICT = eu5_sanssouci_01_district } }
+	province:675 = { eu5_instant_special_district_for_preview = { DISTRICT = holy_site_cologne_cathedral_01_district } }
+	province:816 = { eu5_instant_special_district_for_preview = { DISTRICT = rammelsberg_mines_01_district } }
+	province:837 = { eu5_instant_special_district_for_preview = { DISTRICT = eu5_zwinger_01_district } }
+	province:845 = { eu5_instant_special_district_for_preview = { DISTRICT = eu5_freiberg_mines_01_district } }
+	province:925 = { eu5_instant_special_district_for_preview = { DISTRICT = eu5_belvedere_palace_01_district } }
+	province:982 = { eu5_instant_special_district_for_preview = { DISTRICT = eu5_schonbrunn_palace_01_district } }
+	province:1010 = { eu5_instant_special_district_for_preview = { DISTRICT = schwaz_mines_01_district } }
+	province:1011 = { eu5_instant_special_district_for_preview = { DISTRICT = eu5_ambras_castle_01_district } }
+	province:1175 = { eu5_instant_special_district_for_preview = { DISTRICT = eu5_munich_residenz_01_district } }
+	province:1235 = { eu5_instant_special_district_for_preview = { DISTRICT = kutna_hora_mines_01_district } }
+	province:1278 = { eu5_instant_special_district_for_preview = { DISTRICT = london_bridge_01_district } }
+	province:1450 = { eu5_instant_special_district_for_preview = { DISTRICT = eu5_palace_of_holyroodhouse_01_district } }
+	province:1559 = { eu5_instant_special_district_for_preview = { DISTRICT = eu5_tribes_of_galway_01_district } }
+	province:1714 = { eu5_instant_special_district_for_preview = { DISTRICT = pam_reims_cathedral_01_district } }
+	province:1802 = { eu5_instant_special_district_for_preview = { DISTRICT = notre_dame_01_district } }
+	province:2014 = { eu5_instant_special_district_for_preview = { DISTRICT = pam_palais_de_papes_01_district } }
+	province:2027 = { eu5_instant_special_district_for_preview = { DISTRICT = eu5_rock_of_monaco_01_district } }
+	province:2133 = { eu5_instant_special_district_for_preview = { DISTRICT = alcazar_of_segovia_01_district } }
+	province:2151 = { eu5_instant_special_district_for_preview = { DISTRICT = eu5_general_archive_of_simancas_01_district } }
+	province:2189 = { eu5_instant_special_district_for_preview = { DISTRICT = eu5_consulate_of_bilbao_01_district } }
+	province:2190 = { eu5_instant_special_district_for_preview = { DISTRICT = eu5_bilbao_mines_01_district } }
+	province:2195 = { eu5_instant_special_district_for_preview = { DISTRICT = eu5_camara_comptos_01_district } }
+	province:2275 = { eu5_instant_special_district_for_preview = { DISTRICT = eu5_silk_exchange_valencia_01_district } }
+	province:2279 = { eu5_instant_special_district_for_preview = { DISTRICT = eu5_sa_llotja_de_palma_01_district } }
+	province:2340 = { eu5_instant_special_district_for_preview = { DISTRICT = eu5_tower_of_belem_01_district } }
+	province:2380 = { eu5_instant_special_district_for_preview = { DISTRICT = eu5_el_escorial_palace_01_district } }
+	province:2397 = { eu5_instant_special_district_for_preview = { DISTRICT = eu5_almaden_mines_01_district } }
+	province:2434 = { eu5_instant_special_district_for_preview = { DISTRICT = eu5_royal_atarazanas_seville_01_district } }
+	province:2706 = { eu5_instant_special_district_for_preview = { DISTRICT = eu5_piazza_mines_01_district } }
+	province:2715 = { eu5_instant_special_district_for_preview = { DISTRICT = eu5_mazara_mines_01_district } }
+	province:2737 = { eu5_instant_special_district_for_preview = { DISTRICT = eu5_walls_of_lucca_01_district } }
+	province:2741 = { eu5_instant_special_district_for_preview = { DISTRICT = tower_of_pisa_leaning_district } }
+	province:2742 = { eu5_instant_special_district_for_preview = { DISTRICT = eu5_porto_pisano_01_district } }
+	province:2856 = { eu5_instant_special_district_for_preview = { DISTRICT = kremnica_mines_01_district } }
+	province:2962 = { eu5_instant_special_district_for_preview = { DISTRICT = verespatak_mines_01_district } }
+	province:2985 = { eu5_instant_special_district_for_preview = { DISTRICT = turda_mines_01_district } }
+	province:3184 = { eu5_instant_special_district_for_preview = { DISTRICT = wieliczka_mines_01_district } }
+	province:3745 = { eu5_instant_special_district_for_preview = { DISTRICT = etchmiadzin_cathedral_district } }
+	province:4177 = { eu5_instant_special_district_for_preview = { DISTRICT = eu5_moscow_kremlin_01_district } }
+	province:4645 = { eu5_instant_special_district_for_preview = { DISTRICT = eu5_st_petersburg_academy_01_district } }
+	province:4932 = { eu5_instant_special_district_for_preview = { DISTRICT = eu5_tolmin_mines_01_district } }
+	province:4981 = { eu5_instant_special_district_for_preview = { DISTRICT = eu5_walls_of_ston_01_district } }
+	province:4987 = { eu5_instant_special_district_for_preview = { DISTRICT = srebrenica_mines_01_district } }
+	province:5016 = { eu5_instant_special_district_for_preview = { DISTRICT = trepca_mines_01_district } }
+	province:5036 = { eu5_instant_special_district_for_preview = { DISTRICT = rudnik_mines_01_district } }
+	province:5214 = { eu5_instant_special_district_for_preview = { DISTRICT = kassiopi_castle_district } }
+	province:5246 = { eu5_instant_special_district_for_preview = { DISTRICT = eu5_hexamilion_wall_01_district } }
+	province:5252 = { eu5_instant_special_district_for_preview = { DISTRICT = despot_palace_district } }
+	province:5430 = { eu5_instant_special_district_for_preview = { DISTRICT = buddhas_of_bamian_01_district } }
+	province:5432 = { eu5_instant_special_district_for_preview = { DISTRICT = pansjhir_mines_01_district } }
+	province:5444 = { eu5_instant_special_district_for_preview = { DISTRICT = minarets_and_remains_of_jam_01_district } }
+	province:5510 = { eu5_instant_special_district_for_preview = { DISTRICT = ark_of_bukhara_01_district } }
+	province:5570 = { eu5_instant_special_district_for_preview = { DISTRICT = shah_i_zinda_01_district } }
+	province:5614 = { eu5_instant_special_district_for_preview = { DISTRICT = imam_reza_shrine_01_district } }
+	province:5619 = { eu5_instant_special_district_for_preview = { DISTRICT = nishapur_mines_01_district } }
+	province:5867 = { eu5_instant_special_district_for_preview = { DISTRICT = maiden_tower_district } }
+	province:5942 = { eu5_instant_special_district_for_preview = { DISTRICT = eu5_bodrum_castle_01_district } }
+	province:5966 = { eu5_instant_special_district_for_preview = { DISTRICT = house_of_wisdom_01_district } }
+	province:5970 = { eu5_instant_special_district_for_preview = { DISTRICT = palace_of_ctesiphon_01_district } }
+	province:6007 = { eu5_instant_special_district_for_preview = { DISTRICT = holy_site_great_mosque_of_samarra_01_district } }
+	province:6755 = { eu5_instant_special_district_for_preview = { DISTRICT = soltaniyeh_01_district } }
+	province:6875 = { eu5_instant_special_district_for_preview = { DISTRICT = alamut_castle_01_district } }
+	province:6883 = { eu5_instant_special_district_for_preview = { DISTRICT = great_wall_of_gorgan_01_district } }
+	province:6889 = { eu5_instant_special_district_for_preview = { DISTRICT = great_wall_of_gorgan_01_district } }
+	province:7437 = { eu5_instant_special_district_for_preview = { DISTRICT = fengtian_mines_01_district } }
+	province:7616 = { eu5_instant_special_district_for_preview = { DISTRICT = sado_mines_01_district } }
+	province:8379 = { eu5_instant_special_district_for_preview = { DISTRICT = burkhan_khaldun_01_district } }
+	province:9255 = { eu5_instant_special_district_for_preview = { DISTRICT = eu5_xincheng_annan_mines_01_district } }
+	province:10118 = { eu5_instant_special_district_for_preview = { DISTRICT = hetian_mines_01_district } }
+	province:11775 = { eu5_instant_special_district_for_preview = { DISTRICT = zawar_mines_01_district } }
+	province:11835 = { eu5_instant_special_district_for_preview = { DISTRICT = eu5_sikar_mines_01_district } }
+	province:11988 = { eu5_instant_special_district_for_preview = { DISTRICT = kollur_mines_01_district } }
+	province:12296 = { eu5_instant_special_district_for_preview = { DISTRICT = eu5_wat_chaiwatthanaram_01_district } }
+	province:12536 = { eu5_instant_special_district_for_preview = { DISTRICT = phnom_dek_mines_01_district } }
+	province:14040 = { eu5_instant_special_district_for_preview = { DISTRICT = allaq_mines_01_district } }
+	province:14594 = { eu5_instant_special_district_for_preview = { DISTRICT = eu5_ksar_ait_benhaddou_01_district } }
+	province:14680 = { eu5_instant_special_district_for_preview = { DISTRICT = eu5_hassan_tower_01_district } }
+	province:14721 = { eu5_instant_special_district_for_preview = { DISTRICT = eu5_great_mosque_algiers_01_district } }
+	province:14742 = { eu5_instant_special_district_for_preview = { DISTRICT = eu5_qalat_al_mashwar_01_district } }
+	province:15153 = { eu5_instant_special_district_for_preview = { DISTRICT = eu5_great_zimbabwe_01_district } }
+	province:15240 = { eu5_instant_special_district_for_preview = { DISTRICT = walls_of_benin_01_district } }
+	province:15281 = { eu5_instant_special_district_for_preview = { DISTRICT = mali_mines_01_district } }
+	province:15431 = { eu5_instant_special_district_for_preview = { DISTRICT = eu5_nounkonkan_mines_01_district } }
+	province:15433 = { eu5_instant_special_district_for_preview = { DISTRICT = eu5_kouroussa_mines_01_district } }
+	province:15502 = { eu5_instant_special_district_for_preview = { DISTRICT = takkeda_mines_01_district } }
+	province:15625 = { eu5_instant_special_district_for_preview = { DISTRICT = ijil_mines_01_district } }
+	province:15665 = { eu5_instant_special_district_for_preview = { DISTRICT = mali_mines_01_district } }
+	province:15666 = { eu5_instant_special_district_for_preview = { DISTRICT = mali_mines_01_district } }
+	province:15738 = { eu5_instant_special_district_for_preview = { DISTRICT = taghaza_mines_01_district } }
+	province:15739 = { eu5_instant_special_district_for_preview = { DISTRICT = eu5_taoudenni_mines_01_district } }
+	province:15763 = { eu5_instant_special_district_for_preview = { DISTRICT = holy_site_great_mosque_of_djenne_01_district } }
+	province:17031 = { eu5_instant_special_district_for_preview = { DISTRICT = eu5_woodhenge_of_cahokia_01_district } }
+	province:17485 = { eu5_instant_special_district_for_preview = { DISTRICT = eu5_pyramids_of_teotihuacan_01_district } }
+	province:17489 = { eu5_instant_special_district_for_preview = { DISTRICT = eu5_great_temple_tenochtitlan_01_district } }
+	province:17607 = { eu5_instant_special_district_for_preview = { DISTRICT = eu5_great_pyramid_cholula_01_district } }
+	province:17682 = { eu5_instant_special_district_for_preview = { DISTRICT = eu5_burned_palace_tula_01_district } }
+	province:17696 = { eu5_instant_special_district_for_preview = { DISTRICT = eu5_mo_o_ti_mines_01_district } }
+	province:17722 = { eu5_instant_special_district_for_preview = { DISTRICT = eu5_tomb_of_pakal_01_district } }
+	province:17736 = { eu5_instant_special_district_for_preview = { DISTRICT = eu5_chichen_itza_observatory_01_district } }
+	province:17811 = { eu5_instant_special_district_for_preview = { DISTRICT = eu5_ruins_of_yax_mutal_01_district } }
+	province:18174 = { eu5_instant_special_district_for_preview = { DISTRICT = eu5_cliff_palace_mesa_verde_01_district } }
+	province:18213 = { eu5_instant_special_district_for_preview = { DISTRICT = eu5_zain_mines_01_district } }
+	province:19658 = { eu5_instant_special_district_for_preview = { DISTRICT = eu5_palaces_of_chan_chan_01_district } }
+	province:19665 = { eu5_instant_special_district_for_preview = { DISTRICT = eu5_sacred_city_caral_01_district } }
+	province:19670 = { eu5_instant_special_district_for_preview = { DISTRICT = eu5_oracle_of_pachacamac_01_district } }
+	province:19816 = { eu5_instant_special_district_for_preview = { DISTRICT = eu5_llacsapallanca_mines_01_district } }
+	province:19862 = { eu5_instant_special_district_for_preview = { DISTRICT = eu5_gate_of_the_sun_tiwanaku_01_district } }
+	province:19884 = { eu5_instant_special_district_for_preview = { DISTRICT = eu5_ccantumarcani_mines_01_district } }
+	province:19903 = { eu5_instant_special_district_for_preview = { DISTRICT = eu5_sacsayhuaman_01_district } }
+	province:19911 = { eu5_instant_special_district_for_preview = { DISTRICT = eu5_machu_picchu_01_district } }
+	# Admiralties normally assigned when forming the Netherlands.
+	title:b_amsterdam.title_province = { eu5_instant_special_district_for_preview = { DISTRICT = eu5_amsterdam_admiralty_01_district } }
+	title:b_rotterdam.title_province = { eu5_instant_special_district_for_preview = { DISTRICT = eu5_rotterdam_admiralty_01_district } }
+	title:b_middelburg.title_province = { eu5_instant_special_district_for_preview = { DISTRICT = eu5_zeeland_admiralty_01_district } }
+	title:b_hoorn.title_province = { eu5_instant_special_district_for_preview = { DISTRICT = eu5_west_friesland_admiralty_01_district } }
+	title:b_harlingen.title_province = { eu5_instant_special_district_for_preview = { DISTRICT = eu5_friesland_admiralty_01_district } }
+}

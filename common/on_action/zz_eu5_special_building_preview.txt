@@ -1,0 +1,21 @@
+on_game_start_after_lobby = {
+	on_actions = { eu5_apply_special_building_preview }
+}
+
+eu5_apply_special_building_preview = {
+	trigger = { game_start_date = 1337.4.1 }
+	effect = {
+		if = {
+			limit = { has_game_rule = eu5_special_building_preview_on }
+			every_special_district_province = {
+				limit = { has_variable = eu5_preview_starting_special_district }
+				eu5_instant_special_district_for_preview = { DISTRICT = var:eu5_preview_starting_special_district }
+			}
+			eu5_build_historical_special_districts_for_preview = yes
+		}
+		every_special_district_province = {
+			limit = { has_variable = eu5_preview_starting_special_district }
+			remove_variable = eu5_preview_starting_special_district
+		}
+	}
+}
