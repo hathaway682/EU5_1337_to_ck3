@@ -1,0 +1,21 @@
+eu5_unlock_columbian_good_potential_effect = {
+	set_variable = { name = eu5_columbian_good_$GOOD_KEY$ value = yes }
+	custom_tooltip = eu5_columbian_good_potential_unlocked_tt
+	situation:columbian_exchange ?= {
+		trigger_situation_catalyst = { catalyst = catalyst_eu5_columbian_transplant }
+	}
+}
+
+# Culture scope, shared by the interaction and the AI pulse.
+eu5_columbian_learn_innovation_effect = {
+	if = {
+		limit = { eu5_research_current_available_trigger = yes }
+		custom_tooltip = eu5_columbian_learn_current_tt
+		hidden_effect = { eu5_research_award_current_effect = yes }
+	}
+	else_if = {
+		limit = { eu5_research_next_available_trigger = yes }
+		custom_tooltip = eu5_columbian_learn_next_tt
+		hidden_effect = { eu5_research_award_next_effect = yes }
+	}
+}

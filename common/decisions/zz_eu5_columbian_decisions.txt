@@ -1,0 +1,45 @@
+eu5_absorb_foreign_institutions_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/tgp_silk_road.dds" }
+	desc = eu5_absorb_foreign_institutions_decision_desc
+	selection_tooltip = eu5_absorb_foreign_institutions_decision_tooltip
+	confirm_text = eu5_absorb_foreign_institutions_decision_confirm
+
+	is_shown = {
+		exists = situation:columbian_exchange
+		is_landed = yes
+		NOT = { government_has_flag = government_is_wilderness }
+		eu5_is_native_american_culture_trigger = yes
+	}
+	is_valid = {
+		custom_tooltip = {
+			text = eu5_columbian_institution_contact_tt
+			any_ruler = {
+				eu5_columbian_foreign_contact_trigger = { LOOKER = root }
+				OR = {
+					culture = { has_cultural_era_or_later = culture_era_eu5_discovery }
+					AND = {
+						culture = { has_cultural_era_or_later = culture_era_early_medieval }
+						root.culture = { NOT = { has_cultural_era_or_later = culture_era_early_medieval } }
+					}
+					AND = {
+						culture = { has_cultural_era_or_later = culture_era_high_medieval }
+						root.culture = { NOT = { has_cultural_era_or_later = culture_era_high_medieval } }
+					}
+					AND = {
+						culture = { has_cultural_era_or_later = culture_era_late_medieval }
+						root.culture = { NOT = { has_cultural_era_or_later = culture_era_late_medieval } }
+					}
+				}
+			}
+		}
+	}
+	cost = { gold = 150 prestige = 100 }
+	cooldown = { years = 5 }
+	effect = {
+		capital_county = { change_prosperity_level = 1 }
+		add_character_modifier = { modifier = eu5_columbian_institution_absorption_modifier years = 5 }
+	}
+	ai_check_interval_by_tier = { barony = 0 county = 60 duchy = 60 kingdom = 60 empire = 60 hegemony = 60 }
+	ai_potential = { is_ai = yes gold >= 250 }
+	ai_will_do = { base = 50 }
+}

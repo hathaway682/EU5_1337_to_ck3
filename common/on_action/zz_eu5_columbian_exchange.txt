@@ -1,0 +1,171 @@
+yearly_global_pulse = {
+	on_actions = { eu5_columbian_exchange_yearly_pulse }
+}
+
+yearly_playable_pulse = {
+	on_actions = { eu5_columbian_exchange_ai_pulse }
+}
+
+eu5_columbian_exchange_yearly_pulse = {
+	effect = {
+		if = {
+			limit = {
+				NOT = { has_global_variable = eu5_columbian_exchange_started }
+				NOT = { exists = situation:columbian_exchange }
+				any_living_character = {
+					is_landed = yes
+					NOT = { government_has_flag = government_is_wilderness }
+					culture = { has_cultural_era_or_later = culture_era_eu5_absolutism }
+				}
+				any_county_in_region = {
+					region = eu5_continent_america
+					is_wilderness_county_trigger = no
+					holder.top_liege ?= { NOT = { eu5_is_native_american_culture_trigger = yes } }
+				}
+			}
+			set_global_variable = { name = eu5_columbian_exchange_started value = yes }
+			set_global_variable = { name = eu5_columbian_exchange_start_year value = current_year }
+			set_global_variable = { name = eu5_columbian_exchange_minimum_duration value = yes years = 30 }
+			start_situation = { type = columbian_exchange start_phase = phase_initial_exchange }
+		}
+		if = {
+			limit = {
+				exists = situation:columbian_exchange
+				NOT = { has_global_variable = eu5_columbian_exchange_minimum_duration }
+				any_living_character = {
+					is_landed = yes
+					NOT = { government_has_flag = government_is_wilderness }
+					culture = { has_cultural_era_or_later = culture_era_eu5_revolutions }
+				}
+			}
+			situation:columbian_exchange = { end_situation = yes }
+		}
+	}
+}
+
+eu5_columbian_exchange_ai_pulse = {
+	trigger = {
+		exists = situation:columbian_exchange
+		is_ai = yes
+		is_landed = yes
+		NOT = { government_has_flag = government_is_wilderness }
+		is_at_war = no
+	}
+
+	effect = {
+		if = {
+			limit = { gold >= 250 prestige >= 100 }
+			random = {
+				chance = 15
+				random_sub_realm_county = {
+					limit = {
+						OR = {
+							eu5_columbian_nw_eligible_trigger = yes
+							eu5_columbian_ow_eligible_trigger = yes
+						}
+					}
+					if = {
+						limit = { eu5_columbian_ow_eligible_trigger = yes }
+						random_list = {
+							1 = {
+								trigger = { eu5_columbian_grain_eligible_trigger = yes }
+								eu5_unlock_columbian_good_potential_effect = { GOOD_KEY = grain }
+							}
+							1 = {
+								trigger = { eu5_columbian_rice_eligible_trigger = yes }
+								eu5_unlock_columbian_good_potential_effect = { GOOD_KEY = rice }
+							}
+							1 = {
+								trigger = { eu5_columbian_millet_eligible_trigger = yes }
+								eu5_unlock_columbian_good_potential_effect = { GOOD_KEY = millet }
+							}
+							1 = {
+								trigger = { eu5_columbian_coffee_eligible_trigger = yes }
+								eu5_unlock_columbian_good_potential_effect = { GOOD_KEY = coffee }
+							}
+							1 = {
+								trigger = { eu5_columbian_cotton_eligible_trigger = yes }
+								eu5_unlock_columbian_good_potential_effect = { GOOD_KEY = cotton }
+							}
+							1 = {
+								trigger = { eu5_columbian_sugar_eligible_trigger = yes }
+								eu5_unlock_columbian_good_potential_effect = { GOOD_KEY = sugar }
+							}
+							1 = {
+								trigger = { eu5_columbian_wine_eligible_trigger = yes }
+								eu5_unlock_columbian_good_potential_effect = { GOOD_KEY = wine }
+							}
+							1 = {
+								trigger = { eu5_columbian_oil_eligible_trigger = yes }
+								eu5_unlock_columbian_good_potential_effect = { GOOD_KEY = oil }
+							}
+							1 = {
+								trigger = { eu5_columbian_cattle_eligible_trigger = yes }
+								eu5_unlock_columbian_good_potential_effect = { GOOD_KEY = cattle }
+							}
+							1 = {
+								trigger = { eu5_columbian_horses_eligible_trigger = yes }
+								eu5_unlock_columbian_good_potential_effect = { GOOD_KEY = horses }
+							}
+							1 = {
+								trigger = { eu5_columbian_wool_eligible_trigger = yes }
+								eu5_unlock_columbian_good_potential_effect = { GOOD_KEY = wool }
+							}
+							1 = {
+								trigger = { eu5_columbian_honey_eligible_trigger = yes }
+								eu5_unlock_columbian_good_potential_effect = { GOOD_KEY = honey }
+							}
+						}
+					}
+					else = {
+						random_list = {
+							1 = {
+								trigger = { eu5_columbian_tobacco_eligible_trigger = yes }
+								eu5_unlock_columbian_good_potential_effect = { GOOD_KEY = tobacco }
+							}
+							1 = {
+								trigger = { eu5_columbian_cacao_eligible_trigger = yes }
+								eu5_unlock_columbian_good_potential_effect = { GOOD_KEY = cacao }
+							}
+							1 = {
+								trigger = { eu5_columbian_maize_eligible_trigger = yes }
+								eu5_unlock_columbian_good_potential_effect = { GOOD_KEY = maize }
+							}
+							1 = {
+								trigger = { eu5_columbian_potatoes_eligible_trigger = yes }
+								eu5_unlock_columbian_good_potential_effect = { GOOD_KEY = potatoes }
+							}
+						}
+					}
+					root = {
+						add_gold = -100
+						add_prestige = -50
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				prestige >= 150
+				piety >= 50
+				NOT = { has_variable = eu5_ai_learn_cooldown }
+				eu5_is_native_american_culture_trigger = yes
+			}
+			random = {
+				chance = 20
+				random_ruler = {
+					only_independent = yes
+					limit = {
+						highest_held_title_tier >= tier_kingdom
+						eu5_columbian_foreign_contact_trigger = { LOOKER = root }
+					}
+					add_opinion = { target = root modifier = eu5_columbian_learned_from_foreigners_opinion }
+					root = {
+						culture = { eu5_columbian_learn_innovation_effect = yes }
+						set_variable = { name = eu5_ai_learn_cooldown value = yes years = 2 }
+					}
+				}
+			}
+		}
+	}
+}

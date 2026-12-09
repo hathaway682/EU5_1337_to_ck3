@@ -1,0 +1,78 @@
+columbian_exchange = {
+	is_unique = yes
+	situation_group_type = minor
+	map_mode = participant_groups_inside_realm
+	gui_window_name = "window_situation"
+	gui_participation_window_name = "window_situation_participation"
+	illustration = "gfx/interface/illustrations/decisions/tgp_silk_road.dds"
+	icon = { reference = "gfx/interface/icons/situation_types/silk_road_situation.dds" }
+	on_start = {
+		every_situation_participant = { trigger_event = eu5_columbian_exchange.0001 }
+	}
+	on_end = {
+		every_situation_participant = { trigger_event = eu5_columbian_exchange.0002 }
+	}
+
+	sub_regions = {
+		old_world_exchange = {
+			geographical_regions = { eu5_continent_europe eu5_continent_asia eu5_continent_africa }
+			map_color = { 193 151 77 }
+		}
+		new_world_exchange = {
+			geographical_regions = { eu5_continent_america eu5_continent_oceania }
+			map_color = { 73 151 123 }
+		}
+	}
+	participant_groups = {
+		old_world_traders = {
+			icon = "gfx/interface/icons/silk_road_group_types/icon_silk_road_realm.dds"
+			require_capital_in_sub_region = yes
+			is_character_valid = {
+				is_landed = yes
+				NOT = { government_has_flag = government_is_wilderness }
+				NOT = { eu5_is_native_american_culture_trigger = yes }
+			}
+			map_color = { 193 151 77 }
+		}
+		new_world_peoples = {
+			icon = "gfx/interface/icons/silk_road_group_types/icon_silk_road_domain.dds"
+			require_capital_in_sub_region = yes
+			is_character_valid = {
+				is_landed = yes
+				NOT = { government_has_flag = government_is_wilderness }
+				eu5_is_native_american_culture_trigger = yes
+			}
+			map_color = { 73 151 123 }
+		}
+	}
+	start_phase = phase_initial_exchange
+	phases = {
+		phase_initial_exchange = {
+			icon = "gfx/interface/icons/situation_types/silk_road_situation.dds"
+			future_phases = {
+				phase_flourishing_exchange = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_eu5_columbian_transplant = 10 }
+				}
+			}
+		}
+		phase_flourishing_exchange = {
+			icon = "gfx/interface/icons/situation_types/silk_road_situation.dds"
+			modifier_sets = {
+				eu5_columbian_exchange_effects = {
+					icon = "gfx/interface/icons/modifiers/goods_positive.dds"
+					all = {
+						character_modifier = { agricultural_tax_mult = 0.05 commerce_tax_mult = 0.02 }
+						county_modifier = { prosperity_growth_factor = 0.05 }
+					}
+					new_world_peoples = {
+						character_modifier = { cultural_head_fascination_mult = 0.1 }
+					}
+				}
+			}
+		}
+	}
+
+	situation_decisions = { eu5_absorb_foreign_institutions_decision }
+}

@@ -1,0 +1,834 @@
+aod_minor_tobacco_1 = {
+	construction_time = construction_time_6_months
+
+	can_construct_potential = {
+		OR = {
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_tobacco }
+			county = { has_variable = eu5_columbian_good_tobacco }
+		}
+		NOT = {
+			has_building_or_higher = aod_tobacco_resource_building_1
+		}
+	}
+
+	can_construct_showing_failures_only = {
+		culture = { has_innovation = innovation_crop_rotation }
+	}
+	
+	is_enabled = {
+		
+	}
+
+	show_disabled = yes
+	
+	can_construct = {
+	}
+
+	cost_gold = resource_district_normal_tier_1_cost
+
+	province_modifier = {
+		trade_good_tobacco_production_add = minor_grain_output_1
+	}
+	province_government_modifier = {
+		not_parameter = government_is_tribal
+		monthly_agricultural_tax = secondary_resource_building_income_1
+	}
+	province_government_modifier = {
+		parameter = government_is_tribal
+		monthly_agricultural_tax = secondary_resource_building_income_1_tribal
+	}
+	
+	on_complete = {
+
+	}
+
+	next_building = aod_minor_tobacco_2
+	type_icon = "district_buildings/aod_tobacco_district.dds"
+	
+	ai_value = {
+		base = 10
+		ai_resource_building_need_modifier = { GOOD = trade_good_tobacco }
+		directive_to_build_economy_modifier = yes
+		ai_market_shortage_modifier = { GOOD = trade_good_tobacco }
+		ai_resource_new_building_modifier = yes
+	}
+}
+
+aod_minor_tobacco_2 = {
+	construction_time = construction_time_9_months
+
+	can_construct_potential = {
+		OR = {
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_tobacco }
+			county = { has_variable = eu5_columbian_good_tobacco }
+		}
+		NOT = {
+			has_building_or_higher = aod_tobacco_resource_building_1
+		}
+	}
+
+	can_construct_showing_failures_only = {
+		building_farmed_early_medieval_trigger = yes
+	}
+	
+	is_enabled = {
+
+	}
+
+	show_disabled = yes
+	
+	can_construct = {
+	}
+
+	cost_gold = resource_district_normal_tier_2_cost
+
+	province_modifier = { #Base increase
+		trade_good_tobacco_production_add = minor_grain_output_2
+	}
+	province_government_modifier = {
+		not_parameter = government_is_tribal
+		monthly_agricultural_tax = secondary_resource_building_income_2
+	}
+	province_government_modifier = {
+		parameter = government_is_tribal
+		monthly_agricultural_tax = secondary_resource_building_income_2_tribal
+	}
+
+	on_complete = {
+
+	}
+
+	next_building = aod_minor_tobacco_3
+	
+	ai_value = {
+		base = 10
+		ai_resource_building_need_modifier = { GOOD = trade_good_tobacco }
+		directive_to_build_economy_modifier = yes
+		ai_market_shortage_modifier = { GOOD = trade_good_tobacco }
+		ai_resource_building_upgrade_modifier = { LEVEL = 2 }
+	}
+}
+
+aod_minor_tobacco_3 = {
+	construction_time = construction_time_1_year
+
+	can_construct_potential = {
+		OR = {
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_tobacco }
+			county = { has_variable = eu5_columbian_good_tobacco }
+		}
+		NOT = {
+			has_building_or_higher = aod_tobacco_resource_building_1
+		}
+	}
+
+	can_construct_showing_failures_only = {
+		building_farmed_high_medieval_trigger = yes
+	}
+	
+	is_enabled = {
+
+	}
+
+	show_disabled = yes
+	
+	can_construct = {
+	}
+
+	cost_gold = resource_district_normal_tier_3_cost
+
+	province_modifier = { #Base increase
+		trade_good_tobacco_production_add = minor_grain_output_3
+	}
+	province_government_modifier = {
+		not_parameter = government_is_tribal
+		monthly_agricultural_tax = secondary_resource_building_income_3
+	}
+	province_government_modifier = {
+		parameter = government_is_tribal
+		monthly_agricultural_tax = secondary_resource_building_income_3_tribal
+	}
+	
+	on_complete = {
+
+	}
+
+	
+	ai_value = {
+		base = 10
+		ai_resource_building_need_modifier = { GOOD = trade_good_tobacco }
+		directive_to_build_economy_modifier = yes
+		ai_market_shortage_modifier = { GOOD = trade_good_tobacco }
+		ai_resource_building_upgrade_modifier = { LEVEL = 3 }
+	}
+}
+
+
+
+aod_minor_cacao_1 = {
+	construction_time = construction_time_6_months
+
+	can_construct_potential = {
+		OR = {
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_cacao }
+			county = { has_variable = eu5_columbian_good_cacao }
+		}
+		NOT = {
+			has_building_or_higher = aod_cacao_resource_building_1
+		}
+	}
+
+	can_construct_showing_failures_only = {
+		culture = { has_innovation = innovation_crop_rotation }
+	}
+	
+	is_enabled = {
+		
+	}
+
+	show_disabled = yes
+	
+	can_construct = {
+	}
+
+	cost_gold = resource_district_normal_tier_1_cost
+
+	province_modifier = {
+		trade_good_cacao_production_add = minor_grain_output_1
+	}
+	province_government_modifier = {
+		not_parameter = government_is_tribal
+		monthly_agricultural_tax = secondary_resource_building_income_1
+	}
+	province_government_modifier = {
+		parameter = government_is_tribal
+		monthly_agricultural_tax = secondary_resource_building_income_1_tribal
+	}
+	
+	on_complete = {
+
+	}
+
+	next_building = aod_minor_cacao_2
+	type_icon = "district_buildings/aod_cacao_district.dds"
+	
+	ai_value = {
+		base = 10
+		ai_resource_building_need_modifier = { GOOD = trade_good_cacao }
+		directive_to_build_economy_modifier = yes
+		ai_market_shortage_modifier = { GOOD = trade_good_cacao }
+		ai_resource_new_building_modifier = yes
+	}
+}
+
+aod_minor_cacao_2 = {
+	construction_time = construction_time_9_months
+
+	can_construct_potential = {
+		OR = {
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_cacao }
+			county = { has_variable = eu5_columbian_good_cacao }
+		}
+		NOT = {
+			has_building_or_higher = aod_cacao_resource_building_1
+		}
+	}
+
+	can_construct_showing_failures_only = {
+		building_farmed_early_medieval_trigger = yes
+	}
+	
+	is_enabled = {
+
+	}
+
+	show_disabled = yes
+	
+	can_construct = {
+	}
+
+	cost_gold = resource_district_normal_tier_2_cost
+
+	province_modifier = { #Base increase
+		trade_good_cacao_production_add = minor_grain_output_2
+	}
+	province_government_modifier = {
+		not_parameter = government_is_tribal
+		monthly_agricultural_tax = secondary_resource_building_income_2
+	}
+	province_government_modifier = {
+		parameter = government_is_tribal
+		monthly_agricultural_tax = secondary_resource_building_income_2_tribal
+	}
+
+	on_complete = {
+
+	}
+
+	next_building = aod_minor_cacao_3
+	
+	ai_value = {
+		base = 10
+		ai_resource_building_need_modifier = { GOOD = trade_good_cacao }
+		directive_to_build_economy_modifier = yes
+		ai_market_shortage_modifier = { GOOD = trade_good_cacao }
+		ai_resource_building_upgrade_modifier = { LEVEL = 2 }
+	}
+}
+
+aod_minor_cacao_3 = {
+	construction_time = construction_time_1_year
+
+	can_construct_potential = {
+		OR = {
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_cacao }
+			county = { has_variable = eu5_columbian_good_cacao }
+		}
+		NOT = {
+			has_building_or_higher = aod_cacao_resource_building_1
+		}
+	}
+
+	can_construct_showing_failures_only = {
+		building_farmed_high_medieval_trigger = yes
+	}
+	
+	is_enabled = {
+
+	}
+
+	show_disabled = yes
+	
+	can_construct = {
+	}
+
+	cost_gold = resource_district_normal_tier_3_cost
+
+	province_modifier = { #Base increase
+		trade_good_cacao_production_add = minor_grain_output_3
+	}
+	province_government_modifier = {
+		not_parameter = government_is_tribal
+		monthly_agricultural_tax = secondary_resource_building_income_3
+	}
+	province_government_modifier = {
+		parameter = government_is_tribal
+		monthly_agricultural_tax = secondary_resource_building_income_3_tribal
+	}
+	
+	on_complete = {
+
+	}
+
+	
+	ai_value = {
+		base = 10
+		ai_resource_building_need_modifier = { GOOD = trade_good_cacao }
+		directive_to_build_economy_modifier = yes
+		ai_market_shortage_modifier = { GOOD = trade_good_cacao }
+		ai_resource_building_upgrade_modifier = { LEVEL = 3 }
+	}
+}
+
+
+
+aod_minor_maize_1 = {
+	construction_time = construction_time_6_months
+
+	can_construct_potential = {
+		OR = {
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_maize }
+			county = { has_variable = eu5_columbian_good_maize }
+		}
+		NOT = {
+			has_building_or_higher = aod_maize_resource_building_1
+		}
+	}
+
+	can_construct_showing_failures_only = {
+		culture = { has_innovation = innovation_crop_rotation }
+	}
+	
+	is_enabled = {
+		
+	}
+
+	show_disabled = yes
+	
+	can_construct = {
+	}
+
+	cost_gold = resource_district_normal_tier_1_cost
+
+	province_modifier = {
+		trade_good_maize_production_add = minor_grain_output_1
+	}
+	province_government_modifier = {
+		not_parameter = government_is_tribal
+		monthly_agricultural_tax = secondary_resource_building_income_1
+	}
+	province_government_modifier = {
+		parameter = government_is_tribal
+		monthly_agricultural_tax = secondary_resource_building_income_1_tribal
+	}
+	
+	on_complete = {
+
+	}
+
+	next_building = aod_minor_maize_2
+	type_icon = "district_buildings/aod_maize_district.dds"
+	
+	ai_value = {
+		base = 10
+		ai_resource_building_need_category_modifier = { GOOD = trade_good_maize CATEGORY = trade_category_cereals }
+		directive_to_build_economy_modifier = yes
+		ai_market_category_shortage_modifier = { GOOD = trade_good_maize CATEGORY = trade_category_cereals }
+		ai_resource_new_building_modifier = yes
+	}
+}
+
+aod_minor_maize_2 = {
+	construction_time = construction_time_9_months
+
+	can_construct_potential = {
+		OR = {
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_maize }
+			county = { has_variable = eu5_columbian_good_maize }
+		}
+		NOT = {
+			has_building_or_higher = aod_maize_resource_building_1
+		}
+	}
+
+	can_construct_showing_failures_only = {
+		building_farmed_early_medieval_trigger = yes
+	}
+	
+	is_enabled = {
+
+	}
+
+	show_disabled = yes
+	
+	can_construct = {
+	}
+
+	cost_gold = resource_district_normal_tier_2_cost
+
+	province_modifier = { #Base increase
+		trade_good_maize_production_add = minor_grain_output_2
+	}
+	province_government_modifier = {
+		not_parameter = government_is_tribal
+		monthly_agricultural_tax = secondary_resource_building_income_2
+	}
+	province_government_modifier = {
+		parameter = government_is_tribal
+		monthly_agricultural_tax = secondary_resource_building_income_2_tribal
+	}
+
+	on_complete = {
+
+	}
+
+	next_building = aod_minor_maize_3
+	
+	ai_value = {
+		base = 10
+		ai_resource_building_need_category_modifier = { GOOD = trade_good_maize CATEGORY = trade_category_cereals }
+		directive_to_build_economy_modifier = yes
+		ai_market_category_shortage_modifier = { GOOD = trade_good_maize CATEGORY = trade_category_cereals }
+		ai_resource_building_upgrade_modifier = { LEVEL = 2 }
+	}
+}
+
+aod_minor_maize_3 = {
+	construction_time = construction_time_1_year
+
+	can_construct_potential = {
+		OR = {
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_maize }
+			county = { has_variable = eu5_columbian_good_maize }
+		}
+		NOT = {
+			has_building_or_higher = aod_maize_resource_building_1
+		}
+	}
+
+	can_construct_showing_failures_only = {
+		building_farmed_high_medieval_trigger = yes
+	}
+	
+	is_enabled = {
+
+	}
+
+	show_disabled = yes
+	
+	can_construct = {
+	}
+
+	cost_gold = resource_district_normal_tier_3_cost
+
+	province_modifier = { #Base increase
+		trade_good_maize_production_add = minor_grain_output_3
+	}
+	province_government_modifier = {
+		not_parameter = government_is_tribal
+		monthly_agricultural_tax = secondary_resource_building_income_3
+	}
+	province_government_modifier = {
+		parameter = government_is_tribal
+		monthly_agricultural_tax = secondary_resource_building_income_3_tribal
+	}
+	
+	on_complete = {
+
+	}
+
+	
+	ai_value = {
+		base = 10
+		ai_resource_building_need_category_modifier = { GOOD = trade_good_maize CATEGORY = trade_category_cereals }
+		directive_to_build_economy_modifier = yes
+		ai_market_category_shortage_modifier = { GOOD = trade_good_maize CATEGORY = trade_category_cereals }
+		ai_resource_building_upgrade_modifier = { LEVEL = 3 }
+	}
+}
+
+
+
+aod_minor_potatoes_1 = {
+	construction_time = construction_time_6_months
+
+	can_construct_potential = {
+		OR = {
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_potatoes }
+			county = { has_variable = eu5_columbian_good_potatoes }
+		}
+		NOT = {
+			has_building_or_higher = aod_potatoes_resource_building_1
+		}
+	}
+
+	can_construct_showing_failures_only = {
+		culture = { has_innovation = innovation_crop_rotation }
+	}
+	
+	is_enabled = {
+		
+	}
+
+	show_disabled = yes
+	
+	can_construct = {
+	}
+
+	cost_gold = resource_district_normal_tier_1_cost
+
+	province_modifier = {
+		trade_good_potatoes_production_add = minor_grain_output_1
+	}
+	province_government_modifier = {
+		not_parameter = government_is_tribal
+		monthly_agricultural_tax = secondary_resource_building_income_1
+	}
+	province_government_modifier = {
+		parameter = government_is_tribal
+		monthly_agricultural_tax = secondary_resource_building_income_1_tribal
+	}
+	
+	on_complete = {
+
+	}
+
+	next_building = aod_minor_potatoes_2
+	type_icon = "district_buildings/aod_potatoes_district.dds"
+	
+	ai_value = {
+		base = 10
+		ai_resource_building_need_category_modifier = { GOOD = trade_good_potatoes CATEGORY = trade_category_cereals }
+		directive_to_build_economy_modifier = yes
+		ai_market_category_shortage_modifier = { GOOD = trade_good_potatoes CATEGORY = trade_category_cereals }
+		ai_resource_new_building_modifier = yes
+	}
+}
+
+aod_minor_potatoes_2 = {
+	construction_time = construction_time_9_months
+
+	can_construct_potential = {
+		OR = {
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_potatoes }
+			county = { has_variable = eu5_columbian_good_potatoes }
+		}
+		NOT = {
+			has_building_or_higher = aod_potatoes_resource_building_1
+		}
+	}
+
+	can_construct_showing_failures_only = {
+		building_farmed_early_medieval_trigger = yes
+	}
+	
+	is_enabled = {
+
+	}
+
+	show_disabled = yes
+	
+	can_construct = {
+	}
+
+	cost_gold = resource_district_normal_tier_2_cost
+
+	province_modifier = { #Base increase
+		trade_good_potatoes_production_add = minor_grain_output_2
+	}
+	province_government_modifier = {
+		not_parameter = government_is_tribal
+		monthly_agricultural_tax = secondary_resource_building_income_2
+	}
+	province_government_modifier = {
+		parameter = government_is_tribal
+		monthly_agricultural_tax = secondary_resource_building_income_2_tribal
+	}
+
+	on_complete = {
+
+	}
+
+	next_building = aod_minor_potatoes_3
+	
+	ai_value = {
+		base = 10
+		ai_resource_building_need_category_modifier = { GOOD = trade_good_potatoes CATEGORY = trade_category_cereals }
+		directive_to_build_economy_modifier = yes
+		ai_market_category_shortage_modifier = { GOOD = trade_good_potatoes CATEGORY = trade_category_cereals }
+		ai_resource_building_upgrade_modifier = { LEVEL = 2 }
+	}
+}
+
+aod_minor_potatoes_3 = {
+	construction_time = construction_time_1_year
+
+	can_construct_potential = {
+		OR = {
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_potatoes }
+			county = { has_variable = eu5_columbian_good_potatoes }
+		}
+		NOT = {
+			has_building_or_higher = aod_potatoes_resource_building_1
+		}
+	}
+
+	can_construct_showing_failures_only = {
+		building_farmed_high_medieval_trigger = yes
+	}
+	
+	is_enabled = {
+
+	}
+
+	show_disabled = yes
+	
+	can_construct = {
+	}
+
+	cost_gold = resource_district_normal_tier_3_cost
+
+	province_modifier = { #Base increase
+		trade_good_potatoes_production_add = minor_grain_output_3
+	}
+	province_government_modifier = {
+		not_parameter = government_is_tribal
+		monthly_agricultural_tax = secondary_resource_building_income_3
+	}
+	province_government_modifier = {
+		parameter = government_is_tribal
+		monthly_agricultural_tax = secondary_resource_building_income_3_tribal
+	}
+	
+	on_complete = {
+
+	}
+
+	
+	ai_value = {
+		base = 10
+		ai_resource_building_need_category_modifier = { GOOD = trade_good_potatoes CATEGORY = trade_category_cereals }
+		directive_to_build_economy_modifier = yes
+		ai_market_category_shortage_modifier = { GOOD = trade_good_potatoes CATEGORY = trade_category_cereals }
+		ai_resource_building_upgrade_modifier = { LEVEL = 3 }
+	}
+}
+
+
+
+eu5_minor_coffee_1 = {
+	construction_time = construction_time_6_months
+
+	can_construct_potential = {
+		OR = {
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_coffee }
+			county = { has_variable = eu5_columbian_good_coffee }
+		}
+		NOT = {
+			has_building_or_higher = eu5_coffee_resource_building_1
+		}
+	}
+
+	can_construct_showing_failures_only = {
+		culture = { has_innovation = innovation_crop_rotation }
+	}
+	
+	is_enabled = {
+		
+	}
+
+	show_disabled = yes
+	
+	can_construct = {
+	}
+
+	cost_gold = resource_district_normal_tier_1_cost
+
+	province_modifier = {
+		trade_good_coffee_production_add = minor_grain_output_1
+	}
+	province_government_modifier = {
+		not_parameter = government_is_tribal
+		monthly_agricultural_tax = secondary_resource_building_income_1
+	}
+	province_government_modifier = {
+		parameter = government_is_tribal
+		monthly_agricultural_tax = secondary_resource_building_income_1_tribal
+	}
+	
+	on_complete = {
+
+	}
+
+	next_building = eu5_minor_coffee_2
+	type_icon = "district_buildings/eu5_coffee_district.dds"
+	
+	ai_value = {
+		base = 10
+		ai_resource_building_need_modifier = { GOOD = trade_good_coffee }
+		directive_to_build_economy_modifier = yes
+		ai_market_shortage_modifier = { GOOD = trade_good_coffee }
+		ai_resource_new_building_modifier = yes
+	}
+}
+
+eu5_minor_coffee_2 = {
+	construction_time = construction_time_9_months
+
+	can_construct_potential = {
+		OR = {
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_coffee }
+			county = { has_variable = eu5_columbian_good_coffee }
+		}
+		NOT = {
+			has_building_or_higher = eu5_coffee_resource_building_1
+		}
+	}
+
+	can_construct_showing_failures_only = {
+		building_farmed_early_medieval_trigger = yes
+	}
+	
+	is_enabled = {
+
+	}
+
+	show_disabled = yes
+	
+	can_construct = {
+	}
+
+	cost_gold = resource_district_normal_tier_2_cost
+
+	province_modifier = { #Base increase
+		trade_good_coffee_production_add = minor_grain_output_2
+	}
+	province_government_modifier = {
+		not_parameter = government_is_tribal
+		monthly_agricultural_tax = secondary_resource_building_income_2
+	}
+	province_government_modifier = {
+		parameter = government_is_tribal
+		monthly_agricultural_tax = secondary_resource_building_income_2_tribal
+	}
+
+	on_complete = {
+
+	}
+
+	next_building = eu5_minor_coffee_3
+	
+	ai_value = {
+		base = 10
+		ai_resource_building_need_modifier = { GOOD = trade_good_coffee }
+		directive_to_build_economy_modifier = yes
+		ai_market_shortage_modifier = { GOOD = trade_good_coffee }
+		ai_resource_building_upgrade_modifier = { LEVEL = 2 }
+	}
+}
+
+eu5_minor_coffee_3 = {
+	construction_time = construction_time_1_year
+
+	can_construct_potential = {
+		OR = {
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_coffee }
+			county = { has_variable = eu5_columbian_good_coffee }
+		}
+		NOT = {
+			has_building_or_higher = eu5_coffee_resource_building_1
+		}
+	}
+
+	can_construct_showing_failures_only = {
+		building_farmed_high_medieval_trigger = yes
+	}
+	
+	is_enabled = {
+
+	}
+
+	show_disabled = yes
+	
+	can_construct = {
+	}
+
+	cost_gold = resource_district_normal_tier_3_cost
+
+	province_modifier = { #Base increase
+		trade_good_coffee_production_add = minor_grain_output_3
+	}
+	province_government_modifier = {
+		not_parameter = government_is_tribal
+		monthly_agricultural_tax = secondary_resource_building_income_3
+	}
+	province_government_modifier = {
+		parameter = government_is_tribal
+		monthly_agricultural_tax = secondary_resource_building_income_3_tribal
+	}
+	
+	on_complete = {
+
+	}
+
+	
+	ai_value = {
+		base = 10
+		ai_resource_building_need_modifier = { GOOD = trade_good_coffee }
+		directive_to_build_economy_modifier = yes
+		ai_market_shortage_modifier = { GOOD = trade_good_coffee }
+		ai_resource_building_upgrade_modifier = { LEVEL = 3 }
+	}
+}
+
+

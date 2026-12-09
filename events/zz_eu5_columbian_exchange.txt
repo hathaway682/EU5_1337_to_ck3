@@ -1,0 +1,376 @@
+namespace = eu5_columbian_exchange
+
+eu5_columbian_exchange.0001 = {
+	type = character_event
+	title = eu5_columbian_exchange.0001.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { eu5_is_native_american_culture_trigger = yes }
+				desc = eu5_columbian_exchange.0001.desc_nw
+			}
+			desc = eu5_columbian_exchange.0001.desc_ow
+		}
+	}
+	theme = realm
+	left_portrait = { character = root animation = personality_bold }
+	option = { name = eu5_columbian_exchange.0001.a }
+}
+
+eu5_columbian_exchange.0002 = {
+	type = character_event
+	title = eu5_columbian_exchange.0002.t
+	desc = eu5_columbian_exchange.0002.desc
+	theme = realm
+	left_portrait = { character = root animation = personality_bold }
+	option = { name = eu5_columbian_exchange.0002.a }
+}
+
+eu5_columbian_exchange.0100 = {
+	type = character_event
+	title = eu5_columbian_exchange.0100.t
+	desc = eu5_columbian_exchange.0100.desc
+	theme = realm
+	left_portrait = { character = root animation = personality_bold }
+
+	option = {
+		name = eu5_columbian_exchange.0100.a
+		trigger = {
+			gold >= 100
+			prestige >= 50
+			exists = situation:columbian_exchange
+			scope:columbian_target_county = {
+				eu5_columbian_county_in_realm_trigger = { RULER = root }
+				eu5_columbian_tobacco_eligible_trigger = yes
+			}
+		}
+		add_gold = -100
+		add_prestige = -50
+		scope:columbian_target_county = {
+			eu5_unlock_columbian_good_potential_effect = { GOOD_KEY = tobacco }
+		}
+	}
+	option = {
+		name = eu5_columbian_exchange.0100.b
+		trigger = {
+			gold >= 100
+			prestige >= 50
+			exists = situation:columbian_exchange
+			scope:columbian_target_county = {
+				eu5_columbian_county_in_realm_trigger = { RULER = root }
+				eu5_columbian_cacao_eligible_trigger = yes
+			}
+		}
+		add_gold = -100
+		add_prestige = -50
+		scope:columbian_target_county = {
+			eu5_unlock_columbian_good_potential_effect = { GOOD_KEY = cacao }
+		}
+	}
+	option = {
+		name = eu5_columbian_exchange.0100.c
+		trigger = {
+			gold >= 100
+			prestige >= 50
+			exists = situation:columbian_exchange
+			scope:columbian_target_county = {
+				eu5_columbian_county_in_realm_trigger = { RULER = root }
+				eu5_columbian_maize_eligible_trigger = yes
+			}
+		}
+		add_gold = -100
+		add_prestige = -50
+		scope:columbian_target_county = {
+			eu5_unlock_columbian_good_potential_effect = { GOOD_KEY = maize }
+		}
+	}
+	option = {
+		name = eu5_columbian_exchange.0100.d
+		trigger = {
+			gold >= 100
+			prestige >= 50
+			exists = situation:columbian_exchange
+			scope:columbian_target_county = {
+				eu5_columbian_county_in_realm_trigger = { RULER = root }
+				eu5_columbian_potatoes_eligible_trigger = yes
+			}
+		}
+		add_gold = -100
+		add_prestige = -50
+		scope:columbian_target_county = {
+			eu5_unlock_columbian_good_potential_effect = { GOOD_KEY = potatoes }
+		}
+	}
+	option = { name = eu5_columbian_cancel }
+}
+
+eu5_columbian_exchange.0200 = {
+	type = character_event
+	title = eu5_columbian_exchange.0200.t
+	desc = eu5_columbian_exchange.0200.desc
+	theme = realm
+	left_portrait = { character = root animation = personality_bold }
+
+	option = {
+		name = eu5_columbian_exchange.0200.a
+		trigger = { scope:columbian_target_county = { eu5_columbian_staple_eligible_trigger = yes } }
+		trigger_event = eu5_columbian_exchange.0201
+	}
+	option = {
+		name = eu5_columbian_exchange.0200.b
+		trigger = { scope:columbian_target_county = { eu5_columbian_cash_crop_eligible_trigger = yes } }
+		trigger_event = eu5_columbian_exchange.0202
+	}
+	option = {
+		name = eu5_columbian_exchange.0200.c
+		trigger = { scope:columbian_target_county = { eu5_columbian_livestock_eligible_trigger = yes } }
+		trigger_event = eu5_columbian_exchange.0203
+	}
+	option = { name = eu5_columbian_cancel }
+}
+
+eu5_columbian_exchange.0201 = {
+	type = character_event
+	title = eu5_columbian_exchange.0201.t
+	desc = eu5_columbian_exchange.0201.desc
+	theme = realm
+	left_portrait = { character = root animation = personality_bold }
+
+	option = {
+		name = eu5_columbian_exchange.0201.a
+		trigger = {
+			gold >= 100
+			prestige >= 50
+			exists = situation:columbian_exchange
+			scope:columbian_target_county = {
+				eu5_columbian_county_in_realm_trigger = { RULER = root }
+				eu5_columbian_grain_eligible_trigger = yes
+			}
+		}
+		add_gold = -100
+		add_prestige = -50
+		scope:columbian_target_county = {
+			eu5_unlock_columbian_good_potential_effect = { GOOD_KEY = grain }
+		}
+	}
+	option = {
+		name = eu5_columbian_exchange.0201.b
+		trigger = {
+			gold >= 100
+			prestige >= 50
+			exists = situation:columbian_exchange
+			scope:columbian_target_county = {
+				eu5_columbian_county_in_realm_trigger = { RULER = root }
+				eu5_columbian_rice_eligible_trigger = yes
+			}
+		}
+		add_gold = -100
+		add_prestige = -50
+		scope:columbian_target_county = {
+			eu5_unlock_columbian_good_potential_effect = { GOOD_KEY = rice }
+		}
+	}
+	option = {
+		name = eu5_columbian_exchange.0201.c
+		trigger = {
+			gold >= 100
+			prestige >= 50
+			exists = situation:columbian_exchange
+			scope:columbian_target_county = {
+				eu5_columbian_county_in_realm_trigger = { RULER = root }
+				eu5_columbian_millet_eligible_trigger = yes
+			}
+		}
+		add_gold = -100
+		add_prestige = -50
+		scope:columbian_target_county = {
+			eu5_unlock_columbian_good_potential_effect = { GOOD_KEY = millet }
+		}
+	}
+	option = {
+		name = eu5_columbian_back
+		trigger_event = eu5_columbian_exchange.0200
+	}
+	option = { name = eu5_columbian_cancel }
+}
+
+eu5_columbian_exchange.0202 = {
+	type = character_event
+	title = eu5_columbian_exchange.0202.t
+	desc = eu5_columbian_exchange.0202.desc
+	theme = realm
+	left_portrait = { character = root animation = personality_bold }
+
+	option = {
+		name = eu5_columbian_exchange.0202.a
+		trigger = {
+			gold >= 100
+			prestige >= 50
+			exists = situation:columbian_exchange
+			scope:columbian_target_county = {
+				eu5_columbian_county_in_realm_trigger = { RULER = root }
+				eu5_columbian_coffee_eligible_trigger = yes
+			}
+		}
+		add_gold = -100
+		add_prestige = -50
+		scope:columbian_target_county = {
+			eu5_unlock_columbian_good_potential_effect = { GOOD_KEY = coffee }
+		}
+	}
+	option = {
+		name = eu5_columbian_exchange.0202.b
+		trigger = {
+			gold >= 100
+			prestige >= 50
+			exists = situation:columbian_exchange
+			scope:columbian_target_county = {
+				eu5_columbian_county_in_realm_trigger = { RULER = root }
+				eu5_columbian_cotton_eligible_trigger = yes
+			}
+		}
+		add_gold = -100
+		add_prestige = -50
+		scope:columbian_target_county = {
+			eu5_unlock_columbian_good_potential_effect = { GOOD_KEY = cotton }
+		}
+	}
+	option = {
+		name = eu5_columbian_exchange.0202.c
+		trigger = {
+			gold >= 100
+			prestige >= 50
+			exists = situation:columbian_exchange
+			scope:columbian_target_county = {
+				eu5_columbian_county_in_realm_trigger = { RULER = root }
+				eu5_columbian_sugar_eligible_trigger = yes
+			}
+		}
+		add_gold = -100
+		add_prestige = -50
+		scope:columbian_target_county = {
+			eu5_unlock_columbian_good_potential_effect = { GOOD_KEY = sugar }
+		}
+	}
+	option = {
+		name = eu5_columbian_exchange.0202.d
+		trigger = {
+			gold >= 100
+			prestige >= 50
+			exists = situation:columbian_exchange
+			scope:columbian_target_county = {
+				eu5_columbian_county_in_realm_trigger = { RULER = root }
+				eu5_columbian_wine_eligible_trigger = yes
+			}
+		}
+		add_gold = -100
+		add_prestige = -50
+		scope:columbian_target_county = {
+			eu5_unlock_columbian_good_potential_effect = { GOOD_KEY = wine }
+		}
+	}
+	option = {
+		name = eu5_columbian_exchange.0202.e
+		trigger = {
+			gold >= 100
+			prestige >= 50
+			exists = situation:columbian_exchange
+			scope:columbian_target_county = {
+				eu5_columbian_county_in_realm_trigger = { RULER = root }
+				eu5_columbian_oil_eligible_trigger = yes
+			}
+		}
+		add_gold = -100
+		add_prestige = -50
+		scope:columbian_target_county = {
+			eu5_unlock_columbian_good_potential_effect = { GOOD_KEY = oil }
+		}
+	}
+	option = {
+		name = eu5_columbian_back
+		trigger_event = eu5_columbian_exchange.0200
+	}
+	option = { name = eu5_columbian_cancel }
+}
+
+eu5_columbian_exchange.0203 = {
+	type = character_event
+	title = eu5_columbian_exchange.0203.t
+	desc = eu5_columbian_exchange.0203.desc
+	theme = realm
+	left_portrait = { character = root animation = personality_bold }
+
+	option = {
+		name = eu5_columbian_exchange.0203.a
+		trigger = {
+			gold >= 100
+			prestige >= 50
+			exists = situation:columbian_exchange
+			scope:columbian_target_county = {
+				eu5_columbian_county_in_realm_trigger = { RULER = root }
+				eu5_columbian_cattle_eligible_trigger = yes
+			}
+		}
+		add_gold = -100
+		add_prestige = -50
+		scope:columbian_target_county = {
+			eu5_unlock_columbian_good_potential_effect = { GOOD_KEY = cattle }
+		}
+	}
+	option = {
+		name = eu5_columbian_exchange.0203.b
+		trigger = {
+			gold >= 100
+			prestige >= 50
+			exists = situation:columbian_exchange
+			scope:columbian_target_county = {
+				eu5_columbian_county_in_realm_trigger = { RULER = root }
+				eu5_columbian_horses_eligible_trigger = yes
+			}
+		}
+		add_gold = -100
+		add_prestige = -50
+		scope:columbian_target_county = {
+			eu5_unlock_columbian_good_potential_effect = { GOOD_KEY = horses }
+		}
+	}
+	option = {
+		name = eu5_columbian_exchange.0203.c
+		trigger = {
+			gold >= 100
+			prestige >= 50
+			exists = situation:columbian_exchange
+			scope:columbian_target_county = {
+				eu5_columbian_county_in_realm_trigger = { RULER = root }
+				eu5_columbian_wool_eligible_trigger = yes
+			}
+		}
+		add_gold = -100
+		add_prestige = -50
+		scope:columbian_target_county = {
+			eu5_unlock_columbian_good_potential_effect = { GOOD_KEY = wool }
+		}
+	}
+	option = {
+		name = eu5_columbian_exchange.0203.d
+		trigger = {
+			gold >= 100
+			prestige >= 50
+			exists = situation:columbian_exchange
+			scope:columbian_target_county = {
+				eu5_columbian_county_in_realm_trigger = { RULER = root }
+				eu5_columbian_honey_eligible_trigger = yes
+			}
+		}
+		add_gold = -100
+		add_prestige = -50
+		scope:columbian_target_county = {
+			eu5_unlock_columbian_good_potential_effect = { GOOD_KEY = honey }
+		}
+	}
+	option = {
+		name = eu5_columbian_back
+		trigger_event = eu5_columbian_exchange.0200
+	}
+	option = { name = eu5_columbian_cancel }
+}

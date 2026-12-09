@@ -1,0 +1,131 @@
+eu5_transplant_nw_good_interaction = {
+	category = interaction_category_diplomacy
+	interface_priority = 10
+	icon = commission_trade_route_interaction
+	desc = eu5_transplant_nw_good_interaction_desc
+	target_type = title
+	target_filter = recipient_realm_titles
+	show_all_targets = no
+	use_diplomatic_range = no
+
+	is_shown = {
+		exists = situation:columbian_exchange
+		scope:actor = {
+			is_landed = yes
+			NOT = { government_has_flag = government_is_wilderness }
+		}
+		OR = {
+			scope:recipient = scope:actor
+			scope:recipient = { target_is_liege_or_above = scope:actor }
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		scope:actor = { gold >= 100 prestige >= 50 }
+		trigger_if = {
+			limit = { exists = scope:target }
+			scope:target = {
+				tier = tier_county
+				eu5_columbian_county_in_realm_trigger = { RULER = scope:recipient }
+				eu5_columbian_nw_eligible_trigger = yes
+			}
+		}
+	}
+	can_be_picked_title = {
+		scope:target = {
+			tier = tier_county
+			eu5_columbian_county_in_realm_trigger = { RULER = scope:recipient }
+			eu5_columbian_nw_eligible_trigger = yes
+		}
+	}
+
+	auto_accept = yes
+	on_accept = {
+		custom_tooltip = eu5_columbian_choose_good_tt
+		scope:target = { save_scope_as = columbian_target_county }
+		scope:actor = { trigger_event = eu5_columbian_exchange.0100 }
+	}
+	ai_frequency = 0
+	ai_will_do = { base = 0 }
+}
+
+eu5_transplant_ow_good_interaction = {
+	category = interaction_category_diplomacy
+	interface_priority = 10
+	icon = commission_trade_route_interaction
+	desc = eu5_transplant_ow_good_interaction_desc
+	target_type = title
+	target_filter = recipient_realm_titles
+	show_all_targets = no
+	use_diplomatic_range = no
+
+	is_shown = {
+		exists = situation:columbian_exchange
+		scope:actor = {
+			is_landed = yes
+			NOT = { government_has_flag = government_is_wilderness }
+			any_sub_realm_county = { eu5_columbian_ow_eligible_trigger = yes }
+		}
+		OR = {
+			scope:recipient = scope:actor
+			scope:recipient = { target_is_liege_or_above = scope:actor }
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		scope:actor = { gold >= 100 prestige >= 50 }
+		trigger_if = {
+			limit = { exists = scope:target }
+			scope:target = {
+				tier = tier_county
+				eu5_columbian_county_in_realm_trigger = { RULER = scope:recipient }
+				eu5_columbian_ow_eligible_trigger = yes
+			}
+		}
+	}
+	can_be_picked_title = {
+		scope:target = {
+			tier = tier_county
+			eu5_columbian_county_in_realm_trigger = { RULER = scope:recipient }
+			eu5_columbian_ow_eligible_trigger = yes
+		}
+	}
+
+	auto_accept = yes
+	on_accept = {
+		custom_tooltip = eu5_columbian_choose_good_tt
+		scope:target = { save_scope_as = columbian_target_county }
+		scope:actor = { trigger_event = eu5_columbian_exchange.0200 }
+	}
+	ai_frequency = 0
+	ai_will_do = { base = 0 }
+}
+
+eu5_learn_from_foreigners_interaction = {
+	category = interaction_category_diplomacy
+	interface_priority = 10
+	icon = icon_culture
+	desc = eu5_learn_from_foreigners_interaction_desc
+	use_diplomatic_range = yes
+
+	is_shown = {
+		exists = situation:columbian_exchange
+		scope:actor = {
+			is_landed = yes
+			NOT = { government_has_flag = government_is_wilderness }
+			eu5_is_native_american_culture_trigger = yes
+		}
+		scope:recipient = { eu5_columbian_foreign_contact_trigger = { LOOKER = scope:actor } }
+	}
+	cooldown = { years = 2 }
+	cost = { prestige = 100 piety = 50 }
+	auto_accept = yes
+	on_accept = {
+		scope:actor.culture = { eu5_columbian_learn_innovation_effect = yes }
+		scope:recipient = {
+			add_opinion = { target = scope:actor modifier = eu5_columbian_learned_from_foreigners_opinion }
+		}
+	}
+	ai_frequency = 0
+	ai_will_do = { base = 0 }
+}

@@ -10,7 +10,10 @@ eu5_coffee_district = {
 	can_be_replaced = yes
 
 	can_construct_potential = {
-		county = { has_potential_for_trade_good = trade_good_type:trade_good_coffee }
+		OR = {
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_coffee }
+			county = { has_variable = eu5_columbian_good_coffee }
+		}
 	}
 
 	buildings = {
@@ -28,6 +31,10 @@ eu5_coffee_district = {
 		monsoon_water_management_1
 
 		#Minor Resource Buildings (from unused potentials)
+		aod_minor_tobacco_1
+		aod_minor_cacao_1
+		aod_minor_maize_1
+		aod_minor_potatoes_1
 		minor_forestry_1
 		minor_cotton_fields_1
 		fishing_villages_1

@@ -1,0 +1,290 @@
+eu5_is_native_american_culture_trigger = {
+	culture ?= {
+		OR = {
+			has_cultural_pillar = algonquian_language_family
+			has_cultural_pillar = siouan_language_family
+			has_cultural_pillar = atakapa_group
+			has_cultural_pillar = andean_group
+			has_cultural_pillar = barbakoan_group
+			has_cultural_pillar = besiro_group
+			has_cultural_pillar = caddoan_group
+			has_cultural_pillar = calima_group
+			has_cultural_pillar = cariban_language_family
+			has_cultural_pillar = charrua_group
+			has_cultural_pillar = iroquoian_language_family
+			has_cultural_pillar = chibchan_group
+			has_cultural_pillar = muskogean_language_family
+			has_cultural_pillar = chitimacha_group
+			has_cultural_pillar = choco_group
+			has_cultural_pillar = chono_group
+			has_cultural_pillar = chumashan_group
+			has_cultural_pillar = coahuilteco_group
+			has_cultural_pillar = cuicas_group
+			has_cultural_pillar = eu5_mesoamerican_heritage
+			has_cultural_pillar = guahibo_group
+			has_cultural_pillar = henia_kamiare_group
+			has_cultural_pillar = hokan_group
+			has_cultural_pillar = eskaleut_language_family
+			has_cultural_pillar = jirajaran_group
+			has_cultural_pillar = kawesqar_group
+			has_cultural_pillar = ktunaxa_group
+			has_cultural_pillar = macro_je_group
+			has_cultural_pillar = malibu_group
+			has_cultural_pillar = mapudungun_group
+			has_cultural_pillar = mataco_guaicuru_group
+			has_cultural_pillar = misumalpan_group
+			has_cultural_pillar = movima_group
+			has_cultural_pillar = nadene_group
+			has_cultural_pillar = napuruna_group
+			has_cultural_pillar = natchez_group
+			has_cultural_pillar = yutonahua_language_family
+			has_cultural_pillar = panche_group
+			has_cultural_pillar = penutian_group
+			has_cultural_pillar = pijao_group
+			has_cultural_pillar = puebloan_group
+			has_cultural_pillar = pume_group
+			has_cultural_pillar = salishan_group
+			has_cultural_pillar = sinu_group
+			has_cultural_pillar = arawakan_language_family
+			has_cultural_pillar = tanoan_group
+			has_cultural_pillar = tarairiu_group
+			has_cultural_pillar = tayrona_group
+			has_cultural_pillar = timucua_group
+			has_cultural_pillar = tshon_group
+			has_cultural_pillar = tsimshian_group
+			has_cultural_pillar = tucanoan_group
+			has_cultural_pillar = tupi_group
+			has_cultural_pillar = txapakura_group
+			has_cultural_pillar = wakashan_group
+			has_cultural_pillar = waqha_group
+			has_cultural_pillar = warao_group
+			has_cultural_pillar = warpe_group
+			has_cultural_pillar = yaghan_group
+			has_cultural_pillar = zamuco_group
+		}
+	}
+}
+
+eu5_county_eligible_for_columbian_transplant_trigger = {
+	is_wilderness_county_trigger = no
+	title_province ?= {
+		NOR = { has_holding_type = nomad_holding has_holding_type = herder_holding }
+	}
+}
+
+eu5_columbian_tobacco_eligible_trigger = {
+	eu5_county_eligible_for_columbian_transplant_trigger = yes
+	NOR = { has_potential_for_trade_good = trade_good_type:trade_good_tobacco has_variable = eu5_columbian_good_tobacco }
+	de_jure_liege ?= { NOT = { any_de_jure_county = { count >= 2 has_variable = eu5_columbian_good_tobacco } } }
+	title_province = {
+		NOR = { terrain = desert terrain = taiga terrain = mountains }
+	}
+}
+
+eu5_columbian_cacao_eligible_trigger = {
+	eu5_county_eligible_for_columbian_transplant_trigger = yes
+	NOR = { has_potential_for_trade_good = trade_good_type:trade_good_cacao has_variable = eu5_columbian_good_cacao }
+	de_jure_liege ?= { NOT = { any_de_jure_county = { count >= 2 has_variable = eu5_columbian_good_cacao } } }
+	title_province = {
+		NOR = { terrain = desert terrain = taiga terrain = mountains terrain = desert_mountains }
+	}
+}
+
+eu5_columbian_maize_eligible_trigger = {
+	eu5_county_eligible_for_columbian_transplant_trigger = yes
+	NOR = { has_potential_for_trade_good = trade_good_type:trade_good_maize has_variable = eu5_columbian_good_maize }
+	de_jure_liege ?= { NOT = { any_de_jure_county = { count >= 2 has_variable = eu5_columbian_good_maize } } }
+	title_province = {
+		NOR = { terrain = desert terrain = taiga }
+	}
+}
+
+eu5_columbian_potatoes_eligible_trigger = {
+	eu5_county_eligible_for_columbian_transplant_trigger = yes
+	NOR = { has_potential_for_trade_good = trade_good_type:trade_good_potatoes has_variable = eu5_columbian_good_potatoes }
+	de_jure_liege ?= { NOT = { any_de_jure_county = { count >= 2 has_variable = eu5_columbian_good_potatoes } } }
+	title_province = {
+		NOR = { terrain = desert terrain = jungle }
+	}
+}
+
+eu5_columbian_coffee_eligible_trigger = {
+	eu5_county_eligible_for_columbian_transplant_trigger = yes
+	NOR = { has_potential_for_trade_good = trade_good_type:trade_good_coffee has_variable = eu5_columbian_good_coffee }
+	de_jure_liege ?= { NOT = { any_de_jure_county = { count >= 2 has_variable = eu5_columbian_good_coffee } } }
+	title_province = {
+		NOR = { terrain = desert terrain = taiga terrain = mountains terrain = desert_mountains }
+		OR = { geographical_region = eu5_continent_america geographical_region = eu5_continent_oceania }
+	}
+}
+
+eu5_columbian_grain_eligible_trigger = {
+	eu5_county_eligible_for_columbian_transplant_trigger = yes
+	NOR = { has_potential_for_trade_good = trade_good_type:trade_good_grain has_variable = eu5_columbian_good_grain }
+	de_jure_liege ?= { NOT = { any_de_jure_county = { count >= 2 has_variable = eu5_columbian_good_grain } } }
+	title_province = {
+		NOR = { terrain = desert }
+		OR = { geographical_region = eu5_continent_america geographical_region = eu5_continent_oceania }
+	}
+}
+
+eu5_columbian_rice_eligible_trigger = {
+	eu5_county_eligible_for_columbian_transplant_trigger = yes
+	NOR = { has_potential_for_trade_good = trade_good_type:trade_good_rice has_variable = eu5_columbian_good_rice }
+	de_jure_liege ?= { NOT = { any_de_jure_county = { count >= 2 has_variable = eu5_columbian_good_rice } } }
+	title_province = {
+		NOR = { terrain = desert terrain = taiga terrain = mountains terrain = desert_mountains }
+		OR = { geographical_region = eu5_continent_america geographical_region = eu5_continent_oceania }
+	}
+}
+
+eu5_columbian_millet_eligible_trigger = {
+	eu5_county_eligible_for_columbian_transplant_trigger = yes
+	NOR = { has_potential_for_trade_good = trade_good_type:trade_good_millet has_variable = eu5_columbian_good_millet }
+	de_jure_liege ?= { NOT = { any_de_jure_county = { count >= 2 has_variable = eu5_columbian_good_millet } } }
+	title_province = {
+		NOR = { terrain = desert }
+		OR = { geographical_region = eu5_continent_america geographical_region = eu5_continent_oceania }
+	}
+}
+
+eu5_columbian_cotton_eligible_trigger = {
+	eu5_county_eligible_for_columbian_transplant_trigger = yes
+	NOR = { has_potential_for_trade_good = trade_good_type:trade_good_cotton has_variable = eu5_columbian_good_cotton }
+	de_jure_liege ?= { NOT = { any_de_jure_county = { count >= 2 has_variable = eu5_columbian_good_cotton } } }
+	title_province = {
+		NOR = { terrain = desert terrain = taiga terrain = mountains terrain = desert_mountains }
+		OR = { geographical_region = eu5_continent_america geographical_region = eu5_continent_oceania }
+	}
+}
+
+eu5_columbian_sugar_eligible_trigger = {
+	eu5_county_eligible_for_columbian_transplant_trigger = yes
+	NOR = { has_potential_for_trade_good = trade_good_type:trade_good_sugar has_variable = eu5_columbian_good_sugar }
+	de_jure_liege ?= { NOT = { any_de_jure_county = { count >= 2 has_variable = eu5_columbian_good_sugar } } }
+	title_province = {
+		NOR = { terrain = desert terrain = taiga terrain = mountains terrain = desert_mountains }
+		OR = { geographical_region = eu5_continent_america geographical_region = eu5_continent_oceania }
+	}
+}
+
+eu5_columbian_wine_eligible_trigger = {
+	eu5_county_eligible_for_columbian_transplant_trigger = yes
+	NOR = { has_potential_for_trade_good = trade_good_type:trade_good_wine has_variable = eu5_columbian_good_wine }
+	de_jure_liege ?= { NOT = { any_de_jure_county = { count >= 2 has_variable = eu5_columbian_good_wine } } }
+	title_province = {
+		NOR = { terrain = desert }
+		OR = { geographical_region = eu5_continent_america geographical_region = eu5_continent_oceania }
+	}
+}
+
+eu5_columbian_oil_eligible_trigger = {
+	eu5_county_eligible_for_columbian_transplant_trigger = yes
+	NOR = { has_potential_for_trade_good = trade_good_type:trade_good_oil has_variable = eu5_columbian_good_oil }
+	de_jure_liege ?= { NOT = { any_de_jure_county = { count >= 2 has_variable = eu5_columbian_good_oil } } }
+	title_province = {
+		NOR = { terrain = desert terrain = taiga terrain = mountains terrain = desert_mountains }
+		OR = { geographical_region = eu5_continent_america geographical_region = eu5_continent_oceania }
+	}
+}
+
+eu5_columbian_cattle_eligible_trigger = {
+	eu5_county_eligible_for_columbian_transplant_trigger = yes
+	NOR = { has_potential_for_trade_good = trade_good_type:trade_good_cattle has_variable = eu5_columbian_good_cattle }
+	de_jure_liege ?= { NOT = { any_de_jure_county = { count >= 2 has_variable = eu5_columbian_good_cattle } } }
+	title_province = {
+		NOR = { terrain = desert }
+		OR = { geographical_region = eu5_continent_america geographical_region = eu5_continent_oceania }
+	}
+}
+
+eu5_columbian_horses_eligible_trigger = {
+	eu5_county_eligible_for_columbian_transplant_trigger = yes
+	NOR = { has_potential_for_trade_good = trade_good_type:trade_good_horses has_variable = eu5_columbian_good_horses }
+	de_jure_liege ?= { NOT = { any_de_jure_county = { count >= 2 has_variable = eu5_columbian_good_horses } } }
+	title_province = {
+		NOR = { terrain = desert }
+		OR = { geographical_region = eu5_continent_america geographical_region = eu5_continent_oceania }
+	}
+}
+
+eu5_columbian_wool_eligible_trigger = {
+	eu5_county_eligible_for_columbian_transplant_trigger = yes
+	NOR = { has_potential_for_trade_good = trade_good_type:trade_good_wool has_variable = eu5_columbian_good_wool }
+	de_jure_liege ?= { NOT = { any_de_jure_county = { count >= 2 has_variable = eu5_columbian_good_wool } } }
+	title_province = {
+		NOR = { terrain = desert }
+		OR = { geographical_region = eu5_continent_america geographical_region = eu5_continent_oceania }
+	}
+}
+
+eu5_columbian_honey_eligible_trigger = {
+	eu5_county_eligible_for_columbian_transplant_trigger = yes
+	NOR = { has_potential_for_trade_good = trade_good_type:trade_good_honey has_variable = eu5_columbian_good_honey }
+	de_jure_liege ?= { NOT = { any_de_jure_county = { count >= 2 has_variable = eu5_columbian_good_honey } } }
+	title_province = {
+		NOR = { terrain = desert }
+		OR = { geographical_region = eu5_continent_america geographical_region = eu5_continent_oceania }
+	}
+}
+
+eu5_columbian_nw_eligible_trigger = {
+	OR = {
+		eu5_columbian_tobacco_eligible_trigger = yes
+		eu5_columbian_cacao_eligible_trigger = yes
+		eu5_columbian_maize_eligible_trigger = yes
+		eu5_columbian_potatoes_eligible_trigger = yes
+	}
+}
+
+eu5_columbian_staple_eligible_trigger = {
+	OR = {
+		eu5_columbian_grain_eligible_trigger = yes
+		eu5_columbian_rice_eligible_trigger = yes
+		eu5_columbian_millet_eligible_trigger = yes
+	}
+}
+
+eu5_columbian_cash_crop_eligible_trigger = {
+	OR = {
+		eu5_columbian_coffee_eligible_trigger = yes
+		eu5_columbian_cotton_eligible_trigger = yes
+		eu5_columbian_sugar_eligible_trigger = yes
+		eu5_columbian_wine_eligible_trigger = yes
+		eu5_columbian_oil_eligible_trigger = yes
+	}
+}
+
+eu5_columbian_livestock_eligible_trigger = {
+	OR = {
+		eu5_columbian_cattle_eligible_trigger = yes
+		eu5_columbian_horses_eligible_trigger = yes
+		eu5_columbian_wool_eligible_trigger = yes
+		eu5_columbian_honey_eligible_trigger = yes
+	}
+}
+
+eu5_columbian_ow_eligible_trigger = {
+	OR = {
+		eu5_columbian_staple_eligible_trigger = yes
+		eu5_columbian_cash_crop_eligible_trigger = yes
+		eu5_columbian_livestock_eligible_trigger = yes
+	}
+}
+
+# Character scope. LOOKER is the ruler seeking a contact.
+eu5_columbian_foreign_contact_trigger = {
+	is_landed = yes
+	NOT = { government_has_flag = government_is_wilderness }
+	NOT = { eu5_is_native_american_culture_trigger = yes }
+	culture != $LOOKER$.culture
+	NOT = { is_at_war_with = $LOOKER$ }
+	in_diplomatic_range = $LOOKER$
+}
+
+eu5_columbian_county_in_realm_trigger = {
+	OR = {
+		holder = $RULER$
+		holder = { target_is_liege_or_above = $RULER$ }
+	}
+}
