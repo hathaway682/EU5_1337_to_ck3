@@ -175,14 +175,17 @@ nanbokucho_leadership_review_effect = {
     }
 }
 
-# Character scope. The shogun's crown authority rises by one step.
+# Character scope. The Japanese ruler's bureaucracy (or crown authority fallback) rises by one step.
 nanbokucho_north_unification_effect = {
     title:e_japan.holder ?= {
-        if = { limit = { has_realm_law = crown_authority_N2 } add_realm_law = crown_authority_N1 }
-        else_if = { limit = { has_realm_law = crown_authority_N1 } add_realm_law = crown_authority_0 }
-        else_if = { limit = { has_realm_law = crown_authority_0 } add_realm_law = crown_authority_1 }
-        else_if = { limit = { has_realm_law = crown_authority_1 } add_realm_law = crown_authority_2 }
-        else_if = { limit = { has_realm_law = crown_authority_2 } add_realm_law = crown_authority_3 }
+        if = { limit = { has_realm_law = japanese_bureaucracy_0 } add_realm_law_skip_effects = japanese_bureaucracy_1 }
+        else_if = { limit = { has_realm_law = japanese_bureaucracy_1 } add_realm_law_skip_effects = japanese_bureaucracy_2 }
+        else_if = { limit = { has_realm_law = japanese_bureaucracy_2 } add_realm_law_skip_effects = japanese_bureaucracy_3 }
+        else_if = { limit = { has_realm_law = crown_authority_N2 } add_realm_law_skip_effects = crown_authority_N1 }
+        else_if = { limit = { has_realm_law = crown_authority_N1 } add_realm_law_skip_effects = crown_authority_0 }
+        else_if = { limit = { has_realm_law = crown_authority_0 } add_realm_law_skip_effects = crown_authority_1 }
+        else_if = { limit = { has_realm_law = crown_authority_1 } add_realm_law_skip_effects = crown_authority_2 }
+        else_if = { limit = { has_realm_law = crown_authority_2 } add_realm_law_skip_effects = crown_authority_3 }
     }
     title:k_nancho_throne.holder ?= { destroy_title = title:k_nancho_throne }
     hidden_effect = { nanbokucho_ending_involvement_renown_effect = yes }
@@ -220,14 +223,16 @@ nanbokucho_south_unification_effect = {
     title:e_japan = {
         set_variable = { name = administrative_ui_special_title value = title:k_chrysanthemum_throne }
     }
-    title:e_japan.holder = {
-        every_vassal_or_below = {
-            add_to_list = nanbokucho_japan_vassals
-        }
-        nanbokucho_convert_to_ritsuryo_effect = yes
-        every_in_list = {
-            list = nanbokucho_japan_vassals
+    hidden_effect = {
+        title:e_japan.holder = {
+            every_vassal_or_below = {
+                add_to_list = nanbokucho_japan_vassals
+            }
             nanbokucho_convert_to_ritsuryo_effect = yes
+            every_in_list = {
+                list = nanbokucho_japan_vassals
+                nanbokucho_convert_to_ritsuryo_effect = yes
+            }
         }
     }
     hidden_effect = { nanbokucho_ending_involvement_renown_effect = yes }
