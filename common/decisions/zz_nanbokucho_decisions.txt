@@ -128,12 +128,16 @@ nanbokucho_north_unification_decision = {
     ai_check_interval = 12
     is_shown = {
         exists = situation:nanbokucho
-        OR = {
-            has_variable = nanbokucho_north_leader
-            this = title:k_chrysanthemum_throne.holder
-        }
+        exists = top_participant_group:nanbokucho
     }
     is_valid = {
+        custom_tooltip = {
+            text = nanbokucho_is_north_leader_or_emperor_tt
+            OR = {
+                has_variable = nanbokucho_north_leader
+                this = title:k_chrysanthemum_throne.holder
+            }
+        }
         situation:nanbokucho ?= { situation_current_phase = nanbokucho_north_advantage }
         has_title = title:e_japan
         custom_tooltip = {
@@ -160,7 +164,6 @@ nanbokucho_north_unification_decision = {
     effect = {
         dynasty ?= { add_dynasty_prestige = 10000 }
         custom_tooltip = nanbokucho_ending_involvement_renown_tt
-        custom_tooltip = nanbokucho_north_unification_effect_tt
         save_scope_as = nanbokucho_winner
         situation:nanbokucho = {
             every_situation_participant = {
@@ -184,19 +187,26 @@ nanbokucho_south_unification_decision = {
     ai_check_interval = 12
     is_shown = {
         exists = situation:nanbokucho
-        OR = {
-            has_variable = nanbokucho_south_leader
-            this = title:k_nancho_throne.holder
-        }
+        exists = top_participant_group:nanbokucho
     }
     is_valid = {
+        custom_tooltip = {
+            text = nanbokucho_is_south_leader_or_emperor_tt
+            OR = {
+                has_variable = nanbokucho_south_leader
+                this = title:k_nancho_throne.holder
+            }
+        }
         situation:nanbokucho ?= { situation_current_phase = nanbokucho_south_advantage }
         exists = title:k_nancho_throne.holder
         OR = {
             has_title = title:e_japan
-            AND = {
-                has_variable = nanbokucho_south_leader
-                title:k_nancho_throne.holder ?= { has_title = title:e_japan }
+            custom_tooltip = {
+                text = nanbokucho_south_leader_emperor_holds_japan_tt
+                AND = {
+                    has_variable = nanbokucho_south_leader
+                    title:k_nancho_throne.holder ?= { has_title = title:e_japan }
+                }
             }
         }
         custom_tooltip = {
@@ -247,13 +257,17 @@ nanbokucho_peace_accord_decision = {
     ai_check_interval = 12
     is_shown = {
         exists = situation:nanbokucho
-        OR = {
-            has_variable = nanbokucho_north_leader
-            has_variable = nanbokucho_south_leader
-            nanbokucho_is_emperor_trigger = yes
-        }
+        exists = top_participant_group:nanbokucho
     }
     is_valid = {
+        custom_tooltip = {
+            text = nanbokucho_is_any_leader_or_emperor_tt
+            OR = {
+                has_variable = nanbokucho_north_leader
+                has_variable = nanbokucho_south_leader
+                nanbokucho_is_emperor_trigger = yes
+            }
+        }
         situation:nanbokucho ?= { situation_current_phase = nanbokucho_divided }
         exists = title:k_nancho_throne.holder
         custom_tooltip = {
@@ -324,7 +338,6 @@ nanbokucho_peace_accord_decision = {
     effect = {
         dynasty ?= { add_dynasty_prestige = 5000 }
         custom_tooltip = nanbokucho_ending_involvement_renown_tt
-        custom_tooltip = nanbokucho_peace_accord_effect_tt
         save_scope_as = nanbokucho_winner
         situation:nanbokucho = {
             every_situation_participant = {
