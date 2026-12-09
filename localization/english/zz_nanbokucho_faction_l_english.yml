@@ -1,0 +1,40 @@
+﻿l_english:
+ ##################################################
+ # NANBOKUCHO SOUTHERN COURT RESTORE EMPEROR FACTION
+ ##################################################
+ nanbokucho_restore_south_emperor_faction_name:0 "Southern Taisei Hokan"
+ nanbokucho_restore_south_emperor_faction:0 "$nanbokucho_restore_south_emperor_faction_name$ Faction"
+ nanbokucho_restore_south_emperor_faction_desc:0 "Members of the $nanbokucho_restore_south_emperor_faction_name$ [faction|E] seek to overthrow the current holder of Japan and return [GetTitleByKey('e_japan').GetName] to the Emperor of the [GetTitleByKey('k_nancho_throne').GetName].\n\n#S Ultimatum#!\nThe Emperor of the [GetTitleByKey('k_nancho_throne').GetName] seizes [GetTitleByKey('e_japan').GetName] and [GetTitleByKey('c_yamashiro').GetName], and moves the capital to [GetTitleByKey('c_yamashiro').GetName]"
+ nanbokucho_restore_south_emperor_faction_short_effect_desc:0 "Wants the Southern Emperor to seize Japan and move the capital to Yamashiro"
+ FACTION_NANBOKUCHO_RESTORE_SOUTH_EMPEROR_NAME_DYNAMIC:0 "Restore [ROOT.Faction.GetSpecialCharacter.GetShortUINameNotMe|U] (Southern Court)"
+ FACTIONS_WINDOW_NANBOKUCHO_SOUTH_EMPEROR:0 "Southern Emperor"
+ nanbokucho_restore_south_emperor_effect_tt:0 "The Emperor of the [GetTitleByKey('k_nancho_throne').GetName] seizes [GetTitleByKey('e_japan').GetName] and [GetTitleByKey('c_yamashiro').GetName], and moves the realm capital to [GetTitleByKey('c_yamashiro').GetName]."
+
+ # AI Reasons
+ AI_NANBOKUCHO_SOUTH_LOYALIST_REASON:0 "Loyal to the Southern Emperor: $VALUE|=+0$"
+ AI_NANBOKUCHO_OPPOSING_COURT_REASON:0 "Opposes the Northern Court: $VALUE|=+0$"
+ AI_NANBOKUCHO_SOUTH_ADVANTAGE_REASON:0 "Southern Advantage phase: $VALUE|=+0$"
+ AI_NANBOKUCHO_DIVIDED_CONCILIATION_REASON:0 "Two Courts in Conciliation: $VALUE|=+0$"
+ AI_NANBOKUCHO_RITSURYO_RESTORATION_REASON:0 "Prefers Ritsuryo over samurai rule: $VALUE|=+0$"
+
+ # Casus Belli
+ NANBOKUCHO_RESTORE_SOUTH_EMPEROR_FACTION_WAR:0 "War to Restore [CLAIMANT.GetTitledFirstName]"
+ nanbokucho_restore_south_emperor_faction_war_name:0 "Southern Taisei Hokan"
+ nanbokucho_restore_south_emperor_faction_war:0 "$nanbokucho_restore_south_emperor_faction_war_name$"
+ nanbokucho_restore_south_emperor_faction_war_victory_desc:0 "[defender.GetShortUIName|U] will be [imprisoned|E] by [attacker.GetShortUIName], while the Emperor of the [GetTitleByKey('k_nancho_throne').GetName] seizes [GetTitleByKey('e_japan').GetName] and [GetTitleByKey('c_yamashiro').GetName] and moves the capital to [GetTitleByKey('c_yamashiro').GetName]."
+ nanbokucho_restore_south_emperor_faction_war_white_peace_desc:0 "[defender.GetShortUIName|U] keeps all [titles|E] and gains a [revoke_title_reason|E] on every rebelling [vassal|E]."
+ nanbokucho_restore_south_emperor_faction_war_defeat_desc:0 "The [faction|E] is disbanded, and [attacker.GetShortUIName] and the other rebels are [imprisoned|E]."
+
+ # Faction Ultimatum & Aftermath Events
+ FACTION_NANBOKUCHO_RESTORE_SOUTH_EMPEROR:0 "$nanbokucho_restore_south_emperor_faction_name$ Demand"
+ FACTION_NANBOKUCHO_RESTORE_SOUTH_EMPEROR_DESC:0 "[faction_leader.Custom2('AppropriateGreetingNegative', ROOT.Char)]\n\nYour usurpation over the [ROOT.Char.Custom('GetTitleTierAdjective')] court and all of [ROOT.Char.GetPrimaryTitle.GetBaseNameNoTierNoTooltip] must come to an end.\n\nStep aside and return the realm to our rightful sovereign, [south_emperor.GetTitledFirstName]!"
+ nanbokucho_faction.0001.b:0 "You will pay dearly for defying the order of [ROOT.Char.GetPrimaryTitle.GetBaseNameNoTierNoTooltip]!"
+ FACTION_NANBOKUCHO_RESTORE_SOUTH_EMPEROR_ACCEPTED:0 "$nanbokucho_restore_south_emperor_faction_name$ Demands Accepted"
+ FACTION_NANBOKUCHO_RESTORE_SOUTH_EMPEROR_ACCEPTED_DESC:0 "[faction_target.Custom2('AppropriateGreetingNegative', ROOT.Char)]\n\nEverything I have done was for the peace and order of [ROOT.Char.GetPrimaryTitle.GetBaseNameNoTierNoTooltip]!\n\nThough I doubt your motives, I will not stand in the way of [south_emperor.GetTitledFirstName]."
+ FACTION_NANBOKUCHO_RESTORE_SOUTH_EMPEROR_REFUSED:0 "$nanbokucho_restore_south_emperor_faction_name$ Demands Refused"
+ FACTION_NANBOKUCHO_RESTORE_SOUTH_EMPEROR_REFUSED_DESC:0 "[faction_target.Custom2('AppropriateGreetingNegative', ROOT.Char)]\n\nSuch insolence! Everything I have done was for the peace and order of [ROOT.Char.GetPrimaryTitle.GetBaseNameNoTierNoTooltip]!\n\nYou and your band of rebels will answer for this treason on the battlefield!"
+ FACTION_NANBOKUCHO_RESTORE_SOUTH_EMPEROR_SEND_DEMAND_NOTIFICATION:0 "$nanbokucho_restore_south_emperor_faction_name$"
+ FACTION_NANBOKUCHO_RESTORE_SOUTH_EMPEROR_SEND_DEMAND_NOTIFICATION_DESC:0 "[faction_leader.Custom2('AppropriateGreetingPositive', ROOT.Char)]\n\n[faction_target.GetTitledFirstNamePossessive] rule over the court and all of [ROOT.Char.GetPrimaryTitle.GetBaseNameNoTierNoTooltip] must end.\n\nPrepare to fight to restore [south_emperor.GetTitledFirstName] to Japan!"
+ nanbokucho_faction.0006.t:0 "In Service of the [south_emperor.GetTitleAsNameNoTooltip]"
+ nanbokucho_faction.0006.desc:0 "At long last, the loyalist cause has won a decisive victory. We have broken [defender.GetTitledFirstNamePossessive] grip over Kyoto and cleared the way for [south_emperor.GetTitledFirstName] to reclaim [GetTitleByKey('e_japan').GetName].\n\nMuch still remains before the realm is fully unified, yet every supporter of the Southern Court watches this moment—awaiting the hour I fulfill our oath and return Japan and Yamashiro to the Emperor."
+ nanbokucho_faction.0006.a:0 "Long live the [south_emperor.GetTitleAsNameNoTooltip]!"

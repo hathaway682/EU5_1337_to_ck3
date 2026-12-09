@@ -1,0 +1,1028 @@
+namespace = nanbokucho_flavor
+
+##################################################
+# 1. TADAYOSHI DEFECTS TO THE SOUTHERN COURT
+##################################################
+
+# Tadayoshi's break with the Bakufu (EU5 flavor_jap.104)
+nanbokucho_flavor.0104 = {
+	type = character_event
+	title = nanbokucho_flavor.0104.t
+	desc = nanbokucho_flavor.0104.desc
+	theme = intrigue
+	override_background = { reference = council_chamber }
+	left_portrait = {
+		character = root
+		animation = anger
+	}
+	right_portrait = {
+		character = scope:shogun
+		animation = disapproval
+	}
+	lower_center_portrait = scope:south_emperor
+
+	immediate = {
+		save_scope_as = tadayoshi
+		title:e_japan.holder = { save_scope_as = shogun }
+		title:k_nancho_throne.holder ?= { save_scope_as = south_emperor }
+		random_confederation = {
+			limit = {
+				has_leading_house = yes
+				OR = {
+					confederation_type = confederation_type:house_bloc_ceremony
+					leading_house ?= { has_house_aspiration_parameter = aspiration_ceremony }
+				}
+				leading_house != scope:tadayoshi.house
+				leading_house.house_head ?= {
+					is_alive = yes
+					top_liege ?= scope:shogun
+					this != scope:shogun
+					this != scope:tadayoshi
+					nanbokucho_is_north_trigger = yes
+				}
+			}
+			save_scope_as = ceremony_bloc
+			leading_house.house_head = { save_scope_as = ceremony_bloc_leader }
+		}
+	}
+
+	option = {
+		name = nanbokucho_flavor.0104.a
+		set_global_variable = { name = nanbokucho_tadayoshi_defected value = yes }
+		set_global_variable = { name = nanbokucho_tadayoshi_recent_cooldown years = 2 }
+		if = {
+			limit = { is_house_head = no }
+			hidden_effect_new_object = {
+				create_cadet_branch = {
+					name = eu5_family_house_ashikaga
+					save_scope_as = tadayoshi_new_house
+				}
+				scope:tadayoshi_new_house ?= { generate_coa = yes }
+				if = {
+					limit = {
+						government_allows = noble_families
+						NOT = { any_held_title = { is_noble_family_title = yes } }
+					}
+					create_noble_family_effect = { GOVERNMENT_GIVER = this }
+				}
+			}
+		}
+		else = {
+			custom_tooltip = nanbokucho_tadayoshi_keeps_branch_tt
+		}
+		house = {
+			save_scope_as = tadayoshi_house
+			nanbokucho_ensure_noble_family_for_bloc_effect = yes
+		}
+		nanbokucho_add_involvement_effect = { AMOUNT = 3 }
+		scope:ceremony_bloc_leader = {
+			trigger_event = nanbokucho_flavor.0105
+		}
+		ai_chance = { base = 100 }
+	}
+
+	option = {
+		name = nanbokucho_flavor.0104.b
+		trigger = { is_ai = no }
+		custom_tooltip = nanbokucho_flavor.0104.b.tt
+	}
+}
+
+# Ceremony Bloc leader responds to Tadayoshi's overture (EU5 flavor_jap.105)
+nanbokucho_flavor.0105 = {
+	type = character_event
+	title = nanbokucho_flavor.0105.t
+	desc = nanbokucho_flavor.0105.desc
+	theme = diplomacy
+	override_background = { reference = courtyard }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:tadayoshi
+		animation = scheme
+	}
+	lower_center_portrait = scope:south_emperor
+
+	option = {
+		name = nanbokucho_flavor.0105.a
+		scope:tadayoshi_house = {
+			set_house_aspiration = { type = ceremony }
+			tgp_join_house_bloc_effect = {
+				INVITER = root.house
+				OPINION = flag:yes
+			}
+			nanbokucho_set_house_court_effect = {
+				HOUSE = this
+				COURT = south
+			}
+		}
+		scope:ceremony_bloc = {
+			nanbokucho_switch_bloc_to_south_effect = yes
+			every_confederation_member = {
+				limit = {
+					is_ai = no
+					is_house_head = yes
+					this != root
+					this != scope:tadayoshi
+				}
+				trigger_event = nanbokucho_flavor.0106
+			}
+		}
+		if = {
+			limit = {
+				scope:shogun = {
+					is_ai = no
+					this != root
+					this != scope:tadayoshi
+				}
+			}
+			scope:shogun = { trigger_event = nanbokucho_flavor.0107 }
+		}
+		if = {
+			limit = {
+				scope:south_emperor ?= {
+					is_ai = no
+					this != root
+					this != scope:tadayoshi
+				}
+			}
+			scope:south_emperor = { trigger_event = nanbokucho_flavor.0107 }
+		}
+		ai_chance = { base = 100 }
+	}
+
+	option = {
+		name = nanbokucho_flavor.0105.b
+		trigger = { is_ai = no }
+		save_scope_value_as = { name = tadayoshi_solo_to_yoshino value = yes }
+		scope:tadayoshi_house = {
+			nanbokucho_join_south_emperor_bloc_effect = yes
+		}
+		if = {
+			limit = { scope:tadayoshi = { is_ai = no } }
+			scope:tadayoshi = { trigger_event = nanbokucho_flavor.0107 }
+		}
+		if = {
+			limit = {
+				scope:shogun = {
+					is_ai = no
+					this != root
+					this != scope:tadayoshi
+				}
+			}
+			scope:shogun = { trigger_event = nanbokucho_flavor.0107 }
+		}
+		if = {
+			limit = {
+				scope:south_emperor ?= {
+					is_ai = no
+					this != root
+					this != scope:tadayoshi
+				}
+			}
+			scope:south_emperor = { trigger_event = nanbokucho_flavor.0107 }
+		}
+	}
+}
+
+# Ceremony Bloc player member chooses whether to follow or stay with the Shogun
+nanbokucho_flavor.0106 = {
+	type = character_event
+	title = nanbokucho_flavor.0106.t
+	desc = nanbokucho_flavor.0106.desc
+	theme = diplomacy
+	override_background = { reference = courtyard }
+	left_portrait = {
+		character = scope:ceremony_bloc_leader
+		animation = scheme
+	}
+	right_portrait = {
+		character = scope:tadayoshi
+		animation = personality_bold
+	}
+	lower_center_portrait = scope:shogun
+
+	option = {
+		name = nanbokucho_flavor.0106.a
+		custom_tooltip = nanbokucho_flavor.0106.a.tt
+	}
+
+	option = {
+		name = nanbokucho_flavor.0106.b
+		house = {
+			nanbokucho_join_shogun_bloc_effect = yes
+		}
+	}
+}
+
+# Chronicle notification for Shogun / Southern Emperor / solo Tadayoshi
+nanbokucho_flavor.0107 = {
+	type = character_event
+	title = nanbokucho_flavor.0107.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { exists = scope:tadayoshi_solo_to_yoshino }
+				desc = nanbokucho_flavor.0107.desc.solo
+			}
+			desc = nanbokucho_flavor.0107.desc
+		}
+	}
+	theme = war
+	override_background = { reference = throne_room_scope }
+	left_portrait = {
+		character = scope:tadayoshi
+		animation = scheme
+	}
+	right_portrait = {
+		character = scope:ceremony_bloc_leader
+		animation = thinking
+	}
+
+	option = {
+		name = nanbokucho_flavor.0107.a
+	}
+}
+
+##################################################
+# 2. YAMANA TURNS TO THE SOUTHERN COURT
+##################################################
+
+# Yamana clan considers turning to the Southern Court (EU5 flavor_jap.106)
+nanbokucho_flavor.0201 = {
+	type = character_event
+	title = nanbokucho_flavor.0201.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:yamana_bloc_leader ?= root }
+				desc = nanbokucho_flavor.0201.desc.leader
+			}
+			desc = nanbokucho_flavor.0201.desc.member
+		}
+	}
+	theme = diplomacy
+	override_background = { reference = courtyard }
+	left_portrait = {
+		character = root
+		animation = disapproval
+	}
+	right_portrait = {
+		character = scope:shogun
+		animation = dismissive
+	}
+	lower_center_portrait = scope:south_emperor
+
+	immediate = {
+		save_scope_as = yamana_head
+		title:e_japan.holder = { save_scope_as = shogun }
+		title:k_nancho_throne.holder ?= { save_scope_as = south_emperor }
+		house.house_confederation = {
+			save_scope_as = yamana_bloc
+			leading_house.house_head = { save_scope_as = yamana_bloc_leader }
+		}
+	}
+
+	option = {
+		name = {
+			trigger = { scope:yamana_bloc_leader ?= root }
+			text = nanbokucho_flavor.0201.a.leader
+		}
+		name = {
+			trigger = { NOT = { scope:yamana_bloc_leader ?= root } }
+			text = nanbokucho_flavor.0201.a.member
+		}
+		set_global_variable = { name = nanbokucho_yamana_defected value = yes }
+		set_global_variable = { name = nanbokucho_yamana_recent_cooldown years = 2 }
+		nanbokucho_add_involvement_effect = { AMOUNT = 3 }
+		if = {
+			limit = { scope:yamana_bloc_leader = scope:yamana_head }
+			scope:yamana_bloc = {
+				nanbokucho_switch_bloc_to_south_effect = yes
+				every_confederation_member = {
+					limit = {
+						is_ai = no
+						is_house_head = yes
+						this != scope:yamana_head
+					}
+					trigger_event = nanbokucho_flavor.0203
+				}
+			}
+			if = {
+				limit = {
+					scope:shogun = {
+						is_ai = no
+						this != scope:yamana_head
+					}
+				}
+				scope:shogun = { trigger_event = nanbokucho_flavor.0204 }
+			}
+			if = {
+				limit = {
+					scope:south_emperor ?= {
+						is_ai = no
+						this != scope:yamana_head
+					}
+				}
+				scope:south_emperor = { trigger_event = nanbokucho_flavor.0204 }
+			}
+		}
+		else = {
+			scope:yamana_bloc_leader = {
+				trigger_event = nanbokucho_flavor.0202
+			}
+		}
+		ai_chance = { base = 100 }
+	}
+
+	option = {
+		name = nanbokucho_flavor.0201.b
+		trigger = { is_ai = no }
+		custom_tooltip = nanbokucho_flavor.0201.b.tt
+	}
+}
+
+# Yamana's bloc leader (when not Yamana) responds to the defection
+nanbokucho_flavor.0202 = {
+	type = character_event
+	title = nanbokucho_flavor.0202.t
+	desc = nanbokucho_flavor.0202.desc
+	theme = diplomacy
+	override_background = { reference = courtyard }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:yamana_head
+		animation = scheme
+	}
+	lower_center_portrait = scope:south_emperor
+
+	option = {
+		name = nanbokucho_flavor.0202.a
+		scope:yamana_bloc = {
+			nanbokucho_switch_bloc_to_south_effect = yes
+			every_confederation_member = {
+				limit = {
+					is_ai = no
+					is_house_head = yes
+					this != root
+					this != scope:yamana_head
+				}
+				trigger_event = nanbokucho_flavor.0203
+			}
+		}
+		if = {
+			limit = {
+				scope:shogun = {
+					is_ai = no
+					this != root
+					this != scope:yamana_head
+				}
+			}
+			scope:shogun = { trigger_event = nanbokucho_flavor.0204 }
+		}
+		if = {
+			limit = {
+				scope:south_emperor ?= {
+					is_ai = no
+					this != root
+					this != scope:yamana_head
+				}
+			}
+			scope:south_emperor = { trigger_event = nanbokucho_flavor.0204 }
+		}
+		ai_chance = { base = 100 }
+	}
+
+	option = {
+		name = nanbokucho_flavor.0202.b
+		trigger = { is_ai = no }
+		save_scope_value_as = { name = yamana_solo_to_yoshino value = yes }
+		house:house_yamana = {
+			nanbokucho_join_south_emperor_bloc_effect = yes
+		}
+		if = {
+			limit = { scope:yamana_head = { is_ai = no } }
+			scope:yamana_head = { trigger_event = nanbokucho_flavor.0204 }
+		}
+		if = {
+			limit = {
+				scope:shogun = {
+					is_ai = no
+					this != root
+					this != scope:yamana_head
+				}
+			}
+			scope:shogun = { trigger_event = nanbokucho_flavor.0204 }
+		}
+		if = {
+			limit = {
+				scope:south_emperor ?= {
+					is_ai = no
+					this != root
+					this != scope:yamana_head
+				}
+			}
+			scope:south_emperor = { trigger_event = nanbokucho_flavor.0204 }
+		}
+	}
+}
+
+# Yamana bloc player member chooses whether to join South or switch to Shogun's bloc
+nanbokucho_flavor.0203 = {
+	type = character_event
+	title = nanbokucho_flavor.0203.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:yamana_bloc_leader ?= scope:yamana_head }
+				desc = nanbokucho_flavor.0203.desc.leader
+			}
+			desc = nanbokucho_flavor.0203.desc.member
+		}
+	}
+	theme = diplomacy
+	override_background = { reference = courtyard }
+	left_portrait = {
+		character = scope:yamana_head
+		animation = personality_bold
+	}
+	right_portrait = {
+		character = scope:shogun
+		animation = disapproval
+	}
+
+	option = {
+		name = nanbokucho_flavor.0203.a
+		custom_tooltip = nanbokucho_flavor.0203.a.tt
+	}
+
+	option = {
+		name = nanbokucho_flavor.0203.b
+		house = {
+			nanbokucho_join_shogun_bloc_effect = yes
+		}
+	}
+}
+
+# Chronicle notification for Shogun / Southern Emperor / solo Yamana
+nanbokucho_flavor.0204 = {
+	type = character_event
+	title = nanbokucho_flavor.0204.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { exists = scope:yamana_solo_to_yoshino }
+				desc = nanbokucho_flavor.0204.desc.solo
+			}
+			desc = nanbokucho_flavor.0204.desc
+		}
+	}
+	theme = war
+	override_background = { reference = throne_room_scope }
+	left_portrait = {
+		character = scope:yamana_head
+		animation = personality_bold
+	}
+	right_portrait = {
+		character = scope:yamana_bloc_leader
+		animation = thinking
+	}
+
+	option = {
+		name = nanbokucho_flavor.0204.a
+	}
+}
+
+##################################################
+# 3. OUCHI AND YAMANA RETURN TO THE NORTHERN COURT
+##################################################
+
+# Shogun considers offering shugo provinces to bring Ouchi & Yamana's bloc back North (EU5 flavor_jap.107)
+nanbokucho_flavor.0301 = {
+	type = character_event
+	title = nanbokucho_flavor.0301.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:south_bloc_leader ?= scope:yamana_head }
+				desc = nanbokucho_flavor.0301.desc.yamana_leader
+			}
+			triggered_desc = {
+				trigger = { scope:south_bloc_leader ?= scope:oouchi_head }
+				desc = nanbokucho_flavor.0301.desc.oouchi_leader
+			}
+			triggered_desc = {
+				trigger = {
+					scope:south_bloc_leader ?= { nanbokucho_leader_holds_oouchi_yamana_grant_land_trigger = yes }
+				}
+				desc = nanbokucho_flavor.0301.desc.other_leader_holds_land
+			}
+			desc = nanbokucho_flavor.0301.desc
+		}
+	}
+	theme = diplomacy
+	override_background = { reference = council_chamber }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:yamana_head
+		animation = personality_greedy
+	}
+	lower_center_portrait = scope:oouchi_head
+
+	immediate = {
+		save_scope_as = shogun
+		title:k_nancho_throne.holder ?= { save_scope_as = south_emperor }
+		house:house_yamana.house_head = { save_scope_as = yamana_head }
+		house:house_oouchi.house_head = { save_scope_as = oouchi_head }
+		house:house_yamana.house_confederation = {
+			save_scope_as = south_bloc
+			leading_house.house_head = { save_scope_as = south_bloc_leader }
+		}
+	}
+
+	option = {
+		name = nanbokucho_flavor.0301.a
+		custom_tooltip = nanbokucho_flavor.0301.a.tt
+		scope:south_bloc_leader = {
+			trigger_event = nanbokucho_flavor.0302
+		}
+		ai_chance = { base = 100 }
+	}
+
+	option = {
+		name = nanbokucho_flavor.0301.b
+		trigger = { is_ai = no }
+		custom_tooltip = nanbokucho_flavor.0301.b.tt
+	}
+}
+
+# Southern bloc leader responds to the Shogun's offer
+nanbokucho_flavor.0302 = {
+	type = character_event
+	title = nanbokucho_flavor.0302.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { root = scope:yamana_head }
+				desc = nanbokucho_flavor.0302.desc.yamana_leader
+			}
+			triggered_desc = {
+				trigger = { root = scope:oouchi_head }
+				desc = nanbokucho_flavor.0302.desc.oouchi_leader
+			}
+			triggered_desc = {
+				trigger = {
+					root = { nanbokucho_leader_holds_oouchi_yamana_grant_land_trigger = yes }
+				}
+				desc = nanbokucho_flavor.0302.desc.other_leader_holds_land
+			}
+			desc = nanbokucho_flavor.0302.desc
+		}
+	}
+	theme = diplomacy
+	override_background = { reference = courtyard }
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+	right_portrait = {
+		character = scope:shogun
+		animation = personality_rational
+	}
+	lower_center_portrait = scope:south_bloc_partner_portrait
+
+	immediate = {
+		if = {
+			limit = { root = scope:oouchi_head }
+			scope:yamana_head = { save_scope_as = south_bloc_partner_portrait }
+		}
+		else = {
+			scope:oouchi_head = { save_scope_as = south_bloc_partner_portrait }
+		}
+	}
+
+	option = {
+		name = nanbokucho_flavor.0302.a
+		scope:south_bloc = {
+			nanbokucho_switch_bloc_to_north_effect = yes
+			every_confederation_member = {
+				limit = {
+					is_ai = no
+					is_house_head = yes
+					this != root
+				}
+				trigger_event = nanbokucho_flavor.0303
+			}
+		}
+		# If Ouchi is not a player bloc member awaiting 0303, resolve Ouchi's grant immediately
+		if = {
+			limit = {
+				NOT = {
+					scope:oouchi_head = {
+						is_ai = no
+						is_house_head = yes
+						this != root
+					}
+				}
+			}
+			nanbokucho_resolve_oouchi_grants_effect = yes
+		}
+		# If Yamana is not a player bloc member awaiting 0303, resolve Yamana's grant immediately
+		if = {
+			limit = {
+				NOT = {
+					scope:yamana_head = {
+						is_ai = no
+						is_house_head = yes
+						this != root
+					}
+				}
+			}
+			nanbokucho_resolve_yamana_grants_effect = yes
+		}
+		if = {
+			limit = {
+				scope:south_emperor ?= {
+					is_ai = no
+					this != root
+				}
+			}
+			scope:south_emperor = { trigger_event = nanbokucho_flavor.0306 }
+		}
+		if = {
+			limit = {
+				scope:shogun = {
+					is_ai = no
+					this != root
+				}
+			}
+			scope:shogun = { trigger_event = nanbokucho_flavor.0306 }
+		}
+		ai_chance = { base = 100 }
+	}
+
+	option = {
+		name = nanbokucho_flavor.0302.b
+		trigger = { is_ai = no }
+		save_scope_value_as = { name = south_bloc_refused_north value = yes }
+		if = {
+			limit = { scope:oouchi_head = { is_ai = yes } }
+			house:house_oouchi = {
+				nanbokucho_join_south_emperor_bloc_effect = yes
+			}
+		}
+		if = {
+			limit = { scope:yamana_head = { is_ai = yes } }
+			house:house_yamana = {
+				nanbokucho_join_south_emperor_bloc_effect = yes
+			}
+		}
+		if = {
+			limit = {
+				scope:south_emperor ?= {
+					is_ai = no
+					this != root
+				}
+			}
+			scope:south_emperor = { trigger_event = nanbokucho_flavor.0306 }
+		}
+		if = {
+			limit = {
+				scope:shogun = {
+					is_ai = no
+					this != root
+				}
+			}
+			scope:shogun = { trigger_event = nanbokucho_flavor.0306 }
+		}
+	}
+}
+
+# Player member of the bloc chooses whether to follow North or stay South with Southern Emperor
+nanbokucho_flavor.0303 = {
+	type = character_event
+	title = nanbokucho_flavor.0303.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { root = scope:oouchi_head }
+				desc = nanbokucho_flavor.0303.desc.oouchi
+			}
+			triggered_desc = {
+				trigger = { root = scope:yamana_head }
+				desc = nanbokucho_flavor.0303.desc.yamana
+			}
+			triggered_desc = {
+				trigger = {
+					scope:south_bloc_leader = { nanbokucho_leader_holds_oouchi_yamana_grant_land_trigger = yes }
+				}
+				desc = nanbokucho_flavor.0303.desc.leader_holds_land
+			}
+			desc = nanbokucho_flavor.0303.desc
+		}
+	}
+	theme = diplomacy
+	override_background = { reference = courtyard }
+	left_portrait = {
+		character = scope:south_bloc_leader
+		animation = scheme
+	}
+	right_portrait = {
+		character = scope:south_emperor
+		animation = disapproval
+	}
+
+	option = {
+		name = nanbokucho_flavor.0303.a
+		custom_tooltip = nanbokucho_flavor.0303.a.tt
+		if = {
+			limit = { this = scope:oouchi_head }
+			nanbokucho_resolve_oouchi_grants_effect = yes
+		}
+		if = {
+			limit = { this = scope:yamana_head }
+			nanbokucho_resolve_yamana_grants_effect = yes
+		}
+	}
+
+	option = {
+		name = nanbokucho_flavor.0303.b
+		house = {
+			nanbokucho_join_south_emperor_bloc_effect = yes
+		}
+	}
+}
+
+# Player title holder asked to yield Sanyodo / Suo / Nagato to Ouchi
+nanbokucho_flavor.0304 = {
+	type = character_event
+	title = nanbokucho_flavor.0304.t
+	desc = nanbokucho_flavor.0304.desc
+	theme = realm
+	override_background = { reference = council_chamber }
+	left_portrait = {
+		character = scope:shogun
+		animation = stern
+	}
+	right_portrait = {
+		character = scope:oouchi_head
+		animation = personality_greedy
+	}
+
+	option = {
+		name = nanbokucho_flavor.0304.a
+		create_title_and_vassal_change = {
+			type = granted
+			save_scope_as = player_grant_oouchi_change
+			add_claim_on_loss = no
+		}
+		if = {
+			limit = { title:d_sanyoudou.holder ?= root }
+			title:d_sanyoudou = {
+				change_title_holder = {
+					holder = scope:oouchi_head
+					change = scope:player_grant_oouchi_change
+				}
+			}
+		}
+		if = {
+			limit = { title:c_suou.holder ?= root }
+			title:c_suou = {
+				change_title_holder = {
+					holder = scope:oouchi_head
+					change = scope:player_grant_oouchi_change
+				}
+			}
+		}
+		if = {
+			limit = { title:c_nagato.holder ?= root }
+			title:c_nagato = {
+				change_title_holder = {
+					holder = scope:oouchi_head
+					change = scope:player_grant_oouchi_change
+				}
+			}
+		}
+		resolve_title_and_vassal_change = scope:player_grant_oouchi_change
+		# Now that Ouchi holds duke tier if d_sanyoudou was yielded, re-check pure in-scope counts for vassalization
+		nanbokucho_resolve_oouchi_county_grants_effect = yes
+	}
+
+	option = {
+		name = nanbokucho_flavor.0304.b
+		scope:shogun = {
+			add_opinion = {
+				target = root
+				modifier = nanbokucho_refused_grant_transfer_opinion
+			}
+		}
+		if = {
+			limit = { title:d_sanyoudou.holder ?= root }
+			scope:oouchi_head = { add_pressed_claim = title:d_sanyoudou }
+		}
+		if = {
+			limit = { title:c_suou.holder ?= root }
+			scope:oouchi_head = { add_pressed_claim = title:c_suou }
+		}
+		if = {
+			limit = { title:c_nagato.holder ?= root }
+			scope:oouchi_head = { add_pressed_claim = title:c_nagato }
+		}
+	}
+}
+
+# Player title holder asked to yield Sanindo / Hoki / Inaba / Mimasaka / Tamba / Tango to Yamana
+nanbokucho_flavor.0305 = {
+	type = character_event
+	title = nanbokucho_flavor.0305.t
+	desc = nanbokucho_flavor.0305.desc
+	theme = realm
+	override_background = { reference = council_chamber }
+	left_portrait = {
+		character = scope:shogun
+		animation = stern
+	}
+	right_portrait = {
+		character = scope:yamana_head
+		animation = personality_greedy
+	}
+
+	option = {
+		name = nanbokucho_flavor.0305.a
+		create_title_and_vassal_change = {
+			type = granted
+			save_scope_as = player_grant_yamana_change
+			add_claim_on_loss = no
+		}
+		if = {
+			limit = { title:d_sanindou.holder ?= root }
+			title:d_sanindou = {
+				change_title_holder = {
+					holder = scope:yamana_head
+					change = scope:player_grant_yamana_change
+				}
+			}
+		}
+		if = {
+			limit = { title:c_houki.holder ?= root }
+			title:c_houki = {
+				change_title_holder = {
+					holder = scope:yamana_head
+					change = scope:player_grant_yamana_change
+				}
+			}
+		}
+		if = {
+			limit = { title:c_inaba.holder ?= root }
+			title:c_inaba = {
+				change_title_holder = {
+					holder = scope:yamana_head
+					change = scope:player_grant_yamana_change
+				}
+			}
+		}
+		if = {
+			limit = { title:c_mimasaka.holder ?= root }
+			title:c_mimasaka = {
+				change_title_holder = {
+					holder = scope:yamana_head
+					change = scope:player_grant_yamana_change
+				}
+			}
+		}
+		if = {
+			limit = { title:c_tanba.holder ?= root }
+			title:c_tanba = {
+				change_title_holder = {
+					holder = scope:yamana_head
+					change = scope:player_grant_yamana_change
+				}
+			}
+		}
+		if = {
+			limit = { title:c_tango.holder ?= root }
+			title:c_tango = {
+				change_title_holder = {
+					holder = scope:yamana_head
+					change = scope:player_grant_yamana_change
+				}
+			}
+		}
+		resolve_title_and_vassal_change = scope:player_grant_yamana_change
+		# Now that Yamana holds duke tier if d_sanindou was yielded, re-check pure in-scope counts for vassalization
+		nanbokucho_resolve_yamana_county_grants_effect = yes
+	}
+
+	option = {
+		name = nanbokucho_flavor.0305.b
+		scope:shogun = {
+			add_opinion = {
+				target = root
+				modifier = nanbokucho_refused_grant_transfer_opinion
+			}
+		}
+		if = {
+			limit = { title:d_sanindou.holder ?= root }
+			scope:yamana_head = { add_pressed_claim = title:d_sanindou }
+		}
+		if = {
+			limit = { title:c_houki.holder ?= root }
+			scope:yamana_head = { add_pressed_claim = title:c_houki }
+		}
+		if = {
+			limit = { title:c_inaba.holder ?= root }
+			scope:yamana_head = { add_pressed_claim = title:c_inaba }
+		}
+		if = {
+			limit = { title:c_mimasaka.holder ?= root }
+			scope:yamana_head = { add_pressed_claim = title:c_mimasaka }
+		}
+		if = {
+			limit = { title:c_tanba.holder ?= root }
+			scope:yamana_head = { add_pressed_claim = title:c_tanba }
+		}
+		if = {
+			limit = { title:c_tango.holder ?= root }
+			scope:yamana_head = { add_pressed_claim = title:c_tango }
+		}
+	}
+}
+
+# Chronicle notification for Shogun / Southern Emperor after Ouchi-Yamana negotiation concludes
+nanbokucho_flavor.0306 = {
+	type = character_event
+	title = nanbokucho_flavor.0306.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { exists = scope:south_bloc_refused_north }
+				desc = nanbokucho_flavor.0306.desc.refused
+			}
+			desc = nanbokucho_flavor.0306.desc
+		}
+	}
+	theme = diplomacy
+	override_background = { reference = throne_room_scope }
+	left_portrait = {
+		character = scope:yamana_head
+		animation = personality_rational
+	}
+	right_portrait = {
+		character = scope:oouchi_head
+		animation = personality_rational
+	}
+
+	option = {
+		name = nanbokucho_flavor.0306.a
+	}
+}
+
+# Notification for a count-tier player whose whole domain lies inside Ouchi's grant and becomes Ouchi's vassal
+nanbokucho_flavor.0307 = {
+	type = character_event
+	title = nanbokucho_flavor.0307.t
+	desc = nanbokucho_flavor.0307.desc
+	theme = realm
+	override_background = { reference = council_chamber }
+	left_portrait = {
+		character = scope:oouchi_head
+		animation = personality_rational
+	}
+	right_portrait = {
+		character = scope:shogun
+		animation = stern
+	}
+
+	option = {
+		name = nanbokucho_flavor.0307.a
+	}
+}
+
+# Notification for a count-tier player whose whole domain lies inside Yamana's grant and becomes Yamana's vassal
+nanbokucho_flavor.0308 = {
+	type = character_event
+	title = nanbokucho_flavor.0308.t
+	desc = nanbokucho_flavor.0308.desc
+	theme = realm
+	override_background = { reference = council_chamber }
+	left_portrait = {
+		character = scope:yamana_head
+		animation = personality_rational
+	}
+	right_portrait = {
+		character = scope:shogun
+		animation = stern
+	}
+
+	option = {
+		name = nanbokucho_flavor.0308.a
+	}
+}

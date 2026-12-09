@@ -1,0 +1,452 @@
+﻿nanbokucho_support_north_decision = {
+    picture = { reference = "gfx/interface/illustrations/decisions/decision_found_kingdom.dds" }
+    desc = nanbokucho_support_north_decision_desc
+    selection_tooltip = nanbokucho_support_north_decision_tooltip
+    decision_group_type = realm
+    ai_check_interval = 0
+    is_shown = {
+        exists = situation:nanbokucho
+        is_house_head = yes
+        nanbokucho_can_choose_bloc_alignment_trigger = yes
+        NOT = { nanbokucho_is_emperor_trigger = yes }
+        house ?= { NOT = { this = house:house_daikakuji } }
+        NOT = { has_variable = nanbokucho_south_leader }
+        OR = {
+            OR = { top_participant_group:nanbokucho ?= { participant_group_type = nanbokucho_south } top_participant_group:nanbokucho ?= { participant_group_type = nanbokucho_south_leader } }
+            top_participant_group:nanbokucho ?= { participant_group_type = nanbokucho_unaligned }
+        }
+    }
+    is_valid = { is_adult = yes }
+    effect = {
+        house = {
+            remove_variable = nanbokucho_support_south
+            set_variable = { name = nanbokucho_support_north value = yes }
+            every_house_member = {
+                limit = { is_alive = yes }
+                remove_variable = nanbokucho_replacement_north
+                remove_variable = nanbokucho_replacement_south
+                recalculate_participant_group = situation:nanbokucho
+            }
+        }
+        nanbokucho_refresh_bloc_participants_effect = yes
+        situation:nanbokucho = {
+            if = {
+                limit = { situation_top_has_catalyst = catalyst_nanbokucho_alignment }
+                trigger_situation_catalyst = catalyst_nanbokucho_alignment
+            }
+        }
+        nanbokucho_add_involvement_effect = { AMOUNT = 2 }
+        custom_tooltip = nanbokucho_support_north_effect_tt
+    }
+}
+
+nanbokucho_support_south_decision = {
+    picture = { reference = "gfx/interface/illustrations/decisions/decision_found_kingdom.dds" }
+    desc = nanbokucho_support_south_decision_desc
+    selection_tooltip = nanbokucho_support_south_decision_tooltip
+    decision_group_type = realm
+    ai_check_interval = 0
+    is_shown = {
+        exists = situation:nanbokucho
+        is_house_head = yes
+        nanbokucho_can_choose_bloc_alignment_trigger = yes
+        NOT = { nanbokucho_is_emperor_trigger = yes }
+        house ?= { NOT = { this = house:house_ashikaga } }
+        NOT = { has_variable = nanbokucho_north_leader }
+        OR = {
+            OR = { top_participant_group:nanbokucho ?= { participant_group_type = nanbokucho_north } top_participant_group:nanbokucho ?= { participant_group_type = nanbokucho_north_leader } }
+            top_participant_group:nanbokucho ?= { participant_group_type = nanbokucho_unaligned }
+        }
+    }
+    is_valid = { is_adult = yes }
+    effect = {
+        house = {
+            remove_variable = nanbokucho_support_north
+            set_variable = { name = nanbokucho_support_south value = yes }
+            every_house_member = {
+                limit = { is_alive = yes }
+                remove_variable = nanbokucho_replacement_north
+                remove_variable = nanbokucho_replacement_south
+                recalculate_participant_group = situation:nanbokucho
+            }
+        }
+        nanbokucho_refresh_bloc_participants_effect = yes
+        situation:nanbokucho = {
+            if = {
+                limit = { situation_top_has_catalyst = catalyst_nanbokucho_alignment }
+                trigger_situation_catalyst = catalyst_nanbokucho_alignment
+            }
+        }
+        nanbokucho_add_involvement_effect = { AMOUNT = 2 }
+        custom_tooltip = nanbokucho_support_south_effect_tt
+    }
+}
+
+nanbokucho_seek_peace_decision = {
+    picture = { reference = "gfx/interface/illustrations/decisions/decision_found_kingdom.dds" }
+    desc = nanbokucho_seek_peace_decision_desc
+    selection_tooltip = nanbokucho_seek_peace_decision_tooltip
+    decision_group_type = realm
+    cooldown = { years = 5 }
+    ai_check_interval = 60
+    is_shown = {
+        exists = situation:nanbokucho
+        OR = {
+            AND = {
+                situation:nanbokucho = { situation_current_phase = nanbokucho_north_advantage }
+                OR = {
+                    top_participant_group:nanbokucho ?= { participant_group_type = nanbokucho_north_leader }
+                    this = title:k_chrysanthemum_throne.holder
+                }
+            }
+            AND = {
+                situation:nanbokucho = { situation_current_phase = nanbokucho_south_advantage }
+                OR = {
+                    top_participant_group:nanbokucho ?= { participant_group_type = nanbokucho_south_leader }
+                    this = title:k_nancho_throne.holder
+                }
+            }
+        }
+    }
+    is_valid = { is_adult = yes is_at_war = no }
+    cost = { prestige = 100 }
+    effect = {
+        situation:nanbokucho = { every_situation_sub_region = { change_phase = nanbokucho_divided } }
+        nanbokucho_add_involvement_effect = { AMOUNT = 2 }
+        custom_tooltip = nanbokucho_seek_peace_effect_tt
+    }
+    ai_potential = { always = yes }
+    ai_will_do = { base = 5 }
+}
+
+nanbokucho_north_unification_decision = {
+    picture = { reference = "gfx/interface/illustrations/decisions/decision_found_kingdom.dds" }
+    desc = nanbokucho_north_unification_decision_desc
+    selection_tooltip = nanbokucho_north_unification_decision_tooltip
+    extra_picture = "gfx/interface/illustrations/event_story/tgp_japanese_shogunate.dds"
+    decision_group_type = major
+    ai_check_interval = 12
+    is_shown = {
+        exists = situation:nanbokucho
+        OR = {
+            has_variable = nanbokucho_north_leader
+            this = title:k_chrysanthemum_throne.holder
+        }
+    }
+    is_valid = {
+        situation:nanbokucho ?= { situation_current_phase = nanbokucho_north_advantage }
+        has_title = title:e_japan
+        custom_tooltip = {
+            text = nanbokucho_north_c_yamashiro_control_tt
+            title:c_yamashiro.holder ?= { nanbokucho_is_north_trigger = yes }
+        }
+        custom_tooltip = {
+            text = nanbokucho_north_c_yamato_control_tt
+            title:c_yamato.holder ?= { nanbokucho_is_north_trigger = yes }
+        }
+        custom_tooltip = {
+            text = nanbokucho_north_c_sagami_control_tt
+            title:c_sagami.holder ?= { nanbokucho_is_north_trigger = yes }
+        }
+        custom_tooltip = {
+            text = nanbokucho_north_c_chikuzen_control_tt
+            title:c_chikuzen.holder ?= { nanbokucho_is_north_trigger = yes }
+        }
+        custom_tooltip = {
+            text = nanbokucho_north_c_rikuchuu_control_tt
+            title:c_rikuchuu.holder ?= { nanbokucho_is_north_trigger = yes }
+        }
+    }
+    effect = {
+        dynasty ?= { add_dynasty_prestige = 10000 }
+        custom_tooltip = nanbokucho_ending_involvement_renown_tt
+        custom_tooltip = nanbokucho_north_unification_effect_tt
+        save_scope_as = nanbokucho_winner
+        situation:nanbokucho = {
+            every_situation_participant = {
+                limit = { is_ai = no this != scope:nanbokucho_winner }
+                trigger_event = nanbokucho_situation.1001
+            }
+        }
+        nanbokucho_north_unification_effect = yes
+        trigger_event = nanbokucho_situation.1000
+    }
+    ai_potential = { always = yes }
+    ai_will_do = { base = 100 }
+}
+
+nanbokucho_south_unification_decision = {
+    picture = { reference = "gfx/interface/illustrations/decisions/decision_found_kingdom.dds" }
+    desc = nanbokucho_south_unification_decision_desc
+    selection_tooltip = nanbokucho_south_unification_decision_tooltip
+    extra_picture = "gfx/interface/illustrations/event_scenes/tgp_japan_throne_room.dds"
+    decision_group_type = major
+    ai_check_interval = 12
+    is_shown = {
+        exists = situation:nanbokucho
+        OR = {
+            has_variable = nanbokucho_south_leader
+            this = title:k_nancho_throne.holder
+        }
+    }
+    is_valid = {
+        situation:nanbokucho ?= { situation_current_phase = nanbokucho_south_advantage }
+        exists = title:k_nancho_throne.holder
+        OR = {
+            has_title = title:e_japan
+            AND = {
+                has_variable = nanbokucho_south_leader
+                title:k_nancho_throne.holder ?= { has_title = title:e_japan }
+            }
+        }
+        custom_tooltip = {
+            text = nanbokucho_south_c_yamashiro_control_tt
+            title:c_yamashiro.holder ?= { nanbokucho_is_south_trigger = yes }
+        }
+        custom_tooltip = {
+            text = nanbokucho_south_c_yamato_control_tt
+            title:c_yamato.holder ?= { nanbokucho_is_south_trigger = yes }
+        }
+        custom_tooltip = {
+            text = nanbokucho_south_c_sagami_control_tt
+            title:c_sagami.holder ?= { nanbokucho_is_south_trigger = yes }
+        }
+        custom_tooltip = {
+            text = nanbokucho_south_c_chikuzen_control_tt
+            title:c_chikuzen.holder ?= { nanbokucho_is_south_trigger = yes }
+        }
+        custom_tooltip = {
+            text = nanbokucho_south_c_rikuchuu_control_tt
+            title:c_rikuchuu.holder ?= { nanbokucho_is_south_trigger = yes }
+        }
+    }
+    effect = {
+        dynasty ?= { add_dynasty_prestige = 10000 }
+        custom_tooltip = nanbokucho_ending_involvement_renown_tt
+        custom_tooltip = nanbokucho_south_unification_effect_tt
+        save_scope_as = nanbokucho_winner
+        situation:nanbokucho = {
+            every_situation_participant = {
+                limit = { is_ai = no this != scope:nanbokucho_winner }
+                trigger_event = nanbokucho_situation.1003
+            }
+        }
+        nanbokucho_south_unification_effect = yes
+        trigger_event = nanbokucho_situation.1002
+    }
+    ai_potential = { always = yes }
+    ai_will_do = { base = 100 }
+}
+
+nanbokucho_peace_accord_decision = {
+    picture = { reference = "gfx/interface/illustrations/decisions/decision_found_kingdom.dds" }
+    desc = nanbokucho_peace_accord_decision_desc
+    selection_tooltip = nanbokucho_peace_accord_decision_tooltip
+    extra_picture = "gfx/interface/illustrations/event_scenes/tgp_study_japan.dds"
+    decision_group_type = major
+    ai_check_interval = 12
+    is_shown = {
+        exists = situation:nanbokucho
+        OR = {
+            has_variable = nanbokucho_north_leader
+            has_variable = nanbokucho_south_leader
+            nanbokucho_is_emperor_trigger = yes
+        }
+    }
+    is_valid = {
+        situation:nanbokucho ?= { situation_current_phase = nanbokucho_divided }
+        exists = title:k_nancho_throne.holder
+        custom_tooltip = {
+            text = nanbokucho_japan_held_by_north_tt
+            title:e_japan.holder ?= { nanbokucho_is_north_trigger = yes }
+        }
+        trigger_if = {
+            limit = {
+                situation:nanbokucho ?= {
+                    any_situation_participant = {
+                        has_variable = nanbokucho_north_leader
+                        this != root
+                    }
+                }
+            }
+            custom_tooltip = {
+                text = nanbokucho_peace_north_leader_tt
+                situation:nanbokucho = {
+                    any_situation_participant = {
+                        has_variable = nanbokucho_north_leader
+                        nanbokucho_peace_partner_aligned_trigger = { ACTOR = root }
+                    }
+                }
+            }
+        }
+        trigger_if = {
+            limit = {
+                situation:nanbokucho ?= {
+                    any_situation_participant = {
+                        has_variable = nanbokucho_south_leader
+                        this != root
+                    }
+                }
+            }
+            custom_tooltip = {
+                text = nanbokucho_peace_south_leader_tt
+                situation:nanbokucho = {
+                    any_situation_participant = {
+                        has_variable = nanbokucho_south_leader
+                        nanbokucho_peace_partner_aligned_trigger = { ACTOR = root }
+                    }
+                }
+            }
+        }
+        trigger_if = {
+            limit = {
+                title:k_chrysanthemum_throne.holder ?= { this != root }
+            }
+            custom_tooltip = {
+                text = nanbokucho_peace_north_emperor_tt
+                title:k_chrysanthemum_throne.holder = {
+                    nanbokucho_peace_partner_aligned_trigger = { ACTOR = root }
+                }
+            }
+        }
+        trigger_if = {
+            limit = {
+                title:k_nancho_throne.holder ?= { this != root }
+            }
+            custom_tooltip = {
+                text = nanbokucho_peace_south_emperor_tt
+                title:k_nancho_throne.holder = {
+                    nanbokucho_peace_partner_aligned_trigger = { ACTOR = root }
+                }
+            }
+        }
+    }
+    effect = {
+        dynasty ?= { add_dynasty_prestige = 5000 }
+        custom_tooltip = nanbokucho_ending_involvement_renown_tt
+        custom_tooltip = nanbokucho_peace_accord_effect_tt
+        save_scope_as = nanbokucho_winner
+        situation:nanbokucho = {
+            every_situation_participant = {
+                limit = { is_ai = no this != scope:nanbokucho_winner }
+                trigger_event = nanbokucho_situation.1005
+            }
+        }
+        nanbokucho_peace_accord_effect = yes
+        trigger_event = nanbokucho_situation.1004
+    }
+    ai_potential = { always = yes }
+    ai_will_do = { base = 100 }
+}
+
+
+nanbokucho_claim_north_leadership_decision = {
+    picture = { reference = "gfx/interface/illustrations/decisions/decision_castle_view.dds" }
+    desc = nanbokucho_claim_north_leadership_decision_desc
+    selection_tooltip = nanbokucho_claim_north_leadership_decision_tooltip
+    decision_group_type = realm
+    is_invisible = yes
+    is_shown = {
+        exists = situation:nanbokucho
+        top_participant_group:nanbokucho ?= { participant_group_type = nanbokucho_north }
+        NOT = { nanbokucho_is_emperor_trigger = yes }
+    }
+    is_valid_showing_failures_only = {
+        is_adult = yes
+        is_landed = yes
+        custom_tooltip = {
+            text = nanbokucho_leadership_involvement_tt
+            has_variable = nanbokucho_involvement
+            var:nanbokucho_involvement >= 15
+        }
+        custom_tooltip = {
+            text = nanbokucho_leadership_not_overthrown_tt
+            NOT = { has_variable = nanbokucho_recently_overthrown }
+        }
+        custom_tooltip = {
+            text = nanbokucho_leader_not_at_war_tt
+            NOT = {
+                situation:nanbokucho ?= {
+                    any_situation_participant = {
+                        has_variable = nanbokucho_north_leader
+                        is_at_war = yes
+                    }
+                }
+            }
+        }
+    }
+    cooldown = { years = 20 }
+    cost = { prestige = major_prestige_value }
+    effect = {
+        situation:nanbokucho = {
+            every_situation_participant = {
+                limit = { has_variable = nanbokucho_north_leader }
+                remove_variable = nanbokucho_north_leader
+                set_variable = { name = nanbokucho_recently_overthrown years = 20 }
+                recalculate_participant_group = situation:nanbokucho
+            }
+        }
+        custom_tooltip = {
+            text = nanbokucho_claim_north_leadership_decision_effect_tt
+            set_variable = nanbokucho_north_leader
+            recalculate_participant_group = situation:nanbokucho
+        }
+    }
+    ai_check_interval = 0
+}
+
+
+nanbokucho_claim_south_leadership_decision = {
+    picture = { reference = "gfx/interface/illustrations/decisions/decision_castle_view.dds" }
+    desc = nanbokucho_claim_south_leadership_decision_desc
+    selection_tooltip = nanbokucho_claim_south_leadership_decision_tooltip
+    decision_group_type = realm
+    is_invisible = yes
+    is_shown = {
+        exists = situation:nanbokucho
+        top_participant_group:nanbokucho ?= { participant_group_type = nanbokucho_south }
+        NOT = { nanbokucho_is_emperor_trigger = yes }
+    }
+    is_valid_showing_failures_only = {
+        is_adult = yes
+        is_landed = yes
+        custom_tooltip = {
+            text = nanbokucho_leadership_involvement_tt
+            has_variable = nanbokucho_involvement
+            var:nanbokucho_involvement >= 15
+        }
+        custom_tooltip = {
+            text = nanbokucho_leadership_not_overthrown_tt
+            NOT = { has_variable = nanbokucho_recently_overthrown }
+        }
+        custom_tooltip = {
+            text = nanbokucho_leader_not_at_war_tt
+            NOT = {
+                situation:nanbokucho ?= {
+                    any_situation_participant = {
+                        has_variable = nanbokucho_south_leader
+                        is_at_war = yes
+                    }
+                }
+            }
+        }
+    }
+    cooldown = { years = 20 }
+    cost = { prestige = major_prestige_value }
+    effect = {
+        situation:nanbokucho = {
+            every_situation_participant = {
+                limit = { has_variable = nanbokucho_south_leader }
+                remove_variable = nanbokucho_south_leader
+                set_variable = { name = nanbokucho_recently_overthrown years = 20 }
+                recalculate_participant_group = situation:nanbokucho
+            }
+        }
+        custom_tooltip = {
+            text = nanbokucho_claim_south_leadership_decision_effect_tt
+            set_variable = nanbokucho_south_leader
+            recalculate_participant_group = situation:nanbokucho
+        }
+    }
+    ai_check_interval = 0
+}

@@ -1,0 +1,40 @@
+﻿l_simp_chinese:
+ ##################################################
+ # NANBOKUCHO SOUTHERN COURT RESTORE EMPEROR FACTION
+ ##################################################
+ nanbokucho_restore_south_emperor_faction_name:0 "南朝大政奉还"
+ nanbokucho_restore_south_emperor_faction:0 "$nanbokucho_restore_south_emperor_faction_name$派系"
+ nanbokucho_restore_south_emperor_faction_desc:0 "$nanbokucho_restore_south_emperor_faction_name$[faction|E]的成员旨在推翻现任统治者的掌权局面，将[GetTitleByKey('e_japan').GetName]交还[GetTitleByKey('k_nancho_throne').GetName]的天皇。\n\n#S 最后通牒#!\n[GetTitleByKey('k_nancho_throne').GetName]的天皇将夺取[GetTitleByKey('e_japan').GetName]与[GetTitleByKey('c_yamashiro').GetName]，并迁都至[GetTitleByKey('c_yamashiro').GetName]"
+ nanbokucho_restore_south_emperor_faction_short_effect_desc:0 "想要将南朝天皇迎回京都"
+ FACTION_NANBOKUCHO_RESTORE_SOUTH_EMPEROR_NAME_DYNAMIC:0 "奉还大政予[ROOT.Faction.GetSpecialCharacter.GetShortUINameNotMe|U]"
+ FACTIONS_WINDOW_NANBOKUCHO_SOUTH_EMPEROR:0 "南朝天皇"
+ nanbokucho_restore_south_emperor_effect_tt:0 "[GetTitleByKey('k_nancho_throne').GetName]的天皇夺取[GetTitleByKey('e_japan').GetName]与[GetTitleByKey('c_yamashiro').GetName]，并将首都迁往[GetTitleByKey('c_yamashiro').GetName]。"
+
+ # AI Reasons
+ AI_NANBOKUCHO_SOUTH_LOYALIST_REASON:0 "忠于南朝与正统皇室：$VALUE|=+0$"
+ AI_NANBOKUCHO_OPPOSING_COURT_REASON:0 "对抗北朝势力：$VALUE|=+0$"
+ AI_NANBOKUCHO_SOUTH_ADVANTAGE_REASON:0 "南朝优势阶段：$VALUE|=+0$"
+ AI_NANBOKUCHO_DIVIDED_CONCILIATION_REASON:0 "局势处于两朝对峙缓和期：$VALUE|=+0$"
+ AI_NANBOKUCHO_RITSURYO_RESTORATION_REASON:0 "渴望以律令取代武家统治：$VALUE|=+0$"
+
+ # Casus Belli
+ NANBOKUCHO_RESTORE_SOUTH_EMPEROR_FACTION_WAR:0 "为[CLAIMANT.GetTitledFirstName]奉还大政之战"
+ nanbokucho_restore_south_emperor_faction_war_name:0 "南朝大政奉还"
+ nanbokucho_restore_south_emperor_faction_war:0 "$nanbokucho_restore_south_emperor_faction_war_name$"
+ nanbokucho_restore_south_emperor_faction_war_victory_desc:0 "[defender.GetShortUIName|U]将被[attacker.GetShortUIName][imprisoned|E]，[GetTitleByKey('k_nancho_throne').GetName]的天皇将夺取[GetTitleByKey('e_japan').GetName]与[GetTitleByKey('c_yamashiro').GetName]，并迁都至[GetTitleByKey('c_yamashiro').GetName]。"
+ nanbokucho_restore_south_emperor_faction_war_white_peace_desc:0 "[defender.GetShortUIName|U]守住所有[titles|E]，并对所有叛乱[vassal|E]获得一个[revoke_title_reason|E]。"
+ nanbokucho_restore_south_emperor_faction_war_defeat_desc:0 "[faction|E]解散，[attacker.GetShortUIName]和其他叛乱者将被[imprisoned|E]。"
+
+ # Faction Ultimatum & Aftermath Events
+ FACTION_NANBOKUCHO_RESTORE_SOUTH_EMPEROR:0 "$nanbokucho_restore_south_emperor_faction_name$要求"
+ FACTION_NANBOKUCHO_RESTORE_SOUTH_EMPEROR_DESC:0 "[faction_leader.Custom2('AppropriateGreetingNegative', ROOT.Char)]\n\n你对[ROOT.Char.Custom('GetTitleTierAdjective')]朝廷与[ROOT.Char.GetPrimaryTitle.GetBaseNameNoTierNoTooltip]众生的专断统治必须到此为止！\n\n让开位置，把天下和大政交还给真正的天子——[south_emperor.GetTitledFirstName]！"
+ nanbokucho_faction.0001.b:0 "你们会为胆敢冒犯[ROOT.Char.GetPrimaryTitle.GetBaseNameNoTierNoTooltip]的秩序付出代价！"
+ FACTION_NANBOKUCHO_RESTORE_SOUTH_EMPEROR_ACCEPTED:0 "$nanbokucho_restore_south_emperor_faction_name$要求被接受"
+ FACTION_NANBOKUCHO_RESTORE_SOUTH_EMPEROR_ACCEPTED_DESC:0 "[faction_target.Custom2('AppropriateGreetingNegative', ROOT.Char)]\n\n我所做的一切，本都是为了[ROOT.Char.GetPrimaryTitle.GetBaseNameNoTierNoTooltip]的安稳与秩序！\n\n即便我怀疑你们背后的居心，但既然事已至此，我不会再挡住[south_emperor.GetTitledFirstName]的去路。"
+ FACTION_NANBOKUCHO_RESTORE_SOUTH_EMPEROR_REFUSED:0 "$nanbokucho_restore_south_emperor_faction_name$要求被拒绝"
+ FACTION_NANBOKUCHO_RESTORE_SOUTH_EMPEROR_REFUSED_DESC:0 "[faction_target.Custom2('AppropriateGreetingNegative', ROOT.Char)]\n\n真是狂妄！我所做的一切都是为了[ROOT.Char.GetPrimaryTitle.GetBaseNameNoTierNoTooltip]的安稳与秩序！\n\n你和你这群逆贼，将在战场上为这场背叛付出代价！"
+ FACTION_NANBOKUCHO_RESTORE_SOUTH_EMPEROR_SEND_DEMAND_NOTIFICATION:0 "$nanbokucho_restore_south_emperor_faction_name$"
+ FACTION_NANBOKUCHO_RESTORE_SOUTH_EMPEROR_SEND_DEMAND_NOTIFICATION_DESC:0 "[faction_leader.Custom2('AppropriateGreetingPositive', ROOT.Char)]\n\n[faction_target.GetTitledFirstName]对朝廷与[ROOT.Char.GetPrimaryTitle.GetBaseNameNoTierNoTooltip]万民的专横统治必须终结。\n\n做好准备，随时为奉还大政予[south_emperor.GetTitledFirstName]而战！"
+ nanbokucho_faction.0006.t:0 "为[south_emperor.GetTitleAsNameNoTooltip]尽忠"
+ nanbokucho_faction.0006.desc:0 "历经艰苦奋战，南朝忠臣们的事业终于迎来捷报。我们击溃了[defender.GetTitledFirstName]的势力，护送[south_emperor.GetTitledFirstName]夺回京都山城，接掌日本大权。\n\n前方的统一之路仍未走完，但所有效忠南朝的人都在注视着这一刻——等待我履行誓言，亲手将日本与都城山城交回到陛下手中。"
+ nanbokucho_faction.0006.a:0 "[south_emperor.GetTitleAsNameNoTooltip]万岁！"

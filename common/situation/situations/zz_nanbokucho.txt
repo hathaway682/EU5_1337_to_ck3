@@ -1,0 +1,212 @@
+﻿nanbokucho = {
+    gui_window_name = "window_nanbokucho"
+    situation_group_type = minor
+    is_unique = yes
+    keep_full_history = yes
+    map_mode = participant_groups_inside_realm
+    illustration = "gfx/interface/illustrations/decisions/decision_found_kingdom.dds"
+    sub_regions = {
+        nanbokucho_japan = {
+            geographical_regions = { nanbokucho_japan_region }
+            icon = "gfx/interface/icons/situation_types/nanbokucho.dds"
+        }
+    }
+    # Like the Guelph-Ghibelline situation, enter advantage at 70% and retain it at 60%.
+    # Scores count only participating house heads, each by their own house power.
+    on_monthly = {
+        every_situation_participant = {
+            limit = { NOT = { has_variable = nanbokucho_involvement } }
+            set_variable = { name = nanbokucho_involvement value = 0 }
+        }
+        nanbokucho_refresh_bloc_participants_monthly_effect = yes
+        nanbokucho_leadership_review_effect = yes
+        nanbokucho_monthly_phase_review_effect = yes
+    }
+    on_end = {
+        every_situation_participant = {
+            remove_character_modifier = nanbokucho_involvement_modifier
+            remove_variable = nanbokucho_involvement
+            remove_variable = nanbokucho_replacement_north
+            remove_variable = nanbokucho_replacement_south
+            remove_variable = nanbokucho_north_leader
+            remove_variable = nanbokucho_south_leader
+        }
+    }
+    on_join = {
+        if = {
+            limit = { NOT = { has_variable = nanbokucho_involvement } }
+            set_variable = { name = nanbokucho_involvement value = 0 }
+        }
+        if = {
+            limit = {
+                is_ai = no
+                NOT = { has_character_flag = nanbokucho_intro_seen }
+            }
+            trigger_event = nanbokucho_situation.0001
+        }
+    }
+    on_leave = {
+        remove_character_modifier = nanbokucho_involvement_modifier
+        remove_variable = nanbokucho_involvement
+    }
+    participant_groups = {
+        nanbokucho_north_leader = {
+            icon = "gfx/interface/icons/situations/nanbokucho/north_leader_group.dds"
+            require_realm_in_sub_region = yes
+            require_domicile_in_sub_region = yes
+            map_color = { 0 75 150 }
+            opposite_participant_group = { nanbokucho_south nanbokucho_south_leader }
+            opposite_participant_group_opinion = -20
+            is_character_valid = { has_variable = nanbokucho_north_leader NOT = { nanbokucho_is_emperor_trigger = yes } nanbokucho_effective_north_trigger = yes }
+        }
+        nanbokucho_south_leader = {
+            icon = "gfx/interface/icons/situations/nanbokucho/south_leader_group.dds"
+            require_realm_in_sub_region = yes
+            require_domicile_in_sub_region = yes
+            map_color = { 250 125 0 }
+            opposite_participant_group = { nanbokucho_north nanbokucho_north_leader }
+            opposite_participant_group_opinion = -20
+            is_character_valid = { has_variable = nanbokucho_south_leader NOT = { nanbokucho_is_emperor_trigger = yes } nanbokucho_effective_south_trigger = yes }
+        }
+        nanbokucho_north = {
+            icon = "gfx/interface/icons/situations/nanbokucho/north_member_group.dds"
+            require_realm_in_sub_region = yes
+            require_domicile_in_sub_region = yes
+            map_color = { 0 175 250 }
+            opposite_participant_group = { nanbokucho_south nanbokucho_south_leader }
+            opposite_participant_group_opinion = -20
+            is_character_valid = { nanbokucho_effective_north_trigger = yes }
+        }
+        nanbokucho_south = {
+            icon = "gfx/interface/icons/situations/nanbokucho/south_member_group.dds"
+            require_realm_in_sub_region = yes
+            require_domicile_in_sub_region = yes
+            map_color = { 350 225 0 }
+            opposite_participant_group = { nanbokucho_north nanbokucho_north_leader }
+            opposite_participant_group_opinion = -20
+            is_character_valid = { nanbokucho_effective_south_trigger = yes }
+        }
+        nanbokucho_unaligned = {
+            icon = "gfx/interface/icons/flat_icons/election_preference_over_my_candidate.dds"
+            require_realm_in_sub_region = yes
+            require_domicile_in_sub_region = yes
+            map_color = { 130 130 130 }
+            is_character_valid = { always = yes }
+        }
+    }
+    start_phase = nanbokucho_divided
+    phases = {
+        nanbokucho_divided = {
+            on_start = { nanbokucho_phase_started_effect = { PHASE = nanbokucho_divided } }
+            icon = "gfx/interface/icons/situations/nanbokucho/divided_phase.dds"
+            modifier_sets = {
+                nanbokucho_military_effects = {
+                    icon = "gfx/interface/icons/situations/situation_modifier_military.dds"
+                    all = { character_modifier = { mercenary_hire_cost_mult = -0.25 } }
+                }
+                nanbokucho_character_effects = {
+                    icon = "gfx/interface/icons/situations/situation_modifier_character.dds"
+                    nanbokucho_north = { character_modifier = { monthly_prestige_gain_mult = 0.05 } }
+                    nanbokucho_north_leader = { character_modifier = { monthly_prestige_gain_mult = 0.05 } }
+                    nanbokucho_south = { character_modifier = { monthly_prestige_gain_mult = 0.05 } }
+                    nanbokucho_south_leader = { character_modifier = { monthly_prestige_gain_mult = 0.05 } }
+                }
+                nanbokucho_situation_effects = {
+                    icon = "gfx/interface/icons/situations/nanbokucho/divided_modifier.dds"
+                    all = { parameters = { nanbokucho_courts_hostile = yes } }
+                }
+            }
+            future_phases = {
+                nanbokucho_warfare = {
+                    takeover_type = points
+                    takeover_points = 6
+                    catalysts = {
+                        catalyst_nanbokucho_war = 2
+                        catalyst_nanbokucho_victory = 2
+                        catalyst_nanbokucho_alignment = 1
+                        catalyst_nanbokucho_partisan_poached = 2
+                        catalyst_nanbokucho_undecided_aligned = 1
+                        catalyst_nanbokucho_reconciliation = -2
+                        catalyst_nanbokucho_diplomacy = -1
+                    }
+                }
+            }
+        }
+        nanbokucho_warfare = {
+            on_start = { nanbokucho_phase_started_effect = { PHASE = nanbokucho_warfare } }
+            icon = "gfx/interface/icons/situations/nanbokucho/warfare_phase.dds"
+            modifier_sets = {
+                nanbokucho_military_effects = {
+                    icon = "gfx/interface/icons/situations/situation_modifier_military.dds"
+                    all = { character_modifier = { mercenary_hire_cost_mult = -0.5 army_maintenance_mult = -0.1 } }
+                }
+                nanbokucho_character_effects = {
+                    icon = "gfx/interface/icons/situations/situation_modifier_character.dds"
+                    all = { character_modifier = { max_hostile_schemes_add = 1 } }
+                }
+                nanbokucho_situation_effects = {
+                    icon = "gfx/interface/icons/situations/nanbokucho/warfare_modifier.dds"
+                    nanbokucho_north = { county_modifier = { prosperity_growth_factor = -0.1 } }
+                    nanbokucho_north_leader = { county_modifier = { prosperity_growth_factor = -0.1 } }
+                    nanbokucho_south = { county_modifier = { prosperity_growth_factor = -0.1 } }
+                    nanbokucho_south_leader = { county_modifier = { prosperity_growth_factor = -0.1 } }
+                }
+            }
+            future_phases = {
+                nanbokucho_divided = {}
+                nanbokucho_north_advantage = {}
+                nanbokucho_south_advantage = {}
+            }
+        }
+        nanbokucho_north_advantage = {
+            on_start = { nanbokucho_phase_started_effect = { PHASE = nanbokucho_north_advantage } }
+            icon = "gfx/interface/icons/situations/nanbokucho/north_advantage_phase.dds"
+            modifier_sets = {
+                nanbokucho_military_effects = {
+                    icon = "gfx/interface/icons/situations/situation_modifier_military.dds"
+                    nanbokucho_south = { character_modifier = { mercenary_hire_cost_mult = 0.25 } }
+                    nanbokucho_south_leader = { character_modifier = { mercenary_hire_cost_mult = 0.25 } }
+                }
+                nanbokucho_character_effects = {
+                    icon = "gfx/interface/icons/situations/situation_modifier_character.dds"
+                    nanbokucho_north = { character_modifier = { monthly_prestige_gain_mult = 0.1 prosperity_growth = 0.1 } }
+                    nanbokucho_north_leader = { character_modifier = { monthly_prestige_gain_mult = 0.1 prosperity_growth = 0.1 } }
+                    nanbokucho_south = { character_modifier = { max_hostile_schemes_add = 1 } }
+                    nanbokucho_south_leader = { character_modifier = { max_hostile_schemes_add = 1 } }
+                }
+                nanbokucho_situation_effects = {
+                    icon = "gfx/interface/icons/situations/nanbokucho/north_advantage_modifier.dds"
+                    nanbokucho_south = { county_modifier = { prosperity_growth_factor = -0.1 } }
+                    nanbokucho_south_leader = { county_modifier = { prosperity_growth_factor = -0.1 } }
+                }
+            }
+            future_phases = { nanbokucho_divided = {} nanbokucho_warfare = {} nanbokucho_south_advantage = {} }
+        }
+        nanbokucho_south_advantage = {
+            on_start = { nanbokucho_phase_started_effect = { PHASE = nanbokucho_south_advantage } }
+            icon = "gfx/interface/icons/situations/nanbokucho/south_advantage_phase.dds"
+            modifier_sets = {
+                nanbokucho_military_effects = {
+                    icon = "gfx/interface/icons/situations/situation_modifier_military.dds"
+                    nanbokucho_north = { character_modifier = { mercenary_hire_cost_mult = 0.25 } }
+                    nanbokucho_north_leader = { character_modifier = { mercenary_hire_cost_mult = 0.25 } }
+                }
+                nanbokucho_character_effects = {
+                    icon = "gfx/interface/icons/situations/situation_modifier_character.dds"
+                    nanbokucho_south = { character_modifier = { monthly_prestige_gain_mult = 0.1 prosperity_growth = 0.1 } }
+                    nanbokucho_south_leader = { character_modifier = { monthly_prestige_gain_mult = 0.1 prosperity_growth = 0.1 } }
+                    nanbokucho_north = { character_modifier = { max_hostile_schemes_add = 1 } }
+                    nanbokucho_north_leader = { character_modifier = { max_hostile_schemes_add = 1 } }
+                }
+                nanbokucho_situation_effects = {
+                    icon = "gfx/interface/icons/situations/nanbokucho/south_advantage_modifier.dds"
+                    nanbokucho_north = { county_modifier = { prosperity_growth_factor = -0.1 } }
+                    nanbokucho_north_leader = { county_modifier = { prosperity_growth_factor = -0.1 } }
+                }
+            }
+            future_phases = { nanbokucho_divided = {} nanbokucho_warfare = {} nanbokucho_north_advantage = {} }
+        }
+    }
+    situation_decisions = { nanbokucho_claim_north_leadership_decision nanbokucho_claim_south_leadership_decision nanbokucho_support_north_decision nanbokucho_support_south_decision nanbokucho_seek_peace_decision }
+    ending_decisions = { nanbokucho_north_unification_decision nanbokucho_south_unification_decision nanbokucho_peace_accord_decision }
+}

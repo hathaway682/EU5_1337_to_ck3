@@ -4879,20 +4879,32 @@ adopt_nomadic_ways_decision_event_effect = {
 
 mpo_confederation_join_defensive_war_effect = {
 	scope:defender.confederation = {
-		every_confederation_member = {
+		if = {
 			limit = {
-				highest_held_title_tier >= tier_county
-				NOR = {
-					is_at_war_with = scope:defender
-					is_allied_to = scope:attacker
-					is_imprisoned_by = scope:defender
-					is_imprisoned_by = scope:attacker
-					is_defender_in_war = scope:war
-					is_attacker_in_war = scope:war
+				# The Japanese regional dominion decision shares its CB with nomadic wars.
+				NAND = {
+					is_house_based = yes
+					scope:war = {
+						using_cb = domination_cb
+						primary_attacker = { has_government = japan_feudal_government }
+					}
 				}
 			}
-			scope:war = {
-				add_defender = prev
+			every_confederation_member = {
+				limit = {
+					highest_held_title_tier >= tier_county
+					NOR = {
+						is_at_war_with = scope:defender
+						is_allied_to = scope:attacker
+						is_imprisoned_by = scope:defender
+						is_imprisoned_by = scope:attacker
+						is_defender_in_war = scope:war
+						is_attacker_in_war = scope:war
+					}
+				}
+				scope:war = {
+					add_defender = prev
+				}
 			}
 		}
 	}

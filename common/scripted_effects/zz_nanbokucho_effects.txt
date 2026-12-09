@@ -1,0 +1,512 @@
+﻿# Situation scope.
+nanbokucho_phase_started_effect = {
+    if = {
+        limit = { NOT = { var:nanbokucho_last_phase ?= flag:$PHASE$ } }
+        set_variable = { name = nanbokucho_last_phase value = flag:$PHASE$ }
+        record_situation_special_event = {
+            key = $PHASE$_history
+            phase = $PHASE$
+        }
+        every_situation_participant = {
+            limit = { is_ai = no }
+            send_interface_message = {
+                type = msg_nanbokucho_phase
+                title = $PHASE$
+                desc = $PHASE$_history
+            }
+        }
+    }
+}
+
+nanbokucho_change_phase_effect = {
+    every_situation_sub_region = { change_phase = $PHASE$ }
+}
+
+nanbokucho_monthly_phase_review_effect = {
+    save_temporary_scope_value_as = { name = nb_north value = nanbokucho_north_power }
+    save_temporary_scope_value_as = { name = nb_south value = nanbokucho_south_power }
+    save_temporary_scope_value_as = { name = nb_total value = nanbokucho_total_power }
+    save_temporary_scope_value_as = { name = nb_advantage value = nanbokucho_advantage_threshold }
+    save_temporary_scope_value_as = { name = nb_keep value = nanbokucho_advantage_keep_threshold }
+    if = {
+        limit = {
+            situation_current_phase = nanbokucho_warfare
+            scope:nb_total > 0
+            scope:nb_north >= scope:nb_advantage
+        }
+        nanbokucho_change_phase_effect = { PHASE = nanbokucho_north_advantage }
+    }
+    else_if = {
+        limit = {
+            situation_current_phase = nanbokucho_warfare
+            scope:nb_total > 0
+            scope:nb_south >= scope:nb_advantage
+        }
+        nanbokucho_change_phase_effect = { PHASE = nanbokucho_south_advantage }
+    }
+    else_if = {
+        limit = {
+            situation_current_phase = nanbokucho_north_advantage
+            OR = {
+                scope:nb_total <= 0
+                scope:nb_north < scope:nb_keep
+                AND = { scope:nb_total > 0 scope:nb_south >= scope:nb_advantage }
+            }
+        }
+        if = {
+            limit = { scope:nb_total > 0 scope:nb_south >= scope:nb_advantage }
+            nanbokucho_change_phase_effect = { PHASE = nanbokucho_south_advantage }
+        }
+        else = { nanbokucho_change_phase_effect = { PHASE = nanbokucho_warfare } }
+    }
+    else_if = {
+        limit = {
+            situation_current_phase = nanbokucho_south_advantage
+            OR = {
+                scope:nb_total <= 0
+                scope:nb_south < scope:nb_keep
+                AND = { scope:nb_total > 0 scope:nb_north >= scope:nb_advantage }
+            }
+        }
+        if = {
+            limit = { scope:nb_total > 0 scope:nb_north >= scope:nb_advantage }
+            nanbokucho_change_phase_effect = { PHASE = nanbokucho_north_advantage }
+        }
+        else = { nanbokucho_change_phase_effect = { PHASE = nanbokucho_warfare } }
+    }
+}
+
+# Record hostile and diplomatic actions only while their catalyst is applicable.
+nanbokucho_cross_court_catalyst_effect = {
+    if = {
+        limit = {
+            nanbokucho_opposing_courts_trigger = { FIRST = $FIRST$ SECOND = $SECOND$ }
+            situation:nanbokucho ?= { situation_top_has_catalyst = $CATALYST$ }
+        }
+        situation:nanbokucho = { trigger_situation_catalyst = $CATALYST$ }
+        $FIRST$ = { nanbokucho_add_involvement_effect = { AMOUNT = 1 } }
+    }
+}
+
+# Alliances and marriages share one annual reconciliation entry.
+nanbokucho_diplomacy_effect = {
+    if = {
+        limit = {
+            nanbokucho_opposing_courts_trigger = { FIRST = $FIRST$ SECOND = $SECOND$ }
+            situation:nanbokucho ?= {
+                situation_top_has_catalyst = catalyst_nanbokucho_diplomacy
+                NOT = { has_variable = nanbokucho_recent_diplomacy }
+            }
+        }
+        situation:nanbokucho = {
+            set_variable = { name = nanbokucho_recent_diplomacy years = 1 }
+            trigger_situation_catalyst = catalyst_nanbokucho_diplomacy
+        }
+        $FIRST$ = { nanbokucho_add_involvement_effect = { AMOUNT = 1 } }
+    }
+}
+
+# Character scope. The rival crown may already be vacant or held by the winner.
+nanbokucho_unification_effect = {
+    if = {
+        limit = { exists = title:$RIVAL$.holder }
+        title:$RIVAL$.holder = { destroy_title = title:$RIVAL$ }
+    }
+    situation:nanbokucho = { end_situation = yes }
+}
+
+# Situation scope. Fill a vacant leadership from eligible supporters.
+nanbokucho_leadership_review_effect = {
+    if = {
+        limit = {
+            NOT = { any_situation_participant = { has_variable = nanbokucho_north_leader } }
+            situation_participant_group:nanbokucho_north ?= {
+                any_situation_group_participant = {
+                    is_landed = yes
+                    is_adult = yes
+                    NOT = { nanbokucho_is_emperor_trigger = yes }
+                }
+            }
+        }
+        every_ruler = {
+            limit = { has_variable = nanbokucho_north_leader }
+            remove_variable = nanbokucho_north_leader
+        }
+        situation_participant_group:nanbokucho_north = {
+            ordered_situation_group_participant = {
+                limit = {
+                    is_landed = yes
+                    is_adult = yes
+                    NOT = { nanbokucho_is_emperor_trigger = yes }
+                }
+                order_by = primary_title.tier
+                set_variable = nanbokucho_north_leader
+                recalculate_participant_group = situation:nanbokucho
+            }
+        }
+    }
+    if = {
+        limit = {
+            NOT = { any_situation_participant = { has_variable = nanbokucho_south_leader } }
+            situation_participant_group:nanbokucho_south ?= {
+                any_situation_group_participant = {
+                    is_landed = yes
+                    is_adult = yes
+                    NOT = { nanbokucho_is_emperor_trigger = yes }
+                }
+            }
+        }
+        every_ruler = {
+            limit = { has_variable = nanbokucho_south_leader }
+            remove_variable = nanbokucho_south_leader
+        }
+        situation_participant_group:nanbokucho_south = {
+            ordered_situation_group_participant = {
+                limit = {
+                    is_landed = yes
+                    is_adult = yes
+                    NOT = { nanbokucho_is_emperor_trigger = yes }
+                }
+                order_by = primary_title.tier
+                set_variable = nanbokucho_south_leader
+                recalculate_participant_group = situation:nanbokucho
+            }
+        }
+    }
+}
+
+# Character scope. The shogun's crown authority rises by one step.
+nanbokucho_north_unification_effect = {
+    title:e_japan.holder ?= {
+        if = { limit = { has_realm_law = crown_authority_N2 } add_realm_law = crown_authority_N1 }
+        else_if = { limit = { has_realm_law = crown_authority_N1 } add_realm_law = crown_authority_0 }
+        else_if = { limit = { has_realm_law = crown_authority_0 } add_realm_law = crown_authority_1 }
+        else_if = { limit = { has_realm_law = crown_authority_1 } add_realm_law = crown_authority_2 }
+        else_if = { limit = { has_realm_law = crown_authority_2 } add_realm_law = crown_authority_3 }
+    }
+    title:k_nancho_throne.holder ?= { destroy_title = title:k_nancho_throne }
+    hidden_effect = { nanbokucho_ending_involvement_renown_effect = yes }
+    situation:nanbokucho = { end_situation = yes }
+}
+
+# Character scope. Restore the Japanese realm and imperial title to the southern emperor.
+nanbokucho_south_unification_effect = {
+    title:k_nancho_throne.holder = { save_scope_as = nanbokucho_restored_emperor }
+    create_title_and_vassal_change = {
+        type = faction_demand
+        save_scope_as = nanbokucho_restoration_change
+        add_claim_on_loss = no
+    }
+    if = {
+        limit = { title:e_japan.holder != scope:nanbokucho_restored_emperor }
+        title:e_japan = {
+            change_title_holder_include_vassals = {
+                holder = scope:nanbokucho_restored_emperor
+                change = scope:nanbokucho_restoration_change
+            }
+        }
+    }
+    if = {
+        limit = { NOT = { title:k_chrysanthemum_throne.holder ?= scope:nanbokucho_restored_emperor } }
+        title:k_chrysanthemum_throne = {
+            change_title_holder = {
+                holder = scope:nanbokucho_restored_emperor
+                change = scope:nanbokucho_restoration_change
+            }
+        }
+    }
+    resolve_title_and_vassal_change = scope:nanbokucho_restoration_change
+    scope:nanbokucho_restored_emperor = { destroy_title = title:k_nancho_throne }
+    title:e_japan = {
+        set_variable = { name = administrative_ui_special_title value = title:k_chrysanthemum_throne }
+    }
+    title:e_japan.holder = {
+        every_vassal_or_below = {
+            add_to_list = nanbokucho_japan_vassals
+        }
+        nanbokucho_convert_to_ritsuryo_effect = yes
+        every_in_list = {
+            list = nanbokucho_japan_vassals
+            nanbokucho_convert_to_ritsuryo_effect = yes
+        }
+    }
+    hidden_effect = { nanbokucho_ending_involvement_renown_effect = yes }
+    situation:nanbokucho = { end_situation = yes }
+    scope:nanbokucho_restored_emperor = { trigger_event = tgp_japan_decision.9301 }
+}
+
+# Character scope.
+nanbokucho_convert_to_ritsuryo_effect = {
+    if = {
+        limit = { NOT = { government_has_flag = government_is_japan_administrative } }
+        change_to_administrative_holding_effect = yes
+        tgp_domicile_conversion_when_changing_government_type = {
+            NEW_DOMICILE_TYPE = japanese_manor
+            NEW_GOVERNMENT_TYPE = japan_administrative_government
+        }
+        change_government = japan_administrative_government
+    }
+}
+
+# Character scope. Destroy the Southern Court title, transfer the Chrysanthemum Throne to the Southern Emperor, and establish a mutual truce with Japan's holder.
+nanbokucho_peace_accord_effect = {
+    title:k_nancho_throne.holder = { save_scope_as = nanbokucho_southern_emperor }
+    title:e_japan.holder = { save_scope_as = nanbokucho_japan_holder }
+    if = {
+        limit = { NOT = { title:k_chrysanthemum_throne.holder ?= scope:nanbokucho_southern_emperor } }
+        create_title_and_vassal_change = {
+            type = faction_demand
+            save_scope_as = nanbokucho_peace_change
+            add_claim_on_loss = no
+        }
+        title:k_chrysanthemum_throne = {
+            change_title_holder = {
+                holder = scope:nanbokucho_southern_emperor
+                change = scope:nanbokucho_peace_change
+            }
+        }
+        resolve_title_and_vassal_change = scope:nanbokucho_peace_change
+    }
+    scope:nanbokucho_southern_emperor = {
+        destroy_title = title:k_nancho_throne
+        if = {
+            limit = { this != scope:nanbokucho_japan_holder }
+            add_truce_both_ways = {
+                character = scope:nanbokucho_japan_holder
+                years = 10
+                name = truce_nanbokucho_peace_accord
+            }
+        }
+    }
+    hidden_effect = { nanbokucho_ending_involvement_renown_effect = yes }
+    situation:nanbokucho = { end_situation = yes }
+}
+
+# Rewards aligned Nanbokucho participants with dynasty prestige scaled by their involvement before ending the situation.
+nanbokucho_ending_involvement_renown_effect = {
+    situation:nanbokucho ?= {
+        every_situation_participant = {
+            limit = {
+                has_variable = nanbokucho_involvement
+                var:nanbokucho_involvement > 0
+                OR = {
+                    nanbokucho_is_north_trigger = yes
+                    nanbokucho_is_south_trigger = yes
+                }
+                exists = dynasty
+            }
+            if = {
+                limit = {
+                    OR = {
+                        has_variable = nanbokucho_north_leader
+                        has_variable = nanbokucho_south_leader
+                        nanbokucho_is_emperor_trigger = yes
+                    }
+                }
+                dynasty = { add_dynasty_prestige = prev.nanbokucho_leader_involvement_renown }
+            }
+            else = {
+                dynasty = { add_dynasty_prestige = prev.nanbokucho_member_involvement_renown }
+            }
+        }
+    }
+}
+
+# Character scope. Involvement is personal, not house power.
+nanbokucho_add_involvement_effect = {
+    if = {
+        limit = { exists = situation:nanbokucho }
+        if = {
+            limit = { NOT = { has_variable = nanbokucho_involvement } }
+            set_variable = { name = nanbokucho_involvement value = 0 }
+        }
+        change_variable = {
+            name = nanbokucho_involvement
+            add = {
+                value = $AMOUNT$
+                if = {
+                    limit = {
+                        situation:nanbokucho ?= {
+                            OR = {
+                                situation_current_phase = nanbokucho_warfare
+                                situation_current_phase = nanbokucho_north_advantage
+                                situation_current_phase = nanbokucho_south_advantage
+                            }
+                        }
+                    }
+                    multiply = 2
+                }
+            }
+        }
+        if = {
+            limit = { has_character_modifier = nanbokucho_involvement_modifier }
+            remove_character_modifier = nanbokucho_involvement_modifier
+        }
+        if = {
+            limit = { var:nanbokucho_involvement >= 10 }
+            add_character_modifier = nanbokucho_involvement_modifier
+        }
+    }
+}
+
+# Character scope: a former court leader cannot keep the office after following an opposing bloc.
+nanbokucho_recalculate_bloc_character_effect = {
+    if = {
+        limit = { has_variable = nanbokucho_north_leader NOT = { nanbokucho_effective_north_trigger = yes } }
+        remove_variable = nanbokucho_north_leader
+    }
+    if = {
+        limit = { has_variable = nanbokucho_south_leader NOT = { nanbokucho_effective_south_trigger = yes } }
+        remove_variable = nanbokucho_south_leader
+    }
+    recalculate_participant_group = situation:nanbokucho
+}
+
+# Character scope: refresh every house when a bloc leader changes allegiance.
+nanbokucho_refresh_bloc_participants_effect = {
+    house.house_confederation ?= {
+        every_confederation_member_house = {
+            every_house_member = {
+                limit = { is_alive = yes }
+                nanbokucho_recalculate_bloc_character_effect = yes
+            }
+        }
+    }
+}
+
+# Situation scope: reconcile membership or leadership changes made by other mechanics.
+nanbokucho_refresh_bloc_participants_monthly_effect = {
+    every_situation_participant = {
+        limit = {
+            OR = {
+                AND = { nanbokucho_effective_north_trigger = yes NOT = { nanbokucho_is_north_trigger = yes } }
+                AND = { nanbokucho_effective_south_trigger = yes NOT = { nanbokucho_is_south_trigger = yes } }
+                AND = {
+                    NOT = { nanbokucho_effective_north_trigger = yes }
+                    NOT = { nanbokucho_effective_south_trigger = yes }
+                    OR = { nanbokucho_is_north_trigger = yes nanbokucho_is_south_trigger = yes }
+                }
+            }
+        }
+        nanbokucho_recalculate_bloc_character_effect = yes
+    }
+}
+
+# The recruiting character is saved as scope:nanbokucho_recruiter.
+nanbokucho_recruit_house_effect = {
+    house = {
+        if = {
+            limit = { scope:nanbokucho_recruiter = { nanbokucho_is_north_trigger = yes } }
+            remove_variable = nanbokucho_support_south
+            set_variable = { name = nanbokucho_support_north value = yes }
+        }
+        else = {
+            remove_variable = nanbokucho_support_north
+            set_variable = { name = nanbokucho_support_south value = yes }
+        }
+        every_house_member = {
+            limit = { is_alive = yes }
+            remove_variable = nanbokucho_replacement_north
+            remove_variable = nanbokucho_replacement_south
+            recalculate_participant_group = situation:nanbokucho
+        }
+    }
+    nanbokucho_refresh_bloc_participants_effect = yes
+    set_variable = { name = nanbokucho_recently_recruited years = 2 }
+}
+
+# Scheme scope. Reuse the standard critical-moment entry point.
+nanbokucho_switch_sides_prep_effect = {
+    save_scope_as = scheme
+    save_scope_value_as = { name = follow_up_event value = event_id:nanbokucho_scheme.0001 }
+    if = {
+        limit = { NOT = { exists = scope:suppress_next_event } }
+        scheme_owner = { trigger_event = scheme_critical_moments.0002 }
+    }
+}
+
+# Scheme scope; standard player/AI critical-moment preparation.
+nanbokucho_replace_ruler_prep_effect = {
+    save_scope_as = scheme
+    save_scope_value_as = { name = follow_up_event value = event_id:nanbokucho_scheme.0010 }
+    if = {
+        limit = { NOT = { exists = scope:suppress_next_event } }
+        scheme_owner = { trigger_event = scheme_critical_moments.0002 }
+    }
+}
+
+# Southern Court Taisei Hokan faction outcome: the Southern Emperor seizes e_japan and Yamashiro (if in the realm)
+# and moves the capital to Yamashiro, without replacing the Southern Court victory unification decision.
+nanbokucho_restore_south_emperor_combined_effect = {
+    if = {
+        limit = {
+            exists = title:k_nancho_throne.holder
+            exists = title:e_japan.holder
+        }
+        custom_tooltip = nanbokucho_restore_south_emperor_effect_tt
+        hidden_effect = {
+            title:k_nancho_throne.holder = { save_scope_as = nanbokucho_restored_emperor }
+            title:e_japan.holder = { save_scope_as = deposed_japan_ruler }
+            create_title_and_vassal_change = {
+                type = faction_demand
+                save_scope_as = nanbokucho_restoration_change
+                add_claim_on_loss = no
+            }
+            if = {
+                limit = { scope:deposed_japan_ruler != scope:nanbokucho_restored_emperor }
+                title:e_japan = {
+                    change_title_holder_include_vassals = {
+                        holder = scope:nanbokucho_restored_emperor
+                        change = scope:nanbokucho_restoration_change
+                    }
+                }
+            }
+            if = {
+                limit = {
+                    title:c_yamashiro.holder ?= {
+                        this != scope:nanbokucho_restored_emperor
+                        OR = {
+                            this = scope:deposed_japan_ruler
+                            top_liege = scope:deposed_japan_ruler
+                        }
+                    }
+                }
+                title:c_yamashiro = {
+                    change_title_holder = {
+                        holder = scope:nanbokucho_restored_emperor
+                        change = scope:nanbokucho_restoration_change
+                    }
+                }
+            }
+            if = {
+                limit = {
+                    scope:deposed_japan_ruler != scope:nanbokucho_restored_emperor
+                    scope:deposed_japan_ruler = {
+                        any_held_title = { is_noble_family_title = yes }
+                    }
+                }
+                scope:deposed_japan_ruler = {
+                    change_liege = {
+                        liege = scope:nanbokucho_restored_emperor
+                        change = scope:nanbokucho_restoration_change
+                    }
+                }
+            }
+            resolve_title_and_vassal_change = scope:nanbokucho_restoration_change
+
+            scope:nanbokucho_restored_emperor = {
+                if = {
+                    limit = {
+                        title:c_yamashiro.holder ?= this
+                        NOT = { capital_county ?= title:c_yamashiro }
+                    }
+                    set_realm_capital = title:c_yamashiro
+                }
+                if = {
+                    limit = { exists = situation:nanbokucho }
+                    nanbokucho_add_involvement_effect = { AMOUNT = 5 }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,80 @@
+﻿# Each participating house head contributes its house power score once.
+nanbokucho_north_power = {
+    value = 0
+    situation:nanbokucho ?= {
+        situation_participant_group:nanbokucho_north ?= {
+            every_situation_group_participant = {
+                limit = { is_house_head = yes exists = house }
+                add = house.house_power_score
+            }
+        }
+        situation_participant_group:nanbokucho_north_leader ?= {
+            every_situation_group_participant = {
+                limit = { is_house_head = yes exists = house }
+                add = house.house_power_score
+            }
+        }
+    }
+}
+
+nanbokucho_south_power = {
+    value = 0
+    situation:nanbokucho ?= {
+        situation_participant_group:nanbokucho_south ?= {
+            every_situation_group_participant = {
+                limit = { is_house_head = yes exists = house }
+                add = house.house_power_score
+            }
+        }
+        situation_participant_group:nanbokucho_south_leader ?= {
+            every_situation_group_participant = {
+                limit = { is_house_head = yes exists = house }
+                add = house.house_power_score
+            }
+        }
+    }
+}
+
+nanbokucho_total_power = { value = nanbokucho_north_power add = nanbokucho_south_power }
+nanbokucho_advantage_threshold = { value = nanbokucho_total_power multiply = 0.7 }
+nanbokucho_advantage_keep_threshold = { value = nanbokucho_total_power multiply = 0.6 }
+nanbokucho_north_share = {
+    value = 0
+    if = { limit = { nanbokucho_total_power > 0 } value = nanbokucho_north_power divide = nanbokucho_total_power multiply = 100 round = yes }
+}
+nanbokucho_south_share = {
+    value = 0
+    if = { limit = { nanbokucho_total_power > 0 } value = nanbokucho_south_power divide = nanbokucho_total_power multiply = 100 round = yes }
+}
+
+# A non-zero maximum is required by the display bar when no house is eligible.
+nanbokucho_gui_total_power = { value = nanbokucho_total_power min = 1 }
+
+nanbokucho_leader_involvement_renown = {
+    value = var:nanbokucho_involvement
+    multiply = 10
+}
+
+nanbokucho_member_involvement_renown = {
+    value = var:nanbokucho_involvement
+    multiply = 5
+}
+
+nanbokucho_involvement_position = {
+    save_temporary_scope_as = nanbokucho_rank_character
+    if = {
+        limit = { has_variable = nanbokucho_involvement }
+        situation:nanbokucho ?= {
+            every_situation_participant = {
+                limit = {
+                    has_variable = nanbokucho_involvement
+                    var:nanbokucho_involvement > scope:nanbokucho_rank_character.var:nanbokucho_involvement
+                }
+                add = 1
+            }
+        }
+        add = 1
+    }
+    min = 1
+    round = yes
+}
