@@ -1,0 +1,73 @@
+eu5_sponsor_timurid_renaissance_effect = {
+	title:b_samarkand.title_province = {
+		if = {
+			limit = { province_has_district = shah_i_zinda_01_district }
+			remove_district_type = shah_i_zinda_01_district
+		}
+		add_special_district_slot = eu5_kuk_saray_01_district
+		add_special_district = eu5_kuk_saray_01_district
+		special_district ?= {
+			add_building = eu5_kuk_saray_shah_i_zinda_01
+		}
+	}
+	title:b_kish_shahrisabz.title_province = {
+		if = {
+			limit = { has_holding = no }
+			set_holding_type = city_holding
+		}
+		if = {
+			limit = { has_special_district_slot = no }
+			add_special_district_slot = eu5_ak_saray_01_district
+		}
+	}
+	culture:kuzhu_moghol = {
+		if = {
+			limit = { can_get_innovation_from = culture:persian }
+			get_random_innovation_from = culture:persian
+		}
+		if = {
+			limit = { can_get_innovation_from = culture:persian }
+			get_random_innovation_from = culture:persian
+		}
+		if = {
+			limit = { can_get_innovation_from = culture:persian }
+			get_random_innovation_from = culture:persian
+		}
+		if = {
+			limit = { root = { has_fp3_dlc_trigger = yes } }
+			if = {
+				limit = { NOT = { has_cultural_tradition = tradition_fp3_beacon_of_learning } }
+				add_culture_tradition = tradition_fp3_beacon_of_learning
+			}
+		}
+	}
+}
+
+eu5_reform_timurid_diwan_effect = {
+	title:e_timurids = { save_scope_as = timurid_empire }
+	eu5_timurid_settle_as_clan_effect = yes
+	custom_tooltip = eu5_reform_timurid_diwan_de_jure_tt
+	hidden_effect = {
+		every_kingdom = {
+			limit = {
+				is_titular = no
+				is_landless_type_title = no
+				de_jure_liege != title:e_timurids
+				OR = {
+					holder ?= root
+					root = { completely_controls = prev }
+				}
+			}
+			set_de_jure_liege_title = title:e_timurids
+		}
+	}
+	culture = {
+		if = {
+			limit = { root = { has_fp3_dlc_trigger = yes } }
+			if = {
+				limit = { NOT = { has_cultural_tradition = tradition_fp3_enlightened_magnates } }
+				add_culture_tradition = tradition_fp3_enlightened_magnates
+			}
+		}
+	}
+}
