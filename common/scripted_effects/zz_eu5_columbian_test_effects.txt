@@ -1,0 +1,37 @@
+# Temporary helper for the 1337.4.2 Columbian Exchange test bookmark.
+eu5_columbian_test_convert_colony_effect = {
+	if = {
+		limit = { is_wilderness_county_trigger = yes }
+		set_county_culture = $OWNER$.culture
+		set_county_faith = $OWNER$.faith
+		every_county_province = {
+			if = {
+				limit = { has_holding_type = wilderness_holding is_county_capital = yes }
+				holding_district ?= { if = { limit = { has_building = killing_cold } remove_building = killing_cold } }
+				every_built_regular_district = { if = { limit = { has_building = killing_cold } remove_building = killing_cold } }
+				holding_district ?= { if = { limit = { has_building = flooded_lands } remove_building = flooded_lands } }
+				every_built_regular_district = { if = { limit = { has_building = flooded_lands } remove_building = flooded_lands } }
+				holding_district ?= { if = { limit = { has_building = bandit_camps } remove_building = bandit_camps } }
+				every_built_regular_district = { if = { limit = { has_building = bandit_camps } remove_building = bandit_camps } }
+				holding_district ?= { if = { limit = { has_building = beast_dens } remove_building = beast_dens } }
+				every_built_regular_district = { if = { limit = { has_building = beast_dens } remove_building = beast_dens } }
+				holding_district ?= { if = { limit = { has_building = dense_growth } remove_building = dense_growth } }
+				every_built_regular_district = { if = { limit = { has_building = dense_growth } remove_building = dense_growth } }
+				holding_district ?= { if = { limit = { has_building = scree_slopes } remove_building = scree_slopes } }
+				every_built_regular_district = { if = { limit = { has_building = scree_slopes } remove_building = scree_slopes } }
+				set_holding_type = castle_holding
+			}
+			else_if = {
+				limit = { has_holding_type = wilderness_holding is_county_capital = no }
+				remove_holding = yes
+			}
+		}
+		change_title_holder = {
+			holder = $OWNER$
+			change = $CHANGE$
+			government_base = $OWNER$
+			take_baronies = yes
+		}
+		generate_coa = yes
+	}
+}
