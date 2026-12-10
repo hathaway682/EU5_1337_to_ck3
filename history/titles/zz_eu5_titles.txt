@@ -949,6 +949,7 @@ k_chrysanthemum_throne = {
 		holder = jap_go_daigo_tenno
 	}
 	1336.9.20 = {
+		liege = e_japan
 		holder = jap_koumyou_tenno
 	}
 	1337.4.1 = {
@@ -1196,6 +1197,15 @@ e_ilkhanate = {
 e_japan = {
 	1336.9.20 = {
 		holder = jap_ashikaga_takauji
+		effect = {
+			if = {
+				limit = { has_tgp_dlc_trigger = yes }
+				set_variable = {
+					name = administrative_ui_special_title # Used in code, do not rename or remove
+					value = title:k_chrysanthemum_throne
+				}
+			}
+		}
 	}
 	1337.4.1 = {
 		government = japan_feudal_government
