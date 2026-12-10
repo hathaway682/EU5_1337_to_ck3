@@ -1,5 +1,5 @@
 ﻿nanbokucho_court_truce_interaction = {
-    icon = gg_compromise_interaction
+    icon = negotiate_settlement_interaction
     category = interaction_category_situation
     common_interaction = yes
     ai_maybe = yes
@@ -66,8 +66,8 @@
 }
 
 nanbokucho_recruit_partisan_interaction = {
-    icon = { trigger = { scope:actor = { nanbokucho_is_south_trigger = yes } } reference = recruit_partisan_guelph_interaction }
-    icon = recruit_partisan_ghibelline_interaction
+    icon = { trigger = { scope:actor = { nanbokucho_is_south_trigger = yes } } reference = nanbokucho_south_court }
+    icon = nanbokucho_north_court
     category = interaction_category_situation
     common_interaction = yes
     ai_maybe = yes
@@ -143,10 +143,10 @@ nanbokucho_recruit_partisan_interaction = {
                         limit = { is_ai = no NOT = { this = scope:recipient } }
                         if = {
                             limit = { scope:actor = { nanbokucho_is_south_trigger = yes } }
-                            send_interface_message = { type = msg_ghibelline_neutral_text title = nanbokucho_recipient_joined_south_t left_icon = scope:actor right_icon = scope:recipient desc = nanbokucho_recipient_joined_south_desc }
+                            send_interface_message = { type = msg_nanbokucho_south_court title = nanbokucho_recipient_joined_south_t left_icon = scope:actor right_icon = scope:recipient desc = nanbokucho_recipient_joined_south_desc }
                         }
                         else = {
-                            send_interface_message = { type = msg_guelph_neutral_text title = nanbokucho_recipient_joined_north_t left_icon = scope:actor right_icon = scope:recipient desc = nanbokucho_recipient_joined_north_desc }
+                            send_interface_message = { type = msg_nanbokucho_north_court title = nanbokucho_recipient_joined_north_t left_icon = scope:actor right_icon = scope:recipient desc = nanbokucho_recipient_joined_north_desc }
                         }
                     }
                 }
@@ -196,7 +196,7 @@ nanbokucho_recruit_partisan_interaction = {
 }
 
 start_nanbokucho_switch_sides_interaction = {
-    icon = recruit_partisan_ghibelline_interaction
+    icon = icon_nanbokucho_switch_sides
     category = interaction_category_situation
     common_interaction = yes
     send_name = START_SCHEME
@@ -314,7 +314,7 @@ start_nanbokucho_switch_sides_interaction = {
 }
 
 start_nanbokucho_replace_ruler_interaction = {
-    icon = icon_scheme_depose
+    icon = icon_grant_bloc_leadership
     category = interaction_category_situation
     common_interaction = yes
     send_name = START_SCHEME
