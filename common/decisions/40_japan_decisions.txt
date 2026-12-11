@@ -405,8 +405,8 @@ nanbokucho_pledge_loyalty_south_decision = {
 				}
 				NOT = { var:nanbokucho_pledge_loyalty_south_grace = title:k_nancho_throne.holder }
 			}
+			NOT = { has_character_flag = nanbokucho_pledge_loyalty_south_in_progress }
 		}
-		NOT = { has_character_flag = nanbokucho_pledge_loyalty_south_in_progress }
 	}
 
 	is_valid_showing_failures_only = {
@@ -622,12 +622,6 @@ petition_ceremonial_liege_decision = {
 					exists = title:k_nancho_throne.holder
 				}
 				desc = nanbokucho_petition_south_emperor_decision_tooltip
-			}
-			triggered_desc = {
-				trigger = {
-					liege = { tgp_is_ceremonial_regent_trigger = yes }
-				}
-				desc = petition_liege_decision_tooltip_non_royal
 			}
 			desc = petition_liege_decision_tooltip
 		}
