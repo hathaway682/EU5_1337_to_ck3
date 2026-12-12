@@ -48,7 +48,17 @@ eu5_colonial_project_target_trigger = {
    any_de_jure_county = {
     is_wilderness_county_trigger = yes
     eu5_colonial_africa_vaccination_trigger = { RULER = $RULER$ }
-    any_neighboring_county = { holder ?= { OR = { this = $RULER$ target_is_liege_or_above = $RULER$ } } }
+    OR = {
+     any_neighboring_county = { holder ?= { OR = { this = $RULER$ target_is_liege_or_above = $RULER$ } } }
+     any_county_province = {
+      any_neighboring_province = {
+       is_sea_province = yes
+       any_neighboring_province = {
+        county.holder ?= { OR = { this = $RULER$ target_is_liege_or_above = $RULER$ } }
+       }
+      }
+     }
+    }
    }
    AND = {
     $RULER$ = {

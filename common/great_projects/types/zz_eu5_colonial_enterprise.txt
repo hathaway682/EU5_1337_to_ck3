@@ -68,13 +68,31 @@
        scope:province.duchy ?= {
         any_de_jure_county = {
          is_wilderness_county_trigger = yes
-         any_title_to_title_neighboring_county = {
-          holder ?= {
-           OR = {
-            this = root
-            AND = {
-             root = { NOT = { this = scope:owner } }
-             is_vassal_or_below_of = root
+         OR = {
+          any_title_to_title_neighboring_county = {
+           holder ?= {
+            OR = {
+             this = root
+             AND = {
+              root = { NOT = { this = scope:owner } }
+              is_vassal_or_below_of = root
+             }
+            }
+           }
+          }
+          any_county_province = {
+           any_neighboring_province = {
+            is_sea_province = yes
+            any_neighboring_province = {
+             county.holder ?= {
+              OR = {
+               this = root
+               AND = {
+                root = { NOT = { this = scope:owner } }
+                is_vassal_or_below_of = root
+               }
+              }
+             }
             }
            }
           }
