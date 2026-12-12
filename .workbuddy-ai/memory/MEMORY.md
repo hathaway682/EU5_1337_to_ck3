@@ -30,6 +30,7 @@
 - 用户手改文件绝不覆盖；默认 dry run；非必要不全量重建；诊断默认只读、报告结论+改法等用户说「改」；行号一律绝对行号；游戏安装目录只读。
 - **只改 politics.json 的输入时链路只需 `export_politics.py` → `_patch_title_history.py`，绝不跑 `_fix_politics_output.py`**（总装脚本一次写 20+ 产物，2026-10-28/29 各犯一次）。
 - **`zz_eu5_titles.txt` 绝不可整体重建**；`_patch_title_history.py` 只补不改。补丁层清单见 `PIPELINES.md` 三。
+- **解析 `00_landed_titles.txt` 一律用父子关系，不许按缩进 tab 数判层级**：中国区（`k_hebei` 起）55 个公国多缩进一层（d_=3 tab、c_=4 tab）；文件另有 257 行注释掉的块头 `# cultural_names = {`，行扫描必须先跳过 `#` 开头行，否则 `}` 多弹一层、公国块提前闭合，出现「首府伯爵领不在公国内」的假象（2026-12-12 踩坑）。
 
 ## 四、其它
 - EU5 新版目录：`main_menu/setup/1337/10_countries.txt`（旧 `setup/start` 已拆，硬编码会静默失效）。
@@ -39,7 +40,7 @@
 - 地图可视化一律 `ck3-mapviz`。
 - CU 会开局重算 development（`cu_neighbor_reassigned_initialization.txt` 已注释，重跑或更新 CU 后必查）。
 - 备份：`*.bak*` 放 `F:/EU5_Modern_Borders_bak/`，按原目录结构；项目目录内不留 bak。
-- 编码：`.txt`/`.yml` 多为 UTF-8-BOM + CRLF，但 **`00_landed_titles.txt` 是 UTF-8 无 BOM + LF**，`history/titles/zz_eu5_titles.txt`、`history/characters/zz_eu5_government.txt` 也是纯 LF。改前先数 `b'\r\n'`/`b'\n'`。删整行正则带 `[^\r\n]*\r?$`。
+- 编码：`.txt`/`.yml` 多为 UTF-8-BOM + CRLF；**`00_landed_titles.txt` 2026-12-12 实测为 BOM + CRLF（旧记录“无 BOM + LF”已过时）**；`history/titles/zz_eu5_titles.txt`、`history/characters/zz_eu5_government.txt` 是纯 LF。改前先数 `b'\r\n'`/`b'\n'`。删整行正则带 `[^\r\n]*\r?$`。
 
 ## 五、已完成 / 遗留
 - 已完成勿重做：168 支系→42 宗族；154 复合君主名重译；4361 宗教人物改写；印度教整县染色；CU 法理树重建；ALB/MLL 恢复王国清 stale liege；LIT 升王国 + 8 公国；类1 补世系 244 标题（`_fill_lost_lineages.py`）；**删 6 个大洲霸权、13 帝国升顶层（2026-11-18）**。

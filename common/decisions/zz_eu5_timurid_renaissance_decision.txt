@@ -1,0 +1,79 @@
+eu5_sponsor_timurid_renaissance_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_destiny_goal.dds"
+	}
+	decision_group_type = major
+	desc = eu5_sponsor_timurid_renaissance_decision_desc
+
+	sort_order = 200
+
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 0
+		kingdom = 0
+		empire = 12
+		hegemony = 12
+	}
+
+	is_shown = {
+		has_title = title:e_timurids
+		culture = culture:kuzhu_moghol
+		NOT = {
+			is_target_in_global_variable_list = {
+				name = unavailable_unique_decisions
+				target = flag:flag_eu5_timurid_renaissance
+			}
+		}
+	}
+
+	is_valid = {
+		title:k_transoxiana.de_jure_liege = title:e_timurids
+		title:k_persia.de_jure_liege = title:e_timurids
+		OR = {
+			capital_province = title:b_samarkand.title_province
+		}
+		NOT = { government_has_flag = government_is_nomadic }
+		is_at_war = no
+		prestige_level >= 4
+	}
+
+	is_valid_showing_failures_only = {
+		is_landed = yes
+		is_capable_adult = yes
+		is_imprisoned = no
+	}
+
+	cost = {
+		gold = {
+			value = 0
+			if = {
+				limit = { has_treasury = no }
+				add = 1000
+			}
+		}
+		treasury = {
+			value = 0
+			if = {
+				limit = { has_treasury = yes }
+				add = 1000
+			}
+		}
+	}
+
+	effect = {
+		add_to_global_variable_list = {
+			name = unavailable_unique_decisions
+			target = flag:flag_eu5_timurid_renaissance
+		}
+		eu5_sponsor_timurid_renaissance_effect = yes
+	}
+
+	ai_potential = {
+		always = yes
+	}
+
+	ai_will_do = {
+		base = 100
+	}
+}
