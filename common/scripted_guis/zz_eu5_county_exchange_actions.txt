@@ -1,0 +1,55 @@
+﻿eu5_county_plan_colonial_enterprise = {
+	scope = character
+	saved_scopes = { eu5_selected_province }
+
+	is_shown = {
+		is_landed = yes
+		highest_held_title_tier >= tier_kingdom
+		NOT = { government_has_flag = government_is_wilderness }
+		scope:eu5_selected_province.county ?= { is_wilderness_county_trigger = yes }
+	}
+	is_valid = {
+		is_landed = yes
+		highest_held_title_tier >= tier_kingdom
+		NOT = { government_has_flag = government_is_wilderness }
+		gold >= 150
+		scope:eu5_selected_province.county ?= {
+			eu5_colonial_project_target_trigger = { RULER = root }
+		}
+	}
+	effect = {
+		scope:eu5_selected_province.county.title_province = {
+			plan_great_project = { founder = root great_project_type = eu5_colonial_enterprise }
+		}
+	}
+}
+
+eu5_county_transplant_new_world_good = {
+	scope = character
+	saved_scopes = { eu5_selected_province }
+
+	is_shown = {
+		exists = situation:columbian_exchange
+		is_landed = yes
+		NOT = { government_has_flag = government_is_wilderness }
+		scope:eu5_selected_province.county ?= {
+			eu5_columbian_county_in_realm_trigger = { RULER = root }
+			eu5_columbian_nw_eligible_trigger = yes
+		}
+	}
+	is_valid = {
+		exists = situation:columbian_exchange
+		is_landed = yes
+		NOT = { government_has_flag = government_is_wilderness }
+		gold >= 100
+		prestige >= 50
+		scope:eu5_selected_province.county ?= {
+			eu5_columbian_county_in_realm_trigger = { RULER = root }
+			eu5_columbian_nw_eligible_trigger = yes
+		}
+	}
+	effect = {
+		scope:eu5_selected_province.county = { save_scope_as = columbian_target_county }
+		trigger_event = eu5_columbian_exchange.0100
+	}
+}
