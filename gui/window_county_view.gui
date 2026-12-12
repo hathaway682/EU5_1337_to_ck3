@@ -337,8 +337,8 @@ window = {
 								name = "eu5_plan_colonial_enterprise"
 								text = "eu5_county_plan_colonial_enterprise_label"
 								visible = "[GetScriptedGui( 'eu5_county_plan_colonial_enterprise' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'eu5_selected_province', HoldingView.GetProvince.MakeScope ).End )]"
-								enabled = "[GetScriptedGui( 'eu5_county_plan_colonial_enterprise' ).IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'eu5_selected_province', HoldingView.GetProvince.MakeScope ).End )]"
-								onclick = "[GetScriptedGui( 'eu5_county_plan_colonial_enterprise' ).Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'eu5_selected_province', HoldingView.GetProvince.MakeScope ).End )]"
+								onclick = "[GetVariableSystem.Set( 'eu5_county_colonial_popup', 'pending' )]"
+								onclick = "[OpenGameView( 'decisions' )]"
 								tooltip = "eu5_county_plan_colonial_enterprise_label_tooltip"
 							}
 							button_standard = {
