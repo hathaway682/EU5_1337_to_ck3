@@ -1,0 +1,345 @@
+eu5_columbian_try_spawn_smallpox_effect = {
+	if = {
+		limit = {
+			exists = situation:columbian_exchange
+			NOT = { has_global_variable = eu5_columbian_smallpox_happened }
+			any_county_in_region = {
+				region = eu5_continent_america
+				is_wilderness_county_trigger = no
+				holder.top_liege ?= { NOT = { eu5_is_native_american_culture_trigger = yes } }
+			}
+		}
+		if = {
+			limit = {
+				any_county_in_region = {
+					region = eu5_continent_america
+					is_wilderness_county_trigger = no
+					holder.top_liege ?= { NOT = { eu5_is_native_american_culture_trigger = yes } }
+					title_province = { is_coastal = yes }
+				}
+			}
+			random_county_in_region = {
+				region = eu5_continent_america
+				limit = {
+					is_wilderness_county_trigger = no
+					holder.top_liege ?= { NOT = { eu5_is_native_american_culture_trigger = yes } }
+					title_province = { is_coastal = yes }
+				}
+				title_province = {
+					create_epidemic_outbreak = {
+						type = eu5_columbian_smallpox
+						intensity = apocalyptic
+					}
+				}
+			}
+		}
+		else = {
+			random_county_in_region = {
+				region = eu5_continent_america
+				limit = {
+					is_wilderness_county_trigger = no
+					holder.top_liege ?= { NOT = { eu5_is_native_american_culture_trigger = yes } }
+				}
+				title_province = {
+					create_epidemic_outbreak = {
+						type = eu5_columbian_smallpox
+						intensity = apocalyptic
+					}
+				}
+			}
+		}
+	}
+}
+
+# Jump Smallpox across oceans / wilderness gaps inside the Americas once per major theater
+eu5_columbian_smallpox_regional_jump_effect = {
+	if = {
+		limit = {
+			has_global_variable = eu5_columbian_smallpox
+			NOT = { has_global_variable = eu5_smallpox_jump_na_mainland }
+			any_county_in_region = {
+				region = eu5_subcontinent_north_america
+				is_wilderness_county_trigger = no
+				holder.top_liege ?= { eu5_is_native_american_culture_trigger = yes }
+				NOT = {
+					any_county_province_epidemic = {
+						epidemic_type = epidemic_type:eu5_columbian_smallpox
+					}
+				}
+			}
+		}
+		set_global_variable = { name = eu5_smallpox_jump_na_mainland value = yes }
+		random_county_in_region = {
+			region = eu5_subcontinent_north_america
+			limit = {
+				is_wilderness_county_trigger = no
+				holder.top_liege ?= { eu5_is_native_american_culture_trigger = yes }
+				NOT = {
+					any_county_province_epidemic = {
+						epidemic_type = epidemic_type:eu5_columbian_smallpox
+					}
+				}
+			}
+			weight = {
+				base = 1
+				modifier = {
+					add = 50
+					title_province = { is_coastal = yes }
+				}
+				modifier = {
+					add = 50
+					holder.top_liege = { highest_held_title_tier >= tier_kingdom }
+				}
+			}
+			title_province = {
+				create_epidemic_outbreak = {
+					type = eu5_columbian_smallpox
+					intensity = apocalyptic
+				}
+			}
+		}
+	}
+	if = {
+		limit = {
+			has_global_variable = eu5_columbian_smallpox
+			NOT = { has_global_variable = eu5_smallpox_jump_sa_mainland }
+			any_county_in_region = {
+				region = eu5_subcontinent_south_america
+				is_wilderness_county_trigger = no
+				holder.top_liege ?= { eu5_is_native_american_culture_trigger = yes }
+				NOT = {
+					any_county_province_epidemic = {
+						epidemic_type = epidemic_type:eu5_columbian_smallpox
+					}
+				}
+			}
+		}
+		set_global_variable = { name = eu5_smallpox_jump_sa_mainland value = yes }
+		random_county_in_region = {
+			region = eu5_subcontinent_south_america
+			limit = {
+				is_wilderness_county_trigger = no
+				holder.top_liege ?= { eu5_is_native_american_culture_trigger = yes }
+				NOT = {
+					any_county_province_epidemic = {
+						epidemic_type = epidemic_type:eu5_columbian_smallpox
+					}
+				}
+			}
+			weight = {
+				base = 1
+				modifier = {
+					add = 50
+					title_province = { is_coastal = yes }
+				}
+				modifier = {
+					add = 50
+					holder.top_liege = { highest_held_title_tier >= tier_kingdom }
+				}
+			}
+			title_province = {
+				create_epidemic_outbreak = {
+					type = eu5_columbian_smallpox
+					intensity = apocalyptic
+				}
+			}
+		}
+	}
+}
+
+# province scope; applies prosperity-scaled county modifier directly for newly struck American counties
+eu5_apply_smallpox_county_modifier_single_effect = {
+	if = {
+		limit = {
+			geographical_region = eu5_continent_america
+			is_wilderness_county_trigger = no
+			NOR = {
+				has_county_modifier = eu5_shattered_by_smallpox
+				has_county_modifier = eu5_ravaged_by_smallpox
+				has_county_modifier = eu5_blighted_by_smallpox
+				has_county_modifier = eu5_struck_by_smallpox
+			}
+		}
+		if = {
+			limit = { prosperity_level >= 30 }
+			add_county_modifier = { modifier = eu5_shattered_by_smallpox years = 10 }
+		}
+		else_if = {
+			limit = { prosperity_level >= 20 }
+			add_county_modifier = { modifier = eu5_ravaged_by_smallpox years = 10 }
+		}
+		else_if = {
+			limit = { prosperity_level >= 15 }
+			add_county_modifier = { modifier = eu5_blighted_by_smallpox years = 10 }
+		}
+		else_if = {
+			limit = { prosperity_level >= 10 }
+			add_county_modifier = { modifier = eu5_struck_by_smallpox years = 10 }
+		}
+	}
+}
+
+# character scope (used in splash event 5900 tooltip + refresh)
+eu5_add_smallpox_county_modifiers = {
+	if = {
+		limit = {
+			any_sub_realm_county = {
+				geographical_region = eu5_continent_america
+				is_wilderness_county_trigger = no
+				prosperity_level >= 30
+			}
+		}
+		show_as_tooltip = {
+			every_sub_realm_county = {
+				limit = {
+					geographical_region = eu5_continent_america
+					is_wilderness_county_trigger = no
+				}
+				custom = eu5_shattered_by_smallpox_tt
+				add_county_modifier = {
+					modifier = eu5_shattered_by_smallpox
+					years = 10
+				}
+			}
+		}
+	}
+	if = {
+		limit = {
+			any_sub_realm_county = {
+				geographical_region = eu5_continent_america
+				is_wilderness_county_trigger = no
+				prosperity_level >= 20
+				prosperity_level < 30
+			}
+		}
+		show_as_tooltip = {
+			every_sub_realm_county = {
+				limit = {
+					geographical_region = eu5_continent_america
+					is_wilderness_county_trigger = no
+				}
+				custom = eu5_ravaged_by_smallpox_tt
+				add_county_modifier = {
+					modifier = eu5_ravaged_by_smallpox
+					years = 10
+				}
+			}
+		}
+	}
+	if = {
+		limit = {
+			any_sub_realm_county = {
+				geographical_region = eu5_continent_america
+				is_wilderness_county_trigger = no
+				prosperity_level >= 15
+				prosperity_level < 20
+			}
+		}
+		show_as_tooltip = {
+			every_sub_realm_county = {
+				limit = {
+					geographical_region = eu5_continent_america
+					is_wilderness_county_trigger = no
+				}
+				custom = eu5_blighted_by_smallpox_tt
+				add_county_modifier = {
+					modifier = eu5_blighted_by_smallpox
+					years = 10
+				}
+			}
+		}
+	}
+	if = {
+		limit = {
+			any_sub_realm_county = {
+				geographical_region = eu5_continent_america
+				is_wilderness_county_trigger = no
+				prosperity_level >= 10
+				prosperity_level < 15
+			}
+		}
+		show_as_tooltip = {
+			every_sub_realm_county = {
+				limit = {
+					geographical_region = eu5_continent_america
+					is_wilderness_county_trigger = no
+				}
+				custom = eu5_struck_by_smallpox_tt
+				add_county_modifier = {
+					modifier = eu5_struck_by_smallpox
+					years = 10
+				}
+			}
+		}
+	}
+	hidden_effect = {
+		every_sub_realm_county = {
+			limit = {
+				geographical_region = eu5_continent_america
+				is_wilderness_county_trigger = no
+			}
+			remove_county_modifier = eu5_struck_by_smallpox
+			remove_county_modifier = eu5_blighted_by_smallpox
+			remove_county_modifier = eu5_ravaged_by_smallpox
+			remove_county_modifier = eu5_shattered_by_smallpox
+			if = {
+				limit = { prosperity_level >= 30 }
+				add_county_modifier = { modifier = eu5_shattered_by_smallpox years = 10 }
+			}
+			else_if = {
+				limit = { prosperity_level >= 20 }
+				add_county_modifier = { modifier = eu5_ravaged_by_smallpox years = 10 }
+			}
+			else_if = {
+				limit = { prosperity_level >= 15 }
+				add_county_modifier = { modifier = eu5_blighted_by_smallpox years = 10 }
+			}
+			else_if = {
+				limit = { prosperity_level >= 10 }
+				add_county_modifier = { modifier = eu5_struck_by_smallpox years = 10 }
+			}
+		}
+	}
+}
+
+# Replicates start_black_death_chain_effect in province scope (root = newly infected province)
+eu5_start_smallpox_chain_effect = {
+	save_scope_as = province
+	every_player = {
+		limit = {
+			is_landed = yes
+			NOT = { government_has_flag = government_is_wilderness }
+			NOT = { has_character_flag = eu5_smallpox_splash }
+			OR = {
+				capital_province ?= { geographical_region = eu5_continent_america }
+				any_sub_realm_county = { geographical_region = eu5_continent_america }
+				AND = {
+					exists = scope:province.county.holder
+					in_diplomatic_range = scope:province.county.holder
+				}
+			}
+			NOT = {
+				any_owned_story = {
+					type = story_cycle_eu5_columbian_smallpox
+				}
+			}
+		}
+		if = {
+			limit = {
+				any_realm_province = {
+					any_province_epidemic = {
+						epidemic_type = epidemic_type:eu5_columbian_smallpox
+					}
+				}
+			}
+			trigger_event = eu5_columbian_smallpox.5900
+		}
+		else = {
+			create_story = story_cycle_eu5_columbian_smallpox
+			trigger_event = {
+				id = eu5_columbian_smallpox.5999
+				years = { 4 6 }
+			}
+		}
+	}
+}

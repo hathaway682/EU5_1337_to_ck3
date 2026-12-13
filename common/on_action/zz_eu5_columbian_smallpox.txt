@@ -1,0 +1,111 @@
+yearly_global_pulse = {
+	on_actions = {
+		eu5_columbian_smallpox_yearly_pulse
+	}
+}
+
+epidemic_ongoing_events = {
+	on_actions = {
+		eu5_columbian_smallpox_splash_pulse
+	}
+}
+
+eu5_columbian_smallpox_yearly_pulse = {
+	effect = {
+		# Fallback spawn if columbian_exchange started before colonial landing or in an existing save
+		eu5_columbian_try_spawn_smallpox_effect = yes
+
+		# Keep global_var:eu5_columbian_smallpox synchronized while any instance burns
+		if = {
+			limit = {
+				has_global_variable = eu5_columbian_smallpox_happened
+				NOT = { has_global_variable = eu5_columbian_smallpox }
+				any_county_in_region = {
+					region = eu5_continent_america
+					any_county_province = {
+						any_province_epidemic = {
+							epidemic_type = epidemic_type:eu5_columbian_smallpox
+						}
+					}
+				}
+			}
+			random_county_in_region = {
+				region = eu5_continent_america
+				limit = {
+					any_county_province = {
+						any_province_epidemic = {
+							epidemic_type = epidemic_type:eu5_columbian_smallpox
+						}
+					}
+				}
+				random_county_province = {
+					limit = {
+						any_province_epidemic = {
+							epidemic_type = epidemic_type:eu5_columbian_smallpox
+						}
+					}
+					random_province_epidemic = {
+						limit = {
+							epidemic_type = epidemic_type:eu5_columbian_smallpox
+						}
+						set_global_variable = {
+							name = eu5_columbian_smallpox
+							value = this
+						}
+					}
+				}
+			}
+		}
+
+		if = {
+			limit = { has_global_variable = eu5_columbian_smallpox }
+			eu5_columbian_smallpox_regional_jump_effect = yes
+		}
+	}
+}
+
+eu5_columbian_smallpox_splash_pulse = {
+	effect = {
+		if = {
+			limit = {
+				any_realm_province = {
+					any_province_epidemic = {
+						epidemic_type = epidemic_type:eu5_columbian_smallpox
+					}
+				}
+				NOT = { has_character_flag = eu5_smallpox_splash }
+			}
+			trigger_event = eu5_columbian_smallpox.5900
+		}
+		if = {
+			limit = {
+				OR = {
+					has_government = landless_adventurer_government
+					is_landless_administrative = yes
+				}
+				location = {
+					any_province_epidemic = {
+						epidemic_type = epidemic_type:eu5_columbian_smallpox
+					}
+				}
+				NOT = { has_character_flag = eu5_smallpox_splash }
+			}
+			trigger_event = eu5_columbian_smallpox.6000
+		}
+	}
+}
+
+eu5_ongoing_columbian_smallpox_events = {
+	random_events = {
+		delay = { days = { 4 8 } }
+
+		100 = eu5_columbian_smallpox.5901
+		100 = eu5_columbian_smallpox.5902
+		100 = eu5_columbian_smallpox.5903
+		100 = eu5_columbian_smallpox.5904
+		100 = eu5_columbian_smallpox.5905
+		100 = eu5_columbian_smallpox.5906
+		100 = eu5_columbian_smallpox.5907
+		100 = eu5_columbian_smallpox.5908
+	}
+}

@@ -1,0 +1,246 @@
+eu5_columbian_smallpox = {
+	trait = smallpox
+	color = { 142 26 36 }
+	priority = 5
+	shader_data = {
+		strength = 0.95
+		edge_fade = 0.35
+		tile_multiplier = 0.008
+		texture_size = 512
+		channel = alpha
+	}
+
+	name = epidemic_eu5_columbian_smallpox
+
+	on_start = {
+		if = {
+			limit = {
+				outbreak_intensity = apocalyptic
+			}
+			set_global_variable = { name = eu5_columbian_smallpox_happened value = yes }
+			if = {
+				limit = { NOT = { has_global_variable = eu5_columbian_smallpox } }
+				set_global_variable = {
+					name = eu5_columbian_smallpox
+					value = root
+				}
+			}
+		}
+	}
+
+	on_monthly = {
+		trigger_event = {
+			on_action = epidemic_ongoing_events
+		}
+		random = {
+			chance = 35
+			eu5_columbian_smallpox_regional_jump_effect = yes
+		}
+	}
+
+	on_end = {
+		if = {
+			limit = {
+				has_global_variable = eu5_columbian_smallpox
+				root = global_var:eu5_columbian_smallpox
+			}
+			remove_global_variable = eu5_columbian_smallpox
+		}
+	}
+
+	character_infection_chance = {
+		value = character_infection_chance_default_value
+		multiply = 0.02
+		if = {
+			limit = { eu5_is_native_american_culture_trigger = yes }
+			multiply = 3.5
+		}
+		else = {
+			multiply = 0.35
+		}
+	}
+
+	can_infect_character = {
+		can_contract_disease_trigger = { DISEASE = smallpox }
+		immune_to_epidemic = { EPIDEMIC = scope:epidemic }
+	}
+
+	on_character_infected = {
+		contract_disease_notify_effect = { DISEASE = smallpox }
+		if = {
+			limit = {
+				eu5_is_native_american_culture_trigger = yes
+				NOT = { has_character_modifier = eu5_smallpox_naive_vulnerability_modifier }
+			}
+			add_character_modifier = {
+				modifier = eu5_smallpox_naive_vulnerability_modifier
+				years = 2
+			}
+		}
+	}
+
+	# Mirrors vanilla Black Death (bubonic_plague) province/county devastation
+	infection_levels = {
+		10 = {
+			province_modifier = {
+				province_size_baseline_add = -50
+				monthly_province_size_change_when_above_baseline_add = -4
+				prosperity_decline = -3
+				levy_size = -0.25
+				control_baseline_add = -10
+			}
+		}
+		50 = {
+			province_modifier = {
+				province_size_baseline_add = -100
+				monthly_province_size_change_when_above_baseline_add = -8
+				prosperity_decline = -6
+				levy_size = -0.4
+				control_baseline_add = -20
+			}
+		}
+		80 = {
+			province_modifier = {
+				province_size_baseline_add = -150
+				monthly_province_size_change_when_above_baseline_add = -12.5
+				prosperity_decline = -8
+				levy_size = -0.5
+				control_baseline_add = -25
+			}
+		}
+	}
+
+	outbreak_intensities = {
+		minor = {
+			outbreak_chance = { value = 0 }
+			spread_chance = { value = 0 }
+			max_provinces = { 1 1 }
+			infection_duration = { months = { 1 2 } }
+			infection_progress_duration = { days = { 5 9 } }
+			infection_recovery_duration = { days = { 30 60 } }
+		}
+
+		major = {
+			outbreak_chance = { value = 0 }
+			spread_chance = { value = 0 }
+			max_provinces = { 1 1 }
+			infection_duration = { months = { 1 2 } }
+			infection_progress_duration = { days = { 5 9 } }
+			infection_recovery_duration = { days = { 30 60 } }
+		}
+
+		apocalyptic = {
+			enabled = {
+				always = yes
+			}
+
+			# Dedicated Black Death-style splash/approach events replace generic 1101 popup
+			notification = {
+				global = yes
+				holder_event = ""
+				liege_event = ""
+				realm_event = ""
+			}
+
+			# Controlled directly by the Columbian Exchange situation
+			outbreak_chance = {
+				value = 0
+			}
+
+			spread_chance = {
+				value = spread_chance_epidemics_default_value
+				add = 35
+				if = {
+					limit = {
+						OR = {
+							is_coastal = yes
+							is_riverside_province = yes
+						}
+					}
+					add = 25
+				}
+				if = {
+					limit = {
+						county.holder.top_liege ?= { eu5_is_native_american_culture_trigger = yes }
+					}
+					add = 20
+				}
+				multiply = spread_chance_epidemics_mult_value
+				if = {
+					limit = {
+						NOT = {
+							is_target_in_variable_list = {
+								name = epidemic_cooldown
+								target = scope:epidemic.epidemic_type
+							}
+						}
+					}
+					min = 8
+				}
+				# Strictly confined to populated provinces in the Americas
+				if = {
+					limit = {
+						OR = {
+							NOT = { geographical_region = eu5_continent_america }
+							county ?= { is_wilderness_county_trigger = yes }
+						}
+					}
+					value = 0
+				}
+			}
+
+			max_provinces = { 4500 6500 }
+
+			infection_duration = {
+				months = { 24 48 }
+			}
+
+			infection_progress_duration = {
+				days = { 5 9 }
+			}
+
+			infection_recovery_duration = {
+				days = { 80 120 }
+			}
+
+			on_province_infected = {
+				apply_infection_prosperity_loss = { BASE = 10 }
+				apply_infection_trade_disruption = yes
+				county ?= {
+					eu5_apply_smallpox_county_modifier_single_effect = yes
+				}
+				eu5_start_smallpox_chain_effect = yes
+				every_player = {
+					limit = {
+						OR = {
+							has_government = landless_adventurer_government
+							is_landless_administrative = yes
+						}
+						location = root
+						NOT = { has_character_flag = eu5_smallpox_splash }
+					}
+					trigger_event = eu5_columbian_smallpox.6000
+				}
+			}
+
+			on_province_recovered = {
+				plague_recovery_event_effect = yes
+				if = {
+					limit = {
+						NOT = {
+							is_target_in_variable_list = {
+								name = epidemic_cooldown
+								target = scope:epidemic.epidemic_type
+							}
+						}
+					}
+					add_to_variable_list = {
+						name = epidemic_cooldown
+						target = scope:epidemic.epidemic_type
+						years = 50
+					}
+				}
+			}
+		}
+	}
+}

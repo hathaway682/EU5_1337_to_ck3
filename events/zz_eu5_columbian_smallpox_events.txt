@@ -1,0 +1,1781 @@
+namespace = eu5_columbian_smallpox
+
+# The Great American Smallpox enters your lands
+eu5_columbian_smallpox.5900 = {
+	type = character_event
+	window = fullscreen_event
+	queue_icon = "gfx/interface/icons/splash_icons/splash_epidemics.dds"
+	title = eu5_columbian_smallpox.5900.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					eu5_is_native_american_culture_trigger = yes
+				}
+				desc = eu5_columbian_smallpox.5900.desc_nw
+			}
+			desc = eu5_columbian_smallpox.5900.desc_ow
+		}
+	}
+	theme = plague
+	override_background = { reference = ce1_fullscreen_black_death }
+	cooldown = { years = 100 }
+
+	immediate = {
+		add_character_flag = eu5_smallpox_splash
+		play_music_cue = black_death
+		eu5_add_smallpox_county_modifiers = yes
+		if = {
+			limit = {
+				any_owned_story = {
+					type = story_cycle_eu5_columbian_smallpox
+				}
+			}
+			random_owned_story = {
+				type = story_cycle_eu5_columbian_smallpox
+				end_story = yes
+			}
+		}
+	}
+
+	option = {
+		name = {
+			text = eu5_columbian_smallpox.5900.nw
+			trigger = {
+				eu5_is_native_american_culture_trigger = yes
+			}
+		}
+		name = {
+			text = eu5_columbian_smallpox.5900.christian
+			trigger = {
+				NOT = { eu5_is_native_american_culture_trigger = yes }
+				faith = {
+					religion_tag = christianity_religion
+				}
+			}
+		}
+		name = {
+			text = eu5_columbian_smallpox.5900.fallback
+			trigger = {
+				NOT = { eu5_is_native_american_culture_trigger = yes }
+				NOT = {
+					faith = {
+						religion_tag = christianity_religion
+					}
+				}
+			}
+		}
+
+		add_stress = medium_stress_gain
+		pam_epidemic_spiritual_fulfillment_loss_effect = { AMOUNT = massive_spiritual_fulfillment_loss }
+	}
+
+	after = {
+		trigger_event = {
+			id = health.3001
+			days = { court_physician_search_min court_physician_search_max }
+		}
+	}
+}
+
+# Healer examines smallpox lesions and herbal remedies
+eu5_columbian_smallpox.5901 = {
+	type = character_event
+	title = eu5_columbian_smallpox.5901.t
+	desc = eu5_columbian_smallpox.5901.desc
+	theme = plague
+	override_background = { reference = physicians_study }
+	left_portrait = {
+		character = root
+		animation = dismissal
+	}
+	right_portrait = {
+		character = scope:physician
+		animation = worry
+	}
+	cooldown = { years = 10 }
+
+	trigger = {
+		is_available_healthy_adult = yes
+		court_physician_available_trigger = yes
+	}
+
+	immediate = {
+		save_court_physician_as_effect = { SCOPE_NAME = physician }
+	}
+
+	option = {
+		name = eu5_columbian_smallpox.5901.a
+
+		trigger = {
+			OR = {
+				has_trait = lifestyle_physician
+				has_trait = lifestyle_herbalist
+				has_trait = whole_of_body
+			}
+		}
+
+		random = {
+			chance = 75
+			add_character_modifier = {
+				modifier = plague_insights_gained
+				years = 15
+			}
+			hidden_effect = {
+				send_interface_toast = {
+					title = eu5_columbian_smallpox.5901.a.tt
+					left_icon = root
+					right_icon = scope:physician
+				}
+			}
+		}
+
+		if = {
+			limit = { can_contract_disease_trigger = { DISEASE = smallpox } }
+			random = {
+				chance = 10
+				send_interface_toast = {
+					title = eu5_columbian_smallpox.5901.a.tt.smallpox
+					left_icon = root
+					show_as_tooltip = { add_trait = smallpox }
+					hidden_effect = { contract_disease_notify_effect = { DISEASE = smallpox } }
+				}
+			}
+		}
+
+		scope:physician = {
+			if = {
+				limit = { can_contract_disease_trigger = { DISEASE = smallpox } }
+				random = {
+					chance = 10
+					show_as_tooltip = { add_trait = smallpox }
+					hidden_effect = { contract_disease_notify_effect = { DISEASE = smallpox } }
+				}
+			}
+			add_opinion = {
+				modifier = respect_opinion
+				opinion = 25
+				target = root
+			}
+		}
+
+		stress_and_fulfillment_impact = {
+			brave = minor_stress_impact_loss
+			craven = medium_stress_impact_gain
+			diligent = miniscule_stress_impact_loss
+			lazy = medium_stress_impact_gain
+			trusting = miniscule_stress_impact_loss
+			paranoid = minor_stress_impact_gain
+		}
+
+		ai_chance = {
+			base = 50
+			ai_value_modifier = {
+				ai_compassion = 1
+				ai_energy = 1
+			}
+		}
+	}
+
+	option = {
+		name = eu5_columbian_smallpox.5901.b
+
+		random = {
+			chance = 50
+			add_character_modifier = {
+				modifier = plague_insights_gained
+				years = 15
+			}
+			hidden_effect = {
+				send_interface_toast = {
+					title = eu5_columbian_smallpox.5901.a.tt
+					left_icon = root
+				}
+			}
+		}
+
+		scope:physician = {
+			if = {
+				limit = { can_contract_disease_trigger = { DISEASE = smallpox } }
+				random = {
+					chance = 10
+					add_trait = smallpox
+				}
+			}
+			add_opinion = {
+				modifier = scared_opinion
+				opinion = -15
+				target = root
+			}
+		}
+
+		stress_and_fulfillment_impact = {
+			impatient = miniscule_stress_impact_loss
+			patient = minor_stress_impact_gain
+			callous = miniscule_stress_impact_loss
+			compassionate = medium_stress_impact_gain
+		}
+
+		ai_chance = {
+			base = 50
+			ai_value_modifier = {
+				ai_compassion = -1
+			}
+		}
+	}
+
+	option = {
+		name = eu5_columbian_smallpox.5901.c
+
+		reverse_add_opinion = {
+			modifier = grateful_opinion
+			opinion = 15
+			target = scope:physician
+		}
+
+		stress_and_fulfillment_impact = {
+			craven = minor_stress_impact_gain
+			paranoid = minor_stress_impact_gain
+		}
+
+		ai_chance = {
+			base = 100
+			ai_value_modifier = {
+				ai_energy = -0.5
+			}
+		}
+	}
+}
+
+# Displaced survivors reach your river landing / perimeter settlement
+eu5_columbian_smallpox.5902 = {
+	type = character_event
+	title = eu5_columbian_smallpox.5902.t
+	desc = eu5_columbian_smallpox.5902.desc
+	theme = plague
+	override_background = { reference = docks }
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	right_portrait = {
+		character = scope:marshal
+		animation = marshal
+	}
+	cooldown = { years = 10 }
+
+	trigger = {
+		is_available_healthy_adult = yes
+		any_sub_realm_county = {
+			geographical_region = eu5_continent_america
+			is_wilderness_county_trigger = no
+		}
+		cp:councillor_marshal ?= { location = root.location }
+	}
+
+	immediate = {
+		location = {
+			save_scope_as = province
+		}
+		cp:councillor_marshal = {
+			save_scope_as = marshal
+		}
+		random_sub_realm_county = {
+			limit = {
+				geographical_region = eu5_continent_america
+				is_wilderness_county_trigger = no
+			}
+			save_scope_as = border_county
+			random_county_province = {
+				save_scope_as = border_province
+			}
+		}
+	}
+
+	option = {
+		name = eu5_columbian_smallpox.5902.a
+
+		trigger = {
+			OR = {
+				has_trait = callous
+				has_trait = sadistic
+				has_trait = paranoid
+				dread > 50
+			}
+		}
+
+		scope:border_province = {
+			add_province_modifier = {
+				modifier = brutal_crackdown
+				years = 10
+			}
+		}
+
+		if = {
+			limit = {
+				scope:marshal = {
+					OR = {
+						has_trait = callous
+						has_trait = sadistic
+					}
+				}
+			}
+			scope:marshal = {
+				add_opinion = {
+					modifier = pleased_opinion
+					opinion = 15
+					target = root
+				}
+			}
+		}
+		else = {
+			scope:marshal = {
+				add_opinion = {
+					modifier = cruelty_opinion
+					opinion = -15
+					target = root
+				}
+			}
+		}
+
+		stress_and_fulfillment_impact = {
+			brave = minor_stress_impact_loss
+			craven = medium_stress_impact_gain
+			callous = miniscule_stress_impact_loss
+			sadistic = miniscule_stress_impact_loss
+			compassionate = medium_stress_impact_gain
+			just = miniscule_stress_impact_loss
+			arbitrary = medium_stress_impact_gain
+		}
+
+		ai_chance = {
+			base = 50
+			ai_value_modifier = {
+				ai_compassion = -1
+			}
+		}
+	}
+
+	option = {
+		name = eu5_columbian_smallpox.5902.b
+
+		remove_treasury_or_gold = medium_treasury_or_gold_value
+
+		scope:border_province = {
+			add_province_modifier = {
+				modifier = shanty_towns
+				years = 10
+			}
+		}
+
+		stress_and_fulfillment_impact = {
+			just = miniscule_stress_impact_loss
+			arbitrary = minor_stress_impact_gain
+			compassionate = miniscule_stress_impact_loss
+			callous = medium_stress_impact_gain
+		}
+
+		ai_chance = {
+			base = 50
+			ai_value_modifier = {
+				ai_compassion = 1
+			}
+		}
+	}
+
+	option = {
+		name = eu5_columbian_smallpox.5902.c
+
+		scope:border_province = {
+			add_province_modifier = {
+				modifier = border_defended
+				years = 10
+			}
+		}
+
+		stress_and_fulfillment_impact = {
+			craven = minor_stress_impact_gain
+			paranoid = minor_stress_impact_loss
+		}
+
+		ai_chance = {
+			base = 100
+			ai_value_modifier = {
+				ai_energy = -1
+			}
+		}
+	}
+
+	option = {
+		name = eu5_columbian_smallpox.5902.d
+
+		scope:border_province = {
+			add_province_modifier = {
+				modifier = refugees_coddled
+				years = 10
+			}
+		}
+
+		stress_and_fulfillment_impact = {
+			compassionate = minor_stress_impact_loss
+			callous = medium_stress_impact_gain
+			sadistic = medium_stress_impact_gain
+			paranoid = minor_stress_impact_gain
+		}
+
+		ai_chance = {
+			base = 100
+			ai_value_modifier = {
+				ai_compassion = 1
+			}
+		}
+	}
+}
+
+# Family urges you not to leave the settlement to inspect outlying villages
+eu5_columbian_smallpox.5903 = {
+	type = character_event
+	title = eu5_columbian_smallpox.5903.t
+	desc = eu5_columbian_smallpox.5903.desc
+	theme = plague
+	override_background = { reference = village }
+	left_portrait = {
+		character = root
+		animation = personality_bold
+	}
+	right_portrait = {
+		character = scope:family
+		animation = worry
+	}
+	cooldown = { years = 10 }
+
+	trigger = {
+		is_available_healthy_adult = yes
+		any_close_family_member = {
+			is_available = yes
+			location = root.location
+			age > 10
+		}
+		NOR = {
+			age < 15
+			has_trait = incapable
+		}
+	}
+
+	immediate = {
+		random_close_family_member = {
+			limit = {
+				is_available = yes
+				location = root.location
+				age > 10
+			}
+			save_scope_as = family
+		}
+	}
+
+	option = {
+		name = eu5_columbian_smallpox.5903.a
+
+		add_character_modifier = {
+			modifier = cautious_rider
+			years = 10
+		}
+
+		reverse_add_opinion = {
+			modifier = pleased_opinion
+			opinion = 20
+			target = scope:family
+		}
+
+		stress_and_fulfillment_impact = {
+			brave = medium_stress_impact_gain
+			craven = minor_stress_impact_loss
+			trusting = minor_stress_impact_gain
+			paranoid = minor_stress_impact_loss
+		}
+
+		ai_chance = {
+			base = 50
+			ai_value_modifier = {
+				ai_compassion = -1
+			}
+		}
+	}
+
+	option = {
+		name = eu5_columbian_smallpox.5903.b
+
+		add_character_modifier = {
+			modifier = dangerous_rides
+			years = 10
+		}
+
+		stress_and_fulfillment_impact = {
+			stubborn = miniscule_stress_impact_loss
+			fickle = minor_stress_impact_gain
+			compassionate = miniscule_stress_impact_loss
+			callous = medium_stress_impact_gain
+		}
+
+		ai_chance = {
+			base = 50
+			ai_value_modifier = {
+				ai_compassion = 1
+			}
+		}
+	}
+}
+
+# Doomsday omen-speaker spreads terror in the central plaza / market
+eu5_columbian_smallpox.5904 = {
+	type = character_event
+	title = eu5_columbian_smallpox.5904.t
+	desc = eu5_columbian_smallpox.5904.desc
+	theme = plague
+	override_background = { reference = market_tribal }
+	left_portrait = {
+		character = root
+		animation = dismissal
+	}
+	right_portrait = {
+		character = scope:doomsday_preacher
+		animation = personality_zealous
+	}
+	cooldown = { years = 10 }
+
+	trigger = {
+		is_available_healthy_adult = yes
+		is_landed = yes
+		NOT = { has_trait = incapable }
+	}
+
+	immediate = {
+		location.county = {
+			random_county_province = {
+				save_scope_as = doomsday_province
+			}
+		}
+
+		if = {
+			limit = {
+				any_pool_character = {
+					province = root.location
+					is_adult = yes
+					has_no_particular_noble_roots_trigger = yes
+				}
+			}
+			random_pool_character = {
+				province = root.location
+				limit = {
+					is_adult = yes
+					has_no_particular_noble_roots_trigger = yes
+				}
+				weight = {
+					base = 1
+					modifier = {
+						factor = 2
+						OR = {
+							has_trait = zealous
+							has_trait = eccentric
+						}
+					}
+				}
+				save_scope_as = doomsday_preacher
+			}
+		}
+		else = {
+			create_character = {
+				template = peasant_character
+				dynasty = none
+				location = root.location
+				culture = root.location.culture
+				faith = root.location.faith
+				rite = root.location.rite
+				gender_female_chance = 50
+				save_scope_as = doomsday_preacher
+			}
+		}
+	}
+
+	option = {
+		name = eu5_columbian_smallpox.5904.a
+
+		trigger = {
+			has_trait = paranoid
+		}
+
+		add_character_modifier = {
+			modifier = overly_protective
+			years = 10
+		}
+
+		stress_and_fulfillment_impact = {
+			base = miniscule_stress_impact_loss
+			diligent = miniscule_stress_impact_loss
+			lazy = medium_stress_impact_gain
+			brave = minor_stress_impact_gain
+		}
+
+		ai_chance = {
+			base = 50
+			ai_value_modifier = {
+				ai_energy = 1
+			}
+		}
+	}
+
+	option = {
+		name = eu5_columbian_smallpox.5904.b
+
+		hard_imprison_character_effect = {
+			TARGET = scope:doomsday_preacher
+			IMPRISONER = root
+		}
+
+		scope:doomsday_province = {
+			add_province_modifier = {
+				modifier = angry_crowds
+				years = 10
+			}
+		}
+
+		stress_and_fulfillment_impact = {
+			base = miniscule_stress_impact_loss
+			just = medium_stress_impact_gain
+			arbitrary = minor_stress_impact_loss
+			compassionate = medium_stress_impact_gain
+			callous = minor_stress_impact_loss
+			sadistic = minor_stress_impact_loss
+		}
+
+		ai_chance = {
+			base = 50
+			ai_value_modifier = {
+				ai_compassion = -1
+			}
+		}
+	}
+
+	option = {
+		name = eu5_columbian_smallpox.5904.c
+
+		duel = {
+			skill = learning
+			target = scope:doomsday_preacher
+			50 = {
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = 3.5
+					min = -49
+				}
+				desc = eu5_columbian_smallpox.5904.c.tt.success
+				root = {
+					send_interface_toast = {
+						title = eu5_columbian_smallpox.5904.c.tt.success
+						left_icon = root
+						right_icon = scope:doomsday_preacher
+
+						scope:doomsday_province = {
+							add_province_modifier = {
+								modifier = allayed_fears
+								years = 10
+							}
+						}
+					}
+				}
+			}
+			50 = {
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = -3.5
+					min = -49
+				}
+				desc = eu5_columbian_smallpox.5904.c.tt.failure
+				root = {
+					send_interface_toast = {
+						title = eu5_columbian_smallpox.5904.c.tt.failure
+						left_icon = root
+						right_icon = scope:doomsday_preacher
+						add_legitimacy_effect = { LEGITIMACY = miniscule_legitimacy_loss }
+						scope:doomsday_province = {
+							add_province_modifier = {
+								modifier = mass_panic
+								years = 10
+							}
+						}
+					}
+				}
+			}
+		}
+
+		stress_and_fulfillment_impact = {
+			just = miniscule_stress_impact_loss
+			arbitrary = minor_stress_impact_gain
+			zealous = miniscule_stress_impact_loss
+			cynical = minor_stress_impact_gain
+		}
+
+		ai_chance = {
+			base = 50
+			ai_value_modifier = {
+				ai_rationality = 1
+				ai_zeal = 1
+			}
+		}
+	}
+
+	option = {
+		name = eu5_columbian_smallpox.5904.d
+		add_legitimacy_effect = { LEGITIMACY = miniscule_legitimacy_loss }
+		scope:doomsday_province = {
+			random = {
+				chance = 15
+				add_province_modifier = {
+					modifier = mass_panic
+					years = 10
+				}
+			}
+			hidden_effect = {
+				every_neighboring_province = {
+					random = {
+						chance = 15
+						add_province_modifier = {
+							modifier = mass_panic
+							years = 10
+						}
+					}
+				}
+			}
+		}
+
+		custom_tooltip = eu5_columbian_smallpox.5904.d.tt
+
+		stress_and_fulfillment_impact = {
+			fickle = miniscule_stress_impact_loss
+			stubborn = minor_stress_impact_gain
+			lazy = miniscule_stress_impact_loss
+			diligent = medium_stress_impact_gain
+		}
+
+		ai_chance = {
+			base = 50
+			ai_value_modifier = {
+				ai_energy = 0.5
+			}
+		}
+	}
+}
+
+# Panic rumours at the village well and maize granary
+eu5_columbian_smallpox.5905 = {
+	type = character_event
+	title = eu5_columbian_smallpox.5905.t
+	desc = eu5_columbian_smallpox.5905.desc
+	theme = plague
+	override_background = { reference = village }
+	left_portrait = {
+		character = root
+		animation = stress
+	}
+	right_portrait = {
+		character = scope:peasant
+		animation = fear
+	}
+	cooldown = { years = 10 }
+
+	trigger = {
+		is_available_healthy_adult = yes
+		is_landed = yes
+	}
+
+	immediate = {
+		location.county = {
+			random_county_province = {
+				save_scope_as = province
+			}
+		}
+
+		if = {
+			limit = {
+				any_pool_character = {
+					province = root.location
+					is_adult = yes
+					has_no_particular_noble_roots_trigger = yes
+				}
+			}
+			random_pool_character = {
+				province = root.location
+				limit = {
+					is_adult = yes
+					has_no_particular_noble_roots_trigger = yes
+				}
+				save_scope_as = peasant
+			}
+		}
+		else = {
+			create_character = {
+				template = peasant_character
+				dynasty = none
+				location = root.location
+				culture = root.location.culture
+				faith = root.location.faith
+				rite = root.location.rite
+				gender_female_chance = 50
+				save_scope_as = peasant
+			}
+		}
+	}
+
+	option = {
+		name = eu5_columbian_smallpox.5905.a
+
+		trigger = {
+			OR = {
+				has_trait = lifestyle_physician
+				has_trait = lifestyle_herbalist
+			}
+		}
+
+		scope:province = {
+			hidden_effect = {
+				every_neighboring_province = {
+					random = {
+						chance = 50
+						add_province_modifier = {
+							modifier = rumours_stifled
+							years = 10
+						}
+					}
+				}
+			}
+			add_province_modifier = {
+				modifier = rumours_stifled
+				years = 10
+			}
+		}
+
+		custom_tooltip = eu5_columbian_smallpox.5905.a.tt
+
+		stress_and_fulfillment_impact = {
+			trusting = minor_stress_impact_loss
+			paranoid = medium_stress_impact_gain
+			arrogant = miniscule_stress_impact_loss
+			humble = minor_stress_impact_gain
+		}
+
+		ai_chance = {
+			base = 50
+			ai_value_modifier = {
+				ai_compassion = -1
+			}
+		}
+	}
+
+	option = {
+		name = eu5_columbian_smallpox.5905.b
+
+		duel = {
+			skills = { learning diplomacy }
+			target = scope:peasant
+			50 = {
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = 3.5
+					min = -49
+				}
+				desc = eu5_columbian_smallpox.5905.b.tt.success
+				root = {
+					send_interface_toast = {
+						title = eu5_columbian_smallpox.5905.b.tt.success
+						left_icon = root
+						right_icon = scope:peasant
+
+						scope:province = {
+							hidden_effect = {
+								every_neighboring_province = {
+									random = {
+										chance = 50
+										add_province_modifier = {
+											modifier = rumours_stifled
+											years = 10
+										}
+									}
+								}
+							}
+							add_province_modifier = {
+								modifier = rumours_stifled
+								years = 10
+							}
+						}
+
+						custom_tooltip = eu5_columbian_smallpox.5905.a.tt
+					}
+				}
+			}
+			50 = {
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = -3.5
+					min = -49
+				}
+				desc = eu5_columbian_smallpox.5905.b.tt.failure
+				root = {
+					send_interface_toast = {
+						title = eu5_columbian_smallpox.5905.b.tt.failure
+						left_icon = root
+						right_icon = scope:peasant
+						add_legitimacy_effect = { LEGITIMACY = miniscule_legitimacy_loss }
+						scope:province = {
+							hidden_effect = {
+								every_neighboring_province = {
+									random = {
+										chance = 50
+										add_province_modifier = {
+											modifier = rumours_proliferated
+											years = 10
+										}
+									}
+								}
+							}
+							add_province_modifier = {
+								modifier = rumours_proliferated
+								years = 10
+							}
+						}
+
+						custom_tooltip = eu5_columbian_smallpox.5905.a.tt
+					}
+				}
+			}
+		}
+
+		stress_and_fulfillment_impact = {
+			calm = miniscule_stress_impact_loss
+			wrathful = minor_stress_impact_gain
+			gregarious = miniscule_stress_impact_loss
+			shy = medium_stress_impact_gain
+			diligent = miniscule_stress_impact_loss
+			lazy = minor_stress_impact_gain
+		}
+
+		ai_chance = {
+			base = 50
+			ai_value_modifier = {
+				ai_energy = 0.5
+			}
+		}
+	}
+
+	option = {
+		name = eu5_columbian_smallpox.5905.c
+
+		random = {
+			chance = 50
+			add_legitimacy_effect = { LEGITIMACY = miniscule_legitimacy_loss }
+			scope:province = {
+				add_province_modifier = {
+					modifier = uncaring_ruler
+					years = 15
+				}
+			}
+		}
+
+		stress_and_fulfillment_impact = {
+			fickle = miniscule_stress_impact_loss
+			stubborn = minor_stress_impact_gain
+			lazy = miniscule_stress_impact_loss
+			diligent = medium_stress_impact_gain
+		}
+
+		ai_chance = {
+			base = 50
+			ai_value_modifier = {
+				ai_energy = -1
+			}
+		}
+	}
+}
+
+# Desperate ritual mourners and self-sacrificing supplicants in front of the temple / shrine
+eu5_columbian_smallpox.5906 = {
+	type = character_event
+	title = eu5_columbian_smallpox.5906.t
+	desc = eu5_columbian_smallpox.5906.desc
+	theme = plague
+	override_background = { reference = temple_generic }
+	left_portrait = {
+		character = root
+		animation = stress
+	}
+	right_portrait = {
+		character = scope:zealot_mourner
+		animation = paranoia
+	}
+	lower_center_portrait = scope:marshal
+	cooldown = { years = 10 }
+
+	trigger = {
+		is_available_adult = yes
+		is_landed = yes
+		exists = cp:councillor_marshal
+	}
+
+	immediate = {
+		location.county = {
+			random_county_province = {
+				save_scope_as = doomsday_province
+			}
+		}
+
+		cp:councillor_marshal = {
+			save_scope_as = marshal
+		}
+
+		if = {
+			limit = {
+				any_pool_character = {
+					province = root.location
+					is_adult = yes
+					has_no_particular_noble_roots_trigger = yes
+					is_imprisoned = no
+				}
+			}
+			random_pool_character = {
+				province = root.location
+				limit = {
+					is_adult = yes
+					has_no_particular_noble_roots_trigger = yes
+					is_imprisoned = no
+				}
+				weight = {
+					base = 1
+					modifier = {
+						factor = 3
+						has_trait = zealous
+					}
+				}
+				save_scope_as = zealot_mourner
+			}
+		}
+		else = {
+			create_character = {
+				template = peasant_character
+				dynasty = none
+				location = root.location
+				culture = root.location.culture
+				faith = root.location.faith
+				rite = root.location.rite
+				gender_female_chance = 50
+				trait = zealous
+				save_scope_as = zealot_mourner
+			}
+		}
+	}
+
+	option = {
+		name = eu5_columbian_smallpox.5906.a
+
+		trigger = {
+			has_trait = zealous
+		}
+
+		duel = {
+			skill = learning
+			target = scope:zealot_mourner
+			50 = {
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = 3.5
+					min = -49
+				}
+				desc = eu5_columbian_smallpox.5906.a.tt.success
+				send_interface_toast = {
+					title = eu5_columbian_smallpox.5906.a.tt.success
+					left_icon = root
+					right_icon = scope:zealot_mourner
+
+					add_character_modifier = {
+						modifier = flagellants_acquiesce
+						years = 10
+					}
+				}
+			}
+			50 = {
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = -3.5
+					min = -49
+				}
+				desc = eu5_columbian_smallpox.5906.a.tt.failure
+				send_interface_toast = {
+					title = eu5_columbian_smallpox.5906.a.tt.failure
+					left_icon = root
+					right_icon = scope:zealot_mourner
+					add_legitimacy_effect = { LEGITIMACY = miniscule_legitimacy_loss }
+					scope:doomsday_province = {
+						add_province_modifier = {
+							modifier = unrestrained_flagellants
+							years = 10
+						}
+					}
+				}
+			}
+		}
+
+		stress_and_fulfillment_impact = {
+			base = miniscule_stress_impact_loss
+			ambitious = minor_stress_impact_loss
+			content = medium_stress_impact_gain
+			diligent = miniscule_stress_impact_loss
+			lazy = minor_stress_impact_gain
+		}
+
+		ai_chance = {
+			base = 50
+			ai_value_modifier = {
+				ai_zeal = 1
+			}
+		}
+	}
+
+	option = {
+		name = eu5_columbian_smallpox.5906.b
+
+		trigger = {
+			OR = {
+				has_trait = paranoid
+				has_trait = fickle
+			}
+		}
+
+		add_piety = minor_piety_gain
+
+		stress_and_fulfillment_impact = {
+			base = major_stress_impact_loss
+			craven = miniscule_stress_impact_loss
+			brave = minor_stress_impact_gain
+			cynical = minor_stress_impact_gain
+			zealous = miniscule_stress_impact_loss
+		}
+
+		ai_chance = {
+			base = 25
+		}
+	}
+
+	option = {
+		name = eu5_columbian_smallpox.5906.c
+
+		hard_imprison_character_effect = {
+			TARGET = scope:zealot_mourner
+			IMPRISONER = root
+		}
+
+		scope:doomsday_province = {
+			random = {
+				chance = 50
+				add_province_modifier = {
+					modifier = pacified_flagellants
+					years = 10
+				}
+				hidden_effect = {
+					every_neighboring_province = {
+						random = {
+							chance = 25
+							add_province_modifier = {
+								modifier = pacified_flagellants
+								years = 10
+							}
+						}
+					}
+				}
+			}
+		}
+
+		custom_tooltip = eu5_columbian_smallpox.5906.c.tt
+
+		stress_and_fulfillment_impact = {
+			calm = minor_stress_impact_gain
+			wrathful = miniscule_stress_impact_loss
+			diligent = miniscule_stress_impact_loss
+			lazy = minor_stress_impact_gain
+		}
+
+		ai_chance = {
+			base = 50
+			ai_value_modifier = {
+				ai_energy = 0.5
+			}
+		}
+	}
+
+	option = {
+		name = eu5_columbian_smallpox.5906.d
+
+		random = {
+			chance = 50
+			faith = {
+				change_fervor = {
+					value = notable_fervor_loss
+					desc = fervor_loss_eu5_smallpox_penitents
+				}
+			}
+			scope:doomsday_province = {
+				add_province_modifier = {
+					modifier = eager_populace
+					years = 10
+				}
+			}
+		}
+
+		every_vassal_or_below = {
+			vassal_stance = zealot
+			custom = every_zealot_vassal
+			add_opinion = {
+				modifier = disrespect_opinion
+				target = root
+				opinion = -20
+			}
+		}
+
+		stress_and_fulfillment_impact = {
+			fickle = minor_stress_impact_loss
+			stubborn = minor_stress_impact_gain
+			lazy = medium_stress_impact_loss
+			diligent = medium_stress_impact_gain
+			zealous = medium_stress_impact_gain
+			cynical = medium_stress_impact_loss
+		}
+
+		ai_chance = {
+			base = 50
+			ai_value_modifier = {
+				ai_energy = -1
+			}
+		}
+	}
+}
+
+# You develop a sudden fever and sore throat
+eu5_columbian_smallpox.5907 = {
+	type = character_event
+	title = eu5_columbian_smallpox.5907.t
+	desc = eu5_columbian_smallpox.5907.desc
+	theme = plague
+	override_background = { reference = bedchamber }
+	left_portrait = {
+		character = root
+		animation = paranoia
+	}
+	lower_center_portrait = scope:physician
+	cooldown = { years = 10 }
+
+	trigger = {
+		is_available_healthy_adult = yes
+		court_physician_available_trigger = yes
+	}
+
+	immediate = {
+		save_court_physician_as_effect = { SCOPE_NAME = physician }
+	}
+
+	option = {
+		name = eu5_columbian_smallpox.5907.a
+
+		remove_short_term_gold = minor_gold_value
+
+		add_character_modifier = {
+			modifier = regular_checkups
+			years = 5
+		}
+
+		stress_and_fulfillment_impact = {
+			base = miniscule_stress_impact_loss
+			paranoid = major_stress_impact_loss
+			diligent = miniscule_stress_impact_loss
+			lazy = minor_stress_impact_gain
+			greedy = medium_stress_impact_gain
+			profligate = minor_stress_impact_loss
+		}
+
+		ai_chance = {
+			base = 50
+			ai_value_modifier = {
+				ai_rationality = 1
+				ai_greed = -1
+			}
+		}
+	}
+
+	option = {
+		name = eu5_columbian_smallpox.5907.b
+
+		random_list = {
+			69 = {
+				desc = eu5_columbian_smallpox.5907.b.success
+				send_interface_toast = {
+					title = eu5_columbian_smallpox.5907.b.success
+					left_icon = root
+					add_stress = minor_stress_loss
+				}
+			}
+			29 = {
+				desc = eu5_columbian_smallpox.5907.b.failure
+				send_interface_toast = {
+					title = eu5_columbian_smallpox.5907.b.failure
+					left_icon = root
+					add_character_modifier = {
+						modifier = under_the_weather
+						years = 5
+					}
+				}
+			}
+			2 = {
+				desc = eu5_columbian_smallpox.5907.b.criticalfailure
+				send_interface_toast = {
+					title = eu5_columbian_smallpox.5907.b.criticalfailure
+					left_icon = root
+					add_stress = medium_stress_gain
+					contract_disease_effect = { DISEASE = ill TREATMENT_EVENT = yes }
+				}
+			}
+		}
+
+		stress_and_fulfillment_impact = {
+			brave = miniscule_stress_impact_loss
+			craven = minor_stress_impact_gain
+			trusting = miniscule_stress_impact_loss
+			paranoid = minor_stress_impact_gain
+		}
+
+		ai_chance = {
+			base = 50
+			ai_value_modifier = {
+				ai_energy = -0.5
+			}
+		}
+	}
+}
+
+# Burial crews and pyre tenders ask for provisions for their families
+eu5_columbian_smallpox.5908 = {
+	type = character_event
+	title = eu5_columbian_smallpox.5908.t
+	desc = eu5_columbian_smallpox.5908.desc
+	theme = plague
+	override_background = { reference = council_chamber }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:burial_tender
+		animation = beg
+	}
+	cooldown = { years = 10 }
+
+	trigger = {
+		is_available_adult = yes
+		is_landed = yes
+	}
+
+	immediate = {
+		location.county = {
+			random_county_province = {
+				save_scope_as = province
+			}
+		}
+
+		if = {
+			limit = {
+				any_pool_character = {
+					province = root.location
+					is_adult = yes
+					has_no_particular_noble_roots_trigger = yes
+				}
+			}
+			random_pool_character = {
+				province = root.location
+				limit = {
+					is_adult = yes
+					has_no_particular_noble_roots_trigger = yes
+				}
+				save_scope_as = burial_tender
+			}
+		}
+		else = {
+			create_character = {
+				template = peasant_character
+				dynasty = none
+				location = root.location
+				culture = root.location.culture
+				faith = root.location.faith
+				rite = root.location.rite
+				gender_female_chance = 50
+				save_scope_as = burial_tender
+			}
+		}
+	}
+
+	option = {
+		name = eu5_columbian_smallpox.5908.a
+
+		trigger = {
+			OR = {
+				has_trait = callous
+				has_trait = sadistic
+				dread > 50
+			}
+		}
+
+		scope:province = {
+			add_province_modifier = {
+				modifier = gravediggers_threatened
+				years = 10
+			}
+		}
+
+		reverse_add_opinion = {
+			modifier = cruelty_opinion
+			opinion = -25
+			target = scope:burial_tender
+		}
+
+		stress_and_fulfillment_impact = {
+			base = miniscule_stress_impact_loss
+			paranoid = minor_stress_impact_gain
+			compassionate = minor_stress_impact_gain
+		}
+
+		ai_chance = {
+			base = 50
+			ai_value_modifier = {
+				ai_greed = 1
+			}
+		}
+	}
+
+	option = {
+		name = eu5_columbian_smallpox.5908.b
+
+		remove_treasury_or_gold = medium_treasury_or_gold_value
+
+		scope:province = {
+			add_province_modifier = {
+				modifier = gravediggers_compensated
+				years = 15
+			}
+		}
+
+		stress_and_fulfillment_impact = {
+			generous = miniscule_stress_impact_loss
+			greedy = medium_stress_impact_gain
+			paranoid = miniscule_stress_impact_loss
+		}
+
+		ai_chance = {
+			base = 50
+			ai_value_modifier = {
+				ai_energy = 0.5
+				ai_greed = -1
+			}
+		}
+	}
+
+	option = {
+		name = eu5_columbian_smallpox.5908.c
+
+		scope:province = {
+			add_province_modifier = {
+				modifier = gravediggers_replaced
+				years = 10
+			}
+		}
+
+		stress_and_fulfillment_impact = {
+			generous = medium_stress_impact_gain
+			greedy = miniscule_stress_impact_loss
+			paranoid = minor_stress_impact_gain
+		}
+
+		ai_chance = {
+			base = 50
+			ai_value_modifier = {
+				ai_energy = -1
+			}
+		}
+	}
+}
+
+# Pacing control for Columbian Smallpox approach
+eu5_columbian_smallpox.5998 = {
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = {
+				any_neighboring_top_liege_realm_owner = {
+					has_character_flag = eu5_smallpox_splash
+				}
+			}
+			if = {
+				limit = { has_character_flag = eu5_smallpox_closer }
+				remove_character_flag = eu5_smallpox_closer
+			}
+			add_character_flag = eu5_smallpox_nearby
+		}
+		else_if = {
+			limit = {
+				any_neighboring_top_liege_realm_owner = {
+					any_neighboring_top_liege_realm_owner = {
+						has_character_flag = eu5_smallpox_splash
+					}
+				}
+			}
+			add_character_flag = eu5_smallpox_closer
+		}
+		if = {
+			limit = {
+				OR = {
+					has_character_flag = eu5_smallpox_closer
+					has_character_flag = eu5_smallpox_nearby
+				}
+				NOT = { has_character_flag = eu5_smallpox_info_event }
+			}
+			trigger_event = {
+				id = eu5_columbian_smallpox.5999
+				days = { 2 4 }
+			}
+		}
+	}
+}
+
+# Columbian Smallpox is closing in
+eu5_columbian_smallpox.5999 = {
+	type = character_event
+	title = eu5_columbian_smallpox.5999.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { eu5_is_native_american_culture_trigger = yes }
+				desc = eu5_columbian_smallpox.5999.desc_nw
+			}
+			desc = eu5_columbian_smallpox.5999.desc_ow
+		}
+	}
+	theme = plague
+	override_background = { reference = temple_generic }
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	cooldown = { years = 100 }
+
+	trigger = {
+		is_ai = no
+		has_global_variable = eu5_columbian_smallpox
+		is_available_adult = yes
+		is_travelling = no
+		NOT = {
+			any_sub_realm_county = {
+				any_county_province = {
+					any_province_epidemic = {
+						epidemic_type = epidemic_type:eu5_columbian_smallpox
+					}
+				}
+			}
+		}
+	}
+
+	on_trigger_fail = {
+		if = {
+			limit = { has_global_variable = eu5_columbian_smallpox }
+			trigger_event = {
+				id = eu5_columbian_smallpox.5999
+				days = { 7 14 }
+			}
+		}
+	}
+
+	immediate = {
+		play_music_cue = mx_cue_death
+		add_character_flag = eu5_smallpox_info_event
+		if = {
+			limit = {
+				NOR = {
+					has_character_flag = eu5_smallpox_closer
+					has_character_flag = eu5_smallpox_nearby
+				}
+			}
+			add_character_flag = eu5_smallpox_closer
+		}
+	}
+
+	option = {
+		name = eu5_columbian_smallpox.5999.a
+
+		trigger = {
+			has_trait = callous
+		}
+
+		flavor = eu5_columbian_smallpox.5999.a.tt
+
+		stress_and_fulfillment_impact = {
+			base = medium_stress_impact_loss
+		}
+
+		ai_chance = {
+			base = 50
+			ai_value_modifier = {
+				ai_compassion = -1
+			}
+		}
+	}
+
+	option = {
+		name = eu5_columbian_smallpox.5999.b
+
+		trigger = {
+			has_trait = paranoid
+		}
+
+		flavor = eu5_columbian_smallpox.5999.b.tt
+
+		add_character_modifier = {
+			modifier = plague_tales
+			years = 15
+		}
+
+		stress_and_fulfillment_impact = {
+			base = minor_stress_impact_gain
+		}
+
+		ai_chance = {
+			base = 50
+			ai_value_modifier = {
+				ai_rationality = 0.5
+				ai_greed = -1
+			}
+		}
+	}
+
+	option = {
+		name = {
+			trigger = {
+				eu5_is_native_american_culture_trigger = yes
+			}
+			text = eu5_columbian_smallpox.5999.c.nw
+		}
+		name = {
+			trigger = {
+				NOT = { eu5_is_native_american_culture_trigger = yes }
+				faith = {
+					religion_tag = christianity_religion
+				}
+			}
+			text = eu5_columbian_smallpox.5999.c.christian
+		}
+		name = {
+			trigger = {
+				NOT = { eu5_is_native_american_culture_trigger = yes }
+				NOT = {
+					faith = {
+						religion_tag = christianity_religion
+					}
+				}
+			}
+			text = eu5_columbian_smallpox.5999.c.notchristian
+		}
+
+		stress_and_fulfillment_impact = {
+			base = miniscule_stress_impact_gain
+			craven = minor_stress_impact_gain
+			paranoid = minor_stress_impact_gain
+		}
+
+		ai_chance = {
+			base = 100
+			ai_value_modifier = {
+				ai_energy = -0.5
+			}
+		}
+	}
+}
+
+# Landless splash when entering Columbian Smallpox lands
+eu5_columbian_smallpox.6000 = {
+	type = character_event
+	window = fullscreen_event
+	queue_icon = "gfx/interface/icons/splash_icons/splash_epidemics.dds"
+	title = eu5_columbian_smallpox.5900.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					eu5_is_native_american_culture_trigger = yes
+				}
+				desc = eu5_columbian_smallpox.5900.desc_nw
+			}
+			desc = eu5_columbian_smallpox.5900.desc_ow
+		}
+	}
+	theme = plague
+	override_background = { reference = ce1_fullscreen_black_death }
+	cooldown = { years = 100 }
+
+	trigger = {
+		OR = {
+			has_government = landless_adventurer_government
+			is_landless_administrative = yes
+		}
+		location = {
+			any_province_epidemic = {
+				epidemic_type = epidemic_type:eu5_columbian_smallpox
+			}
+		}
+	}
+
+	immediate = {
+		add_character_flag = eu5_smallpox_splash
+		play_music_cue = black_death
+	}
+
+	option = {
+		name = {
+			text = eu5_columbian_smallpox.5900.nw
+			trigger = {
+				eu5_is_native_american_culture_trigger = yes
+			}
+		}
+		name = {
+			text = eu5_columbian_smallpox.5900.christian
+			trigger = {
+				NOT = { eu5_is_native_american_culture_trigger = yes }
+				faith = {
+					religion_tag = christianity_religion
+				}
+			}
+		}
+		name = {
+			text = eu5_columbian_smallpox.5900.fallback
+			trigger = {
+				NOT = { eu5_is_native_american_culture_trigger = yes }
+				NOT = {
+					faith = {
+						religion_tag = christianity_religion
+					}
+				}
+			}
+		}
+
+		add_stress = medium_stress_gain
+		pam_epidemic_spiritual_fulfillment_loss_effect = { AMOUNT = massive_spiritual_fulfillment_loss }
+	}
+
+	after = {
+		trigger_event = {
+			id = health.3001
+			days = { court_physician_search_min court_physician_search_max }
+		}
+	}
+}
