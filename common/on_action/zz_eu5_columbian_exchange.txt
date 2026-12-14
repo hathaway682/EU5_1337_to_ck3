@@ -8,25 +8,29 @@ yearly_playable_pulse = {
 
 eu5_columbian_exchange_yearly_pulse = {
 	effect = {
+		eu5_columbian_try_start_situation_effect = yes
 		if = {
 			limit = {
-				NOT = { has_global_variable = eu5_columbian_exchange_started }
-				NOT = { exists = situation:columbian_exchange }
-				any_living_character = {
-					is_landed = yes
-					NOT = { government_has_flag = government_is_wilderness }
-					culture = { has_cultural_era_or_later = culture_era_eu5_absolutism }
-				}
-				any_county_in_region = {
-					region = eu5_continent_america
-					is_wilderness_county_trigger = no
-					holder.top_liege ?= { NOT = { eu5_is_native_american_culture_trigger = yes } }
+				exists = situation:columbian_exchange
+				NOT = { has_global_variable = eu5_columbian_smallpox_unlocked }
+			}
+			situation:columbian_exchange = {
+				if = {
+					limit = { situation_top_has_catalyst = catalyst_eu5_columbian_yearly_shipping }
+					trigger_situation_catalyst = { catalyst = catalyst_eu5_columbian_yearly_shipping }
+					if = {
+						limit = {
+							any_county_in_region = {
+								region = eu5_continent_america
+								count >= 5
+								is_wilderness_county_trigger = no
+								holder.top_liege ?= { NOT = { eu5_is_native_american_culture_trigger = yes } }
+							}
+						}
+						trigger_situation_catalyst = { catalyst = catalyst_eu5_columbian_yearly_shipping }
+					}
 				}
 			}
-			set_global_variable = { name = eu5_columbian_exchange_started value = yes }
-			set_global_variable = { name = eu5_columbian_exchange_start_year value = current_year }
-			set_global_variable = { name = eu5_columbian_exchange_minimum_duration value = yes years = 30 }
-			start_situation = { type = columbian_exchange start_phase = phase_initial_exchange }
 		}
 		if = {
 			limit = {
@@ -54,7 +58,11 @@ eu5_columbian_exchange_ai_pulse = {
 
 	effect = {
 		if = {
-			limit = { gold >= 250 prestige >= 100 }
+			limit = {
+				culture ?= { has_innovation = innovation_eu5_columbian_acclimatization }
+				gold >= 250
+				prestige >= 100
+			}
 			random = {
 				chance = 15
 				random_sub_realm_county = {
@@ -163,6 +171,12 @@ eu5_columbian_exchange_ai_pulse = {
 					root = {
 						culture = { eu5_columbian_learn_innovation_effect = yes }
 						set_variable = { name = eu5_ai_learn_cooldown value = yes years = 2 }
+					}
+					situation:columbian_exchange ?= {
+						if = {
+							limit = { situation_top_has_catalyst = catalyst_eu5_columbian_foreign_contact }
+							trigger_situation_catalyst = { catalyst = catalyst_eu5_columbian_foreign_contact }
+						}
 					}
 				}
 			}

@@ -130,5 +130,23 @@ eu5_colonial_enterprise_complete_effect = {
     }
    }
   }
+  if = {
+   limit = {
+    scope:province = { geographical_region = eu5_continent_america }
+    scope:province.county.holder.top_liege ?= { NOT = { eu5_is_native_american_culture_trigger = yes } }
+   }
+   if = {
+    limit = { exists = situation:columbian_exchange }
+    situation:columbian_exchange = {
+     if = {
+      limit = { situation_top_has_catalyst = catalyst_eu5_columbian_colonial_growth }
+      trigger_situation_catalyst = { catalyst = catalyst_eu5_columbian_colonial_growth }
+     }
+    }
+   }
+   else = {
+    eu5_columbian_try_start_situation_effect = yes
+   }
+  }
  }
 }

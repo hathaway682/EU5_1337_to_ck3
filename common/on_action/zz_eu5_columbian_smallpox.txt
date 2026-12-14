@@ -12,8 +12,11 @@ epidemic_ongoing_events = {
 
 eu5_columbian_smallpox_yearly_pulse = {
 	effect = {
-		# Fallback spawn if columbian_exchange started before colonial landing or in an existing save
-		eu5_columbian_try_spawn_smallpox_effect = yes
+		# Fallback spawn once accumulated Columbian Exchange situation progress unlocks Smallpox
+		if = {
+			limit = { has_global_variable = eu5_columbian_smallpox_unlocked }
+			eu5_columbian_try_spawn_smallpox_effect = yes
+		}
 
 		# Keep global_var:eu5_columbian_smallpox synchronized while any instance burns
 		if = {

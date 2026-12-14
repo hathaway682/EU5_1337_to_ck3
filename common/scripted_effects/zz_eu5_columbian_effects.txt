@@ -1,3 +1,21 @@
+eu5_columbian_try_start_situation_effect = {
+	if = {
+		limit = {
+			NOT = { has_global_variable = eu5_columbian_exchange_started }
+			NOT = { exists = situation:columbian_exchange }
+			any_county_in_region = {
+				region = eu5_continent_america
+				is_wilderness_county_trigger = no
+				holder.top_liege ?= { NOT = { eu5_is_native_american_culture_trigger = yes } }
+			}
+		}
+		set_global_variable = { name = eu5_columbian_exchange_started value = yes }
+		set_global_variable = { name = eu5_columbian_exchange_start_year value = current_year }
+		set_global_variable = { name = eu5_columbian_exchange_minimum_duration value = yes years = 30 }
+		start_situation = { type = columbian_exchange start_phase = phase_initial_exchange }
+	}
+}
+
 eu5_unlock_columbian_good_potential_effect = {
 	set_variable = { name = eu5_columbian_good_$GOOD_KEY$ value = yes }
 	custom_tooltip = eu5_columbian_good_potential_unlocked_tt

@@ -21,7 +21,11 @@ eu5_transplant_nw_good_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
-		scope:actor = { gold >= 100 prestige >= 50 }
+		scope:actor = {
+			culture = { has_innovation = innovation_eu5_columbian_acclimatization }
+			gold >= 100
+			prestige >= 50
+		}
 		trigger_if = {
 			limit = { exists = scope:target }
 			scope:target = {
@@ -73,7 +77,11 @@ eu5_transplant_ow_good_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
-		scope:actor = { gold >= 100 prestige >= 50 }
+		scope:actor = {
+			culture = { has_innovation = innovation_eu5_columbian_acclimatization }
+			gold >= 100
+			prestige >= 50
+		}
 		trigger_if = {
 			limit = { exists = scope:target }
 			scope:target = {
@@ -124,6 +132,12 @@ eu5_learn_from_foreigners_interaction = {
 		scope:actor.culture = { eu5_columbian_learn_innovation_effect = yes }
 		scope:recipient = {
 			add_opinion = { target = scope:actor modifier = eu5_columbian_learned_from_foreigners_opinion }
+		}
+		situation:columbian_exchange ?= {
+			if = {
+				limit = { situation_top_has_catalyst = catalyst_eu5_columbian_foreign_contact }
+				trigger_situation_catalyst = { catalyst = catalyst_eu5_columbian_foreign_contact }
+			}
 		}
 	}
 	ai_frequency = 0

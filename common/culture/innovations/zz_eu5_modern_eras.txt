@@ -1370,6 +1370,24 @@ innovation_eu5_sanitation_advance = {
 	}
 }
 
+innovation_eu5_columbian_acclimatization = {
+	custom = eu5_unlock_columbian_transplant_tt
+	skill = stewardship
+	group = culture_group_civic
+	culture_era = culture_era_eu5_absolutism
+	icon = "gfx/interface/icons/culture_innovations/eu5_eras/eu5_new_world_crops.dds"
+	flag = global_regular
+	flag = eu5_absolutism_era_regular
+	flag = eu5_special
+	ai_weight_for_fascination = {
+		value = 100
+		if = {
+			limit = { NOT = { has_cultural_era_or_later = culture_era_eu5_absolutism } }
+			multiply = 0
+		}
+	}
+}
+
 innovation_eu5_fort_limit_6_advance = {
 	custom = eu5_unlock_fort_limit_6_advance_buildings_tt
 	custom = eu5_interior_buildings_unlocked_tt

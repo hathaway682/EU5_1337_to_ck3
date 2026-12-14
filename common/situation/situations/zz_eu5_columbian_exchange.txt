@@ -8,7 +8,6 @@ columbian_exchange = {
 	icon = { reference = "gfx/interface/icons/situation_types/silk_road_situation.dds" }
 	on_start = {
 		every_situation_participant = { trigger_event = eu5_columbian_exchange.0001 }
-		eu5_columbian_try_spawn_smallpox_effect = yes
 	}
 	on_end = {
 		every_situation_participant = { trigger_event = eu5_columbian_exchange.0002 }
@@ -54,12 +53,21 @@ columbian_exchange = {
 				phase_flourishing_exchange = {
 					takeover_type = points
 					takeover_points = 100
-					catalysts = { catalyst_eu5_columbian_transplant = 10 }
+					catalysts = {
+						catalyst_eu5_columbian_colonial_growth = 12
+						catalyst_eu5_columbian_yearly_shipping = 8
+						catalyst_eu5_columbian_foreign_contact = 5
+						catalyst_eu5_columbian_transplant = 10
+					}
 				}
 			}
 		}
 		phase_flourishing_exchange = {
 			icon = "gfx/interface/icons/situation_types/silk_road_situation.dds"
+			on_start = {
+				set_global_variable = { name = eu5_columbian_smallpox_unlocked value = yes }
+				eu5_columbian_try_spawn_smallpox_effect = yes
+			}
 			modifier_sets = {
 				eu5_columbian_exchange_effects = {
 					icon = "gfx/interface/icons/modifiers/goods_positive.dds"
