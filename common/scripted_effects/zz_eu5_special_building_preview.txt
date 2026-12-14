@@ -1,12 +1,14 @@
-# The slot type is known here, while an unbuilt slot has no district scope.
+﻿# The slot type is known here, while an unbuilt slot has no district scope.
 eu5_record_starting_special_district_slot = {
-	add_special_district_slot = $DISTRICT$
+	if = {
+		limit = { has_special_district_slot = no }
+		add_special_district_slot = $DISTRICT$
+	}
 	if = {
 		limit = { game_start_date = 1337.4.1 }
 		set_variable = {
 			name = eu5_preview_starting_special_district
 			value = district_type:$DISTRICT$
-			days = 1
 		}
 	}
 }
@@ -94,12 +96,143 @@ eu5_record_starting_holy_site_slot = {
 
 eu5_instant_special_district_for_preview = {
 	if = {
-		limit = { has_special_district = no }
+		limit = {
+			NOT = { exists = special_district }
+			NOT = { has_holding_type = wilderness_holding }
+		}
 		if = {
 			limit = { has_holding = no }
 			set_holding_type = city_holding
 		}
+		if = {
+			limit = { has_special_district_slot = no }
+			add_special_district_slot = $DISTRICT$
+		}
 		add_special_district = $DISTRICT$
+	}
+}
+
+# Resolve the recorded district_type variable to a literal district key for add_special_district.
+eu5_instant_recorded_special_district_for_preview = {
+	if = {
+		limit = { var:eu5_preview_starting_special_district ?= district_type:generic_university_district }
+		eu5_instant_special_district_for_preview = { DISTRICT = generic_university_district }
+	}
+	else_if = {
+		limit = { var:eu5_preview_starting_special_district ?= district_type:holy_site_cathedral_01_district }
+		eu5_instant_special_district_for_preview = { DISTRICT = holy_site_cathedral_01_district }
+	}
+	else_if = {
+		limit = { var:eu5_preview_starting_special_district ?= district_type:holy_site_mosque_01_district }
+		eu5_instant_special_district_for_preview = { DISTRICT = holy_site_mosque_01_district }
+	}
+	else_if = {
+		limit = { var:eu5_preview_starting_special_district ?= district_type:holy_site_fire_temple_01_district }
+		eu5_instant_special_district_for_preview = { DISTRICT = holy_site_fire_temple_01_district }
+	}
+	else_if = {
+		limit = { var:eu5_preview_starting_special_district ?= district_type:holy_site_buddhist_grand_temple_01_district }
+		eu5_instant_special_district_for_preview = { DISTRICT = holy_site_buddhist_grand_temple_01_district }
+	}
+	else_if = {
+		limit = { var:eu5_preview_starting_special_district ?= district_type:holy_site_japanese_temple_01_district }
+		eu5_instant_special_district_for_preview = { DISTRICT = holy_site_japanese_temple_01_district }
+	}
+	else_if = {
+		limit = { var:eu5_preview_starting_special_district ?= district_type:holy_site_chinese_temple_01_district }
+		eu5_instant_special_district_for_preview = { DISTRICT = holy_site_chinese_temple_01_district }
+	}
+	else_if = {
+		limit = { var:eu5_preview_starting_special_district ?= district_type:holy_site_indian_grand_temple_01_district }
+		eu5_instant_special_district_for_preview = { DISTRICT = holy_site_indian_grand_temple_01_district }
+	}
+	else_if = {
+		limit = { var:eu5_preview_starting_special_district ?= district_type:holy_site_se_asia_pagan_temple_01_district }
+		eu5_instant_special_district_for_preview = { DISTRICT = holy_site_se_asia_pagan_temple_01_district }
+	}
+	else_if = {
+		limit = { var:eu5_preview_starting_special_district ?= district_type:holy_site_pagan_grand_temple_01_district }
+		eu5_instant_special_district_for_preview = { DISTRICT = holy_site_pagan_grand_temple_01_district }
+	}
+	else_if = {
+		limit = { var:eu5_preview_starting_special_district ?= district_type:holy_site_other_grand_temple_01_district }
+		eu5_instant_special_district_for_preview = { DISTRICT = holy_site_other_grand_temple_01_district }
+	}
+	else_if = {
+		limit = { var:eu5_preview_starting_special_district ?= district_type:cluny_abbey_01_district }
+		eu5_instant_special_district_for_preview = { DISTRICT = cluny_abbey_01_district }
+	}
+	else_if = {
+		limit = { var:eu5_preview_starting_special_district ?= district_type:wartburg_01_district }
+		eu5_instant_special_district_for_preview = { DISTRICT = wartburg_01_district }
+	}
+	else_if = {
+		limit = { var:eu5_preview_starting_special_district ?= district_type:beta_giyorgis_01_district }
+		eu5_instant_special_district_for_preview = { DISTRICT = beta_giyorgis_01_district }
+	}
+	else_if = {
+		limit = { var:eu5_preview_starting_special_district ?= district_type:holy_wisdom_01_district }
+		eu5_instant_special_district_for_preview = { DISTRICT = holy_wisdom_01_district }
+	}
+	else_if = {
+		limit = { var:eu5_preview_starting_special_district ?= district_type:kano_walls_01_district }
+		eu5_instant_special_district_for_preview = { DISTRICT = kano_walls_01_district }
+	}
+	else_if = {
+		limit = { var:eu5_preview_starting_special_district ?= district_type:konark_temple_01_district }
+		eu5_instant_special_district_for_preview = { DISTRICT = konark_temple_01_district }
+	}
+	else_if = {
+		limit = { var:eu5_preview_starting_special_district ?= district_type:visegrad_castle_01_district }
+		eu5_instant_special_district_for_preview = { DISTRICT = visegrad_castle_01_district }
+	}
+	else_if = {
+		limit = { var:eu5_preview_starting_special_district ?= district_type:wawel_cathedral_01_district }
+		eu5_instant_special_district_for_preview = { DISTRICT = wawel_cathedral_01_district }
+	}
+	else_if = {
+		limit = { var:eu5_preview_starting_special_district ?= district_type:jaisalmer_fort_01_district }
+		eu5_instant_special_district_for_preview = { DISTRICT = jaisalmer_fort_01_district }
+	}
+	else_if = {
+		limit = { var:eu5_preview_starting_special_district ?= district_type:yazd_mosque_01_district }
+		eu5_instant_special_district_for_preview = { DISTRICT = yazd_mosque_01_district }
+	}
+	else_if = {
+		limit = { var:eu5_preview_starting_special_district ?= district_type:buddha_kamakura_01_district }
+		eu5_instant_special_district_for_preview = { DISTRICT = buddha_kamakura_01_district }
+	}
+	else_if = {
+		limit = { var:eu5_preview_starting_special_district ?= district_type:iron_lion_cangzhou_01_district }
+		eu5_instant_special_district_for_preview = { DISTRICT = iron_lion_cangzhou_01_district }
+	}
+	else_if = {
+		limit = { var:eu5_preview_starting_special_district ?= district_type:dengfeng_observatory_01_district }
+		eu5_instant_special_district_for_preview = { DISTRICT = dengfeng_observatory_01_district }
+	}
+	else_if = {
+		limit = { var:eu5_preview_starting_special_district ?= district_type:yuelu_academy_01_district }
+		eu5_instant_special_district_for_preview = { DISTRICT = yuelu_academy_01_district }
+	}
+	else_if = {
+		limit = { var:eu5_preview_starting_special_district ?= district_type:citadel_linan_01_district }
+		eu5_instant_special_district_for_preview = { DISTRICT = citadel_linan_01_district }
+	}
+	else_if = {
+		limit = { var:eu5_preview_starting_special_district ?= district_type:thuriang_kilns_01_district }
+		eu5_instant_special_district_for_preview = { DISTRICT = thuriang_kilns_01_district }
+	}
+	else_if = {
+		limit = { var:eu5_preview_starting_special_district ?= district_type:pyramid_lingapura_01_district }
+		eu5_instant_special_district_for_preview = { DISTRICT = pyramid_lingapura_01_district }
+	}
+	else_if = {
+		limit = { var:eu5_preview_starting_special_district ?= district_type:muara_takus_01_district }
+		eu5_instant_special_district_for_preview = { DISTRICT = muara_takus_01_district }
+	}
+	else_if = {
+		limit = { var:eu5_preview_starting_special_district ?= district_type:wilwatikta_palace_01_district }
+		eu5_instant_special_district_for_preview = { DISTRICT = wilwatikta_palace_01_district }
 	}
 }
 
