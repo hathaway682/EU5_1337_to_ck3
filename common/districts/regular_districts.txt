@@ -4,6 +4,8 @@
 guild_district = {
 	primary_building = pb_guild_01
 	
+	district_track = urban
+
 	#East Asia
 	background = {
 		trigger = {
@@ -39,6 +41,7 @@ guild_district = {
 		reference = "gfx/interface/illustrations/event_scenes/gdp_artisans_street_western_crowd.dds"
 	}
 
+
 	can_be_replaced = yes
 	
 	unlocked_by = urban_housing_district
@@ -58,6 +61,9 @@ guild_district = {
 		guild_textiles_silk_1
 		guild_glassmakers_1
 		guild_goldsmiths_1
+		guild_lacquerware_1
+		guild_ceramics_1
+		guild_apothecaries_1
 		guild_hall_1
 		luxury_carpet_workshop_1
 		guild_notary_1
@@ -66,15 +72,14 @@ guild_district = {
 		scholarly_guilds_1
 		guild_charities_1
 		guild_hospitals_1
-		guild_lacquerware_1
-		guild_apothecaries_1
-		guild_ceramics_1
 	}
 }
 
 market_district = {
 	primary_building = pb_market_01
 	
+	district_track = urban
+
 	#East Asia
 	background = {
 		trigger = {
@@ -153,6 +158,8 @@ market_district = {
 port_district = {
 	primary_building = pb_port_01
 	
+	district_track = urban
+
 	#East Asia
 	background = {
 		trigger = {
@@ -207,7 +214,10 @@ port_district = {
 		}
 	}
 	
-	unlocked_by = urban_housing_district
+	unlocked_by = {
+		urban_housing_district
+		tribal_holding_district
+	}
 
 	show_disabled = yes
 
@@ -290,14 +300,13 @@ border_forts_district = {
 	}
 
 	can_construct_potential = {
-		county = {
-			this != scope:holder.top_liege.capital_county
-			any_neighboring_county = {
-				exists = holder
-				holder.top_liege != scope:holder.top_liege
-			}
+		OR = {
+			has_holding_type = castle_holding
+			has_holding_type = temple_citadel_holding
 		}
 	}
+
+	unlocked_by = villages_district
 
 	buildings = {
 		watchtowers_1
@@ -349,14 +358,14 @@ walls_district = {
 
 	can_be_replaced = yes
 
+	is_enabled = {
+		is_county_capital = yes
+	}
+
 	can_construct_showing_failures_only = {
 		building_requirement_tribal = no
 		building_fortification_tribal_trigger = yes
-		OR = {
-			is_county_capital = yes
-			has_holding_type = castle_holding
-			province_size_level > 3
-		}
+		is_county_capital = yes
 	}
 
 	buildings = {
@@ -467,7 +476,7 @@ bureaucratic_district = {
 			text = bureaucratic_district_ledger_or_administrative_trigger
 			trigger_if = {
 				limit = {
-					province_owner = { NOT = { government_has_flag = government_is_administrative } }
+					province_owner = { NOT = { government_has_mechanic = administrative } }
 				}
 				culture = { has_innovation = innovation_ledger }
 			}
@@ -481,7 +490,7 @@ bureaucratic_district = {
 			text = bureaucratic_district_ledger_or_administrative_trigger
 			trigger_if = {
 				limit = {
-					province_owner = { NOT = { government_has_flag = government_is_administrative } }
+					province_owner = { NOT = { government_has_mechanic = administrative } }
 				}
 				culture = { has_innovation = innovation_ledger }
 			}
@@ -635,6 +644,8 @@ household_district = {
 temple_district = {
 	primary_building = pb_temple_01
 	
+	district_track = urban
+
 	#Islamic
 	background = {
 		trigger = {
@@ -773,6 +784,8 @@ temple_district = {
 religious_community_district = {
 	primary_building = pb_religious_community_01
 	
+	district_track = rural
+
 	#Eastern Christian
 	background = {
 		trigger = {
@@ -910,6 +923,8 @@ mandala_district = {
 patrician_district = {
 	primary_building = pb_patrician_01
 	
+	district_track = urban
+
 	#East Asia
 	background = {
 		trigger = {
@@ -973,6 +988,8 @@ patrician_district = {
 entertainment_district = {
 	primary_building = pb_entertainment_01
 	
+	district_track = urban
+
 	#East Asia
 	background = {
 		trigger = {
@@ -1077,6 +1094,8 @@ entertainment_district = {
 urban_housing_district = {
 	primary_building = pb_urban_housing_01
 	
+	district_track = urban
+
 	#Chinese
 	background = {
 		trigger = {
@@ -1181,6 +1200,8 @@ urban_housing_district = {
 manor_houses_district = {
 	primary_building = pb_manor_houses_01
 	
+	district_track = rural
+
 	#East Asia
 	background = {
 		trigger = {
@@ -1253,6 +1274,8 @@ manor_houses_district = {
 villages_district = {
 	primary_building = pb_villages_01
 	
+	district_track = rural
+
 	#East Asia
 	background = {
 		trigger = {
