@@ -1,0 +1,203 @@
+on_game_start = {
+	on_actions = {
+		nanbokucho_diarchy_game_start
+	}
+}
+
+on_title_gain = {
+	on_actions = {
+		nanbokucho_kanrei_title_gain
+	}
+}
+
+on_title_gain_inheritance = {
+	on_actions = {
+		nanbokucho_kanrei_title_gain
+	}
+}
+
+on_title_lost = {
+	on_actions = {
+		nanbokucho_kanrei_title_lost
+	}
+}
+
+on_diarch_change = {
+	on_actions = {
+		nanbokucho_diarchy_sync
+	}
+}
+
+on_left_diarchy = {
+	on_actions = {
+		nanbokucho_diarchy_sync
+	}
+}
+
+quarterly_playable_pulse = {
+	on_actions = {
+		nanbokucho_diarchy_sync
+	}
+}
+
+nanbokucho_diarchy_game_start = {
+	effect = {
+		if = {
+			limit = {
+				title:e_japan.holder ?= { is_alive = yes }
+			}
+			title:e_japan.holder ?= {
+				if = {
+					limit = { NOT = { has_diarchy_type = nanbokucho_shogunate_regency } }
+					if = {
+						limit = { has_active_diarchy = yes }
+						end_diarchy = yes
+					}
+					try_start_diarchy = nanbokucho_shogunate_regency
+				}
+				if = {
+					limit = {
+						character:jap_ashikaga_tadayoshi ?= {
+							is_alive = yes
+							is_imprisoned = no
+							top_liege ?= title:e_japan.holder
+						}
+					}
+					character:jap_ashikaga_tadayoshi = {
+						set_variable = { name = nanbokucho_designated_regent_char value = yes }
+					}
+					set_diarch = character:jap_ashikaga_tadayoshi
+				}
+			}
+		}
+	}
+}
+
+nanbokucho_kanrei_title_gain = {
+	effect = {
+		if = {
+			limit = {
+				scope:title ?= title:k_shogunate_kanrei
+				title:e_japan.holder ?= { is_alive = yes }
+			}
+			title:e_japan.holder ?= {
+				if = {
+					limit = { NOT = { has_diarchy_type = nanbokucho_shogunate_regency } }
+					if = {
+						limit = { has_active_diarchy = yes }
+						end_diarchy = yes
+					}
+					try_start_diarchy = nanbokucho_shogunate_regency
+				}
+				set_diarch = root
+			}
+		}
+		if = {
+			limit = {
+				scope:title ?= title:e_japan
+				root = { is_alive = yes }
+			}
+			root = {
+				if = {
+					limit = { NOT = { has_diarchy_type = nanbokucho_shogunate_regency } }
+					if = {
+						limit = { has_active_diarchy = yes }
+						end_diarchy = yes
+					}
+					try_start_diarchy = nanbokucho_shogunate_regency
+				}
+				if = {
+					limit = {
+						has_global_variable = nanbokucho_kanrei_formalized
+						title:k_shogunate_kanrei.holder ?= {
+							is_alive = yes
+							is_vassal_or_below_of = root
+						}
+					}
+					set_diarch = title:k_shogunate_kanrei.holder
+				}
+			}
+		}
+	}
+}
+
+nanbokucho_diarchy_sync = {
+	effect = {
+		if = {
+			limit = { has_title = title:e_japan }
+			if = {
+				limit = { NOT = { has_diarchy_type = nanbokucho_shogunate_regency } }
+				if = {
+					limit = { has_active_diarchy = yes }
+					end_diarchy = yes
+				}
+				try_start_diarchy = nanbokucho_shogunate_regency
+			}
+			if = {
+				limit = {
+					has_global_variable = nanbokucho_kanrei_formalized
+					title:k_shogunate_kanrei.holder ?= {
+						is_alive = yes
+						is_vassal_or_below_of = root
+					}
+					NOT = { diarch ?= title:k_shogunate_kanrei.holder }
+				}
+				set_diarch = title:k_shogunate_kanrei.holder
+			}
+		}
+	}
+}
+
+nanbokucho_kanrei_title_lost = {
+	effect = {
+		if = {
+			limit = {
+				scope:title ?= title:k_shogunate_kanrei
+				NOT = { exists = title:k_shogunate_kanrei.holder }
+				has_global_variable = nanbokucho_kanrei_formalized
+				title:e_japan.holder ?= { is_alive = yes }
+			}
+			if = {
+				limit = {
+					title:k_shogunate_kanrei.current_heir ?= {
+						is_alive = yes
+						is_vassal_or_below_of = title:e_japan.holder
+					}
+				}
+				title:k_shogunate_kanrei.current_heir = {
+					save_scope_as = kanrei_reappoint_holder
+				}
+			}
+			else = {
+				title:e_japan.holder ?= {
+					random_vassal_or_below = {
+						limit = {
+							is_alive = yes
+							exists = house
+							is_target_in_global_variable_list = {
+								name = nanbokucho_kanrei_houses
+								target = house
+							}
+						}
+						save_scope_as = kanrei_reappoint_holder
+					}
+				}
+			}
+			if = {
+				limit = { exists = scope:kanrei_reappoint_holder }
+				create_title_and_vassal_change = {
+					type = appointment
+					save_scope_as = kanrei_reappoint
+					add_claim_on_loss = no
+				}
+				title:k_shogunate_kanrei = {
+					change_title_holder = {
+						holder = scope:kanrei_reappoint_holder
+						change = scope:kanrei_reappoint
+					}
+				}
+				resolve_title_and_vassal_change = scope:kanrei_reappoint
+			}
+		}
+	}
+}

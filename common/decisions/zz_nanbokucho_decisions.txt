@@ -463,3 +463,179 @@ nanbokucho_claim_south_leadership_decision = {
     }
     ai_check_interval = 0
 }
+
+nanbokucho_formalize_kanrei_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_castle_view.dds" }
+	desc = nanbokucho_formalize_kanrei_decision_desc
+	selection_tooltip = nanbokucho_formalize_kanrei_decision_tooltip
+	decision_group_type = realm
+	ai_check_interval = 12
+	is_shown = {
+		has_title = title:e_japan
+		NOT = { has_global_variable = nanbokucho_kanrei_formalized }
+		OR = {
+			is_ai = no
+			house ?= house:house_ashikaga
+		}
+	}
+	is_valid = {
+		custom_tooltip = {
+			text = nanbokucho_kanrei_requires_kanno_tt
+			has_global_variable = nanbokucho_kanno_disturbance_occurred
+		}
+		if = {
+			limit = { is_ai = no }
+			custom_tooltip = {
+				text = nanbokucho_kanrei_player_diarch_tt
+				exists = diarch
+				diarch = {
+					exists = dynasty
+					dynasty = root.dynasty
+					exists = house
+					house != root.house
+				}
+			}
+			custom_tooltip = {
+				text = nanbokucho_kanrei_player_councillors_tt
+				any_councillor = {
+					exists = dynasty
+					dynasty = root.dynasty
+					exists = house
+					house != root.house
+					house != root.diarch.house
+					save_temporary_scope_as = kanrei_check_c1
+					root = {
+						any_councillor = {
+							exists = dynasty
+							dynasty = root.dynasty
+							exists = house
+							house != root.house
+							house != root.diarch.house
+							house != scope:kanrei_check_c1.house
+						}
+					}
+				}
+			}
+		}
+		else = {
+			house ?= house:house_ashikaga
+			custom_tooltip = {
+				text = nanbokucho_kanrei_ai_date_tt
+				current_date >= 1362.1.1
+			}
+			any_vassal_or_below = {
+				is_alive = yes
+				is_landed = yes
+				exists = house
+				OR = {
+					house = house:house_hosokawa
+					house = house:house_shiba
+					house = house:house_hatakeyama
+				}
+			}
+		}
+	}
+	effect = {
+		if = {
+			limit = { is_ai = yes }
+			clear_global_variable_list = nanbokucho_kanrei_houses
+			add_to_global_variable_list = { name = nanbokucho_kanrei_houses target = house:house_hosokawa }
+			add_to_global_variable_list = { name = nanbokucho_kanrei_houses target = house:house_shiba }
+			add_to_global_variable_list = { name = nanbokucho_kanrei_houses target = house:house_hatakeyama }
+			if = {
+				limit = {
+					exists = diarch
+					diarch = {
+						exists = house
+						OR = {
+							house = house:house_hosokawa
+							house = house:house_shiba
+							house = house:house_hatakeyama
+						}
+					}
+				}
+				diarch = { save_scope_as = kanrei_ai_initial }
+			}
+			else = {
+				ordered_vassal_or_below = {
+					limit = {
+						is_alive = yes
+						is_landed = yes
+						exists = house
+						OR = {
+							house = house:house_hosokawa
+							house = house:house_shiba
+							house = house:house_hatakeyama
+						}
+					}
+					order_by = max_military_strength
+					position = 0
+					save_scope_as = kanrei_ai_initial
+				}
+			}
+			nanbokucho_establish_kanrei_title_effect = {
+				SHOGUN = root
+				INITIAL_KANREI = scope:kanrei_ai_initial
+			}
+		}
+		else = {
+			clear_global_variable_list = nanbokucho_kanrei_houses
+			diarch.house = { save_scope_as = kanrei_diarch_house }
+			add_to_global_variable_list = { name = nanbokucho_kanrei_houses target = scope:kanrei_diarch_house }
+			every_councillor = {
+				limit = {
+					exists = dynasty
+					dynasty = root.dynasty
+					exists = house
+					house != root.house
+					house != scope:kanrei_diarch_house
+					NOT = { exists = scope:kanrei_cand_5 }
+					NOT = { house = { has_variable = kanrei_cand_marked } }
+				}
+				house = { set_variable = { name = kanrei_cand_marked value = yes } }
+				if = {
+					limit = { NOT = { exists = scope:kanrei_cand_1 } }
+					save_scope_as = kanrei_cand_1
+				}
+				else_if = {
+					limit = { NOT = { exists = scope:kanrei_cand_2 } }
+					save_scope_as = kanrei_cand_2
+				}
+				else_if = {
+					limit = { NOT = { exists = scope:kanrei_cand_3 } }
+					save_scope_as = kanrei_cand_3
+				}
+				else_if = {
+					limit = { NOT = { exists = scope:kanrei_cand_4 } }
+					save_scope_as = kanrei_cand_4
+				}
+				else_if = {
+					limit = { NOT = { exists = scope:kanrei_cand_5 } }
+					save_scope_as = kanrei_cand_5
+				}
+			}
+			every_councillor = {
+				limit = { house ?= { has_variable = kanrei_cand_marked } }
+				house = { remove_variable = kanrei_cand_marked }
+			}
+			custom_tooltip = nanbokucho_formalize_kanrei_decision_effect_tt
+			if = {
+				limit = { NOT = { exists = scope:kanrei_cand_3 } }
+				add_to_global_variable_list = { name = nanbokucho_kanrei_houses target = scope:kanrei_cand_1.house }
+				add_to_global_variable_list = { name = nanbokucho_kanrei_houses target = scope:kanrei_cand_2.house }
+				nanbokucho_establish_kanrei_title_effect = {
+					SHOGUN = root
+					INITIAL_KANREI = root.diarch
+				}
+			}
+			else = {
+				trigger_event = nanbokucho_flavor.0110
+			}
+		}
+	}
+	ai_potential = {
+		has_title = title:e_japan
+		house ?= house:house_ashikaga
+	}
+	ai_will_do = { base = 100 }
+}

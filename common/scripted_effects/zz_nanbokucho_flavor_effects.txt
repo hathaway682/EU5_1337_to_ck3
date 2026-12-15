@@ -330,3 +330,153 @@ nanbokucho_resolve_yamana_grants_effect = {
 		trigger_event = nanbokucho_flavor.0305
 	}
 }
+
+# Sets the designated Shogunate regent and makes them the Shogun's diarch.
+nanbokucho_set_shogunate_regent_effect = {
+	title:e_japan.holder ?= {
+		if = {
+			limit = { NOT = { has_diarchy_type = nanbokucho_shogunate_regency } }
+			if = {
+				limit = { has_active_diarchy = yes }
+				end_diarchy = yes
+			}
+			try_start_diarchy = nanbokucho_shogunate_regency
+		}
+		if = {
+			limit = { exists = diarch }
+			diarch = { remove_variable = nanbokucho_designated_regent_char }
+		}
+		if = {
+			limit = { character:jap_ashikaga_tadayoshi ?= { is_alive = yes } }
+			character:jap_ashikaga_tadayoshi = { remove_variable = nanbokucho_designated_regent_char }
+		}
+		if = {
+			limit = { character:jap_kou_no_moronao ?= { is_alive = yes } }
+			character:jap_kou_no_moronao = { remove_variable = nanbokucho_designated_regent_char }
+		}
+		$REGENT$ = {
+			set_variable = { name = nanbokucho_designated_regent_char value = yes }
+		}
+		set_diarch = $REGENT$
+	}
+}
+
+# Expels Ashikaga Tadayoshi from the Bakufu and schedules his defection event.
+nanbokucho_expel_tadayoshi_effect = {
+	$SHOGUN$ = { save_scope_as = expel_shogun_scope }
+	if = {
+		limit = { character:jap_ashikaga_tadayoshi ?= { is_alive = yes } }
+		character:jap_ashikaga_tadayoshi = { save_scope_as = expel_tadayoshi_scope }
+		if = {
+			limit = { scope:expel_shogun_scope.diarch ?= scope:expel_tadayoshi_scope }
+			scope:expel_tadayoshi_scope = { remove_variable = nanbokucho_designated_regent_char }
+			if = {
+				limit = {
+					character:jap_kou_no_moronao ?= {
+						is_alive = yes
+						is_imprisoned = no
+						top_liege ?= scope:expel_shogun_scope
+					}
+				}
+				nanbokucho_set_shogunate_regent_effect = { REGENT = character:jap_kou_no_moronao }
+			}
+		}
+		scope:expel_tadayoshi_scope = {
+			if = {
+				limit = { is_house_head = no }
+				custom_tooltip = nanbokucho_tadayoshi_creates_branch_tt
+				hidden_effect_new_object = {
+					create_cadet_branch = {
+						name = eu5_family_house_ashikaga
+						save_scope_as = tadayoshi_new_house
+					}
+					scope:tadayoshi_new_house ?= { generate_coa = yes }
+					if = {
+						limit = {
+							government_allows = noble_families
+							NOT = { any_held_title = { is_noble_family_title = yes } }
+						}
+						create_noble_family_effect = { GOVERNMENT_GIVER = this }
+					}
+				}
+			}
+			add_opinion = {
+				target = scope:expel_shogun_scope
+				modifier = nanbokucho_expelled_from_bakufu_opinion
+			}
+		}
+		scope:expel_shogun_scope = {
+			every_vassal = {
+				limit = {
+					this != scope:expel_tadayoshi_scope
+					house ?= { has_house_aspiration_parameter = aspiration_ceremony }
+				}
+				add_opinion = {
+					target = scope:expel_shogun_scope
+					modifier = nanbokucho_kanno_ceremony_upset_opinion
+				}
+			}
+		}
+	}
+	set_global_variable = { name = nanbokucho_tadayoshi_must_defect value = yes }
+	remove_global_variable = nanbokucho_tadayoshi_may_defect
+	scope:expel_shogun_scope = {
+		trigger_event = { id = nanbokucho_flavor.0103 months = 12 }
+	}
+}
+
+# Creates the formal Kanrei title, grants it to the initial holder, and sets up elective succession.
+nanbokucho_establish_kanrei_title_effect = {
+	set_global_variable = { name = nanbokucho_kanrei_formalized value = yes }
+	$SHOGUN$ = { save_scope_as = kanrei_shogun_scope }
+	$INITIAL_KANREI$ = { save_scope_as = kanrei_holder_scope }
+	create_title_and_vassal_change = {
+		type = granted
+		save_scope_as = kanrei_title_change
+		add_claim_on_loss = no
+	}
+	title:k_shogunate_kanrei = {
+		change_title_holder = {
+			holder = scope:kanrei_holder_scope
+			change = scope:kanrei_title_change
+		}
+	}
+	if = {
+		limit = {
+			scope:kanrei_holder_scope = {
+				is_ruler = yes
+				exists = liege
+				liege != scope:kanrei_shogun_scope
+			}
+		}
+		scope:kanrei_holder_scope = {
+			change_liege = {
+				liege = scope:kanrei_shogun_scope
+				change = scope:kanrei_title_change
+			}
+		}
+	}
+	resolve_title_and_vassal_change = scope:kanrei_title_change
+	if = {
+		limit = { scope:kanrei_holder_scope = { NOT = { liege ?= scope:kanrei_shogun_scope } } }
+		create_title_and_vassal_change = {
+			type = granted
+			save_scope_as = kanrei_vassal_fix
+			add_claim_on_loss = no
+		}
+		scope:kanrei_holder_scope = {
+			change_liege = {
+				liege = scope:kanrei_shogun_scope
+				change = scope:kanrei_vassal_fix
+			}
+		}
+		resolve_title_and_vassal_change = scope:kanrei_vassal_fix
+	}
+	title:k_shogunate_kanrei = {
+		if = {
+			limit = { NOT = { has_title_law = kanrei_elective_succession_law } }
+			add_title_law = kanrei_elective_succession_law
+		}
+	}
+	nanbokucho_set_shogunate_regent_effect = { REGENT = scope:kanrei_holder_scope }
+}

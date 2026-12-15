@@ -4,11 +4,308 @@ namespace = nanbokucho_flavor
 # 1. TADAYOSHI DEFECTS TO THE SOUTHERN COURT
 ##################################################
 
+# Appointment of Ko no Moronao as Shitsuji
+nanbokucho_flavor.0101 = {
+	type = character_event
+	title = nanbokucho_flavor.0101.t
+	desc = nanbokucho_flavor.0101.desc
+	theme = diplomacy
+	override_background = { reference = council_chamber }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:moronao
+		animation = personality_bold
+	}
+	lower_center_portrait = scope:tadayoshi
+
+	immediate = {
+		save_scope_as = shogun
+		character:jap_kou_no_moronao = { save_scope_as = moronao }
+		character:jap_ashikaga_tadayoshi = { save_scope_as = tadayoshi }
+	}
+
+	option = {
+		name = nanbokucho_flavor.0101.a
+		set_global_variable = { name = nanbokucho_moronao_became_shitsuji value = yes }
+		nanbokucho_set_shogunate_regent_effect = { REGENT = scope:moronao }
+		scope:tadayoshi = {
+			add_opinion = {
+				target = scope:shogun
+				modifier = nanbokucho_replaced_by_shitsuji_opinion
+			}
+			add_opinion = {
+				target = scope:moronao
+				modifier = nanbokucho_shitsuji_bitter_hatred_opinion
+			}
+			if = {
+				limit = { NOT = { has_relation_nemesis = scope:moronao } }
+				set_relation_nemesis = {
+					reason = nanbokucho_rival_shitsuji_seizure
+					target = scope:moronao
+				}
+			}
+		}
+		ai_chance = { base = 90 }
+	}
+
+	option = {
+		name = nanbokucho_flavor.0101.b
+		scope:moronao = {
+			add_opinion = {
+				target = scope:shogun
+				modifier = nanbokucho_refused_shitsuji_opinion
+			}
+		}
+		ai_chance = { base = 10 }
+	}
+}
+
+# Tadayoshi's Attempted Assassination of Moronao
+nanbokucho_flavor.0102 = {
+	type = character_event
+	title = nanbokucho_flavor.0102.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { exists = scope:informant }
+				desc = nanbokucho_flavor.0102.desc
+			}
+			desc = nanbokucho_flavor.0102.desc.fallback
+		}
+	}
+	theme = intrigue
+	override_background = { reference = council_chamber }
+	left_portrait = {
+		character = root
+		animation = shock
+	}
+	right_portrait = {
+		character = scope:informant
+		trigger = { exists = scope:informant }
+		animation = worry
+	}
+	lower_left_portrait = scope:tadayoshi
+	lower_right_portrait = scope:moronao
+
+	immediate = {
+		set_global_variable = { name = nanbokucho_kanno_disturbance_occurred value = yes }
+		set_global_variable = { name = nanbokucho_kanno_assassination_fired value = yes }
+		save_scope_as = shogun
+		character:jap_kou_no_moronao = { save_scope_as = moronao }
+		character:jap_ashikaga_tadayoshi = { save_scope_as = tadayoshi }
+		if = {
+			limit = {
+				cp:councillor_spymaster ?= {
+					is_alive = yes
+					this != scope:tadayoshi
+					this != scope:moronao
+					this != root
+				}
+			}
+			cp:councillor_spymaster = { save_scope_as = informant }
+		}
+		else_if = {
+			limit = {
+				any_councillor = {
+					is_alive = yes
+					this != scope:tadayoshi
+					this != scope:moronao
+					this != root
+				}
+			}
+			ordered_councillor = {
+				limit = {
+					is_alive = yes
+					this != scope:tadayoshi
+					this != scope:moronao
+					this != root
+				}
+				order_by = intrigue
+				position = 0
+				save_scope_as = informant
+			}
+		}
+		else_if = {
+			limit = {
+				any_courtier = {
+					is_alive = yes
+					is_adult = yes
+					this != scope:tadayoshi
+					this != scope:moronao
+					this != root
+				}
+			}
+			ordered_courtier = {
+				limit = {
+					is_alive = yes
+					is_adult = yes
+					this != scope:tadayoshi
+					this != scope:moronao
+					this != root
+				}
+				order_by = intrigue
+				position = 0
+				save_scope_as = informant
+			}
+		}
+		else_if = {
+			limit = {
+				any_vassal = {
+					is_alive = yes
+					is_adult = yes
+					this != scope:tadayoshi
+					this != scope:moronao
+					this != root
+				}
+			}
+			ordered_vassal = {
+				limit = {
+					is_alive = yes
+					is_adult = yes
+					this != scope:tadayoshi
+					this != scope:moronao
+					this != root
+				}
+				order_by = intrigue
+				position = 0
+				save_scope_as = informant
+			}
+		}
+	}
+
+	option = {
+		name = nanbokucho_flavor.0102.a
+		nanbokucho_expel_tadayoshi_effect = { SHOGUN = scope:shogun }
+		ai_chance = { base = 60 }
+	}
+
+	option = {
+		name = nanbokucho_flavor.0102.b
+		every_vassal = {
+			limit = { house ?= { has_house_aspiration_parameter = aspiration_strength } }
+			add_opinion = {
+				target = scope:shogun
+				modifier = nanbokucho_kanno_strength_upset_opinion
+			}
+		}
+		set_global_variable = { name = nanbokucho_tadayoshi_may_defect value = yes }
+		trigger_event = { id = nanbokucho_flavor.0103 months = 12 }
+		ai_chance = { base = 25 }
+	}
+
+	option = {
+		name = nanbokucho_flavor.0102.c
+		nanbokucho_set_shogunate_regent_effect = { REGENT = scope:tadayoshi }
+		every_vassal = {
+			limit = { house ?= { has_house_aspiration_parameter = aspiration_strength } }
+			add_opinion = {
+				target = scope:shogun
+				modifier = nanbokucho_dismissed_moronao_opinion
+			}
+		}
+		if = {
+			limit = {
+				scope:moronao = {
+					is_landed = yes
+					is_vassal_or_below_of = scope:shogun
+				}
+			}
+			set_global_variable = { name = nanbokucho_moronao_rebellion_active value = yes }
+			war_for_revoke_effect = {
+				LIEGE = scope:shogun
+				REBEL = scope:moronao
+			}
+			custom_tooltip = nanbokucho_flavor.0102.c.tt
+		}
+		ai_chance = { base = 15 }
+	}
+}
+
+# Hidden 12-month post-Kanno defection gatekeeper
+nanbokucho_flavor.0103 = {
+	type = character_event
+	hidden = yes
+
+	trigger = {
+		exists = situation:nanbokucho
+		NOT = { has_global_variable = nanbokucho_tadayoshi_event_fired }
+		title:e_japan.holder ?= {
+			is_alive = yes
+			nanbokucho_is_north_trigger = yes
+		}
+		character:jap_ashikaga_tadayoshi ?= {
+			is_alive = yes
+			is_imprisoned = no
+			is_landed = yes
+			this != title:e_japan.holder
+			NOT = { nanbokucho_is_south_trigger = yes }
+		}
+		any_confederation = {
+			has_leading_house = yes
+			OR = {
+				confederation_type = confederation_type:house_bloc_ceremony
+				leading_house ?= { has_house_aspiration_parameter = aspiration_ceremony }
+			}
+			leading_house != character:jap_ashikaga_tadayoshi.house
+			leading_house.house_head ?= {
+				is_alive = yes
+				top_liege ?= title:e_japan.holder
+				this != title:e_japan.holder
+				this != character:jap_ashikaga_tadayoshi
+				nanbokucho_is_north_trigger = yes
+			}
+		}
+	}
+
+	immediate = {
+		if = {
+			limit = { has_global_variable = nanbokucho_tadayoshi_must_defect }
+			set_global_variable = { name = nanbokucho_tadayoshi_event_fired value = yes }
+			character:jap_ashikaga_tadayoshi = { trigger_event = nanbokucho_flavor.0104 }
+		}
+		else_if = {
+			limit = { has_global_variable = nanbokucho_tadayoshi_may_defect }
+			random = {
+				chance = 65
+				modifier = {
+					add = 20
+					character:jap_ashikaga_tadayoshi = {
+						opinion = { target = title:e_japan.holder value < 0 }
+					}
+				}
+				modifier = {
+					add = -35
+					character:jap_ashikaga_tadayoshi = {
+						opinion = { target = title:e_japan.holder value >= 25 }
+					}
+				}
+				set_global_variable = { name = nanbokucho_tadayoshi_event_fired value = yes }
+				character:jap_ashikaga_tadayoshi = { trigger_event = nanbokucho_flavor.0104 }
+			}
+		}
+	}
+}
+
 # Tadayoshi's break with the Bakufu (EU5 flavor_jap.104)
 nanbokucho_flavor.0104 = {
 	type = character_event
 	title = nanbokucho_flavor.0104.t
-	desc = nanbokucho_flavor.0104.desc
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { has_global_variable = nanbokucho_tadayoshi_must_defect }
+				desc = nanbokucho_flavor.0104.desc.expelled
+			}
+			triggered_desc = {
+				trigger = { has_global_variable = nanbokucho_tadayoshi_may_defect }
+				desc = nanbokucho_flavor.0104.desc.spared
+			}
+			desc = nanbokucho_flavor.0104.desc
+		}
+	}
 	theme = intrigue
 	override_background = { reference = council_chamber }
 	left_portrait = {
@@ -52,6 +349,7 @@ nanbokucho_flavor.0104 = {
 		set_global_variable = { name = nanbokucho_tadayoshi_recent_cooldown years = 2 }
 		if = {
 			limit = { is_house_head = no }
+			custom_tooltip = nanbokucho_tadayoshi_creates_branch_tt
 			hidden_effect_new_object = {
 				create_cadet_branch = {
 					name = eu5_family_house_ashikaga
@@ -74,7 +372,42 @@ nanbokucho_flavor.0104 = {
 			save_scope_as = tadayoshi_house
 			nanbokucho_ensure_noble_family_for_bloc_effect = yes
 		}
+		if = {
+			limit = {
+				NOR = {
+					has_relation_rival = scope:shogun
+					has_relation_nemesis = scope:shogun
+				}
+			}
+			set_relation_rival = {
+				reason = nanbokucho_rival_kanno_split
+				target = scope:shogun
+			}
+		}
+		if = {
+			limit = {
+				character:jap_ashikaga_tadafuyu ?= {
+					is_alive = yes
+					this != scope:shogun
+				}
+			}
+			character:jap_ashikaga_tadafuyu = {
+				if = {
+					limit = {
+						NOR = {
+							has_relation_rival = scope:shogun
+							has_relation_nemesis = scope:shogun
+						}
+					}
+					set_relation_rival = {
+						reason = nanbokucho_rival_kanno_split
+						target = scope:shogun
+					}
+				}
+			}
+		}
 		nanbokucho_add_involvement_effect = { AMOUNT = 3 }
+		custom_tooltip = nanbokucho_flavor.0104.a.tt
 		scope:ceremony_bloc_leader = {
 			trigger_event = nanbokucho_flavor.0105
 		}
@@ -83,8 +416,32 @@ nanbokucho_flavor.0104 = {
 
 	option = {
 		name = nanbokucho_flavor.0104.b
-		trigger = { is_ai = no }
+		trigger = {
+			OR = {
+				is_ai = no
+				NOT = { has_global_variable = nanbokucho_tadayoshi_must_defect }
+			}
+		}
 		custom_tooltip = nanbokucho_flavor.0104.b.tt
+		ai_chance = {
+			base = 0
+			modifier = {
+				add = 50
+				opinion = { target = scope:shogun value >= 0 }
+			}
+			modifier = {
+				add = 75
+				opinion = { target = scope:shogun value >= 25 }
+			}
+			modifier = {
+				add = 100
+				opinion = { target = scope:shogun value >= 50 }
+			}
+			modifier = {
+				factor = 0
+				has_global_variable = nanbokucho_tadayoshi_must_defect
+			}
+		}
 	}
 }
 
@@ -131,6 +488,10 @@ nanbokucho_flavor.0105 = {
 			}
 		}
 		if = {
+			limit = { scope:tadayoshi = { is_ai = no } }
+			scope:tadayoshi = { trigger_event = nanbokucho_flavor.0108 }
+		}
+		if = {
 			limit = {
 				scope:shogun = {
 					is_ai = no
@@ -162,7 +523,7 @@ nanbokucho_flavor.0105 = {
 		}
 		if = {
 			limit = { scope:tadayoshi = { is_ai = no } }
-			scope:tadayoshi = { trigger_event = nanbokucho_flavor.0107 }
+			scope:tadayoshi = { trigger_event = nanbokucho_flavor.0108 }
 		}
 		if = {
 			limit = {
@@ -243,6 +604,171 @@ nanbokucho_flavor.0107 = {
 
 	option = {
 		name = nanbokucho_flavor.0107.a
+	}
+}
+
+# Tadayoshi receives the Ceremony Bloc's reply
+nanbokucho_flavor.0108 = {
+	type = letter_event
+	opening = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { exists = scope:tadayoshi_solo_to_yoshino }
+				desc = nanbokucho_flavor.0108.opening.refused
+			}
+			desc = nanbokucho_flavor.0108.opening
+		}
+	}
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { exists = scope:tadayoshi_solo_to_yoshino }
+				desc = nanbokucho_flavor.0108.desc.refused
+			}
+			desc = nanbokucho_flavor.0108.desc
+		}
+	}
+	sender = scope:ceremony_bloc_leader
+
+	option = {
+		name = {
+			trigger = { exists = scope:tadayoshi_solo_to_yoshino }
+			text = nanbokucho_flavor.0108.a.refused
+		}
+		name = {
+			trigger = { NOT = { exists = scope:tadayoshi_solo_to_yoshino } }
+			text = nanbokucho_flavor.0108.a
+		}
+		if = {
+			limit = { exists = scope:tadayoshi_solo_to_yoshino }
+			custom_tooltip = nanbokucho_flavor.0108.a.refused.tt
+		}
+		else = {
+			custom_tooltip = nanbokucho_flavor.0108.a.tt
+		}
+	}
+}
+
+# Player chooses the second house eligible for the Kanrei title
+nanbokucho_flavor.0110 = {
+	type = character_event
+	title = nanbokucho_flavor.0110.t
+	desc = nanbokucho_flavor.0110.desc
+	theme = diplomacy
+	override_background = { reference = council_chamber }
+
+	option = {
+		name = nanbokucho_flavor.0110.a
+		trigger = { exists = scope:kanrei_cand_1 }
+		add_to_global_variable_list = { name = nanbokucho_kanrei_houses target = scope:kanrei_cand_1.house }
+		scope:kanrei_cand_1.house = { save_scope_as = kanrei_pick_1 }
+		trigger_event = nanbokucho_flavor.0111
+	}
+
+	option = {
+		name = nanbokucho_flavor.0110.b
+		trigger = { exists = scope:kanrei_cand_2 }
+		add_to_global_variable_list = { name = nanbokucho_kanrei_houses target = scope:kanrei_cand_2.house }
+		scope:kanrei_cand_2.house = { save_scope_as = kanrei_pick_1 }
+		trigger_event = nanbokucho_flavor.0111
+	}
+
+	option = {
+		name = nanbokucho_flavor.0110.c
+		trigger = { exists = scope:kanrei_cand_3 }
+		add_to_global_variable_list = { name = nanbokucho_kanrei_houses target = scope:kanrei_cand_3.house }
+		scope:kanrei_cand_3.house = { save_scope_as = kanrei_pick_1 }
+		trigger_event = nanbokucho_flavor.0111
+	}
+
+	option = {
+		name = nanbokucho_flavor.0110.d
+		trigger = { exists = scope:kanrei_cand_4 }
+		add_to_global_variable_list = { name = nanbokucho_kanrei_houses target = scope:kanrei_cand_4.house }
+		scope:kanrei_cand_4.house = { save_scope_as = kanrei_pick_1 }
+		trigger_event = nanbokucho_flavor.0111
+	}
+
+	option = {
+		name = nanbokucho_flavor.0110.e
+		trigger = { exists = scope:kanrei_cand_5 }
+		add_to_global_variable_list = { name = nanbokucho_kanrei_houses target = scope:kanrei_cand_5.house }
+		scope:kanrei_cand_5.house = { save_scope_as = kanrei_pick_1 }
+		trigger_event = nanbokucho_flavor.0111
+	}
+}
+
+# Player chooses the third house eligible for the Kanrei title
+nanbokucho_flavor.0111 = {
+	type = character_event
+	title = nanbokucho_flavor.0111.t
+	desc = nanbokucho_flavor.0111.desc
+	theme = diplomacy
+	override_background = { reference = council_chamber }
+
+	option = {
+		name = nanbokucho_flavor.0111.a
+		trigger = {
+			exists = scope:kanrei_cand_1
+			scope:kanrei_cand_1.house != scope:kanrei_pick_1
+		}
+		add_to_global_variable_list = { name = nanbokucho_kanrei_houses target = scope:kanrei_cand_1.house }
+		nanbokucho_establish_kanrei_title_effect = {
+			SHOGUN = root
+			INITIAL_KANREI = root.diarch
+		}
+	}
+
+	option = {
+		name = nanbokucho_flavor.0111.b
+		trigger = {
+			exists = scope:kanrei_cand_2
+			scope:kanrei_cand_2.house != scope:kanrei_pick_1
+		}
+		add_to_global_variable_list = { name = nanbokucho_kanrei_houses target = scope:kanrei_cand_2.house }
+		nanbokucho_establish_kanrei_title_effect = {
+			SHOGUN = root
+			INITIAL_KANREI = root.diarch
+		}
+	}
+
+	option = {
+		name = nanbokucho_flavor.0111.c
+		trigger = {
+			exists = scope:kanrei_cand_3
+			scope:kanrei_cand_3.house != scope:kanrei_pick_1
+		}
+		add_to_global_variable_list = { name = nanbokucho_kanrei_houses target = scope:kanrei_cand_3.house }
+		nanbokucho_establish_kanrei_title_effect = {
+			SHOGUN = root
+			INITIAL_KANREI = root.diarch
+		}
+	}
+
+	option = {
+		name = nanbokucho_flavor.0111.d
+		trigger = {
+			exists = scope:kanrei_cand_4
+			scope:kanrei_cand_4.house != scope:kanrei_pick_1
+		}
+		add_to_global_variable_list = { name = nanbokucho_kanrei_houses target = scope:kanrei_cand_4.house }
+		nanbokucho_establish_kanrei_title_effect = {
+			SHOGUN = root
+			INITIAL_KANREI = root.diarch
+		}
+	}
+
+	option = {
+		name = nanbokucho_flavor.0111.e
+		trigger = {
+			exists = scope:kanrei_cand_5
+			scope:kanrei_cand_5.house != scope:kanrei_pick_1
+		}
+		add_to_global_variable_list = { name = nanbokucho_kanrei_houses target = scope:kanrei_cand_5.house }
+		nanbokucho_establish_kanrei_title_effect = {
+			SHOGUN = root
+			INITIAL_KANREI = root.diarch
+		}
 	}
 }
 

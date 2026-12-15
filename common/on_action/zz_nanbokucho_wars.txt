@@ -34,10 +34,19 @@ nanbokucho_on_war_won_attacker = {
             SECOND = scope:defender
             CATALYST = catalyst_nanbokucho_victory
         }
+        if = {
+            limit = {
+                has_global_variable = nanbokucho_moronao_rebellion_active
+                scope:war = { using_cb = refused_liege_demand_war }
+                scope:attacker ?= character:jap_kou_no_moronao
+            }
+            remove_global_variable = nanbokucho_moronao_rebellion_active
+            nanbokucho_expel_tadayoshi_effect = { SHOGUN = title:e_japan.holder }
+        }
     }
 }
 
-on_war_won_defender = { on_actions = { nanbokucho_on_war_won_defender } }
+on_war_won_defender = { on_actions = { nanbokucho_on_war_won_defender nanbokucho_on_moronao_rebellion_cleanup } }
 
 nanbokucho_on_war_won_defender = {
     trigger = {
@@ -56,6 +65,21 @@ nanbokucho_on_war_won_defender = {
             SECOND = scope:attacker
             CATALYST = catalyst_nanbokucho_victory
         }
+    }
+}
+
+on_war_white_peace = { on_actions = { nanbokucho_on_moronao_rebellion_cleanup } }
+
+on_war_invalidated = { on_actions = { nanbokucho_on_moronao_rebellion_cleanup } }
+
+nanbokucho_on_moronao_rebellion_cleanup = {
+    trigger = {
+        has_global_variable = nanbokucho_moronao_rebellion_active
+        scope:war = { using_cb = refused_liege_demand_war }
+        scope:attacker ?= character:jap_kou_no_moronao
+    }
+    effect = {
+        remove_global_variable = nanbokucho_moronao_rebellion_active
     }
 }
 

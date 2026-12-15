@@ -23,3 +23,27 @@ nanbokucho_replace_ruler_ongoing = {
         100 = nanbokucho_scheme.1030
     }
 }
+
+on_scheme_discovered = {
+    on_actions = {
+        nanbokucho_on_tadayoshi_murder_discovered
+    }
+}
+
+nanbokucho_on_tadayoshi_murder_discovered = {
+    trigger = {
+        exists = situation:nanbokucho
+        NOT = { has_global_variable = nanbokucho_kanno_assassination_fired }
+        scheme_type = murder
+        scheme_owner ?= character:jap_ashikaga_tadayoshi
+        scheme_target_character ?= character:jap_kou_no_moronao
+        title:e_japan.holder ?= {
+            is_alive = yes
+            nanbokucho_is_north_trigger = yes
+        }
+    }
+    effect = {
+        set_global_variable = { name = nanbokucho_kanno_assassination_fired value = yes }
+        title:e_japan.holder = { trigger_event = nanbokucho_flavor.0102 }
+    }
+}

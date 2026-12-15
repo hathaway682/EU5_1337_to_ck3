@@ -1,8 +1,15 @@
 yearly_global_pulse = {
 	on_actions = {
 		nanbokucho_tadayoshi_defection_pulse
+		nanbokucho_moronao_shitsuji_pulse
 		# nanbokucho_yamana_defection_pulse
 		# nanbokucho_oouchi_yamana_return_pulse
+	}
+}
+
+quarterly_playable_pulse = {
+	on_actions = {
+		nanbokucho_kanno_assassination_pulse
 	}
 }
 
@@ -11,7 +18,12 @@ nanbokucho_tadayoshi_defection_pulse = {
 	trigger = {
 		exists = situation:nanbokucho
 		NOT = { has_global_variable = nanbokucho_tadayoshi_event_fired }
-		current_date >= 1345.1.1
+		current_date >= 1351.1.1
+		NOT = { has_global_variable = nanbokucho_kanno_assassination_fired }
+		OR = {
+			NOT = { exists = character:jap_kou_no_moronao }
+			character:jap_kou_no_moronao = { is_alive = no }
+		}
 		title:e_japan.holder ?= {
 			is_alive = yes
 			nanbokucho_is_north_trigger = yes
@@ -50,6 +62,82 @@ nanbokucho_tadayoshi_defection_pulse = {
 				chance = 40
 				set_global_variable = { name = nanbokucho_tadayoshi_event_fired value = yes }
 				character:jap_ashikaga_tadayoshi = { trigger_event = nanbokucho_flavor.0104 }
+			}
+		}
+	}
+}
+
+# Appointment of Ko no Moronao as Shitsuji
+nanbokucho_moronao_shitsuji_pulse = {
+	trigger = {
+		exists = situation:nanbokucho
+		NOT = { has_global_variable = nanbokucho_moronao_shitsuji_fired }
+		current_date >= 1348.1.1
+		current_date <= 1360.1.1
+		title:e_japan.holder ?= {
+			is_alive = yes
+			nanbokucho_is_north_trigger = yes
+		}
+		character:jap_kou_no_moronao ?= {
+			is_alive = yes
+			is_imprisoned = no
+			this != title:e_japan.holder
+			top_liege ?= title:e_japan.holder
+		}
+		character:jap_ashikaga_tadayoshi ?= {
+			is_alive = yes
+			is_imprisoned = no
+			this != title:e_japan.holder
+		}
+	}
+	effect = {
+		if = {
+			limit = { current_date >= 1349.1.1 }
+			set_global_variable = { name = nanbokucho_moronao_shitsuji_fired value = yes }
+			title:e_japan.holder = { trigger_event = nanbokucho_flavor.0101 }
+		}
+		else = {
+			random = {
+				chance = 65
+				set_global_variable = { name = nanbokucho_moronao_shitsuji_fired value = yes }
+				title:e_japan.holder = { trigger_event = nanbokucho_flavor.0101 }
+			}
+		}
+	}
+}
+
+# Tadayoshi's Attempted Assassination of Moronao
+nanbokucho_kanno_assassination_pulse = {
+	trigger = {
+		has_title = title:e_japan
+		exists = situation:nanbokucho
+		has_global_variable = nanbokucho_moronao_became_shitsuji
+		NOT = { has_global_variable = nanbokucho_kanno_assassination_fired }
+		current_date >= 1348.8.1
+		current_date <= 1360.1.1
+		nanbokucho_is_north_trigger = yes
+		character:jap_kou_no_moronao ?= {
+			is_alive = yes
+			top_liege ?= root
+		}
+		character:jap_ashikaga_tadayoshi ?= {
+			is_alive = yes
+			is_imprisoned = no
+			this != root
+			NOT = { nanbokucho_is_south_trigger = yes }
+		}
+	}
+	effect = {
+		if = {
+			limit = { current_date >= 1350.1.1 }
+			set_global_variable = { name = nanbokucho_kanno_assassination_fired value = yes }
+			trigger_event = nanbokucho_flavor.0102
+		}
+		else = {
+			random = {
+				chance = 30
+				set_global_variable = { name = nanbokucho_kanno_assassination_fired value = yes }
+				trigger_event = nanbokucho_flavor.0102
 			}
 		}
 	}
