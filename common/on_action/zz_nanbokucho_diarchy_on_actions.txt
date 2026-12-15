@@ -25,6 +25,7 @@ on_title_lost = {
 on_diarch_change = {
 	on_actions = {
 		nanbokucho_diarchy_sync
+		nanbokucho_on_moronao_stripped
 	}
 }
 
@@ -145,6 +146,31 @@ nanbokucho_diarchy_sync = {
 				set_diarch = title:k_shogunate_kanrei.holder
 			}
 		}
+	}
+}
+
+nanbokucho_on_moronao_stripped = {
+	trigger = {
+		has_title = title:e_japan
+		exists = situation:nanbokucho
+		has_global_variable = nanbokucho_moronao_became_shitsuji
+		NOT = { has_global_variable = nanbokucho_kanno_assassination_fired }
+		scope:old_diarch ?= character:jap_kou_no_moronao
+		NOT = { scope:reason ?= flag:death }
+		NOT = { diarch ?= character:jap_kou_no_moronao }
+		nanbokucho_is_north_trigger = yes
+		character:jap_ashikaga_tadayoshi ?= {
+			is_alive = yes
+			is_imprisoned = no
+			this != root
+			NOT = { nanbokucho_is_south_trigger = yes }
+		}
+	}
+	effect = {
+		set_global_variable = { name = nanbokucho_kanno_assassination_fired value = yes }
+		set_global_variable = { name = nanbokucho_kanno_disturbance_occurred value = yes }
+		set_global_variable = { name = nanbokucho_moronao_stripped_from_office value = yes }
+		trigger_event = { id = nanbokucho_flavor.0109 days = 1 }
 	}
 }
 

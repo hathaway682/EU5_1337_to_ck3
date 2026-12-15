@@ -380,6 +380,27 @@ nanbokucho_expel_tadayoshi_effect = {
 				}
 				nanbokucho_set_shogunate_regent_effect = { REGENT = character:jap_kou_no_moronao }
 			}
+			else_if = {
+				limit = {
+					exists = scope:protester
+					scope:protester = {
+						is_alive = yes
+						is_imprisoned = no
+						top_liege ?= scope:expel_shogun_scope
+					}
+				}
+				nanbokucho_set_shogunate_regent_effect = { REGENT = scope:protester }
+			}
+			else_if = {
+				limit = {
+					character:jap_kou_no_moroyasu ?= {
+						is_alive = yes
+						is_imprisoned = no
+						top_liege ?= scope:expel_shogun_scope
+					}
+				}
+				nanbokucho_set_shogunate_regent_effect = { REGENT = character:jap_kou_no_moroyasu }
+			}
 		}
 		scope:expel_tadayoshi_scope = {
 			if = {
@@ -479,4 +500,32 @@ nanbokucho_establish_kanrei_title_effect = {
 		}
 	}
 	nanbokucho_set_shogunate_regent_effect = { REGENT = scope:kanrei_holder_scope }
+}
+
+nanbokucho_dispatch_0107_notifications_effect = {
+	save_scope_as = nanbokucho_0107_caller
+	every_player = {
+		limit = {
+			is_alive = yes
+			this != scope:nanbokucho_0107_caller
+			NOT = { this ?= scope:defector }
+			NOT = {
+				AND = {
+					NOT = { exists = scope:tadayoshi_solo_to_yoshino }
+					exists = scope:ceremony_bloc
+					is_house_head = yes
+					house ?= { house_confederation ?= scope:ceremony_bloc }
+				}
+			}
+			OR = {
+				this ?= scope:shogun
+				this ?= character:jap_kou_no_moronao
+				this ?= character:jap_ashikaga_tadafuyu
+				this ?= scope:south_emperor
+				nanbokucho_is_north_trigger = yes
+				nanbokucho_is_south_trigger = yes
+			}
+		}
+		trigger_event = nanbokucho_flavor.0107
+	}
 }
