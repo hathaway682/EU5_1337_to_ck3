@@ -1,4 +1,4 @@
-﻿# Merchant interactions
+# Merchant interactions
 
 ##################
 # Make a Request of a Merchant
@@ -4409,17 +4409,16 @@ request_trade_monopoly_for_character_interaction = {
 		}
 	}
 
-	# A special window handles the trade market selection (stored in trade_market scope), the trade good category is the normal
-	# interaction target, filtered to the chosen market by the can_be_picked trigger below. Code
-	# handles type toggles.
+	# A special window picks the market and stores it in trade_market
+	# The trade good category is the normal target, filtered to that market by can_be_picked below
+	# Code handles type toggles
 	special_interaction = request_monopoly
 	interface = trade_market
 	target_type = trade_good_category
 	target_filter = all_trade_good_categories
 	target_source = actor
 	can_be_picked_trade_good_category_type = {
-		# No market is selected until the player picks one in the trade market window; guard the
-		# scope reference so we don't spam "undefined event target" while the list is pre-filtered.
+		# The market is unset until the player picks one, so we guard trade_market here
 		scope:trade_market ?= {
 			OR = {
 				trade_category_need = {
@@ -4453,12 +4452,6 @@ request_trade_monopoly_for_character_interaction = {
 			text = hanseatic_monopolies_belong_to_the_league_tt
 			NOT = {
 				scope:recipient = { is_hanseatic_league_member_trigger = yes }
-			}
-		}
-		scope:actor = {
-			OR = {
-				gold >= merchant_monopoly_base_gold_cost_value
-				has_strong_usable_hook = scope:recipient
 			}
 		}
 		scope:recipient = {
@@ -4519,6 +4512,14 @@ request_trade_monopoly_for_character_interaction = {
 		gdp_merchant_market_overlap_trigger = {
 			MERCHANT = scope:actor
 			TARGET = scope:recipient
+		}
+	}
+	can_send = {
+		scope:actor = {
+			OR = {
+				gold >= merchant_monopoly_base_gold_cost_value
+				has_strong_usable_hook = scope:recipient
+			}
 		}
 	}
 
@@ -4652,33 +4653,37 @@ request_trade_monopoly_for_character_interaction = {
 							}
 							if = {
 								limit = {
-									scope:is_complete_monopoly = yes
-									scope:is_exploitative_monopoly = yes
+									exists = scope:trade_market
+									OR = {
+										scope:is_complete_monopoly = yes
+										exists = scope:trade_good_category_type
+									}
 								}
-								custom_tooltip = request_monopoly.tt.complete_exploitative
-							}
-							else_if = {
-								limit = { scope:is_complete_monopoly = yes }
-								custom_tooltip = request_monopoly.tt.complete_normal
-							}
-							else_if = {
-								limit = {
-									exists = scope:trade_good_category_type
-									scope:is_exploitative_monopoly = yes
+								if = {
+									limit = {
+										scope:is_complete_monopoly = yes
+										scope:is_exploitative_monopoly = yes
+									}
+									custom_tooltip = request_monopoly.tt.complete_exploitative
 								}
-								custom_tooltip = request_monopoly.tt.specific_exploitative
-							}
-							else = {
-								#limit = { exists = scope:trade_good_type }
-								custom_tooltip = request_monopoly.tt.specific_normal
-							}
-							hidden_effect = {
-								request_monopoly_effect = {
-									OWNER_PARAM = owning_character
-									OWNER = scope:actor
+								else_if = {
+									limit = { scope:is_complete_monopoly = yes }
+									custom_tooltip = request_monopoly.tt.complete_normal
 								}
-								# Let competitors whose routes are now locked out of the market know.
-								notify_trade_monopoly_competitors_effect = yes
+								else_if = {
+									limit = { scope:is_exploitative_monopoly = yes }
+									custom_tooltip = request_monopoly.tt.specific_exploitative
+								}
+								else = {
+									custom_tooltip = request_monopoly.tt.specific_normal
+								}
+								hidden_effect = {
+									request_monopoly_effect = {
+										OWNER_PARAM = owning_character
+										OWNER = scope:actor
+									}
+									notify_trade_monopoly_competitors_effect = yes
+								}
 							}
 						}
 						scope:recipient = {
@@ -4870,6 +4875,14 @@ request_trade_monopoly_for_character_interaction = {
 			add = -50
 			scope:is_complete_monopoly = yes
 			desc = MONOPOLY_COMPLETE_REASON
+		}
+
+		# Only patricians can monopolize outside their domicile market
+		modifier = {
+			add = merchant_monopoly_outside_home_market_penalty_value
+			exists = scope:trade_market
+			NOT = { scope:actor.domicile.domicile_location.barony.trade_market ?= scope:trade_market }
+			desc = request_monopoly_outside_home_market_acceptance
 		}
 
 		# Amount of monopolies
