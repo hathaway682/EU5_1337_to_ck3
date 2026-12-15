@@ -6,17 +6,31 @@ kanrei_elective = {
 				limit = {
 					OR = {
 						this = title:e_japan.holder
-						is_councillor_of = title:e_japan.holder
+						AND = {
+							is_house_head = yes
+							exists = house
+							is_target_in_global_variable_list = {
+								name = nanbokucho_kanrei_houses
+								target = house
+							}
+						}
 					}
 				}
 			}
-			kanrei_electors_shogun_and_councillors = {
+			kanrei_electors_shogun_and_kanrei_heads = {
 				type = holder_dynasty
 				limit = {
 					is_ruler = yes
 					OR = {
 						this = title:e_japan.holder
-						is_councillor_of = title:e_japan.holder
+						AND = {
+							is_house_head = yes
+							exists = house
+							is_target_in_global_variable_list = {
+								name = nanbokucho_kanrei_houses
+								target = house
+							}
+						}
 					}
 				}
 			}
@@ -26,14 +40,9 @@ kanrei_elective = {
 	elector_vote_strength = {
 		base = 1
 		modifier = {
-			add = 3
+			add = 1
 			desc = nanbokucho_kanrei_vote_shogun
 			this = title:e_japan.holder
-		}
-		modifier = {
-			add = 1
-			desc = nanbokucho_kanrei_vote_councillor
-			is_councillor_of = title:e_japan.holder
 		}
 	}
 

@@ -48,11 +48,73 @@ nanbokucho_situation.1000 = {
                 trigger = { house ?= house:house_houjou }
                 desc = nanbokucho_situation.1000.desc.houjou
             }
+            triggered_desc = {
+                trigger = {
+                    exists = scope:nanbokucho_kanrei_victory
+                    character:jap_kou_no_moronao ?= root
+                }
+                desc = nanbokucho_situation.1000.desc.moronao
+            }
+            triggered_desc = {
+                trigger = {
+                    exists = scope:nanbokucho_kanrei_victory
+                    character:jap_ashikaga_tadayoshi ?= root
+                }
+                desc = nanbokucho_situation.1000.desc.tadayoshi
+            }
+            triggered_desc = {
+                trigger = {
+                    exists = scope:nanbokucho_kanrei_victory
+                    house ?= house:house_hosokawa
+                }
+                desc = nanbokucho_situation.1000.desc.hosokawa
+            }
+            triggered_desc = {
+                trigger = { exists = scope:nanbokucho_kanrei_victory }
+                desc = nanbokucho_situation.1000.desc.kanrei
+            }
             desc = nanbokucho_situation.1000.desc
         }
     }
     theme = court
-    option = { name = nanbokucho_situation.1000.a }
+    option = {
+        name = {
+            trigger = {
+                exists = scope:nanbokucho_kanrei_victory
+                character:jap_kou_no_moronao ?= root
+            }
+            text = nanbokucho_situation.1000.a.moronao
+        }
+        name = {
+            trigger = {
+                exists = scope:nanbokucho_kanrei_victory
+                character:jap_ashikaga_tadayoshi ?= root
+            }
+            text = nanbokucho_situation.1000.a.tadayoshi
+        }
+        name = {
+            trigger = {
+                exists = scope:nanbokucho_kanrei_victory
+                house ?= house:house_hosokawa
+            }
+            text = nanbokucho_situation.1000.a.hosokawa
+        }
+        name = {
+            trigger = {
+                exists = scope:nanbokucho_kanrei_victory
+                NOR = {
+                    character:jap_kou_no_moronao ?= root
+                    character:jap_ashikaga_tadayoshi ?= root
+                    house ?= house:house_hosokawa
+                }
+            }
+            text = nanbokucho_situation.1000.a.kanrei
+        }
+        name = {
+            trigger = { NOT = { exists = scope:nanbokucho_kanrei_victory } }
+            text = nanbokucho_situation.1000.a
+        }
+    }
 }
 
 nanbokucho_situation.1001 = {
@@ -65,6 +127,62 @@ nanbokucho_situation.1001 = {
             triggered_desc = {
                 trigger = { house ?= house:house_houjou }
                 desc = nanbokucho_situation.1001.desc.houjou
+            }
+            triggered_desc = {
+                trigger = {
+                    exists = scope:nanbokucho_kanrei_victory
+                    scope:nanbokucho_north_shogun ?= root
+                    scope:nanbokucho_winner ?= character:jap_kou_no_moronao
+                }
+                desc = nanbokucho_situation.1001.desc.moronao.shogun
+            }
+            triggered_desc = {
+                trigger = {
+                    exists = scope:nanbokucho_kanrei_victory
+                    scope:nanbokucho_winner ?= character:jap_kou_no_moronao
+                }
+                desc = nanbokucho_situation.1001.desc.moronao
+            }
+            triggered_desc = {
+                trigger = {
+                    exists = scope:nanbokucho_kanrei_victory
+                    scope:nanbokucho_north_shogun ?= root
+                    scope:nanbokucho_winner ?= character:jap_ashikaga_tadayoshi
+                }
+                desc = nanbokucho_situation.1001.desc.tadayoshi.shogun
+            }
+            triggered_desc = {
+                trigger = {
+                    exists = scope:nanbokucho_kanrei_victory
+                    scope:nanbokucho_winner ?= character:jap_ashikaga_tadayoshi
+                }
+                desc = nanbokucho_situation.1001.desc.tadayoshi
+            }
+            triggered_desc = {
+                trigger = {
+                    exists = scope:nanbokucho_kanrei_victory
+                    scope:nanbokucho_north_shogun ?= root
+                    scope:nanbokucho_winner ?= { house ?= house:house_hosokawa }
+                }
+                desc = nanbokucho_situation.1001.desc.hosokawa.shogun
+            }
+            triggered_desc = {
+                trigger = {
+                    exists = scope:nanbokucho_kanrei_victory
+                    scope:nanbokucho_winner ?= { house ?= house:house_hosokawa }
+                }
+                desc = nanbokucho_situation.1001.desc.hosokawa
+            }
+            triggered_desc = {
+                trigger = {
+                    exists = scope:nanbokucho_kanrei_victory
+                    scope:nanbokucho_north_shogun ?= root
+                }
+                desc = nanbokucho_situation.1001.desc.kanrei.shogun
+            }
+            triggered_desc = {
+                trigger = { exists = scope:nanbokucho_kanrei_victory }
+                desc = nanbokucho_situation.1001.desc.kanrei
             }
             desc = nanbokucho_situation.1001.desc
         }

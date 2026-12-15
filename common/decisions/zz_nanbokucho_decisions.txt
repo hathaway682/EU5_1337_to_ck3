@@ -121,7 +121,58 @@ nanbokucho_seek_peace_decision = {
 
 nanbokucho_north_unification_decision = {
     picture = { reference = "gfx/interface/illustrations/decisions/decision_found_kingdom.dds" }
-    desc = nanbokucho_north_unification_decision_desc
+    desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = {
+                    has_variable = nanbokucho_north_leader
+                    NOT = { has_title = title:e_japan }
+                    title:e_japan.holder ?= {
+                        has_diarchy_type = nanbokucho_shogunate_regency
+                        diarch ?= root
+                    }
+                    character:jap_kou_no_moronao ?= root
+                }
+                desc = nanbokucho_north_unification_decision_desc.moronao
+            }
+            triggered_desc = {
+                trigger = {
+                    has_variable = nanbokucho_north_leader
+                    NOT = { has_title = title:e_japan }
+                    title:e_japan.holder ?= {
+                        has_diarchy_type = nanbokucho_shogunate_regency
+                        diarch ?= root
+                    }
+                    character:jap_ashikaga_tadayoshi ?= root
+                }
+                desc = nanbokucho_north_unification_decision_desc.tadayoshi
+            }
+            triggered_desc = {
+                trigger = {
+                    has_variable = nanbokucho_north_leader
+                    NOT = { has_title = title:e_japan }
+                    title:e_japan.holder ?= {
+                        has_diarchy_type = nanbokucho_shogunate_regency
+                        diarch ?= root
+                    }
+                    house ?= house:house_hosokawa
+                }
+                desc = nanbokucho_north_unification_decision_desc.hosokawa
+            }
+            triggered_desc = {
+                trigger = {
+                    has_variable = nanbokucho_north_leader
+                    NOT = { has_title = title:e_japan }
+                    title:e_japan.holder ?= {
+                        has_diarchy_type = nanbokucho_shogunate_regency
+                        diarch ?= root
+                    }
+                }
+                desc = nanbokucho_north_unification_decision_desc.kanrei
+            }
+            desc = nanbokucho_north_unification_decision_desc
+        }
+    }
     selection_tooltip = nanbokucho_north_unification_decision_tooltip
     extra_picture = "gfx/interface/illustrations/event_story/tgp_japanese_shogunate.dds"
     decision_group_type = major
@@ -139,7 +190,20 @@ nanbokucho_north_unification_decision = {
             }
         }
         situation:nanbokucho ?= { situation_current_phase = nanbokucho_north_advantage }
-        has_title = title:e_japan
+        custom_tooltip = {
+            text = nanbokucho_north_hold_japan_or_kanrei_tt
+            OR = {
+                has_title = title:e_japan
+                AND = {
+                    has_variable = nanbokucho_north_leader
+                    title:e_japan.holder ?= {
+                        nanbokucho_is_north_trigger = yes
+                        has_diarchy_type = nanbokucho_shogunate_regency
+                        diarch ?= root
+                    }
+                }
+            }
+        }
         custom_tooltip = {
             text = nanbokucho_north_c_yamashiro_control_tt
             title:c_yamashiro.holder ?= { nanbokucho_is_north_trigger = yes }
@@ -165,6 +229,17 @@ nanbokucho_north_unification_decision = {
         dynasty ?= { add_dynasty_prestige = 10000 }
         custom_tooltip = nanbokucho_ending_involvement_renown_tt
         save_scope_as = nanbokucho_winner
+        title:e_japan.holder ?= { save_scope_as = nanbokucho_north_shogun }
+        if = {
+            limit = {
+                NOT = { has_title = title:e_japan }
+                title:e_japan.holder ?= {
+                    has_diarchy_type = nanbokucho_shogunate_regency
+                    diarch ?= root
+                }
+            }
+            save_scope_value_as = { name = nanbokucho_kanrei_victory value = yes }
+        }
         situation:nanbokucho = {
             every_situation_participant = {
                 limit = { is_ai = no this != scope:nanbokucho_winner }

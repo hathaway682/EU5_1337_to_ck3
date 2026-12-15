@@ -500,6 +500,32 @@ nanbokucho_establish_kanrei_title_effect = {
 		}
 	}
 	nanbokucho_set_shogunate_regent_effect = { REGENT = scope:kanrei_holder_scope }
+	nanbokucho_update_kanrei_title_name_effect = yes
+}
+
+# Updates k_shogunate_kanrei's dynamic display name to match the sitting Kanrei's house.
+nanbokucho_update_kanrei_title_name_effect = {
+	if = {
+		limit = {
+			title:k_shogunate_kanrei.holder ?= {
+				is_alive = yes
+				exists = house
+			}
+		}
+		title:k_shogunate_kanrei.holder = { save_scope_as = kanrei_holder_for_name }
+		title:k_shogunate_kanrei = {
+			if = {
+				limit = {
+					NOT = { var:nanbokucho_kanrei_named_house ?= scope:kanrei_holder_for_name.house }
+				}
+				set_variable = {
+					name = nanbokucho_kanrei_named_house
+					value = scope:kanrei_holder_for_name.house
+				}
+				set_title_name_dynamic = nanbokucho_kanrei_house_title_name
+			}
+		}
+	}
 }
 
 nanbokucho_dispatch_0107_notifications_effect = {
