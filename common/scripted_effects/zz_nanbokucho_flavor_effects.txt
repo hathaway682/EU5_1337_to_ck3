@@ -342,20 +342,22 @@ nanbokucho_set_shogunate_regent_effect = {
 			}
 			try_start_diarchy = nanbokucho_shogunate_regency
 		}
-		if = {
-			limit = { exists = diarch }
-			diarch = { remove_variable = nanbokucho_designated_regent_char }
-		}
-		if = {
-			limit = { character:jap_ashikaga_tadayoshi ?= { is_alive = yes } }
-			character:jap_ashikaga_tadayoshi = { remove_variable = nanbokucho_designated_regent_char }
-		}
-		if = {
-			limit = { character:jap_kou_no_moronao ?= { is_alive = yes } }
-			character:jap_kou_no_moronao = { remove_variable = nanbokucho_designated_regent_char }
-		}
-		$REGENT$ = {
-			set_variable = { name = nanbokucho_designated_regent_char value = yes }
+		hidden_effect = {
+			if = {
+				limit = { exists = diarch }
+				diarch = { remove_variable = nanbokucho_designated_regent_char }
+			}
+			if = {
+				limit = { character:jap_ashikaga_tadayoshi ?= { is_alive = yes } }
+				character:jap_ashikaga_tadayoshi = { remove_variable = nanbokucho_designated_regent_char }
+			}
+			if = {
+				limit = { character:jap_kou_no_moronao ?= { is_alive = yes } }
+				character:jap_kou_no_moronao = { remove_variable = nanbokucho_designated_regent_char }
+			}
+			$REGENT$ = {
+				set_variable = { name = nanbokucho_designated_regent_char value = yes }
+			}
 		}
 		set_diarch = $REGENT$
 	}
@@ -719,5 +721,49 @@ nanbokucho_start_moronao_rebellion_effect = {
 				}
 			}
 		}
+	}
+}
+
+# Appoints or transfers the Shogunate regency (and k_shogunate_kanrei once formalized).
+nanbokucho_appoint_shogunate_regent_effect = {
+	$SHOGUN$ = { save_scope_as = nanbokucho_regent_shogun }
+	$REGENT$ = { save_scope_as = nanbokucho_new_regent }
+	if = {
+		limit = { has_global_variable = nanbokucho_kanrei_formalized }
+		if = {
+			limit = { NOT = { title:k_shogunate_kanrei.holder ?= scope:nanbokucho_new_regent } }
+			create_title_and_vassal_change = {
+				type = appointment
+				save_scope_as = kanrei_appoint_change
+				add_claim_on_loss = no
+			}
+			title:k_shogunate_kanrei = {
+				change_title_holder = {
+					holder = scope:nanbokucho_new_regent
+					change = scope:kanrei_appoint_change
+				}
+			}
+			if = {
+				limit = {
+					scope:nanbokucho_new_regent = {
+						is_ruler = yes
+						exists = liege
+						liege != scope:nanbokucho_regent_shogun
+					}
+				}
+				scope:nanbokucho_new_regent = {
+					change_liege = {
+						liege = scope:nanbokucho_regent_shogun
+						change = scope:kanrei_appoint_change
+					}
+				}
+			}
+			resolve_title_and_vassal_change = scope:kanrei_appoint_change
+		}
+		nanbokucho_set_shogunate_regent_effect = { REGENT = scope:nanbokucho_new_regent }
+		hidden_effect = { nanbokucho_update_kanrei_title_name_effect = yes }
+	}
+	else = {
+		nanbokucho_set_shogunate_regent_effect = { REGENT = scope:nanbokucho_new_regent }
 	}
 }

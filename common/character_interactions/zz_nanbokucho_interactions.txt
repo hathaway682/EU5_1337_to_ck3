@@ -432,3 +432,562 @@ start_nanbokucho_replace_ruler_interaction = {
         }
     }
 }
+
+nanbokucho_replace_regent_interaction = {
+	category = interaction_category_diarch
+	common_interaction = yes
+	icon = icon_declare_me_regent
+	interface_priority = 55
+
+	name = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { has_global_variable = nanbokucho_kanrei_formalized }
+				desc = nanbokucho_replace_regent_interaction_kanrei
+			}
+			desc = nanbokucho_replace_regent_interaction
+		}
+	}
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { has_global_variable = nanbokucho_kanrei_formalized }
+				desc = nanbokucho_replace_regent_interaction_kanrei_desc
+			}
+			desc = nanbokucho_replace_regent_interaction_desc
+		}
+	}
+
+	is_valid = {
+		scope:actor ?= { tnh_non_wilderness_character_trigger = yes }
+		scope:recipient ?= { tnh_non_wilderness_character_trigger = yes }
+	}
+
+	is_shown = {
+		scope:actor ?= { tnh_non_wilderness_character_trigger = yes }
+		scope:recipient ?= { tnh_non_wilderness_character_trigger = yes }
+		scope:actor != scope:recipient
+		scope:actor = {
+			has_title = title:e_japan
+			has_diarchy_type = nanbokucho_shogunate_regency
+			NOT = { diarch ?= scope:recipient }
+		}
+		scope:recipient = {
+			is_adult = yes
+			NOT = { nanbokucho_is_emperor_trigger = yes }
+			NOT = { nanbokucho_is_south_trigger = yes }
+			OR = {
+				is_vassal_or_below_of = scope:actor
+				is_courtier_of = scope:actor
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		scope:actor = {
+			is_adult = yes
+			is_imprisoned = no
+			is_incapable = no
+		}
+		scope:recipient = {
+			is_imprisoned = no
+			is_incapable = no
+			is_diarch_valid_trigger = yes
+			NOT = { is_at_war_with = scope:actor }
+		}
+		trigger_if = {
+			limit = { has_global_variable = nanbokucho_kanrei_formalized }
+			custom_tooltip = {
+				text = nanbokucho_regent_must_be_kanrei_house_tt
+				scope:recipient = {
+					exists = house
+					is_target_in_global_variable_list = {
+						name = nanbokucho_kanrei_houses
+						target = house
+					}
+				}
+			}
+			custom_tooltip = {
+				text = nanbokucho_kanrei_must_be_landed_vassal_tt
+				scope:recipient = {
+					is_ruler = yes
+					highest_held_title_tier >= tier_county
+					is_vassal_or_below_of = scope:actor
+				}
+			}
+		}
+		trigger_else = {
+			custom_tooltip = {
+				text = nanbokucho_regent_must_be_direct_vassal_tt
+				scope:recipient = {
+					OR = {
+						liege ?= scope:actor
+						is_courtier_of = scope:actor
+					}
+				}
+			}
+		}
+	}
+
+	cooldown = { years = 3 }
+	cost = { prestige = 150 }
+	auto_accept = yes
+
+	on_accept = {
+		scope:actor = {
+			diarch ?= {
+				if = {
+					limit = {
+						this != scope:recipient
+						is_alive = yes
+					}
+					save_scope_as = nanbokucho_former_regent
+				}
+			}
+		}
+		nanbokucho_appoint_shogunate_regent_effect = {
+			SHOGUN = scope:actor
+			REGENT = scope:recipient
+		}
+		scope:recipient = {
+			add_opinion = {
+				target = scope:actor
+				modifier = compliment_opinion
+				opinion = 25
+			}
+		}
+		if = {
+			limit = { exists = scope:nanbokucho_former_regent }
+			scope:nanbokucho_former_regent = {
+				add_opinion = {
+					target = scope:actor
+					modifier = insult_opinion
+					opinion = -30
+				}
+			}
+		}
+	}
+
+	ai_targets = {
+		ai_recipients = vassals
+		max = 15
+	}
+	ai_frequency_by_tier = { barony = 0 county = 0 duchy = 0 kingdom = 0 empire = 24 hegemony = 0 }
+
+	ai_potential = {
+		has_title = title:e_japan
+		has_diarchy_type = nanbokucho_shogunate_regency
+		OR = {
+			NOT = { exists = diarch }
+			diarch = {
+				OR = {
+					is_diarch_valid_trigger = no
+					is_imprisoned_by = root
+					has_relation_rival = root
+					has_relation_nemesis = root
+					opinion = { target = root value <= -40 }
+				}
+			}
+		}
+		trigger_if = {
+			limit = {
+				exists = diarch
+				exists = situation:nanbokucho
+				NOT = { has_global_variable = nanbokucho_kanno_disturbance_occurred }
+			}
+			diarch = {
+				OR = {
+					is_diarch_valid_trigger = no
+					is_imprisoned_by = root
+				}
+			}
+		}
+	}
+
+	ai_will_do = {
+		base = -20
+		modifier = {
+			add = 40
+			scope:actor = { NOT = { exists = diarch } }
+		}
+		modifier = {
+			add = 40
+			scope:actor.diarch ?= {
+				OR = {
+					is_diarch_valid_trigger = no
+					is_imprisoned_by = scope:actor
+				}
+			}
+		}
+		modifier = {
+			add = 25
+			scope:actor = {
+				OR = {
+					is_close_family_of = scope:recipient
+					has_relation_friend = scope:recipient
+					has_relation_best_friend = scope:recipient
+				}
+			}
+		}
+		modifier = {
+			add = 20
+			has_global_variable = nanbokucho_kanrei_formalized
+			scope:recipient = { is_house_head = yes }
+		}
+		modifier = {
+			add = -100
+			scope:actor.diarch ?= {
+				is_diarch_valid_trigger = yes
+				NOT = { is_imprisoned_by = scope:actor }
+				opinion = { target = scope:actor value >= 0 }
+			}
+		}
+		modifier = {
+			factor = 0
+			scope:actor = {
+				OR = {
+					opinion = { target = scope:recipient value < 0 }
+					has_relation_rival = scope:recipient
+					has_relation_nemesis = scope:recipient
+				}
+			}
+		}
+	}
+}
+
+nanbokucho_declare_me_regent_interaction = {
+	category = interaction_category_diarch
+	common_interaction = yes
+	icon = icon_declare_me_regent
+	filter_tags = { admin_liege }
+	interface_priority = 20
+	ai_maybe = yes
+	ai_min_reply_days = 4
+	ai_max_reply_days = 9
+	popup_on_receive = yes
+	pause_on_receive = yes
+
+	name = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { has_global_variable = nanbokucho_kanrei_formalized }
+				desc = nanbokucho_declare_me_regent_interaction_kanrei
+			}
+			desc = nanbokucho_declare_me_regent_interaction
+		}
+	}
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { has_global_variable = nanbokucho_kanrei_formalized }
+				desc = nanbokucho_declare_me_regent_interaction_kanrei_desc
+			}
+			desc = nanbokucho_declare_me_regent_interaction_desc
+		}
+	}
+
+	notification_text = DECLARE_ME_REGENT_PROPOSAL
+
+	is_valid = {
+		scope:actor ?= { tnh_non_wilderness_character_trigger = yes }
+		scope:recipient ?= { tnh_non_wilderness_character_trigger = yes }
+	}
+
+	is_shown = {
+		scope:actor ?= { tnh_non_wilderness_character_trigger = yes }
+		scope:recipient ?= { tnh_non_wilderness_character_trigger = yes }
+		scope:actor != scope:recipient
+		scope:recipient = {
+			has_title = title:e_japan
+			has_diarchy_type = nanbokucho_shogunate_regency
+		}
+		scope:actor = {
+			is_vassal_or_below_of = scope:recipient
+			NOT = { nanbokucho_is_emperor_trigger = yes }
+			NOT = { nanbokucho_is_south_trigger = yes }
+			NOT = { is_diarch_of_target = scope:recipient }
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		scope:actor = {
+			is_adult = yes
+			is_imprisoned = no
+			is_incapable = no
+			is_diarch_valid_trigger = yes
+			NOT = { is_at_war_with = scope:recipient }
+		}
+		trigger_if = {
+			limit = { has_global_variable = nanbokucho_kanrei_formalized }
+			custom_tooltip = {
+				text = nanbokucho_regent_must_be_kanrei_house_tt
+				scope:actor = {
+					exists = house
+					is_target_in_global_variable_list = {
+						name = nanbokucho_kanrei_houses
+						target = house
+					}
+				}
+			}
+			custom_tooltip = {
+				text = nanbokucho_kanrei_must_be_landed_vassal_tt
+				scope:actor = {
+					is_ruler = yes
+					highest_held_title_tier >= tier_county
+				}
+			}
+		}
+		trigger_else = {
+			custom_tooltip = {
+				text = nanbokucho_self_regent_must_be_direct_vassal_tt
+				scope:actor = { liege ?= scope:recipient }
+			}
+		}
+	}
+
+	cooldown_against_recipient = { years = 5 }
+	cost = { prestige = 300 }
+
+	send_options_exclusive = no
+	send_option = {
+		is_valid = {
+			scope:actor = { has_usable_hook = scope:recipient }
+		}
+		flag = hook
+		localization = GENERIC_SPEND_A_HOOK
+	}
+	should_use_extra_icon = {
+		scope:actor = { has_usable_hook = scope:recipient }
+	}
+	extra_icon = "gfx/interface/icons/character_interactions/hook_icon.dds"
+
+	auto_accept = {
+		scope:recipient = {
+			custom_description = {
+				text = "spending_hook"
+				subject = scope:actor
+				object = scope:recipient
+				scope:hook = yes
+			}
+		}
+	}
+
+	on_accept = {
+		scope:recipient = {
+			diarch ?= {
+				if = {
+					limit = {
+						this != scope:actor
+						is_alive = yes
+					}
+					save_scope_as = nanbokucho_former_regent
+				}
+			}
+		}
+		scope:actor = {
+			send_interface_toast = {
+				type = event_toast_effect_good
+				title = nanbokucho_declare_me_regent_interaction.tt.success
+				left_icon = scope:recipient
+				nanbokucho_appoint_shogunate_regent_effect = {
+					SHOGUN = scope:recipient
+					REGENT = scope:actor
+				}
+			}
+			if = {
+				limit = {
+					scope:hook = yes
+					has_usable_hook = scope:recipient
+				}
+				use_hook = scope:recipient
+				reverse_add_opinion = {
+					target = scope:recipient
+					modifier = suspicion_opinion
+					opinion = -20
+				}
+			}
+		}
+		if = {
+			limit = { exists = scope:nanbokucho_former_regent }
+			scope:nanbokucho_former_regent = {
+				add_opinion = {
+					target = scope:actor
+					modifier = insult_opinion
+					opinion = -30
+				}
+				add_opinion = {
+					target = scope:recipient
+					modifier = insult_opinion
+					opinion = -15
+				}
+			}
+		}
+	}
+
+	on_decline = {
+		scope:actor = {
+			send_interface_toast = {
+				type = event_toast_effect_bad
+				title = nanbokucho_declare_me_regent_interaction.tt.failure
+				left_icon = scope:recipient
+				if = {
+					limit = { is_ai = yes }
+					add_opinion = {
+						target = scope:recipient
+						modifier = insult_opinion
+						opinion = -30
+					}
+				}
+			}
+		}
+	}
+
+	ai_accept = {
+		base = -30
+		modifier = {
+			desc = declare_me_regent_interaction.tt.opinion_of_current_regent
+			exists = scope:recipient.diarch
+			add = {
+				scope:recipient = {
+					diarch = { save_temporary_scope_as = diarch_incumbent_temp }
+					save_temporary_opinion_value_as = {
+						name = recipient_diarch_opinion_temp
+						target = scope:diarch_incumbent_temp
+					}
+					add = scope:recipient_diarch_opinion_temp
+					multiply = -0.5
+				}
+			}
+		}
+		opinion_modifier = {
+			who = scope:recipient
+			opinion_target = scope:actor
+			multiplier = 0.5
+		}
+		ai_value_modifier = {
+			ai_boldness = -0.35
+			ai_energy = -0.25
+		}
+		modifier = {
+			add = 25
+			desc = declare_me_regent_interaction.tt.actor_is.close_family
+			is_close_family_of = scope:actor
+			NOT = { diarch ?= { is_close_family_of = scope:recipient } }
+		}
+		modifier = {
+			add = 15
+			desc = declare_me_regent_interaction.tt.actor_is.extended_family
+			is_extended_family_of = scope:actor
+			NOT = { diarch ?= { is_extended_family_of = scope:recipient } }
+		}
+		modifier = {
+			add = 10
+			desc = declare_me_regent_interaction.tt.actor_is.house_member
+			house ?= scope:actor.house
+			NOT = { is_close_or_extended_family_of = scope:actor }
+			NOT = { diarch ?= { house ?= scope:recipient.house } }
+		}
+		modifier = {
+			add = 25
+			desc = declare_me_regent_interaction.tt.actor_is.positive_relationship
+			has_any_good_relationship_with_character_trigger = { CHARACTER = scope:actor }
+		}
+		modifier = {
+			add = -30
+			desc = declare_me_regent_interaction.tt.actor_is.negative_relationship
+			has_any_bad_relationship_with_character_trigger = { CHARACTER = scope:actor }
+		}
+		modifier = {
+			add = 20
+			desc = nanbokucho_kanrei_heir_accept_bonus_tt
+			has_global_variable = nanbokucho_kanrei_formalized
+			title:k_shogunate_kanrei.current_heir ?= scope:actor
+		}
+		modifier = {
+			add = 15
+			desc = nanbokucho_stronger_than_regent_tt
+			exists = scope:recipient.diarch
+			scope:actor.max_military_strength > scope:recipient.diarch.max_military_strength
+		}
+	}
+
+	ai_targets = {
+		ai_recipients = liege
+		ai_recipients = top_liege
+	}
+	ai_frequency_by_tier = { barony = 0 county = 60 duchy = 36 kingdom = 36 empire = 0 hegemony = 0 }
+
+	ai_potential = {
+		is_adult = yes
+		is_imprisoned = no
+		is_incapable = no
+		OR = {
+			has_global_variable = nanbokucho_kanno_disturbance_occurred
+			current_date >= 1353.1.1
+			NOT = { exists = situation:nanbokucho }
+		}
+		NOR = {
+			has_trait = content
+			has_trait = humble
+			has_trait = lazy
+		}
+		OR = {
+			has_trait = ambitious
+			has_trait = arrogant
+			is_close_or_extended_family_of = top_liege
+			any_relation = {
+				is_diarch_of_target = root.top_liege
+				type = rival
+			}
+			AND = {
+				has_global_variable = nanbokucho_kanrei_formalized
+				is_house_head = yes
+				exists = house
+				is_target_in_global_variable_list = {
+					name = nanbokucho_kanrei_houses
+					target = house
+				}
+			}
+		}
+	}
+
+	ai_will_do = {
+		base = -15
+		ai_value_modifier = {
+			ai_boldness = 0.4
+			ai_energy = 0.3
+		}
+		modifier = {
+			add = 20
+			has_trait = ambitious
+		}
+		modifier = {
+			add = 15
+			has_trait = arrogant
+		}
+		modifier = {
+			add = 20
+			OR = {
+				any_close_or_extended_family_member = { this = scope:recipient }
+				has_global_variable = nanbokucho_kanrei_formalized
+			}
+		}
+		modifier = {
+			add = -25
+			scope:recipient.diarch ?= {
+				opinion = { target = scope:actor value >= 0 }
+			}
+		}
+		modifier = {
+			factor = 0
+			scope:recipient.diarch ?= {
+				OR = {
+					has_any_good_relationship_with_character_trigger = { CHARACTER = scope:actor }
+					opinion = { target = scope:actor value >= 50 }
+				}
+			}
+		}
+	}
+}
