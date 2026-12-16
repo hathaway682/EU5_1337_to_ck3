@@ -202,6 +202,7 @@ nanbokucho_flavor.0102 = {
 		name = nanbokucho_flavor.0102.b
 		every_vassal = {
 			limit = { house ?= { has_house_aspiration_parameter = aspiration_strength } }
+			custom = nanbokucho_every_strength_vassal
 			add_opinion = {
 				target = scope:shogun
 				modifier = nanbokucho_kanno_strength_upset_opinion
@@ -217,6 +218,7 @@ nanbokucho_flavor.0102 = {
 		nanbokucho_set_shogunate_regent_effect = { REGENT = scope:tadayoshi }
 		every_vassal = {
 			limit = { house ?= { has_house_aspiration_parameter = aspiration_strength } }
+			custom = nanbokucho_every_strength_vassal
 			add_opinion = {
 				target = scope:shogun
 				modifier = nanbokucho_dismissed_moronao_opinion
@@ -230,12 +232,13 @@ nanbokucho_flavor.0102 = {
 				}
 			}
 			set_global_variable = { name = nanbokucho_moronao_rebellion_active value = yes }
-			war_for_revoke_effect = {
+			nanbokucho_start_moronao_rebellion_effect = {
 				LIEGE = scope:shogun
 				REBEL = scope:moronao
 			}
-			custom_tooltip = nanbokucho_flavor.0102.c.tt
 		}
+		custom_tooltip = nanbokucho_flavor.0102.c.tt
+		custom_tooltip = nanbokucho_moronao_rebellion_starts_tt
 		ai_chance = { base = 15 }
 	}
 }
@@ -1218,15 +1221,8 @@ nanbokucho_flavor.0109 = {
 		name = nanbokucho_flavor.0109.b
 		scope:shogun = {
 			every_vassal = {
-				limit = {
-					house ?= { has_house_aspiration_parameter = aspiration_strength }
-					NOT = { has_character_flag = nanbokucho_kanno_unpunished_opinion_flag }
-				}
-				add_character_flag = nanbokucho_kanno_unpunished_opinion_flag
-				add_opinion = {
-					target = scope:shogun
-					modifier = nanbokucho_kanno_unpunished_severe_opinion
-				}
+				limit = { house ?= { has_house_aspiration_parameter = aspiration_strength } }
+				add_to_temporary_list = kanno_unpunished_opinion_targets
 			}
 		}
 		house:house_kou = {
@@ -1238,48 +1234,20 @@ nanbokucho_flavor.0109 = {
 						top_liege ?= scope:shogun
 						liege ?= scope:shogun
 					}
-					NOT = { has_character_flag = nanbokucho_kanno_unpunished_opinion_flag }
 				}
-				add_character_flag = nanbokucho_kanno_unpunished_opinion_flag
+				add_to_temporary_list = kanno_unpunished_opinion_targets
+			}
+		}
+		scope:protester ?= { add_to_temporary_list = kanno_unpunished_opinion_targets }
+		scope:shogun = {
+			every_in_list = {
+				list = kanno_unpunished_opinion_targets
+				custom = nanbokucho_every_kanno_unpunished_target
 				add_opinion = {
 					target = scope:shogun
 					modifier = nanbokucho_kanno_unpunished_severe_opinion
 				}
 			}
-		}
-		if = {
-			limit = { exists = scope:protester }
-			if = {
-				limit = {
-					NOT = { scope:protester = { has_character_flag = nanbokucho_kanno_unpunished_opinion_flag } }
-				}
-				scope:protester = {
-					add_character_flag = nanbokucho_kanno_unpunished_opinion_flag
-					add_opinion = {
-						target = scope:shogun
-						modifier = nanbokucho_kanno_unpunished_severe_opinion
-					}
-				}
-			}
-		}
-		scope:shogun = {
-			every_vassal = {
-				limit = { has_character_flag = nanbokucho_kanno_unpunished_opinion_flag }
-				remove_character_flag = nanbokucho_kanno_unpunished_opinion_flag
-			}
-		}
-		house:house_kou = {
-			every_house_member = {
-				limit = { has_character_flag = nanbokucho_kanno_unpunished_opinion_flag }
-				remove_character_flag = nanbokucho_kanno_unpunished_opinion_flag
-			}
-		}
-		if = {
-			limit = {
-				exists = scope:protester
-				scope:protester = { has_character_flag = nanbokucho_kanno_unpunished_opinion_flag }
-			}
-			scope:protester = { remove_character_flag = nanbokucho_kanno_unpunished_opinion_flag }
 		}
 		set_global_variable = { name = nanbokucho_tadayoshi_may_defect value = yes }
 		trigger_event = { id = nanbokucho_flavor.0103 months = 12 }

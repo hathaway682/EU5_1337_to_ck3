@@ -432,6 +432,7 @@ nanbokucho_expel_tadayoshi_effect = {
 					this != scope:expel_tadayoshi_scope
 					house ?= { has_house_aspiration_parameter = aspiration_ceremony }
 				}
+				custom = nanbokucho_every_ceremony_vassal
 				add_opinion = {
 					target = scope:expel_shogun_scope
 					modifier = nanbokucho_kanno_ceremony_upset_opinion
@@ -553,5 +554,170 @@ nanbokucho_dispatch_0107_notifications_effect = {
 			}
 		}
 		trigger_event = nanbokucho_flavor.0107
+	}
+}
+
+nanbokucho_start_moronao_rebellion_effect = {
+	$LIEGE$ = { save_temporary_scope_as = liege_temp }
+	$REBEL$ = {
+		save_temporary_scope_as = rebel_temp
+		save_scope_value_as = {
+			name = war_for_revocation_flavour
+			value = yes
+		}
+		start_war = {
+			casus_belli = refused_liege_demand_war
+			target = scope:liege_temp
+		}
+	}
+	hidden_effect = {
+		scope:rebel_temp = {
+			add_opinion = {
+				target = scope:liege_temp
+				modifier = attempted_arrest_opinion
+			}
+		}
+		scope:liege_temp = {
+			if = {
+				limit = {
+					NOT = { has_revoke_title_reason = scope:rebel_temp }
+				}
+				every_vassal = {
+					limit = {
+						nanbokucho_can_join_moronao_rebellion_trigger = yes
+						OR = {
+							vassal_would_join_rebel_faction_relation_trigger = yes
+							AND = {
+								scope:liege_temp = {
+									NOR = {
+										has_revoke_title_reason = scope:rebel_temp
+										AND = {
+											government_has_mechanic = administrative
+											scope:rebel_temp = { is_governor = yes }
+											trigger_if = {
+												limit = { has_legitimacy = yes }
+												meets_legitimacy_expectation_of = prev
+											}
+										}
+									}
+								}
+								vassal_would_join_rebel_faction_tyranny_trigger = yes
+							}
+							AND = {
+								opinion = {
+									target = scope:rebel_temp
+									value >= -25
+								}
+								OR = {
+									opinion = {
+										target = scope:liege_temp
+										value <= -50
+									}
+									AND = {
+										has_game_rule = hard_difficulty
+										scope:liege_temp = { is_ai = no }
+										opinion = {
+											target = scope:liege_temp
+											value <= -25
+										}
+									}
+									AND = {
+										has_game_rule = very_hard_difficulty
+										scope:liege_temp = { is_ai = no }
+										opinion = {
+											target = scope:liege_temp
+											value <= 0
+										}
+									}
+								}
+							}
+						}
+						trigger_if = {
+							limit = { exists = house.house_confederation.leading_house.house_head }
+							house.house_confederation.leading_house.house_head = this
+						}
+					}
+					add_to_temporary_list = moronao_joining_vassals
+					if = {
+						limit = {
+							exists = house.house_confederation.leading_house.house_head
+							house.house_confederation.leading_house.house_head = this
+						}
+						house.house_confederation = {
+							every_confederation_member_house = {
+								limit = { exists = house_head }
+								house_head = {
+									if = {
+										limit = {
+											is_vassal_or_below_of = scope:liege_temp
+											nanbokucho_can_join_moronao_rebellion_trigger = yes
+										}
+										add_to_temporary_list = moronao_joining_vassals
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				scope:rebel_temp = { exists = house.house_confederation }
+				OR = {
+					NOT = { exists = scope:rebel_temp.house.house_confederation.leading_house }
+					NOT = { exists = scope:liege_temp.house }
+					scope:rebel_temp.house.house_confederation.leading_house != scope:liege_temp.house
+				}
+			}
+			scope:rebel_temp.house.house_confederation = {
+				every_confederation_member_house = {
+					limit = { exists = house_head }
+					house_head = {
+						if = {
+							limit = {
+								is_vassal_or_below_of = scope:liege_temp
+								nanbokucho_can_join_moronao_rebellion_trigger = yes
+							}
+							add_to_temporary_list = moronao_joining_vassals
+						}
+					}
+				}
+			}
+		}
+		scope:rebel_temp = {
+			every_character_war = {
+				limit = {
+					using_cb = refused_liege_demand_war
+					casus_belli = {
+						primary_attacker = scope:rebel_temp
+						primary_defender = scope:liege_temp
+					}
+				}
+				save_temporary_scope_as = moronao_war_temp
+			}
+		}
+		if = {
+			limit = { exists = scope:moronao_war_temp }
+			every_in_list = {
+				list = moronao_joining_vassals
+				if = {
+					limit = {
+						NOT = { scope:moronao_war_temp = { is_participant = prev } }
+					}
+					save_temporary_scope_as = joining_vassal_temp
+					scope:moronao_war_temp = {
+						set_called_to = scope:joining_vassal_temp
+						add_attacker = scope:joining_vassal_temp
+					}
+					scope:liege_temp = {
+						add_opinion = {
+							target = scope:joining_vassal_temp
+							modifier = rebellious_vassal_opinion
+						}
+					}
+				}
+			}
+		}
 	}
 }

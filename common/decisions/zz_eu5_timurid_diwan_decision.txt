@@ -29,6 +29,33 @@ eu5_reform_timurid_diwan_decision = {
 	is_valid = {
 		government_has_flag = government_is_nomadic
 		is_at_war = no
+		custom_tooltip = {
+			text = you_are_the_culture_head
+			culture = {
+				culture_head = root
+			}
+		}
+		OR = {
+			has_realm_law = nomadic_authority_4
+			has_realm_law = nomadic_authority_5
+		}
+		custom_tooltip = {
+			text = steppe_admin_kingdom_requirement
+			any_realm_de_jure_kingdom = {
+				count >= 3
+				root = {
+					completely_controls = prev
+				}
+				title_capital_county.title_province ?= {
+					OR = {
+						has_holding_type = castle_holding
+						has_holding_type = city_holding
+						has_holding_type = church_holding
+						has_holding_type = temple_citadel_holding
+					}
+				}
+			}
+		}
 	}
 
 	is_valid_showing_failures_only = {
@@ -62,8 +89,6 @@ eu5_reform_timurid_diwan_decision = {
 					completely_controls = title:k_persia
 					completely_controls = title:k_makran
 					completely_controls = title:k_mesopotamia
-					completely_controls = title:k_armenia
-					completely_controls = title:k_georgia
 				}
 			}
 		}

@@ -113,6 +113,33 @@ eu5_reform_genghis_heir_diwan_decision = {
 	is_valid = {
 		government_has_flag = government_is_nomadic
 		is_at_war = no
+		custom_tooltip = {
+			text = you_are_the_culture_head
+			culture = {
+				culture_head = root
+			}
+		}
+		OR = {
+			has_realm_law = nomadic_authority_4
+			has_realm_law = nomadic_authority_5
+		}
+		custom_tooltip = {
+			text = steppe_admin_kingdom_requirement
+			any_realm_de_jure_kingdom = {
+				count >= 3
+				root = {
+					completely_controls = prev
+				}
+				title_capital_county.title_province ?= {
+					OR = {
+						has_holding_type = castle_holding
+						has_holding_type = city_holding
+						has_holding_type = church_holding
+						has_holding_type = temple_citadel_holding
+					}
+				}
+			}
+		}
 	}
 
 	is_valid_showing_failures_only = {
@@ -122,6 +149,7 @@ eu5_reform_genghis_heir_diwan_decision = {
 	}
 
 	effect = {
+		save_scope_as = genghis_heir
 		add_to_global_variable_list = {
 			name = unavailable_unique_decisions
 			target = flag:flag_eu5_reform_genghis_heir_diwan
@@ -178,8 +206,17 @@ eu5_sponsor_genghis_heir_renaissance_decision = {
 			text = eu5_capital_no_special_district_slot_tt
 			capital_province = { has_special_district_slot = no }
 		}
-		NOT = { government_has_flag = government_is_nomadic }
+		custom_tooltip = {
+			text = eu5_not_nomadic_government_tt
+			NOT = { government_has_flag = government_is_nomadic }
+		}
 		is_at_war = no
+		custom_tooltip = {
+			text = you_are_the_culture_head
+			culture = {
+				culture_head = root
+			}
+		}
 		prestige_level >= 4
 	}
 

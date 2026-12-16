@@ -235,3 +235,24 @@ nanbokucho_involvement_position = {
     min = 1
     round = yes
 }
+
+nanbokucho_num_ceremony_vassals = {
+    value = 0
+    every_vassal = {
+        limit = {
+            NOT = { this ?= character:jap_ashikaga_tadayoshi }
+            house ?= { has_house_aspiration_parameter = aspiration_ceremony }
+        }
+        add = 1
+    }
+}
+
+nanbokucho_num_strength_vassals = {
+    value = 0
+    every_vassal = {
+        limit = {
+            house ?= { has_house_aspiration_parameter = aspiration_strength }
+        }
+        add = 1
+    }
+}
