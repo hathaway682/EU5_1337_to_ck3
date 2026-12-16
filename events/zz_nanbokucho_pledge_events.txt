@@ -1,0 +1,689 @@
+namespace = nanbokucho_pledge
+
+scripted_effect nanbokucho_pledge_grant_legitimacy_effect = {
+	if = {
+		limit = {
+			NOT = {
+				has_variable_list = nanbokucho_loyalty_pledged_houses
+				is_target_in_variable_list = {
+					name = nanbokucho_loyalty_pledged_houses
+					target = scope:nanbokucho_pledge_vassal.house
+				}
+			}
+		}
+		add_legitimacy = scope:nanbokucho_pledge_vassal.pledge_loyalty_to_liege_grant_legitimacy_value
+		add_to_variable_list = {
+			name = nanbokucho_loyalty_pledged_houses
+			target = scope:nanbokucho_pledge_vassal.house
+		}
+	}
+}
+
+scripted_effect nanbokucho_pledge_clear_variable_effect = {
+	current_travel_plan ?= {
+		if = {
+			limit = { is_paused = yes }
+			resume_travel_plan = yes
+		}
+	}
+	if = {
+		limit = { has_character_flag = nanbokucho_pledge_loyalty_south_in_progress }
+		remove_character_flag = nanbokucho_pledge_loyalty_south_in_progress
+	}
+	if = {
+		limit = { has_variable = nanbokucho_pledge_south_type }
+		remove_variable = nanbokucho_pledge_south_type
+	}
+	if = {
+		limit = { has_variable = nanbokucho_pledge_south_scope }
+		remove_variable = nanbokucho_pledge_south_scope
+	}
+	if = {
+		limit = { has_variable = nanbokucho_pledge_south_gold_value }
+		remove_variable = nanbokucho_pledge_south_gold_value
+	}
+}
+
+scripted_trigger nanbokucho_pledge_valid_trigger = {
+	is_alive = yes
+	is_imprisoned = no
+	nanbokucho_is_south_trigger = yes
+	has_variable = nanbokucho_pledge_south_scope
+	var:nanbokucho_pledge_south_scope ?= {
+		is_alive = yes
+		is_imprisoned = no
+		has_title = title:k_nancho_throne
+		NOT = { is_at_war_with = root }
+	}
+}
+
+scripted_effect nanbokucho_pledge_reward_effect = {
+	scope:nanbokucho_pledge_south_scope = {
+		add_prestige = miniscule_prestige_gain
+		switch = {
+			trigger = scope:nanbokucho_pledge_vassal.var:nanbokucho_pledge_south_type
+			flag:gold = {
+				add_opinion = {
+					target = scope:nanbokucho_pledge_vassal
+					modifier = nanbokucho_pledged_loyalty_generous_opinion
+				}
+				if = { # Nothing in return
+					limit = { scope:nanbokucho_pledge_gifts_received < 0 }
+					add_gold = scope:nanbokucho_pledge_vassal_offer
+					add_legitimacy = {
+						value = scope:nanbokucho_pledge_vassal.pledge_loyalty_to_liege_grant_legitimacy_value
+						subtract = 2
+						multiply = -1
+					}
+					scope:nanbokucho_pledge_vassal = {
+						add_opinion = {
+							target = scope:nanbokucho_pledge_south_scope
+							modifier = insulted_opinion
+						}
+					}
+				}
+				else_if = { # Customary return gifts
+					limit = { scope:nanbokucho_pledge_gifts_received < scope:nanbokucho_pledge_vassal_offer }
+					add_gold = scope:nanbokucho_pledge_gifts_received
+					scope:nanbokucho_pledge_vassal = { add_gold = scope:nanbokucho_pledge_gifts_received }
+				}
+				else = { # Lavish return gifts
+					remove_short_term_gold = scope:nanbokucho_pledge_vassal_offer
+					scope:nanbokucho_pledge_vassal = { add_gold = scope:nanbokucho_pledge_gifts_received }
+					nanbokucho_pledge_grant_legitimacy_effect = yes
+				}
+			}
+			flag:hook = {
+				add_opinion = {
+					target = scope:nanbokucho_pledge_vassal
+					modifier = nanbokucho_pledged_loyalty_opinion
+				}
+				if = {
+					limit = { NOT = { has_hook = scope:nanbokucho_pledge_vassal } }
+					add_hook = {
+						type = favor_hook
+						target = scope:nanbokucho_pledge_vassal
+					}
+				}
+			}
+		}
+	}
+	scope:nanbokucho_pledge_vassal = {
+		add_prestige = minor_prestige_gain
+	}
+}
+
+# Arrival dispatch at the Southern Emperor's court
+nanbokucho_pledge.9000 = {
+	hidden = yes
+	immediate = {
+		save_scope_as = nanbokucho_pledge_vassal
+		var:nanbokucho_pledge_south_scope ?= { save_scope_as = nanbokucho_pledge_south_scope }
+		if = {
+			limit = { nanbokucho_pledge_valid_trigger = no }
+			send_interface_toast = {
+				title = nanbokucho_pledge_loyalty_south_costs_refunded
+				left_icon = root
+				if = {
+					limit = {
+						has_variable = nanbokucho_pledge_loyalty_south_grace
+						exists = scope:nanbokucho_pledge_south_scope
+						var:nanbokucho_pledge_loyalty_south_grace ?= scope:nanbokucho_pledge_south_scope
+					}
+					remove_variable = nanbokucho_pledge_loyalty_south_grace
+				}
+				if = {
+					limit = { has_variable = nanbokucho_pledge_south_gold_value }
+					add_gold = var:nanbokucho_pledge_south_gold_value
+				}
+			}
+			trigger_event = nanbokucho_pledge.0601
+		}
+		else_if = {
+			limit = { var:nanbokucho_pledge_south_type ?= flag:submission }
+			set_variable = {
+				name = nanbokucho_pledge_loyalty_south_grace
+				value = scope:nanbokucho_pledge_south_scope
+			}
+			scope:nanbokucho_pledge_south_scope = {
+				add_opinion = {
+					target = scope:nanbokucho_pledge_vassal
+					modifier = nanbokucho_pledged_loyalty_opinion
+				}
+				send_interface_toast = {
+					type = msg_pledged_loyalty_to_liege
+					left_icon = this
+					right_icon = scope:nanbokucho_pledge_vassal
+					nanbokucho_pledge_grant_legitimacy_effect = yes
+					add_prestige = miniscule_prestige_gain
+					custom_tooltip = msg_nanbokucho_pledged_loyalty.emperor.desc
+				}
+			}
+			send_interface_toast = {
+				type = msg_pledged_loyalty_to_liege
+				left_icon = this
+				right_icon = scope:nanbokucho_pledge_south_scope
+				add_prestige = minor_prestige_gain
+				custom_tooltip = msg_nanbokucho_pledged_loyalty.subject.desc
+			}
+			switch = {
+				trigger = has_trait
+				shy = { add_stress = minor_stress_impact_gain }
+				arrogant = { add_stress = minor_stress_impact_gain }
+			}
+			nanbokucho_pledge_clear_variable_effect = yes
+			current_travel_plan ?= {
+				delay_travel_plan = { days = 14 }
+			}
+		}
+		else = {
+			scope:nanbokucho_pledge_south_scope = {
+				trigger_event = nanbokucho_pledge.0001
+			}
+			current_travel_plan ?= {
+				delay_travel_plan = { days = 90 }
+			}
+		}
+	}
+}
+
+# Southern Emperor receives the vassal's letter announcing arrival with offerings
+nanbokucho_pledge.0001 = {
+	type = letter_event
+	opening = nanbokucho_pledge.0001.opening
+	desc = {
+		desc = nanbokucho_pledge.0001.desc
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:nanbokucho_pledge_vassal.var:nanbokucho_pledge_south_type ?= flag:gold }
+				desc = nanbokucho_pledge.0001.desc.gold
+			}
+			triggered_desc = {
+				trigger = { scope:nanbokucho_pledge_vassal.var:nanbokucho_pledge_south_type ?= flag:hook }
+				desc = nanbokucho_pledge.0001.desc.hook
+			}
+			desc = nanbokucho_pledge.0001.desc.submission
+		}
+	}
+	sender = scope:nanbokucho_pledge_vassal
+
+	trigger = {
+		scope:nanbokucho_pledge_vassal = {
+			is_alive = yes
+			is_imprisoned = no
+			nanbokucho_is_south_trigger = yes
+		}
+	}
+
+	on_trigger_fail = {
+		scope:nanbokucho_pledge_vassal = {
+			if = {
+				limit = { is_alive = yes }
+				trigger_event = nanbokucho_pledge.9000
+			}
+		}
+	}
+
+	immediate = {
+		nanbokucho_pledge_grant_legitimacy_effect = yes
+		save_scope_value_as = {
+			name = nanbokucho_pledge_vassal_offer
+			value = scope:nanbokucho_pledge_vassal.medium_gold_value
+		}
+	}
+
+	option = { # Customary return gifts
+		name = nanbokucho_pledge.0001.a
+		save_scope_value_as = {
+			name = nanbokucho_pledge_vassal_offer
+			value = scope:nanbokucho_pledge_vassal.medium_gold_value
+		}
+		if = {
+			limit = { scope:nanbokucho_pledge_vassal.var:nanbokucho_pledge_south_type ?= flag:gold }
+			save_scope_value_as = {
+				name = nanbokucho_pledge_gifts_received
+				value = {
+					value = scope:nanbokucho_pledge_vassal_offer
+					divide = 2
+				}
+			}
+			show_as_tooltip = {
+				add_gold = scope:nanbokucho_pledge_gifts_received
+				scope:nanbokucho_pledge_vassal = { add_gold = scope:nanbokucho_pledge_gifts_received }
+			}
+		}
+		else_if = {
+			limit = { scope:nanbokucho_pledge_vassal.var:nanbokucho_pledge_south_type ?= flag:hook }
+			show_as_tooltip = {
+				add_hook = {
+					type = favor_hook
+					target = scope:nanbokucho_pledge_vassal
+				}
+			}
+		}
+		ai_chance = {
+			base = 100
+			ai_value_modifier = { ai_rationality = 0.5 }
+		}
+	}
+
+	option = { # Nothing in return
+		name = nanbokucho_pledge.0001.b
+		save_scope_value_as = {
+			name = nanbokucho_pledge_vassal_offer
+			value = scope:nanbokucho_pledge_vassal.medium_gold_value
+		}
+		if = {
+			limit = { scope:nanbokucho_pledge_vassal.var:nanbokucho_pledge_south_type ?= flag:gold }
+			save_scope_value_as = {
+				name = nanbokucho_pledge_gifts_received
+				value = -1
+			}
+			show_as_tooltip = {
+				add_gold = scope:nanbokucho_pledge_vassal_offer
+				scope:nanbokucho_pledge_vassal = {
+					add_opinion = {
+						target = scope:nanbokucho_pledge_south_scope
+						modifier = insulted_opinion
+					}
+				}
+			}
+		}
+		else_if = {
+			limit = { scope:nanbokucho_pledge_vassal.var:nanbokucho_pledge_south_type ?= flag:hook }
+			show_as_tooltip = {
+				add_hook = {
+					type = favor_hook
+					target = scope:nanbokucho_pledge_vassal
+				}
+			}
+		}
+		show_as_tooltip = {
+			add_legitimacy = {
+				value = scope:nanbokucho_pledge_vassal.pledge_loyalty_to_liege_grant_legitimacy_value
+				subtract = 2
+				multiply = -1
+			}
+		}
+		stress_and_fulfillment_impact = {
+			greedy = minor_stress_impact_loss
+			generous = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 0
+			ai_value_modifier = {
+				ai_greed = 0.5
+				ai_honor = 0.5
+			}
+			modifier = {
+				add = 20
+				gold < scope:nanbokucho_pledge_vassal.medium_gold_value
+			}
+			modifier = {
+				add = 40
+				has_relation_rival = scope:nanbokucho_pledge_vassal
+			}
+		}
+	}
+
+	option = { # More lavish gifts in return
+		name = nanbokucho_pledge.0001.c
+		save_scope_value_as = {
+			name = nanbokucho_pledge_vassal_offer
+			value = scope:nanbokucho_pledge_vassal.medium_gold_value
+		}
+		if = {
+			limit = { scope:nanbokucho_pledge_vassal.var:nanbokucho_pledge_south_type ?= flag:gold }
+			save_scope_value_as = {
+				name = nanbokucho_pledge_gifts_received
+				value = {
+					value = scope:nanbokucho_pledge_vassal_offer
+					multiply = 2
+				}
+			}
+			show_as_tooltip = {
+				remove_short_term_gold = scope:nanbokucho_pledge_vassal_offer
+				scope:nanbokucho_pledge_vassal = { add_gold = scope:nanbokucho_pledge_gifts_received }
+				nanbokucho_pledge_grant_legitimacy_effect = yes
+			}
+			scope:nanbokucho_pledge_vassal = {
+				if = {
+					limit = {
+						opinion = {
+							target = scope:nanbokucho_pledge_south_scope
+							value < -30
+						}
+					}
+					custom_tooltip = nanbokucho_pledge.0001.c.insulted
+					add_opinion = {
+						target = scope:nanbokucho_pledge_south_scope
+						modifier = insulted_opinion
+					}
+				}
+				else_if = {
+					limit = {
+						opinion = {
+							target = scope:nanbokucho_pledge_south_scope
+							value > 30
+						}
+					}
+					custom_tooltip = nanbokucho_pledge.0001.c.honored
+					add_opinion = {
+						target = scope:nanbokucho_pledge_south_scope
+						modifier = honored_me_opinion
+					}
+				}
+				else = {
+					random_list = {
+						1 = {
+							add_opinion = {
+								target = scope:nanbokucho_pledge_south_scope
+								modifier = honored_me_opinion
+							}
+						}
+						1 = {
+							add_opinion = {
+								target = scope:nanbokucho_pledge_south_scope
+								modifier = insulted_opinion
+							}
+						}
+					}
+				}
+			}
+		}
+		else_if = {
+			limit = { scope:nanbokucho_pledge_vassal.var:nanbokucho_pledge_south_type ?= flag:hook }
+			show_as_tooltip = {
+				add_hook = {
+					type = favor_hook
+					target = scope:nanbokucho_pledge_vassal
+				}
+			}
+		}
+		stress_and_fulfillment_impact = {
+			greedy = medium_stress_impact_gain
+			generous = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 0
+			ai_value_modifier = {
+				ai_greed = -0.5
+				ai_boldness = 0.25
+			}
+			modifier = {
+				add = 20
+				legitimacy_level < 3
+			}
+			modifier = {
+				factor = 0
+				gold < scope:nanbokucho_pledge_vassal.medium_gold_value
+			}
+		}
+	}
+
+	after = {
+		scope:nanbokucho_pledge_south_scope = { trigger_event = nanbokucho_pledge.0101 }
+	}
+}
+
+# Southern Emperor receives the vassal in audience
+nanbokucho_pledge.0101 = {
+	type = character_event
+	title = nanbokucho_pledge.0101.t
+	desc = {
+		desc = nanbokucho_pledge.0101.desc
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:nanbokucho_pledge_vassal.var:nanbokucho_pledge_south_type ?= flag:gold }
+				desc = nanbokucho_pledge.0101.desc.gold
+			}
+			triggered_desc = {
+				trigger = { scope:nanbokucho_pledge_vassal.var:nanbokucho_pledge_south_type ?= flag:hook }
+				desc = nanbokucho_pledge.0101.desc.hook
+			}
+			desc = nanbokucho_pledge.0101.desc.submission
+		}
+		desc = nanbokucho_pledge.0101.desc.success
+	}
+	theme = realm
+	override_sound = { reference = "event:/SFX/Events/Themes/sfx_event_theme_type_duty" }
+	left_portrait = {
+		character = scope:nanbokucho_pledge_south_scope
+		animation = personality_honorable
+	}
+	right_portrait = {
+		character = scope:nanbokucho_pledge_vassal
+		triggered_animation = {
+			trigger = {
+				opinion = {
+					target = scope:nanbokucho_pledge_south_scope
+					value > 0
+				}
+			}
+			animation = personality_honorable
+		}
+		animation = personality_dishonorable
+	}
+
+	trigger = {
+		scope:nanbokucho_pledge_vassal = {
+			is_alive = yes
+			is_imprisoned = no
+		}
+	}
+
+	on_trigger_fail = {
+		scope:nanbokucho_pledge_vassal = {
+			if = {
+				limit = { is_alive = yes }
+				if = {
+					limit = { has_variable = nanbokucho_pledge_south_gold_value }
+					add_gold = var:nanbokucho_pledge_south_gold_value
+				}
+				nanbokucho_pledge_clear_variable_effect = yes
+			}
+		}
+	}
+
+	option = {
+		name = {
+			trigger = { scope:nanbokucho_pledge_vassal.var:nanbokucho_pledge_south_type ?= flag:gold }
+			text = nanbokucho_pledge.0101.smooth.gold
+		}
+		name = {
+			trigger = { scope:nanbokucho_pledge_vassal.var:nanbokucho_pledge_south_type ?= flag:hook }
+			text = nanbokucho_pledge.0101.smooth.hook
+		}
+		name = {
+			trigger = {
+				NOR = {
+					scope:nanbokucho_pledge_vassal.var:nanbokucho_pledge_south_type ?= flag:gold
+					scope:nanbokucho_pledge_vassal.var:nanbokucho_pledge_south_type ?= flag:hook
+				}
+			}
+			text = nanbokucho_pledge.0101.smooth.submission
+		}
+	}
+
+	after = {
+		scope:nanbokucho_pledge_vassal = {
+			set_variable = {
+				name = nanbokucho_pledge_loyalty_south_grace
+				value = scope:nanbokucho_pledge_south_scope
+			}
+		}
+		nanbokucho_pledge_reward_effect = yes
+		scope:nanbokucho_pledge_vassal = { trigger_event = nanbokucho_pledge.0201 }
+	}
+}
+
+# Vassal learns the outcome of the audience
+nanbokucho_pledge.0201 = {
+	type = character_event
+	title = nanbokucho_pledge.0201.t
+	desc = {
+		desc = nanbokucho_pledge.0201.desc
+		desc = nanbokucho_pledge.0201.desc.success
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:nanbokucho_pledge_vassal.var:nanbokucho_pledge_south_type ?= flag:gold }
+				desc = {
+					desc = nanbokucho_pledge.0201.desc.gold
+					triggered_desc = {
+						trigger = { scope:nanbokucho_pledge_gifts_received < 0 }
+						desc = nanbokucho_pledge.0201.desc.gold.received_nothing
+					}
+					triggered_desc = {
+						trigger = { scope:nanbokucho_pledge_gifts_received > medium_gold_value }
+						desc = nanbokucho_pledge.0201.desc.gold.received_more
+					}
+					triggered_desc = {
+						trigger = {
+							scope:nanbokucho_pledge_gifts_received > 0
+							scope:nanbokucho_pledge_gifts_received < medium_gold_value
+						}
+						desc = nanbokucho_pledge.0201.desc.gold.received_as_expected
+					}
+				}
+			}
+			triggered_desc = {
+				trigger = { scope:nanbokucho_pledge_vassal.var:nanbokucho_pledge_south_type ?= flag:hook }
+				desc = nanbokucho_pledge.0201.desc.hook
+			}
+			desc = nanbokucho_pledge.0201.desc.submission
+		}
+		desc = nanbokucho_pledge.0201.desc.outro
+	}
+	theme = realm
+	override_sound = { reference = "event:/SFX/Events/Themes/sfx_event_theme_type_duty" }
+	left_portrait = {
+		character = scope:nanbokucho_pledge_vassal
+		animation = admiration
+	}
+	right_portrait = {
+		character = scope:nanbokucho_pledge_south_scope
+		animation = personality_honorable
+	}
+
+	immediate = {
+		show_as_tooltip = { nanbokucho_pledge_reward_effect = yes }
+	}
+
+	option = {
+		name = {
+			trigger = { scope:nanbokucho_pledge_vassal.var:nanbokucho_pledge_south_type ?= flag:gold }
+			text = nanbokucho_pledge.0201.smooth.gold
+		}
+		name = {
+			trigger = { scope:nanbokucho_pledge_vassal.var:nanbokucho_pledge_south_type ?= flag:hook }
+			text = nanbokucho_pledge.0201.smooth.hook
+		}
+		name = {
+			trigger = {
+				NOR = {
+					scope:nanbokucho_pledge_vassal.var:nanbokucho_pledge_south_type ?= flag:gold
+					scope:nanbokucho_pledge_vassal.var:nanbokucho_pledge_south_type ?= flag:hook
+				}
+			}
+			text = nanbokucho_pledge.0201.smooth.submission
+		}
+		switch = {
+			trigger = has_trait
+			shy = { add_stress = minor_stress_impact_gain }
+			arrogant = { add_stress = minor_stress_impact_gain }
+		}
+	}
+
+	after = {
+		nanbokucho_pledge_clear_variable_effect = yes
+	}
+}
+
+# Pledge invalidated before completion
+nanbokucho_pledge.0601 = {
+	type = character_event
+	title = nanbokucho_pledge.0601.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { is_imprisoned = yes }
+				desc = nanbokucho_pledge.0601.desc.imprisoned
+			}
+			triggered_desc = {
+				trigger = { nanbokucho_is_south_trigger = no }
+				desc = nanbokucho_pledge.0601.desc.not_south
+			}
+			triggered_desc = {
+				trigger = {
+					scope:nanbokucho_pledge_south_scope ?= {
+						is_alive = no
+						exists = killer
+						killer = root
+					}
+				}
+				desc = nanbokucho_pledge.0601.desc.emperor_dead_me
+			}
+			triggered_desc = {
+				trigger = {
+					scope:nanbokucho_pledge_south_scope ?= { is_alive = no }
+				}
+				desc = nanbokucho_pledge.0601.desc.emperor_dead
+			}
+			triggered_desc = {
+				trigger = {
+					scope:nanbokucho_pledge_south_scope ?= {
+						is_imprisoned = yes
+						exists = imprisoner
+						imprisoner = root
+					}
+				}
+				desc = nanbokucho_pledge.0601.desc.emperor_imprisoned_me
+			}
+			triggered_desc = {
+				trigger = {
+					scope:nanbokucho_pledge_south_scope ?= { is_imprisoned = yes }
+				}
+				desc = nanbokucho_pledge.0601.desc.emperor_imprisoned
+			}
+			desc = nanbokucho_pledge.0601.desc.changed
+		}
+		triggered_desc = {
+			trigger = {
+				exists = title:k_nancho_throne.holder
+				exists = scope:nanbokucho_pledge_south_scope
+				nanbokucho_is_south_trigger = yes
+				NOT = { title:k_nancho_throne.holder = scope:nanbokucho_pledge_south_scope }
+			}
+			desc = nanbokucho_pledge.0601.desc.new_emperor
+		}
+		desc = nanbokucho_pledge.0601.desc
+	}
+	theme = realm
+	left_portrait = {
+		character = scope:nanbokucho_pledge_south_scope
+		triggered_animation = {
+			trigger = { is_imprisoned = yes }
+			animation = prisondungeon
+		}
+		triggered_animation = {
+			trigger = { is_alive = no }
+			animation = idle
+		}
+		animation = dismissal
+	}
+
+	option = {
+		name = {
+			text = nanbokucho_pledge.0601.a_prison
+			trigger = { is_imprisoned = yes }
+		}
+		name = {
+			text = nanbokucho_pledge.0601.a
+			trigger = { always = yes }
+		}
+	}
+
+	after = {
+		nanbokucho_pledge_clear_variable_effect = yes
+	}
+}

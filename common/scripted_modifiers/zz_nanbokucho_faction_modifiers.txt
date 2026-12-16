@@ -1,0 +1,32 @@
+nanbokucho_restore_south_emperor_faction_modifiers = {
+	modifier = {
+		add = 50
+		OR = {
+			this = title:k_nancho_throne.holder
+			has_variable = nanbokucho_south_leader
+		}
+		desc = AI_NANBOKUCHO_SOUTH_LOYALIST_REASON
+	}
+	modifier = {
+		add = 35
+		nanbokucho_is_south_trigger = yes
+		$FACTION_TARGET$ = { nanbokucho_is_north_trigger = yes }
+		desc = AI_NANBOKUCHO_OPPOSING_COURT_REASON
+	}
+	modifier = {
+		add = 25
+		situation:nanbokucho ?= { situation_current_phase = nanbokucho_south_advantage }
+		desc = AI_NANBOKUCHO_SOUTH_ADVANTAGE_REASON
+	}
+	modifier = {
+		add = -40
+		situation:nanbokucho ?= { situation_current_phase = nanbokucho_divided }
+		desc = AI_NANBOKUCHO_DIVIDED_CONCILIATION_REASON
+	}
+	modifier = {
+		add = 100
+		government_has_flag = government_is_japan_administrative
+		$FACTION_TARGET$ = { government_has_flag = government_is_japan_feudal }
+		desc = AI_NANBOKUCHO_RITSURYO_RESTORATION_REASON
+	}
+}

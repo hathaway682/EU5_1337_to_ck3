@@ -326,7 +326,33 @@ eu5_timurid_settle_as_clan_effect = {
 		nomad_domicile_refund_effect = yes
 		nomad_convert_herds_to_gold_special_troops_effect = yes
 	}
+	eu5_timurid_settle_as_clan_mechanics_effect = yes
+}
 
+# 与「定居草原」决议相同的概括式效果提示，供改革帖木儿底万决议使用
+eu5_timurid_diwan_settle_summary_effect = {
+	save_scope_as = actor
+	save_scope_value_as = { name = timurid_settlement_herd value = 0 }
+	if = {
+		limit = { has_government = nomad_government has_domicile = yes }
+		save_scope_value_as = { name = timurid_settlement_herd value = domicile.herd }
+		nomad_domicile_refund_effect = yes
+		nomad_convert_herds_to_gold_special_troops_effect = yes
+	}
+	show_as_tooltip = {
+		if = {
+			limit = { NOT = { has_government = clan_government } }
+			change_government = clan_government
+		}
+	}
+	custom_tooltip = nomad_holdings_convert_tt
+	custom_tooltip = nomad_vassals_convert_tt
+	custom_tooltip = buildings_based_on_herd_tt
+	custom_tooltip = prosperity_based_on_herd_tt
+	hidden_effect = { eu5_timurid_settle_as_clan_mechanics_effect = yes }
+}
+
+eu5_timurid_settle_as_clan_mechanics_effect = {
 	every_sub_realm_county = {
 		limit = {
 			title_province = {
@@ -817,5 +843,44 @@ eu5_timurid_annex_defender_effect = {
 	every_in_list = {
 		list = timurid_annexed_empires
 		holder ?= { destroy_title = prev }
+	}
+}
+
+# 测试用：把伊尔汗国法理内的所有顶层统治者一次变成帖木儿（e_timurids 持有者）的封臣
+eu5_timurid_test_vassalize_ilkhanate_effect = {
+	title:e_timurids.holder ?= { save_scope_as = timur }
+	if = {
+		limit = { NOT = { exists = scope:timur } }
+		root = { save_scope_as = timur }
+	}
+	title:e_ilkhanate = {
+		every_de_jure_county = {
+			if = {
+				limit = { exists = holder.top_liege }
+				holder.top_liege = {
+					if = {
+						limit = {
+							this != scope:timur
+							NOT = { is_in_list = eu5_timurid_test_ilkhanate_targets }
+						}
+						add_to_temporary_list = eu5_timurid_test_ilkhanate_targets
+					}
+				}
+			}
+		}
+	}
+	every_in_list = {
+		list = eu5_timurid_test_ilkhanate_targets
+		limit = { top_liege != scope:timur }
+		create_title_and_vassal_change = {
+			type = swear_fealty
+			save_scope_as = eu5_timurid_test_change
+			add_claim_on_loss = no
+		}
+		change_liege = {
+			liege = scope:timur
+			change = scope:eu5_timurid_test_change
+		}
+		resolve_title_and_vassal_change = scope:eu5_timurid_test_change
 	}
 }

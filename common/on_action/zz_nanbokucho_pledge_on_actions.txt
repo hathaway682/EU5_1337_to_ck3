@@ -1,0 +1,21 @@
+nanbokucho_pledge_loyalty_south_cancel = {
+	effect = {
+		if = {
+			limit = { has_character_flag = nanbokucho_pledge_loyalty_south_in_progress }
+			remove_character_flag = nanbokucho_pledge_loyalty_south_in_progress
+		}
+		if = {
+			limit = { has_variable = nanbokucho_pledge_south_gold_value }
+			add_gold = var:nanbokucho_pledge_south_gold_value
+			remove_variable = nanbokucho_pledge_south_gold_value
+		}
+		if = {
+			limit = { has_variable = nanbokucho_pledge_south_type }
+			remove_variable = nanbokucho_pledge_south_type
+		}
+		if = {
+			limit = { has_variable = nanbokucho_pledge_south_scope }
+			remove_variable = nanbokucho_pledge_south_scope
+		}
+	}
+}

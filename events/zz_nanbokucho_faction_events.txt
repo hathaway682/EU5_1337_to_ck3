@@ -1,0 +1,275 @@
+namespace = nanbokucho_faction
+
+scripted_effect nanbokucho_faction_demand_rejected_effect = {
+	trigger_event = { on_action = on_faction_demand_rejected }
+	show_as_tooltip = {
+		scope:faction = {
+			faction_start_war = {}
+		}
+	}
+}
+
+# Southern Court Taisei Hokan Faction Demand
+nanbokucho_faction.0001 = {
+	type = letter_event
+	sender = scope:faction_leader
+	opening = "FACTION_NANBOKUCHO_RESTORE_SOUTH_EMPEROR"
+	desc = "FACTION_NANBOKUCHO_RESTORE_SOUTH_EMPEROR_DESC"
+
+	trigger = {
+		exists = scope:faction
+		exists = title:k_nancho_throne.holder
+	}
+
+	immediate = {
+		save_scope_as = faction_target
+		title:k_nancho_throne.holder = { save_scope_as = south_emperor }
+	}
+
+	option = {
+		name = "FACTION_DEMAND_ACCEPT"
+		add_dread = medium_dread_loss
+		faction_accept_demand_legitimacy_effect = yes
+		add_prestige = -500
+		scope:faction = {
+			every_faction_member = {
+				add_to_list = south_faction_allies
+			}
+			faction_leader = {
+				trigger_event = { id = nanbokucho_faction.0002 }
+			}
+		}
+		scope:faction ?= { destroy_faction = yes }
+		show_as_tooltip = {
+			nanbokucho_restore_south_emperor_combined_effect = yes
+		}
+		trigger_event = { on_action = on_faction_demand_accepted }
+		ai_chance = {
+			base = 10
+			modifier = {
+				add = 90
+				scope:faction = { faction_power >= 100 }
+			}
+			modifier = {
+				add = 50
+				scope:faction = { faction_power >= 125 }
+			}
+			modifier = {
+				add = 50
+				scope:faction = { faction_power >= 150 }
+			}
+			modifier = {
+				add = 50
+				scope:faction = { faction_power >= 200 }
+			}
+			modifier = {
+				add = 50
+				any_character_war = {
+					is_war_leader = root
+					is_defender = root
+				}
+			}
+			modifier = {
+				factor = 0.1
+				any_ally = {
+					NOR = {
+						target_is_liege_or_above = root
+						target_is_vassal_or_below = root
+					}
+					max_military_strength > root.max_military_strength
+				}
+			}
+			modifier = {
+				add = 10000
+				scope:faction_leader = { is_yes_men_enabled = yes }
+			}
+		}
+	}
+
+	option = {
+		name = nanbokucho_faction.0001.b
+		nanbokucho_faction_demand_rejected_effect = yes
+		scope:faction_leader = {
+			trigger_event = {
+				id = nanbokucho_faction.0003
+				days = 1
+			}
+		}
+		ai_chance = {
+			base = 100
+			ai_value_modifier = {
+				ai_boldness = 4.0
+			}
+			modifier = {
+				add = 50
+				scope:faction = { faction_power < 80 }
+			}
+			modifier = {
+				add = 100
+				scope:faction = { faction_power < 60 }
+			}
+			modifier = {
+				add = 1000
+				scope:faction = { faction_power < 40 }
+			}
+		}
+	}
+}
+
+# Southern Court Taisei Hokan Faction Demand Accepted
+nanbokucho_faction.0002 = {
+	type = letter_event
+	sender = scope:faction_target
+	opening = "FACTION_NANBOKUCHO_RESTORE_SOUTH_EMPEROR_ACCEPTED"
+	desc = "FACTION_NANBOKUCHO_RESTORE_SOUTH_EMPEROR_ACCEPTED_DESC"
+
+	immediate = {
+		title:k_nancho_throne.holder ?= { save_scope_as = south_emperor }
+		if = {
+			limit = { this = scope:south_emperor }
+			nanbokucho_restore_south_emperor_combined_effect = yes
+		}
+		else = {
+			scope:faction_target = { save_scope_as = defender }
+			trigger_event = nanbokucho_faction.0006
+		}
+	}
+
+	option = {
+		name = "FACTION_DEMAND_ACCEPTED_OPT"
+	}
+}
+
+# Southern Court Taisei Hokan Faction Demand Refused
+nanbokucho_faction.0003 = {
+	type = letter_event
+	sender = scope:faction_target
+	opening = "FACTION_NANBOKUCHO_RESTORE_SOUTH_EMPEROR_REFUSED"
+	desc = "FACTION_NANBOKUCHO_RESTORE_SOUTH_EMPEROR_REFUSED_DESC"
+
+	immediate = {
+		title:k_nancho_throne.holder ?= { save_scope_as = south_emperor }
+	}
+
+	option = {
+		name = "FACTION_DEMAND_REFUSED_OPT"
+		scope:faction = {
+			faction_start_war = {}
+			every_faction_member = {
+				limit = {
+					NOT = { this = scope:faction.faction_leader }
+				}
+				trigger_event = nanbokucho_faction.0004
+			}
+		}
+	}
+}
+
+# Southern Court Taisei Hokan Faction Demand Refused Member Notice
+nanbokucho_faction.0004 = {
+	type = letter_event
+	sender = scope:faction_target
+	opening = "FACTION_NANBOKUCHO_RESTORE_SOUTH_EMPEROR_REFUSED"
+	desc = "FACTION_NANBOKUCHO_RESTORE_SOUTH_EMPEROR_REFUSED_DESC"
+
+	immediate = {
+		title:k_nancho_throne.holder ?= { save_scope_as = south_emperor }
+	}
+
+	option = {
+		name = "FACTION_DEMAND_REFUSED_OPT"
+	}
+}
+
+# Southern Court Taisei Hokan Faction Demand Send Notice
+nanbokucho_faction.0005 = {
+	type = letter_event
+	sender = scope:faction_leader
+	opening = "FACTION_NANBOKUCHO_RESTORE_SOUTH_EMPEROR_SEND_DEMAND_NOTIFICATION"
+	desc = "FACTION_NANBOKUCHO_RESTORE_SOUTH_EMPEROR_SEND_DEMAND_NOTIFICATION_DESC"
+
+	immediate = {
+		title:k_nancho_throne.holder ?= { save_scope_as = south_emperor }
+	}
+
+	option = {
+		name = "FACTION_DEMAND_SEND_DEMAND_NOTIFICATION_OPT"
+	}
+}
+
+# Southern Court Taisei Hokan Aftermath (for vassal faction leader)
+nanbokucho_faction.0006 = {
+	type = character_event
+	title = nanbokucho_faction.0006.t
+	desc = nanbokucho_faction.0006.desc
+	override_background = { reference = throne_room_scope }
+	theme = war
+	left_portrait = {
+		character = root
+		animation = war_over_win
+	}
+	right_portrait = {
+		character = scope:south_emperor
+		animation = war_over_tie
+	}
+	lower_center_portrait = scope:defender
+
+	trigger = {
+		exists = situation:nanbokucho
+		exists = title:k_nancho_throne.holder
+		this != title:k_nancho_throne.holder
+	}
+
+	on_trigger_fail = {
+		if = {
+			limit = {
+				exists = title:k_nancho_throne.holder
+				exists = title:e_japan.holder
+				title:e_japan.holder != title:k_nancho_throne.holder
+			}
+			nanbokucho_restore_south_emperor_combined_effect = yes
+		}
+	}
+
+	immediate = {
+		if = {
+			limit = { NOT = { exists = scope:attacker } }
+			save_scope_as = attacker
+		}
+		title:k_nancho_throne.holder = {
+			save_scope_as = south_emperor
+			save_scope_as = background_throne_room_scope
+		}
+	}
+
+	option = {
+		name = nanbokucho_faction.0006.a
+		nanbokucho_restore_south_emperor_combined_effect = yes
+		add_hook = {
+			target = scope:south_emperor
+			type = favor_hook
+		}
+		scope:south_emperor = {
+			add_opinion = {
+				target = root
+				modifier = grateful_opinion
+				opinion = 50
+			}
+		}
+		every_in_list = {
+			list = south_faction_allies
+			limit = {
+				NOT = { this = root }
+			}
+			custom = faction_member_custom
+			add_opinion = {
+				target = root
+				modifier = respect_opinion
+				opinion = 25
+			}
+		}
+		ai_chance = {
+			base = 100
+		}
+	}
+}

@@ -488,6 +488,12 @@ restore_ceremonial_liege_faction = {
 		tgp_realm_has_ceremonial_liege_trigger = yes
 		top_liege = { tgp_has_ceremonial_liege_title_trigger = no }
 		has_dlc_feature = all_under_heaven
+		NOT = {
+			AND = {
+				exists = situation:nanbokucho
+				nanbokucho_is_south_trigger = yes
+			}
+		}
 		top_liege = { #COPF
 			trigger_if = {
 				limit = {
@@ -544,15 +550,33 @@ restore_ceremonial_liege_faction = {
 		base_faction_trigger = { FACTION_TYPE = restore_ceremonial_liege_faction }
 		common_can_character_create_trigger = { FACTION_TARGET = scope:target }
 		restore_ceremonial_liege_faction_can_create_trigger = yes
+		NOT = {
+			AND = {
+				exists = situation:nanbokucho
+				nanbokucho_is_south_trigger = yes
+			}
+		}
 	}
 
 	can_character_create = {
 		common_can_character_create_trigger = { FACTION_TARGET = scope:target }
 		restore_ceremonial_liege_faction_can_create_trigger = yes
+		NOT = {
+			AND = {
+				exists = situation:nanbokucho
+				nanbokucho_is_south_trigger = yes
+			}
+		}
 	}
 
 	can_character_join = {
 		common_can_character_join_trigger = { FACTION_TARGET = scope:faction.faction_target }
+		NOT = {
+			AND = {
+				exists = situation:nanbokucho
+				nanbokucho_is_south_trigger = yes
+			}
+		}
 		NOR = {
 			house ?= {
 				this = scope:faction.faction_target.house

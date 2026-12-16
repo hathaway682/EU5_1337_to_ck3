@@ -1,0 +1,78 @@
+kanrei_elective = {
+	electors = {
+		character_sets = {
+			kanrei_electors_holder = {
+				type = holder
+				limit = {
+					OR = {
+						this = title:e_japan.holder
+						AND = {
+							is_house_head = yes
+							exists = house
+							is_target_in_global_variable_list = {
+								name = nanbokucho_kanrei_houses
+								target = house
+							}
+						}
+					}
+				}
+			}
+			kanrei_electors_shogun_and_kanrei_heads = {
+				type = holder_dynasty
+				limit = {
+					is_ruler = yes
+					OR = {
+						this = title:e_japan.holder
+						AND = {
+							is_house_head = yes
+							exists = house
+							is_target_in_global_variable_list = {
+								name = nanbokucho_kanrei_houses
+								target = house
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	elector_vote_strength = {
+		base = 1
+		modifier = {
+			add = 1
+			desc = nanbokucho_kanrei_vote_shogun
+			this = title:e_japan.holder
+		}
+	}
+
+	candidates = {
+		character_sets = {
+			kanrei_candidates_houses = {
+				type = holder_dynasty
+				limit = {
+					is_ruler = yes
+					highest_held_title_tier >= tier_county
+					is_vassal_or_below_of = title:e_japan.holder
+					this != title:e_japan.holder
+					exists = house
+					is_target_in_global_variable_list = {
+						name = nanbokucho_kanrei_houses
+						target = house
+					}
+				}
+			}
+		}
+	}
+
+	candidate_score = {
+		base = 0
+		elector_self_voting_pattern_feudal_elective_modifier = yes
+		holder_voting_pattern_feudal_elective_modifier = yes
+		elector_voting_pattern_circumstances_feudal_elective_modifier = yes
+		elector_voting_pattern_prestige_piety_feudal_elective_modifier = yes
+		elector_voting_pattern_traits_feudal_elective_modifier = yes
+		elector_voting_pattern_opinion_feudal_elective_modifier = yes
+		elector_voting_pattern_circumstances_misc_elective_modifier = yes
+	}
+}

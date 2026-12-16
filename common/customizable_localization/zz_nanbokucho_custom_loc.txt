@@ -1,0 +1,26 @@
+NanbokuchoShogunateDiarchTitle = {
+	type = character
+
+	text = {
+		trigger = {
+			has_global_variable = nanbokucho_kanrei_formalized
+		}
+		localization_key = nanbokucho_diarch_title_kanrei
+	}
+	text = {
+		trigger = {
+			OR = {
+				diarch ?= character:jap_ashikaga_tadayoshi
+				AND = {
+					has_active_diarchy = no
+					designated_diarch ?= character:jap_ashikaga_tadayoshi
+				}
+			}
+		}
+		localization_key = nanbokucho_diarch_title_fukushogun
+	}
+	text = {
+		fallback = yes
+		localization_key = nanbokucho_diarch_title_shitsuji
+	}
+}

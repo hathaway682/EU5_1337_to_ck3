@@ -1,0 +1,1025 @@
+﻿namespace = nanbokucho_scheme
+
+nanbokucho_scheme.0001 = {
+    hidden = yes
+    immediate = {
+        scope:scheme = {
+            scheme_target_character = { save_scope_as = target }
+            scheme_owner = {
+                save_scope_as = owner
+                random = {
+                    chance = scope:scheme.scheme_success_chance
+                    save_scope_value_as = { name = nanbokucho_scheme_success value = yes }
+                }
+                if = {
+                    limit = { exists = scope:nanbokucho_scheme_success }
+                    trigger_event = { id = nanbokucho_scheme.0002 days = 1 }
+                }
+                else = {
+                    trigger_event = { id = nanbokucho_scheme.0003 days = 1 }
+                }
+            }
+        }
+    }
+}
+
+nanbokucho_scheme.0002 = {
+    type = character_event
+    window = scheme_successful_event
+    title = nanbokucho_scheme.0002.t
+    desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = { nanbokucho_is_north_trigger = yes }
+                desc = nanbokucho_scheme.0002.desc.north
+            }
+            desc = nanbokucho_scheme.0002.desc.south
+        }
+    }
+    theme = intrigue
+    left_portrait = { character = root animation = scheme }
+    right_portrait = {
+        character = scope:target
+        camera = camera_event_scheme_vs_center_look_left
+        animation = interested_left
+    }
+    override_background = council_chamber
+    option = {
+        name = nanbokucho_scheme.0002.a
+        scope:scheme = { end_scheme = yes }
+        save_scope_as = nanbokucho_recruiter
+        scope:target = {
+            if = {
+                limit = {
+                    nanbokucho_can_recruit_trigger = { STARTER = scope:nanbokucho_recruiter }
+                    nanbokucho_can_join_recruiter_bloc_trigger = { STARTER = scope:nanbokucho_recruiter }
+                    nanbokucho_house_can_join_bloc_trigger = { JOINER = scope:target DESTINATION = scope:nanbokucho_recruiter }
+                }
+                house = { tgp_join_house_bloc_effect = { INVITER = scope:nanbokucho_recruiter.house OPINION = flag:no } }
+                nanbokucho_recruit_house_effect = yes
+            }
+        }
+        nanbokucho_add_involvement_effect = { AMOUNT = 5 }
+    }
+}
+
+nanbokucho_scheme.0003 = {
+    type = character_event
+    window = scheme_failed_event
+    title = nanbokucho_scheme.0003.t
+    desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = { nanbokucho_is_north_trigger = yes }
+                desc = nanbokucho_scheme.0003.desc.north
+            }
+            desc = nanbokucho_scheme.0003.desc.south
+        }
+    }
+    theme = intrigue
+    left_portrait = {
+        character = root
+        triggered_animation = {
+            trigger = { has_trait = wrathful }
+            animation = rage
+        }
+        animation = disappointed
+    }
+    override_background = council_chamber
+    immediate = {
+        stress_and_fulfillment_impact = {
+            base = minor_stress_impact_gain
+            ambitious = minor_stress_impact_gain
+            deceitful = minor_stress_impact_gain
+            wrathful = minor_stress_impact_gain
+        }
+    }
+    option = {
+        name = nanbokucho_scheme.0003.a
+        scope:scheme = { end_scheme = yes }
+        scope:target = {
+            add_opinion = {
+                target = root
+                modifier = nanbokucho_switch_sides_denied_opinion
+                years = 10
+            }
+        }
+        nanbokucho_add_involvement_effect = { AMOUNT = 2 }
+    }
+}
+
+# Resolve success and discovery before selecting a replacement.
+nanbokucho_scheme.0010 = {
+    hidden = yes
+    immediate = {
+        scope:scheme = {
+            scheme_target_character = { save_scope_as = target }
+            scheme_owner = {
+                save_scope_as = owner
+                save_scope_value_as = {
+                    name = nanbokucho_discovery_chance
+                    value = { value = 100 subtract = scope:scheme.scheme_secrecy }
+                }
+                random = {
+                    chance = scope:nanbokucho_discovery_chance
+                    save_scope_value_as = { name = nanbokucho_scheme_discovered value = yes }
+                }
+                random = {
+                    chance = scope:scheme.scheme_success_chance
+                    save_scope_value_as = { name = nanbokucho_scheme_success value = yes }
+                }
+                if = {
+                    limit = {
+                        exists = scope:nanbokucho_scheme_success
+                        scope:target = {
+                            nanbokucho_has_replacement_candidate_trigger = { TARGET = scope:target ACTOR = scope:owner }
+                        }
+                    }
+                    trigger_event = { id = nanbokucho_scheme.0011 days = 1 }
+                }
+                else = { trigger_event = { id = nanbokucho_scheme.0012 days = 1 } }
+            }
+        }
+    }
+}
+
+nanbokucho_scheme.0011 = {
+    type = character_event
+    window = scheme_successful_event
+    title = nanbokucho_scheme.0011.t
+    desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = { exists = scope:nanbokucho_replacement scope:nanbokucho_replacement = root }
+                desc = nanbokucho_scheme.0011.desc.self
+            }
+            triggered_desc = {
+                trigger = { exists = scope:nanbokucho_replacement }
+                desc = nanbokucho_scheme.0011.desc
+            }
+            desc = nanbokucho_scheme.0011.no_candidate
+        }
+        triggered_desc = {
+            trigger = {
+                exists = scope:nanbokucho_replacement
+                exists = scope:nanbokucho_scheme_discovered
+            }
+            desc = nanbokucho_scheme.0011.desc.discovered
+        }
+    }
+    theme = intrigue
+    left_portrait = { character = root animation = scheme }
+    right_portrait = {
+        character = scope:target
+        camera = camera_event_scheme_vs_center_look_left
+        triggered_animation = {
+            trigger = { exists = scope:nanbokucho_scheme_discovered }
+            animation = rage
+        }
+        animation = paranoia
+    }
+    lower_center_portrait = scope:nanbokucho_replacement
+    override_background = council_chamber
+    immediate = {
+        if = {
+            limit = { scope:owner = { is_landless_ruler = yes nanbokucho_replacement_candidate_trigger = { TARGET = scope:target ACTOR = scope:owner } } }
+            scope:owner = { save_scope_as = nanbokucho_replacement }
+        }
+        else_if = {
+            limit = { scope:owner = { is_landed = yes } }
+            random_ruler = {
+                limit = { nanbokucho_replacement_candidate_trigger = { TARGET = scope:target ACTOR = scope:owner } }
+                save_scope_as = nanbokucho_replacement
+            }
+        }
+    }
+    option = {
+        name = nanbokucho_scheme.0011.a
+        if = {
+            limit = {
+                exists = scope:nanbokucho_replacement
+                scope:nanbokucho_replacement = {
+                    nanbokucho_replacement_candidate_trigger = { TARGET = scope:target ACTOR = scope:owner }
+                }
+                scope:target = {
+                    is_alive = yes
+                    NOT = { has_title = title:e_japan }
+                    NOT = { nanbokucho_is_emperor_trigger = yes }
+                    NOT = { has_variable = nanbokucho_north_leader }
+                    NOT = { has_variable = nanbokucho_south_leader }
+                    any_held_title = { tier >= tier_county is_noble_family_title = no is_landless_type_title = no }
+                }
+                nanbokucho_opposing_courts_trigger = { FIRST = scope:owner SECOND = scope:target }
+            }
+            if = {
+                limit = { exists = scope:nanbokucho_scheme_discovered }
+                progress_towards_rival_effect = {
+                    REASON = nanbokucho_rival_replaced_ruler
+                    CHARACTER = scope:target
+                    OPINION = 0
+                }
+                add_prestige = major_prestige_loss
+            }
+            scope:nanbokucho_replacement = {
+                if = {
+                    limit = { scope:owner = { nanbokucho_is_north_trigger = yes } }
+                    remove_variable = nanbokucho_replacement_south
+                    set_variable = nanbokucho_replacement_north
+                }
+                else = {
+                    remove_variable = nanbokucho_replacement_north
+                    set_variable = nanbokucho_replacement_south
+                }
+            }
+            scope:target = {
+                every_held_title = {
+                    limit = { tier >= tier_county is_noble_family_title = no is_landless_type_title = no }
+                    add_to_list = nanbokucho_displaced_titles
+                }
+            }
+            create_title_and_vassal_change = {
+                type = granted
+                save_scope_as = nanbokucho_displacement_change
+                add_claim_on_loss = yes
+            }
+            hidden_effect = {
+                setup_claim_cb = {
+                    titles = nanbokucho_displaced_titles
+                    attacker = scope:owner
+                    defender = scope:target
+                    claimant = scope:nanbokucho_replacement
+                    change = scope:nanbokucho_displacement_change
+                }
+            }
+            resolve_title_and_vassal_change = scope:nanbokucho_displacement_change
+            scope:nanbokucho_replacement = { recalculate_participant_group = situation:nanbokucho }
+            scope:target = { hidden_effect = { move_to_pool = yes } }
+            nanbokucho_add_involvement_effect = { AMOUNT = 5 }
+        }
+        scope:scheme = { end_scheme = yes }
+    }
+}
+
+nanbokucho_scheme.0012 = {
+    type = character_event
+    window = scheme_failed_event
+    title = nanbokucho_scheme.0012.t
+    desc = {
+        desc = nanbokucho_scheme.0012.desc
+        triggered_desc = {
+            trigger = { exists = scope:nanbokucho_scheme_discovered }
+            desc = nanbokucho_scheme.0011.desc.discovered
+        }
+    }
+    theme = intrigue
+    left_portrait = {
+        character = root
+        triggered_animation = {
+            trigger = { has_trait = wrathful }
+            animation = rage
+        }
+        animation = disappointed
+    }
+    override_background = council_chamber
+    immediate = {
+        stress_and_fulfillment_impact = {
+            base = minor_stress_impact_gain
+            ambitious = minor_stress_impact_gain
+            deceitful = minor_stress_impact_gain
+            wrathful = minor_stress_impact_gain
+        }
+    }
+    option = {
+        name = nanbokucho_scheme.0012.a
+        scope:scheme = { end_scheme = yes }
+        if = {
+            limit = { exists = scope:nanbokucho_scheme_discovered }
+            progress_towards_rival_effect = {
+                REASON = nanbokucho_rival_attempted_to_replace_ruler
+                CHARACTER = scope:target
+                OPINION = 0
+            }
+            add_prestige = major_prestige_loss
+            scope:target = {
+                add_opinion = {
+                    target = root
+                    modifier = nanbokucho_replace_ruler_denied_opinion
+                    years = 10
+                }
+            }
+        }
+        nanbokucho_add_involvement_effect = { AMOUNT = 2 }
+    }
+}
+
+##################################################
+# Ongoing Scheme Events
+# 1000, 1020, 1030
+##################################################
+
+# Switch Sides: Meet the target at a fair/market and praise your court's cause
+nanbokucho_scheme.1000 = {
+    type = character_event
+    title = nanbokucho_scheme.1000.t
+    desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = { nanbokucho_is_north_trigger = yes }
+                desc = nanbokucho_scheme.1000.desc.north
+            }
+            desc = nanbokucho_scheme.1000.desc.south
+        }
+    }
+    theme = intrigue
+    override_background = { reference = market_crowd }
+    left_portrait = {
+        character = root
+        animation = flirtation
+    }
+    right_portrait = {
+        character = scope:target
+        animation = contemplating
+    }
+    widget = {
+        gui = "event_window_widget_scheme"
+        container = "custom_widgets_container"
+    }
+    trigger = {
+        NOT = {
+            scope:scheme = { exists = var:had_nanbokucho_scheme_1000 }
+        }
+        scope:target = { is_available = yes }
+        is_available = yes
+        OR = {
+            location = scope:target.location
+            location = {
+                any_neighboring_province = { this = scope:target.location }
+            }
+        }
+    }
+    immediate = {
+        scope:scheme = {
+            set_variable = had_nanbokucho_scheme_1000
+        }
+    }
+    option = {
+        name = nanbokucho_scheme.1000.a
+        duel = {
+            skills = { diplomacy intrigue }
+            target = scope:target
+            50 = {
+                compare_modifier = {
+                    value = scope:duel_value
+                    multiplier = 3.5
+                }
+                desc = nanbokucho_scheme.1000.a.desc.success
+                send_interface_toast = {
+                    type = event_toast_text_and_effect_good
+                    title = nanbokucho_scheme.1000.t.success
+                    desc = nanbokucho_scheme.1000.a.desc.success
+                    left_icon = root
+                    scope:scheme = {
+                        add_scheme_modifier = { type = nanbokucho_scheme_clever_coaxing_modifier }
+                    }
+                }
+            }
+            50 = {
+                compare_modifier = {
+                    value = scope:duel_value
+                    multiplier = -3.5
+                    min = 10
+                }
+                desc = nanbokucho_scheme.1000.a.desc.failure
+                send_interface_toast = {
+                    type = event_toast_text_and_effect_bad
+                    title = nanbokucho_scheme.1000.t.failure
+                    desc = nanbokucho_scheme.1000.a.desc.failure
+                    left_icon = root
+                    stress_and_fulfillment_impact = {
+                        base = medium_stress_impact_gain
+                    }
+                }
+            }
+        }
+        ai_chance = {
+            base = 10
+            modifier = {
+                diplomacy > scope:target.diplomacy
+                intrigue > scope:target.intrigue
+                add = 20
+            }
+        }
+    }
+    option = {
+        name = nanbokucho_scheme.1000.b
+        remove_short_term_gold = minor_gold_value
+        scope:scheme = {
+            add_scheme_modifier = { type = nanbokucho_scheme_innocent_knickknack_modifier }
+        }
+        ai_chance = {
+            base = 20
+            modifier = {
+                short_term_gold <= minor_gold_value
+                factor = 0
+            }
+        }
+    }
+    option = {
+        name = nanbokucho_scheme.1000.c
+        ai_chance = { base = 25 }
+    }
+}
+
+# Shared: Agent at the target's court helps advance the scheme
+nanbokucho_scheme.1020 = {
+    type = character_event
+    title = nanbokucho_scheme.1020.t
+    desc = {
+        desc = nanbokucho_scheme.1020.desc
+        first_valid = {
+            triggered_desc = {
+                trigger = {
+                    scope:scheme = { scheme_type = nanbokucho_replace_ruler }
+                }
+                desc = nanbokucho_scheme.1020.desc.replace_ruler
+            }
+            desc = nanbokucho_scheme.1020.desc.switch_sides
+        }
+    }
+    theme = intrigue
+    override_background = { reference = corridor }
+    left_portrait = {
+        character = scope:court_agent
+        animation = flirtation
+    }
+    right_portrait = {
+        character = scope:target
+        trigger = {
+            scope:scheme = { NOT = { scheme_type = nanbokucho_replace_ruler } }
+        }
+        animation = contemplating
+    }
+    lower_left_portrait = {
+        character = root
+        trigger = {
+            scope:scheme = { scheme_type = nanbokucho_replace_ruler }
+        }
+        animation = thinking
+    }
+    lower_right_portrait = {
+        character = scope:target
+        trigger = {
+            scope:scheme = { scheme_type = nanbokucho_replace_ruler }
+        }
+        animation = contemplating
+    }
+    widget = {
+        gui = "event_window_widget_scheme"
+        container = "custom_widgets_container"
+    }
+    trigger = {
+        NOT = {
+            scope:scheme = { exists = var:had_nanbokucho_scheme_1020 }
+        }
+        scope:target = { is_available = yes }
+        scope:scheme = {
+            any_scheme_agent_character = { is_available = yes }
+        }
+    }
+    immediate = {
+        scope:scheme = {
+            set_variable = had_nanbokucho_scheme_1020
+            random_scheme_agent_character = {
+                limit = { is_available = yes }
+                save_scope_as = court_agent
+            }
+        }
+    }
+    option = {
+        name = nanbokucho_scheme.1020.a
+        trigger = {
+            custom_tooltip = {
+                text = nanbokucho_leadership_involvement_tt
+                has_variable = nanbokucho_involvement
+                var:nanbokucho_involvement >= 15
+            }
+        }
+        show_as_unavailable = { always = yes }
+        scope:scheme = {
+            if = {
+                limit = {
+                    scheme_agent_charges <= {
+                        value = opportunity_cap_value
+                        subtract = 2
+                    }
+                }
+                change_opportunities = 2
+            }
+            if = {
+                limit = { scheme_type = nanbokucho_replace_ruler }
+                add_scheme_modifier = { type = nanbokucho_scheme_leverage_involvement_rr_modifier }
+            }
+            else = {
+                add_scheme_modifier = { type = nanbokucho_scheme_leverage_involvement_modifier }
+            }
+        }
+        ai_chance = { base = 100 }
+    }
+    option = {
+        name = nanbokucho_scheme.1020.b
+        trigger = {
+            scope:scheme = { scheme_type = nanbokucho_replace_ruler }
+        }
+        scope:scheme = {
+            add_scheme_modifier = { type = nanbokucho_scheme_shady_characters_modifier }
+        }
+        random = {
+            chance = {
+                add = {
+                    value = scope:target.intrigue
+                    multiply = 2
+                }
+                subtract = {
+                    value = scope:court_agent.intrigue
+                    multiply = 2
+                }
+            }
+            send_interface_toast = {
+                type = event_toast_text_and_effect_bad
+                title = nanbokucho_scheme.1020.prestige
+                desc = nanbokucho_scheme.1020.prestige.desc
+                left_icon = root
+                add_prestige = minor_prestige_loss
+            }
+        }
+        ai_chance = {
+            base = 10
+            modifier = {
+                scope:court_agent.intrigue > scope:target.intrigue
+                add = 30
+            }
+        }
+    }
+    option = {
+        name = nanbokucho_scheme.1020.c
+        trigger = {
+            OR = {
+                scope:scheme = { scheme_type = nanbokucho_replace_ruler }
+                AND = {
+                    scope:scheme = {
+                        NOT = { scheme_type = nanbokucho_replace_ruler }
+                    }
+                    NAND = {
+                        prestige_level >= high_prestige_level
+                        piety_level >= high_piety_level
+                    }
+                }
+            }
+        }
+        scope:court_agent = {
+            duel = {
+                skill = intrigue
+                target = scope:target
+                50 = {
+                    compare_modifier = {
+                        value = scope:duel_value
+                        multiplier = 3.5
+                    }
+                    modifier = {
+                        exists = root.var:nanbokucho_involvement
+                        add = root.var:nanbokucho_involvement
+                    }
+                    desc = nanbokucho_scheme.1020.c.desc.success
+                    root = {
+                        send_interface_toast = {
+                            type = event_toast_text_and_effect_good
+                            title = nanbokucho_scheme.1020.t.success
+                            desc = nanbokucho_scheme.1020.c.desc.success
+                            left_icon = root
+                            scope:scheme = {
+                                if = {
+                                    limit = { scheme_type = nanbokucho_replace_ruler }
+                                    add_scheme_modifier = { type = nanbokucho_scheme_behind_the_scenes_rr_modifier }
+                                }
+                                else = {
+                                    add_scheme_modifier = { type = nanbokucho_scheme_behind_the_scenes_modifier }
+                                }
+                            }
+                        }
+                    }
+                }
+                50 = {
+                    compare_modifier = {
+                        value = scope:duel_value
+                        multiplier = -3.5
+                        min = 10
+                    }
+                    desc = nanbokucho_scheme.1020.c.desc.failure
+                    root = {
+                        send_interface_toast = {
+                            type = event_toast_text_and_effect_bad
+                            title = nanbokucho_scheme.1020.t.failure
+                            desc = nanbokucho_scheme.1020.c.desc.failure
+                            left_icon = root
+                            scope:court_agent = {
+                                stress_and_fulfillment_impact = {
+                                    base = minor_stress_impact_gain
+                                }
+                            }
+                            add_prestige = minor_prestige_loss
+                        }
+                    }
+                }
+            }
+        }
+        ai_chance = {
+            base = 10
+            modifier = {
+                scope:court_agent.intrigue > scope:target.intrigue
+                add = 20
+            }
+            modifier = {
+                exists = var:nanbokucho_involvement
+                var:nanbokucho_involvement >= 25
+                add = 20
+            }
+        }
+    }
+    option = {
+        name = nanbokucho_scheme.1020.d
+        trigger = {
+            scope:scheme = {
+                NOT = { scheme_type = nanbokucho_replace_ruler }
+            }
+            prestige_level >= high_prestige_level
+        }
+        reason = prestige_level
+        scope:scheme = {
+            if = {
+                limit = {
+                    scheme_agent_charges <= {
+                        value = opportunity_cap_value
+                        subtract = 1
+                    }
+                }
+                change_opportunities = 1
+            }
+            add_scheme_modifier = { type = nanbokucho_scheme_revered_reputation_modifier }
+        }
+        random = {
+            chance = {
+                add = 10
+                add = {
+                    value = scope:target.diplomacy
+                    multiply = 2
+                }
+                subtract = {
+                    value = diplomacy
+                    multiply = 2
+                }
+            }
+            send_interface_toast = {
+                type = event_toast_text_and_effect_bad
+                title = nanbokucho_scheme.1020.prestige
+                desc = nanbokucho_scheme.1020.prestige.desc
+                left_icon = root
+                add_prestige = minor_prestige_loss
+            }
+        }
+        ai_chance = {
+            base = 10
+            modifier = {
+                diplomacy > scope:target.diplomacy
+                add = 20
+            }
+        }
+    }
+    option = {
+        name = nanbokucho_scheme.1020.e
+        trigger = {
+            scope:scheme = {
+                NOT = { scheme_type = nanbokucho_replace_ruler }
+            }
+            piety_level >= high_piety_level
+        }
+        reason = piety_level
+        scope:scheme = {
+            if = {
+                limit = {
+                    scheme_agent_charges <= {
+                        value = opportunity_cap_value
+                        subtract = 1
+                    }
+                }
+                change_opportunities = 1
+            }
+            add_scheme_modifier = { type = nanbokucho_scheme_dazzling_devoutness_modifier }
+        }
+        random = {
+            chance = {
+                add = 10
+                add = {
+                    value = scope:target.learning
+                    multiply = 2
+                }
+                subtract = {
+                    value = learning
+                    multiply = 2
+                }
+            }
+            send_interface_toast = {
+                type = event_toast_text_and_effect_bad
+                title = nanbokucho_scheme.1020.piety
+                desc = nanbokucho_scheme.1020.piety.desc
+                left_icon = root
+                add_piety = minor_piety_loss
+            }
+        }
+        ai_chance = {
+            base = 10
+            modifier = {
+                learning > scope:target.learning
+                add = 20
+            }
+        }
+    }
+    option = {
+        name = nanbokucho_scheme.1020.f
+    }
+}
+
+scripted_effect nanbokucho_1030_duel_effect = {
+    duel = {
+        skill = $SKILL$
+        target = scope:target
+        50 = {
+            compare_modifier = {
+                value = scope:duel_value
+                multiplier = 3.5
+            }
+            desc = nanbokucho_scheme.1030.b.desc.success
+            send_interface_toast = {
+                type = event_toast_text_and_effect_good
+                title = nanbokucho_scheme.1030.t.success
+                desc = nanbokucho_scheme.1030.b.desc.success
+                left_icon = root
+                scope:scheme = {
+                    add_scheme_modifier = { type = nanbokucho_scheme_undermined_ruler_modifier }
+                }
+            }
+        }
+        50 = {
+            compare_modifier = {
+                value = scope:duel_value
+                multiplier = -3.5
+                min = 10
+            }
+            desc = nanbokucho_scheme.1030.b.desc.failure
+            send_interface_toast = {
+                type = event_toast_text_and_effect_bad
+                title = nanbokucho_scheme.1030.t.failure
+                desc = nanbokucho_scheme.1030.b.desc.failure
+                left_icon = root
+                stress_and_fulfillment_impact = {
+                    base = medium_stress_impact_gain
+                }
+                random = {
+                    chance = {
+                        add = 40
+                        subtract = $SKILL$
+                    }
+                    add_prestige = minor_prestige_loss
+                }
+            }
+        }
+    }
+}
+
+# Replace Ruler: Tarnish target's reputation
+nanbokucho_scheme.1030 = {
+    type = character_event
+    title = nanbokucho_scheme.1030.t
+    desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = { exists = scope:sly_character }
+                desc = nanbokucho_scheme.1030.desc.sly_character
+            }
+            desc = nanbokucho_scheme.1030.desc
+        }
+        first_valid = {
+            triggered_desc = {
+                trigger = { scope:target_skill_flag = flag:diplomacy }
+                desc = nanbokucho_scheme.1030.desc.diplomacy
+            }
+            triggered_desc = {
+                trigger = { scope:target_skill_flag = flag:martial }
+                desc = nanbokucho_scheme.1030.desc.martial
+            }
+            triggered_desc = {
+                trigger = { scope:target_skill_flag = flag:stewardship }
+                desc = nanbokucho_scheme.1030.desc.stewardship
+            }
+            triggered_desc = {
+                trigger = { scope:target_skill_flag = flag:learning }
+                desc = nanbokucho_scheme.1030.desc.learning
+            }
+            desc = nanbokucho_scheme.1030.desc.intrigue
+        }
+    }
+    theme = intrigue
+    override_background = { reference = council_chamber }
+    left_portrait = {
+        character = root
+        triggered_animation = {
+            trigger = { NOT = { exists = scope:sly_character } }
+            animation = scheme
+        }
+        animation = contemplating
+    }
+    right_portrait = {
+        trigger = { exists = scope:sly_character }
+        character = scope:sly_character
+        animation = scheme
+    }
+    lower_right_portrait = {
+        character = scope:target
+        animation = dismissal
+    }
+    widget = {
+        gui = "event_window_widget_scheme"
+        container = "custom_widgets_container"
+    }
+    trigger = {
+        NOT = {
+            scope:scheme = { exists = var:had_nanbokucho_scheme_1030 }
+        }
+    }
+    immediate = {
+        scope:scheme = {
+            set_variable = had_nanbokucho_scheme_1030
+        }
+        scope:target = {
+            random_list = {
+                1 = {
+                    trigger = { lowest_skill = diplomacy }
+                    save_scope_value_as = { name = target_skill_flag value = flag:diplomacy }
+                    save_scope_value_as = { name = target_skill value = diplomacy }
+                }
+                1 = {
+                    trigger = { lowest_skill = martial }
+                    save_scope_value_as = { name = target_skill_flag value = flag:martial }
+                    save_scope_value_as = { name = target_skill value = martial }
+                }
+                1 = {
+                    trigger = { lowest_skill = stewardship }
+                    save_scope_value_as = { name = target_skill_flag value = flag:stewardship }
+                    save_scope_value_as = { name = target_skill value = stewardship }
+                }
+                1 = {
+                    trigger = { lowest_skill = intrigue }
+                    save_scope_value_as = { name = target_skill_flag value = flag:intrigue }
+                    save_scope_value_as = { name = target_skill value = intrigue }
+                }
+                1 = {
+                    trigger = { lowest_skill = learning }
+                    save_scope_value_as = { name = target_skill_flag value = flag:learning }
+                    save_scope_value_as = { name = target_skill value = learning }
+                }
+            }
+        }
+        random_courtier_or_guest = {
+            limit = {
+                this != root
+                is_available_ai_adult = yes
+                is_of_major_or_minor_interest_trigger = { CHARACTER = root }
+                NOR = {
+                    has_trait = compassionate
+                    has_trait = honest
+                    nanbokucho_opposing_courts_trigger = { FIRST = root SECOND = prev }
+                }
+            }
+            weight = {
+                base = 1
+                modifier = {
+                    OR = {
+                        AND = {
+                            root = { nanbokucho_is_north_trigger = yes }
+                            nanbokucho_is_north_trigger = yes
+                        }
+                        AND = {
+                            root = { nanbokucho_is_south_trigger = yes }
+                            nanbokucho_is_south_trigger = yes
+                        }
+                    }
+                    add = 10
+                }
+                modifier = { has_trait = deceitful add = 5 }
+                modifier = { has_trait = callous add = 5 }
+                modifier = { has_trait = sadistic add = 5 }
+            }
+            save_scope_as = sly_character
+        }
+    }
+    option = {
+        name = nanbokucho_scheme.1030.a
+        trigger = {
+            custom_tooltip = {
+                text = nanbokucho_involvement_10_tt
+                has_variable = nanbokucho_involvement
+                var:nanbokucho_involvement >= 10
+            }
+        }
+        show_as_unavailable = { always = yes }
+        scope:scheme = {
+            if = {
+                limit = {
+                    scheme_agent_charges <= {
+                        value = opportunity_cap_value
+                        subtract = 2
+                    }
+                }
+                change_opportunities = 2
+            }
+            add_scheme_modifier = { type = nanbokucho_scheme_leverage_involvement_rr_modifier }
+        }
+        ai_chance = { base = 100 }
+    }
+    option = {
+        name = {
+            first_valid = {
+                triggered_desc = {
+                    trigger = { scope:target_skill_flag = flag:diplomacy }
+                    desc = nanbokucho_scheme.1030.b.diplomacy
+                }
+                triggered_desc = {
+                    trigger = { scope:target_skill_flag = flag:martial }
+                    desc = nanbokucho_scheme.1030.b.martial
+                }
+                triggered_desc = {
+                    trigger = { scope:target_skill_flag = flag:stewardship }
+                    desc = nanbokucho_scheme.1030.b.stewardship
+                }
+                triggered_desc = {
+                    trigger = { scope:target_skill_flag = flag:learning }
+                    desc = nanbokucho_scheme.1030.b.learning
+                }
+                desc = nanbokucho_scheme.1030.b.intrigue
+            }
+        }
+        switch = {
+            trigger = scope:target_skill_flag
+            flag:diplomacy = { nanbokucho_1030_duel_effect = { SKILL = diplomacy } }
+            flag:martial = { nanbokucho_1030_duel_effect = { SKILL = martial } }
+            flag:stewardship = { nanbokucho_1030_duel_effect = { SKILL = stewardship } }
+            flag:intrigue = { nanbokucho_1030_duel_effect = { SKILL = intrigue } }
+            flag:learning = { nanbokucho_1030_duel_effect = { SKILL = learning } }
+        }
+        ai_chance = {
+            base = 10
+            modifier = {
+                scope:target_skill_flag = flag:diplomacy
+                diplomacy > scope:target_skill
+                add = 20
+            }
+            modifier = {
+                scope:target_skill_flag = flag:martial
+                martial > scope:target_skill
+                add = 20
+            }
+            modifier = {
+                scope:target_skill_flag = flag:stewardship
+                stewardship > scope:target_skill
+                add = 20
+            }
+            modifier = {
+                scope:target_skill_flag = flag:intrigue
+                intrigue > scope:target_skill
+                add = 20
+            }
+            modifier = {
+                scope:target_skill_flag = flag:learning
+                learning > scope:target_skill
+                add = 20
+            }
+        }
+    }
+    option = {
+        name = nanbokucho_scheme.1030.c
+        remove_short_term_gold = minor_gold_value
+        scope:scheme = {
+            add_scheme_modifier = { type = nanbokucho_scheme_rumor_mill_modifier }
+        }
+        ai_chance = {
+            base = 20
+            modifier = {
+                short_term_gold <= minor_gold_value
+                factor = 0
+            }
+        }
+    }
+    option = {
+        name = nanbokucho_scheme.1030.d
+        ai_chance = { base = 15 }
+    }
+}

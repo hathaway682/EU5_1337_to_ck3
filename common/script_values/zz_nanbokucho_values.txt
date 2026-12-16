@@ -1,0 +1,258 @@
+﻿# Participating house heads contribute their house power score once per head.
+# Bloc members also add points for the landed counties, duchies and kingdoms they hold.
+# North bloc: house power summed in its own value so the breakdown shows one line.
+nanbokucho_north_house_power = {
+    value = 0
+    situation:nanbokucho ?= {
+        situation_participant_group:nanbokucho_north ?= {
+            every_situation_group_participant = {
+                limit = { is_house_head = yes exists = house }
+                add = house.house_power_score
+            }
+        }
+        situation_participant_group:nanbokucho_north_leader ?= {
+            every_situation_group_participant = {
+                limit = { is_house_head = yes exists = house }
+                add = house.house_power_score
+            }
+        }
+    }
+}
+
+# North bloc: every group member contributes 10 per county they hold.
+nanbokucho_north_county_power = {
+    value = 0
+    situation:nanbokucho ?= {
+        situation_participant_group:nanbokucho_north ?= {
+            every_situation_group_participant = {
+                every_held_title = {
+                    limit = { tier = tier_county is_noble_family_title = no is_landless_type_title = no }
+                    add = 10
+                }
+            }
+        }
+        situation_participant_group:nanbokucho_north_leader ?= {
+            every_situation_group_participant = {
+                every_held_title = {
+                    limit = { tier = tier_county is_noble_family_title = no is_landless_type_title = no }
+                    add = 10
+                }
+            }
+        }
+    }
+}
+
+# North bloc: every group member contributes 50 per duchy they hold.
+nanbokucho_north_duchy_power = {
+    value = 0
+    situation:nanbokucho ?= {
+        situation_participant_group:nanbokucho_north ?= {
+            every_situation_group_participant = {
+                every_held_title = {
+                    limit = { tier = tier_duchy is_landless_type_title = no }
+                    add = 50
+                }
+            }
+        }
+        situation_participant_group:nanbokucho_north_leader ?= {
+            every_situation_group_participant = {
+                every_held_title = {
+                    limit = { tier = tier_duchy is_landless_type_title = no }
+                    add = 50
+                }
+            }
+        }
+    }
+}
+
+# North bloc: every group member contributes 100 per kingdom they hold.
+nanbokucho_north_kingdom_power = {
+    value = 0
+    situation:nanbokucho ?= {
+        situation_participant_group:nanbokucho_north ?= {
+            every_situation_group_participant = {
+                every_held_title = {
+                    limit = { tier = tier_kingdom is_landless_type_title = no }
+                    add = 100
+                }
+            }
+        }
+        situation_participant_group:nanbokucho_north_leader ?= {
+            every_situation_group_participant = {
+                every_held_title = {
+                    limit = { tier = tier_kingdom is_landless_type_title = no }
+                    add = 100
+                }
+            }
+        }
+    }
+}
+
+nanbokucho_north_power = {
+    value = 0
+    add = { value = nanbokucho_north_house_power desc = NANBOKUCHO_NORTH_HOUSE_POWER_BREAKDOWN }
+    add = { value = nanbokucho_north_county_power desc = NANBOKUCHO_NORTH_COUNTY_POWER_BREAKDOWN }
+    add = { value = nanbokucho_north_duchy_power desc = NANBOKUCHO_NORTH_DUCHY_POWER_BREAKDOWN }
+    add = { value = nanbokucho_north_kingdom_power desc = NANBOKUCHO_NORTH_KINGDOM_POWER_BREAKDOWN }
+}
+
+# South bloc: house power summed in its own value so the breakdown shows one line.
+nanbokucho_south_house_power = {
+    value = 0
+    situation:nanbokucho ?= {
+        situation_participant_group:nanbokucho_south ?= {
+            every_situation_group_participant = {
+                limit = { is_house_head = yes exists = house }
+                add = house.house_power_score
+            }
+        }
+        situation_participant_group:nanbokucho_south_leader ?= {
+            every_situation_group_participant = {
+                limit = { is_house_head = yes exists = house }
+                add = house.house_power_score
+            }
+        }
+    }
+}
+
+# South bloc: every group member contributes 10 per county they hold.
+nanbokucho_south_county_power = {
+    value = 0
+    situation:nanbokucho ?= {
+        situation_participant_group:nanbokucho_south ?= {
+            every_situation_group_participant = {
+                every_held_title = {
+                    limit = { tier = tier_county is_noble_family_title = no is_landless_type_title = no }
+                    add = 10
+                }
+            }
+        }
+        situation_participant_group:nanbokucho_south_leader ?= {
+            every_situation_group_participant = {
+                every_held_title = {
+                    limit = { tier = tier_county is_noble_family_title = no is_landless_type_title = no }
+                    add = 10
+                }
+            }
+        }
+    }
+}
+
+# South bloc: every group member contributes 50 per duchy they hold.
+nanbokucho_south_duchy_power = {
+    value = 0
+    situation:nanbokucho ?= {
+        situation_participant_group:nanbokucho_south ?= {
+            every_situation_group_participant = {
+                every_held_title = {
+                    limit = { tier = tier_duchy is_landless_type_title = no }
+                    add = 50
+                }
+            }
+        }
+        situation_participant_group:nanbokucho_south_leader ?= {
+            every_situation_group_participant = {
+                every_held_title = {
+                    limit = { tier = tier_duchy is_landless_type_title = no }
+                    add = 50
+                }
+            }
+        }
+    }
+}
+
+# South bloc: every group member contributes 100 per kingdom they hold.
+nanbokucho_south_kingdom_power = {
+    value = 0
+    situation:nanbokucho ?= {
+        situation_participant_group:nanbokucho_south ?= {
+            every_situation_group_participant = {
+                every_held_title = {
+                    limit = { tier = tier_kingdom is_landless_type_title = no }
+                    add = 100
+                }
+            }
+        }
+        situation_participant_group:nanbokucho_south_leader ?= {
+            every_situation_group_participant = {
+                every_held_title = {
+                    limit = { tier = tier_kingdom is_landless_type_title = no }
+                    add = 100
+                }
+            }
+        }
+    }
+}
+
+nanbokucho_south_power = {
+    value = 0
+    add = { value = nanbokucho_south_house_power desc = NANBOKUCHO_SOUTH_HOUSE_POWER_BREAKDOWN }
+    add = { value = nanbokucho_south_county_power desc = NANBOKUCHO_SOUTH_COUNTY_POWER_BREAKDOWN }
+    add = { value = nanbokucho_south_duchy_power desc = NANBOKUCHO_SOUTH_DUCHY_POWER_BREAKDOWN }
+    add = { value = nanbokucho_south_kingdom_power desc = NANBOKUCHO_SOUTH_KINGDOM_POWER_BREAKDOWN }
+}
+
+nanbokucho_total_power = { value = nanbokucho_north_power add = nanbokucho_south_power }
+nanbokucho_advantage_threshold = { value = nanbokucho_total_power multiply = 0.7 }
+nanbokucho_advantage_keep_threshold = { value = nanbokucho_total_power multiply = 0.6 }
+nanbokucho_north_share = {
+    value = 0
+    if = { limit = { nanbokucho_total_power > 0 } value = nanbokucho_north_power divide = nanbokucho_total_power multiply = 100 round = yes }
+}
+nanbokucho_south_share = {
+    value = 0
+    if = { limit = { nanbokucho_total_power > 0 } value = nanbokucho_south_power divide = nanbokucho_total_power multiply = 100 round = yes }
+}
+
+# A non-zero maximum is required by the display bar when no house is eligible.
+nanbokucho_gui_total_power = { value = nanbokucho_total_power min = 1 }
+
+nanbokucho_leader_involvement_renown = {
+    value = var:nanbokucho_involvement
+    multiply = 10
+}
+
+nanbokucho_member_involvement_renown = {
+    value = var:nanbokucho_involvement
+    multiply = 5
+}
+
+nanbokucho_involvement_position = {
+    save_temporary_scope_as = nanbokucho_rank_character
+    if = {
+        limit = { has_variable = nanbokucho_involvement }
+        situation:nanbokucho ?= {
+            every_situation_participant = {
+                limit = {
+                    has_variable = nanbokucho_involvement
+                    var:nanbokucho_involvement > scope:nanbokucho_rank_character.var:nanbokucho_involvement
+                }
+                add = 1
+            }
+        }
+        add = 1
+    }
+    min = 1
+    round = yes
+}
+
+nanbokucho_num_ceremony_vassals = {
+    value = 0
+    every_vassal = {
+        limit = {
+            NOT = { this ?= character:jap_ashikaga_tadayoshi }
+            house ?= { has_house_aspiration_parameter = aspiration_ceremony }
+        }
+        add = 1
+    }
+}
+
+nanbokucho_num_strength_vassals = {
+    value = 0
+    every_vassal = {
+        limit = {
+            house ?= { has_house_aspiration_parameter = aspiration_strength }
+        }
+        add = 1
+    }
+}
