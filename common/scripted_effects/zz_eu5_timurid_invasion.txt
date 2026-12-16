@@ -326,7 +326,33 @@ eu5_timurid_settle_as_clan_effect = {
 		nomad_domicile_refund_effect = yes
 		nomad_convert_herds_to_gold_special_troops_effect = yes
 	}
+	eu5_timurid_settle_as_clan_mechanics_effect = yes
+}
 
+# 与「定居草原」决议相同的概括式效果提示，供改革帖木儿底万决议使用
+eu5_timurid_diwan_settle_summary_effect = {
+	save_scope_as = actor
+	save_scope_value_as = { name = timurid_settlement_herd value = 0 }
+	if = {
+		limit = { has_government = nomad_government has_domicile = yes }
+		save_scope_value_as = { name = timurid_settlement_herd value = domicile.herd }
+		nomad_domicile_refund_effect = yes
+		nomad_convert_herds_to_gold_special_troops_effect = yes
+	}
+	show_as_tooltip = {
+		if = {
+			limit = { NOT = { has_government = clan_government } }
+			change_government = clan_government
+		}
+	}
+	custom_tooltip = nomad_holdings_convert_tt
+	custom_tooltip = nomad_vassals_convert_tt
+	custom_tooltip = buildings_based_on_herd_tt
+	custom_tooltip = prosperity_based_on_herd_tt
+	hidden_effect = { eu5_timurid_settle_as_clan_mechanics_effect = yes }
+}
+
+eu5_timurid_settle_as_clan_mechanics_effect = {
 	every_sub_realm_county = {
 		limit = {
 			title_province = {
