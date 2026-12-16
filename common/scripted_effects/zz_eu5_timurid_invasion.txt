@@ -845,3 +845,42 @@ eu5_timurid_annex_defender_effect = {
 		holder ?= { destroy_title = prev }
 	}
 }
+
+# 测试用：把伊尔汗国法理内的所有顶层统治者一次变成帖木儿（e_timurids 持有者）的封臣
+eu5_timurid_test_vassalize_ilkhanate_effect = {
+	title:e_timurids.holder ?= { save_scope_as = timur }
+	if = {
+		limit = { NOT = { exists = scope:timur } }
+		root = { save_scope_as = timur }
+	}
+	title:e_ilkhanate = {
+		every_de_jure_county = {
+			if = {
+				limit = { exists = holder.top_liege }
+				holder.top_liege = {
+					if = {
+						limit = {
+							this != scope:timur
+							NOT = { is_in_list = eu5_timurid_test_ilkhanate_targets }
+						}
+						add_to_temporary_list = eu5_timurid_test_ilkhanate_targets
+					}
+				}
+			}
+		}
+	}
+	every_in_list = {
+		list = eu5_timurid_test_ilkhanate_targets
+		limit = { top_liege != scope:timur }
+		create_title_and_vassal_change = {
+			type = swear_fealty
+			save_scope_as = eu5_timurid_test_change
+			add_claim_on_loss = no
+		}
+		change_liege = {
+			liege = scope:timur
+			change = scope:eu5_timurid_test_change
+		}
+		resolve_title_and_vassal_change = scope:eu5_timurid_test_change
+	}
+}
