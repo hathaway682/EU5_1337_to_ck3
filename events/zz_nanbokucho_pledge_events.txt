@@ -141,40 +141,15 @@ nanbokucho_pledge.9000 = {
 		}
 		else_if = {
 			limit = { var:nanbokucho_pledge_south_type ?= flag:submission }
-			set_variable = {
-				name = nanbokucho_pledge_loyalty_south_grace
-				value = scope:nanbokucho_pledge_south_scope
-			}
 			scope:nanbokucho_pledge_south_scope = {
 				add_opinion = {
 					target = scope:nanbokucho_pledge_vassal
 					modifier = nanbokucho_pledged_loyalty_opinion
 				}
-				send_interface_toast = {
-					type = msg_pledged_loyalty_to_liege
-					left_icon = this
-					right_icon = scope:nanbokucho_pledge_vassal
-					nanbokucho_pledge_grant_legitimacy_effect = yes
-					add_prestige = miniscule_prestige_gain
-					custom_tooltip = msg_nanbokucho_pledged_loyalty.emperor.desc
-				}
+				nanbokucho_pledge_grant_legitimacy_effect = yes
+				trigger_event = nanbokucho_pledge.0101
 			}
-			send_interface_toast = {
-				type = msg_pledged_loyalty_to_liege
-				left_icon = this
-				right_icon = scope:nanbokucho_pledge_south_scope
-				add_prestige = minor_prestige_gain
-				custom_tooltip = msg_nanbokucho_pledged_loyalty.subject.desc
-			}
-			switch = {
-				trigger = has_trait
-				shy = { add_stress = minor_stress_impact_gain }
-				arrogant = { add_stress = minor_stress_impact_gain }
-			}
-			nanbokucho_pledge_clear_variable_effect = yes
-			current_travel_plan ?= {
-				delay_travel_plan = { days = 14 }
-			}
+			current_travel_plan ?= { delay_travel_plan = { days = 90 } }
 		}
 		else = {
 			scope:nanbokucho_pledge_south_scope = {
