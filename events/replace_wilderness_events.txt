@@ -319,3 +319,1434 @@ coronation_events.1040 = {
 		coronation_ready_effect = yes
 	}
 }
+
+scripted_trigger tnh_coronation_events_6020_foe_trigger = {
+	tnh_non_wilderness_character_trigger = yes
+	save_temporary_scope_as = foe_temp
+	NOT = {
+		government_has_flag = government_is_herder
+	}
+	#sedentaries shouldn't go off invading nomadic lands
+	trigger_if = {
+		limit = {
+			$CHARACTER$ = {
+				NOT = {
+					government_has_flag = government_is_nomadic
+				}
+			}
+		}
+		NOT = {
+			government_has_flag = government_is_nomadic
+		}
+	}
+	$CHARACTER$ = {
+		NOR = {
+			var:coronation_war_foe ?= scope:foe_temp
+			var:coronation_war_foe_2 ?= scope:foe_temp
+		}
+	}
+	is_ruler = yes
+	trigger_if = {
+		limit = {
+			exists = scope:activity.var:officiator
+		}
+		this != scope:activity.var:officiator
+	}
+	highest_held_title_tier >= tier_county
+	current_military_strength <= $CHARACTER$.current_military_strength
+	trigger_if = {
+		limit = {
+			is_participant_in_activity = scope:activity
+		}
+		NOT = { is_in_guest_subset = { name = supporter } }
+	}
+	OR = {
+		NOT = {
+			is_vassal_or_below_of = root
+		}
+		AND = {
+			is_vassal_of = root
+			OR = {
+				has_activity_intent = coronation_disrupt_loyalists
+				has_any_bad_relationship_with_character_trigger = { CHARACTER = root }
+				root = { has_imprisonment_reason = scope:foe_temp }
+				is_a_faction_member = yes
+				AND = {
+					any_claim = {
+						holder ?= root
+					}
+					NOT = {
+						any_parent = {
+							this = root
+						}
+					}
+				}
+				opinion = {
+					target = root
+					value < -50
+				}
+			}
+		}
+	}
+	NOR = {
+		is_allied_to = root
+		is_allied_to = $CHARACTER$
+		has_truce = $CHARACTER$
+		is_tributary_of_suzerain_or_above = root
+		is_tributary_of_suzerain_or_above = $CHARACTER$
+		root = {
+			is_tributary_of_suzerain_or_above = scope:foe_temp
+		}
+		any_warden_hostage = {
+			home_court = $CHARACTER$
+		}
+		has_any_good_relationship_with_character_trigger = { CHARACTER = root }
+		has_any_good_relationship_with_character_trigger = { CHARACTER = $CHARACTER$ }
+	}
+	any_sub_realm_county = {
+		any_neighboring_county = {
+			holder = {
+				OR = {
+					this = $CHARACTER$
+					any_liege_or_above = {
+						this = $CHARACTER$
+					}
+				}
+			}
+		}
+	}
+}
+
+scripted_trigger tnh_coronation_events_6020_supporter_trigger = {
+	is_ai = yes
+	location = scope:activity.activity_location
+	save_temporary_scope_as = supporter_temp
+	NOR = {
+		this = root
+		scope:activity.var:officiator ?= this
+	}
+	is_vassal_of = root
+	exists = capital_county
+	is_at_war = no
+	gold > 0
+	#They have at least SOME army like c'mon
+	current_military_strength >= 200
+	##Borders vassal to attack or independent ruler to attack
+	OR = {
+		any_neighboring_top_liege_realm_owner = {
+			tnh_coronation_events_6020_foe_trigger = { CHARACTER = scope:supporter_temp }
+		}
+		root = {
+			any_vassal = {
+				this != scope:supporter_temp
+				tnh_coronation_events_6020_foe_trigger = { CHARACTER = scope:supporter_temp }
+			}
+		}
+	}
+	ai_boldness >= 0
+	OR = {
+		ai_greed > 0
+		ai_energy > 0
+		ai_zeal > 0
+		ai_honor > 0
+		ai_boldness >= medium_positive_ai_value
+	}
+	OR = {
+		government_has_flag = government_is_nomadic
+		government_has_flag = government_is_tribal
+		culture = {
+			NOT = {
+				has_cultural_era_or_later = culture_era_early_medieval
+			}
+		}
+		capital_county ?= {
+			prosperity_level >= 1
+		}
+	}
+}
+
+scripted_effect tnh_coronation_events_6020_mass_mobilization_effect = {
+	add_martial_lifestyle_xp = medium_lifestyle_xp
+	scope:supporter = {
+		if = {
+			limit = {
+				has_variable = mass_mobilitization_prosperity_progress_value
+			}
+			custom_tooltip = mass_mob_pros_progress_tt
+			hidden_effect = {
+				every_held_title = {
+					limit = {
+						tier = tier_county
+					}
+					change_prosperity_progress_with_overflow = scope:supporter.var:mass_mobilitization_prosperity_progress_value
+				}
+			}
+		}
+		#Nomads lose fertility
+		else_if = {
+			limit = {
+				has_variable = mass_mobilitization_fertility_value
+			}
+			custom_tooltip = mass_mob_fertility_tt
+			hidden_effect = {
+				every_held_title = {
+					limit = {
+						tier = tier_county
+						county_fertility > 0
+					}
+					change_county_fertility = scope:supporter.var:mass_mobilitization_fertility_value
+				}
+			}
+		}
+		else = {
+
+			custom_tooltip = mass_mob_pros_tt
+
+			hidden_effect = {
+				every_held_title = {
+					limit = {
+						tier = tier_county
+						prosperity_level >= 1
+					}
+					change_prosperity_level = {
+						add = scope:supporter.var:mass_mobilitization_prosperity_value
+						min = {
+							value = prosperity_level
+							multiply = -1
+						}
+					}
+				}
+			}
+		}
+	}
+
+	if = {
+		limit = {
+			scope:supporter.capital_county = {
+				title_province = {
+					has_holding_type = nomad_holding
+				}
+			}
+		}
+		scope:supporter = {
+			spawn_army = {
+				levies = 0
+				men_at_arms = {
+					type = horse_archers
+					stacks = {
+						value = var:mass_mobilitization_total
+						multiply = -1
+						min = 1
+					}
+				}
+				men_at_arms = {
+					type = nomadic_riders
+					stacks = {
+						value = var:mass_mobilitization_total
+						multiply = -4
+						min = 1
+					}
+				}
+				location = scope:supporter.capital_province
+				origin = scope:supporter.capital_province
+				inheritable = no
+				uses_supply = yes
+				name = coronation_mobilized_army_name
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			scope:supporter.capital_county = {
+				culture = {
+					has_innovation = innovation_advanced_bowmaking
+					NOR = {
+						culture_specializes_in_light_cavalry_maa = yes
+						culture_specializes_in_heavy_infantry_maa = yes
+						culture_specializes_in_pikemen_maa = yes
+					}
+				}
+			}
+		}
+		scope:supporter = {
+			spawn_army = {
+				levies = {
+					value = var:mass_mobilitization_total
+					multiply = -600
+						min = 100
+				}
+				men_at_arms = {
+					type = crossbowmen
+					stacks = {
+						value = var:mass_mobilitization_total
+						multiply = -1
+						min = 1
+					}
+				}
+				location = scope:supporter.capital_province
+				origin = scope:supporter.capital_province
+				inheritable = no
+				uses_supply = yes
+				name = coronation_mobilized_army_name
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			scope:supporter.capital_county = {
+				culture = { culture_specializes_in_heavy_infantry_maa = yes }
+				culture = { has_innovation = innovation_quilted_armor }
+			}
+		}
+		scope:supporter = {
+			spawn_army = {
+				levies = {
+					value = var:mass_mobilitization_total
+					multiply = -600
+					min = 100
+				}
+				men_at_arms = {
+					type = armored_footmen
+					stacks = {
+						value = var:mass_mobilitization_total
+						multiply = -1
+						min = 1
+					}
+				}
+				location = scope:supporter.capital_province
+				origin = scope:supporter.capital_province
+				inheritable = no
+				uses_supply = yes
+				name = coronation_mobilized_army_name
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			scope:supporter.capital_county.culture = { culture_specializes_in_light_cavalry_maa = yes }
+		}
+		scope:supporter = {
+			spawn_army = {
+				levies = {
+					value = var:mass_mobilitization_total
+					multiply = -600
+					min = 100
+				}
+				men_at_arms = {
+					type = light_horsemen
+					stacks = {
+						value = var:mass_mobilitization_total
+						multiply = -1
+						min = 1
+					}
+				}
+				location = scope:supporter.capital_province
+				origin = scope:supporter.capital_province
+				inheritable = no
+				uses_supply = yes
+				name = coronation_mobilized_army_name
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			scope:supporter.capital_county = {
+				culture ={ culture_specializes_in_archer_cavalry_maa = yes }
+			}
+		}
+		scope:supporter = {
+			spawn_army = {
+				levies = {
+					value = var:mass_mobilitization_total
+					multiply = -600
+					min = 100
+				}
+				men_at_arms = {
+					type = horse_archers
+					stacks = {
+						value = var:mass_mobilitization_total
+						multiply = -1
+						min = 1
+					}
+				}
+				location = scope:supporter.capital_province
+				origin = scope:supporter.capital_province
+				inheritable = no
+				uses_supply = yes
+				name = coronation_mobilized_army_name
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			scope:supporter.capital_county.culture = { culture_specializes_in_pikemen_maa = yes }
+		}
+		scope:supporter = {
+			spawn_army = {
+				levies = {
+					value = var:mass_mobilitization_total
+					multiply = -600
+					min = 100
+				}
+				men_at_arms = {
+					type = pikemen_unit
+					stacks = {
+						value = var:mass_mobilitization_total
+						multiply = -1
+						min = 1
+					}
+				}
+				location = scope:supporter.capital_province
+				origin = scope:supporter.capital_province
+				inheritable = no
+				uses_supply = yes
+				name = coronation_mobilized_army_name
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			scope:supporter.capital_county.culture = { culture_specializes_in_archer_maa = yes }
+		}
+		scope:supporter = {
+			spawn_army = {
+				levies = {
+					value = var:mass_mobilitization_total
+					multiply = -600
+					min = 100
+				}
+				men_at_arms = {
+					type = bowmen
+					stacks = {
+						value = var:mass_mobilitization_total
+						multiply = -1
+						min = 1
+					}
+				}
+				location = scope:supporter.capital_province
+				origin = scope:supporter.capital_province
+				inheritable = no
+				uses_supply = yes
+				name = coronation_mobilized_army_name
+			}
+		}
+	}
+	else = {
+		scope:supporter = {
+			spawn_army = {
+				levies = {
+					value = var:mass_mobilitization_total
+					multiply = -600
+					min = 100
+				}
+				men_at_arms = {
+					type = light_footmen
+					stacks = {
+						value = var:mass_mobilitization_total
+						multiply = -1
+						min = 1
+					}
+				}
+				location = scope:supporter.capital_province
+				origin = scope:supporter.capital_province
+				inheritable = no
+				uses_supply = yes
+				name = coronation_mobilized_army_name
+			}
+		}
+	}
+}
+
+scripted_effect tnh_coronation_events_6020_save_claim_effect = {
+	if = {
+		limit = {
+			NOT = {
+				any_claim = {
+					OR = {
+						holder ?= $FOE$
+						holder ?= {
+							any_liege_or_above = {
+								this = $FOE$
+							}
+						}
+					}
+					tier >= tier_county
+				}
+			}
+		}
+		#SAVE ONE OF FOE'S KINGDOMS
+		$FOE$ = {
+			ordered_held_title = {
+				order_by = {
+					value = 0
+					every_de_jure_county = {
+						limit = {
+							OR = {
+								holder = $FOE$
+								holder = {
+									any_liege_or_above = {
+										this = $FOE$
+									}
+								}
+							}
+						}
+						add = 1
+					}
+				}
+				limit = {
+					tier = tier_kingdom
+					any_de_jure_county = {
+						OR = {
+							holder = $FOE$
+							holder = {
+								any_liege_or_above = {
+									this = $FOE$
+								}
+							}
+						}
+						any_neighboring_county = {
+							OR = {
+								holder = scope:supporter
+								holder = {
+									any_liege_or_above = {
+										this = scope:supporter
+									}
+								}
+							}
+						}
+					}
+				}
+				alternative_limit = {
+					tier = tier_duchy
+					any_de_jure_county = {
+						OR = {
+							holder = $FOE$
+							holder = {
+								any_liege_or_above = {
+									this = $FOE$
+								}
+							}
+						}
+						any_neighboring_county = {
+							OR = {
+								holder = scope:supporter
+								holder = {
+									any_liege_or_above = {
+										this = scope:supporter
+									}
+								}
+							}
+						}
+					}
+				}
+				alternative_limit = {
+					tier = tier_county
+					any_neighboring_county = {
+						OR = {
+							holder = scope:supporter
+							holder = {
+								any_liege_or_above = {
+									this = scope:supporter
+								}
+							}
+						}
+					}
+				}
+				if = {
+					limit = {
+						$FOE$ = scope:foe
+					}
+					save_scope_as = title_claim_1
+				}
+				else = {
+					save_scope_as = title_claim_2
+				}
+			}
+		}
+		if = {
+			limit = {
+				trigger_if = {
+					limit = { $FOE$ = scope:foe }
+					NOT = { exists = scope:title_claim_1 }
+				}
+				trigger_else = {
+					NOT = { exists = scope:title_claim_2 }
+				}
+			}
+			$FOE$ = {
+				random_sub_realm_county = {
+					limit = {
+						any_neighboring_county = {
+							holder = {
+								OR = {
+									this = scope:supporter
+									any_liege_or_above = {
+										this = scope:supporter
+									}
+								}
+							}
+						}
+					}
+					if = {
+						limit = {
+							$FOE$ = scope:foe
+						}
+						save_scope_as = title_claim_1
+					}
+					else = {
+						save_scope_as = title_claim_2
+					}
+				}
+			}
+		}
+	}
+}
+
+scripted_effect tnh_coronation_events_6020_declare_war_effect = {
+	if = {
+		limit = {
+			root = {
+				OR = {
+					has_realm_law_flag = admin_vassal_wars_banned
+					has_realm_law_flag = admin_vassal_wars_permission_only
+					has_realm_law_flag = vassal_all_wars_banned
+					has_realm_law_flag = vassal_internal_wars_banned
+				}
+			}
+		}
+		if = {
+			limit = {
+				government_has_flag = government_is_feudal
+				vassal_contract_obligation_level:war_declaration_rights < 1
+			}
+			vassal_contract_set_obligation_level = {
+				type = war_declaration_rights
+				level = 1
+			}
+		}
+	}
+	#Give the supporter a claim to a neighboring duchy, if possible
+	#Give the supporter a claim to a neighboring county
+
+	#Already has existing claim... just declare war
+	if = {
+		limit = {
+			NOT = {
+				any_claim = {
+					OR = {
+						holder ?= $FOE$
+						holder ?= {
+							any_liege_or_above = {
+								this = $FOE$
+							}
+						}
+					}
+					tier >= tier_county
+				}
+			}
+		}
+		if = {
+			limit = {
+				$FOE$ = scope:foe
+			}
+			add_unpressed_claim = scope:title_claim_1
+		}
+		else = {
+			add_unpressed_claim = scope:title_claim_2
+		}
+		$FOE$ = {
+			add_opinion = {
+				modifier = outraged_opinion
+				target = root
+				opinion = -30
+			}
+		}
+		scope:supporter = {
+			add_opinion = {
+				modifier = grateful_opinion
+				target = root
+				opinion = 30
+			}
+		}
+	}
+	#Declare war
+	ordered_claim = {
+		order_by = tier
+		limit = {
+			holder ?= {
+				OR = {
+					this ?= $FOE$
+					any_liege_or_above = {
+						this = $FOE$
+					}
+				}
+			}
+
+			tier >= tier_county
+		}
+		save_scope_as = claim
+	}
+	hidden_effect = {
+		scope:supporter = {
+			start_war = {
+				cb = claim_cb
+				target = $FOE$
+				target_title = scope:claim
+				claimant = scope:supporter
+			}
+		}
+	}
+	$FOE$ = {
+		save_scope_as = supporter_war_target
+	}
+	scope:activity = {
+		add_activity_log_entry = {
+			key = coronation_supporter_declares_war_log
+			character = scope:supporter
+			target = scope:supporter_war_target
+			score = 50
+			show_in_conclusion = yes
+		}
+	}
+
+}
+
+coronation_events.6020 = {
+	id_override_priority = 1000
+	type = activity_event
+	title = coronation_events.6020.t
+	desc = coronation_events.6020.desc
+	left_portrait = {
+		character = root
+		triggered_animation = {
+			trigger = {
+				faith.religion = religion:christianity_religion
+			}
+			animation = acknowledging
+		}
+		animation = chancellor
+	}
+	center_portrait = {
+		character = scope:supporter
+		animation = inspect_weapon
+	}
+	lower_center_portrait = scope:foe
+	lower_right_portrait = scope:foe_2
+	theme = coronation_activity
+	cooldown = { weeks = 2 }
+
+	trigger = {
+		scope:activity = {
+			any_guest_subset = {
+				name = supporter
+				tnh_coronation_events_6020_supporter_trigger = yes
+
+				OR = {
+					root = {
+						#Realm law does not restrict war
+						NOR = {
+							has_realm_law_flag = admin_vassal_wars_banned
+							has_realm_law_flag = admin_vassal_wars_permission_only
+							has_realm_law_flag = vassal_all_wars_banned
+							has_realm_law_flag = vassal_internal_wars_banned
+						}
+					}
+					#Admin war restriction and admin workarounds available
+					AND = {
+						root = {
+							OR = {
+								has_realm_law_flag = admin_vassal_wars_banned
+								has_realm_law_flag = admin_vassal_wars_permission_only
+							}
+						}
+						OR = {
+							has_variable = admin_permission_to_declare_war
+							government_has_mechanic = administrative
+						}
+					}
+					#Feudal war restriction and feudal workarounds available
+					AND = {
+						root = {
+							OR = {
+								has_realm_law_flag = vassal_all_wars_banned
+								has_realm_law_flag = vassal_internal_wars_banned
+							}
+						}
+						OR = {
+							vassal_contract_obligation_level:war_declaration_rights < 1
+							government_has_flag = government_is_feudal
+						}
+					}
+				}
+			}
+		}
+	}
+
+	weight_multiplier = {
+		base = 1
+		modifier = {
+			add = 2
+			scope:activity = {
+				any_guest_subset = {
+					name = supporter
+					tnh_coronation_events_6020_supporter_trigger = yes
+
+					OR = {
+						root = {
+							#Realm law does not restrict war
+							NOR = {
+								has_realm_law_flag = admin_vassal_wars_banned
+								has_realm_law_flag = admin_vassal_wars_permission_only
+								has_realm_law_flag = vassal_all_wars_banned
+								has_realm_law_flag = vassal_internal_wars_banned
+							}
+						}
+						#Admin war restriction and admin workarounds available
+						AND = {
+							root = {
+								OR = {
+									has_realm_law_flag = admin_vassal_wars_banned
+									has_realm_law_flag = admin_vassal_wars_permission_only
+								}
+							}
+							OR = {
+								has_variable = admin_permission_to_declare_war
+								government_has_mechanic = administrative
+							}
+						}
+						#Feudal war restriction and feudal workarounds available
+						AND = {
+							root = {
+								OR = {
+									has_realm_law_flag = vassal_all_wars_banned
+									has_realm_law_flag = vassal_internal_wars_banned
+								}
+							}
+							OR = {
+								vassal_contract_obligation_level:war_declaration_rights < 1
+								government_has_flag = government_is_feudal
+							}
+						}
+					}
+					save_temporary_scope_as = weight_supporter
+				}
+				OR = {
+					any_guest_subset = {
+						name = detractor
+						tnh_coronation_events_6020_foe_trigger = { CHARACTER = scope:weight_supporter }
+					}
+					root = {
+						any_relation = {
+							type = rival
+							tnh_coronation_events_6020_foe_trigger = { CHARACTER = scope:weight_supporter }
+						}
+					}
+				}
+
+			}
+		}
+	}
+
+	immediate = {
+		# For MP
+		coronation_busy_effect = yes
+
+		#Save host and location
+		scope:activity = {
+			activity_location = { save_scope_as = location }
+			activity_host = { save_scope_as = host }
+		}
+		#Save fighty supporter
+		scope:activity = {
+			ordered_guest_subset = {
+				order_by = current_military_strength
+
+				name = supporter
+				limit = {
+					tnh_coronation_events_6020_supporter_trigger = yes
+				}
+				save_scope_as = supporter
+			}
+			#Save detractor as foe
+			ordered_guest_subset = {
+				order_by = {
+					value = "reverse_opinion(scope:supporter)"
+					multiply = -1
+				}
+				name = detractor
+				limit = {
+					tnh_coronation_events_6020_foe_trigger = { CHARACTER = scope:supporter }
+				}
+				save_scope_as = foe
+			}
+		}
+		#Any neighboring ruler as foe
+		scope:supporter = {
+			ordered_neighboring_top_liege_realm_owner = {
+				order_by = {
+					value = "reverse_opinion(scope:supporter)"
+					multiply = -1
+				}
+				limit = {
+					tnh_coronation_events_6020_foe_trigger = { CHARACTER = scope:supporter }
+				}
+				save_scope_as = foe
+			}
+		}
+		#A vassal that's in the outs
+		ordered_vassal = {
+			order_by = {
+				value = "reverse_opinion(scope:supporter)"
+				multiply = -1
+			}
+			limit = {
+				tnh_coronation_events_6020_foe_trigger = { CHARACTER = scope:supporter }
+			}
+			save_scope_as = foe
+		}
+		#SECOND FOE
+		scope:activity = {
+			ordered_guest_subset = {
+				order_by = {
+					value = "reverse_opinion(scope:supporter)"
+					multiply = -1
+				}
+				name = detractor
+				limit = {
+					tnh_coronation_events_6020_foe_trigger = { CHARACTER = scope:supporter }
+					this != scope:foe
+				}
+				save_scope_as = foe_2
+			}
+		}
+		#Any neighboring ruler as foe
+		scope:supporter = {
+			ordered_neighboring_top_liege_realm_owner = {
+				order_by = {
+					value = "reverse_opinion(scope:supporter)"
+					multiply = -1
+				}
+				limit = {
+					tnh_coronation_events_6020_foe_trigger = { CHARACTER = scope:supporter }
+					this != scope:foe
+				}
+				save_scope_as = foe_2
+			}
+		}
+		#A vassal that's in the outs
+		ordered_vassal = {
+			order_by = {
+				value = "reverse_opinion(scope:supporter)"
+				multiply = -1
+			}
+			limit = {
+				tnh_coronation_events_6020_foe_trigger = { CHARACTER = scope:supporter }
+				this != scope:foe
+			}
+			save_scope_as = foe_2
+		}
+		if = {
+			limit = {
+				scope:supporter = {
+					OR = {
+						government_has_flag = government_is_tribal
+					}
+					culture = {
+						NOT = {
+							has_cultural_era_or_later = culture_era_early_medieval
+						}
+					}
+				}
+			}
+			scope:supporter = {
+				set_variable = {
+					name = mass_mobilitization_prosperity_progress_value
+					value = -50
+				}
+				set_variable = {
+					name = mass_mobilitization_total
+					value = {
+						if = {
+							limit = {
+								scope:supporter = {
+									government_has_flag = government_is_tribal
+								}
+							}
+							add = -1
+						}
+						else = {
+							#Half of early medievals
+							add = -0.5
+						}
+						multiply = domain_size
+					}
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				scope:supporter = {
+					government_has_flag = government_is_nomadic
+				}
+			}
+			scope:supporter = {
+				set_variable = {
+					name = mass_mobilitization_fertility_value
+					value = -100
+				}
+				set_variable = {
+					name = mass_mobilitization_total
+					value = {
+						if = {
+							limit = {
+								current_year >= 1100
+							}
+							add = -1.5
+						}
+						else = {
+							add = -1
+						}
+						multiply = domain_size
+					}
+				}
+			}
+		}
+		else = {
+			scope:supporter = {
+				set_variable = {
+					name = mass_mobilitization_prosperity_value
+					value = {
+						if = {
+							limit = {
+								scope:supporter.culture = { has_cultural_era_or_later = culture_era_late_medieval }
+							}
+							add = -1
+						}
+						if = {
+							limit = {
+								scope:supporter.culture = { has_cultural_era_or_later = culture_era_high_medieval }
+							}
+							add = -1
+						}
+						add = -1
+					}
+				}
+				set_variable = {
+					name = mass_mobilitization_total
+					value = {
+						add = var:mass_mobilitization_prosperity_value
+						multiply = domain_size
+					}
+				}
+			}
+		}
+		scope:supporter = {
+			tnh_coronation_events_6020_save_claim_effect = { FOE = scope:foe }
+			if = {
+				limit = {
+					exists = scope:foe_2
+				}
+				tnh_coronation_events_6020_save_claim_effect = { FOE = scope:foe_2 }
+			}
+		}
+		scope:supporter = {
+			set_variable = {
+				name = coronation_war_foe
+				value = scope:foe
+				months = 6
+			}
+			if = {
+				limit = {
+					exists = scope:foe_2
+				}
+				set_variable = {
+					name = coronation_war_foe_2
+					value = scope:foe_2
+					months = 6
+				}
+			}
+		}
+		if = {
+			limit = {
+				NOT = {
+					exists = scope:title_claim_1
+				}
+			}
+			scope:supporter = {
+				ordered_claim = {
+					order_by = tier
+					limit = {
+						holder = scope:foe
+					}
+					save_scope_as = title_claim_1
+				}
+			}
+		}
+		if = {
+			limit = {
+				exists = scope:foe_2
+				NOT = {
+					exists = scope:title_claim_2
+				}
+			}
+			scope:supporter = {
+				ordered_claim = {
+					order_by = tier
+					limit = {
+						holder = scope:foe_2
+					}
+					save_scope_as = title_claim_2
+				}
+			}
+		}
+	}
+	#Special Intent option (TARGET 1)
+	option = {
+		name = coronation_events.6020.a
+		trigger = {
+			has_activity_intent = coronation_weaken_detractors
+		}
+		#Increase armies and tank prosperity effect
+		tnh_coronation_events_6020_mass_mobilization_effect = yes
+		scope:supporter = {
+			tnh_coronation_events_6020_declare_war_effect = { FOE = scope:foe }
+			if = {
+				limit = {
+					exists = scope:title_claim_1
+				}
+				custom_tooltip = coronation_supporter_declare_war_tt
+			}
+			else = {
+				custom_tooltip = coronation_supporter_declare_war_no_title_tt
+			}
+			if = {
+				limit = {
+					involved_activity ?= scope:activity
+				}
+				remove_from_activity = scope:activity
+			}
+		}
+		if = {
+			limit = {
+				scope:foe = { involved_activity ?= scope:activity }
+			}
+			scope:foe = { remove_from_activity = scope:activity }
+		}
+		stress_and_fulfillment_impact = {
+			forgiving = minor_stress_impact_gain
+			compassionate = minor_stress_impact_gain
+			calm = miniscule_stress_impact_gain
+			content = miniscule_stress_impact_gain
+		}
+		ai_chance = {
+			base = 100
+			ai_value_modifier = {
+				ai_vengefulness = 1
+				ai_compassion = -1
+			}
+			modifier = {
+				add = 50
+				OR = {
+					government_has_flag = government_is_tribal
+					government_has_flag = government_is_nomadic
+				}
+			}
+			modifier = {
+				add = -100
+				OR = {
+					has_realm_law_flag = admin_vassal_wars_banned
+					has_realm_law_flag = admin_vassal_wars_permission_only
+					has_realm_law_flag = vassal_all_wars_banned
+					has_realm_law_flag = vassal_internal_wars_banned
+				}
+				scope:supporter = {
+					NOR = {
+						has_variable = admin_permission_to_declare_war
+						vassal_contract_obligation_level:war_declaration_rights < 1
+					}
+				}
+			}
+			opinion_modifier = { # Opinion Factor
+				who = root
+				opinion_target = scope:foe
+				multiplier = -2
+				desc = AI_OPINION_REASON
+			}
+			opinion_modifier = { # Opinion Factor
+				who = root
+				opinion_target = scope:supporter
+				multiplier = 1
+				desc = AI_OPINION_REASON
+			}
+			modifier = {
+				factor = 0
+				OR = {
+					has_trait = forgiving
+					has_trait = compassionate
+					has_trait = calm
+					has_trait = content
+				}
+			}
+		}
+	}
+	#Special Intent option (TARGET 2)
+	option = {
+		name = coronation_events.6020.b
+		trigger = {
+			has_activity_intent = coronation_weaken_detractors
+			exists = scope:foe_2
+		}
+		tnh_coronation_events_6020_mass_mobilization_effect = yes
+		scope:supporter = {
+			tnh_coronation_events_6020_declare_war_effect = { FOE = scope:foe_2 }
+
+			if = {
+				limit = {
+					exists = scope:title_claim_2
+				}
+				custom_tooltip = coronation_supporter_declare_war_2_tt
+			}
+			else = {
+				custom_tooltip = coronation_supporter_declare_war_no_title_2_tt
+			}
+			if = {
+				limit = {
+					involved_activity ?= scope:activity
+				}
+				remove_from_activity = scope:activity
+			}
+		}
+		if = {
+			limit = {
+				scope:foe_2 = { involved_activity ?= scope:activity }
+			}
+			scope:foe_2 = { remove_from_activity = scope:activity }
+		}
+		stress_and_fulfillment_impact = {
+			forgiving = minor_stress_impact_gain
+			compassionate = minor_stress_impact_gain
+			calm = miniscule_stress_impact_gain
+			content = miniscule_stress_impact_gain
+		}
+		ai_chance = {
+			base = 100
+			ai_value_modifier = {
+				ai_vengefulness = 1
+				ai_compassion = -1
+			}
+			modifier = {
+				add = 50
+				OR = {
+					government_has_flag = government_is_tribal
+					government_has_flag = government_is_nomadic
+				}
+			}
+			modifier = {
+				add = -100
+				OR = {
+					has_realm_law_flag = admin_vassal_wars_banned
+					has_realm_law_flag = admin_vassal_wars_permission_only
+					has_realm_law_flag = vassal_all_wars_banned
+					has_realm_law_flag = vassal_internal_wars_banned
+				}
+				scope:supporter = {
+					NOR = {
+						has_variable = admin_permission_to_declare_war
+						vassal_contract_obligation_level:war_declaration_rights < 1
+					}
+				}
+			}
+			opinion_modifier = { # Opinion Factor
+				who = root
+				opinion_target = scope:foe_2
+				multiplier = -2
+				desc = AI_OPINION_REASON
+			}
+			opinion_modifier = { # Opinion Factor
+				who = root
+				opinion_target = scope:supporter
+				multiplier = 1
+				desc = AI_OPINION_REASON
+			}
+			modifier = {
+				factor = 0
+				OR = {
+					has_trait = forgiving
+					has_trait = compassionate
+					has_trait = calm
+					has_trait = content
+				}
+			}
+		}
+	}
+	#Normal declare (TARGET 1)
+	option = {
+		name = coronation_events.6020.c
+		scope:supporter = {
+			tnh_coronation_events_6020_declare_war_effect = { FOE = scope:foe }
+
+			if = {
+				limit = {
+					exists = scope:title_claim_1
+				}
+				custom_tooltip = coronation_supporter_declare_war_tt
+			}
+			else = {
+				custom_tooltip = coronation_supporter_declare_war_no_title_tt
+			}
+			if = {
+				limit = {
+					involved_activity ?= scope:activity
+				}
+				remove_from_activity = scope:activity
+			}
+		}
+		if = {
+			limit = {
+				scope:foe = { involved_activity ?= scope:activity }
+			}
+			scope:foe = { remove_from_activity = scope:activity }
+		}
+		stress_and_fulfillment_impact = {
+			forgiving = minor_stress_impact_gain
+			compassionate = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 100
+			ai_value_modifier = {
+				ai_vengefulness = 1
+				ai_compassion = -1
+			}
+			opinion_modifier = { # Opinion Factor
+				who = root
+				opinion_target = scope:foe
+				multiplier = -2
+				desc = AI_OPINION_REASON
+			}
+			modifier = {
+				factor = 0
+				OR = {
+					has_trait = forgiving
+					has_trait = compassionate
+				}
+			}
+		}
+	}
+	#Normal declare (TARGET 2)
+	option = {
+		trigger = { exists = scope:foe_2 }
+		name = coronation_events.6020.d
+		scope:supporter = {
+			tnh_coronation_events_6020_declare_war_effect = { FOE = scope:foe_2 }
+
+			if = {
+				limit = {
+					exists = scope:title_claim_2
+				}
+				custom_tooltip = coronation_supporter_declare_war_2_tt
+			}
+			else = {
+				custom_tooltip = coronation_supporter_declare_war_no_title_2_tt
+			}
+			if = {
+				limit = {
+					involved_activity ?= scope:activity
+				}
+				remove_from_activity = scope:activity
+			}
+		}
+		if = {
+			limit = {
+				scope:foe_2 = { involved_activity ?= scope:activity }
+			}
+			scope:foe_2 = { remove_from_activity = scope:activity }
+		}
+		stress_and_fulfillment_impact = {
+			forgiving = minor_stress_impact_gain
+			compassionate = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 100
+			ai_value_modifier = {
+				ai_vengefulness = 1
+				ai_compassion = -1
+			}
+			opinion_modifier = { # Opinion Factor
+				who = root
+				opinion_target = scope:foe_2
+				multiplier = -2
+				desc = AI_OPINION_REASON
+			}
+			modifier = {
+				factor = 0
+				OR = {
+					has_trait = forgiving
+					has_trait = compassionate
+				}
+			}
+		}
+	}
+	#Redirect your passion to this great occasion
+	option = {
+		name = coronation_events.6020.e
+		#Option improved by an intent (and player is informed of this)
+		if = {
+			limit = {
+				has_activity_intent = coronation_impress_attendees
+			}
+			custom_tooltip = coronation_tt_positive_medium
+			scope:activity = { activity_special_type_progression_medium = yes }
+			coronation_add_magnificence_log_effect = {
+				VALUE = flag:positive_medium
+				CHAR = root
+			}
+		}
+		else = {
+			custom_tooltip = coronation_tt_positive_tiny
+			scope:activity = { activity_special_type_progression_tiny = yes }
+			coronation_add_magnificence_log_effect = {
+				VALUE = flag:positive_tiny
+				CHAR = root
+			}
+		}
+
+
+		stress_and_fulfillment_impact = {
+			vengeful = minor_stress_impact_gain
+			sadistic = miniscule_stress_impact_gain
+			wrathful = minor_stress_impact_gain
+			paranoid = miniscule_stress_impact_gain
+		}
+		ai_chance = {
+			base = 100
+			ai_value_modifier = {
+				ai_vengefulness = -2
+			}
+			modifier = {
+				add = -50
+				OR = {
+					has_trait = sadistic
+					has_trait = paranoid
+				}
+			}
+			modifier = {
+				factor = 0
+				OR = {
+					has_trait = vengeful
+					has_trait = wrathful
+				}
+			}
+		}
+	}
+	after = {
+		# For MP
+		coronation_ready_effect = yes
+
+		scope:supporter = {
+			remove_variable = mass_mobilitization_prosperity_value
+			remove_variable = mass_mobilitization_prosperity_progress_value
+			remove_variable = mass_mobilitization_fertility_value
+			remove_variable = mass_mobilitization_total
+		}
+	}
+}
