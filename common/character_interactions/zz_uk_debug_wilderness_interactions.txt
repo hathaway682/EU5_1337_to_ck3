@@ -21,3 +21,15 @@
 		}
 	}
 }
+
+uk_debug_restore_world_wilderness_interaction = {
+	category = interaction_debug_extra
+	desc = uk_debug_restore_world_wilderness_interaction_desc
+	icon = request_invasion_sponsorship_interaction
+	use_diplomatic_range = no
+	ignores_pending_interaction_block = yes
+	auto_accept = yes
+	is_shown = { debug_only = yes }
+	is_valid = { debug_only = yes }
+	on_accept = { scope:actor = { uk_debug_restore_world_wilderness_effect = yes } }
+}
