@@ -1,0 +1,89 @@
+namespace = ep3_contract_event
+
+ep3_contract_event.0060 = {
+	id_override_priority = 1000
+	type = character_event
+	title = ep3_contract_event.0060.t
+	desc = ep3_contract_event.0060.desc
+	theme = war
+	#task_contract_taker, you
+	left_portrait = {
+		character = root
+		animation = personality_bold
+	}
+	#commander, an envoy from employer
+	right_portrait = {
+		character = scope:commander
+		animation = storyteller
+	}
+	#character giving you the contract
+	lower_right_portrait = {
+		character = scope:task_contract_employer
+	}
+	#character you have to fight in a war
+	lower_left_portrait = {
+		character = scope:task_contract_target
+	}
+
+	immediate = {
+		set_contract_scopes_effect = yes
+		scope:task_contract_employer = {
+			random_knight = {
+				save_scope_as = commander
+			}
+		}
+	}
+
+	#take the contract and start the claim war
+	option = {
+		name = ep3_contract_event.0060.a
+		trigger = {
+			scope:task_contract_target = { tnh_non_wilderness_character_trigger = yes }
+		}
+		scope:task_contract_employer = {
+			start_war = {
+				cb = claim_cb
+				target = scope:task_contract_target
+				claimant = scope:task_contract_employer
+				target_title = scope:task_contract.var:task_contract_title
+			}
+			#needs a custom tooltip as the war doesn't exist yet
+			custom_tooltip = ep3_contract_event.0060.join_war
+			random_character_war = {
+				limit = {
+					using_cb = claim_cb
+					primary_attacker = scope:task_contract_employer
+					primary_defender = scope:task_contract_target
+				}
+				save_scope_as = task_contract_war
+			}
+		}
+		scope:task_contract = {
+			set_variable = {
+				name = task_contract_war
+				value = scope:task_contract_war
+			}
+		}
+		scope:task_contract_war ?= {
+			hidden_effect = { set_called_to = root }
+			add_attacker = root
+		}
+
+		
+		#AI should always try to complete the contract
+		ai_chance = {
+			base = 20
+		}
+	}
+	#invalidate the contract
+	option = {
+		name = ep3_contract_event.0001.invalidate
+		scope:task_contract = {
+			invalidate_contract = yes
+		}
+		#AI should always try to complete the contract
+		ai_chance = {
+			base = 0
+		}
+	}
+}
