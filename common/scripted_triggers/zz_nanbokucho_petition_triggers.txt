@@ -1,0 +1,40 @@
+# Character scope. Also recognize a pending Southern petition if the petitioner changes sides.
+nanbokucho_uses_southern_petition_recipient_trigger = {
+	OR = {
+		nanbokucho_is_south_trigger = yes
+		AND = {
+			exists = top_participant_group:nanbokucho
+			exists = title:k_nancho_throne.holder
+			var:petition_ceremonial_liege_scope ?= title:k_nancho_throne.holder
+		}
+	}
+}
+
+nanbokucho_petition_wedding_valid_trigger = {
+	trigger_if = {
+		limit = { nanbokucho_is_south_trigger = yes }
+		NOT = { house ?= scope:petition_liege.house }
+	}
+	trigger_else = { tgp_is_in_ceremonial_house_trigger = no }
+}
+
+petition_ceremonial_liege_valid_trigger = {
+	is_alive = yes
+	is_imprisoned = no
+	has_variable = petition_ceremonial_liege_scope
+	trigger_if = {
+		limit = { nanbokucho_uses_southern_petition_recipient_trigger = yes }
+		nanbokucho_is_south_trigger = yes
+		var:petition_ceremonial_liege_scope ?= title:k_nancho_throne.holder
+		this != title:k_nancho_throne.holder
+		NOT = { is_at_war_with = title:k_nancho_throne.holder }
+	}
+	trigger_else = {
+		var:petition_ceremonial_liege_scope.top_liege ?= root.top_liege # Same realm
+		var:petition_ceremonial_liege_scope != root.top_liege # Not true liege
+	}
+	var:petition_ceremonial_liege_scope = {
+		is_imprisoned = no
+		has_royal_court = yes
+	}
+}

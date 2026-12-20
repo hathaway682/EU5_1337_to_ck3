@@ -201,7 +201,7 @@ nanbokucho_flavor.0102 = {
 	option = {
 		name = nanbokucho_flavor.0102.b
 		every_vassal = {
-			limit = { house ?= { has_house_aspiration_parameter = aspiration_strength } }
+			limit = { house ?= { nanbokucho_shogun_family_trigger = yes } }
 			custom = nanbokucho_every_strength_vassal
 			add_opinion = {
 				target = scope:shogun
@@ -217,7 +217,7 @@ nanbokucho_flavor.0102 = {
 		name = nanbokucho_flavor.0102.c
 		nanbokucho_set_shogunate_regent_effect = { REGENT = scope:tadayoshi }
 		every_vassal = {
-			limit = { house ?= { has_house_aspiration_parameter = aspiration_strength } }
+			limit = { house ?= { nanbokucho_shogun_family_trigger = yes } }
 			custom = nanbokucho_every_strength_vassal
 			add_opinion = {
 				target = scope:shogun
@@ -255,32 +255,9 @@ nanbokucho_flavor.0103 = {
 			is_alive = yes
 			nanbokucho_is_north_trigger = yes
 		}
-		any_confederation = {
-			has_leading_house = yes
-			OR = {
-				confederation_type = confederation_type:house_bloc_ceremony
-				leading_house ?= { has_house_aspiration_parameter = aspiration_ceremony }
-			}
-			OR = {
-				NOT = { exists = character:jap_ashikaga_tadayoshi }
-				leading_house != character:jap_ashikaga_tadayoshi.house
-			}
-			leading_house.house_head ?= {
-				is_alive = yes
-				top_liege ?= title:e_japan.holder
-				this != title:e_japan.holder
-				OR = {
-					NOT = { exists = character:jap_ashikaga_tadayoshi }
-					this != character:jap_ashikaga_tadayoshi
-				}
-				nanbokucho_is_north_trigger = yes
-			}
-		}
-	}
-
-	immediate = {
-		random_confederation = {
-			limit = {
+		trigger_if = {
+			limit = { has_tgp_dlc_trigger = yes }
+			any_confederation = {
 				has_leading_house = yes
 				OR = {
 					confederation_type = confederation_type:house_bloc_ceremony
@@ -301,8 +278,43 @@ nanbokucho_flavor.0103 = {
 					nanbokucho_is_north_trigger = yes
 				}
 			}
-			save_scope_as = ceremony_bloc_target
-			leading_house.house_head = { save_scope_as = ceremony_bloc_leader }
+		}
+		trigger_else = {
+			situation:nanbokucho = { any_situation_participant = { nanbokucho_kanno_spokesman_trigger = yes } }
+		}
+	}
+
+	immediate = {
+		if = {
+			limit = { has_tgp_dlc_trigger = yes }
+			random_confederation = {
+				limit = {
+					has_leading_house = yes
+					OR = {
+						confederation_type = confederation_type:house_bloc_ceremony
+						leading_house ?= { has_house_aspiration_parameter = aspiration_ceremony }
+					}
+					OR = {
+						NOT = { exists = character:jap_ashikaga_tadayoshi }
+						leading_house != character:jap_ashikaga_tadayoshi.house
+					}
+					leading_house.house_head ?= {
+						is_alive = yes
+						top_liege ?= title:e_japan.holder
+						this != title:e_japan.holder
+						OR = {
+							NOT = { exists = character:jap_ashikaga_tadayoshi }
+							this != character:jap_ashikaga_tadayoshi
+						}
+						nanbokucho_is_north_trigger = yes
+					}
+				}
+				save_scope_as = ceremony_bloc_target
+				leading_house.house_head = { save_scope_as = ceremony_bloc_leader }
+			}
+		}
+		else = {
+			nanbokucho_pick_kanno_spokesman_effect = yes
 		}
 		if = {
 			limit = {
@@ -356,9 +368,12 @@ nanbokucho_flavor.0103 = {
 						this != title:e_japan.holder
 						NOT = { nanbokucho_is_south_trigger = yes }
 					}
-					scope:ceremony_bloc_target = {
-						leading_house != character:jap_ashikaga_tadafuyu.house
-						leading_house.house_head != character:jap_ashikaga_tadafuyu
+					trigger_if = {
+						limit = { has_tgp_dlc_trigger = yes }
+						scope:ceremony_bloc_target = {
+							leading_house != character:jap_ashikaga_tadafuyu.house
+							leading_house.house_head != character:jap_ashikaga_tadafuyu
+						}
 					}
 				}
 				if = {
@@ -391,7 +406,7 @@ nanbokucho_flavor.0103 = {
 				if = {
 					limit = { has_global_variable = nanbokucho_tadayoshi_must_defect }
 					set_global_variable = { name = nanbokucho_tadayoshi_event_fired value = yes }
-					scope:ceremony_bloc_target.leading_house.house_head = { trigger_event = nanbokucho_flavor.0113 }
+					scope:ceremony_bloc_leader = { trigger_event = nanbokucho_flavor.0113 }
 				}
 				else_if = {
 					limit = { has_global_variable = nanbokucho_tadayoshi_may_defect }
@@ -399,18 +414,18 @@ nanbokucho_flavor.0103 = {
 						chance = 65
 						modifier = {
 							add = 20
-							scope:ceremony_bloc_target.leading_house.house_head = {
+							scope:ceremony_bloc_leader = {
 								opinion = { target = title:e_japan.holder value < 0 }
 							}
 						}
 						modifier = {
 							add = -35
-							scope:ceremony_bloc_target.leading_house.house_head = {
+							scope:ceremony_bloc_leader = {
 								opinion = { target = title:e_japan.holder value >= 25 }
 							}
 						}
 						set_global_variable = { name = nanbokucho_tadayoshi_event_fired value = yes }
-						scope:ceremony_bloc_target.leading_house.house_head = { trigger_event = nanbokucho_flavor.0113 }
+						scope:ceremony_bloc_leader = { trigger_event = nanbokucho_flavor.0113 }
 					}
 				}
 			}
@@ -451,24 +466,30 @@ nanbokucho_flavor.0104 = {
 		save_scope_as = tadayoshi
 		title:e_japan.holder = { save_scope_as = shogun }
 		title:k_nancho_throne.holder ?= { save_scope_as = south_emperor }
-		random_confederation = {
-			limit = {
-				has_leading_house = yes
-				OR = {
-					confederation_type = confederation_type:house_bloc_ceremony
-					leading_house ?= { has_house_aspiration_parameter = aspiration_ceremony }
+		if = {
+			limit = { has_tgp_dlc_trigger = yes }
+			random_confederation = {
+				limit = {
+					has_leading_house = yes
+					OR = {
+						confederation_type = confederation_type:house_bloc_ceremony
+						leading_house ?= { has_house_aspiration_parameter = aspiration_ceremony }
+					}
+					leading_house != scope:tadayoshi.house
+					leading_house.house_head ?= {
+						is_alive = yes
+						top_liege ?= scope:shogun
+						this != scope:shogun
+						this != scope:tadayoshi
+						nanbokucho_is_north_trigger = yes
+					}
 				}
-				leading_house != scope:tadayoshi.house
-				leading_house.house_head ?= {
-					is_alive = yes
-					top_liege ?= scope:shogun
-					this != scope:shogun
-					this != scope:tadayoshi
-					nanbokucho_is_north_trigger = yes
-				}
+				save_scope_as = ceremony_bloc
+				leading_house.house_head = { save_scope_as = ceremony_bloc_leader }
 			}
-			save_scope_as = ceremony_bloc
-			leading_house.house_head = { save_scope_as = ceremony_bloc_leader }
+		}
+		else = {
+			if = { limit = { NOT = { exists = scope:ceremony_bloc_leader } } nanbokucho_pick_kanno_spokesman_effect = yes }
 		}
 	}
 
@@ -621,28 +642,34 @@ nanbokucho_flavor.0105 = {
 
 	option = {
 		name = nanbokucho_flavor.0105.a
-		scope:defector_house = {
-			set_house_aspiration = { type = ceremony }
-			tgp_join_house_bloc_effect = {
-				INVITER = root.house
-				OPINION = flag:yes
+		if = {
+			limit = { has_tgp_dlc_trigger = yes }
+			scope:defector_house = {
+				set_house_aspiration = { type = ceremony }
+				tgp_join_house_bloc_effect = {
+					INVITER = root.house
+					OPINION = flag:yes
+				}
+				nanbokucho_set_house_court_effect = {
+					HOUSE = this
+					COURT = south
+				}
 			}
-			nanbokucho_set_house_court_effect = {
-				HOUSE = this
-				COURT = south
+			scope:ceremony_bloc = {
+				nanbokucho_switch_bloc_to_south_effect = yes
+				every_confederation_member = {
+					limit = {
+						is_ai = no
+						is_house_head = yes
+						this != root
+						this != scope:defector
+					}
+					trigger_event = nanbokucho_flavor.0106
+				}
 			}
 		}
-		scope:ceremony_bloc = {
-			nanbokucho_switch_bloc_to_south_effect = yes
-			every_confederation_member = {
-				limit = {
-					is_ai = no
-					is_house_head = yes
-					this != root
-					this != scope:defector
-				}
-				trigger_event = nanbokucho_flavor.0106
-			}
+		else = {
+			nanbokucho_kanno_family_defection_effect = yes
 		}
 		if = {
 			limit = { scope:defector = { is_ai = no } }
@@ -656,8 +683,14 @@ nanbokucho_flavor.0105 = {
 		name = nanbokucho_flavor.0105.b
 		trigger = { is_ai = no }
 		save_scope_value_as = { name = tadayoshi_solo_to_yoshino value = yes }
-		scope:defector_house = {
-			nanbokucho_join_south_emperor_bloc_effect = yes
+		if = {
+			limit = { has_tgp_dlc_trigger = yes }
+			scope:defector_house = {
+				nanbokucho_join_south_emperor_bloc_effect = yes
+			}
+		}
+		else = {
+			scope:defector = { nanbokucho_personal_alignment_effect = { COURT = south } }
 		}
 		if = {
 			limit = { scope:defector = { is_ai = no } }
@@ -704,8 +737,14 @@ nanbokucho_flavor.0106 = {
 
 	option = {
 		name = nanbokucho_flavor.0106.b
-		house = {
-			nanbokucho_join_shogun_bloc_effect = yes
+		if = {
+			limit = { has_tgp_dlc_trigger = yes }
+			house = {
+				nanbokucho_join_shogun_bloc_effect = yes
+			}
+		}
+		else = {
+			nanbokucho_personal_alignment_effect = { COURT = north }
 		}
 	}
 }
@@ -1170,7 +1209,7 @@ nanbokucho_flavor.0109 = {
 					is_adult = yes
 					is_imprisoned = no
 					this != scope:tadayoshi
-					house ?= { has_house_aspiration_parameter = aspiration_strength }
+					house ?= { nanbokucho_shogun_family_trigger = yes }
 				}
 			}
 			ordered_vassal_or_below = {
@@ -1179,7 +1218,7 @@ nanbokucho_flavor.0109 = {
 					is_adult = yes
 					is_imprisoned = no
 					this != scope:tadayoshi
-					house ?= { has_house_aspiration_parameter = aspiration_strength }
+					house ?= { nanbokucho_shogun_family_trigger = yes }
 				}
 				order_by = max_military_strength
 				position = 0
@@ -1221,7 +1260,7 @@ nanbokucho_flavor.0109 = {
 		name = nanbokucho_flavor.0109.b
 		scope:shogun = {
 			every_vassal = {
-				limit = { house ?= { has_house_aspiration_parameter = aspiration_strength } }
+				limit = { house ?= { nanbokucho_shogun_family_trigger = yes } }
 				add_to_temporary_list = kanno_unpunished_opinion_targets
 			}
 		}
@@ -1411,24 +1450,30 @@ nanbokucho_flavor.0112 = {
 		save_scope_as = defector
 		title:e_japan.holder = { save_scope_as = shogun }
 		title:k_nancho_throne.holder ?= { save_scope_as = south_emperor }
-		random_confederation = {
-			limit = {
-				has_leading_house = yes
-				OR = {
-					confederation_type = confederation_type:house_bloc_ceremony
-					leading_house ?= { has_house_aspiration_parameter = aspiration_ceremony }
+		if = {
+			limit = { has_tgp_dlc_trigger = yes }
+			random_confederation = {
+				limit = {
+					has_leading_house = yes
+					OR = {
+						confederation_type = confederation_type:house_bloc_ceremony
+						leading_house ?= { has_house_aspiration_parameter = aspiration_ceremony }
+					}
+					leading_house != root.house
+					leading_house.house_head ?= {
+						is_alive = yes
+						top_liege ?= scope:shogun
+						this != scope:shogun
+						this != root
+						nanbokucho_is_north_trigger = yes
+					}
 				}
-				leading_house != root.house
-				leading_house.house_head ?= {
-					is_alive = yes
-					top_liege ?= scope:shogun
-					this != scope:shogun
-					this != root
-					nanbokucho_is_north_trigger = yes
-				}
+				save_scope_as = ceremony_bloc
+				leading_house.house_head = { save_scope_as = ceremony_bloc_leader }
 			}
-			save_scope_as = ceremony_bloc
-			leading_house.house_head = { save_scope_as = ceremony_bloc_leader }
+		}
+		else = {
+			if = { limit = { NOT = { exists = scope:ceremony_bloc_leader } } nanbokucho_pick_kanno_spokesman_effect = yes }
 		}
 	}
 
@@ -1574,19 +1619,25 @@ nanbokucho_flavor.0113 = {
 			}
 		}
 		if = {
-			limit = { exists = scope:ceremony_bloc }
-			scope:ceremony_bloc = {
-				nanbokucho_switch_bloc_to_south_effect = yes
-				every_confederation_member = {
-					limit = {
-						is_ai = no
-						is_house_head = yes
-						this != root
-						this != scope:defector
+			limit = { has_tgp_dlc_trigger = yes }
+			if = {
+				limit = { exists = scope:ceremony_bloc }
+				scope:ceremony_bloc = {
+					nanbokucho_switch_bloc_to_south_effect = yes
+					every_confederation_member = {
+						limit = {
+							is_ai = no
+							is_house_head = yes
+							this != root
+							this != scope:defector
+						}
+						trigger_event = nanbokucho_flavor.0106
 					}
-					trigger_event = nanbokucho_flavor.0106
 				}
 			}
+		}
+		else = {
+			nanbokucho_kanno_family_defection_effect = yes
 		}
 		nanbokucho_dispatch_0107_notifications_effect = yes
 		nanbokucho_add_involvement_effect = { AMOUNT = 3 }

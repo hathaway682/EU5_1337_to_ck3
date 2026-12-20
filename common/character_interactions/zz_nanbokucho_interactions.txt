@@ -233,7 +233,7 @@ start_nanbokucho_switch_sides_interaction = {
             NOT = { has_title = title:e_japan }
             nanbokucho_can_recruit_trigger = { STARTER = scope:actor }
             nanbokucho_can_join_recruiter_bloc_trigger = { STARTER = scope:actor }
-            nanbokucho_house_can_join_bloc_trigger = { JOINER = scope:recipient DESTINATION = scope:actor }
+            OR = { has_tgp_dlc_trigger = no nanbokucho_house_can_join_bloc_trigger = { JOINER = scope:recipient DESTINATION = scope:actor } }
             OR = { nanbokucho_is_north_trigger = yes nanbokucho_is_south_trigger = yes }
         }
     }
@@ -367,6 +367,10 @@ start_nanbokucho_replace_ruler_interaction = {
                 }
             }
             trigger_if = {
+                limit = { has_tgp_dlc_trigger = no }
+                nanbokucho_has_replacement_candidate_trigger = { TARGET = scope:recipient ACTOR = scope:actor }
+            }
+            trigger_else_if = {
                 limit = { scope:actor = { is_landless_ruler = yes } }
                 custom_tooltip = {
                     text = nanbokucho_replace_self_candidate_required_tt

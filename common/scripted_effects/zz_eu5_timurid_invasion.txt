@@ -345,10 +345,13 @@ eu5_timurid_diwan_settle_summary_effect = {
 			change_government = clan_government
 		}
 	}
-	custom_tooltip = nomad_holdings_convert_tt
-	custom_tooltip = nomad_vassals_convert_tt
-	custom_tooltip = buildings_based_on_herd_tt
-	custom_tooltip = prosperity_based_on_herd_tt
+	if = {
+		limit = { has_mpo_dlc_trigger = yes }
+		custom_tooltip = nomad_holdings_convert_tt
+		custom_tooltip = nomad_vassals_convert_tt
+		custom_tooltip = buildings_based_on_herd_tt
+		custom_tooltip = prosperity_based_on_herd_tt
+	}
 	hidden_effect = { eu5_timurid_settle_as_clan_mechanics_effect = yes }
 }
 

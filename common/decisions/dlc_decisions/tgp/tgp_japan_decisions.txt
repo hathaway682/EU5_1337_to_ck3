@@ -115,7 +115,7 @@ tgp_japan_establish_house_fief_decision = {
 	is_valid_showing_failures_only = {
 		is_available_adult = yes
 		# Not Yamato
-		tgp_is_in_ceremonial_house_trigger = no
+		nanbokucho_is_japanese_imperial_dynasty_trigger = no
 		# Must be a Count or Higher
 		highest_held_title_tier >= tier_county
 		# Domicile not in capital
@@ -482,7 +482,7 @@ tgp_japan_establish_soryo_manor_decision = {
 	is_valid_showing_failures_only = {
 		is_available_adult = yes
 		# Not Yamato
-		tgp_is_in_ceremonial_house_trigger = no
+		nanbokucho_is_japanese_imperial_dynasty_trigger = no
 		# Must be a Count or Higher
 		highest_held_title_tier >= tier_county
 		# Is not Regent
@@ -673,7 +673,7 @@ tgp_japan_become_shogun_decision = {
 			has_global_variable = tenno_restored
 		}
 		top_liege ?= { has_title = title:e_japan }
-		tgp_is_in_ceremonial_house_trigger = no
+		nanbokucho_is_japanese_imperial_dynasty_trigger = no
 		has_tgp_dlc_trigger = yes
 	}
 
@@ -857,13 +857,19 @@ tgp_japan_imperial_branch_decision = {
 		# Still Ritsuryo
 		government_is_japanese_trigger = yes
 		# Must be Yamato
-		tgp_is_in_ceremonial_house_trigger = yes
+		nanbokucho_is_japanese_imperial_dynasty_trigger = yes
 		# Monks need not apply
 		NOT = { has_trait = devoted }
 		# Must be within Japan
-		top_liege ?= { has_title = title:e_japan }
+		OR = {
+			top_liege ?= { has_title = title:e_japan }
+			top_liege ?= title:k_nancho_throne.holder.top_liege
+		}
 		has_tgp_dlc_trigger = yes
-		ceremonial_liege ?= { government_is_japanese_trigger = yes }
+		OR = {
+			title:k_chrysanthemum_throne.holder ?= { government_is_japanese_trigger = yes }
+			title:k_nancho_throne.holder ?= { government_is_japanese_trigger = yes }
+		}
 	}
 
 	is_valid = {
@@ -874,31 +880,32 @@ tgp_japan_imperial_branch_decision = {
 		# Descended from an Emperor
 		custom_tooltip = {
 			text = tgp_japan_imperial_branch_decision_emperor_ancestor_trigger
-			ceremonial_liege_title ?= {
-				any_past_holder = {
-					OR = {
-						is_parent_of = root
-						is_grandparent_of = root
-						is_great_grandparent_of = root
-					}
-				}
+			OR = {
+				nanbokucho_japanese_emperor_ancestor_trigger = { RELATION = is_parent_of }
+				nanbokucho_japanese_emperor_ancestor_trigger = { RELATION = is_grandparent_of }
+				nanbokucho_japanese_emperor_ancestor_trigger = { RELATION = is_great_grandparent_of }
 			}
 		}
 		# Emperor and heirs cannot take this
 		custom_tooltip = {
 			text = tgp_japan_imperial_branch_decision_imperial_heir_trigger
-			ceremonial_liege_title ?= {
-				NOR = {
-					holder ?= root
-					any_title_heir = { this = root }
-				}
+			NOR = {
+				title:k_chrysanthemum_throne ?= { OR = { holder ?= root any_title_heir = { this = root } } }
+				title:k_nancho_throne ?= { OR = { holder ?= root any_title_heir = { this = root } } }
 			}
 		}
 	}
 
 	is_valid_showing_failures_only = {
 		is_available_adult = yes
-		ceremonial_liege ?= { is_available = yes }
+		trigger_if = {
+			limit = {
+				exists = title:k_nancho_throne.holder
+				OR = { nanbokucho_is_southern_imperial_house_trigger = yes nanbokucho_is_south_trigger = yes NOT = { exists = title:k_chrysanthemum_throne.holder } }
+			}
+			title:k_nancho_throne.holder = { is_available = yes }
+		}
+		trigger_else = { title:k_chrysanthemum_throne.holder ?= { is_available = yes } }
 		# No direct descendant is currently Governor
 		custom_tooltip = {
 			text = tgp_japan_establish_house_fief_direct_descendent_position_trigger
@@ -914,13 +921,10 @@ tgp_japan_imperial_branch_decision = {
 	}
 
 	effect = {
-		# Find nearest Emperor
-		ceremonial_liege_title ?= {
-			random_past_holder = {
-				limit = { is_parent_of = root }
-				alternative_limit = { is_grandparent_of = root }
-				alternative_limit = { is_great_grandparent_of = root }
-				save_scope_as = nearest_emperor
+		nanbokucho_save_imperial_branch_court_effect = yes
+		nanbokucho_save_imperial_branch_ancestor_effect = yes
+		scope:imperial_ancestor_throne ?= {
+			scope:nearest_emperor ?= {
 				random_close_or_extended_family_member = {
 					even_if_dead = yes
 					limit = {
@@ -930,13 +934,13 @@ tgp_japan_imperial_branch_decision = {
 							is_great_grandchild_of = scope:nearest_emperor
 						}
 						dynasty ?= {
-							NOT = { this = dynasty:japanese_yamato }
+							NOT = { this = dynasty:yamato_dynasty }
 							exists = var:minamoto_flag
 						}
 						# Filter out dynasties of Emperors further away from you
 						target_shares_nearest_related_title_holder_trigger = {
 							COMPARE = scope:nearest_emperor
-							TITLE = root.ceremonial_liege_title
+							TITLE = scope:imperial_ancestor_throne
 						}
 						house.house_head.top_liege ?= root.top_liege
 					}
@@ -954,13 +958,13 @@ tgp_japan_imperial_branch_decision = {
 							is_great_grandchild_of = scope:nearest_emperor
 						}
 						dynasty ?= {
-							NOT = { this = dynasty:japanese_yamato }
+							NOT = { this = dynasty:yamato_dynasty }
 							exists = var:taira_flag
 						}
 						# Filter out dynasties of Emperors further away from you
 						target_shares_nearest_related_title_holder_trigger = {
 							COMPARE = scope:nearest_emperor
-							TITLE = root.ceremonial_liege_title
+							TITLE = scope:imperial_ancestor_throne
 						}
 						house.house_head.top_liege ?= root.top_liege
 					}
@@ -1055,15 +1059,11 @@ tgp_japan_imperial_branch_decision = {
 			add = 25
 		}
 		modifier = {
-			ceremonial_liege_title = {
-				any_past_holder = { is_parent_of = root }
-			}
+			nanbokucho_japanese_emperor_ancestor_trigger = { RELATION = is_parent_of }
 			add = -50
 		}
 		modifier = {
-			ceremonial_liege_title = {
-				any_past_holder = { is_grandparent_of = root }
-			}
+			nanbokucho_japanese_emperor_ancestor_trigger = { RELATION = is_grandparent_of }
 			add = -25
 		}
 		modifier = {

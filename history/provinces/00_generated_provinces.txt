@@ -78986,13 +78986,10 @@
 	faith = mahayana_faith
 	rite = dhyana
 	holding = castle_holding
-	special_building_slot = hwangnyongsa_01
-	644.1.1 = {
-		special_building = hwangnyongsa_01
-	}
 
 	# CK3 Beta 1178 opening configuration
 	1337.4.1 = {
+		special_district_slot = hwangnyongsa_01_district
 		holding = castle_holding
 		province_size = 3
 		districts = {
@@ -79014,10 +79011,6 @@
 				type = mine_district
 				level = 4
 				buildings = { tool_smith_2 }
-			}
-			district = {
-				type = hwangnyongsa_01_district
-				level = 1
 			}
 					
 		}
@@ -134660,13 +134653,10 @@
 	culture = hindustani
 	faith = vaishnava_faith
 	holding = castle_holding
-	700.1.1 = {
-		special_building_slot = nalanda_university
-		special_building = nalanda_university
-	}
 
 	# CK3 Beta 1178 opening configuration
 	1337.4.1 = {
+		special_district_slot = nalanda_university_district
 		holding = castle_holding
 		province_size = 1
 		districts = {
@@ -134679,10 +134669,6 @@
 				type = villages_district
 				level = 3
 				buildings = { roadside_inns_1 }
-			}
-			district = {
-				type = nalanda_university_district
-				level = 1
 			}
 		}
 	}
@@ -212448,12 +212434,18 @@
 	faith = catholic
 	holding = castle_holding
 	867.1.1 = {
-		special_building_slot = holy_site_great_mosque_of_cordoba_01
-		special_building = holy_site_great_mosque_of_cordoba_01
+		special_district_slot = holy_site_great_mosque_of_cordoba_01_district
+		districts = {
+			district = {
+				type = holy_site_great_mosque_of_cordoba_01_district
+				level = 1
+			}
+		}
 	}
 
 	# CK3 Beta 1178 opening configuration
 	1337.4.1 = {
+		special_district_slot = holy_site_great_mosque_of_cordoba_01_district
 		holding = castle_holding
 		province_size = 3
 		districts = {
@@ -237251,10 +237243,11 @@
 	culture = swedish
 	faith = catholic
 	holding = castle_holding
-	special_building = temple_of_uppsala_01
 
 	# CK3 Beta 1178 opening configuration
 	1337.4.1 = {
+		# As in vanilla, attach it to the county capital so the count directly holds it.
+		special_district_slot = temple_of_uppsala_01_district
 		holding = castle_holding
 		province_size = 2
 		districts = {
@@ -237279,9 +237272,8 @@
 			}
 			district = {
 				type = temple_of_uppsala_01_district
-				level = 1
+				level = 2 # Uppsala Cathedral
 			}
-					
 		}
 	}
 }

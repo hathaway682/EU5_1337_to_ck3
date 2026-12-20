@@ -432,7 +432,7 @@ nanbokucho_expel_tadayoshi_effect = {
 			every_vassal = {
 				limit = {
 					this != scope:expel_tadayoshi_scope
-					house ?= { has_house_aspiration_parameter = aspiration_ceremony }
+					house ?= { nanbokucho_kanno_family_trigger = yes }
 				}
 				custom = nanbokucho_every_ceremony_vassal
 				add_opinion = {
@@ -537,6 +537,10 @@ nanbokucho_dispatch_0107_notifications_effect = {
 		limit = {
 			is_alive = yes
 			this != scope:nanbokucho_0107_caller
+            NOT = {
+                has_tgp_dlc_trigger = no
+                is_in_list = nanbokucho_kanno_followers
+            }
 			NOT = { this ?= scope:defector }
 			NOT = {
 				AND = {
@@ -766,4 +770,57 @@ nanbokucho_appoint_shogunate_regent_effect = {
 	else = {
 		nanbokucho_set_shogunate_regent_effect = { REGENT = scope:nanbokucho_new_regent }
 	}
+}
+
+nanbokucho_pick_kanno_spokesman_effect = {
+    situation:nanbokucho = {
+        if = {
+            limit = {
+                any_situation_participant = {
+                    nanbokucho_kanno_spokesman_trigger = yes
+                    house ?= house:house_uesugi
+                }
+            }
+            random_situation_participant = {
+                limit = {
+                    nanbokucho_kanno_spokesman_trigger = yes
+                    house ?= house:house_uesugi
+                }
+                save_scope_as = ceremony_bloc_leader
+            }
+        }
+        else = {
+            random_situation_participant = {
+                limit = { nanbokucho_kanno_spokesman_trigger = yes }
+                save_scope_as = ceremony_bloc_leader
+            }
+        }
+    }
+}
+
+# Collect before recalculation changes the participant groups.
+nanbokucho_kanno_family_defection_effect = {
+    situation:nanbokucho = {
+        every_situation_participant = {
+            limit = {
+                is_landed = yes
+                house ?= { has_variable = nanbokucho_kanno_family }
+                NOT = { nanbokucho_is_emperor_trigger = yes }
+                NOT = { has_variable = nanbokucho_north_leader }
+                NOT = { nanbokucho_is_south_trigger = yes }
+                this != title:e_japan.holder
+                this != scope:defector
+            }
+            add_to_list = nanbokucho_kanno_followers
+        }
+    }
+    scope:defector = { nanbokucho_personal_alignment_effect = { COURT = south } }
+    every_in_list = {
+        list = nanbokucho_kanno_followers
+        nanbokucho_personal_alignment_effect = { COURT = south }
+        if = {
+            limit = { is_ai = no this != scope:ceremony_bloc_leader }
+            trigger_event = nanbokucho_flavor.0106
+        }
+    }
 }

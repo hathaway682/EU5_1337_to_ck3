@@ -1,0 +1,2055 @@
+marriage_ai_accept_politic_modifier = {
+	##############################################
+	# ALLIANCE/HOSTILITY FACTORS ("REALPOLITIK") #
+	##############################################
+	modifier = {
+		add = {
+			value = 40
+			if = {
+				limit = {
+					scope:puppet_or_actor = {
+						is_ai = no
+					}
+					has_game_rule = hard_difficulty
+				}
+				add = -20
+			}
+			else_if = {
+				limit = {
+					scope:puppet_or_actor = {
+						is_ai = no
+					}
+					has_game_rule = very_hard_difficulty
+				}
+				add = -35
+			}
+			if = {
+				limit = {
+					scope:puppet_or_actor = {
+						tier_difference = {
+							target = scope:recipient
+							value = -1
+						}
+					}
+				}
+				subtract = 10
+			}
+			else_if = {
+				limit = {
+					scope:puppet_or_actor = {
+						tier_difference = {
+							target = scope:recipient
+							value = -2
+						}
+					}
+				}
+				subtract = 30
+			}
+
+			# House blocs
+			if = {
+				limit = {
+					scope:puppet_or_actor.top_liege = scope:recipient.top_liege
+					scope:puppet_or_actor = { government_has_flag = government_has_house_blocs }
+					scope:recipient = { government_has_flag = government_has_house_blocs }
+				}
+				if = { # Flat threat of other government top liege
+					limit = {
+						scope:recipient = {
+							NOT = { has_same_government = top_liege }
+						}
+					}
+					add = 25
+					if = { # More for criminals
+						limit = {
+							scope:recipient.top_liege = {
+								OR = {
+									has_imprisonment_reason = scope:recipient
+									has_banish_reason = scope:recipient
+									has_execute_reason = scope:recipient
+									has_revoke_title_reason = scope:recipient
+								}
+							}
+						}
+						add = 25
+					}
+				}
+				if = { # Scaled threat of other government top liege
+					limit = {
+						scope:recipient = {
+							has_same_government = scope:puppet_or_actor
+							NOT = { has_same_government = top_liege }
+						}
+					}
+					add = {
+						value = top_liege.military_power
+						divide = 1000
+					}
+				}
+				if = { # Threat of other government neighbours
+					limit = {
+						scope:puppet_or_actor = { has_same_government = scope:recipient }
+						scope:recipient.capital_county = {
+							any_title_to_title_neighboring_county = {
+								holder = {
+									top_liege = scope:recipient.top_liege
+									NOT = { has_same_government = scope:recipient }
+								}
+							}
+						}
+					}
+					add = {
+						value = 1
+						scope:recipient.capital_county = {
+							every_title_to_title_neighboring_county = {
+								limit = {
+									holder = {
+										top_liege = scope:recipient.top_liege
+										NOT = { has_same_government = scope:recipient }
+									}
+				 				}
+				 				add = {
+				 					value = holder.military_power
+				 					divide = 1000
+				 				}
+							}
+						}
+					}
+				}
+			}
+
+			if = {
+				limit = {
+					scope:puppet_or_actor = {
+						any_ally = {
+							NOR = {
+    							target_is_liege_or_above = scope:puppet_or_actor
+    							target_is_vassal_or_below = scope:puppet_or_actor
+							}
+							count >= 2
+						}
+					}
+				}
+				scope:puppet_or_actor = {
+					every_ally = {
+						limit = {
+							NOR = {
+    							target_is_liege_or_above = scope:puppet_or_actor
+    							target_is_vassal_or_below = scope:puppet_or_actor
+							}
+						}
+						multiply = 0.5
+					}
+				}
+			}
+			if = {
+				limit = {
+					scope:puppet_or_actor = {
+						is_at_war = yes
+					}
+				}
+				multiply = 0.5
+			}
+		}
+		scope:recipient = {
+			NOR = {
+				is_allied_to = scope:puppet_or_actor
+				scope:puppet_or_actor = { # Emperors do not care for Counts at all
+					tier_difference = {
+						target = scope:recipient
+						value <= -3
+					}
+				}
+				has_government = landless_adventurer_government
+				scope:puppet_or_actor = { has_government = landless_adventurer_government }
+			}
+			OR = {
+				ai_diplomacy_stance = {
+					target = scope:puppet_or_actor
+					stance = neutral
+				}
+				ai_diplomacy_stance = {
+					target = scope:puppet_or_actor
+					stance = threat
+				}
+			}
+			yields_alliance = {
+				candidate = scope:secondary_recipient
+				target = scope:puppet_or_actor
+				target_candidate = scope:secondary_actor
+			}
+		}
+		OR = {
+			scope:puppet_or_actor = {
+				top_liege = this
+			}
+			scope:recipient = {
+				top_liege = this
+			}
+			scope:recipient.liege = scope:puppet_or_actor.liege
+		}
+
+		desc = DESIRES_ALLIANCE
+	}
+	modifier = {
+		add = {
+			value = 100
+			if = {
+				limit = {
+					scope:puppet_or_actor = {
+						is_ai = no
+					}
+					has_game_rule = hard_difficulty
+				}
+				add = -50
+			}
+			else_if = {
+				limit = {
+					scope:puppet_or_actor = {
+						is_ai = no
+					}
+					has_game_rule = very_hard_difficulty
+				}
+				add = -90
+			}
+			if = {
+				limit = {
+					scope:puppet_or_actor = {
+						any_ally = {
+							NOR = {
+    							target_is_liege_or_above = scope:puppet_or_actor
+    							target_is_vassal_or_below = scope:puppet_or_actor
+							}
+							count >= 2
+						}
+					}
+				}
+				scope:puppet_or_actor = {
+					every_ally = {
+						limit = {
+							NOR = {
+    							target_is_liege_or_above = scope:puppet_or_actor
+    							target_is_vassal_or_below = scope:puppet_or_actor
+							}
+						}
+						multiply = 0.5
+					}
+				}
+			}
+			if = {
+				limit = {
+					scope:puppet_or_actor = {
+						is_at_war = yes
+					}
+				}
+				multiply = 0.5
+			}
+		}
+		scope:recipient = {
+			NOT = { is_allied_to = scope:puppet_or_actor }
+			ai_diplomacy_stance = {
+				target = scope:puppet_or_actor
+				stance = friend
+			}
+			yields_alliance = {
+				candidate = scope:secondary_recipient
+				target = scope:puppet_or_actor
+				target_candidate = scope:secondary_actor
+			}
+		}
+		desc = DESIRES_ALLIANCE
+	}
+	modifier = {
+		add = {
+			value = -100
+			if = {
+				limit = {
+					scope:puppet_or_actor = {
+						is_ai = no
+					}
+					has_game_rule = hard_difficulty
+				}
+				add = -200
+			}
+			else_if = {
+				limit = {
+					scope:puppet_or_actor = {
+						is_ai = no
+					}
+					has_game_rule = very_hard_difficulty
+				}
+				add = -400
+			}
+		}
+		scope:recipient = {
+			NOT = { is_allied_to = scope:puppet_or_actor }
+			ai_diplomacy_stance = {
+				target = scope:puppet_or_actor
+				stance = enemy
+			}
+			yields_alliance = {
+				candidate = scope:secondary_recipient
+				target = scope:puppet_or_actor
+				target_candidate = scope:secondary_actor
+			}
+		}
+		desc = DOES_NOT_WANT_ALLIANCE
+	}
+	modifier = {
+		add = {
+			scope:puppet_or_actor = {
+				every_ally = {
+					limit = {
+						NOR = {
+    						target_is_liege_or_above = scope:puppet_or_actor
+    						target_is_vassal_or_below = scope:puppet_or_actor
+						}
+					}
+					add = -15
+					if = {
+						limit = {
+							scope:puppet_or_actor = {
+								is_ai = no
+							}
+							has_game_rule = hard_difficulty
+						}
+						add = -45
+					}
+					else_if = {
+						limit = {
+							scope:puppet_or_actor = {
+								is_ai = no
+							}
+							has_game_rule = very_hard_difficulty
+						}
+						add = -90
+					}
+				}
+			}
+		}
+		scope:puppet_or_actor = {
+			trigger_if = {
+				limit = {
+					OR = {
+						has_game_rule = hard_difficulty
+						has_game_rule = very_hard_difficulty
+					}
+					is_ai = no
+				}
+				any_ally = {
+					NOR = {
+						target_is_vassal_or_below = scope:puppet_or_actor
+						target_is_liege_or_above = scope:puppet_or_actor
+					}
+					count >= 1
+				}
+			}
+			trigger_else = {
+				any_ally = {
+					NOR = {
+						target_is_vassal_or_below = scope:puppet_or_actor
+						target_is_liege_or_above = scope:puppet_or_actor
+					}
+					count >= 2
+				}
+			}
+		}
+		scope:recipient = {
+			NOR = {
+				is_allied_to = scope:puppet_or_actor
+				target_is_vassal_or_below = scope:puppet_or_actor
+				target_is_liege_or_above = scope:puppet_or_actor
+			}
+			yields_alliance = {
+				candidate = scope:secondary_recipient
+				target = scope:puppet_or_actor
+				target_candidate = scope:secondary_actor
+			}
+		}
+		desc = YOU_HAVE_TOO_MANY_ALLIANCES
+	}
+	modifier = {
+		add = {
+			value = -50
+			if = {
+				limit = {
+					scope:puppet_or_actor = {
+						is_ai = no
+					}
+					has_game_rule = hard_difficulty
+				}
+				add = -450
+			}
+			else_if = {
+				limit = {
+					scope:puppet_or_actor = {
+						is_ai = no
+					}
+					has_game_rule = very_hard_difficulty
+				}
+				add = -950
+			}
+			scope:recipient = { # If the recipient is busy with their own wars its extra unattractive
+				if = {
+					limit = {
+						is_at_war = yes
+					}
+					add = -50
+				}
+			}
+			scope:recipient = { # Cautious or Economic Boom AI's do not want to join your wars
+				if = {
+					limit = {
+						OR = {
+							ai_has_cautious_personality = yes
+							ai_has_builder_or_pious_builder_personality = yes
+						}
+					}
+					add = -50
+				}
+			}
+		}
+		scope:puppet_or_actor = {
+			is_at_war = yes
+		}
+		scope:recipient = {
+			NOR = {
+				is_allied_to = scope:puppet_or_actor
+				is_close_family_of = scope:puppet_or_actor
+				has_relation_friend = scope:puppet_or_actor
+				has_relation_lover = scope:puppet_or_actor
+				target_is_vassal_or_below = scope:puppet_or_actor
+				target_is_liege_or_above = scope:puppet_or_actor
+			}
+			yields_alliance = {
+				candidate = scope:secondary_recipient
+				target = scope:puppet_or_actor
+				target_candidate = scope:secondary_actor
+			}
+		}
+		desc = YOU_ARE_AT_WAR
+	}
+	# Clan contract: Marriage Favor
+	modifier = {
+		add = 100
+		OR = {
+			# Liege PoV
+			scope:recipient = {
+				is_vassal_of = scope:puppet_or_actor
+				vassal_contract_has_flag = vassal_contract_marriage_favor
+			}
+			# Vassal PoV
+			scope:puppet_or_actor = {
+				is_vassal_of = scope:recipient
+				vassal_contract_has_flag = vassal_contract_marriage_favor
+			}
+		}
+
+		desc = VASSAL_CONTRACT_MARRIAGE_FAVOR_BONUS
+	}
+	#You're in a confederation together
+	modifier = {
+		add = 25
+		scope:recipient = {
+			is_confederation_member = yes
+			confederation = { is_house_based = no }
+			yields_alliance = {
+				candidate = scope:secondary_recipient
+				target = scope:puppet_or_actor
+				target_candidate = scope:secondary_actor
+			}
+		}
+		scope:puppet_or_actor = {
+			is_member_of_confederation = scope:recipient.confederation
+		}
+
+		desc = FELLOW_CONFEDERATION_MEMBERS_MARRIAGE_BONUS
+	}
+	modifier = {
+		add = 25
+		scope:recipient = {
+			is_confederation_member = yes
+			confederation = { is_house_based = yes }
+			yields_alliance = {
+				candidate = scope:secondary_recipient
+				target = scope:puppet_or_actor
+				target_candidate = scope:secondary_actor
+			}
+		}
+		scope:puppet_or_actor = {
+			is_member_of_confederation = scope:recipient.confederation
+		}
+
+		desc = FELLOW_HOUSE_BLOC_MEMBERS_MARRIAGE_BONUS
+	}
+
+	####################
+	# TIER DIFFERENCES #
+	####################
+	modifier = {
+		NOT = {
+			scope:puppet_or_actor = { has_government = landless_adventurer_government }
+		}
+		trigger_if = { # Only players see the breakdown, so the AI can skip this check
+			limit = {
+				OR = {
+					scope:actor = { is_ai = no }
+					scope:recipient = { is_ai = no }
+				}
+			}
+			marry_close_family_tiers_acceptance_value != 0
+		}
+		add = marry_close_family_tiers_acceptance_value
+		desc = CLOSE_FAMILY_TIERS_REASON
+	}
+
+	##########################
+	# GOVERMMENT DIFFERENCES #
+	##########################
+
+	modifier = {
+		add = {
+			value = -25
+			if = {
+				limit = {
+					scope:recipient = { government_is_japanese_trigger = yes }
+					scope:puppet_or_actor = { government_is_japanese_trigger = yes }
+				}
+				multiply = 3
+			}
+		}
+		scope:recipient = {
+			government_has_mechanic = administrative
+		}
+		scope:puppet_or_actor = {
+			NOT = { government_has_mechanic = administrative }
+		}
+		desc = YOU_ARE_NON_ADMIN_REASON
+	}
+
+	modifier = {
+		add = {
+			value = -25
+			if = {
+				limit = {
+					scope:recipient = { government_is_japanese_trigger = yes }
+					scope:puppet_or_actor = { government_is_japanese_trigger = yes }
+				}
+				multiply = 3
+			}
+		}
+		scope:recipient = {
+			NOT = { government_has_mechanic = administrative }
+		}
+		scope:puppet_or_actor = {
+			government_has_mechanic = administrative
+		}
+		desc = THEY_ARE_NON_ADMIN_REASON
+	}
+
+	modifier = {
+		add = {
+			value = 5
+			multiply = scope:secondary_actor.merit_level
+		}
+		scope:secondary_actor = {
+			merit_level > 1
+		}
+		scope:puppet_or_actor = {
+			government_allows = merit
+		}
+		scope:recipient = {
+			government_allows = merit
+			culture = {
+				has_same_culture_heritage = scope:puppet_or_actor.culture
+			}
+		}
+		desc = SECONDARY_ACTOR_MERIT_MARRIAGE_REASON
+	}
+
+	modifier = {
+		add = {
+			value = 5
+			multiply = scope:puppet_or_actor.merit_level
+		}
+		scope:secondary_actor = {
+			NOT = { this = scope:puppet_or_actor }
+			is_close_family_of = scope:puppet_or_actor
+		}
+		scope:puppet_or_actor = {
+			government_allows = merit
+			merit_level >= 3
+		}
+		scope:recipient = {
+			government_allows = merit
+			culture = {
+				has_same_culture_heritage = scope:puppet_or_actor.culture
+			}
+		}
+		desc = ACTOR_MERIT_MARRIAGE_REASON
+	}
+
+	modifier = {
+		add = {
+			if = {
+				limit = {
+					scope:secondary_recipient = { is_close_or_extended_family_of = scope:recipient }
+				}
+				add = -50
+			}
+			else_if = {
+				limit = {
+					exists = scope:recipient.house
+					scope:secondary_recipient.house ?= scope:recipient.house
+				}
+				add = -30
+			}
+			else = { add = -20 }
+		}
+		scope:puppet_or_actor = { government_has_flag = government_is_landless_adventurer }
+		scope:recipient = {
+			NOT = { government_has_flag = government_is_landless_adventurer }
+		}
+		desc = distrust_laamps_for_marriage_tt
+	}
+
+	modifier = {
+		add = -1000
+
+		scope:matrilineal = yes
+		scope:recipient = {
+			OR = {
+				tgp_is_ceremonial_liege_trigger = yes
+				this = title:k_nancho_throne.holder
+			}
+		}
+		# should NOT accept matrilineal marriage for male members
+		scope:secondary_recipient ?= {
+			is_female = no
+			nanbokucho_is_royal_house_member_trigger = yes
+		}
+		# ...unless both ceremonial house member, or gender reversed
+		NOR = {
+			scope:secondary_actor.house ?= scope:secondary_recipient.house
+			rite = { rite_has_doctrine = doctrine_gender_female_dominated }
+		}
+		desc = ACTIVITY_GUEST_CEREMONIAL_LIEGE_REASON
+	}
+	# PAM - Saeculum Obscurum allows for clerical marriage -- this doesn't mean people are happy about it
+	modifier = {
+		add = {
+			if = {
+				limit = {
+					scope:secondary_recipient = { is_close_or_extended_family_of = scope:recipient }
+				}
+				add = -50
+			}
+			else_if = {
+				limit = {
+					exists = scope:recipient.house
+					scope:secondary_recipient.house ?= scope:recipient.house
+				}
+				add = -30
+			}
+			else = { add = -20 }
+		}
+		scope:puppet_or_actor.faith = scope:recipient.faith # Same Faith
+		scope:puppet_or_actor.rite = { rite_has_doctrine = doctrine_clerical_marriage_disallowed } # And they don't normally allow clerical marriage
+		scope:puppet_or_actor = { government_has_flag = government_is_theocracy }
+		scope:recipient = {
+			NOT = { government_has_flag = government_is_theocracy }
+		}
+		desc = distrust_clergy_for_marriage_tt
+	}
+
+	#########
+	# LIEGE #
+	#########
+	modifier = { # A Recipient is more likely to agree to a marriage arranged by their liege.
+		add = 40
+		scope:recipient = {
+			target_is_liege_or_above = scope:puppet_or_actor
+			NOT = { target_is_liege_or_above = scope:secondary_actor }
+			OR = {
+				opinion = {
+					target = scope:secondary_actor
+					value > -40
+				}
+				NOT = { is_close_or_extended_family_of = scope:secondary_recipient }
+			}
+			tgp_is_ceremonial_liege_trigger = no
+		}
+		desc = LIEGE_REASON
+	}
+
+	modifier = { # A Recipient is more likely to agree to a marriage with their liege.
+		add = 60
+		scope:recipient = {
+			target_is_liege_or_above = scope:secondary_actor
+			tgp_is_ceremonial_liege_trigger = no
+		}
+		desc = LIEGE_REASON
+	}
+
+	#############
+	# CLAIMANTS #
+	#############
+	modifier = { # Don't agree to marry off Claimants to inconsequential courtiers
+		add = -50
+		scope:secondary_recipient = {
+			is_claimant = yes
+			NOT = {
+				any_claim = {
+					holder = scope:recipient
+				}
+			}
+			NOR = {
+				this = scope:recipient
+				is_close_or_extended_family_of = scope:recipient
+			}
+		}
+		scope:secondary_actor = {
+			is_landed_or_landless_administrative_or_theocratic = no
+			NOT = { is_close_or_extended_family_of = scope:secondary_recipient }
+		}
+		desc = VALUABLE_CLAIMANT
+	}
+
+	modifier = { # Reluctance in marrying off Claimants to my own titles, if I am not related to the secondary_recipient. I'd rather keep the claimants under lock and key!
+		add = -50
+		scope:secondary_recipient = {
+			any_claim = {
+				holder = scope:recipient
+			}
+			NOT = { is_close_or_extended_family_of = scope:recipient }
+		}
+		desc = CLAIMANT_TO_MY_TITLES
+	}
+}
+
+marriage_ai_accept_modifier = { ###MARRIAGE SCRIPTED MODIFIERS###
+	modifier = {
+		scope:puppet_or_actor = { has_character_modifier = abandoned_marriage_modifier }
+		scope:puppet_or_actor = scope:secondary_actor
+		add = -150
+		desc = ABANDONED_SPOUSE_MODIFIER
+	}
+	#########
+	# HOOKS #
+	#########
+	modifier = { #Weak hook
+		scope:hook = yes
+		add = 100
+		scope:puppet_or_actor = { NOT = { has_strong_hook = scope:recipient } }
+		desc = SCHEME_WEAK_HOOK_USED
+	}
+	modifier = { #Strong Hook (in some cases it's not auto accept)
+		scope:hook = yes
+		add = 200
+		scope:puppet_or_actor = { has_strong_hook = scope:recipient }
+		desc = SCHEME_STRONG_HOOK_USED
+	}
+
+	marriage_ai_accept_perk_modifier = yes
+	marriage_ai_accept_politic_modifier = yes
+	marriage_ai_accept_opinion_relationship_modifier = yes
+	marriage_ai_accept_succession_modifier = yes
+
+	###########################
+	# DYNASTY PRESTIGE LEVELS #
+	###########################
+	modifier = {
+		scope:secondary_actor = { has_dynasty = no }
+		add = {
+			value = -20 # AI really doesn't like marrying lowborn courtiers.
+			if = {
+				limit = { # Especially not if they're not lowborn themselves
+					scope:secondary_recipient = { has_dynasty = yes }
+				}
+				multiply = 6
+			}
+		}
+		desc = AI_DYNASTY_PRESTIGE_REASON_LOWBORN
+	}
+	modifier = {
+		scope:secondary_actor = { has_dynasty = yes }
+		scope:recipient.dynasty = scope:secondary_recipient.dynasty
+		NOT = { scope:secondary_actor.dynasty = { dynasty_prestige_level = 1 } } #Would equal a value of 0, so we hide it
+		add = {
+			value = scope:secondary_actor.dynasty.dynasty_prestige_level
+			multiply = 5
+			subtract = 5 #At 0 dynasty prestige level, there should be a penalty
+		}
+		desc = AI_DYNASTY_PRESTIGE_REASON_SECONDARY
+	}
+
+	marriage_ai_accept_faith_hostility_modifier = yes
+
+	modifier = { # Polygamy not supported
+		add = -1000
+		desc = DIVORCE_POLYGAMY
+
+		scope:secondary_actor = {
+			is_married = yes
+		}
+		# Nomads don't care about polygamy.
+		trigger_if = {
+			limit = {
+				scope:puppet_or_actor = {
+					government_has_flag = government_is_in_steppe
+				}
+			}
+			scope:recipient = {
+				NOR = {
+					government_has_flag = government_is_in_steppe
+					is_tributary_of = scope:puppet_or_actor
+				}
+			}
+		}
+		trigger_if = {
+			limit = {
+				scope:recipient = {
+					government_has_flag = government_is_in_steppe
+				}
+			}
+			scope:puppet_or_actor = {
+				NOR = {
+					government_has_flag = government_is_in_steppe
+					is_tributary_of = scope:recipient
+				}
+			}
+		}
+
+		AND = {
+			scope:secondary_recipient.culture = { NOT = { has_cultural_tradition = tradition_polygamous } }
+			scope:secondary_recipient.rite = { NOT = { rite_has_doctrine = doctrine_polygamy } }
+		}
+	}
+
+	modifier = { # Same-sex marriage not supported in recipient's faith
+		add = -1000
+		desc = SAME_SEX_MARRIAGE_FAITH_REASON
+
+		scope:secondary_recipient = {
+			sex_same_as = scope:secondary_actor
+			allowed_to_marry_same_sex_trigger = no
+		}
+	}
+
+	marriage_ai_accept_fertility_modifier = yes
+
+	modifier = { # Unimportant courtier? Fair game, have them.
+		add = 10
+
+		scope:secondary_recipient = {
+			is_adult = yes
+			NOR = {
+				dynasty = scope:recipient.dynasty
+				is_close_or_extended_family_of = scope:recipient
+
+				is_councillor_of = scope:recipient
+				has_relation_lover = scope:recipient
+				has_relation_friend = scope:recipient
+				is_knight_of = scope:recipient
+				exists = inspiration
+			}
+		}
+		desc = MARRY_UNIMPORTANT_COURTIER_REASON
+	}
+
+	modifier = {
+		add = -10
+		scope:secondary_recipient = {
+			is_adult = yes
+			OR = {
+				is_councillor_of = scope:recipient
+				has_relation_lover = scope:recipient
+				has_relation_friend = scope:recipient
+				is_knight_of = scope:recipient
+				inspiration ?= {
+					inspiration_sponsor ?= scope:recipient
+				}
+			}
+		}
+		desc = MARRY_CARES_ABOUT_COURTIER_REASON
+	}
+
+	modifier = {
+		add = -25
+		scope:secondary_recipient = {
+			this != scope:recipient
+			any_child = {
+				is_child_of = scope:recipient
+			}
+		}
+		desc = MARRY_PARENT_OF_CHILDREN_REASON
+	}
+
+
+	#########
+	# LIEGE #
+	#########
+	modifier = { # A recipient is more likely to agree to a marriage if the merchant in question is supported by their liege
+		add = merchant_marriage_support_acceptance_value
+		scope:puppet_or_actor = {
+			government_has_flag = government_is_merchant
+			subject_contract_has_flag = marriage_supported
+		}
+		desc = LIEGE_SUPPORT_REASON
+	}
+
+	#########
+	# DREAD #
+	#########
+	#More likely to accept a preposition that doesn't include them if they fear you
+	modifier = {
+		add = intimidated_marriage_reason_value
+		scope:recipient = {
+			this != scope:secondary_recipient
+			target_is_liege_or_above = scope:puppet_or_actor
+			has_dread_level_towards = {
+				target = scope:puppet_or_actor
+				level = 1
+			}
+		}
+		desc = INTIMIDATED_REASON
+	}
+	modifier = {
+		add = cowed_marriage_reason_value
+		scope:recipient = {
+			this != scope:secondary_recipient
+			target_is_liege_or_above = scope:puppet_or_actor
+			has_dread_level_towards = {
+				target = scope:puppet_or_actor
+				level = 2
+			}
+		}
+		desc = COWED_REASON
+	}
+
+	modifier = {
+		add = intimidated_marriage_external_reason_value
+		scope:recipient = {
+			this != scope:secondary_recipient
+			NOT = { target_is_liege_or_above = scope:puppet_or_actor }
+			exists = top_liege
+			has_dread_level_towards = {
+				target = scope:puppet_or_actor
+				level = 1
+			}
+		}
+		desc = INTIMIDATED_REASON
+	}
+	modifier = {
+		add = cowed_marriage_external_reason_value
+		scope:recipient = {
+			this != scope:secondary_recipient
+			NOT = { target_is_liege_or_above = scope:puppet_or_actor }
+			exists = top_liege
+			has_dread_level_towards = {
+				target = scope:puppet_or_actor
+				level = 2
+			}
+		}
+		desc = COWED_REASON
+	}
+	#Less likely to accept a marriage with someone they are scared off
+	modifier = {
+		add = -50
+		scope:puppet_or_actor = scope:secondary_actor
+		scope:recipient = {
+			this = scope:secondary_recipient
+			target_is_liege_or_above = scope:puppet_or_actor
+			has_dread_level_towards = {
+				target = scope:puppet_or_actor
+				level = 1
+			}
+		}
+		desc = INTIMIDATED_REASON
+	}
+	modifier = {
+		add = -75
+		scope:puppet_or_actor = scope:secondary_actor
+		scope:recipient = {
+			this = scope:secondary_recipient
+			target_is_liege_or_above = scope:puppet_or_actor
+			has_dread_level_towards = {
+				target = scope:puppet_or_actor
+				level = 2
+			}
+		}
+		desc = COWED_REASON
+	}
+
+	modifier = {
+		add = -75
+		scope:puppet_or_actor = scope:secondary_actor
+		scope:recipient = {
+			this = scope:secondary_recipient
+			NOT = { target_is_liege_or_above = scope:puppet_or_actor }
+			has_dread_level_towards = {
+				target = scope:puppet_or_actor
+				level = 1
+			}
+		}
+		desc = INTIMIDATED_REASON
+	}
+	modifier = {
+		add = -150
+		scope:puppet_or_actor = scope:secondary_actor
+		scope:recipient = {
+			this = scope:secondary_recipient
+			NOT = { target_is_liege_or_above = scope:puppet_or_actor }
+			has_dread_level_towards = {
+				target = scope:puppet_or_actor
+				level = 2
+			}
+		}
+		desc = COWED_REASON
+	}
+	#More likely to accept a marriage proposal from someone they're scared of if they're not the secondary_actor
+	modifier = {
+		add = intimidated_marriage_not_secondary_reason_value
+		scope:puppet_or_actor != scope:secondary_actor
+		scope:recipient = {
+			this = scope:secondary_recipient
+			exists = top_liege
+			has_dread_level_towards = {
+				target = scope:puppet_or_actor
+				level = 1
+			}
+		}
+		desc = INTIMIDATED_REASON
+	}
+	modifier = {
+		add = cowed_marriage_not_secondary_reason_value
+		scope:puppet_or_actor != scope:secondary_actor
+		scope:recipient = {
+			this = scope:secondary_recipient
+			exists = top_liege
+			has_dread_level_towards = {
+				target = scope:puppet_or_actor
+				level = 2
+			}
+		}
+		desc = COWED_REASON
+	}
+
+	# Additional reluctance if recipient likes the close relative
+	## Between landed chars.
+	opinion_modifier = {
+		trigger = {
+			scope:recipient != scope:secondary_recipient
+			scope:recipient = {
+				OR = {
+					is_close_or_extended_family_of = scope:secondary_recipient
+					has_relation_lover = scope:secondary_recipient
+				}
+				opinion = {
+					target = scope:secondary_recipient
+					value > 10
+				}
+			}
+			scope:puppet_or_actor = {
+				NOT = { has_government = landless_adventurer_government }
+			}
+		}
+
+		who = scope:recipient
+		opinion_target = scope:secondary_recipient
+		multiplier = -0.15
+		desc = DEAR_TO_ME_REASON
+	}
+	## Verses an adventurer.
+	opinion_modifier = {
+		trigger = {
+			scope:puppet_or_actor = { has_government = landless_adventurer_government }
+			scope:recipient != scope:secondary_recipient
+			scope:recipient = {
+				OR = {
+					is_close_or_extended_family_of = scope:secondary_recipient
+					has_relation_lover = scope:secondary_recipient
+				}
+				opinion = {
+					target = scope:secondary_recipient
+					value > 10
+				}
+			}
+		}
+
+		who = scope:recipient
+		opinion_target = scope:secondary_recipient
+		multiplier = -1
+		desc = DEAR_TO_ME_REASON
+	}
+
+	### FAMILY CONSIDERATIONS
+	modifier = {
+		add = -1000
+		scope:recipient.rite = {
+			NOT = {
+				rite_allows_marriage_consanguinity_trigger = { CHARACTER_1 = scope:secondary_recipient CHARACTER_2 = scope:secondary_actor }
+			}
+		}
+		desc = MARRY_CONSANGUINITY_REASON
+	}
+
+	modifier = {
+		trigger = {
+			scope:secondary_recipient = {
+				effective_age > 20
+				OR = {
+					dynasty = scope:recipient.dynasty
+					is_close_or_extended_family_of = scope:recipient
+				}
+			}
+		}
+		add = {
+			value = scope:secondary_recipient.effective_age
+			subtract = 20
+		}
+		desc = MARRIAGE_DESPERATION
+	}
+
+	modifier = { #The puppet_or_actor's spouse has boosted the AI's willingness to marry the heir
+		add = 75
+		scope:secondary_actor = {
+			has_character_modifier = heir_easier_to_marry_off_modifier
+		}
+		scope:puppet_or_actor = {
+			player_heir ?= scope:secondary_actor
+		}
+		desc = MARRIAGE_SPOUSE_COUNCILLOR_BOOST_HEIR
+	}
+	modifier = {
+		add = 50
+		scope:secondary_actor = {
+			is_child_of = scope:puppet_or_actor
+			has_character_modifier = child_easier_to_marry_off_modifier
+		}
+		desc = MARRIAGE_SPOUSE_COUNCILLOR_BOOST_CHILD
+	}
+
+
+	################
+	# INSPIRATIONS #
+	################
+
+	modifier = { # Inspired people will be _very_ hesitant
+		exists = scope:secondary_recipient.inspiration
+		has_completed_inspiration = no
+		add = -100
+		desc = IS_FOCUSING_ON_INSPIRATION_MODIFIER
+	}
+
+	##################
+	# COURT GRANDEUR #
+	##################
+
+	modifier = { # Court grandeur level above expected level gives a boost
+		add = ep1_court_grandeur_marriage_acceptance_value
+		desc = COURT_GRANDEUR_LEVEL_MARRIAGE_ACCEPTANCE_BOOST_MODIFIER
+		scope:puppet_or_actor = {
+			has_royal_court = yes
+			has_dlc_feature = royal_court
+			court_grandeur_current_level > court_grandeur_minimum_expected_level
+		}
+	}
+
+	modifier = { # Court grandeur level below expected level gives a penalty
+		add = ep1_court_grandeur_marriage_acceptance_value_penalty
+		desc = COURT_GRANDEUR_LEVEL_MARRIAGE_ACCEPTANCE_PENALTY_MODIFIER
+		scope:puppet_or_actor = {
+			has_royal_court = yes
+			has_dlc_feature = royal_court
+			court_grandeur_current_level < court_grandeur_minimum_expected_level
+		}
+	}
+
+	################
+	#     YURTS    #
+	################
+
+	modifier = { # Court grandeur level below expected level gives a penalty
+		add = mpo_domicile_yurt_marriage_acceptance_value
+		desc = YURT_DOMICILE_MARRIAGE_ACCEPTANCE_MODIFIER
+		scope:puppet_or_actor.domicile ?= {
+			has_domicile_building_or_higher = marriage_yurt_01
+		}
+	}
+
+	################
+	#  TRADITIONS  #
+	################
+	modifier = { # Wedding Ceremonies
+		scope:puppet_or_actor.culture = { has_cultural_parameter = marriage_acceptance_bonus }
+		add = 10
+		desc = TRADITION_BONUS_WEDDING_CEREMONIES
+	}
+	modifier = {
+		add = isolationist_marriage_penalty_value
+		scope:recipient.culture = {
+			has_cultural_parameter = dislikes_marrying_outside_of_culture
+			this != scope:puppet_or_actor.culture
+		}
+		desc = TRADITION_PENALTY_ISOLATIONIST
+	}
+	modifier = {
+		add = isolationist_marriage_penalty_value
+		scope:recipient = { has_personal_tenet_flag = tenet_pastoral_isolation_endogamy }
+		scope:recipient.faith != scope:puppet_or_actor.faith
+		desc = PERSONAL_TENET_PASTORAL_ISOLATION_MARRIAGE_PENALTY
+	}
+	modifier = { # Wedding Ceremonies
+		exists = scope:puppet_or_actor.house
+		scope:puppet_or_actor.house = {
+			has_variable = intermarrying_with_var
+			var:intermarrying_with_var = {
+				this = scope:recipient.house
+			}
+		}
+		add = 20
+		desc = EVENT_BONUS_INTERMARRYING_ADMIN
+	}
+	################
+	#  STRUGGLES   #
+	################
+	modifier = {
+		add = 25
+		desc = STRUGGLE_MARRIAGE_ACCEPTANCE_BOTH_INVOLVED_BONUS
+		scope:puppet_or_actor = {
+			any_character_struggle = {
+				involvement = involved
+				is_struggle_parameter_active_secondary_character_involvement_involved_trigger = {
+					PARAMETER = involved_form_alliances_with_each_other_easier
+					CHAR = scope:recipient
+				}
+			}
+		}
+	}
+	modifier = { # This could technically go in piety, but since it is tied to the struggle, it goes here
+		add = 25
+		desc = STRUGGLE_MARRIAGE_ACCEPTANCE_USING_PIETY_AS_CURRENCY
+		scope:piety_cost_reduction ?= yes
+	}
+
+	modifier = {
+		add = 25
+		desc = INFLUENCE_INTERACTION_ACCEPTANCE_SEND_OPTION
+		scope:influence_send_option = yes
+	}
+
+	# Herd
+	modifier = {
+		add = 10
+		desc = HERD_INTERACTION_ACCEPTANCE_SEND_OPTION
+		scope:herd_send_option = yes
+	}
+
+	################
+	#  DIARCHIES   #
+	################
+	# Temporary or designated regents.
+	modifier = {
+		add = 10
+		scope:recipient = {
+			OR = {
+				AND = {
+					designated_diarch ?= scope:puppet_or_actor
+					# Otherwise designated diarchs that become entrenched regents'll still this bonus.
+					NOT = { exists = diarch }
+				}
+				AND = {
+					diarch ?= scope:puppet_or_actor
+					has_diarchy_active_parameter = diarchy_type_is_temporary_regency
+				}
+			}
+		}
+		desc = DIARCHY_TEMPORARY_OR_DESIGNATED_REGENT_WEDDING_ACCEPTANCE
+	}
+	# Entrenched regents.
+	modifier = {
+		add = {
+			value = scope:recipient.diarchy_swing
+			multiply = 0.5
+		}
+		scope:recipient = {
+			diarch ?= scope:puppet_or_actor
+			has_diarchy_active_parameter = diarchy_type_is_entrenched_regency
+		}
+		desc = DIARCHY_ENTRENCHED_REGENT_WEDDING_ACCEPTANCE
+	}
+
+	###########
+	#  FEUD   #
+	###########
+	modifier = {
+		add = -25
+		scope:recipient = {
+			house_has_feud_relation_with_trigger = { TARGET = scope:puppet_or_actor }
+		}
+		desc = MARRY_FAMILY_FEUD_REASON
+	}
+
+	######################
+	#  NOMAD/TRIBUTARY   #
+	######################
+	modifier = {
+		add = 50
+		scope:recipient = {
+			is_tributary_of_suzerain_or_above = scope:puppet_or_actor
+		}
+		desc = AI_TRIBUTARY_REASON
+	}
+	modifier = {
+		add = 100
+		scope:recipient = {
+			is_obedient_to = scope:puppet_or_actor
+		}
+		desc = AI_OBEDIENT_REASON
+	}
+	modifier = {
+		add = -100
+		scope:puppet_or_actor = {
+			government_has_flag = government_is_nomadic
+		}
+		scope:recipient = {
+			is_pool_character = no
+			NOR = {
+				government_has_flag = government_is_nomadic
+				government_has_flag = government_is_tribal
+				is_vassal_or_below_of = scope:puppet_or_actor
+				is_obedient_to = scope:puppet_or_actor
+			}
+		}
+		desc = AI_FILTHY_HORSE_LORD_REASON
+	}
+	#Smaller prejudicial malus for tribals, vassals and obedient tributaries
+	modifier = {
+		add = -50
+		scope:puppet_or_actor = {
+			government_has_flag = government_is_nomadic
+		}
+		scope:recipient = {
+			is_pool_character = no
+			NOT = { government_has_flag = government_is_nomadic }
+			OR = {
+				government_has_flag = government_is_tribal
+				is_vassal_or_below_of = scope:puppet_or_actor
+				is_obedient_to = scope:puppet_or_actor
+			}
+			NAND = {
+				is_vassal_or_below_of = scope:puppet_or_actor
+				is_obedient_to = scope:puppet_or_actor
+			}
+		}
+		desc = AI_FILTHY_HORSE_LORD_REASON
+	}
+	modifier = {
+		add = {
+			value = 14
+			subtract = scope:puppet_or_actor.prowess
+			multiply = -4
+		}
+		scope:recipient = {
+			government_has_flag = government_is_nomadic
+		}
+		scope:puppet_or_actor = {
+			prowess < 14
+		}
+		desc = AI_REASON_LOW_PROWESS
+	}
+	modifier = {
+		add = -40
+		scope:puppet_or_actor = { has_realm_law = nomadic_authority_1 }
+		scope:recipient = { government_has_flag = government_is_nomadic }
+		desc = AI_REASON_NOMADIC_AUTHORITY_1
+	}
+	modifier = {
+		add = -20
+		scope:puppet_or_actor = { has_realm_law = nomadic_authority_2 }
+		scope:recipient = { government_has_flag = government_is_nomadic }
+		desc = AI_REASON_NOMADIC_AUTHORITY_2
+	}
+	modifier = {
+		add = 10
+		scope:puppet_or_actor = { has_realm_law = nomadic_authority_4 }
+		scope:recipient = { government_has_flag = government_is_nomadic }
+		desc = AI_REASON_NOMADIC_AUTHORITY_4
+	}
+	modifier = {
+		add = 20
+		scope:puppet_or_actor = { has_realm_law = nomadic_authority_5 }
+		scope:recipient = { government_has_flag = government_is_nomadic }
+		desc = AI_REASON_NOMADIC_AUTHORITY_5
+	}
+	#Nomadic base malus
+	modifier = {
+		desc = NOMADIC_BASE_MALUS
+		scope:puppet_or_actor = {
+			government_has_flag = government_is_nomadic
+		}
+		add = -20
+	}
+
+	#################
+	# GRAND WEDDING #
+	#################
+	modifier = {
+		# Being offered a Grand Wedding increases acceptance
+		add = 40
+		scope:grand_wedding_promise = yes
+
+		desc = GRAND_WEDDING_PROMISE_REASON_1
+	}
+	# Having already organized a good Grand Wedding increases acceptance
+	modifier = {
+		has_character_modifier = gwedding_magnificent_host_modifier
+		add = 25
+		desc = GRAND_WEDDING_MAGNIFICENT_HOST_REASON
+	}
+	# Don't offer the same (or parallel) Grand Wedding when a betrothal is already ongoing
+	modifier = {
+		add = -5000
+		OR = {
+			scope:secondary_actor = { has_been_promised_grand_wedding = yes }
+			scope:secondary_recipient = { has_been_promised_grand_wedding = yes }
+		}
+	}
+	#
+	modifier = {
+		add = ep2_activities_legacy_2_grand_weddings_acceptance_boost_value
+		scope:grand_wedding_promise = yes
+		scope:puppet_or_actor.dynasty ?= { has_dynasty_perk = ep2_activities_legacy_2  }
+		desc = GRAND_WEDDING_DYNASTY_LEGACY_BONUS
+	}
+
+	###########################
+	# PLAYER IS THE RECIPIENT #
+	###########################
+
+	# Secondary actor has already been refused by the player
+	modifier = {
+		add = -5000
+		scope:recipient = { is_ai = no }
+		scope:secondary_actor = { has_character_flag = player_declined_marriage }
+	}
+
+	# Don't spam the player with courtiers' marriages
+	modifier = {
+		add = -5000
+		scope:recipient = { is_ai = no }
+		scope:secondary_recipient = {
+			NOR = {
+				is_close_or_extended_family_of = scope:recipient
+				dynasty ?= scope:recipient.dynasty
+			}
+		}
+	}
+
+	# Don't spam the player with weaker offers
+	modifier = {
+		add = -5000
+		scope:recipient = { is_ai = no }
+		scope:recipient.eighty_percent_of_max_military_strength > scope:puppet_or_actor.current_military_strength
+		exists = scope:recipient.primary_title
+		exists = scope:puppet_or_actor.primary_title
+		NOT = { scope:puppet_or_actor.primary_title.tier >= scope:recipient.primary_title.tier }
+	}
+
+
+	#############
+	#  HAROLD   #
+	#############
+	modifier = {
+		add = -5000
+		years_from_game_start <= 5
+		OR = {
+			scope:puppet_or_actor = character:122
+			scope:recipient = character:122
+			scope:secondary_actor = character:122
+			scope:secondary_recipient = character:122
+		}
+		scope:puppet_or_actor = {
+			is_ai = yes
+		}
+		scope:recipient = {
+			is_ai = yes
+		}
+		scope:secondary_actor = {
+			is_ai = yes
+		}
+		scope:secondary_recipient = {
+			is_ai = yes
+		}
+	}
+
+	# LOW LEGITIMACY
+	modifier = {
+		desc = "LOW_LEGITIMACY_REASON"
+		scope:puppet_or_actor = {
+			OR = {
+				has_legitimacy_flag = reduced_marriage_acceptance
+				has_legitimacy_flag = very_reduced_marriage_acceptance
+				has_legitimacy_flag = massively_reduced_marriage_acceptance
+			}
+		}
+		add = {
+			value = 0
+			scope:puppet_or_actor = {
+				if = {
+					limit = { has_legitimacy_flag = reduced_marriage_acceptance }
+					add = -25
+				}
+				else_if = {
+					limit = {
+						highest_held_title_tier > tier_county
+						highest_held_title_tier < tier_empire
+						has_legitimacy_flag = very_reduced_marriage_acceptance
+					}
+					add = -50
+				}
+				else_if = {
+					limit = {
+						highest_held_title_tier >= tier_empire
+						has_legitimacy_flag = massively_reduced_marriage_acceptance
+					}
+					add = -100
+				}
+			}
+		}
+	}
+
+	# HIGH LEGITIMACY
+	modifier = {
+		desc = "HIGH_LEGITIMACY_REASON"
+		scope:puppet_or_actor = {
+			OR = {
+				has_legitimacy_flag = increased_marriage_acceptance
+				has_legitimacy_flag = very_increased_marriage_acceptance
+				has_legitimacy_flag = extra_increased_marriage_acceptance
+			}
+		}
+		add = {
+			value = 0
+			scope:puppet_or_actor = {
+				if = {
+					limit = { has_legitimacy_flag = increased_marriage_acceptance }
+					add = 25
+				}
+				else_if = {
+					limit = {
+						highest_held_title_tier <= tier_kingdom
+						has_legitimacy_flag = very_increased_marriage_acceptance
+					}
+					add = 50
+				}
+				else_if = {
+					limit = {
+						highest_held_title_tier <= tier_duchy
+						has_legitimacy_flag = extra_increased_marriage_acceptance
+					}
+					add = 100
+				}
+			}
+		}
+	}
+
+	# A little extra challenge for latin empire players
+	#Want to keep AI latin empire strengthened by allies though
+	modifier = {
+		desc = "LATIN_EMPIRE_REASON"
+		scope:puppet_or_actor = {
+			has_trait = despoiler_of_byzantium
+			top_liege ?= {
+				has_title = title:e_latin_empire
+			}
+			OR = {
+				is_ai = no
+				top_liege = { is_ai = no }
+				top_liege = {
+					any_vassal_or_below = {
+						is_ai = no
+					}
+				}
+			}
+		}
+		scope:recipient = {
+			NOT = { has_trait = despoiler_of_byzantium }
+			faith.religion = religion:christianity_religion
+		}
+		add = -20
+	}
+
+	##########
+	#  TGP   #
+	##########
+	# House Relations
+	modifier = {
+		add = house_relation_increased_marriage_acceptance
+		scope:secondary_recipient.house ?= {
+			scope:secondary_actor.house ?= {
+				this != prev
+				has_house_relation_with = prev
+				any_house_relation = {
+					has_house_relation_parameter = increased_marriage_acceptance
+					any_relation_house = { scope:secondary_recipient.house ?= this }
+				}
+			}
+		}
+		desc = INCREASED_MARRIAGE_ACCEPTANCE_HOUSE_RELATION_REASON
+	}
+	modifier = {
+		add = house_relation_decreased_marriage_acceptance
+		scope:secondary_recipient.house ?= {
+			scope:secondary_actor.house ?= {
+				this != prev
+				has_house_relation_with = prev
+				any_house_relation = {
+					has_house_relation_parameter = decreased_marriage_acceptance
+					any_relation_house = { scope:secondary_recipient.house ?= this }
+				}
+			}
+		}
+		desc = REDUCED_MARRIAGE_ACCEPTANCE_HOUSE_RELATION_REASON
+	}
+	# Cultural parameter which makes other cultures less attractive to marry with
+	modifier = {
+		add = {
+			value = -25
+			if = { # Further reduction from other heritages
+				limit = {
+					NOT = { scope:secondary_actor.culture = { has_same_culture_heritage = scope:secondary_recipient.culture } }
+				}
+				add = -25
+			}
+		}
+		NOT = { scope:secondary_actor.culture = scope:secondary_recipient.culture }
+		scope:secondary_recipient.culture = { has_cultural_parameter = reduced_marriage_acceptance_outside_culture }
+		# if the recipient is the Chinese Emperor and the puppet_or_actor is their tributary, check for investiture_marriage_yes
+		trigger_if = {
+			limit = {
+				scope:recipient.primary_title = title:h_china
+				scope:puppet_or_actor.overlord = scope:recipient
+			}
+			NOT = { scope:puppet_or_actor = { subject_contract_has_flag = celestial_investiture_marriage } }
+		}
+		desc = REDUCED_MARRIAGE_ACCEPTANCE_OUTSIDE_CULTURE_REASON
+	}
+	# Reversed willingness blockers for AI using certain interactions (e.g. arrange_marriage_interaction)
+	modifier = {
+		add = {
+			value = -100
+			if = { # Further reduction from other heritages
+				limit = {
+					NOT = { scope:secondary_actor.culture = { has_same_culture_heritage = scope:secondary_recipient.culture } }
+				}
+				add = -100
+			}
+		}
+		NOT = { scope:secondary_actor.culture = scope:secondary_recipient.culture }
+		scope:secondary_actor.culture = { has_cultural_parameter = reduced_marriage_acceptance_outside_culture }
+		scope:puppet_or_actor = { is_ai = yes }
+	}
+	# Cultural parameter which makes foreign realms less attractive to marry with based on distance
+	modifier = {
+		add = {
+			value = -1
+			multiply = {
+				value = "scope:from.squared_distance(scope:to)"
+				divide = 20000
+			}
+			min = -50
+			max = -1
+		}
+		tgp_distant_realm_marriage_trigger = {
+			RECIPIENT_SPOUSE = scope:secondary_recipient
+			ACTOR_SPOUSE = scope:secondary_actor
+		}
+		# if the recipient is the Chinese Emperor and the puppet_or_actor is their tributary, check for investiture_marriage_yes
+		trigger_if = {
+			limit = {
+				scope:recipient.primary_title = title:h_china
+				scope:puppet_or_actor.overlord = scope:recipient
+			}
+			NOT = { scope:puppet_or_actor = { subject_contract_has_flag = celestial_investiture_marriage } }
+		}
+		desc = REDUCED_MARRIAGE_ACCEPTANCE_DISTANT_REALMS_REASON
+	}
+	# Inverted - cultural parameter which makes foreign realms less attractive to marry with based on distance
+	modifier = {
+		add = {
+			value = -1
+			multiply = {
+				value = "scope:from.squared_distance(scope:to)"
+				divide = 40000
+			}
+			min = -50
+			max = -1
+		}
+		tgp_distant_realm_marriage_trigger = {
+			RECIPIENT_SPOUSE = scope:secondary_actor
+			ACTOR_SPOUSE = scope:secondary_recipient
+		}
+		desc = REDUCED_MARRIAGE_ACCEPTANCE_DISTANT_REALMS_INVERTED_REASON
+	}
+	modifier = {
+		scope:recipient.primary_title = title:h_china
+		scope:puppet_or_actor = {
+			overlord = scope:recipient
+			subject_contract_has_flag = celestial_investiture_marriage
+		}
+		add = {
+			add = scope:puppet_or_actor.subject_standing
+			divide = 4
+		}
+		desc = INCREASED_MARRIAGE_ACCEPTANCE_INVESTITURE_MARRIAGE_REASON
+	}
+
+	# Reversed willingness blockers for AI using certain interactions (e.g. arrange_marriage_interaction)
+	modifier = {
+		add = {
+			value = -1
+			multiply = {
+				value = "scope:from.squared_distance(scope:to)"
+				divide = 20000
+			}
+			multiply = 2
+			min = -100
+			max = -1
+		}
+		scope:puppet_or_actor = { is_ai = yes }
+		tgp_distant_realm_marriage_trigger = {
+			RECIPIENT_SPOUSE = scope:secondary_actor
+			ACTOR_SPOUSE = scope:secondary_recipient
+		}
+	}
+	modifier = { # YOU PETITIONED THE CEREMONIAL HOUSE AND THEY SAID YES
+		add = 50
+		scope:secondary_actor.house.var:petition_liege_wedding_permission_flag ?= scope:secondary_recipient.house
+		scope:secondary_recipient = { nanbokucho_is_royal_house_member_trigger = yes }
+		desc = CEREMONIAL_HOUSE_PETITION_REASON
+	}
+	modifier = { # IMPERIAL HOUSE DOES NOT LIKE LOWER HOUSES
+		add = {
+			value = -25
+			multiply = {
+				value = 0
+				if = {
+					limit = { scope:secondary_recipient = { nanbokucho_is_southern_imperial_house_trigger = yes } }
+					add = title:k_nancho_throne.holder.dynasty.dynasty_prestige_level
+				}
+				else = { add = scope:secondary_recipient.ceremonial_liege.dynasty.dynasty_prestige_level }
+				subtract = scope:secondary_actor.dynasty.dynasty_prestige_level
+			}
+			max = -25 # Base is -25
+		}
+		scope:secondary_recipient = { nanbokucho_is_royal_house_member_trigger = yes }
+		NOR = {
+			scope:secondary_actor.house.var:petition_liege_wedding_permission_flag ?= scope:secondary_recipient.house
+			nanbokucho_share_royal_house_trigger = {
+				COMPARE_1 = scope:secondary_recipient
+				COMPARE_2 = scope:secondary_actor
+			}
+		}
+		trigger_if = {
+			limit = { scope:secondary_recipient = { nanbokucho_is_southern_imperial_house_trigger = yes } }
+			title:k_nancho_throne = { tier > scope:secondary_actor.highest_held_title_tier }
+		}
+		trigger_else = {
+			scope:secondary_recipient.ceremonial_liege_title ?= {
+				tier > scope:secondary_actor.highest_held_title_tier
+			}
+		}
+		desc = CEREMONIAL_HOUSE_MARRYING_DOWN_REASON
+	}
+	modifier = { # IMPERIAL HOUSE DOES NOT LIKE NON-HOUSE HEADS EVEN MORE
+		add  = -50
+		scope:secondary_recipient = { nanbokucho_is_royal_house_member_trigger = yes }
+		NOR = {
+			scope:secondary_actor.house.var:petition_liege_wedding_permission_flag ?= scope:secondary_recipient.house
+			scope:secondary_actor = {
+				any_held_title = { is_noble_family_title = yes }
+			}
+			nanbokucho_share_royal_house_trigger = {
+				COMPARE_1 = scope:secondary_recipient
+				COMPARE_2 = scope:secondary_actor
+			}
+		}
+		desc = CEREMONIAL_HOUSE_MARRYING_NON_HOUSE_HEAD
+	}
+	modifier = { # IMPERIAL HOUSE DOES NOT LIKE TO BE SECONDARY SPOUSE
+		add = -50
+		scope:secondary_actor = { is_married = yes }
+		scope:secondary_recipient = { nanbokucho_is_royal_house_member_trigger = yes }
+		NOT = {
+			nanbokucho_share_royal_house_trigger = {
+				COMPARE_1 = scope:secondary_recipient
+				COMPARE_2 = scope:secondary_actor
+			}
+		}
+		desc = CEREMONIAL_HOUSE_SECONDARY_SPOUSE_HEAD
+	}
+
+	#On Hard/Very Hard, highly skilled characters are unwilling to marry player courtiers
+	modifier = {
+		desc = "difficulty_skilled_courtier_block"
+		OR = {
+			has_game_rule = hard_difficulty
+			has_game_rule = very_hard_difficulty
+		}
+		scope:puppet_or_actor = {
+			is_ai = no
+		}
+		scope:secondary_actor = {
+			NOR = {
+				is_close_family_of = scope:puppet_or_actor
+				this = scope:puppet_or_actor
+			}
+		}
+		scope:secondary_recipient = {
+			is_ruler = no
+			OR = {
+				diplomacy > 12
+				stewardship > 12
+				martial > 12
+				learning > 12
+				intrigue > 12
+				prowess > 12
+			}
+		}
+		add = -2000
+	}
+	# And slightly less likely to marry player children etc.
+	modifier = {
+		desc = "difficulty_skilled_courtier_block"
+		OR = {
+			has_game_rule = hard_difficulty
+			has_game_rule = very_hard_difficulty
+		}
+		scope:puppet_or_actor = {
+			is_ai = no
+		}
+		scope:secondary_actor = {
+			OR = {
+				is_close_family_of = scope:puppet_or_actor
+				this = scope:puppet_or_actor
+			}
+		}
+		scope:secondary_recipient = {
+			is_ruler = no
+			OR = {
+				diplomacy > 12
+				stewardship > 12
+				martial > 12
+				learning > 12
+				intrigue > 12
+				prowess > 12
+			}
+		}
+		add = {
+			value = -100
+			if = {
+				limit = {
+					scope:secondary_recipient.highest_skill_value >= 20
+				}
+				add = -50
+			}
+		}
+	}
+
+	# Admin family attribute bonus
+	modifier = {
+		scope:puppet_or_actor.house ?= {
+			OR = {
+				has_house_aspiration_parameter = increased_marriage_acceptance_1
+				has_house_aspiration_parameter = increased_marriage_acceptance_2
+				has_house_aspiration_parameter = increased_marriage_acceptance_3
+			}
+		}
+		add = {
+			value = 0
+			if = {
+				limit = {
+					scope:puppet_or_actor.house ?= { has_house_aspiration_parameter = increased_marriage_acceptance_3 }
+				}
+				add = increased_marriage_acceptance_3_value
+			}
+			else_if = {
+				limit = {
+					scope:puppet_or_actor.house ?= { has_house_aspiration_parameter = increased_marriage_acceptance_2 }
+				}
+				add = increased_marriage_acceptance_2_value
+			}
+			else = {
+				add = increased_marriage_acceptance_1_value
+			}
+		}
+		desc = you_have_diplomatic_envoys_attribute_with_value_desc
+	}
+
+	# Republics are less attractive candidates when marrying non-republics
+	modifier = {
+		scope:puppet_or_actor = { government_has_flag = government_is_republic }
+		scope:recipient = {
+			NOT = { government_has_flag = government_is_republic }
+		}
+		add = -40
+		desc = you_are_republic_value_desc
+	}
+	modifier = { # And the inverse
+		scope:puppet_or_actor = {
+			NOT = { government_has_flag = government_is_republic }
+		}
+		scope:recipient = { government_has_flag = government_is_republic }
+		add = -40
+		desc = recipient_is_republic_value_desc
+	}
+	# Special blockers for Catholic clergy in the Saeculum Obscurum
+	modifier = { # Proposing priest is not inclined
+		add = -1000
+		desc = saeculum_obscurum_clergy_would_marry_desc_secondary_actor
+		scope:secondary_actor = {
+			this = scope:puppet_or_actor # is proposing own marriage
+			is_ai = yes
+			top_participant_group:the_christian_church ?= { has_participant_group_parameter = clergy_can_marry }
+			OR = {
+				# Priests don't marry for status
+				NOT = { is_attracted_to_gender_of = scope:secondary_recipient }
+				# General vibes
+				saeculum_obscurum_clergy_would_marry_trigger = no
+			}
+		}
+	}
+	modifier = { # Proposer iffy about allowing priests to marry
+		add = -200
+		desc = saeculum_obscurum_clergy_would_marry_desc_actor
+		OR = {
+			scope:secondary_actor.top_participant_group:the_christian_church ?= { has_participant_group_parameter = clergy_can_marry }
+			scope:secondary_recipient.top_participant_group:the_christian_church ?= { has_participant_group_parameter = clergy_can_marry }
+		}
+		scope:puppet_or_actor = {
+			NOT = { this = scope:secondary_actor } # NOT proposing own marriage
+			is_ai = yes
+			trigger_if = {
+				limit = {
+					top_participant_group:the_christian_church ?= { has_participant_group_parameter = clergy_can_marry }
+				}
+				saeculum_obscurum_clergy_would_marry_trigger = no
+			}
+			trigger_else = { saeculum_obscurum_clergy_marry_ai_value_trigger = no }
+		}
+	}
+	modifier = { # Recipient priest is not inclined
+		add = -1000
+		desc = saeculum_obscurum_clergy_would_marry_desc_secondary_recipient
+		scope:secondary_recipient = {
+			this = scope:recipient # is negotiating own marriage
+			is_ai = yes
+			top_participant_group:the_christian_church ?= { has_participant_group_parameter = clergy_can_marry }
+			OR = {
+				# Priests don't marry for status
+				NOT = { is_attracted_to_gender_of = scope:secondary_actor }
+				# General vibes
+				saeculum_obscurum_clergy_would_marry_trigger = no
+			}
+		}
+	}
+
+	# We add hidden reluctance for AI marriages from outside an involved struggle, unless a player is in it
+	# Involved struggle characters avoid marrying anyone outside the struggle who is not already quite powerful
+	# Must stay last, since the factor scales the whole total and a later add could undo a rejection
+	modifier = {
+		factor = {
+			value = 0
+			if = {
+				limit = {
+					scope:puppet_or_actor = {
+						is_ai = yes
+						any_character_struggle = {
+							involvement = involved
+							phase_has_catalyst = catalyst_forming_alliance_with_major_uninvolved_power
+						}
+					}
+				}
+				if = {
+					limit = {
+						scope:recipient = {
+							is_ai = yes
+							realm_size <= medium_realm_size
+						}
+					}
+					add = 0.2
+				}
+				else_if = {
+					limit = {
+						scope:recipient = {
+							is_ai = yes
+							any_character_struggle = {
+								involvement = involved
+								phase_has_catalyst = catalyst_forming_alliance_with_major_uninvolved_power
+							}
+						}
+						scope:puppet_or_actor = {
+							is_ai = yes
+							realm_size <= medium_realm_size
+						}
+					}
+					add = 0.2
+				}
+			}
+			if = {
+				limit = {
+					scope:puppet_or_actor = {
+						has_trait = fp3_struggle_detractor
+						any_character_struggle = {
+							involvement = involved
+							phase_has_catalyst = catalyst_forming_alliance_between_detractor_uninvolved_rulers
+						}
+					}
+					scope:recipient = {
+						fp3_character_uninvolved_in_struggle_trigger = yes
+					}
+				}
+				add = 0.2
+			}
+			else_if = {
+				limit = {
+					scope:recipient = {
+						has_trait = fp3_struggle_detractor
+						any_character_struggle = {
+							involvement = involved
+							phase_has_catalyst = catalyst_forming_alliance_between_detractor_uninvolved_rulers
+						}
+					}
+					scope:puppet_or_actor = {
+						fp3_character_uninvolved_in_struggle_trigger = yes
+					}
+				}
+				add = 0.2
+			}
+		}
+		OR = {
+			# The puppet_or_actor is involved and try to marry with someone outside of it
+			scope:puppet_or_actor = {
+				any_character_struggle = {
+					involvement = involved
+					is_secondary_character_involvement_neither_trigger = { CHAR = scope:recipient }
+				}
+			}
+			# The puppet_or_actor is not involved and try to marry with someone inside of it
+			scope:recipient = {
+				any_character_struggle = {
+					involvement = involved
+					is_secondary_character_involvement_neither_trigger = { CHAR = scope:puppet_or_actor }
+				}
+			}
+		}
+		scope:puppet_or_actor = {
+			is_ai = yes
+		}
+		scope:recipient = {
+			is_ai = yes
+		}
+	}
+}

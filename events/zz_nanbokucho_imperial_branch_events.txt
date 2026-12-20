@@ -1,0 +1,230 @@
+namespace = tgp_japan_decision
+
+tgp_japan_decision.9201 = {
+	type = character_event
+	title = tgp_japan_decision.9201.t
+	desc = {
+		desc = tgp_japan_decision.9201.desc
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					exists = scope:minamoto_house
+					exists = scope:taira_house
+				}
+				desc = tgp_japan_decision.9201.both
+			}
+			triggered_desc = {
+				trigger = { exists = scope:minamoto_house }
+				desc = tgp_japan_decision.9201.minamoto
+			}
+			triggered_desc = {
+				trigger = { exists = scope:taira_house }
+				desc = tgp_japan_decision.9201.taira
+			}
+		}
+	}
+	theme = family
+	left_portrait = {
+		character = root
+		animation = throne_room_bow_1
+	}
+	right_portrait = {
+		character = scope:ceremonial_liege
+		animation = holding_hu
+	}
+	lower_left_portrait = scope:minamoto_head
+	lower_center_portrait = {
+		character = scope:nearest_emperor
+		trigger = {
+			NOT = { this = scope:ceremonial_liege }
+		}
+	}
+	lower_right_portrait = scope:taira_head
+	override_background = { reference = throne_room_scope }
+
+	immediate = {
+		play_sound_effect = "event:/DLC/EP4/SFX/Stingers/Japan/tgp_mx_sting_restoring_japanese_emperor"
+		if = {
+			limit = { NOT = { exists = scope:ceremonial_liege } }
+			nanbokucho_save_imperial_branch_court_effect = yes
+		}
+		scope:ceremonial_liege = { save_scope_as = background_throne_room_scope }
+		top_liege = { save_scope_as = liege }
+		house = {
+			save_scope_as = old_house
+			house_head = { save_scope_as = old_house_head }
+		}
+		set_variable = {
+			name = block_dynamic_dynasty_naming
+			days = 1
+		}
+	}
+
+	option = { # Join Existing Minamoto
+		name = tgp_japan_decision.9201.a
+		trigger = { exists = scope:minamoto_house }
+		highlight_portrait = scope:minamoto_house.house_head
+		japan_set_house_effect = { NEW_HOUSE = scope:minamoto_house }
+		reverse_add_opinion = {
+			target = scope:minamoto_head
+			modifier = respect_opinion
+			opinion = 25
+		}
+		ai_chance = {
+			base = 5
+			modifier = {
+				scope:minamoto_house.house_head = { is_close_family_of = root }
+				add = 25
+			}
+		}
+	}
+
+	option = { # Join Existing Taira
+		name = tgp_japan_decision.9201.b
+		trigger = { exists = scope:taira_house }
+		highlight_portrait = scope:taira_house.house_head
+		japan_set_house_effect = { NEW_HOUSE = scope:taira_house }
+		reverse_add_opinion = {
+			target = scope:taira_head
+			modifier = respect_opinion
+			opinion = 25
+		}
+		ai_chance = {
+			base = 5
+			modifier = {
+				scope:taira_house.house_head = { is_close_family_of = root }
+				add = 25
+			}
+		}
+	}
+
+	option = { # Found New Minamoto
+		name = tgp_japan_decision.9201.c
+		trigger = {
+			NOT = { exists = scope:minamoto_house }
+		}
+		# Prestige cost for not joining existing
+		if = {
+			limit = { exists = scope:taira_house }
+			add_prestige = medium_prestige_loss
+		}
+		custom_tooltip = {
+			text = tgp_japan_decision.9201.c.tt
+			create_dynasty = {
+				name = dynn_Minamoto
+				coat_of_arms = japanese_minamoto_seiwa
+				spread_to_descendants = yes
+				save_scope_as = new_dynasty
+			}
+			scope:new_dynasty ?= {
+				set_coa = dynasty:japanese_minamoto_seiwa
+				set_variable = { name = minamoto_flag }
+				hidden_effect = { add_dynasty_prestige_level = 4 }
+			}
+			house = {
+				save_scope_as = new_house
+				set_coa = dynasty:japanese_minamoto_seiwa
+				set_house_name = new_honsei_house_name
+			}
+		}
+		if = {
+			limit = { government_allows = noble_families }
+			create_noble_family_effect = { GOVERNMENT_GIVER = this }
+		}
+		ai_chance = {
+			base = 25
+			modifier = { # Avoid AI creating both
+				exists = scope:taira_house
+				add = -20
+			}
+		}
+	}
+
+	option = { # Found New Taira
+		name = tgp_japan_decision.9201.d
+		trigger = {
+			NOT = { exists = scope:taira_house }
+		}
+		# Prestige cost for not joining existing
+		if = {
+			limit = { exists = scope:minamoto_house }
+			add_prestige = medium_prestige_loss
+		}
+		custom_tooltip = {
+			text = tgp_japan_decision.9201.d.tt
+			create_dynasty = {
+				name = dynn_Taira
+				coat_of_arms = japanese_taira_kanmu
+				spread_to_descendants = yes
+				save_scope_as = new_dynasty
+			}
+			scope:new_dynasty ?= {
+				set_coa = dynasty:japanese_taira_kanmu
+				set_variable = { name = taira_flag }
+				hidden_effect = { add_dynasty_prestige_level = 4 }
+			}
+			house = {
+				save_scope_as = new_house
+				set_coa = dynasty:japanese_taira_kanmu
+				set_house_name = new_honsei_house_name
+			}
+		}
+		if = {
+			limit = { government_allows = noble_families }
+			create_noble_family_effect = { GOVERNMENT_GIVER = this }
+		}
+		ai_chance = {
+			base = 25
+			modifier = { # Avoid AI creating both
+				exists = scope:minamoto_house
+				add = -20
+			}
+		}
+	}
+
+	after = {
+		if = { # JOIN BLOC
+			limit = { exists = scope:old_house.house_confederation }
+			house = {
+				tgp_join_house_bloc_effect = {
+					INVITER = scope:old_house
+					OPINION = flag:no
+				}
+			}
+		}
+		# Move to 'Kingdom' if necessary
+		if = {
+			limit = {
+				is_ruler = no
+				top_liege != scope:regent
+			}
+			scope:regent = { add_courtier = root }
+		}
+		# Message
+		if = {
+			limit = { exists = scope:new_house }
+			hidden_effect = {
+				every_player = {
+					limit = { top_liege = title:e_japan.holder }
+					send_interface_message = {
+						type = event_generic_neutral
+						title = tgp_japan_decision.9201.message_title
+						left_icon = root
+						right_icon = scope:nearest_emperor
+						show_as_tooltip = {
+							root = { set_house = scope:new_house }
+						}
+					}
+				}
+			}
+		}
+		# ERROR SUPPRESSION
+		if = {
+			limit = {
+				has_variable = fujiwara_flag
+				has_variable = minamoto_flag
+				has_variable = taira_flag
+			}
+		}
+	}
+}

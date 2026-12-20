@@ -313,6 +313,13 @@
                 }
                 else_if = {
                     limit = {
+                        has_tgp_dlc_trigger = no
+                        scope:target = { highest_held_title_tier > scope:owner.highest_held_title_tier }
+                    }
+                    custom_tooltip = nanbokucho_target_outranks_owner_tt
+                }
+                else_if = {
+                    limit = {
                         scope:target = {
                             NOT = { nanbokucho_has_replacement_candidate_trigger = { TARGET = scope:target ACTOR = scope:owner } }
                         }

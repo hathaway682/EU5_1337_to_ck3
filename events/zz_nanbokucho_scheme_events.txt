@@ -53,9 +53,9 @@ nanbokucho_scheme.0002 = {
                 limit = {
                     nanbokucho_can_recruit_trigger = { STARTER = scope:nanbokucho_recruiter }
                     nanbokucho_can_join_recruiter_bloc_trigger = { STARTER = scope:nanbokucho_recruiter }
-                    nanbokucho_house_can_join_bloc_trigger = { JOINER = scope:target DESTINATION = scope:nanbokucho_recruiter }
+                    OR = { has_tgp_dlc_trigger = no nanbokucho_house_can_join_bloc_trigger = { JOINER = scope:target DESTINATION = scope:nanbokucho_recruiter } }
                 }
-                house = { tgp_join_house_bloc_effect = { INVITER = scope:nanbokucho_recruiter.house OPINION = flag:no } }
+                if = { limit = { has_tgp_dlc_trigger = yes } house = { tgp_join_house_bloc_effect = { INVITER = scope:nanbokucho_recruiter.house OPINION = flag:no } } }
                 nanbokucho_recruit_house_effect = yes
             }
         }
@@ -182,6 +182,28 @@ nanbokucho_scheme.0011 = {
     override_background = council_chamber
     immediate = {
         if = {
+            limit = { has_tgp_dlc_trigger = no }
+            scope:target = {
+                if = {
+                    limit = { any_vassal = { nanbokucho_feudal_successor_trigger = yes } }
+                    ordered_vassal = {
+                        limit = { nanbokucho_feudal_successor_trigger = yes }
+                        order_by = highest_held_title_tier
+                        save_scope_as = nanbokucho_replacement
+                    }
+                }
+                else = {
+                    primary_title = { save_scope_as = target_title }
+                    create_character = {
+                        template = gg_ruler_template
+                        location = scope:target_title.title_province
+                        save_scope_as = nanbokucho_replacement
+                    }
+                    save_scope_value_as = { name = nanbokucho_generated_successor value = yes }
+                }
+            }
+        }
+        else_if = {
             limit = { scope:owner = { is_landless_ruler = yes nanbokucho_replacement_candidate_trigger = { TARGET = scope:target ACTOR = scope:owner } } }
             scope:owner = { save_scope_as = nanbokucho_replacement }
         }
@@ -198,8 +220,24 @@ nanbokucho_scheme.0011 = {
         if = {
             limit = {
                 exists = scope:nanbokucho_replacement
-                scope:nanbokucho_replacement = {
-                    nanbokucho_replacement_candidate_trigger = { TARGET = scope:target ACTOR = scope:owner }
+                trigger_if = {
+                    limit = { has_tgp_dlc_trigger = yes }
+                    scope:nanbokucho_replacement = {
+                        nanbokucho_replacement_candidate_trigger = { TARGET = scope:target ACTOR = scope:owner }
+                    }
+                }
+                trigger_else = {
+                    scope:target = {
+                        nanbokucho_has_replacement_candidate_trigger = { TARGET = scope:target ACTOR = scope:owner }
+                    }
+                    scope:nanbokucho_replacement = {
+                        is_alive = yes
+                        trigger_if = {
+                            limit = { NOT = { exists = scope:nanbokucho_generated_successor } }
+                            liege ?= scope:target
+                            nanbokucho_feudal_successor_trigger = yes
+                        }
+                    }
                 }
                 scope:target = {
                     is_alive = yes
@@ -249,6 +287,19 @@ nanbokucho_scheme.0011 = {
                     defender = scope:target
                     claimant = scope:nanbokucho_replacement
                     change = scope:nanbokucho_displacement_change
+                }
+            }
+            if = {
+                limit = { exists = scope:nanbokucho_generated_successor }
+                scope:nanbokucho_replacement = {
+                    if = {
+                        limit = { scope:target.liege ?= { is_alive = yes } }
+                        change_liege = {
+                            liege = scope:target.liege
+                            change = scope:nanbokucho_displacement_change
+                        }
+                    }
+                    else = { becomes_independent = { change = scope:nanbokucho_displacement_change } }
                 }
             }
             resolve_title_and_vassal_change = scope:nanbokucho_displacement_change

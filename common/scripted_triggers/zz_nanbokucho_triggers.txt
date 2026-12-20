@@ -43,57 +43,83 @@ nanbokucho_house_base_south_trigger = {
 
 # Character scope: only independent houses and bloc-leading houses may choose.
 nanbokucho_can_choose_bloc_alignment_trigger = {
-    exists = house
-    OR = {
-        NOT = { exists = house.house_confederation }
-        AND = {
-            exists = house.house_confederation.leading_house
-            house.house_confederation.leading_house = house
+    trigger_if = {
+        limit = { has_tgp_dlc_trigger = yes }
+        exists = house
+        OR = {
+            NOT = { exists = house.house_confederation }
+            AND = {
+                exists = house.house_confederation.leading_house
+                house.house_confederation.leading_house = house
+            }
         }
+    }
+    trigger_else = {
+        is_landed = yes
     }
 }
 
 # Emperors remain in their own court; other houses follow their bloc leader.
 nanbokucho_effective_north_trigger = {
-    NOT = { this = title:k_nancho_throne.holder }
-    OR = {
-        this = title:k_chrysanthemum_throne.holder
-        AND = {
-            exists = house.house_confederation.leading_house
-            house.house_confederation.leading_house = { nanbokucho_house_base_north_trigger = yes }
-        }
-        AND = {
-            NOT = { exists = house.house_confederation.leading_house }
-            OR = {
-                has_variable = nanbokucho_replacement_north
-                AND = {
-                    NOT = { has_variable = nanbokucho_replacement_south }
-                    exists = house
-                    house = { nanbokucho_house_base_north_trigger = yes }
+    trigger_if = {
+        limit = { has_tgp_dlc_trigger = yes }
+        NOT = { this = title:k_nancho_throne.holder }
+        OR = {
+            this = title:k_chrysanthemum_throne.holder
+            AND = {
+                exists = house.house_confederation.leading_house
+                house.house_confederation.leading_house = { nanbokucho_house_base_north_trigger = yes }
+            }
+            AND = {
+                NOT = { exists = house.house_confederation.leading_house }
+                OR = {
+                    has_variable = nanbokucho_replacement_north
+                    AND = {
+                        NOT = { has_variable = nanbokucho_replacement_south }
+                        exists = house
+                        house = { nanbokucho_house_base_north_trigger = yes }
+                    }
                 }
             }
+        }
+    }
+    trigger_else = {
+        NOT = { this = title:k_nancho_throne.holder }
+        OR = {
+            this = title:k_chrysanthemum_throne.holder
+            has_variable = nanbokucho_replacement_north
         }
     }
 }
 
 nanbokucho_effective_south_trigger = {
-    NOT = { this = title:k_chrysanthemum_throne.holder }
-    OR = {
-        this = title:k_nancho_throne.holder
-        AND = {
-            exists = house.house_confederation.leading_house
-            house.house_confederation.leading_house = { nanbokucho_house_base_south_trigger = yes }
-        }
-        AND = {
-            NOT = { exists = house.house_confederation.leading_house }
-            OR = {
-                has_variable = nanbokucho_replacement_south
-                AND = {
-                    NOT = { has_variable = nanbokucho_replacement_north }
-                    exists = house
-                    house = { nanbokucho_house_base_south_trigger = yes }
+    trigger_if = {
+        limit = { has_tgp_dlc_trigger = yes }
+        NOT = { this = title:k_chrysanthemum_throne.holder }
+        OR = {
+            this = title:k_nancho_throne.holder
+            AND = {
+                exists = house.house_confederation.leading_house
+                house.house_confederation.leading_house = { nanbokucho_house_base_south_trigger = yes }
+            }
+            AND = {
+                NOT = { exists = house.house_confederation.leading_house }
+                OR = {
+                    has_variable = nanbokucho_replacement_south
+                    AND = {
+                        NOT = { has_variable = nanbokucho_replacement_north }
+                        exists = house
+                        house = { nanbokucho_house_base_south_trigger = yes }
+                    }
                 }
             }
+        }
+    }
+    trigger_else = {
+        NOT = { this = title:k_chrysanthemum_throne.holder }
+        OR = {
+            this = title:k_nancho_throne.holder
+            has_variable = nanbokucho_replacement_south
         }
     }
 }
@@ -152,16 +178,23 @@ nanbokucho_peace_partner_aligned_trigger = {
 # Character scope; STARTER is the recruiting participant.
 nanbokucho_recruit_candidate_trigger = {
     exists = situation:nanbokucho
-    exists = house
-    is_house_head = yes
+    trigger_if = {
+        limit = { has_tgp_dlc_trigger = yes }
+        exists = house
+        is_house_head = yes
+    }
+    trigger_else = { is_landed = yes }
     is_alive = yes
     NOT = { nanbokucho_is_emperor_trigger = yes }
     NOT = { has_variable = nanbokucho_north_leader }
     NOT = { has_variable = nanbokucho_south_leader }
-    house ?= {
-        NOR = {
-            this = house:house_ashikaga
-            this = house:house_daikakuji
+    trigger_if = {
+        limit = { has_tgp_dlc_trigger = yes }
+        house ?= {
+            NOR = {
+                this = house:house_ashikaga
+                this = house:house_daikakuji
+            }
         }
     }
     OR = {
@@ -187,17 +220,23 @@ nanbokucho_can_recruit_trigger = {
 
 # A bloc member may be persuaded, but its leading house cannot be removed.
 nanbokucho_can_join_recruiter_bloc_trigger = {
-    OR = {
-        NOT = { exists = house.house_confederation }
-        AND = {
-            exists = house.house_confederation.leading_house
-            NOT = { house.house_confederation.leading_house = house }
+    trigger_if = {
+        limit = { has_tgp_dlc_trigger = yes }
+        OR = {
+            NOT = { exists = house.house_confederation }
+            AND = {
+                exists = house.house_confederation.leading_house
+                NOT = { house.house_confederation.leading_house = house }
+            }
         }
+        exists = $STARTER$.house.house_confederation
+        any_held_title = { is_noble_family_title = yes }
+        tgp_uses_house_blocs_trigger = yes
+        top_liege ?= $STARTER$.house.house_confederation.leading_house.house_head.top_liege
     }
-    exists = $STARTER$.house.house_confederation
-    any_held_title = { is_noble_family_title = yes }
-    tgp_uses_house_blocs_trigger = yes
-    top_liege ?= $STARTER$.house.house_confederation.leading_house.house_head.top_liege
+    trigger_else = {
+        is_landed = yes
+    }
 }
 
 # A house containing an emperor or court leader cannot join an opposing bloc.
@@ -258,20 +297,42 @@ nanbokucho_replacement_candidate_trigger = {
 
 # Target ruler scope. Validate using the same candidate rules as the success event.
 nanbokucho_has_replacement_candidate_trigger = {
-    OR = {
-        AND = {
-            $ACTOR$ = {
-                is_landless_ruler = yes
-                nanbokucho_replacement_candidate_trigger = { TARGET = $TARGET$ ACTOR = $ACTOR$ }
-            }
+    trigger_if = {
+        limit = { has_tgp_dlc_trigger = no }
+        custom_tooltip = {
+            text = target_must_be_lower_or_equal_rank_tt
+            highest_held_title_tier <= $ACTOR$.highest_held_title_tier
         }
-        AND = {
-            $ACTOR$ = { is_landed = yes }
-            any_ruler = {
-                nanbokucho_replacement_candidate_trigger = { TARGET = $TARGET$ ACTOR = $ACTOR$ }
+    }
+    trigger_else = {
+        OR = {
+            AND = {
+                $ACTOR$ = {
+                    is_landless_ruler = yes
+                    nanbokucho_replacement_candidate_trigger = { TARGET = $TARGET$ ACTOR = $ACTOR$ }
+                }
+            }
+            AND = {
+                $ACTOR$ = { is_landed = yes }
+                any_ruler = {
+                    nanbokucho_replacement_candidate_trigger = { TARGET = $TARGET$ ACTOR = $ACTOR$ }
+                }
             }
         }
     }
+}
+
+# Direct vassal of the target, following the same court as the scheme owner.
+nanbokucho_feudal_successor_trigger = {
+    OR = {
+        AND = { nanbokucho_is_north_trigger = yes scope:owner = { nanbokucho_is_north_trigger = yes } }
+        AND = { nanbokucho_is_south_trigger = yes scope:owner = { nanbokucho_is_south_trigger = yes } }
+    }
+    trigger_if = {
+        limit = { scope:target = { government_has_flag = government_is_theocracy } }
+        is_clergy = yes
+    }
+    trigger_else = { is_clergy = no }
 }
 
 # Southern Court Taisei Hokan faction creation trigger.
@@ -408,4 +469,32 @@ nanbokucho_can_join_moronao_rebellion_trigger = {
     NOT = { this ?= character:jap_ashikaga_tadayoshi }
     NOT = { has_relation_nemesis = scope:rebel_temp }
     NOT = { has_relation_rival = scope:rebel_temp }
+}
+
+nanbokucho_kanno_spokesman_trigger = {
+    is_landed = yes
+    house ?= { has_variable = nanbokucho_kanno_family }
+    top_liege ?= title:e_japan.holder
+    this != title:e_japan.holder
+    NOT = { this ?= character:jap_ashikaga_tadayoshi }
+    NOT = { this ?= character:jap_ashikaga_tadafuyu }
+    nanbokucho_is_north_trigger = yes
+    NOT = { nanbokucho_is_emperor_trigger = yes }
+    NOT = { has_variable = nanbokucho_north_leader }
+}
+
+nanbokucho_shogun_family_trigger = {
+    trigger_if = {
+        limit = { has_tgp_dlc_trigger = yes }
+        has_house_aspiration_parameter = aspiration_strength
+    }
+    trigger_else = { has_variable = nanbokucho_shogun_family }
+}
+
+nanbokucho_kanno_family_trigger = {
+    trigger_if = {
+        limit = { has_tgp_dlc_trigger = yes }
+        has_house_aspiration_parameter = aspiration_ceremony
+    }
+    trigger_else = { has_variable = nanbokucho_kanno_family }
 }

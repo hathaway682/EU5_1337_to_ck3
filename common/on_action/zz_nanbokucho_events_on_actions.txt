@@ -32,18 +32,24 @@ nanbokucho_tadayoshi_defection_pulse = {
 			is_alive = yes
 			nanbokucho_is_north_trigger = yes
 		}
-		any_confederation = {
-			has_leading_house = yes
-			OR = {
-				confederation_type = confederation_type:house_bloc_ceremony
-				leading_house ?= { has_house_aspiration_parameter = aspiration_ceremony }
+		trigger_if = {
+			limit = { has_tgp_dlc_trigger = yes }
+			any_confederation = {
+				has_leading_house = yes
+				OR = {
+					confederation_type = confederation_type:house_bloc_ceremony
+					leading_house ?= { has_house_aspiration_parameter = aspiration_ceremony }
+				}
+				leading_house.house_head ?= {
+					is_alive = yes
+					top_liege ?= title:e_japan.holder
+					this != title:e_japan.holder
+					nanbokucho_is_north_trigger = yes
+				}
 			}
-			leading_house.house_head ?= {
-				is_alive = yes
-				top_liege ?= title:e_japan.holder
-				this != title:e_japan.holder
-				nanbokucho_is_north_trigger = yes
-			}
+		}
+		trigger_else = {
+			situation:nanbokucho = { any_situation_participant = { nanbokucho_kanno_spokesman_trigger = yes } }
 		}
 		OR = {
 			AND = {
@@ -67,20 +73,73 @@ nanbokucho_tadayoshi_defection_pulse = {
 		}
 	}
 	effect = {
-		random_confederation = {
-			limit = {
-				has_leading_house = yes
-				OR = {
-					confederation_type = confederation_type:house_bloc_ceremony
-					leading_house ?= { has_house_aspiration_parameter = aspiration_ceremony }
+		if = {
+			limit = { has_tgp_dlc_trigger = yes }
+			random_confederation = {
+				limit = {
+					has_leading_house = yes
+					OR = {
+						confederation_type = confederation_type:house_bloc_ceremony
+						leading_house ?= { has_house_aspiration_parameter = aspiration_ceremony }
+					}
+					leading_house.house_head ?= {
+						is_alive = yes
+						top_liege ?= title:e_japan.holder
+						this != title:e_japan.holder
+						nanbokucho_is_north_trigger = yes
+					}
 				}
-				leading_house.house_head ?= {
-					is_alive = yes
-					top_liege ?= title:e_japan.holder
-					this != title:e_japan.holder
-					nanbokucho_is_north_trigger = yes
+				if = {
+					limit = {
+						character:jap_ashikaga_tadayoshi ?= {
+							is_alive = yes
+							is_imprisoned = no
+							is_landed = yes
+							this != title:e_japan.holder
+							NOT = { nanbokucho_is_south_trigger = yes }
+						}
+						OR = {
+							NOT = { exists = character:jap_kou_no_moronao }
+							character:jap_kou_no_moronao = { is_alive = no }
+						}
+						NOT = { has_global_variable = nanbokucho_kanno_assassination_fired }
+					}
+					set_global_variable = { name = nanbokucho_tadayoshi_event_fired value = yes }
+					character:jap_ashikaga_tadayoshi = { trigger_event = nanbokucho_flavor.0104 }
+				}
+				else_if = {
+					limit = {
+						OR = {
+							NOT = { exists = character:jap_ashikaga_tadayoshi }
+							character:jap_ashikaga_tadayoshi = { is_alive = no }
+						}
+						character:jap_ashikaga_tadafuyu ?= {
+							is_alive = yes
+							is_adult = yes
+							is_imprisoned = no
+							this != title:e_japan.holder
+							NOT = { nanbokucho_is_south_trigger = yes }
+						}
+						leading_house != character:jap_ashikaga_tadafuyu.house
+						leading_house.house_head != character:jap_ashikaga_tadafuyu
+					}
+					set_global_variable = { name = nanbokucho_tadayoshi_event_fired value = yes }
+					character:jap_ashikaga_tadafuyu = { trigger_event = nanbokucho_flavor.0112 }
+				}
+				else_if = {
+					limit = {
+						OR = {
+							NOT = { exists = character:jap_ashikaga_tadayoshi }
+							character:jap_ashikaga_tadayoshi = { is_alive = no }
+						}
+					}
+					set_global_variable = { name = nanbokucho_tadayoshi_event_fired value = yes }
+					leading_house.house_head = { trigger_event = nanbokucho_flavor.0113 }
 				}
 			}
+		}
+		else = {
+			nanbokucho_pick_kanno_spokesman_effect = yes
 			if = {
 				limit = {
 					character:jap_ashikaga_tadayoshi ?= {
@@ -112,8 +171,6 @@ nanbokucho_tadayoshi_defection_pulse = {
 						this != title:e_japan.holder
 						NOT = { nanbokucho_is_south_trigger = yes }
 					}
-					leading_house != character:jap_ashikaga_tadafuyu.house
-					leading_house.house_head != character:jap_ashikaga_tadafuyu
 				}
 				set_global_variable = { name = nanbokucho_tadayoshi_event_fired value = yes }
 				character:jap_ashikaga_tadafuyu = { trigger_event = nanbokucho_flavor.0112 }
@@ -126,7 +183,7 @@ nanbokucho_tadayoshi_defection_pulse = {
 					}
 				}
 				set_global_variable = { name = nanbokucho_tadayoshi_event_fired value = yes }
-				leading_house.house_head = { trigger_event = nanbokucho_flavor.0113 }
+				scope:ceremony_bloc_leader = { trigger_event = nanbokucho_flavor.0113 }
 			}
 		}
 	}

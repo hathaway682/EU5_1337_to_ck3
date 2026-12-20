@@ -220,30 +220,39 @@ nanbokucho_south_unification_effect = {
     }
     resolve_title_and_vassal_change = scope:nanbokucho_restoration_change
     scope:nanbokucho_restored_emperor = { destroy_title = title:k_nancho_throne }
-    title:e_japan = {
-        set_variable = { name = administrative_ui_special_title value = title:k_chrysanthemum_throne }
+    if = {
+        limit = { has_tgp_dlc_trigger = yes }
+        title:e_japan = {
+            set_variable = { name = administrative_ui_special_title value = title:k_chrysanthemum_throne }
+        }
     }
     hidden_effect = {
-        title:e_japan.holder = {
-            every_vassal_or_below = {
-                add_to_list = nanbokucho_japan_vassals
-            }
-            nanbokucho_convert_to_ritsuryo_effect = yes
-            every_in_list = {
-                list = nanbokucho_japan_vassals
+        if = {
+            limit = { has_tgp_dlc_trigger = yes }
+            title:e_japan.holder = {
+                every_vassal_or_below = {
+                    add_to_list = nanbokucho_japan_vassals
+                }
                 nanbokucho_convert_to_ritsuryo_effect = yes
+                every_in_list = {
+                    list = nanbokucho_japan_vassals
+                    nanbokucho_convert_to_ritsuryo_effect = yes
+                }
             }
         }
     }
     hidden_effect = { nanbokucho_ending_involvement_renown_effect = yes }
     situation:nanbokucho = { end_situation = yes }
-    scope:nanbokucho_restored_emperor = { trigger_event = tgp_japan_decision.9301 }
+    if = {
+        limit = { has_tgp_dlc_trigger = yes }
+        scope:nanbokucho_restored_emperor = { trigger_event = tgp_japan_decision.9301 }
+    }
 }
 
 # Character scope.
 nanbokucho_convert_to_ritsuryo_effect = {
     if = {
-        limit = { NOT = { government_has_flag = government_is_japan_administrative } }
+        limit = { has_tgp_dlc_trigger = yes NOT = { government_has_flag = government_is_japan_administrative } }
         change_to_administrative_holding_effect = yes
         tgp_domicile_conversion_when_changing_government_type = {
             NEW_DOMICILE_TYPE = japanese_manor
@@ -399,25 +408,36 @@ nanbokucho_refresh_bloc_participants_monthly_effect = {
 
 # The recruiting character is saved as scope:nanbokucho_recruiter.
 nanbokucho_recruit_house_effect = {
-    house = {
+    if = {
+        limit = { has_tgp_dlc_trigger = yes }
+        house = {
+            if = {
+                limit = { scope:nanbokucho_recruiter = { nanbokucho_is_north_trigger = yes } }
+                remove_variable = nanbokucho_support_south
+                set_variable = { name = nanbokucho_support_north value = yes }
+            }
+            else = {
+                remove_variable = nanbokucho_support_north
+                set_variable = { name = nanbokucho_support_south value = yes }
+            }
+            every_house_member = {
+                limit = { is_alive = yes }
+                remove_variable = nanbokucho_replacement_north
+                remove_variable = nanbokucho_replacement_south
+                recalculate_participant_group = situation:nanbokucho
+            }
+        }
+        nanbokucho_refresh_bloc_participants_effect = yes
+        set_variable = { name = nanbokucho_recently_recruited years = 2 }
+    }
+    else = {
         if = {
             limit = { scope:nanbokucho_recruiter = { nanbokucho_is_north_trigger = yes } }
-            remove_variable = nanbokucho_support_south
-            set_variable = { name = nanbokucho_support_north value = yes }
+            nanbokucho_personal_alignment_effect = { COURT = north }
         }
-        else = {
-            remove_variable = nanbokucho_support_north
-            set_variable = { name = nanbokucho_support_south value = yes }
-        }
-        every_house_member = {
-            limit = { is_alive = yes }
-            remove_variable = nanbokucho_replacement_north
-            remove_variable = nanbokucho_replacement_south
-            recalculate_participant_group = situation:nanbokucho
-        }
+        else = { nanbokucho_personal_alignment_effect = { COURT = south } }
+        set_variable = { name = nanbokucho_recently_recruited years = 2 }
     }
-    nanbokucho_refresh_bloc_participants_effect = yes
-    set_variable = { name = nanbokucho_recently_recruited years = 2 }
 }
 
 # Scheme scope. Reuse the standard critical-moment entry point.
@@ -514,4 +534,11 @@ nanbokucho_restore_south_emperor_combined_effect = {
             }
         }
     }
+}
+
+nanbokucho_personal_alignment_effect = {
+    remove_variable = nanbokucho_replacement_north
+    remove_variable = nanbokucho_replacement_south
+    set_variable = nanbokucho_replacement_$COURT$
+    nanbokucho_recalculate_bloc_character_effect = yes
 }

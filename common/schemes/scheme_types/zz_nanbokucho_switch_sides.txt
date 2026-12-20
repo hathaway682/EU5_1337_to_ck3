@@ -21,7 +21,7 @@
     allow = {
         is_adult = yes
         is_imprisoned = no
-        exists = house.house_confederation
+        OR = { has_tgp_dlc_trigger = no exists = house.house_confederation }
         nanbokucho_opposing_courts_trigger = { FIRST = scope:owner SECOND = scope:target }
     }
     valid = {
@@ -33,7 +33,7 @@
             in_diplomatic_range = scope:owner
             nanbokucho_can_recruit_trigger = { STARTER = scope:owner }
             nanbokucho_can_join_recruiter_bloc_trigger = { STARTER = scope:owner }
-            nanbokucho_house_can_join_bloc_trigger = { JOINER = scope:target DESTINATION = scope:owner }
+            OR = { has_tgp_dlc_trigger = no nanbokucho_house_can_join_bloc_trigger = { JOINER = scope:target DESTINATION = scope:owner } }
         }
         nanbokucho_opposing_courts_trigger = { FIRST = scope:owner SECOND = scope:target }
     }

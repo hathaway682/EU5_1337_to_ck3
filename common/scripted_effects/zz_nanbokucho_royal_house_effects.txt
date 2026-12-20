@@ -1,0 +1,68 @@
+nanbokucho_save_imperial_branch_court_effect = {
+	if = {
+		limit = {
+			exists = title:k_nancho_throne.holder
+			OR = {
+				nanbokucho_is_southern_imperial_house_trigger = yes
+				nanbokucho_is_south_trigger = yes
+			}
+		}
+		title:k_nancho_throne.holder = { save_scope_as = ceremonial_liege }
+	}
+	else_if = {
+		limit = { exists = title:k_chrysanthemum_throne.holder }
+		title:k_chrysanthemum_throne.holder = { save_scope_as = ceremonial_liege }
+	}
+	else = { title:k_nancho_throne.holder ?= { save_scope_as = ceremonial_liege } }
+}
+
+nanbokucho_save_imperial_branch_ancestor_effect = {
+	if = {
+		limit = { nanbokucho_emperor_ancestor_on_throne_trigger = { THRONE = title:k_chrysanthemum_throne RELATION = is_parent_of } }
+		title:k_chrysanthemum_throne = {
+			save_scope_as = imperial_ancestor_throne
+			if = { limit = { holder ?= { is_parent_of = root } } holder = { save_scope_as = nearest_emperor } }
+			else = { random_past_holder = { limit = { is_parent_of = root } save_scope_as = nearest_emperor } }
+		}
+	}
+	else_if = {
+		limit = { nanbokucho_emperor_ancestor_on_throne_trigger = { THRONE = title:k_nancho_throne RELATION = is_parent_of } }
+		title:k_nancho_throne = {
+			save_scope_as = imperial_ancestor_throne
+			if = { limit = { holder ?= { is_parent_of = root } } holder = { save_scope_as = nearest_emperor } }
+			else = { random_past_holder = { limit = { is_parent_of = root } save_scope_as = nearest_emperor } }
+		}
+	}
+	else_if = {
+		limit = { nanbokucho_emperor_ancestor_on_throne_trigger = { THRONE = title:k_chrysanthemum_throne RELATION = is_grandparent_of } }
+		title:k_chrysanthemum_throne = {
+			save_scope_as = imperial_ancestor_throne
+			if = { limit = { holder ?= { is_grandparent_of = root } } holder = { save_scope_as = nearest_emperor } }
+			else = { random_past_holder = { limit = { is_grandparent_of = root } save_scope_as = nearest_emperor } }
+		}
+	}
+	else_if = {
+		limit = { nanbokucho_emperor_ancestor_on_throne_trigger = { THRONE = title:k_nancho_throne RELATION = is_grandparent_of } }
+		title:k_nancho_throne = {
+			save_scope_as = imperial_ancestor_throne
+			if = { limit = { holder ?= { is_grandparent_of = root } } holder = { save_scope_as = nearest_emperor } }
+			else = { random_past_holder = { limit = { is_grandparent_of = root } save_scope_as = nearest_emperor } }
+		}
+	}
+	else_if = {
+		limit = { nanbokucho_emperor_ancestor_on_throne_trigger = { THRONE = title:k_chrysanthemum_throne RELATION = is_great_grandparent_of } }
+		title:k_chrysanthemum_throne = {
+			save_scope_as = imperial_ancestor_throne
+			if = { limit = { holder ?= { is_great_grandparent_of = root } } holder = { save_scope_as = nearest_emperor } }
+			else = { random_past_holder = { limit = { is_great_grandparent_of = root } save_scope_as = nearest_emperor } }
+		}
+	}
+	else_if = {
+		limit = { nanbokucho_emperor_ancestor_on_throne_trigger = { THRONE = title:k_nancho_throne RELATION = is_great_grandparent_of } }
+		title:k_nancho_throne = {
+			save_scope_as = imperial_ancestor_throne
+			if = { limit = { holder ?= { is_great_grandparent_of = root } } holder = { save_scope_as = nearest_emperor } }
+			else = { random_past_holder = { limit = { is_great_grandparent_of = root } save_scope_as = nearest_emperor } }
+		}
+	}
+}

@@ -1,0 +1,539 @@
+namespace = birth
+
+scripted_trigger nanbokucho_allow_naming_on_birth_of_dynasty_child_trigger = {
+	save_temporary_scope_as = naming_dynasty_member
+	exists = $CHILD$
+	is_ai = no
+	#No parent is naming the kid, and it's not your child (at least not officially...)
+	$CHILD$ = {
+		any_parent = {
+			NOR = {
+				allow_naming_on_birth_of_child_trigger = { CHILD = $CHILD$ }
+				this = scope:naming_dynasty_member
+			}
+		}
+	}
+	$CHILD$.host = scope:naming_dynasty_member
+}
+
+birth.0001 = {
+	hidden = yes
+
+	trigger = {
+		birth_will_happen_as_usual_trigger = yes
+	}
+
+	immediate = {
+		#NOTE: Sets up secrets and notifies real_father and father if the child is a bastard, and they should know the Secret.
+		pregnancy_maintainance_effect = yes
+
+		#It is not a bastard and not complicated
+		if = {
+			limit = {
+				has_none_of_variables = {
+					name = unmarried_bastard_pregnancy
+					name = bastard_pregnancy
+				}
+			}
+			random_list = {
+				95 = { #Normal birth event for mother
+					trigger_event = birth.1001
+				}
+				5 = { #Other parent (father) suggest a name
+					trigger = {
+						allow_naming_on_birth_of_child_trigger = { CHILD = scope:child }
+						scope:child = {
+							father ?= {
+								is_ai = yes
+								is_alive = yes
+							}
+							NOT = { has_trait = twin }
+						}
+					}
+					opinion_modifier = {
+						who = scope:child.father
+						opinion_target = scope:child.mother
+						min = 0
+						max = 10
+						multiplier = 0.1
+					}
+					modifier = {
+						any_child = { is_alive = yes count > 1 }
+						add = -5
+					}
+					modifier = {
+						scope:child.father = {
+							OR = {
+								has_trait = lunatic
+								has_trait = possessed
+							}
+						}
+						add = 15
+					}
+					modifier = { # Event is less common for AI rulers.
+						scope:child.mother = { is_ai = yes }
+						factor = 0.25
+					}
+					trigger_event = birth.9002
+				}
+			}
+		}
+		###
+		# Bastard event firing
+		###
+
+		# Married mother with secret bastard
+		else_if = {
+			limit = {
+				NOT = { scope:mother = { has_variable = suppress_bastardy } }
+				has_character_flag = bastard_pregnancy
+				NOT = { has_character_flag = pregnancy_real_father_of_bastard_is_known_flag }
+			}
+			trigger_event = birth.1002
+		}
+		#Unmarried mother with unknown father of child
+		else_if = {
+			limit = {
+				NOT = { scope:mother = { has_variable = suppress_bastardy } }
+				has_character_flag = unmarried_bastard_pregnancy
+				NOT = { has_character_flag = pregnancy_real_father_of_bastard_is_known_flag }
+			}
+			trigger_event = birth.1005
+		}
+
+		#Known bastard
+		else_if = {
+			limit = {
+				NOT = { scope:mother = { has_variable = suppress_bastardy } }
+				has_variable = {
+					name = bastard_pregnancy
+					name = unmarried_bastard_pregnancy
+				}
+				has_character_flag = pregnancy_real_father_of_bastard_is_known_flag
+			}
+
+			if = {
+				limit = {
+					exists = scope:child.house
+					scope:child.house = scope:mother.house
+				}
+				scope:mother = {
+					save_scope_as = legitimizer
+				}
+			}
+			else_if = {
+				limit = {
+					exists = scope:child.house
+					scope:child.house = scope:real_father.house
+				}
+				scope:real_father = {
+					save_scope_as = legitimizer
+				}
+			}
+
+			if = {
+				limit = { exists = scope:legitimizer }
+				scope:legitimizer = {
+					if = {
+						limit = {
+							rite = {
+								rite_has_parameter = bastards_none
+							}
+						}
+						trigger_event = birth.2011
+					}
+					else = {
+						trigger_event = birth.2001
+					}
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				scope:mother = { has_variable = suppress_bastardy }
+			}
+			scope:child = {
+				remove_trait = bastard
+				add_trait = wild_oat
+			}
+		}
+
+		scope:mother = {
+			every_parent = { # Grandparents
+				limit = {
+					NOT = { is_parent_of = scope:child } # Don't ask
+					trigger_if = {
+						limit = {
+							scope:child = { nanbokucho_is_royal_house_member_trigger = yes }
+						}
+						nanbokucho_is_royal_house_member_trigger = yes
+					}
+				}
+				send_interface_toast = {
+					type = msg_grandchild_born_toast
+					title = msg_grandchild_born_toast_title
+					left_icon = scope:mother
+					right_icon = scope:child
+					if = {
+						limit = {
+							scope:child = { has_trait = twin }
+						}
+						custom_tooltip = msg_grandchild_born_toast_desc_twins
+					}
+					else = {
+						custom_tooltip = msg_grandchild_born_toast_desc
+					}
+				}
+			}
+		}
+
+		scope:father ?= { #Check whether the father should get a regular notification event
+			if = {
+				limit = {
+					OR = {
+						any_consort = {
+							this = scope:mother
+						}
+						#If you split up before the pregnancy was showing etc.
+						any_former_spouse = {
+							this = scope:mother
+						}
+						any_former_concubine = {
+							this = scope:mother
+						}
+						any_former_concubinist = {
+							this = scope:mother
+						}
+					}
+					scope:mother = {
+						NOT = { has_character_flag = pregnancy_real_father_of_bastard_is_known_flag }
+					}
+					NOT = { is_in_list = illegitimacy_secret_knowers }
+				}
+				random_list = {
+					95 = { #Normal birth event for father
+						if = {
+							limit = { #If you split up before the pregnancy was showing etc. and now the mother isn't around then we just want to give the father a toast
+								NOT = { is_consort_of = scope:mother }
+								NOT = { is_at_same_location = scope:mother }
+							}
+							send_interface_toast = {
+								type = msg_child_born_toast
+								title = birth.father_is_former_consort_toast
+								left_icon = scope:mother
+								right_icon = scope:child
+								if = {
+									limit = {
+										scope:child = { has_trait = twin }
+									}
+									custom_tooltip = birth.father_is_former_consort_toast_tt_twins
+								}
+								else = {
+									custom_tooltip = birth.father_is_former_consort_toast_tt
+								}
+							}
+						}
+						else = { #Normal event
+							trigger_event = birth.1003
+						}
+					}
+					5 = { #Other parent (mother) suggest a name
+						trigger = {
+							is_consort_of = scope:mother
+							allow_naming_on_birth_of_child_trigger = { CHILD = scope:child }
+							scope:child = {
+								mother ?= { is_ai = yes }
+								NOT = { has_trait = twin }
+							}
+							scope:mother = {
+								NOT = { has_variable = suppress_bastardy }
+							}
+						}
+						opinion_modifier = {
+							who = scope:child.mother
+							opinion_target = scope:child.father
+							min = 0
+							max = 10
+							multiplier = 0.1
+						}
+						modifier = {
+							any_child = { is_alive = yes count > 1 }
+							add = -5
+						}
+						modifier = {
+							scope:child.father != scope:child.real_father
+							add = 5
+						}
+						modifier = {
+							scope:child.mother = {
+								OR = {
+									has_trait = lunatic
+									has_trait = possessed
+								}
+							}
+							add = 15
+						}
+						modifier = { # Event is less common for AI rulers.
+							scope:child.father = { is_ai = yes }
+							factor = 0.25
+						}
+						trigger_event = birth.9002
+					}
+				}
+				every_parent = { # Grandparents
+					limit = {
+						NOT = { is_parent_of = scope:child } # Don't ask
+						trigger_if = {
+							limit = {
+								scope:child = { nanbokucho_is_royal_house_member_trigger = yes }
+							}
+							nanbokucho_is_royal_house_member_trigger = yes
+						}
+					}
+					send_interface_toast = {
+						type = msg_grandchild_born_toast
+						title = msg_grandchild_born_toast_title
+						left_icon = scope:mother
+						right_icon = scope:child
+						if = {
+							limit = {
+								scope:child = { has_trait = twin }
+							}
+							custom_tooltip = msg_grandchild_born_toast_desc_twins
+						}
+						else = {
+							custom_tooltip = msg_grandchild_born_toast_desc
+						}
+					}
+				}
+			}
+		}
+
+		# borte case. temujin will get an option to deny the child in this case.
+		scope:mother = {
+			if = {
+				limit = {
+					has_variable = suppress_bastardy
+				}
+				primary_spouse ?= {
+					if = {
+						limit = {
+							is_male = yes
+						}
+						clear_saved_scope = father
+						save_scope_as = father
+					}
+					trigger_event = birth.1003
+				}
+			}
+		}
+
+		#To trigger events for sickly child and ill mother!
+		if = {
+			limit = {
+				has_character_flag = birth_child_will_become_sickly
+			}
+			trigger_event = {
+				id = birth.3031
+				days = { 10 30 }
+			}
+		}
+		if = {
+			limit = {
+				has_character_flag = birth_mother_will_become_ill
+			}
+			trigger_event = {
+				id = birth.3041
+				days = { 10 30 }
+			}
+		}
+
+		#Chance to gain cool modifier if you've birthed a lot of kids!
+		if = {
+			limit = {
+				any_child = {
+					even_if_dead = yes
+					count >= 4
+				}
+				NOT = {
+					has_character_modifier = mothered_many_children_modifier
+				}
+			}
+			random = {
+				chance = 10
+				modifier = {
+					add = 25
+					any_child = {
+						even_if_dead = yes
+						count >= 5
+					}
+				}
+				modifier = {
+					add = 25
+					any_child = {
+						even_if_dead = yes
+						count >= 7
+					}
+				}
+				modifier = {
+					add = 25
+					any_child = {
+						even_if_dead = yes
+						count >= 9
+					}
+				}
+				modifier = {
+					add = 50
+					any_child = {
+						even_if_dead = yes
+						count >= 10
+					}
+				}
+				trigger_event = {
+					id = birth.0002
+					days = { 7 14 }
+				}
+			}
+		}
+		pregnancy_cleanup_effect = yes
+
+
+		#Special traits from event learning_medicine.1023
+		if = {
+			limit = { has_character_flag = medicine_learning_fertility_treamtent_unexpected_trait }
+			remove_character_flag = medicine_learning_fertility_treamtent_unexpected_trait
+			scope:child = {
+				random_list = {
+					2 = {
+						trigger = {
+							NOR = {
+								has_trait = beauty_good
+								has_trait = beauty_bad
+							}
+						}
+						add_trait = beauty_good_3
+					}
+					1 = {
+						trigger = {
+							NOR = {
+								has_trait = beauty_good
+								has_trait = beauty_bad
+							}
+						}
+						add_trait = beauty_bad_3
+					}
+					2 = {
+						trigger = {
+							NOR = {
+								has_trait = physique_good
+								has_trait = physique_bad
+							}
+						}
+						add_trait = physique_good_3
+					}
+					1 = {
+						trigger = {
+							NOR = {
+								has_trait = physique_good
+								has_trait = physique_bad
+							}
+						}
+						add_trait = physique_bad_3
+					}
+					2 = {
+						trigger = {
+							NOR = {
+								has_trait = intellect_good
+								has_trait = intellect_bad
+							}
+						}
+						add_trait = intellect_good_3
+					}
+					1 = {
+						trigger = {
+							NOR = {
+								has_trait = intellect_good
+								has_trait = intellect_bad
+							}
+						}
+						add_trait = intellect_bad_3
+					}
+					1 = { add_trait = dwarf }
+					2 = { add_trait = giant }
+					1 = { add_trait = albino }
+				}
+			}
+		}
+
+		#Is a player part of the same dynasty, and my host? Give them the chance to name the child!
+		scope:child.dynasty ?= {
+			if = {
+				limit = {
+					any_player = {
+						nanbokucho_allow_naming_on_birth_of_dynasty_child_trigger = { CHILD = scope:child }
+						NOT = { is_parent_of = scope:child } # parents should get their own naming event
+						dynasty ?= scope:child.dynasty
+					}
+				}
+				random_player = {
+					limit = {
+						nanbokucho_allow_naming_on_birth_of_dynasty_child_trigger = { CHILD = scope:child }
+						NOT = { is_parent_of = scope:child }
+						dynasty ?= scope:child.dynasty
+					}
+					trigger_event = birth.1010
+				}
+			}
+		}
+		# TGP Ceremonial House
+		scope:child = {
+			if = {
+				limit = {
+					nanbokucho_is_royal_house_member_trigger = yes
+					any_parent = {
+						NOT = { nanbokucho_is_royal_house_member_trigger = yes }
+					}
+				}
+				every_parent = {
+					limit = {
+						NOT = { nanbokucho_is_royal_house_member_trigger = yes }
+					}
+					save_scope_as = non_royal_parent
+					dynasty ?= { add_dynasty_prestige = minor_dynasty_prestige_gain }
+					every_player = {
+						limit = { top_liege = scope:child.top_liege }
+						send_interface_toast = {
+							type = msg_royal_child_born_toast
+							title = msg_royal_child_born_toast_title
+							left_icon = scope:non_royal_parent
+							right_icon = scope:child
+							if = {
+								limit = {
+									scope:child = { has_trait = twin }
+									scope:non_royal_parent = { is_female = yes }
+								}
+								custom_tooltip = msg_royal_child_born_toast_desc_twins
+							}
+							else_if = {
+								limit = {
+									scope:child = { has_trait = twin }
+								}
+								custom_tooltip = msg_royal_child_born_toast_desc_twins_father
+							}
+							else_if = {
+								limit = {
+									scope:non_royal_parent = { is_female = yes }
+								}
+								custom_tooltip = msg_royal_child_born_toast_desc
+							}
+							else = { custom_tooltip = msg_royal_child_born_toast_desc_father }
+							show_as_tooltip = {
+								scope:non_royal_parent.dynasty ?= { add_dynasty_prestige = minor_dynasty_prestige_gain }
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
