@@ -125,3 +125,70 @@ eu5_timurid_demand_valid_trigger = {
 		is_allied_to = scope:timur
 	}
 }
+
+eu5_timurid_puppet_daughter_trigger = {
+	is_alive = yes
+	is_female = yes
+	is_adult = yes
+	is_married = no
+	is_betrothed = no
+	is_imprisoned = no
+	is_incapable = no
+	can_marry_trigger = yes
+	age < 45
+	fertility > 0
+}
+
+eu5_timurid_puppet_khan_candidate_trigger = {
+	is_alive = yes
+	is_male = yes
+	has_trait = golden_lineage
+	this != scope:timur
+	OR = {
+		is_ruler = no
+		is_vassal_or_below_of = scope:timur
+	}
+	any_child = {
+		eu5_timurid_puppet_daughter_trigger = yes
+		can_marry_character_trigger = { CHARACTER = scope:timur }
+	}
+}
+
+eu5_timurid_rise_candidate_available_trigger = {
+	trigger_if = {
+		limit = { character:chg_timur_lame_borjigin ?= { eu5_timurid_historical_founder_ready_trigger = yes } }
+		any_living_character = {
+			is_alive = yes
+			is_male = yes
+			has_trait = golden_lineage
+			this != character:chg_timur_lame_borjigin
+			OR = {
+				is_ruler = no
+				is_vassal_or_below_of = character:chg_timur_lame_borjigin
+				AND = {
+					character:chg_timur_lame_borjigin = { is_landed = no }
+					character:chg_taraghai_noyan_borjigin ?= {
+						is_alive = yes
+						is_landed = yes
+					}
+					is_vassal_or_below_of = character:chg_taraghai_noyan_borjigin
+				}
+			}
+			any_child = {
+				eu5_timurid_puppet_daughter_trigger = yes
+				can_marry_character_trigger = { CHARACTER = character:chg_timur_lame_borjigin }
+			}
+		}
+	}
+	trigger_else = {
+		any_living_character = {
+			is_alive = yes
+			is_male = yes
+			has_trait = golden_lineage
+			is_ruler = no
+			any_child = {
+				eu5_timurid_puppet_daughter_trigger = yes
+			}
+		}
+	}
+}

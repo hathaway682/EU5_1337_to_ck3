@@ -887,3 +887,77 @@ eu5_timurid_test_vassalize_ilkhanate_effect = {
 		resolve_title_and_vassal_change = scope:eu5_timurid_test_change
 	}
 }
+
+eu5_timurid_install_ceremonial_khan_effect = {
+	ordered_living_character = {
+		limit = { eu5_timurid_puppet_khan_candidate_trigger = yes }
+		order_by = {
+			value = 0
+			if = {
+				limit = { dynasty_house ?= house:mb_borjigin_house_Chagatayid }
+				add = 2000
+			}
+			if = {
+				limit = { is_vassal_or_below_of = scope:timur }
+				add = 1000
+			}
+			if = {
+				limit = { is_courtier_of = scope:timur }
+				add = 800
+			}
+			if = {
+				limit = { location.empire ?= title:e_chagatai }
+				add = 200
+			}
+		}
+		max = 1
+		check_range_bounds = no
+		save_scope_as = timurid_puppet_khan
+	}
+	if = {
+		limit = { exists = scope:timurid_puppet_khan }
+		scope:timurid_puppet_khan = {
+			ordered_child = {
+				limit = {
+					eu5_timurid_puppet_daughter_trigger = yes
+					can_marry_character_trigger = { CHARACTER = scope:timur }
+				}
+				order_by = {
+					value = 50
+					subtract = age
+				}
+				max = 1
+				check_range_bounds = no
+				save_scope_as = timurid_puppet_daughter
+			}
+		}
+	}
+	if = {
+		limit = {
+			exists = scope:timurid_puppet_khan
+			exists = scope:timurid_puppet_daughter
+		}
+		scope:timur = { marry = scope:timurid_puppet_daughter }
+		create_title_and_vassal_change = {
+			type = granted
+			save_scope_as = timurid_puppet_khan_grant
+			add_claim_on_loss = no
+		}
+		title:k_west_chagatai_court = {
+			set_variable = { name = ceremonial_title value = title:e_timurids }
+			change_title_holder = {
+				holder = scope:timurid_puppet_khan
+				government_base = scope:timur
+				change = scope:timurid_puppet_khan_grant
+			}
+		}
+		scope:timurid_puppet_khan = {
+			change_liege = {
+				liege = scope:timur
+				change = scope:timurid_puppet_khan_grant
+			}
+		}
+		resolve_title_and_vassal_change = scope:timurid_puppet_khan_grant
+		scope:timurid_puppet_khan = { set_primary_title_to = title:k_west_chagatai_court }
+	}
+}

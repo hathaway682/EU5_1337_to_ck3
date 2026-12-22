@@ -46,6 +46,18 @@ eu5_sponsor_timurid_renaissance_effect = {
 eu5_reform_timurid_diwan_effect = {
 	title:e_timurids = { save_scope_as = timurid_empire }
 	eu5_timurid_diwan_settle_summary_effect = yes
+	if = {
+		limit = { exists = title:k_west_chagatai_court.holder }
+		title:k_west_chagatai_court.holder = { destroy_title = title:k_west_chagatai_court }
+		hidden_effect = {
+			title:k_west_chagatai_court = {
+				if = {
+					limit = { has_variable = ceremonial_title }
+					remove_variable = ceremonial_title
+				}
+			}
+		}
+	}
 	custom_tooltip = eu5_reform_timurid_diwan_de_jure_tt
 	hidden_effect = {
 		every_kingdom = {

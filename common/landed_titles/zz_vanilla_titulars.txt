@@ -427,6 +427,26 @@ e_timurids = {
 
 	definite_form = yes
 
+	personal_relation_entry = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					exists = scope:target
+					scope:vassal ?= scope:target
+				}
+				desc = japan_personal_relation_ceremonial_regent_same
+			}
+			triggered_desc = {
+				trigger = { exists = scope:vassal }
+				desc = japan_personal_relation_ceremonial_regent_other
+			}
+		}
+	}
+
+	personal_relation_vassal = {
+		has_title = title:k_west_chagatai_court
+	}
+
 }
 k_bosporan_kingdom = {
 	landless = yes
