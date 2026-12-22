@@ -1,0 +1,20 @@
+﻿Eu5KhanateClaimantName = {
+	type = character
+	text = {
+		trigger = { exists = scope:war.var:eu5_khanate_war_nominee }
+		localization_key = eu5_khanate_claimant_name_war
+	}
+	text = {
+		trigger = { exists = scope:war exists = scope:claimant }
+		localization_key = eu5_khanate_claimant_name_historical
+	}
+	text = {
+		trigger = { has_variable = eu5_khanate_nominee }
+		localization_key = eu5_khanate_claimant_name_prepared
+	}
+	text = {
+		trigger = { exists = scope:claimant }
+		localization_key = eu5_khanate_claimant_name_historical
+	}
+	text = { localization_key = eu5_khanate_claimant_name_fallback }
+}

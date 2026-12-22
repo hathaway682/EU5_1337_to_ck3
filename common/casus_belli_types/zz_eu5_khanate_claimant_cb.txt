@@ -1,0 +1,147 @@
+﻿eu5_khanate_claimant_cb = {
+	icon = claim_cb
+	group = claim
+	cb_name = eu5_khanate_claimant_cb_name
+	war_name = eu5_khanate_claimant_war_name
+	war_name_base = eu5_khanate_claimant_war_name_base
+	interface_priority = 65
+	target_titles = all
+	target_title_tier = empire
+	mutually_exclusive_titles = { always = yes }
+	use_de_jure_wargoal_only = yes
+	should_show_war_goal_subview = yes
+	attacker_wargoal_percentage = 0.8
+	max_attacker_score_from_occupation = 150
+	max_defender_score_from_occupation = 150
+
+	allowed_for_character = { eu5_khanate_prepared_sponsor_trigger = yes }
+	allowed_against_character = {
+		scope:attacker.var:eu5_claimant_khanate.holder ?= scope:defender
+		scope:attacker != scope:defender
+	}
+	valid_to_start = {
+		scope:target = scope:attacker.var:eu5_claimant_khanate
+	}
+
+	cost = {
+		piety = {
+			value = 0
+			add = common_cb_impious_piety_cost
+		}
+		prestige = {
+			value = 0
+			add = eu5_khanate_claimant_prestige_cost
+			multiply = common_cb_prestige_cost_multiplier
+
+			if = {
+				limit = {
+					scope:attacker = {
+						has_character_flag = temp_no_claim_war_cost
+					}
+				}
+				multiply = {
+					value = 0
+					desc = "free_cost" # Says 'free'
+				}
+			}
+
+			# LEGITIMACY AFFECTS COST
+			multiply = claim_cb_cost_multiplier_legitimacy
+		}
+	}
+	on_declaration = {
+		on_declared_war = yes
+		if = {
+			limit = { exists = scope:attacker.var:eu5_khanate_nominee }
+			scope:war = {
+				set_variable = {
+					name = eu5_khanate_war_nominee
+					value = scope:attacker.var:eu5_khanate_nominee
+				}
+			}
+		}
+		else_if = {
+			limit = { exists = scope:claimant }
+			scope:war = {
+				set_variable = { name = eu5_khanate_war_nominee value = scope:claimant }
+			}
+		}
+	}
+	should_invalidate = {
+		OR = {
+			war_should_invalidate_defender_lost_target_titles_trigger = yes
+			eu5_khanate_war_nominee_invalid_trigger = yes
+		}
+	}
+	on_invalidated_desc = { desc = eu5_khanate_claimant_invalidated_desc }
+	on_victory_desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					OR = {
+						scope:war.var:eu5_khanate_war_nominee ?= scope:attacker
+						AND = {
+							NOT = { exists = scope:war }
+							scope:attacker.var:eu5_khanate_nominee ?= scope:attacker
+						}
+					}
+				}
+				desc = eu5_khanate_claimant_self_victory_desc
+			}
+			desc = eu5_khanate_claimant_victory_desc
+		}
+	}
+	on_victory = {
+		on_victory_aggressive_war_effect = yes
+		scope:attacker = { accolade_attacker_war_end_glory_gain_med_effect = yes }
+		eu5_khanate_claimant_victory_effect = yes
+		modify_all_participants_fame_values = {
+			WINNER = scope:attacker
+			LOSER = scope:defender
+			FAME_BASE = scope:cb_prestige_factor
+			IS_RELIGIOUS_WAR = no
+			WINNER_FAME_SCALE = 10
+			LOSER_FAME_SCALE = -10
+			WINNER_ALLY_FAME_SCALE = 10
+			LOSER_ALLY_FAME_SCALE = 10
+		}
+	}
+	on_white_peace_desc = { desc = eu5_khanate_claimant_white_peace_desc }
+	on_white_peace = {
+		on_white_peace_effect = yes
+		eu5_khanate_claimant_fame_setup_effect = yes
+		scope:defender = { accolade_defender_war_end_glory_gain_low_effect = yes }
+		scope:attacker = { add_prestige = { value = scope:cb_prestige_factor multiply = -5 } }
+		modify_allies_of_participants_fame_values = {
+			WINNER = scope:attacker
+			FAME_BASE = scope:cb_prestige_factor
+			IS_RELIGIOUS_WAR = no
+			WINNER_ALLY_FAME_SCALE = 10
+			LOSER_ALLY_FAME_SCALE = 10
+		}
+	}
+	on_defeat_desc = { desc = eu5_khanate_claimant_defeat_desc }
+	on_defeat = {
+		on_defeat_aggressive_war_effect = yes
+		eu5_khanate_claimant_fame_setup_effect = yes
+		scope:defender = { accolade_defender_war_end_glory_gain_med_effect = yes }
+		scope:attacker = { pay_short_term_gold_reparations_effect = { GOLD_VALUE = 3 } }
+		modify_all_participants_fame_values = {
+			WINNER = scope:defender
+			LOSER = scope:attacker
+			FAME_BASE = scope:cb_prestige_factor
+			IS_RELIGIOUS_WAR = no
+			WINNER_FAME_SCALE = scale_10_war_defender_win
+			LOSER_FAME_SCALE = -10
+			WINNER_ALLY_FAME_SCALE = 10
+			LOSER_ALLY_FAME_SCALE = 10
+		}
+	}
+	transfer_behavior = transfer
+	check_attacker_inheritance_validity = no
+	on_primary_attacker_death = inherit
+	on_primary_defender_death = inherit
+	attacker_allies_inherit = yes
+	defender_allies_inherit = yes
+	ai_score_mult = { value = 1 multiply = aggressive_cb_ai_score_mult multiply = common_cb_ai_score_mult }
+}

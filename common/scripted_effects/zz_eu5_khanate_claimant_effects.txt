@@ -1,0 +1,154 @@
+﻿# Sponsor scope. Used by the decision and the historical Jalayirid setup.
+eu5_nominate_khanate_claimant_effect = {
+	$NOMINEE$ = { save_scope_as = khanate_claim_candidate }
+	set_variable = { name = eu5_khanate_nominee value = scope:khanate_claim_candidate }
+	set_variable = { name = eu5_claimant_khanate value = $KHANATE$ }
+	$KHANATE$ = { save_scope_as = claimant_khanate }
+	eu5_khanate_court_from_empire_effect = yes
+	set_variable = { name = eu5_claimant_khanate_court value = scope:claimant_khanate_court }
+	if = {
+		limit = { scope:claimant_khanate = title:e_golden_horde }
+		scope:khanate_claim_candidate = { add_pressed_claim = title:k_golden_horde_court }
+	}
+	else_if = {
+		limit = { scope:claimant_khanate = title:e_ilkhanate }
+		scope:khanate_claim_candidate = { add_pressed_claim = title:k_ilkhanate_court }
+	}
+	else_if = {
+		limit = { scope:claimant_khanate = title:e_chagatai }
+		scope:khanate_claim_candidate = { add_pressed_claim = title:k_chagatai_court }
+	}
+	else = {
+		scope:khanate_claim_candidate = { add_pressed_claim = title:k_mongolia_court }
+	}
+}
+
+# CB scope. Take the empire from the actual war targets, never a later nomination.
+eu5_khanate_claimant_settlement_scopes_effect = {
+	every_in_list = {
+		list = target_titles
+		limit = { eu5_is_claimant_khanate_title_trigger = yes }
+		save_scope_as = claimant_khanate
+	}
+	eu5_khanate_court_from_empire_effect = yes
+}
+
+eu5_khanate_court_from_empire_effect = {
+	scope:claimant_khanate = {
+		if = {
+			limit = { this = title:e_golden_horde }
+			title:k_golden_horde_court = { save_scope_as = claimant_khanate_court }
+		}
+		else_if = {
+			limit = { this = title:e_ilkhanate }
+			title:k_ilkhanate_court = { save_scope_as = claimant_khanate_court }
+		}
+		else_if = {
+			limit = { this = title:e_chagatai }
+			title:k_chagatai_court = { save_scope_as = claimant_khanate_court }
+		}
+		else = {
+			title:k_mongolia_court = { save_scope_as = claimant_khanate_court }
+		}
+	}
+}
+
+# CB scope. A new war freezes its nominee at declaration; historical wars have a claimant.
+eu5_khanate_load_war_nominee_effect = {
+	if = {
+		limit = { exists = scope:war.var:eu5_khanate_war_nominee }
+		scope:war.var:eu5_khanate_war_nominee = { save_scope_as = khanate_nominee }
+	}
+	else_if = {
+		limit = { exists = scope:claimant }
+		scope:claimant = { save_scope_as = khanate_nominee }
+	}
+	else = {
+		scope:attacker.var:eu5_khanate_nominee = { save_scope_as = khanate_nominee }
+	}
+}
+
+# CB scope. The sponsor receives the empire; the claimant receives its ceremonial court.
+eu5_khanate_claimant_victory_effect = {
+	eu5_khanate_claimant_settlement_scopes_effect = yes
+	eu5_khanate_load_war_nominee_effect = yes
+	create_title_and_vassal_change = {
+		type = conquest_claim
+		save_scope_as = khanate_claim_conquest
+		add_claim_on_loss = yes
+	}
+	setup_claim_cb = {
+		titles = target_titles
+		attacker = scope:attacker
+		defender = scope:defender
+		claimant = scope:attacker
+		change = scope:khanate_claim_conquest
+	}
+	resolve_title_and_vassal_change = scope:khanate_claim_conquest
+
+	create_title_and_vassal_change = {
+		type = granted
+		save_scope_as = khanate_court_grant
+		add_claim_on_loss = no
+	}
+	scope:claimant_khanate_court = {
+		set_variable = { name = ceremonial_title value = scope:claimant_khanate }
+		change_title_holder = {
+			holder = scope:khanate_nominee
+			government_base = scope:attacker
+			change = scope:khanate_court_grant
+		}
+	}
+	if = {
+		limit = { scope:khanate_nominee != scope:attacker }
+		scope:khanate_nominee = {
+			change_liege = { liege = scope:attacker change = scope:khanate_court_grant }
+		}
+	}
+	resolve_title_and_vassal_change = scope:khanate_court_grant
+	if = {
+		limit = { scope:khanate_nominee != scope:attacker }
+		scope:khanate_nominee = { set_primary_title_to = scope:claimant_khanate_court }
+	}
+	scope:attacker = { eu5_sync_khanate_ceremonial_regent_flag_effect = yes }
+	scope:defender = {
+		if = {
+			limit = { is_alive = yes }
+			eu5_sync_khanate_ceremonial_regent_flag_effect = yes
+		}
+	}
+}
+
+# CB scope. Compute vanilla claim-war fame without transferring any title.
+eu5_khanate_claimant_fame_setup_effect = {
+	setup_claim_cb = {
+		titles = target_titles
+		attacker = scope:attacker
+		defender = scope:defender
+		claimant = scope:attacker
+		victory = no
+	}
+}
+
+# Character scope. Synchronizes eu5_khanate_ceremonial_regent_flag with actual ceremonial court vassalage.
+eu5_sync_khanate_ceremonial_regent_flag_effect = {
+	if = {
+		limit = { eu5_is_khanate_ceremonial_regent_trigger = yes }
+		if = {
+			limit = { NOT = { has_character_flag = eu5_khanate_ceremonial_regent_flag } }
+			add_character_flag = eu5_khanate_ceremonial_regent_flag
+		}
+	}
+	else_if = {
+		limit = { has_character_flag = eu5_khanate_ceremonial_regent_flag }
+		remove_character_flag = eu5_khanate_ceremonial_regent_flag
+	}
+}
+
+# Syncs all four khanate empire holders.
+eu5_sync_all_khanate_regent_flags_effect = {
+	title:e_golden_horde.holder ?= { eu5_sync_khanate_ceremonial_regent_flag_effect = yes }
+	title:e_ilkhanate.holder ?= { eu5_sync_khanate_ceremonial_regent_flag_effect = yes }
+	title:e_chagatai.holder ?= { eu5_sync_khanate_ceremonial_regent_flag_effect = yes }
+	title:e_mongolia.holder ?= { eu5_sync_khanate_ceremonial_regent_flag_effect = yes }
+}

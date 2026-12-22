@@ -1,0 +1,138 @@
+﻿# Title scope.
+eu5_is_claimant_khanate_title_trigger = {
+	OR = {
+		this = title:e_golden_horde
+		this = title:e_ilkhanate
+		this = title:e_chagatai
+		this = title:e_mongolia
+	}
+}
+
+# Character scope; the capital determines the corresponding de jure khanate.
+eu5_khanate_sponsor_location_trigger = {
+	highest_held_title_tier >= tier_kingdom
+	capital_county.empire ?= { eu5_is_claimant_khanate_title_trigger = yes }
+}
+
+# Candidate scope. No age, sex, faith or culture restrictions.
+eu5_khanate_courtier_candidate_trigger = {
+	is_alive = yes
+	has_trait = golden_lineage
+	is_courtier_of = $SPONSOR$
+}
+
+# Character scope, used only when declaring a new war.
+eu5_khanate_prepared_sponsor_trigger = {
+	eu5_khanate_sponsor_location_trigger = yes
+	exists = var:eu5_khanate_nominee
+	exists = var:eu5_claimant_khanate
+	exists = var:eu5_claimant_khanate_court
+	var:eu5_claimant_khanate = capital_county.empire
+	var:eu5_khanate_nominee = {
+		OR = {
+			AND = {
+				this = prev
+				is_alive = yes
+				has_trait = golden_lineage
+			}
+			eu5_khanate_courtier_candidate_trigger = { SPONSOR = prev }
+		}
+		has_claim_on = prev.var:eu5_claimant_khanate_court
+	}
+}
+
+# Character scope. True if character holds a strong claim on the ceremonial court of capital's khanate.
+eu5_has_strong_claim_on_capital_khanate_court_trigger = {
+	OR = {
+		AND = {
+			capital_county.empire ?= title:e_golden_horde
+			has_strong_claim_on = title:k_golden_horde_court
+		}
+		AND = {
+			capital_county.empire ?= title:e_ilkhanate
+			has_strong_claim_on = title:k_ilkhanate_court
+		}
+		AND = {
+			capital_county.empire ?= title:e_chagatai
+			has_strong_claim_on = title:k_chagatai_court
+		}
+		AND = {
+			capital_county.empire ?= title:e_mongolia
+			has_strong_claim_on = title:k_mongolia_court
+		}
+	}
+}
+
+# Candidate scope during an existing war.
+eu5_khanate_war_nominee_valid_trigger = {
+	is_alive = yes
+	has_trait = golden_lineage
+	OR = {
+		this = scope:attacker
+		is_courtier_of = scope:attacker
+		is_vassal_or_below_of = scope:attacker
+	}
+}
+
+# CB scope; later decisions cannot replace an existing war's nominee.
+eu5_khanate_war_nominee_invalid_trigger = {
+	trigger_if = {
+		limit = { exists = scope:war.var:eu5_khanate_war_nominee }
+		NOT = {
+			scope:war.var:eu5_khanate_war_nominee = { eu5_khanate_war_nominee_valid_trigger = yes }
+		}
+	}
+	trigger_else_if = {
+		limit = { exists = scope:claimant }
+		NOT = { scope:claimant = { eu5_khanate_war_nominee_valid_trigger = yes } }
+	}
+	trigger_else = {
+		NOT = { scope:attacker.var:eu5_khanate_nominee ?= { eu5_khanate_war_nominee_valid_trigger = yes } }
+	}
+}
+
+# Title scope.
+eu5_is_claimant_khanate_court_title_trigger = {
+	OR = {
+		this = title:k_golden_horde_court
+		this = title:k_ilkhanate_court
+		this = title:k_chagatai_court
+		this = title:k_mongolia_court
+	}
+}
+
+# True if CHARACTER holds EMPIRE while a different living vassal holds COURT.
+eu5_khanate_court_has_separate_vassal_holder_trigger = {
+	$EMPIRE$.holder ?= $CHARACTER$
+	$COURT$.holder ?= {
+		is_alive = yes
+		this != $CHARACTER$
+		is_vassal_or_below_of = $CHARACTER$
+	}
+}
+
+# Character scope. True if ruling a khanate empire as ceremonial regent over a separate puppet court vassal.
+eu5_is_khanate_ceremonial_regent_trigger = {
+	OR = {
+		eu5_khanate_court_has_separate_vassal_holder_trigger = {
+			EMPIRE = title:e_golden_horde
+			COURT = title:k_golden_horde_court
+			CHARACTER = this
+		}
+		eu5_khanate_court_has_separate_vassal_holder_trigger = {
+			EMPIRE = title:e_ilkhanate
+			COURT = title:k_ilkhanate_court
+			CHARACTER = this
+		}
+		eu5_khanate_court_has_separate_vassal_holder_trigger = {
+			EMPIRE = title:e_chagatai
+			COURT = title:k_chagatai_court
+			CHARACTER = this
+		}
+		eu5_khanate_court_has_separate_vassal_holder_trigger = {
+			EMPIRE = title:e_mongolia
+			COURT = title:k_mongolia_court
+			CHARACTER = this
+		}
+	}
+}
