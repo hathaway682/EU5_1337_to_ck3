@@ -42,9 +42,80 @@ nanbokucho_situation.1000 = {
     window = fullscreen_event
     queue_icon = "gfx/interface/icons/event_types/type_war.dds"
     title = nanbokucho_situation.1000.t
-    desc = nanbokucho_situation.1000.desc
+    desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = { house ?= house:house_houjou }
+                desc = nanbokucho_situation.1000.desc.houjou
+            }
+            triggered_desc = {
+                trigger = {
+                    exists = scope:nanbokucho_kanrei_victory
+                    character:jap_kou_no_moronao ?= root
+                }
+                desc = nanbokucho_situation.1000.desc.moronao
+            }
+            triggered_desc = {
+                trigger = {
+                    exists = scope:nanbokucho_kanrei_victory
+                    character:jap_ashikaga_tadayoshi ?= root
+                }
+                desc = nanbokucho_situation.1000.desc.tadayoshi
+            }
+            triggered_desc = {
+                trigger = {
+                    exists = scope:nanbokucho_kanrei_victory
+                    house ?= house:house_hosokawa
+                }
+                desc = nanbokucho_situation.1000.desc.hosokawa
+            }
+            triggered_desc = {
+                trigger = { exists = scope:nanbokucho_kanrei_victory }
+                desc = nanbokucho_situation.1000.desc.kanrei
+            }
+            desc = nanbokucho_situation.1000.desc
+        }
+    }
+    override_background = { reference = nanbokucho_north }
     theme = court
-    option = { name = nanbokucho_situation.1000.a }
+    option = {
+        name = {
+            trigger = {
+                exists = scope:nanbokucho_kanrei_victory
+                character:jap_kou_no_moronao ?= root
+            }
+            text = nanbokucho_situation.1000.a.moronao
+        }
+        name = {
+            trigger = {
+                exists = scope:nanbokucho_kanrei_victory
+                character:jap_ashikaga_tadayoshi ?= root
+            }
+            text = nanbokucho_situation.1000.a.tadayoshi
+        }
+        name = {
+            trigger = {
+                exists = scope:nanbokucho_kanrei_victory
+                house ?= house:house_hosokawa
+            }
+            text = nanbokucho_situation.1000.a.hosokawa
+        }
+        name = {
+            trigger = {
+                exists = scope:nanbokucho_kanrei_victory
+                NOR = {
+                    character:jap_kou_no_moronao ?= root
+                    character:jap_ashikaga_tadayoshi ?= root
+                    house ?= house:house_hosokawa
+                }
+            }
+            text = nanbokucho_situation.1000.a.kanrei
+        }
+        name = {
+            trigger = { NOT = { exists = scope:nanbokucho_kanrei_victory } }
+            text = nanbokucho_situation.1000.a
+        }
+    }
 }
 
 nanbokucho_situation.1001 = {
@@ -52,7 +123,72 @@ nanbokucho_situation.1001 = {
     window = fullscreen_event
     queue_icon = "gfx/interface/icons/event_types/type_war.dds"
     title = nanbokucho_situation.1001.t
-    desc = nanbokucho_situation.1001.desc
+    desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = { house ?= house:house_houjou }
+                desc = nanbokucho_situation.1001.desc.houjou
+            }
+            triggered_desc = {
+                trigger = {
+                    exists = scope:nanbokucho_kanrei_victory
+                    scope:nanbokucho_north_shogun ?= root
+                    scope:nanbokucho_winner ?= character:jap_kou_no_moronao
+                }
+                desc = nanbokucho_situation.1001.desc.moronao.shogun
+            }
+            triggered_desc = {
+                trigger = {
+                    exists = scope:nanbokucho_kanrei_victory
+                    scope:nanbokucho_winner ?= character:jap_kou_no_moronao
+                }
+                desc = nanbokucho_situation.1001.desc.moronao
+            }
+            triggered_desc = {
+                trigger = {
+                    exists = scope:nanbokucho_kanrei_victory
+                    scope:nanbokucho_north_shogun ?= root
+                    scope:nanbokucho_winner ?= character:jap_ashikaga_tadayoshi
+                }
+                desc = nanbokucho_situation.1001.desc.tadayoshi.shogun
+            }
+            triggered_desc = {
+                trigger = {
+                    exists = scope:nanbokucho_kanrei_victory
+                    scope:nanbokucho_winner ?= character:jap_ashikaga_tadayoshi
+                }
+                desc = nanbokucho_situation.1001.desc.tadayoshi
+            }
+            triggered_desc = {
+                trigger = {
+                    exists = scope:nanbokucho_kanrei_victory
+                    scope:nanbokucho_north_shogun ?= root
+                    scope:nanbokucho_winner ?= { house ?= house:house_hosokawa }
+                }
+                desc = nanbokucho_situation.1001.desc.hosokawa.shogun
+            }
+            triggered_desc = {
+                trigger = {
+                    exists = scope:nanbokucho_kanrei_victory
+                    scope:nanbokucho_winner ?= { house ?= house:house_hosokawa }
+                }
+                desc = nanbokucho_situation.1001.desc.hosokawa
+            }
+            triggered_desc = {
+                trigger = {
+                    exists = scope:nanbokucho_kanrei_victory
+                    scope:nanbokucho_north_shogun ?= root
+                }
+                desc = nanbokucho_situation.1001.desc.kanrei.shogun
+            }
+            triggered_desc = {
+                trigger = { exists = scope:nanbokucho_kanrei_victory }
+                desc = nanbokucho_situation.1001.desc.kanrei
+            }
+            desc = nanbokucho_situation.1001.desc
+        }
+    }
+    override_background = { reference = nanbokucho_north }
     theme = court
     option = { name = nanbokucho_situation.1001.a }
 }
@@ -62,9 +198,31 @@ nanbokucho_situation.1002 = {
     window = fullscreen_event
     queue_icon = "gfx/interface/icons/event_types/type_war.dds"
     title = nanbokucho_situation.1002.t
-    desc = nanbokucho_situation.1002.desc
+    desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = { this = character:jap_go_daigo_tenno }
+                desc = nanbokucho_situation.1002.desc.go_daigo
+            }
+            triggered_desc = {
+                trigger = { dynasty ?= dynasty:kusunoki_dynasty }
+                desc = nanbokucho_situation.1002.desc.kusunoki
+            }
+            desc = nanbokucho_situation.1002.desc
+        }
+    }
+    override_background = { reference = nanbokucho_south }
     theme = court
-    option = { name = nanbokucho_situation.1002.a }
+    option = {
+        name = {
+            trigger = { this = character:jap_go_daigo_tenno }
+            text = nanbokucho_situation.1002.a.go_daigo
+        }
+        name = {
+            trigger = { this != character:jap_go_daigo_tenno }
+            text = nanbokucho_situation.1002.a
+        }
+    }
 }
 
 nanbokucho_situation.1003 = {
@@ -72,8 +230,52 @@ nanbokucho_situation.1003 = {
     window = fullscreen_event
     queue_icon = "gfx/interface/icons/event_types/type_war.dds"
     title = nanbokucho_situation.1003.t
-    desc = nanbokucho_situation.1003.desc
+    desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = { this = character:jap_go_daigo_tenno }
+                desc = nanbokucho_situation.1003.desc.go_daigo
+            }
+            triggered_desc = {
+                trigger = { dynasty ?= dynasty:kusunoki_dynasty }
+                desc = nanbokucho_situation.1003.desc.kusunoki
+            }
+            desc = nanbokucho_situation.1003.desc
+        }
+    }
+    override_background = { reference = nanbokucho_south }
     theme = court
-    option = { name = nanbokucho_situation.1003.a }
+    option = {
+        name = {
+            trigger = { this = character:jap_go_daigo_tenno }
+            text = nanbokucho_situation.1002.a.go_daigo
+        }
+        name = {
+            trigger = { this != character:jap_go_daigo_tenno }
+            text = nanbokucho_situation.1003.a
+        }
+    }
+}
+
+nanbokucho_situation.1004 = {
+    type = character_event
+    window = fullscreen_event
+    queue_icon = "gfx/interface/icons/event_types/type_war.dds"
+    title = nanbokucho_situation.1004.t
+    desc = nanbokucho_situation.1004.desc
+    override_background = { reference = nanbokucho_peace }
+    theme = court
+    option = { name = nanbokucho_situation.1004.a }
+}
+
+nanbokucho_situation.1005 = {
+    type = character_event
+    window = fullscreen_event
+    queue_icon = "gfx/interface/icons/event_types/type_war.dds"
+    title = nanbokucho_situation.1005.t
+    desc = nanbokucho_situation.1005.desc
+    override_background = { reference = nanbokucho_peace }
+    theme = court
+    option = { name = nanbokucho_situation.1005.a }
 }
 

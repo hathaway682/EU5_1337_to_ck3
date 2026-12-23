@@ -62,33 +62,36 @@ yearly_global_pulse = {
 }
 tnh_initialize_placeholder_identity = {
 	effect = {
-		character:gen_wilderness_holder = {
-			if = {
-				limit = { NOT = { has_government = wilderness_government } }
-				change_government = wilderness_government
+		if = {
+			limit = { character:gen_wilderness_holder ?= { is_alive = yes } }
+			character:gen_wilderness_holder = {
+				if = {
+					limit = { NOT = { has_government = wilderness_government } }
+					change_government = wilderness_government
+				}
+				if = {
+					limit = { NOT = { culture = culture:gen_wilderness_culture } }
+					set_culture = culture:gen_wilderness_culture
+				}
+				if = {
+					limit = { NOT = { faith = faith:gen_wilderness_faith } }
+					set_character_faith = faith:gen_wilderness_faith
+				}
+				if = {
+					limit = { NOT = { rite = faith:gen_wilderness_faith.main_rite } }
+					set_character_rite = faith:gen_wilderness_faith.main_rite
+				}
+				# every_held_title = {
+				# 	limit = {
+				# 		tier = tier_county
+				# 		NOT = { cu_neighbor_reassigned_county_trigger = yes }
+				# 		exists = title_province
+				# 		title_province = { has_holding_type = wilderness_holding }
+				# 	}
+				# 	set_county_culture = culture:gen_wilderness_culture
+				# 	set_county_faith = faith:gen_wilderness_faith
+				# }
 			}
-			if = {
-				limit = { NOT = { culture = culture:gen_wilderness_culture } }
-				set_culture = culture:gen_wilderness_culture
-			}
-			if = {
-				limit = { NOT = { faith = faith:gen_wilderness_faith } }
-				set_character_faith = faith:gen_wilderness_faith
-			}
-			if = {
-				limit = { NOT = { rite = faith:gen_wilderness_faith.main_rite } }
-				set_character_rite = faith:gen_wilderness_faith.main_rite
-			}
-			# every_held_title = {
-			# 	limit = {
-			# 		tier = tier_county
-			# 		NOT = { cu_neighbor_reassigned_county_trigger = yes }
-			# 		exists = title_province
-			# 		title_province = { has_holding_type = wilderness_holding }
-			# 	}
-			# 	set_county_culture = culture:gen_wilderness_culture
-			# 	set_county_faith = faith:gen_wilderness_faith
-			# }
 		}
 		every_living_character = {
 			limit = {
@@ -107,6 +110,7 @@ on_rite_change = {
 tnh_restore_event_wilderness_faith = {
     trigger = {
         is_alive = yes
+        NOT = { has_character_flag = uk_recovered_wilderness_holder }
         NOT = { this = character:gen_wilderness_holder }
         OR = {
             faith = faith:gen_wilderness_faith

@@ -712,14 +712,6 @@ e_eu5_ogk = {
 	}
 }
 
-k_nancho_throne = {
-    1336.9.20 = {
-        liege = e_japan
-        holder = jap_go_daigo_tenno
-        government = japan_feudal_government
-    }
-}
-
 k_chrysanthemum_throne = {
 	500.1.1 = {
 		liege = e_japan
@@ -949,6 +941,7 @@ k_chrysanthemum_throne = {
 		holder = jap_go_daigo_tenno
 	}
 	1336.9.20 = {
+		liege = e_japan
 		holder = jap_koumyou_tenno
 	}
 	1337.4.1 = {
@@ -1196,6 +1189,15 @@ e_ilkhanate = {
 e_japan = {
 	1336.9.20 = {
 		holder = jap_ashikaga_takauji
+		effect = {
+			if = {
+				limit = { has_tgp_dlc_trigger = yes }
+				set_variable = {
+					name = administrative_ui_special_title # Used in code, do not rename or remove
+					value = title:k_chrysanthemum_throne
+				}
+			}
+		}
 	}
 	1337.4.1 = {
 		government = japan_feudal_government
@@ -4308,13 +4310,6 @@ d_abruzzo = {
 	1337.4.1 = {
 		holder = ck2_sicily_73491
 		government = ecclesiastical_government
-	}
-}
-
-d_acamama = {
-	1337.4.1 = {
-		holder = aya_tocay_capac
-		government = feudal_government
 	}
 }
 
@@ -9122,8 +9117,23 @@ c_abruzzo_ultra = {
 }
 
 c_acamama = {
-	1305.1.1 = {
-		holder = aya_tocay_capac
+	1197.1.1 = {
+		holder = csu_manco_qhapaq
+	}
+	1230.1.1 = {
+		holder = csu_sinchi_ruqa
+	}
+	1260.1.1 = {
+		holder = csu_lluqi_yupanki
+	}
+	1290.1.1 = {
+		holder = csu_mayta_qhapaq
+	}
+	1320.1.1 = {
+		holder = csu_tarco_huaman
+	}
+	1320.6.1 = {
+		holder = csu_qhapaq_yupanki
 	}
 	1337.4.1 = {
 		change_prosperity_level = 8
@@ -9688,6 +9698,7 @@ c_alaiye = {
 		holder = kar_mahmut
 	}
 	1308.1.1 = {
+		liege = k_karaman
 		holder = aly_yusuf
 	}
 	1337.4.1 = {
@@ -24459,7 +24470,8 @@ c_iwaki = {
 		change_prosperity_level = 19
 	}
 	1337.4.1 = {
-		holder = jap_kitabatake_akiie
+		liege = d_ou
+		holder = jap_yuuki_naotomo
 		government = japan_feudal_government
 	}
 }
@@ -24477,11 +24489,11 @@ c_iwami = {
 
 c_iwase = {
 	1337.4.1 = {
-		liege = e_japan
 		change_prosperity_level = 19
 	}
 	1337.4.1 = {
-		holder = jap_kitabatake_akiie
+		liege = d_ou
+		holder = jap_ashina_naomori
 		government = japan_feudal_government
 	}
 }
@@ -27536,7 +27548,7 @@ c_kocaeli = {
 		change_prosperity_level = 26
 	}
 	1337.4.1 = {
-		holder = tur_orhan
+		holder = byz_andronikos_iii_palaiologos
 		government = clan_government
 	}
 }
@@ -33928,7 +33940,7 @@ c_mughan = {
 
 c_mugla = {
 	1330.1.1 = {
-		holder = tvs_ilyas_bey
+		holder = men_orkhan
 	}
 	1337.1.1 = {
 		liege = k_mentese
@@ -41054,7 +41066,8 @@ c_rikuchuu = {
 		change_prosperity_level = 19
 	}
 	1337.4.1 = {
-		holder = jap_kitabatake_akiie
+		liege = d_ou
+		holder = jap_hei_chikamitsu
 		government = japan_feudal_government
 	}
 }
@@ -41064,7 +41077,8 @@ c_rikuou = {
 		change_prosperity_level = 19
 	}
 	1337.4.1 = {
-		holder = jap_kitabatake_akiie
+		liege = d_ou
+		holder = jap_nanbu_nobunaga
 		government = japan_feudal_government
 	}
 }
@@ -43295,7 +43309,7 @@ c_shinano = {
 		change_prosperity_level = 26
 	}
 	1337.4.1 = {
-		holder = jap_suwa_nobutsugu
+		holder = jap_suwa_yoritsugu
 		government = japan_feudal_government
 	}
 }
@@ -43858,7 +43872,7 @@ c_sivrihisar = {
 		change_prosperity_level = 20
 	}
 	1337.4.1 = {
-		holder = grm_yakub_i
+		holder = tur_orhan
 		government = clan_government
 	}
 }
@@ -46888,7 +46902,7 @@ c_tetzcoco = {
 		change_prosperity_level = 15
 	}
 	1337.4.1 = {
-		holder = oto_pantictzin
+		holder = ttz_quinatzin_chichimecayotl
 		government = feudal_government
 	}
 }
@@ -48954,11 +48968,11 @@ c_uglich = {
 
 c_ugo = {
 	1337.4.1 = {
-		liege = e_japan
 		change_prosperity_level = 23
 	}
 	1337.4.1 = {
-		holder = jap_kitabatake_akiie
+		liege = d_ou
+		holder = jap_andou_morosue
 		government = japan_feudal_government
 	}
 }
@@ -50291,7 +50305,8 @@ c_uzen = {
 		change_prosperity_level = 19
 	}
 	1337.4.1 = {
-		holder = jap_kitabatake_akiie
+		liege = d_ou
+		holder = jap_date_yukitomo
 		government = japan_feudal_government
 	}
 }
@@ -50669,12 +50684,22 @@ c_vengi_nadu = {
 	}
 }
 
-c_venice = {
+c_venezia = {
 	1337.4.1 = {
 		change_prosperity_level = 39
 	}
 	1337.4.1 = {
 		holder = ven_francesco_dandolo
+		government = republic_government
+	}
+}
+
+c_veneto = {
+	1337.4.1 = {
+		change_prosperity_level = 39
+	}
+	1337.4.1 = {
+		holder = ver_mastino_ii_scala
 		government = republic_government
 	}
 }

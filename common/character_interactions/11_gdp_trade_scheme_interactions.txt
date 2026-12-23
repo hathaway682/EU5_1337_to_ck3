@@ -1,4 +1,4 @@
-﻿# Trade scheme interactions
+# Trade scheme interactions
 # Scheme starter for Merchants and Republics. The Improve Trade Route schemes
 # are started from decisions instead, see gdp_trade_scheme_decisions.txt.
 
@@ -173,6 +173,17 @@ start_gdp_disrupt_trade_routes_interaction = {
 				stress_impact = { base = medium_stress_impact_loss }
 			}
 		}
+		if = { # Stops many AI merchants piling onto the same target
+			limit = {
+				scope:actor = { is_ai = yes }
+			}
+			scope:recipient = {
+				add_character_flag = {
+					flag = gdp_disrupt_trade_routes_target_cooldown
+					years = 2
+				}
+			}
+		}
 	}
 
 	auto_accept = yes
@@ -226,8 +237,20 @@ start_gdp_disrupt_trade_routes_interaction = {
 			add = 30
 		}
 		modifier = {
-			scope:actor = { has_relation_friend = scope:recipient }
-			add = -50
+			factor = 0
+			OR = {
+				scope:actor = {
+					has_any_good_relationship_with_character_trigger = { CHARACTER = scope:recipient }
+				}
+				has_minor_positive_or_above_house_relations_with_target_trigger = {
+					FIRST = scope:actor
+					SECOND = scope:recipient
+				}
+			}
+		}
+		modifier = {
+			factor = 0
+			scope:recipient = { has_character_flag = gdp_disrupt_trade_routes_target_cooldown }
 		}
 	}
 }

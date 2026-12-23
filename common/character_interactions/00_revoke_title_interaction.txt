@@ -310,6 +310,10 @@
 	can_be_picked_title = {
 		scope:target = {
 			title_revocation_standard_can_pick_title_trigger = yes
+			custom_tooltip = {
+				text = special_title_cannot_be_revoked.tt
+				this != title:k_nancho_throne
+			}
 			trigger_if = {
 				limit = {
 					scope:puppet_or_actor = { #COPF
@@ -334,6 +338,7 @@
 	has_valid_target = {
 		scope:target = {
 			NOR = {
+				this = title:k_nancho_throne
 				is_noble_family_title = yes
 				is_nomad_title = yes
 				is_head_of_faith = yes

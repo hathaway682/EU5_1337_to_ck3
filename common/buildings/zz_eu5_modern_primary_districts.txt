@@ -1,4 +1,4 @@
-﻿pb_guild_04 = {
+pb_guild_04 = {
 	construction_time = district_tier_4_construction_time
 	cost_gold = district_tier_4_cost
 
@@ -309,7 +309,8 @@ pb_market_04 = {
 		building_slots_for_host_district = 4
 		province_size_baseline_add = market_primary_province_size_baseline_tier_4
 		monthly_commerce_tax = 1.25
-		prosperity_per_province_size_level = 0.02
+		commerce_tax_mult = 0.1
+		prosperity_per_province_size_level = 0.05
 	}
 
 	can_construct_showing_failures_only = {
@@ -343,11 +344,11 @@ eu5_pb_market_05 = {
 	cost_gold = 450
 
 	province_modifier = {
-		commerce_tax_mult = 0.05
+		commerce_tax_mult = 0.1
 		building_slots_for_host_district = 4
 		province_size_baseline_add = market_primary_province_size_baseline_tier_4
 		monthly_commerce_tax = 1.25
-		prosperity_per_province_size_level = 0.02
+		prosperity_per_province_size_level = 0.05
 	}
 
 	can_construct_showing_failures_only = {
@@ -387,7 +388,7 @@ eu5_pb_market_06 = {
 		building_slots_for_host_district = 4
 		province_size_baseline_add = market_primary_province_size_baseline_tier_4
 		monthly_commerce_tax = 1.25
-		prosperity_per_province_size_level = 0.02
+		prosperity_per_province_size_level = 0.05
 	}
 
 	can_construct_showing_failures_only = {
@@ -427,7 +428,7 @@ eu5_pb_market_07 = {
 		building_slots_for_host_district = 4
 		province_size_baseline_add = market_primary_province_size_baseline_tier_4
 		monthly_commerce_tax = 1.25
-		prosperity_per_province_size_level = 0.02
+		prosperity_per_province_size_level = 0.05
 	}
 
 	can_construct_showing_failures_only = {
@@ -467,7 +468,7 @@ eu5_pb_market_08 = {
 		building_slots_for_host_district = 4
 		province_size_baseline_add = market_primary_province_size_baseline_tier_4
 		monthly_commerce_tax = 1.25
-		prosperity_per_province_size_level = 0.02
+		prosperity_per_province_size_level = 0.05
 	}
 
 	can_construct_showing_failures_only = {
@@ -830,14 +831,33 @@ eu5_pb_port_08 = {
 pb_border_forts_04 = {
 	construction_time = district_tier_4_construction_time
 	cost_gold = district_tier_4_cost
+	levy = poor_building_levy_tier_4
+	max_garrison = poor_building_max_garrison_tier_4
 
 	county_modifier = {
 		hostile_raid_time = 1
 	}
 
 	province_modifier = {
-		province_size_baseline_add = military_primary_province_size_baseline_tier_4
+		province_size_baseline_add = rural_primary_province_size_baseline_penalty
 		building_slots_for_host_district = 4
+		additional_fort_level = 4
+		control_baseline_add = 8
+	}
+	market_modifier = {
+		trade_category_base_metals_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_base_metals
+		amount = metal_resource_need
+
+		can_be_filled_multiple_times = 4
+
+		modifiers = {
+			province_modifier = {
+				control_baseline_add = 2
+			}
+		}
 	}
 
 	can_construct_showing_failures_only = {
@@ -847,9 +867,11 @@ pb_border_forts_04 = {
 
 	ai_value = {
 		base = 9.7
-		ai_defensive_need_modifier = yes
+		ai_border_threat_modifier = yes
 		culture_likely_to_fortify_modifier = yes
 		directive_to_fortify_modifier = yes
+		ai_control_baseline_building_modifier = { VALUE = 8 }
+		ai_control_need_modifier = yes
 		ai_general_building_modifier = yes
 		ai_capital_preference_modifier = yes
 		ai_regular_district_upgrade_modifier = { LEVEL = 4 }
@@ -864,14 +886,33 @@ eu5_pb_border_forts_05 = {
 
 	cost_gold = 450
 
+	levy = poor_building_levy_tier_4
+	max_garrison = poor_building_max_garrison_tier_4
 	county_modifier = {
 		hostile_raid_time = 1
 	}
 
 	province_modifier = {
-		additional_fort_level = 1
-		province_size_baseline_add = military_primary_province_size_baseline_tier_4
+		additional_fort_level = 4
+		control_baseline_add = 8
+		province_size_baseline_add = rural_primary_province_size_baseline_penalty
 		building_slots_for_host_district = 4
+	}
+
+	market_modifier = {
+		trade_category_base_metals_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_base_metals
+		amount = metal_resource_need
+
+		can_be_filled_multiple_times = 4
+
+		modifiers = {
+			province_modifier = {
+				control_baseline_add = 2
+			}
+		}
 	}
 
 	can_construct_showing_failures_only = {
@@ -882,7 +923,9 @@ eu5_pb_border_forts_05 = {
 
 	ai_value = {
 		base = 9.7
-		ai_defensive_need_modifier = yes
+		ai_border_threat_modifier = yes
+		ai_control_baseline_building_modifier = { VALUE = 8 }
+		ai_control_need_modifier = yes
 		culture_likely_to_fortify_modifier = yes
 		directive_to_fortify_modifier = yes
 		ai_general_building_modifier = yes
@@ -900,14 +943,33 @@ eu5_pb_border_forts_06 = {
 
 	cost_gold = 600
 
+	levy = poor_building_levy_tier_4
+	max_garrison = poor_building_max_garrison_tier_4
 	county_modifier = {
 		hostile_raid_time = 1
 	}
 
 	province_modifier = {
-		additional_fort_level = 2
-		province_size_baseline_add = military_primary_province_size_baseline_tier_4
+		additional_fort_level = 5
+		control_baseline_add = 8
+		province_size_baseline_add = rural_primary_province_size_baseline_penalty
 		building_slots_for_host_district = 4
+	}
+
+	market_modifier = {
+		trade_category_base_metals_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_base_metals
+		amount = metal_resource_need
+
+		can_be_filled_multiple_times = 4
+
+		modifiers = {
+			province_modifier = {
+				control_baseline_add = 2
+			}
+		}
 	}
 
 	can_construct_showing_failures_only = {
@@ -918,7 +980,9 @@ eu5_pb_border_forts_06 = {
 
 	ai_value = {
 		base = 9.7
-		ai_defensive_need_modifier = yes
+		ai_border_threat_modifier = yes
+		ai_control_baseline_building_modifier = { VALUE = 8 }
+		ai_control_need_modifier = yes
 		culture_likely_to_fortify_modifier = yes
 		directive_to_fortify_modifier = yes
 		ai_general_building_modifier = yes
@@ -936,14 +1000,33 @@ eu5_pb_border_forts_07 = {
 
 	cost_gold = 800
 
+	levy = poor_building_levy_tier_4
+	max_garrison = poor_building_max_garrison_tier_4
 	county_modifier = {
 		hostile_raid_time = 1
 	}
 
 	province_modifier = {
-		additional_fort_level = 3
-		province_size_baseline_add = military_primary_province_size_baseline_tier_4
+		additional_fort_level = 6
+		control_baseline_add = 8
+		province_size_baseline_add = rural_primary_province_size_baseline_penalty
 		building_slots_for_host_district = 4
+	}
+
+	market_modifier = {
+		trade_category_base_metals_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_base_metals
+		amount = metal_resource_need
+
+		can_be_filled_multiple_times = 4
+
+		modifiers = {
+			province_modifier = {
+				control_baseline_add = 2
+			}
+		}
 	}
 
 	can_construct_showing_failures_only = {
@@ -954,7 +1037,9 @@ eu5_pb_border_forts_07 = {
 
 	ai_value = {
 		base = 9.7
-		ai_defensive_need_modifier = yes
+		ai_border_threat_modifier = yes
+		ai_control_baseline_building_modifier = { VALUE = 8 }
+		ai_control_need_modifier = yes
 		culture_likely_to_fortify_modifier = yes
 		directive_to_fortify_modifier = yes
 		ai_general_building_modifier = yes
@@ -972,14 +1057,33 @@ eu5_pb_border_forts_08 = {
 
 	cost_gold = 1000
 
+	levy = poor_building_levy_tier_4
+	max_garrison = poor_building_max_garrison_tier_4
 	county_modifier = {
 		hostile_raid_time = 1
 	}
 
 	province_modifier = {
-		additional_fort_level = 4
-		province_size_baseline_add = military_primary_province_size_baseline_tier_4
+		additional_fort_level = 7
+		control_baseline_add = 8
+		province_size_baseline_add = rural_primary_province_size_baseline_penalty
 		building_slots_for_host_district = 4
+	}
+
+	market_modifier = {
+		trade_category_base_metals_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_base_metals
+		amount = metal_resource_need
+
+		can_be_filled_multiple_times = 4
+
+		modifiers = {
+			province_modifier = {
+				control_baseline_add = 2
+			}
+		}
 	}
 
 	can_construct_showing_failures_only = {
@@ -990,7 +1094,9 @@ eu5_pb_border_forts_08 = {
 
 	ai_value = {
 		base = 9.7
-		ai_defensive_need_modifier = yes
+		ai_border_threat_modifier = yes
+		ai_control_baseline_building_modifier = { VALUE = 8 }
+		ai_control_need_modifier = yes
 		culture_likely_to_fortify_modifier = yes
 		directive_to_fortify_modifier = yes
 		ai_general_building_modifier = yes
@@ -1004,12 +1110,13 @@ pb_walls_04 = {
 	construction_time = district_tier_4_construction_time
 	cost_gold = district_tier_4_cost
 	levy = poor_building_levy_tier_4
+	max_garrison = poor_building_max_garrison_tier_4
 
 	province_modifier = {
 		building_slots_for_host_district = 4
 		province_size_baseline_add = walls_primary_province_size_baseline_tier_4
 		additional_fort_level = 4
-		control_baseline_add = 40
+		control_baseline_add = 30
 		defender_holding_advantage = 6
 	}
 	province_culture_modifier = {
@@ -1031,7 +1138,7 @@ pb_walls_04 = {
 		base = 10
 		ai_defensive_need_modifier = yes
 		ai_walls_building_modifier = yes
-		ai_control_baseline_building_modifier = { VALUE = 40 }
+		ai_control_baseline_building_modifier = { VALUE = 30 }
 		directive_to_fortify_modifier = yes
 		ai_general_building_modifier = yes
 		ai_control_need_modifier = yes
@@ -1061,7 +1168,7 @@ eu5_pb_walls_05 = {
 		building_slots_for_host_district = 4
 		province_size_baseline_add = walls_primary_province_size_baseline_tier_4
 		additional_fort_level = 5
-		control_baseline_add = 40
+		control_baseline_add = 30
 		defender_holding_advantage = 6
 	}
 	province_culture_modifier = {
@@ -1079,12 +1186,11 @@ eu5_pb_walls_05 = {
 		holding_district_level_4_trigger = yes
 	}
 
-
 	ai_value = {
 		base = 10
 		ai_defensive_need_modifier = yes
 		ai_walls_building_modifier = yes
-		ai_control_baseline_building_modifier = { VALUE = 40 }
+		ai_control_baseline_building_modifier = { VALUE = 30 }
 		directive_to_fortify_modifier = yes
 		ai_general_building_modifier = yes
 		ai_control_need_modifier = yes
@@ -1102,6 +1208,7 @@ eu5_pb_walls_05 = {
 
 	next_building = eu5_pb_walls_06
 
+	max_garrison = eu5_interior_scaled_poor_building_max_garrison_tier_4_1
 }
 
 eu5_pb_walls_06 = {
@@ -1115,7 +1222,7 @@ eu5_pb_walls_06 = {
 		building_slots_for_host_district = 4
 		province_size_baseline_add = walls_primary_province_size_baseline_tier_4
 		additional_fort_level = 6
-		control_baseline_add = 40
+		control_baseline_add = 30
 		defender_holding_advantage = 6
 	}
 	province_culture_modifier = {
@@ -1133,12 +1240,11 @@ eu5_pb_walls_06 = {
 		holding_district_level_4_trigger = yes
 	}
 
-
 	ai_value = {
 		base = 10
 		ai_defensive_need_modifier = yes
 		ai_walls_building_modifier = yes
-		ai_control_baseline_building_modifier = { VALUE = 40 }
+		ai_control_baseline_building_modifier = { VALUE = 30 }
 		directive_to_fortify_modifier = yes
 		ai_general_building_modifier = yes
 		ai_control_need_modifier = yes
@@ -1156,6 +1262,7 @@ eu5_pb_walls_06 = {
 
 	next_building = eu5_pb_walls_07
 
+	max_garrison = eu5_interior_scaled_poor_building_max_garrison_tier_4_2
 }
 
 eu5_pb_walls_07 = {
@@ -1169,7 +1276,7 @@ eu5_pb_walls_07 = {
 		building_slots_for_host_district = 4
 		province_size_baseline_add = walls_primary_province_size_baseline_tier_4
 		additional_fort_level = 7
-		control_baseline_add = 40
+		control_baseline_add = 30
 		defender_holding_advantage = 6
 	}
 	province_culture_modifier = {
@@ -1187,12 +1294,11 @@ eu5_pb_walls_07 = {
 		holding_district_level_4_trigger = yes
 	}
 
-
 	ai_value = {
 		base = 10
 		ai_defensive_need_modifier = yes
 		ai_walls_building_modifier = yes
-		ai_control_baseline_building_modifier = { VALUE = 40 }
+		ai_control_baseline_building_modifier = { VALUE = 30 }
 		directive_to_fortify_modifier = yes
 		ai_general_building_modifier = yes
 		ai_control_need_modifier = yes
@@ -1210,6 +1316,7 @@ eu5_pb_walls_07 = {
 
 	next_building = eu5_pb_walls_08
 
+	max_garrison = eu5_interior_scaled_poor_building_max_garrison_tier_4_3
 }
 
 eu5_pb_walls_08 = {
@@ -1223,7 +1330,7 @@ eu5_pb_walls_08 = {
 		building_slots_for_host_district = 4
 		province_size_baseline_add = walls_primary_province_size_baseline_tier_4
 		additional_fort_level = 8
-		control_baseline_add = 40
+		control_baseline_add = 30
 		defender_holding_advantage = 6
 	}
 	province_culture_modifier = {
@@ -1241,12 +1348,11 @@ eu5_pb_walls_08 = {
 		holding_district_level_4_trigger = yes
 	}
 
-
 	ai_value = {
 		base = 10
 		ai_defensive_need_modifier = yes
 		ai_walls_building_modifier = yes
-		ai_control_baseline_building_modifier = { VALUE = 40 }
+		ai_control_baseline_building_modifier = { VALUE = 30 }
 		directive_to_fortify_modifier = yes
 		ai_general_building_modifier = yes
 		ai_control_need_modifier = yes
@@ -1262,6 +1368,7 @@ eu5_pb_walls_08 = {
 		ai_regular_district_upgrade_modifier = { LEVEL = 4 }
 	}
 
+	max_garrison = eu5_interior_scaled_poor_building_max_garrison_tier_4_4
 }
 
 pb_military_04 = {
@@ -1952,7 +2059,7 @@ pb_urban_housing_04 = {
 
 	province_modifier = {
 		building_slots_for_host_district = 4
-		province_size_baseline_add = 120
+		province_size_baseline_add = urban_housing_primary_province_size_baseline_tier_4
 		monthly_province_size_change_when_below_baseline_add = 0.4
 	}
 	province_terrain_modifier = {
@@ -2711,8 +2818,7 @@ pb_manor_houses_04 = {
 	province_modifier = {
 		building_slots_for_host_district = 4
 		agricultural_tax_mult = manor_primary_agricultural_tax_mult_tier_4
-		supply_limit = normal_building_supply_limit_tier_4
-		province_size_baseline_add = -40
+		province_size_baseline_add = rural_primary_province_size_baseline_penalty
 	}
 	province_terrain_modifier = {
 		parameter = oasis_villages_building_slot
@@ -2735,7 +2841,7 @@ pb_manor_houses_04 = {
 		can_be_filled_multiple_times = 4
 		modifiers = {
 			province_modifier = {
-				popular_opinion_add = regular_building_popular_opinion_tier_1
+				monthly_agricultural_tax = poor_building_tax_tier_1
 			}
 		}
 	}
@@ -2750,7 +2856,7 @@ pb_manor_houses_04 = {
 		can_be_filled_multiple_times = 4
 		modifiers = {
 			province_modifier = {
-				popular_opinion_add = regular_building_popular_opinion_tier_1
+				monthly_agricultural_tax = poor_building_tax_tier_1
 			}
 		}
 	}
@@ -2765,7 +2871,7 @@ pb_manor_houses_04 = {
 		can_be_filled_multiple_times = 4
 		modifiers = {
 			province_modifier = {
-				popular_opinion_add = regular_building_popular_opinion_tier_1
+				monthly_agricultural_tax = poor_building_tax_tier_1
 			}
 		}
 	}
@@ -2780,7 +2886,7 @@ pb_manor_houses_04 = {
 		can_be_filled_multiple_times = 4
 		modifiers = {
 			province_modifier = {
-				popular_opinion_add = regular_building_popular_opinion_tier_1
+				monthly_agricultural_tax = poor_building_tax_tier_1
 			}
 		}
 	}
@@ -2795,7 +2901,7 @@ pb_manor_houses_04 = {
 		can_be_filled_multiple_times = 4
 		modifiers = {
 			province_modifier = {
-				popular_opinion_add = regular_building_popular_opinion_tier_1
+				monthly_agricultural_tax = poor_building_tax_tier_1
 			}
 		}
 	}
@@ -2806,6 +2912,42 @@ pb_manor_houses_04 = {
 		modifiers = {
 			province_modifier = {
 				district_build_gold_cost = manor_primary_stone_cost_reduction_tier_1
+			}
+		}
+	}
+	market_government_modifier = {
+		parameter = government_is_feudal
+		trade_good_horses_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_horses
+		amount = rural_resource_need
+		government_flag = government_is_feudal
+		can_be_filled_multiple_times = 1
+		modifiers = {
+			province_modifier = {
+				stationed_light_cavalry_maintenance_low_modifier = -0.1
+				stationed_light_cavalry_maintenance_high_modifier = -0.1
+				stationed_heavy_cavalry_maintenance_low_modifier = -0.1
+				stationed_heavy_cavalry_maintenance_high_modifier = -0.1
+			}
+		}
+	}
+	market_government_modifier = {
+		parameter = government_is_japan_feudal
+		trade_good_horses_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_horses
+		amount = rural_resource_need
+		government_flag = government_is_japan_feudal
+		can_be_filled_multiple_times = 1
+		modifiers = {
+			province_modifier = {
+				stationed_light_cavalry_maintenance_low_modifier = -0.1
+				stationed_light_cavalry_maintenance_high_modifier = -0.1
+				stationed_heavy_cavalry_maintenance_low_modifier = -0.1
+				stationed_heavy_cavalry_maintenance_high_modifier = -0.1
 			}
 		}
 	}
@@ -2838,8 +2980,7 @@ eu5_pb_manor_houses_05 = {
 		monthly_agricultural_tax = 0.1
 		building_slots_for_host_district = 4
 		agricultural_tax_mult = manor_primary_agricultural_tax_mult_tier_4
-		supply_limit = normal_building_supply_limit_tier_4
-		province_size_baseline_add = -40
+		province_size_baseline_add = rural_primary_province_size_baseline_penalty
 	}
 	province_terrain_modifier = {
 		parameter = oasis_villages_building_slot
@@ -2863,13 +3004,9 @@ eu5_pb_manor_houses_05 = {
 		can_be_filled_multiple_times = 4
 		modifiers = {
 			province_modifier = {
-				popular_opinion_add = regular_building_popular_opinion_tier_1
+				monthly_agricultural_tax = poor_building_tax_tier_1
 			}
 		}
-	}
-	market_culture_modifier = {
-		parameter = housing_tea_demand
-		trade_good_tea_sell_price_mult = regional_demand_price_mult
 	}
 	trade_good_need = {
 		trade_good = trade_good_tea
@@ -2878,13 +3015,9 @@ eu5_pb_manor_houses_05 = {
 		can_be_filled_multiple_times = 4
 		modifiers = {
 			province_modifier = {
-				popular_opinion_add = regular_building_popular_opinion_tier_1
+				monthly_agricultural_tax = poor_building_tax_tier_1
 			}
 		}
-	}
-	market_culture_modifier = {
-		parameter = housing_fruit_demand
-		trade_good_fruit_sell_price_mult = regional_demand_price_mult
 	}
 	trade_good_need = {
 		trade_good = trade_good_fruit
@@ -2893,13 +3026,9 @@ eu5_pb_manor_houses_05 = {
 		can_be_filled_multiple_times = 4
 		modifiers = {
 			province_modifier = {
-				popular_opinion_add = regular_building_popular_opinion_tier_1
+				monthly_agricultural_tax = poor_building_tax_tier_1
 			}
 		}
-	}
-	market_culture_modifier = {
-		parameter = housing_honey_demand
-		trade_good_honey_sell_price_mult = regional_demand_price_mult
 	}
 	trade_good_need = {
 		trade_good = trade_good_honey
@@ -2908,13 +3037,9 @@ eu5_pb_manor_houses_05 = {
 		can_be_filled_multiple_times = 4
 		modifiers = {
 			province_modifier = {
-				popular_opinion_add = regular_building_popular_opinion_tier_1
+				monthly_agricultural_tax = poor_building_tax_tier_1
 			}
 		}
-	}
-	market_culture_modifier = {
-		parameter = housing_cheese_demand
-		trade_good_cheese_sell_price_mult = regional_demand_price_mult
 	}
 	trade_good_need = {
 		trade_good = trade_good_cheese
@@ -2923,7 +3048,7 @@ eu5_pb_manor_houses_05 = {
 		can_be_filled_multiple_times = 4
 		modifiers = {
 			province_modifier = {
-				popular_opinion_add = regular_building_popular_opinion_tier_1
+				monthly_agricultural_tax = poor_building_tax_tier_1
 			}
 		}
 	}
@@ -2937,6 +3062,54 @@ eu5_pb_manor_houses_05 = {
 			}
 		}
 	}
+	trade_good_need = {
+		trade_good = trade_good_horses
+		amount = rural_resource_need
+		government_flag = government_is_feudal
+		can_be_filled_multiple_times = 1
+		modifiers = {
+			province_modifier = {
+				stationed_light_cavalry_maintenance_low_modifier = -0.1
+				stationed_light_cavalry_maintenance_high_modifier = -0.1
+				stationed_heavy_cavalry_maintenance_low_modifier = -0.1
+				stationed_heavy_cavalry_maintenance_high_modifier = -0.1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_horses
+		amount = rural_resource_need
+		government_flag = government_is_japan_feudal
+		can_be_filled_multiple_times = 1
+		modifiers = {
+			province_modifier = {
+				stationed_light_cavalry_maintenance_low_modifier = -0.1
+				stationed_light_cavalry_maintenance_high_modifier = -0.1
+				stationed_heavy_cavalry_maintenance_low_modifier = -0.1
+				stationed_heavy_cavalry_maintenance_high_modifier = -0.1
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_tea_demand
+		trade_good_tea_sell_price_mult = regional_demand_price_mult
+	}
+
+	market_culture_modifier = {
+		parameter = housing_fruit_demand
+		trade_good_fruit_sell_price_mult = regional_demand_price_mult
+	}
+
+	market_culture_modifier = {
+		parameter = housing_honey_demand
+		trade_good_honey_sell_price_mult = regional_demand_price_mult
+	}
+
+	market_culture_modifier = {
+		parameter = housing_cheese_demand
+		trade_good_cheese_sell_price_mult = regional_demand_price_mult
+	}
+
 	ai_value = {
 		base = 10
 		directive_to_build_economy_modifier = yes
@@ -2950,6 +3123,14 @@ eu5_pb_manor_houses_05 = {
 
 	next_building = eu5_pb_manor_houses_06
 
+	market_government_modifier = {
+		parameter = government_is_feudal
+		trade_good_horses_sell_price_mult = price_basic_building_1
+	}
+	market_government_modifier = {
+		parameter = government_is_japan_feudal
+		trade_good_horses_sell_price_mult = price_basic_building_1
+	}
 }
 
 eu5_pb_manor_houses_06 = {
@@ -2967,8 +3148,7 @@ eu5_pb_manor_houses_06 = {
 		monthly_agricultural_tax = 0.2
 		building_slots_for_host_district = 4
 		agricultural_tax_mult = manor_primary_agricultural_tax_mult_tier_4
-		supply_limit = normal_building_supply_limit_tier_4
-		province_size_baseline_add = -40
+		province_size_baseline_add = rural_primary_province_size_baseline_penalty
 	}
 	province_terrain_modifier = {
 		parameter = oasis_villages_building_slot
@@ -2992,13 +3172,9 @@ eu5_pb_manor_houses_06 = {
 		can_be_filled_multiple_times = 4
 		modifiers = {
 			province_modifier = {
-				popular_opinion_add = regular_building_popular_opinion_tier_1
+				monthly_agricultural_tax = poor_building_tax_tier_1
 			}
 		}
-	}
-	market_culture_modifier = {
-		parameter = housing_tea_demand
-		trade_good_tea_sell_price_mult = regional_demand_price_mult
 	}
 	trade_good_need = {
 		trade_good = trade_good_tea
@@ -3007,13 +3183,9 @@ eu5_pb_manor_houses_06 = {
 		can_be_filled_multiple_times = 4
 		modifiers = {
 			province_modifier = {
-				popular_opinion_add = regular_building_popular_opinion_tier_1
+				monthly_agricultural_tax = poor_building_tax_tier_1
 			}
 		}
-	}
-	market_culture_modifier = {
-		parameter = housing_fruit_demand
-		trade_good_fruit_sell_price_mult = regional_demand_price_mult
 	}
 	trade_good_need = {
 		trade_good = trade_good_fruit
@@ -3022,13 +3194,9 @@ eu5_pb_manor_houses_06 = {
 		can_be_filled_multiple_times = 4
 		modifiers = {
 			province_modifier = {
-				popular_opinion_add = regular_building_popular_opinion_tier_1
+				monthly_agricultural_tax = poor_building_tax_tier_1
 			}
 		}
-	}
-	market_culture_modifier = {
-		parameter = housing_honey_demand
-		trade_good_honey_sell_price_mult = regional_demand_price_mult
 	}
 	trade_good_need = {
 		trade_good = trade_good_honey
@@ -3037,13 +3205,9 @@ eu5_pb_manor_houses_06 = {
 		can_be_filled_multiple_times = 4
 		modifiers = {
 			province_modifier = {
-				popular_opinion_add = regular_building_popular_opinion_tier_1
+				monthly_agricultural_tax = poor_building_tax_tier_1
 			}
 		}
-	}
-	market_culture_modifier = {
-		parameter = housing_cheese_demand
-		trade_good_cheese_sell_price_mult = regional_demand_price_mult
 	}
 	trade_good_need = {
 		trade_good = trade_good_cheese
@@ -3052,7 +3216,7 @@ eu5_pb_manor_houses_06 = {
 		can_be_filled_multiple_times = 4
 		modifiers = {
 			province_modifier = {
-				popular_opinion_add = regular_building_popular_opinion_tier_1
+				monthly_agricultural_tax = poor_building_tax_tier_1
 			}
 		}
 	}
@@ -3066,6 +3230,54 @@ eu5_pb_manor_houses_06 = {
 			}
 		}
 	}
+	trade_good_need = {
+		trade_good = trade_good_horses
+		amount = rural_resource_need
+		government_flag = government_is_feudal
+		can_be_filled_multiple_times = 1
+		modifiers = {
+			province_modifier = {
+				stationed_light_cavalry_maintenance_low_modifier = -0.1
+				stationed_light_cavalry_maintenance_high_modifier = -0.1
+				stationed_heavy_cavalry_maintenance_low_modifier = -0.1
+				stationed_heavy_cavalry_maintenance_high_modifier = -0.1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_horses
+		amount = rural_resource_need
+		government_flag = government_is_japan_feudal
+		can_be_filled_multiple_times = 1
+		modifiers = {
+			province_modifier = {
+				stationed_light_cavalry_maintenance_low_modifier = -0.1
+				stationed_light_cavalry_maintenance_high_modifier = -0.1
+				stationed_heavy_cavalry_maintenance_low_modifier = -0.1
+				stationed_heavy_cavalry_maintenance_high_modifier = -0.1
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_tea_demand
+		trade_good_tea_sell_price_mult = regional_demand_price_mult
+	}
+
+	market_culture_modifier = {
+		parameter = housing_fruit_demand
+		trade_good_fruit_sell_price_mult = regional_demand_price_mult
+	}
+
+	market_culture_modifier = {
+		parameter = housing_honey_demand
+		trade_good_honey_sell_price_mult = regional_demand_price_mult
+	}
+
+	market_culture_modifier = {
+		parameter = housing_cheese_demand
+		trade_good_cheese_sell_price_mult = regional_demand_price_mult
+	}
+
 	ai_value = {
 		base = 10
 		directive_to_build_economy_modifier = yes
@@ -3079,6 +3291,14 @@ eu5_pb_manor_houses_06 = {
 
 	next_building = eu5_pb_manor_houses_07
 
+	market_government_modifier = {
+		parameter = government_is_feudal
+		trade_good_horses_sell_price_mult = price_basic_building_1
+	}
+	market_government_modifier = {
+		parameter = government_is_japan_feudal
+		trade_good_horses_sell_price_mult = price_basic_building_1
+	}
 }
 
 eu5_pb_manor_houses_07 = {
@@ -3096,8 +3316,7 @@ eu5_pb_manor_houses_07 = {
 		monthly_agricultural_tax = 0.3
 		building_slots_for_host_district = 4
 		agricultural_tax_mult = manor_primary_agricultural_tax_mult_tier_4
-		supply_limit = normal_building_supply_limit_tier_4
-		province_size_baseline_add = -40
+		province_size_baseline_add = rural_primary_province_size_baseline_penalty
 	}
 	province_terrain_modifier = {
 		parameter = oasis_villages_building_slot
@@ -3121,13 +3340,9 @@ eu5_pb_manor_houses_07 = {
 		can_be_filled_multiple_times = 4
 		modifiers = {
 			province_modifier = {
-				popular_opinion_add = regular_building_popular_opinion_tier_1
+				monthly_agricultural_tax = poor_building_tax_tier_1
 			}
 		}
-	}
-	market_culture_modifier = {
-		parameter = housing_tea_demand
-		trade_good_tea_sell_price_mult = regional_demand_price_mult
 	}
 	trade_good_need = {
 		trade_good = trade_good_tea
@@ -3136,13 +3351,9 @@ eu5_pb_manor_houses_07 = {
 		can_be_filled_multiple_times = 4
 		modifiers = {
 			province_modifier = {
-				popular_opinion_add = regular_building_popular_opinion_tier_1
+				monthly_agricultural_tax = poor_building_tax_tier_1
 			}
 		}
-	}
-	market_culture_modifier = {
-		parameter = housing_fruit_demand
-		trade_good_fruit_sell_price_mult = regional_demand_price_mult
 	}
 	trade_good_need = {
 		trade_good = trade_good_fruit
@@ -3151,13 +3362,9 @@ eu5_pb_manor_houses_07 = {
 		can_be_filled_multiple_times = 4
 		modifiers = {
 			province_modifier = {
-				popular_opinion_add = regular_building_popular_opinion_tier_1
+				monthly_agricultural_tax = poor_building_tax_tier_1
 			}
 		}
-	}
-	market_culture_modifier = {
-		parameter = housing_honey_demand
-		trade_good_honey_sell_price_mult = regional_demand_price_mult
 	}
 	trade_good_need = {
 		trade_good = trade_good_honey
@@ -3166,13 +3373,9 @@ eu5_pb_manor_houses_07 = {
 		can_be_filled_multiple_times = 4
 		modifiers = {
 			province_modifier = {
-				popular_opinion_add = regular_building_popular_opinion_tier_1
+				monthly_agricultural_tax = poor_building_tax_tier_1
 			}
 		}
-	}
-	market_culture_modifier = {
-		parameter = housing_cheese_demand
-		trade_good_cheese_sell_price_mult = regional_demand_price_mult
 	}
 	trade_good_need = {
 		trade_good = trade_good_cheese
@@ -3181,7 +3384,7 @@ eu5_pb_manor_houses_07 = {
 		can_be_filled_multiple_times = 4
 		modifiers = {
 			province_modifier = {
-				popular_opinion_add = regular_building_popular_opinion_tier_1
+				monthly_agricultural_tax = poor_building_tax_tier_1
 			}
 		}
 	}
@@ -3195,6 +3398,54 @@ eu5_pb_manor_houses_07 = {
 			}
 		}
 	}
+	trade_good_need = {
+		trade_good = trade_good_horses
+		amount = rural_resource_need
+		government_flag = government_is_feudal
+		can_be_filled_multiple_times = 1
+		modifiers = {
+			province_modifier = {
+				stationed_light_cavalry_maintenance_low_modifier = -0.1
+				stationed_light_cavalry_maintenance_high_modifier = -0.1
+				stationed_heavy_cavalry_maintenance_low_modifier = -0.1
+				stationed_heavy_cavalry_maintenance_high_modifier = -0.1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_horses
+		amount = rural_resource_need
+		government_flag = government_is_japan_feudal
+		can_be_filled_multiple_times = 1
+		modifiers = {
+			province_modifier = {
+				stationed_light_cavalry_maintenance_low_modifier = -0.1
+				stationed_light_cavalry_maintenance_high_modifier = -0.1
+				stationed_heavy_cavalry_maintenance_low_modifier = -0.1
+				stationed_heavy_cavalry_maintenance_high_modifier = -0.1
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_tea_demand
+		trade_good_tea_sell_price_mult = regional_demand_price_mult
+	}
+
+	market_culture_modifier = {
+		parameter = housing_fruit_demand
+		trade_good_fruit_sell_price_mult = regional_demand_price_mult
+	}
+
+	market_culture_modifier = {
+		parameter = housing_honey_demand
+		trade_good_honey_sell_price_mult = regional_demand_price_mult
+	}
+
+	market_culture_modifier = {
+		parameter = housing_cheese_demand
+		trade_good_cheese_sell_price_mult = regional_demand_price_mult
+	}
+
 	ai_value = {
 		base = 10
 		directive_to_build_economy_modifier = yes
@@ -3208,6 +3459,14 @@ eu5_pb_manor_houses_07 = {
 
 	next_building = eu5_pb_manor_houses_08
 
+	market_government_modifier = {
+		parameter = government_is_feudal
+		trade_good_horses_sell_price_mult = price_basic_building_1
+	}
+	market_government_modifier = {
+		parameter = government_is_japan_feudal
+		trade_good_horses_sell_price_mult = price_basic_building_1
+	}
 }
 
 eu5_pb_manor_houses_08 = {
@@ -3225,8 +3484,7 @@ eu5_pb_manor_houses_08 = {
 		monthly_agricultural_tax = 0.4
 		building_slots_for_host_district = 4
 		agricultural_tax_mult = manor_primary_agricultural_tax_mult_tier_4
-		supply_limit = normal_building_supply_limit_tier_4
-		province_size_baseline_add = -40
+		province_size_baseline_add = rural_primary_province_size_baseline_penalty
 	}
 	province_terrain_modifier = {
 		parameter = oasis_villages_building_slot
@@ -3250,13 +3508,9 @@ eu5_pb_manor_houses_08 = {
 		can_be_filled_multiple_times = 4
 		modifiers = {
 			province_modifier = {
-				popular_opinion_add = regular_building_popular_opinion_tier_1
+				monthly_agricultural_tax = poor_building_tax_tier_1
 			}
 		}
-	}
-	market_culture_modifier = {
-		parameter = housing_tea_demand
-		trade_good_tea_sell_price_mult = regional_demand_price_mult
 	}
 	trade_good_need = {
 		trade_good = trade_good_tea
@@ -3265,13 +3519,9 @@ eu5_pb_manor_houses_08 = {
 		can_be_filled_multiple_times = 4
 		modifiers = {
 			province_modifier = {
-				popular_opinion_add = regular_building_popular_opinion_tier_1
+				monthly_agricultural_tax = poor_building_tax_tier_1
 			}
 		}
-	}
-	market_culture_modifier = {
-		parameter = housing_fruit_demand
-		trade_good_fruit_sell_price_mult = regional_demand_price_mult
 	}
 	trade_good_need = {
 		trade_good = trade_good_fruit
@@ -3280,13 +3530,9 @@ eu5_pb_manor_houses_08 = {
 		can_be_filled_multiple_times = 4
 		modifiers = {
 			province_modifier = {
-				popular_opinion_add = regular_building_popular_opinion_tier_1
+				monthly_agricultural_tax = poor_building_tax_tier_1
 			}
 		}
-	}
-	market_culture_modifier = {
-		parameter = housing_honey_demand
-		trade_good_honey_sell_price_mult = regional_demand_price_mult
 	}
 	trade_good_need = {
 		trade_good = trade_good_honey
@@ -3295,13 +3541,9 @@ eu5_pb_manor_houses_08 = {
 		can_be_filled_multiple_times = 4
 		modifiers = {
 			province_modifier = {
-				popular_opinion_add = regular_building_popular_opinion_tier_1
+				monthly_agricultural_tax = poor_building_tax_tier_1
 			}
 		}
-	}
-	market_culture_modifier = {
-		parameter = housing_cheese_demand
-		trade_good_cheese_sell_price_mult = regional_demand_price_mult
 	}
 	trade_good_need = {
 		trade_good = trade_good_cheese
@@ -3310,7 +3552,7 @@ eu5_pb_manor_houses_08 = {
 		can_be_filled_multiple_times = 4
 		modifiers = {
 			province_modifier = {
-				popular_opinion_add = regular_building_popular_opinion_tier_1
+				monthly_agricultural_tax = poor_building_tax_tier_1
 			}
 		}
 	}
@@ -3324,6 +3566,54 @@ eu5_pb_manor_houses_08 = {
 			}
 		}
 	}
+	trade_good_need = {
+		trade_good = trade_good_horses
+		amount = rural_resource_need
+		government_flag = government_is_feudal
+		can_be_filled_multiple_times = 1
+		modifiers = {
+			province_modifier = {
+				stationed_light_cavalry_maintenance_low_modifier = -0.1
+				stationed_light_cavalry_maintenance_high_modifier = -0.1
+				stationed_heavy_cavalry_maintenance_low_modifier = -0.1
+				stationed_heavy_cavalry_maintenance_high_modifier = -0.1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_horses
+		amount = rural_resource_need
+		government_flag = government_is_japan_feudal
+		can_be_filled_multiple_times = 1
+		modifiers = {
+			province_modifier = {
+				stationed_light_cavalry_maintenance_low_modifier = -0.1
+				stationed_light_cavalry_maintenance_high_modifier = -0.1
+				stationed_heavy_cavalry_maintenance_low_modifier = -0.1
+				stationed_heavy_cavalry_maintenance_high_modifier = -0.1
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_tea_demand
+		trade_good_tea_sell_price_mult = regional_demand_price_mult
+	}
+
+	market_culture_modifier = {
+		parameter = housing_fruit_demand
+		trade_good_fruit_sell_price_mult = regional_demand_price_mult
+	}
+
+	market_culture_modifier = {
+		parameter = housing_honey_demand
+		trade_good_honey_sell_price_mult = regional_demand_price_mult
+	}
+
+	market_culture_modifier = {
+		parameter = housing_cheese_demand
+		trade_good_cheese_sell_price_mult = regional_demand_price_mult
+	}
+
 	ai_value = {
 		base = 10
 		directive_to_build_economy_modifier = yes
@@ -3335,6 +3625,14 @@ eu5_pb_manor_houses_08 = {
 		ai_regular_district_upgrade_modifier = { LEVEL = 4 }
 	}
 
+	market_government_modifier = {
+		parameter = government_is_feudal
+		trade_good_horses_sell_price_mult = price_basic_building_1
+	}
+	market_government_modifier = {
+		parameter = government_is_japan_feudal
+		trade_good_horses_sell_price_mult = price_basic_building_1
+	}
 }
 
 pb_villages_04 = {
@@ -3369,6 +3667,25 @@ pb_villages_04 = {
 	}
 	province_terrain_modifier = {
 		parameter = polders_coastal_villages_building_slot
+		terrain = plains
+		is_coastal = yes
+		building_slots_for_host_district = 1
+	}
+	province_terrain_modifier = {
+		parameter = polders_coastal_villages_building_slot
+		terrain = farmlands
+		is_coastal = yes
+		building_slots_for_host_district = 1
+	}
+	province_terrain_modifier = {
+		parameter = polders_coastal_villages_building_slot
+		terrain = wetlands
+		is_coastal = yes
+		building_slots_for_host_district = 1
+	}
+	province_terrain_modifier = {
+		parameter = polders_coastal_villages_building_slot
+		terrain = floodplains
 		is_coastal = yes
 		building_slots_for_host_district = 1
 	}
@@ -3538,6 +3855,25 @@ eu5_pb_villages_05 = {
 	}
 	province_terrain_modifier = {
 		parameter = polders_coastal_villages_building_slot
+		terrain = plains
+		is_coastal = yes
+		building_slots_for_host_district = 1
+	}
+	province_terrain_modifier = {
+		parameter = polders_coastal_villages_building_slot
+		terrain = farmlands
+		is_coastal = yes
+		building_slots_for_host_district = 1
+	}
+	province_terrain_modifier = {
+		parameter = polders_coastal_villages_building_slot
+		terrain = wetlands
+		is_coastal = yes
+		building_slots_for_host_district = 1
+	}
+	province_terrain_modifier = {
+		parameter = polders_coastal_villages_building_slot
+		terrain = floodplains
 		is_coastal = yes
 		building_slots_for_host_district = 1
 	}
@@ -3560,7 +3896,7 @@ eu5_pb_villages_05 = {
 	province_terrain_modifier = {
 		parameter = mountains_villages_stationed_toughness
 		terrain = mountains
-		stationed_maa_toughness_mult = low_maa_toughness_tier_4
+		stationed_maa_toughness_mult = eu5_interior_scaled_low_maa_toughness_tier_4_1
 	}
 	province_terrain_modifier = {
 		parameter = forest_villages_building_slot
@@ -3709,6 +4045,25 @@ eu5_pb_villages_06 = {
 	}
 	province_terrain_modifier = {
 		parameter = polders_coastal_villages_building_slot
+		terrain = plains
+		is_coastal = yes
+		building_slots_for_host_district = 1
+	}
+	province_terrain_modifier = {
+		parameter = polders_coastal_villages_building_slot
+		terrain = farmlands
+		is_coastal = yes
+		building_slots_for_host_district = 1
+	}
+	province_terrain_modifier = {
+		parameter = polders_coastal_villages_building_slot
+		terrain = wetlands
+		is_coastal = yes
+		building_slots_for_host_district = 1
+	}
+	province_terrain_modifier = {
+		parameter = polders_coastal_villages_building_slot
+		terrain = floodplains
 		is_coastal = yes
 		building_slots_for_host_district = 1
 	}
@@ -3731,7 +4086,7 @@ eu5_pb_villages_06 = {
 	province_terrain_modifier = {
 		parameter = mountains_villages_stationed_toughness
 		terrain = mountains
-		stationed_maa_toughness_mult = low_maa_toughness_tier_4
+		stationed_maa_toughness_mult = eu5_interior_scaled_low_maa_toughness_tier_4_2
 	}
 	province_terrain_modifier = {
 		parameter = forest_villages_building_slot
@@ -3880,6 +4235,25 @@ eu5_pb_villages_07 = {
 	}
 	province_terrain_modifier = {
 		parameter = polders_coastal_villages_building_slot
+		terrain = plains
+		is_coastal = yes
+		building_slots_for_host_district = 1
+	}
+	province_terrain_modifier = {
+		parameter = polders_coastal_villages_building_slot
+		terrain = farmlands
+		is_coastal = yes
+		building_slots_for_host_district = 1
+	}
+	province_terrain_modifier = {
+		parameter = polders_coastal_villages_building_slot
+		terrain = wetlands
+		is_coastal = yes
+		building_slots_for_host_district = 1
+	}
+	province_terrain_modifier = {
+		parameter = polders_coastal_villages_building_slot
+		terrain = floodplains
 		is_coastal = yes
 		building_slots_for_host_district = 1
 	}
@@ -3902,7 +4276,7 @@ eu5_pb_villages_07 = {
 	province_terrain_modifier = {
 		parameter = mountains_villages_stationed_toughness
 		terrain = mountains
-		stationed_maa_toughness_mult = low_maa_toughness_tier_4
+		stationed_maa_toughness_mult = eu5_interior_scaled_low_maa_toughness_tier_4_3
 	}
 	province_terrain_modifier = {
 		parameter = forest_villages_building_slot
@@ -4051,6 +4425,25 @@ eu5_pb_villages_08 = {
 	}
 	province_terrain_modifier = {
 		parameter = polders_coastal_villages_building_slot
+		terrain = plains
+		is_coastal = yes
+		building_slots_for_host_district = 1
+	}
+	province_terrain_modifier = {
+		parameter = polders_coastal_villages_building_slot
+		terrain = farmlands
+		is_coastal = yes
+		building_slots_for_host_district = 1
+	}
+	province_terrain_modifier = {
+		parameter = polders_coastal_villages_building_slot
+		terrain = wetlands
+		is_coastal = yes
+		building_slots_for_host_district = 1
+	}
+	province_terrain_modifier = {
+		parameter = polders_coastal_villages_building_slot
+		terrain = floodplains
 		is_coastal = yes
 		building_slots_for_host_district = 1
 	}
@@ -4073,7 +4466,7 @@ eu5_pb_villages_08 = {
 	province_terrain_modifier = {
 		parameter = mountains_villages_stationed_toughness
 		terrain = mountains
-		stationed_maa_toughness_mult = low_maa_toughness_tier_4
+		stationed_maa_toughness_mult = eu5_interior_scaled_low_maa_toughness_tier_4_4
 	}
 	province_terrain_modifier = {
 		parameter = forest_villages_building_slot

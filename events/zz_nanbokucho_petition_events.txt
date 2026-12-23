@@ -1,0 +1,174 @@
+namespace = petition_liege
+
+petition_liege.9020 = {
+	hidden = yes
+	immediate = {
+		save_scope_as = petition_vassal
+		# The Southern Court uses its own recipient, stored when the journey was planned.
+		if = {
+			limit = { nanbokucho_uses_southern_petition_recipient_trigger = yes }
+			var:petition_ceremonial_liege_scope ?= { save_scope_as = petition_liege }
+		}
+		else = { ceremonial_liege ?= { save_scope_as = petition_liege } }
+		if = {
+			limit = { petition_ceremonial_liege_valid_trigger = no }
+			send_interface_toast = {
+				title = petition_ceremonial_liege_costs_refunded
+				left_icon = root
+				remove_decision_cooldown = petition_ceremonial_liege_decision
+				# refund prestige and influence cost
+				if = {
+					limit = { petition_liege_admin_valid_trigger = yes }
+					change_influence_no_experience = standard_activity_base_cost
+				}
+				else = { add_prestige_no_experience = standard_activity_base_cost }
+			}
+			trigger_event = petition_liege.0621
+		}
+		else_if = { # Double check that the selection made when taking the decision is still valid
+			limit = {
+				trigger_if = {
+					limit = { var:petition_type = flag:regent }
+					government_has_mechanic = administrative
+					is_independent_ruler = no
+					top_liege = { tgp_is_ceremonial_regent_trigger = yes }
+				}
+				trigger_else_if = {
+					limit = { var:petition_type = flag:appointment }
+					government_has_mechanic = administrative
+				}
+				trigger_else_if = {
+					limit = { var:petition_type = flag:wedding }
+					nanbokucho_petition_wedding_valid_trigger = yes
+				}
+				trigger_else_if = {
+					limit = { var:petition_type = flag:privilege }
+				}
+				trigger_else = { always = no }
+			}
+			switch = {
+				trigger = scope:petition_vassal.var:petition_type
+				flag:regent = {}
+				flag:appointment = {}
+				flag:wedding = {}
+				flag:privilege = {}
+			}
+			scope:petition_liege = { trigger_event = petition_liege.0021 }
+			scope:petition_vassal = {
+				trigger_event = {
+					on_action = petition_ceremonial_liege_ghosted
+					days = 30
+				}
+			}
+		}
+		else = { trigger_event = petition_liege.9021 } # Notify the vassal that their prev petition is invalidated and that they are moving to a fallback scenario
+		current_travel_plan ?= {
+			delay_travel_plan = { days = 90 }
+		}
+	}
+}
+
+petition_liege.9021 = {
+	type = character_event
+	title = petition_liege.9001.t
+	desc = petition_liege.9001.desc
+	theme = realm
+
+	left_portrait = {
+		character = root
+		animation = personality_rational
+	}
+	right_portrait = {
+		character = scope:petition_liege
+		animation = personality_honorable
+	}
+
+	immediate = {
+		# Find out which petitions might still be valid
+		if = {
+			limit = {
+				NOT = { var:petition_type = flag:wedding }
+			}
+			add_to_variable_list = {
+				name = available_petitions
+				target = flag:wedding
+			}
+		}
+		# Cull list to 4 max
+		# Initialize the variable list
+		random_in_list = {
+			variable = available_petitions
+			save_temporary_scope_as = petition_temp
+			root = {
+				add_to_variable_list = {
+					name = petitions_to_show
+					target = scope:petition_temp
+				}
+			}
+		}
+		hidden_effect = { # hidden so it doesn't show in the option tooltips
+			while = { # Add up to 3 additional petitions
+				count = 3
+				random_in_list = {
+					variable = available_petitions
+					save_temporary_scope_as = petition_temp
+					limit = {
+						any_in_list = {
+							variable = petitions_to_show
+							this != scope:petition_temp
+						}
+					}
+					root = {
+						add_to_variable_list = {
+							name = petitions_to_show
+							target = scope:petition_temp
+						}
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = petition_liege.9021.regent
+		trigger = {
+			is_independent_ruler = no
+			government_has_mechanic = administrative
+		}
+		set_variable = {
+			name = petition_type
+			value = flag:regent
+		}
+	}
+	option = {
+		name = petition_liege.9021.appointment
+		trigger = {
+			government_has_mechanic = administrative
+		}
+		set_variable = {
+			name = petition_type
+			value = flag:appointment
+		}
+	}
+	option = {
+		name = petition_liege.9021.wedding
+		trigger = { nanbokucho_petition_wedding_valid_trigger = yes }
+		set_variable = {
+			name = petition_type
+			value = flag:wedding
+		}
+	}
+	option = {
+		name = petition_liege.9021.privilege
+		set_variable = {
+			name = petition_type
+			value = flag:privilege
+		}
+	}
+
+	after = {
+		scope:petition_vassal = {
+			trigger_event = petition_liege.9020
+		}
+	}
+}

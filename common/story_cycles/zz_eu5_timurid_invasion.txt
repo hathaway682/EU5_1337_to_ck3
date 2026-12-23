@@ -1,0 +1,53 @@
+story_timur_invasion = {
+	on_setup = {
+		story_owner = { eu5_timurid_start_transoxiana_wars_effect = yes }
+	}
+
+	on_owner_death = {
+		story_owner = { save_scope_as = timur }
+		trigger_event = { id = eu5_timurid_invasion.0013 days = 2 }
+		end_story = yes
+	}
+
+	effect_group = {
+		days = 30
+		triggered_effect = {
+			trigger = {
+				story_owner = {
+					is_ai = yes
+					is_at_war = no
+					is_independent_ruler = yes
+					this = title:e_timurids.holder
+				}
+			}
+			effect = {
+				story_owner = { eu5_timurid_war_target_evaluation_and_declaration_effect = yes }
+			}
+		}
+	}
+}
+
+# Migrate existing campaigns and retain their one-time de jure state.
+eu5_story_timurid_invasion = {
+	on_owner_death = {
+		story_owner = { save_scope_as = timur }
+		trigger_event = { id = eu5_timurid_invasion.0013 days = 2 }
+		end_story = yes
+	}
+	effect_group = {
+		days = 1
+		triggered_effect = {
+			trigger = { always = yes }
+			effect = {
+				story_owner = {
+					create_story = { type = story_timur_invasion save_scope_as = timurid_migrated_story }
+				}
+				if = {
+					limit = { exists = var:eu5_timurid_de_jure_updated }
+					scope:timurid_migrated_story = { set_variable = eu5_timurid_de_jure_updated }
+				}
+				end_story = yes
+			}
+		}
+	}
+}

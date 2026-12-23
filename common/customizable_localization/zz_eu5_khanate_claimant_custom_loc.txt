@@ -1,0 +1,280 @@
+﻿Eu5KhanateClaimantName = {
+	type = character
+	text = {
+		trigger = { exists = scope:war.var:eu5_khanate_war_nominee }
+		localization_key = eu5_khanate_claimant_name_war
+	}
+	text = {
+		trigger = { exists = scope:war exists = scope:claimant }
+		localization_key = eu5_khanate_claimant_name_historical
+	}
+	text = {
+		trigger = { has_variable = eu5_khanate_nominee }
+		localization_key = eu5_khanate_claimant_name_prepared
+	}
+	text = {
+		trigger = { exists = scope:claimant }
+		localization_key = eu5_khanate_claimant_name_historical
+	}
+	text = { localization_key = eu5_khanate_claimant_name_fallback }
+}
+
+Eu5KhanateClaimantUIName = {
+	type = character
+	text = {
+		trigger = { exists = scope:war.var:eu5_khanate_war_nominee }
+		localization_key = eu5_khanate_claimant_uiname_war
+	}
+	text = {
+		trigger = { exists = scope:war exists = scope:claimant }
+		localization_key = eu5_khanate_claimant_uiname_historical
+	}
+	text = {
+		trigger = { has_variable = eu5_khanate_nominee }
+		localization_key = eu5_khanate_claimant_uiname_prepared
+	}
+	text = {
+		trigger = { exists = scope:claimant }
+		localization_key = eu5_khanate_claimant_uiname_historical
+	}
+	text = { localization_key = eu5_khanate_claimant_uiname_fallback }
+}
+
+Eu5KhanateSelectedNominee = {
+	type = character
+	text = {
+		trigger = { exists = scope:khanate_selected_nominee }
+		localization_key = eu5_khanate_selected_nominee_ui
+	}
+	text = { localization_key = eu5_khanate_selected_nominee_fallback }
+}
+
+Eu5KhanateSelectedNomineeNoTooltip = {
+	type = character
+	text = {
+		trigger = { exists = scope:khanate_selected_nominee }
+		localization_key = eu5_khanate_selected_nominee_plain
+	}
+	text = { localization_key = eu5_khanate_claimant_name_fallback }
+}
+
+Eu5KhanateCapitalEmpireName = {
+	type = character
+	text = {
+		trigger = { capital_county.empire ?= title:e_golden_horde }
+		localization_key = eu5_khanate_title_golden_horde
+	}
+	text = {
+		trigger = { capital_county.empire ?= title:e_ilkhanate }
+		localization_key = eu5_khanate_title_ilkhanate
+	}
+	text = {
+		trigger = { capital_county.empire ?= title:e_chagatai }
+		localization_key = eu5_khanate_title_chagatai
+	}
+	text = {
+		trigger = { capital_county.empire ?= title:e_mongolia }
+		localization_key = eu5_khanate_title_mongolia
+	}
+	text = { localization_key = eu5_khanate_title_fallback }
+}
+
+Eu5KhanateCapitalCourtName = {
+	type = character
+	text = {
+		trigger = { capital_county.empire ?= title:e_golden_horde }
+		localization_key = eu5_khanate_court_golden_horde
+	}
+	text = {
+		trigger = { capital_county.empire ?= title:e_ilkhanate }
+		localization_key = eu5_khanate_court_ilkhanate
+	}
+	text = {
+		trigger = { capital_county.empire ?= title:e_chagatai }
+		localization_key = eu5_khanate_court_chagatai
+	}
+	text = {
+		trigger = { capital_county.empire ?= title:e_mongolia }
+		localization_key = eu5_khanate_court_mongolia
+	}
+	text = { localization_key = eu5_khanate_court_fallback }
+}
+
+Eu5KhanateCapitalEmpireHolder = {
+	type = character
+	text = {
+		trigger = {
+			capital_county.empire ?= title:e_golden_horde
+			exists = title:e_golden_horde.holder
+		}
+		localization_key = eu5_khanate_holder_golden_horde
+	}
+	text = {
+		trigger = {
+			capital_county.empire ?= title:e_ilkhanate
+			exists = title:e_ilkhanate.holder
+		}
+		localization_key = eu5_khanate_holder_ilkhanate
+	}
+	text = {
+		trigger = {
+			capital_county.empire ?= title:e_chagatai
+			exists = title:e_chagatai.holder
+		}
+		localization_key = eu5_khanate_holder_chagatai
+	}
+	text = {
+		trigger = {
+			capital_county.empire ?= title:e_mongolia
+			exists = title:e_mongolia.holder
+		}
+		localization_key = eu5_khanate_holder_mongolia
+	}
+	text = { localization_key = eu5_khanate_holder_fallback }
+}
+
+Eu5KhanateTargetEmpireName = {
+	type = character
+	text = {
+		trigger = {
+			exists = scope:war
+			scope:war = { casus_belli = { any_target_title = { this = title:e_golden_horde } } }
+		}
+		localization_key = eu5_khanate_title_golden_horde
+	}
+	text = {
+		trigger = {
+			exists = scope:war
+			scope:war = { casus_belli = { any_target_title = { this = title:e_ilkhanate } } }
+		}
+		localization_key = eu5_khanate_title_ilkhanate
+	}
+	text = {
+		trigger = {
+			exists = scope:war
+			scope:war = { casus_belli = { any_target_title = { this = title:e_chagatai } } }
+		}
+		localization_key = eu5_khanate_title_chagatai
+	}
+	text = {
+		trigger = {
+			exists = scope:war
+			scope:war = { casus_belli = { any_target_title = { this = title:e_mongolia } } }
+		}
+		localization_key = eu5_khanate_title_mongolia
+	}
+	text = {
+		trigger = {
+			NOT = { exists = scope:war }
+			OR = {
+				scope:target ?= title:e_golden_horde
+				var:eu5_claimant_khanate ?= title:e_golden_horde
+			}
+		}
+		localization_key = eu5_khanate_title_golden_horde
+	}
+	text = {
+		trigger = {
+			NOT = { exists = scope:war }
+			OR = {
+				scope:target ?= title:e_ilkhanate
+				var:eu5_claimant_khanate ?= title:e_ilkhanate
+			}
+		}
+		localization_key = eu5_khanate_title_ilkhanate
+	}
+	text = {
+		trigger = {
+			NOT = { exists = scope:war }
+			OR = {
+				scope:target ?= title:e_chagatai
+				var:eu5_claimant_khanate ?= title:e_chagatai
+			}
+		}
+		localization_key = eu5_khanate_title_chagatai
+	}
+	text = {
+		trigger = {
+			NOT = { exists = scope:war }
+			OR = {
+				scope:target ?= title:e_mongolia
+				var:eu5_claimant_khanate ?= title:e_mongolia
+			}
+		}
+		localization_key = eu5_khanate_title_mongolia
+	}
+	text = { localization_key = eu5_khanate_title_fallback }
+}
+
+Eu5KhanateTargetCourtName = {
+	type = character
+	text = {
+		trigger = {
+			exists = scope:war
+			scope:war = { casus_belli = { any_target_title = { this = title:e_golden_horde } } }
+		}
+		localization_key = eu5_khanate_court_golden_horde
+	}
+	text = {
+		trigger = {
+			exists = scope:war
+			scope:war = { casus_belli = { any_target_title = { this = title:e_ilkhanate } } }
+		}
+		localization_key = eu5_khanate_court_ilkhanate
+	}
+	text = {
+		trigger = {
+			exists = scope:war
+			scope:war = { casus_belli = { any_target_title = { this = title:e_chagatai } } }
+		}
+		localization_key = eu5_khanate_court_chagatai
+	}
+	text = {
+		trigger = {
+			exists = scope:war
+			scope:war = { casus_belli = { any_target_title = { this = title:e_mongolia } } }
+		}
+		localization_key = eu5_khanate_court_mongolia
+	}
+	text = {
+		trigger = {
+			NOT = { exists = scope:war }
+			OR = {
+				scope:target ?= title:e_golden_horde
+				var:eu5_claimant_khanate ?= title:e_golden_horde
+			}
+		}
+		localization_key = eu5_khanate_court_golden_horde
+	}
+	text = {
+		trigger = {
+			NOT = { exists = scope:war }
+			OR = {
+				scope:target ?= title:e_ilkhanate
+				var:eu5_claimant_khanate ?= title:e_ilkhanate
+			}
+		}
+		localization_key = eu5_khanate_court_ilkhanate
+	}
+	text = {
+		trigger = {
+			NOT = { exists = scope:war }
+			OR = {
+				scope:target ?= title:e_chagatai
+				var:eu5_claimant_khanate ?= title:e_chagatai
+			}
+		}
+		localization_key = eu5_khanate_court_chagatai
+	}
+	text = {
+		trigger = {
+			NOT = { exists = scope:war }
+			OR = {
+				scope:target ?= title:e_mongolia
+				var:eu5_claimant_khanate ?= title:e_mongolia
+			}
+		}
+		localization_key = eu5_khanate_court_mongolia
+	}
+	text = { localization_key = eu5_khanate_court_fallback }
+}

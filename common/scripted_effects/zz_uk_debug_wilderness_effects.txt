@@ -1,0 +1,138 @@
+uk_debug_restore_wilderness_effect = {
+	every_sub_realm_county = {
+		limit = { uk_debug_recoverable_wilderness_county_trigger = yes }
+		uk_debug_queue_wilderness_recovery_county_effect = yes
+	}
+	if = {
+		limit = { exists = scope:uk_wilderness_recovery_location }
+		uk_debug_apply_wilderness_recovery_effect = yes
+	}
+}
+
+uk_debug_restore_world_wilderness_effect = {
+	save_scope_as = uk_world_wilderness_recovery
+	every_independent_ruler = {
+		every_sub_realm_county = {
+			limit = {
+				uk_debug_recoverable_wilderness_county_trigger = yes
+				holder ?= { tnh_non_wilderness_character_trigger = yes }
+			}
+			uk_debug_queue_wilderness_recovery_county_effect = yes
+		}
+	}
+	if = {
+		limit = { exists = scope:uk_wilderness_recovery_location }
+		uk_debug_apply_wilderness_recovery_effect = yes
+	}
+}
+
+uk_debug_queue_wilderness_recovery_county_effect = {
+	add_to_list = uk_wilderness_recovery_counties
+	if = {
+		limit = { NOT = { exists = scope:uk_wilderness_recovery_location } }
+		title_province = { save_scope_as = uk_wilderness_recovery_location }
+	}
+}
+
+uk_debug_apply_wilderness_recovery_effect = {
+	if = {
+		limit = { character:gen_wilderness_holder ?= { is_alive = yes } }
+		character:gen_wilderness_holder = { save_scope_as = uk_recovered_wilderness_holder }
+	}
+	else_if = {
+		limit = { title:k_gen_wilderness.holder ?= { is_alive = yes has_trait = wilderness } }
+		title:k_gen_wilderness.holder = { save_scope_as = uk_recovered_wilderness_holder }
+	}
+	else_if = {
+		limit = { global_var:uk_wilderness_recovery_holder ?= { is_alive = yes } }
+		global_var:uk_wilderness_recovery_holder = { save_scope_as = uk_recovered_wilderness_holder }
+	}
+	else = {
+		create_character = {
+			name = wilderness_holder_name
+			age = 30
+			gender = male
+			dynasty = none
+			random_traits = no
+			location = scope:uk_wilderness_recovery_location
+			culture = culture:gen_wilderness_culture
+			faith = faith:gen_wilderness_faith
+			rite = faith:gen_wilderness_faith.main_rite
+			trait = wilderness
+			trait = incapable
+			after_creation = {
+				add_character_flag = uk_recovered_wilderness_holder
+				save_scope_as = uk_recovered_wilderness_holder
+			}
+		}
+	}
+	set_global_variable = { name = uk_wilderness_recovery_holder value = scope:uk_recovered_wilderness_holder }
+
+	scope:uk_recovered_wilderness_holder = {
+		if = {
+			limit = { NOT = { has_trait = wilderness } }
+			add_trait = wilderness
+		}
+		if = {
+			limit = { NOT = { is_incapable = yes } }
+			add_trait = incapable
+		}
+		if = {
+			limit = { NOT = { has_government = wilderness_government } }
+			change_government = wilderness_government
+		}
+	}
+	create_title_and_vassal_change = {
+		type = revoked
+		add_claim_on_loss = no
+		save_scope_as = uk_wilderness_recovery_change
+	}
+	if = {
+		limit = {
+			OR = {
+				exists = scope:uk_world_wilderness_recovery
+				has_title = title:k_gen_wilderness
+			}
+			NOT = { title:k_gen_wilderness.holder ?= scope:uk_recovered_wilderness_holder }
+		}
+		title:k_gen_wilderness = {
+			change_title_holder = {
+				holder = scope:uk_recovered_wilderness_holder
+				change = scope:uk_wilderness_recovery_change
+			}
+		}
+	}
+	every_in_list = {
+		list = uk_wilderness_recovery_counties
+		change_title_holder = {
+			holder = scope:uk_recovered_wilderness_holder
+			change = scope:uk_wilderness_recovery_change
+			take_baronies = yes
+		}
+	}
+	resolve_title_and_vassal_change = scope:uk_wilderness_recovery_change
+
+	scope:uk_recovered_wilderness_holder = {
+		if = {
+			limit = { NOT = { has_government = wilderness_government } }
+			change_government = wilderness_government
+		}
+		if = {
+			limit = { NOT = { culture = culture:gen_wilderness_culture } }
+			set_culture = culture:gen_wilderness_culture
+		}
+		if = {
+			limit = { NOT = { faith = faith:gen_wilderness_faith } }
+			set_character_faith = faith:gen_wilderness_faith
+		}
+		if = {
+			limit = { NOT = { rite = faith:gen_wilderness_faith.main_rite } }
+			set_character_rite = faith:gen_wilderness_faith.main_rite
+		}
+		if = {
+			limit = { has_title = title:k_gen_wilderness }
+			set_primary_title_to = title:k_gen_wilderness
+			title:k_gen_wilderness = { reset_title_name = yes }
+		}
+	}
+}

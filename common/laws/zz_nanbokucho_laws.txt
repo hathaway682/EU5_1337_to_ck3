@@ -1,0 +1,21 @@
+kanrei_elective_succession_law = {
+	law_group_type = title_succession_laws
+	index = 20
+
+	can_have = {
+		highest_held_title_tier >= tier_kingdom
+		has_title = title:k_shogunate_kanrei
+	}
+	can_pass = { always = no }
+	can_title_have = { this = title:k_shogunate_kanrei }
+	should_show_for_title = { this = title:k_shogunate_kanrei }
+	can_remove_from_title = { always = no }
+
+	succession = {
+		order_of_succession = election
+		election_type = kanrei_elective
+	}
+
+	flag = elective_succession_law
+	title_allegiance_opinion = 10
+}

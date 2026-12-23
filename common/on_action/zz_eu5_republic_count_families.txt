@@ -1,4 +1,23 @@
-﻿on_game_start = {
+﻿on_title_gain = {
+	on_actions = { eu5_set_new_patrician_title_coa }
+}
+
+eu5_set_new_patrician_title_coa = {
+	trigger = {
+		scope:transfer_type = flag:created
+		scope:title ?= { is_noble_family_title = yes }
+		OR = {
+			government_has_flag = government_is_republic
+			has_character_flag = gdp_becoming_patrician
+		}
+		exists = house
+	}
+	effect = {
+		scope:title = { set_coa = root.house }
+	}
+}
+
+on_game_start = {
 	on_actions = { eu5_republic_count_family_setup }
 }
 
@@ -27,6 +46,10 @@ eu5_republic_count_family_setup = {
 			}
 			scope:new_patrician_title ?= {
 				add_title_law = noble_family_succession_law
+				if = {
+					limit = { exists = holder.house }
+					set_coa = holder.house
+				}
 				if = {
 					limit = { scope:republican_founder = { this = character:eu5_regent_gaz } }
 					set_capital_county = title:c_cafa

@@ -1,0 +1,42 @@
+﻿destroy_or_downgrade_temple_effect = {
+	holding_district = {
+		if = {
+			limit = { has_building = eu5_temple_08 }
+			remove_building = eu5_temple_08
+			hidden_effect = { add_building = eu5_temple_07 }
+		}
+		else_if = {
+			limit = { has_building = eu5_temple_07 }
+			remove_building = eu5_temple_07
+			hidden_effect = { add_building = eu5_temple_06 }
+		}
+		else_if = {
+			limit = { has_building = eu5_temple_06 }
+			remove_building = eu5_temple_06
+			hidden_effect = { add_building = eu5_temple_05 }
+		}
+		else_if = {
+			limit = { has_building = eu5_temple_05 }
+			remove_building = eu5_temple_05
+			hidden_effect = { add_building = temple_04 }
+		}
+		else_if = {
+			limit = { has_building = temple_04 }
+			remove_building = temple_04
+			hidden_effect = { add_building = temple_03 }
+		}
+		else_if = {
+			limit = { has_building = temple_03 }
+			remove_building = temple_03
+			hidden_effect = { add_building = temple_02 }
+		}
+		else_if = {
+			limit = { has_building = temple_02 }
+			remove_building = temple_02
+			hidden_effect = { add_building = temple_01 }
+		}
+		else = {
+			remove_building = temple_01
+		}
+	}
+}

@@ -1,0 +1,48 @@
+# Character scope; privileges follow the current Southern throne holder’s House.
+nanbokucho_is_southern_imperial_house_trigger = {
+	exists = house
+	house ?= title:k_nancho_throne.holder.house
+}
+
+nanbokucho_is_royal_house_member_trigger = {
+	OR = {
+		tgp_is_in_ceremonial_house_trigger = yes
+		nanbokucho_is_southern_imperial_house_trigger = yes
+	}
+}
+
+nanbokucho_share_royal_house_trigger = {
+	exists = $COMPARE_1$.house
+	$COMPARE_2$.house ?= $COMPARE_1$.house
+	OR = {
+		$COMPARE_1$ = { nanbokucho_is_royal_house_member_trigger = yes }
+		$COMPARE_2$ = { nanbokucho_is_royal_house_member_trigger = yes }
+	}
+}
+
+# Decisions use Dynasty, not House. The extra clauses account for a change of dynasty on either throne.
+nanbokucho_is_japanese_imperial_dynasty_trigger = {
+	exists = dynasty
+	OR = {
+		dynasty ?= dynasty:yamato_dynasty
+		dynasty ?= title:k_chrysanthemum_throne.holder.dynasty
+		dynasty ?= title:k_nancho_throne.holder.dynasty
+	}
+}
+
+# Root is the prospective applicant to leave the imperial dynasty.
+nanbokucho_emperor_ancestor_on_throne_trigger = {
+	$THRONE$ ?= {
+		OR = {
+			holder ?= { $RELATION$ = root }
+			any_past_holder = { $RELATION$ = root }
+		}
+	}
+}
+
+nanbokucho_japanese_emperor_ancestor_trigger = {
+	OR = {
+		nanbokucho_emperor_ancestor_on_throne_trigger = { THRONE = title:k_chrysanthemum_throne RELATION = $RELATION$ }
+		nanbokucho_emperor_ancestor_on_throne_trigger = { THRONE = title:k_nancho_throne RELATION = $RELATION$ }
+	}
+}

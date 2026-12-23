@@ -1,0 +1,151 @@
+nanbokucho_shogunate_regency = {
+	start = {
+		has_title = title:e_japan
+	}
+	end = {
+		NOT = { has_title = title:e_japan }
+	}
+
+	mandate = fill_coffers
+	mandate = swell_armies
+	mandate = promote_authority
+
+	aptitude_score = {
+		add = mandate_type_qualification:fill_coffers
+		add = mandate_type_qualification:swell_armies
+		add = mandate_type_qualification:promote_authority
+	}
+
+	power_level = {
+		swing = 0
+		hidden_parameter = diarchy_is_primeministership
+		hidden_parameter = mandate_tempo_slow
+		hidden_parameter = vizier_cannot_be_snaked
+		parameter = unlock_syphon_treasury_interaction
+		parameter = diarch_gets_a_free_change_on_vassal_contract
+	}
+	power_level = {
+		swing = 20
+		parameter = unlock_diarch_imprison_interaction
+		parameter = unlock_shift_privileges_interaction
+	}
+	power_level = {
+		swing = 40
+		parameter = unlock_legal_meddling_interaction
+		parameter = liege_pays_currency_surcharge_for_mundane_interactions_mild
+	}
+	power_level = {
+		swing = 60
+		parameter = unlock_diarch_revoke_title_interaction
+		parameter = liege_pays_currency_surcharge_for_mundane_interactions_medium
+	}
+	power_level = {
+		swing = 80
+		parameter = liege_pays_currency_surcharge_for_mundane_interactions_major
+	}
+	power_level = {
+		swing = 90
+		parameter = liege_pays_currency_surcharge_for_mundane_interactions_massive
+		parameter = regents_can_try_to_overthrow_present_lieges
+		parameter = regents_can_try_to_overthrow_present_lieges_help
+	}
+
+	swing_balance = {
+		value = 40
+	}
+
+	succession = yes
+
+	candidate_score = {
+		if = {
+			limit = { has_global_variable = nanbokucho_kanrei_formalized }
+			if = {
+				limit = { has_title = title:k_shogunate_kanrei }
+				add = {
+					value = 1000
+					desc = nanbokucho_diarch_score_kanrei_holder
+				}
+			}
+			if = {
+				limit = {
+					title:k_shogunate_kanrei = {
+						place_in_line_of_succession = {
+							target = root
+							value = 1
+						}
+					}
+				}
+				add = {
+					value = 120
+					desc = nanbokucho_diarch_score_kanrei_heir_1
+				}
+			}
+			if = {
+				limit = {
+					title:k_shogunate_kanrei = {
+						place_in_line_of_succession = {
+							target = root
+							value = 2
+						}
+					}
+				}
+				add = {
+					value = 90
+					desc = nanbokucho_diarch_score_kanrei_heir_2
+				}
+			}
+			if = {
+				limit = {
+					title:k_shogunate_kanrei = {
+						place_in_line_of_succession = {
+							target = root
+							value = 3
+						}
+					}
+				}
+				add = {
+					value = 60
+					desc = nanbokucho_diarch_score_kanrei_heir_3
+				}
+			}
+			if = {
+				limit = {
+					title:k_shogunate_kanrei = {
+						place_in_line_of_succession = {
+							target = root
+							value = 4
+						}
+					}
+				}
+				add = {
+					value = 30
+					desc = nanbokucho_diarch_score_kanrei_heir_4
+				}
+			}
+		}
+		else = {
+			if = {
+				limit = { has_variable = nanbokucho_designated_regent_char }
+				add = {
+					value = 500
+					desc = nanbokucho_diarch_score_designated
+				}
+			}
+			add = diarchy_regent_succession_score_value
+		}
+	}
+
+	loyalty_score = {
+		add = diarchy_loyalty_score_type_regency_value
+	}
+
+	liege_modifier = {
+		name = from_diarch_stress_loss
+		stress_loss_mult = 0.3
+	}
+
+	diarch_modifier = {
+		name = to_diarch_stress_gain
+		stress_gain_mult = 0.3
+	}
+}

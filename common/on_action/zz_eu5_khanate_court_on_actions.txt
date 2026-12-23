@@ -1,0 +1,176 @@
+on_game_start = {
+	on_actions = {
+		eu5_khanate_court_game_start
+	}
+}
+
+on_title_gain = {
+	on_actions = {
+		eu5_khanate_court_title_change
+	}
+}
+
+on_title_gain_inheritance = {
+	on_actions = {
+		eu5_khanate_court_title_change
+	}
+}
+
+on_title_gain_usurpation = {
+	on_actions = {
+		eu5_khanate_court_title_change
+	}
+}
+
+on_title_lost = {
+	on_actions = {
+		eu5_khanate_court_title_lost
+	}
+}
+
+on_title_destroyed = {
+	on_actions = {
+		eu5_khanate_court_title_destroyed
+	}
+}
+
+on_death = {
+	on_actions = {
+		eu5_khanate_court_holder_death
+	}
+}
+
+quarterly_playable_pulse = {
+	on_actions = {
+		eu5_khanate_court_pulse
+	}
+}
+
+eu5_khanate_court_game_start = {
+	effect = {
+		eu5_sync_all_khanate_regent_flags_effect = yes
+	}
+}
+
+eu5_khanate_court_title_change = {
+	trigger = {
+		scope:title ?= {
+			OR = {
+				eu5_is_khanate_or_timurid_empire_title_trigger = yes
+				eu5_is_khanate_or_timurid_court_title_trigger = yes
+			}
+		}
+	}
+	effect = {
+		if = {
+			limit = { is_alive = yes }
+			eu5_sync_khanate_ceremonial_regent_flag_effect = yes
+		}
+		scope:previous_holder ?= {
+			if = {
+				limit = { is_alive = yes }
+				eu5_sync_khanate_ceremonial_regent_flag_effect = yes
+			}
+		}
+		scope:new_holder ?= {
+			if = {
+				limit = { is_alive = yes }
+				eu5_sync_khanate_ceremonial_regent_flag_effect = yes
+			}
+		}
+		eu5_sync_all_khanate_regent_flags_effect = yes
+	}
+}
+
+eu5_khanate_court_title_lost = {
+	trigger = {
+		scope:title ?= {
+			OR = {
+				eu5_is_khanate_or_timurid_empire_title_trigger = yes
+				eu5_is_khanate_or_timurid_court_title_trigger = yes
+			}
+		}
+	}
+	effect = {
+		if = {
+			limit = { is_alive = yes }
+			eu5_sync_khanate_ceremonial_regent_flag_effect = yes
+		}
+		scope:previous_holder ?= {
+			if = {
+				limit = { is_alive = yes }
+				eu5_sync_khanate_ceremonial_regent_flag_effect = yes
+			}
+		}
+		scope:new_holder ?= {
+			if = {
+				limit = { is_alive = yes }
+				eu5_sync_khanate_ceremonial_regent_flag_effect = yes
+			}
+		}
+		eu5_sync_all_khanate_regent_flags_effect = yes
+	}
+}
+
+eu5_khanate_court_title_destroyed = {
+	trigger = {
+		scope:landed_title ?= {
+			eu5_is_khanate_or_timurid_court_title_trigger = yes
+		}
+	}
+	effect = {
+		if = {
+			limit = { is_alive = yes }
+			eu5_sync_khanate_ceremonial_regent_flag_effect = yes
+		}
+		root.top_liege ?= {
+			if = {
+				limit = {
+					is_alive = yes
+					this != root
+				}
+				eu5_sync_khanate_ceremonial_regent_flag_effect = yes
+			}
+		}
+		eu5_sync_all_khanate_regent_flags_effect = yes
+	}
+}
+
+eu5_khanate_court_holder_death = {
+	trigger = {
+		OR = {
+			has_character_flag = ceremonial_regent_flag
+			has_character_flag = ceremonial_liege_flag
+			has_character_flag = eu5_khanate_ceremonial_regent_flag
+			any_held_title = {
+				OR = {
+					eu5_is_khanate_or_timurid_empire_title_trigger = yes
+					eu5_is_khanate_or_timurid_court_title_trigger = yes
+				}
+			}
+		}
+	}
+	effect = {
+		eu5_sync_all_khanate_regent_flags_effect = yes
+	}
+}
+
+eu5_khanate_court_pulse = {
+	trigger = {
+		any_held_title = {
+			OR = {
+				eu5_is_khanate_or_timurid_empire_title_trigger = yes
+				eu5_is_khanate_or_timurid_court_title_trigger = yes
+			}
+		}
+		OR = {
+			has_character_flag = ceremonial_regent_flag
+			has_character_flag = ceremonial_liege_flag
+			has_character_flag = eu5_khanate_ceremonial_regent_flag
+			eu5_is_khanate_ceremonial_regent_trigger = yes
+		}
+	}
+	effect = {
+		eu5_sync_khanate_ceremonial_regent_flag_effect = yes
+	}
+}

@@ -1,0 +1,314 @@
+## Shared road modifiers per tier
+#
+# Applies to every road, based on the tier it is currently at.
+# An entry with no 'type' applies to all roads that no other entry claims.
+# (road_modifiers_default used by code - do not remove)
+#
+# Each tier takes up to four blocks, all optional:
+#
+#	tier_3 = {
+#		modifier = { road_construction_speed = 0.1 }				# the road itself
+#		province_modifier = { monthly_civic_tax = 0.05 }			# provinces the road covers
+#		trade_route_modifier = { trade_capacity_add = 3 }			# routes that follow the road
+#		travel_modifier = { travel_speed = 30 }						# anyone travelling along it
+#	}
+#
+# The first three blocks at entry level apply at every tier. travel_modifier is per tier only.
+#
+road_modifiers_default = {
+	tier_1 = {
+		province_modifier = {
+			monthly_commerce_tax = 0.1
+			travel_danger = -2
+			prosperity_growth = 0.02
+		}
+		trade_route_modifier = {
+			trade_route_length_mult = 0.05
+		}
+		travel_modifier = { travel_speed_mult = 0.05 }
+		character_modifier = { movement_speed = 0.1 }
+	}
+
+	tier_2 = {
+		province_modifier = {
+			monthly_commerce_tax = 0.2
+			travel_danger = -4
+			prosperity_growth = 0.04
+		}
+		trade_route_modifier = {
+			trade_route_length_mult = 0.1
+		}
+		travel_modifier = { travel_speed_mult = 0.1 }
+		character_modifier = { movement_speed = 0.1 }
+	}
+
+	tier_3 = {
+		province_modifier = {
+			monthly_commerce_tax = 0.3
+			travel_danger = -6
+			province_size_baseline_add = 10
+			prosperity_growth = 0.06
+		}
+		trade_route_modifier = {
+			trade_route_length_mult = 0.15
+		}
+		travel_modifier = { travel_speed_mult = 0.15 }
+		character_modifier = { movement_speed = 0.15 }
+	}
+
+	tier_4 = {
+		province_modifier = {
+			monthly_commerce_tax = 0.4
+			travel_danger = -8
+			province_size_baseline_add = 15
+			prosperity_growth = 0.08
+		}
+		trade_route_modifier = {
+			trade_route_length_mult = 0.2
+		}
+		travel_modifier = { travel_speed_mult = 0.2 }
+		character_modifier = { movement_speed = 0.2 }
+	}
+
+	tier_5 = {
+		province_modifier = {
+			monthly_commerce_tax = 0.5
+			travel_danger = -10
+			province_size_baseline_add = 20
+			prosperity_growth = 0.1
+		}
+		trade_route_modifier = {
+			trade_route_length_mult = 0.25
+		}
+		travel_modifier = { travel_speed_mult = 0.25 }
+		character_modifier = { movement_speed = 0.25 }
+	}
+}
+
+# Sets for specific roads name them in 'type'. Unlisted tiers grant nothing.
+#specific_road_modifiers = {
+#	type = { road_key_01 road_key_02 }
+#	tier_5 = { trade_route_modifier = { trade_capacity_add = 8 } }
+#}
+
+# Roads linking the markets tracked by the Silk Road situation.
+# Claimed roads lose road_modifiers_default, so each tier repeats it, plus 0.02 trade_capacity_mult and -1 travel_danger per tier.
+silk_road_road_modifiers = {
+	type = {
+		eu5_global_land_00446 eu5_global_land_00448 eu5_global_land_00452 eu5_global_land_00457
+		eu5_global_land_00459 eu5_global_land_00510 eu5_global_land_00642 eu5_global_land_00649
+		eu5_global_land_00701 eu5_global_land_00706 eu5_global_land_00707 eu5_global_land_00708
+		eu5_global_land_00712 eu5_global_land_00717 eu5_global_land_00718 eu5_global_land_00731
+		eu5_global_land_00810 eu5_market_road_d_azerbaijan_d_kordestan eu5_market_road_d_badakhshan_d_upper_indus eu5_market_road_d_chuannan_d_kham
+		eu5_market_road_d_chuanxi_d_shaanxi eu5_market_road_d_eastern_khorasan_d_transoxiana eu5_market_road_d_eastern_khorasan_d_western_khorasan eu5_market_road_d_gansu_d_longyou
+		eu5_market_road_d_gansu_d_tarim eu5_market_road_d_kham_d_u eu5_market_road_d_nepal_d_ngari eu5_market_road_d_ngari_d_punjab
+		eu5_market_road_d_ngari_d_tarim eu5_market_road_d_punjab_d_upper_indus eu5_road_10021_10024 eu5_road_10021_10025
+		eu5_road_10077_10079 eu5_road_10078_10081 eu5_road_10079_10081 eu5_road_10110_10115
+		eu5_road_10115_10136 eu5_road_10135_10136 eu5_road_11158_11198 eu5_road_11198_11208
+		eu5_road_11208_11284 eu5_road_11226_11264 eu5_road_11284_11285 eu5_road_5430_5433
+		eu5_road_5430_5437 eu5_road_5433_5434 eu5_road_5434_6971 eu5_road_5437_5441
+		eu5_road_5438_6942 eu5_road_5440_5441 eu5_road_5440_5444 eu5_road_5444_6942
+		eu5_road_5468_5470 eu5_road_5468_5473 eu5_road_5469_5470 eu5_road_5469_5502
+		eu5_road_5471_5473 eu5_road_5500_5502 eu5_road_5536_5537 eu5_road_5536_5561
+		eu5_road_5537_5539 eu5_road_5538_5539 eu5_road_5561_5570 eu5_road_5570_5572
+		eu5_road_5598_5625 eu5_road_5598_5628 eu5_road_5619_5623 eu5_road_5623_5625
+		eu5_road_5628_6871 eu5_road_6536_6537 eu5_road_6536_6546 eu5_road_6537_6753
+		eu5_road_6541_6546 eu5_road_6703_6707 eu5_road_6703_6858 eu5_road_6707_6729
+		eu5_road_6723_6729 eu5_road_6723_6744 eu5_road_6737_6744 eu5_road_6739_6741
+		eu5_road_6739_6744 eu5_road_6741_6872 eu5_road_6870_6871 eu5_road_6870_6873
+		eu5_road_6872_6874 eu5_road_6873_6874 eu5_road_6971_6977 eu5_road_6974_6975
+		eu5_road_6974_6977 eu5_road_6975_11224 eu5_road_9530_9532 eu5_road_9532_9546
+		eu5_road_9536_9537 eu5_road_9537_9546 eu5_road_9548_10024 eu5_road_9645_9648
+		eu5_road_9648_9657 eu5_road_9656_9657 eu5_road_9695_10077 eu5_road_9800_9802
+		eu5_road_9802_9824 eu5_road_9816_9824 eu5_road_9993_10025
+	}
+
+	tier_1 = {
+		province_modifier = {
+			monthly_commerce_tax = 0.1
+			travel_danger = -3
+			prosperity_growth = 0.02
+		}
+		trade_route_modifier = {
+			trade_route_length_mult = 0.05
+			trade_capacity_mult = 0.02
+		}
+		travel_modifier = { travel_speed_mult = 0.05 }
+		character_modifier = { movement_speed = 0.1 }
+	}
+
+	tier_2 = {
+		province_modifier = {
+			monthly_commerce_tax = 0.2
+			travel_danger = -6
+			prosperity_growth = 0.04
+		}
+		trade_route_modifier = {
+			trade_route_length_mult = 0.1
+			trade_capacity_mult = 0.04
+		}
+		travel_modifier = { travel_speed_mult = 0.1 }
+		character_modifier = { movement_speed = 0.1 }
+	}
+
+	tier_3 = {
+		province_modifier = {
+			monthly_commerce_tax = 0.3
+			travel_danger = -9
+			province_size_baseline_add = 10
+			prosperity_growth = 0.06
+		}
+		trade_route_modifier = {
+			trade_route_length_mult = 0.15
+			trade_capacity_mult = 0.06
+		}
+		travel_modifier = { travel_speed_mult = 0.15 }
+		character_modifier = { movement_speed = 0.15 }
+	}
+
+	tier_4 = {
+		province_modifier = {
+			monthly_commerce_tax = 0.4
+			travel_danger = -12
+			province_size_baseline_add = 15
+			prosperity_growth = 0.08
+		}
+		trade_route_modifier = {
+			trade_route_length_mult = 0.2
+			trade_capacity_mult = 0.08
+		}
+		travel_modifier = { travel_speed_mult = 0.2 }
+		character_modifier = { movement_speed = 0.2 }
+	}
+
+	tier_5 = {
+		province_modifier = {
+			monthly_commerce_tax = 0.5
+			travel_danger = -15
+			province_size_baseline_add = 20
+			prosperity_growth = 0.1
+		}
+		trade_route_modifier = {
+			trade_route_length_mult = 0.25
+			trade_capacity_mult = 0.1
+		}
+		travel_modifier = { travel_speed_mult = 0.25 }
+		character_modifier = { movement_speed = 0.25 }
+	}
+}
+
+# Roads linking the other markets along the Silk Road arrows to the main route.
+# Claimed roads lose road_modifiers_default, so each tier repeats it, plus 0.01 trade_capacity_mult per tier.
+silk_road_branch_road_modifiers = {
+	type = {
+		eu5_global_land_00315 eu5_global_land_00319 eu5_global_land_00321 eu5_global_land_00328
+		eu5_global_land_00350 eu5_global_land_00351 eu5_global_land_00356 eu5_global_land_00439
+		eu5_global_land_00458 eu5_global_land_00465 eu5_global_land_00479 eu5_global_land_00535
+		eu5_global_land_00559 eu5_global_land_00661 eu5_global_land_00663 eu5_global_land_00728
+		eu5_global_land_00797 eu5_global_land_00798 eu5_global_land_00811 eu5_global_land_00813
+		eu5_market_road_d_arakhan_d_bengal eu5_market_road_d_armenia_d_azerbaijan eu5_market_road_d_armenia_d_georgia eu5_market_road_d_armenian_highlands_d_georgia
+		eu5_market_road_d_astrakhan_d_azov eu5_market_road_d_astrakhan_d_lower_yik eu5_market_road_d_awadh_d_bhojpur eu5_market_road_d_awadh_d_doab
+		eu5_market_road_d_azov_d_matrega eu5_market_road_d_bengal_d_mithila eu5_market_road_d_bengal_d_nepal eu5_market_road_d_bhojpur_d_doab
+		eu5_market_road_d_bhojpur_d_nepal eu5_market_road_d_chuandong_d_chuanxi eu5_market_road_d_chuandong_d_hubei eu5_market_road_d_dali_d_kham
+		eu5_market_road_d_desht_kipchak_d_khwarazm eu5_market_road_d_desht_kipchak_d_zhetysu eu5_market_road_d_doab_d_punjab eu5_market_road_d_georgia_d_matrega
+		eu5_market_road_d_georgia_d_pontus eu5_market_road_d_georgia_d_shirvan eu5_market_road_d_hebei_d_shandong eu5_market_road_d_hebei_d_yannan
+		eu5_market_road_d_henan_d_shaanxi eu5_market_road_d_huaidong_d_jiangnan eu5_market_road_d_huaixi_d_jiangnan eu5_market_road_d_hubei_d_hunan
+		eu5_market_road_d_jazira_d_levant eu5_market_road_d_jiangnan_d_jiangxi eu5_market_road_d_marmara_d_pontus eu5_market_road_d_mithila_d_nepal
+		eu5_market_road_d_nepal_d_tsang eu5_port_road_d_levant eu5_port_road_d_yannan eu5_road_11516_11517
+		eu5_road_11640_11645 eu5_road_11640_11647 eu5_road_11640_11654 eu5_road_11647_11648
+		eu5_road_11648_11879 eu5_road_11650_11651 eu5_road_11650_11749 eu5_road_11651_11652
+		eu5_road_11652_11654 eu5_road_11871_11880 eu5_road_11879_11880 eu5_road_14484_14498
+		eu5_road_14484_14562 eu5_road_14492_14496 eu5_road_14496_14497 eu5_road_14497_14498
+		eu5_road_14560_14563 eu5_road_14562_14563 eu5_road_3690_3698 eu5_road_3692_3695
+		eu5_road_3692_3698 eu5_road_3693_3695 eu5_road_3693_5723 eu5_road_5723_5740
+		eu5_road_5727_5744 eu5_road_5740_5743 eu5_road_5740_5747 eu5_road_5741_5743
+		eu5_road_5741_5821 eu5_road_5744_5747 eu5_road_5821_5823 eu5_road_5823_6023
+		eu5_road_5966_5969 eu5_road_5966_6008 eu5_road_5968_5969 eu5_road_5968_5994
+		eu5_road_5991_5994 eu5_road_5991_6854 eu5_road_6008_6010 eu5_road_6010_6035
+		eu5_road_6033_6034 eu5_road_6033_6035 eu5_road_6034_6036 eu5_road_6036_6078
+		eu5_road_6074_6075 eu5_road_6074_6094 eu5_road_6078_6082 eu5_road_6080_6082
+		eu5_road_6080_6138 eu5_road_6084_6088 eu5_road_6084_6122 eu5_road_6086_14560
+		eu5_road_6086_6089 eu5_road_6088_6089 eu5_road_6092_6094 eu5_road_6092_6097
+		eu5_road_6097_6109 eu5_road_6104_6124 eu5_road_6107_6108 eu5_road_6107_6113
+		eu5_road_6107_6139 eu5_road_6108_6109 eu5_road_6113_6127 eu5_road_6124_6128
+		eu5_road_6127_6128 eu5_road_6137_6138 eu5_road_6137_6139 eu5_road_6851_6854
+		eu5_road_8542_8545 eu5_road_8545_8632 eu5_road_8630_8632 eu5_road_8630_8650
+		eu5_road_8648_8651 eu5_road_8650_8651 eu5_road_8736_8741 eu5_road_8738_8741
+		eu5_road_8738_8801 eu5_road_8743_8805 eu5_road_8799_8801 eu5_road_8799_8805
+		eu5_road_9645_11327 eu5_road_9880_9892 eu5_road_9892_9914 eu5_road_9897_9904
+		eu5_road_9900_9901 eu5_road_9900_9914 eu5_road_9901_9904 eu5_road_9990_10012
+	}
+
+	tier_1 = {
+		province_modifier = {
+			monthly_commerce_tax = 0.1
+			travel_danger = -2
+			prosperity_growth = 0.02
+		}
+		trade_route_modifier = {
+			trade_route_length_mult = 0.05
+			trade_capacity_mult = 0.01
+		}
+		travel_modifier = { travel_speed_mult = 0.05 }
+		character_modifier = { movement_speed = 0.1 }
+	}
+
+	tier_2 = {
+		province_modifier = {
+			monthly_commerce_tax = 0.2
+			travel_danger = -4
+			prosperity_growth = 0.04
+		}
+		trade_route_modifier = {
+			trade_route_length_mult = 0.1
+			trade_capacity_mult = 0.02
+		}
+		travel_modifier = { travel_speed_mult = 0.1 }
+		character_modifier = { movement_speed = 0.1 }
+	}
+
+	tier_3 = {
+		province_modifier = {
+			monthly_commerce_tax = 0.3
+			travel_danger = -6
+			province_size_baseline_add = 10
+			prosperity_growth = 0.06
+		}
+		trade_route_modifier = {
+			trade_route_length_mult = 0.15
+			trade_capacity_mult = 0.03
+		}
+		travel_modifier = { travel_speed_mult = 0.15 }
+		character_modifier = { movement_speed = 0.15 }
+	}
+
+	tier_4 = {
+		province_modifier = {
+			monthly_commerce_tax = 0.4
+			travel_danger = -8
+			province_size_baseline_add = 15
+			prosperity_growth = 0.08
+		}
+		trade_route_modifier = {
+			trade_route_length_mult = 0.2
+			trade_capacity_mult = 0.04
+		}
+		travel_modifier = { travel_speed_mult = 0.2 }
+		character_modifier = { movement_speed = 0.2 }
+	}
+
+	tier_5 = {
+		province_modifier = {
+			monthly_commerce_tax = 0.5
+			travel_danger = -10
+			province_size_baseline_add = 20
+			prosperity_growth = 0.1
+		}
+		trade_route_modifier = {
+			trade_route_length_mult = 0.25
+			trade_capacity_mult = 0.05
+		}
+		travel_modifier = { travel_speed_mult = 0.25 }
+		character_modifier = { movement_speed = 0.25 }
+	}
+}

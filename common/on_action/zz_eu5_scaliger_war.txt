@@ -1,0 +1,26 @@
+﻿on_siege_completion = { on_actions = { eu5_scaliger_padua_occupied } }
+
+eu5_scaliger_padua_occupied = {
+	trigger = {
+		scope:barony = title:b_padova
+		scope:war ?= {
+			using_cb = eu5_scaliger_war_cb
+			is_attacker = root
+			NOT = { has_variable = eu5_padua_defected }
+		}
+		title:c_padua.holder ?= {
+			target_is_same_character_or_above = scope:war.primary_defender
+		}
+		OR = {
+			character:pad_marsiglio_carrara = { is_alive = yes }
+			title:c_merchant_eu5_ver_carrara.holder ?= {
+				is_alive = yes
+				dynasty = dynasty:carrara_dynasty
+			}
+		}
+	}
+	effect = {
+		scope:war = { save_scope_as = scaliger_war }
+		scope:war.primary_attacker = { trigger_event = eu5_scaliger.0001 }
+	}
+}

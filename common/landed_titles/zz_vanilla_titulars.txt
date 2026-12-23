@@ -417,17 +417,35 @@ e_jin = {
 
 }
 e_timurids = {
-	landless = yes
-	capital = c_gen_buamu_4
+	capital = c_samarkand
 	color = { 120 20 20 }
 	can_create = { always = no }
 	can_create_on_partition = { always = no }
 	no_automatic_claims = yes
-	ai_primary_priority = { add = -1000 }
 
 	can_use_nomadic_naming = no
 
 	definite_form = yes
+
+	personal_relation_entry = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					exists = scope:target
+					scope:vassal ?= scope:target
+				}
+				desc = japan_personal_relation_ceremonial_regent_same
+			}
+			triggered_desc = {
+				trigger = { exists = scope:vassal }
+				desc = japan_personal_relation_ceremonial_regent_other
+			}
+		}
+	}
+
+	personal_relation_vassal = {
+		has_title = title:k_west_chagatai_court
+	}
 
 }
 k_bosporan_kingdom = {
@@ -3249,7 +3267,7 @@ d_calabria = {
 }
 k_venice = {
 	landless = yes
-	capital = c_venice
+	capital = c_venezia
 	color = { 54 167 156 }
 	can_create = { always = no }
 	can_create_on_partition = { always = no }
@@ -9127,7 +9145,7 @@ k_nancho_throne = {
 
 k_chrysanthemum_throne = {
 	landless = yes
-	capital = c_gen_buamu_4
+	capital = c_yamashiro
 	color = { 96 3 42 }
 	can_create = { always = no }
 	can_create_on_partition = { always = no }

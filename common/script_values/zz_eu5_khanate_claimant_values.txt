@@ -1,0 +1,21 @@
+﻿# Supply the nominee expected by the vanilla claim-cost calculation.
+eu5_khanate_claimant_prestige_cost = {
+	if = {
+		limit = { exists = scope:war.var:eu5_khanate_war_nominee }
+		if = {
+			limit = { scope:war.var:eu5_khanate_war_nominee = { save_temporary_scope_as = claimant } }
+			value = claim_cb_prestige_cost
+		}
+	}
+	else_if = {
+		limit = { exists = scope:attacker.var:eu5_khanate_nominee }
+		if = {
+			limit = { scope:attacker.var:eu5_khanate_nominee = { save_temporary_scope_as = claimant } }
+			value = claim_cb_prestige_cost
+		}
+	}
+	else_if = {
+		limit = { exists = scope:claimant }
+		value = claim_cb_prestige_cost
+	}
+}
