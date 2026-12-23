@@ -48,8 +48,16 @@ eu5_reform_timurid_diwan_effect = {
 	eu5_timurid_diwan_settle_summary_effect = yes
 	if = {
 		limit = { exists = title:k_west_chagatai_court.holder }
+		title:k_west_chagatai_court.holder = { save_scope_as = former_west_chagatai_holder }
 		title:k_west_chagatai_court.holder = { destroy_title = title:k_west_chagatai_court }
 		hidden_effect = {
+			root = { eu5_sync_khanate_ceremonial_regent_flag_effect = yes }
+			scope:former_west_chagatai_holder ?= {
+				if = {
+					limit = { is_alive = yes }
+					eu5_sync_khanate_ceremonial_regent_flag_effect = yes
+				}
+			}
 			title:k_west_chagatai_court = {
 				if = {
 					limit = { has_variable = ceremonial_title }

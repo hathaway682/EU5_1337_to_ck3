@@ -130,25 +130,71 @@ eu5_khanate_claimant_fame_setup_effect = {
 	}
 }
 
-# Character scope. Synchronizes eu5_khanate_ceremonial_regent_flag with actual ceremonial court vassalage.
+# Character scope. Synchronizes vanilla ceremonial regent/liege flags with actual ceremonial court vassalage.
 eu5_sync_khanate_ceremonial_regent_flag_effect = {
 	if = {
-		limit = { eu5_is_khanate_ceremonial_regent_trigger = yes }
-		if = {
-			limit = { NOT = { has_character_flag = eu5_khanate_ceremonial_regent_flag } }
-			add_character_flag = eu5_khanate_ceremonial_regent_flag
-		}
-	}
-	else_if = {
 		limit = { has_character_flag = eu5_khanate_ceremonial_regent_flag }
 		remove_character_flag = eu5_khanate_ceremonial_regent_flag
 	}
+	if = {
+		limit = {
+			OR = {
+				eu5_is_khanate_ceremonial_regent_trigger = yes
+				tgp_is_ceremonial_regent_trigger = yes
+			}
+		}
+		if = {
+			limit = { NOT = { has_character_flag = ceremonial_regent_flag } }
+			add_character_flag = ceremonial_regent_flag
+		}
+		if = {
+			limit = { has_character_flag = ceremonial_liege_flag }
+			remove_character_flag = ceremonial_liege_flag
+		}
+		ceremonial_liege ?= {
+			if = {
+				limit = { NOT = { has_character_flag = ceremonial_liege_flag } }
+				add_character_flag = ceremonial_liege_flag
+			}
+			if = {
+				limit = { has_character_flag = ceremonial_regent_flag }
+				remove_character_flag = ceremonial_regent_flag
+			}
+		}
+	}
+	else_if = {
+		limit = { is_ceremonial_liege = yes }
+		if = {
+			limit = { NOT = { has_character_flag = ceremonial_liege_flag } }
+			add_character_flag = ceremonial_liege_flag
+		}
+		if = {
+			limit = { has_character_flag = ceremonial_regent_flag }
+			remove_character_flag = ceremonial_regent_flag
+		}
+	}
+	else = {
+		if = {
+			limit = { has_character_flag = ceremonial_regent_flag }
+			remove_character_flag = ceremonial_regent_flag
+		}
+		if = {
+			limit = { has_character_flag = ceremonial_liege_flag }
+			remove_character_flag = ceremonial_liege_flag
+		}
+	}
 }
 
-# Syncs all four khanate empire holders.
+# Syncs all khanate and Timurid empire/court title holders.
 eu5_sync_all_khanate_regent_flags_effect = {
 	title:e_golden_horde.holder ?= { eu5_sync_khanate_ceremonial_regent_flag_effect = yes }
 	title:e_ilkhanate.holder ?= { eu5_sync_khanate_ceremonial_regent_flag_effect = yes }
 	title:e_chagatai.holder ?= { eu5_sync_khanate_ceremonial_regent_flag_effect = yes }
 	title:e_mongolia.holder ?= { eu5_sync_khanate_ceremonial_regent_flag_effect = yes }
+	title:e_timurids.holder ?= { eu5_sync_khanate_ceremonial_regent_flag_effect = yes }
+	title:k_golden_horde_court.holder ?= { eu5_sync_khanate_ceremonial_regent_flag_effect = yes }
+	title:k_ilkhanate_court.holder ?= { eu5_sync_khanate_ceremonial_regent_flag_effect = yes }
+	title:k_chagatai_court.holder ?= { eu5_sync_khanate_ceremonial_regent_flag_effect = yes }
+	title:k_mongolia_court.holder ?= { eu5_sync_khanate_ceremonial_regent_flag_effect = yes }
+	title:k_west_chagatai_court.holder ?= { eu5_sync_khanate_ceremonial_regent_flag_effect = yes }
 }

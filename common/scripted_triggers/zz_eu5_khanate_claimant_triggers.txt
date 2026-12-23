@@ -134,5 +134,26 @@ eu5_is_khanate_ceremonial_regent_trigger = {
 			COURT = title:k_mongolia_court
 			CHARACTER = this
 		}
+		eu5_khanate_court_has_separate_vassal_holder_trigger = {
+			EMPIRE = title:e_timurids
+			COURT = title:k_west_chagatai_court
+			CHARACTER = this
+		}
+	}
+}
+
+# Title scope.
+eu5_is_khanate_or_timurid_empire_title_trigger = {
+	OR = {
+		eu5_is_claimant_khanate_title_trigger = yes
+		this = title:e_timurids
+	}
+}
+
+# Title scope.
+eu5_is_khanate_or_timurid_court_title_trigger = {
+	OR = {
+		eu5_is_claimant_khanate_court_title_trigger = yes
+		this = title:k_west_chagatai_court
 	}
 }
