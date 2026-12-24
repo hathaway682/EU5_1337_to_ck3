@@ -998,3 +998,148 @@ moh_hyw_reclaim_english_lands_decision = {
 		}
 	}
 }
+
+# 英格兰占比 > 70%：解锁《特鲁瓦条约》决议，指定英王为法兰西王位继承人并进入统一阶段
+moh_hyw_treaty_of_troyes_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/struggle_france_england_ending_england_decision.dds"
+	}
+	decision_group_type = major
+	sort_order = 85
+
+	is_shown = {
+		exists = situation:moh_hundred_years_war
+		moh_hyw_is_english_leader_trigger = yes
+		NOT = { has_global_variable = moh_hyw_troyes_signed }
+		NOT = { has_title = title:k_france }
+		NOT = {
+			situation:moh_hundred_years_war ?= {
+				situation_current_phase = moh_hyw_union
+			}
+		}
+	}
+
+	is_valid = {
+		custom_tooltip = {
+			text = moh_hyw_english_over_70_tt
+			situation:moh_hundred_years_war ?= {
+				moh_hyw_english_score_percentage > 70
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		is_adult = yes
+		is_imprisoned = no
+		exists = title:k_france.holder
+	}
+
+	cost = {
+		prestige = { value = 500 }
+	}
+
+	effect = {
+		set_global_variable = { name = moh_hyw_troyes_signed value = yes }
+		set_global_variable = { name = moh_hyw_troyes_heir value = root }
+		set_global_variable = { name = moh_hyw_troyes_france_king value = title:k_france.holder }
+		add_pressed_claim = title:k_france
+		custom_tooltip = moh_hyw_treaty_of_troyes_effect_tt
+		custom_tooltip = {
+			text = moh_hyw_phase_changed_to_moh_hyw_union_tt
+			situation:moh_hundred_years_war ?= {
+				moh_hyw_change_phase_effect = { PHASE = moh_hyw_union }
+			}
+		}
+		moh_hyw_add_involvement_effect = { AMOUNT = moh_hyw_involvement_interaction_value }
+	}
+
+	ai_check_interval = 12
+	ai_potential = {
+		exists = situation:moh_hundred_years_war
+		moh_hyw_is_english_leader_trigger = yes
+		NOT = { has_global_variable = moh_hyw_troyes_signed }
+	}
+	ai_will_do = { base = 100 }
+}
+
+# 法兰西占比 > 70%：解锁「把英国人推下海」决议，发动收回加莱（c_ponthieu）以外所有法国历史领土的战争
+moh_hyw_drive_english_out_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/struggle_france_england_ending_france_decision.dds"
+	}
+	decision_group_type = major
+	sort_order = 85
+
+	is_shown = {
+		exists = situation:moh_hundred_years_war
+		moh_hyw_is_french_leader_trigger = yes
+		exists = title:k_england.holder
+		NOT = { has_title = title:k_england }
+	}
+
+	is_valid = {
+		custom_tooltip = {
+			text = moh_hyw_french_over_70_tt
+			situation:moh_hundred_years_war ?= {
+				moh_hyw_french_score_percentage > 70
+			}
+		}
+		custom_tooltip = {
+			text = moh_hyw_english_holds_french_lands_tt
+			OR = {
+				any_county_in_region = {
+					region = MOH_Hundred_Years_War_struggle_region
+					NOT = { this = title:c_ponthieu }
+					title_province = {
+						NOT = { geographical_region = world_europe_west_britannia }
+					}
+					holder ?= {
+						OR = {
+							this = title:k_england.holder
+							any_liege_or_above = { this = title:k_england.holder }
+						}
+					}
+				}
+				title:k_france = {
+					any_de_jure_county = {
+						NOT = { this = title:c_ponthieu }
+						holder ?= {
+							OR = {
+								this = title:k_england.holder
+								any_liege_or_above = { this = title:k_england.holder }
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		is_adult = yes
+		is_imprisoned = no
+		NOT = { is_at_war_with = title:k_england.holder }
+	}
+
+	cost = {
+		prestige = { value = 500 }
+	}
+
+	effect = {
+		custom_tooltip = moh_hyw_drive_english_out_effect_tt
+		start_war = {
+			cb = moh_hyw_drive_english_out_cb
+			target = title:k_england.holder
+		}
+		moh_hyw_add_involvement_effect = { AMOUNT = moh_hyw_involvement_interaction_value }
+	}
+
+	ai_check_interval = 12
+	ai_potential = {
+		exists = situation:moh_hundred_years_war
+		moh_hyw_is_french_leader_trigger = yes
+		exists = title:k_england.holder
+		is_at_war = no
+	}
+	ai_will_do = { base = 100 }
+}

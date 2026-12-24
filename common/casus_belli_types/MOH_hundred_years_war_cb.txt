@@ -909,3 +909,126 @@ moh_hundred_years_war_french_county_reconquest_cb = {
 	war_name_base = "MOH_HYW_FRENCH_COUNTY_RECONQUEST_WAR_NAME_BASE"
 	cb_name = "MOH_HYW_FRENCH_COUNTY_RECONQUEST_CB_NAME"
 }
+
+# 法兰西「把英国人推下海」决议专用 CB：收回加莱（c_ponthieu）以外所有英格兰占据的法兰西历史领土
+moh_hyw_drive_english_out_cb = {
+	group = struggle
+	icon = individual_duchy_de_jure_cb
+	interface_priority = 90
+	war_name = "MOH_HYW_DRIVE_ENGLISH_OUT_WAR_NAME"
+	war_name_base = "MOH_HYW_DRIVE_ENGLISH_OUT_WAR_NAME_BASE"
+	cb_name = "MOH_HYW_DRIVE_ENGLISH_OUT_CB_NAME"
+
+	should_show_war_goal_subview = no
+	allow_hostages = no
+	transfer_behavior = transfer
+	on_primary_attacker_death = inherit
+	on_primary_defender_death = inherit
+	attacker_allies_inherit = yes
+	defender_allies_inherit = yes
+
+	attacker_score_from_occupation_scale = 150
+	attacker_score_from_battles_scale = 150
+	defender_score_from_battles_scale = 150
+	max_defender_score_from_occupation = 150
+	max_attacker_score_from_occupation = 150
+	defender_ticking_warscore_delay = { months = 6 }
+	defender_ticking_warscore = 0.1
+
+	allowed_for_character = {
+		always = no # 仅由「把英国人推下海」决议发起
+	}
+	allowed_against_character = {
+		always = yes
+	}
+
+	should_invalidate = {
+		NOT = { exists = situation:moh_hundred_years_war }
+	}
+	on_invalidated_desc = msg_de_jure_duchy_war_invalidated_message
+	on_invalidated = {}
+
+	on_declaration = { on_declared_war = yes }
+
+	on_victory_desc = moh_hyw_drive_english_out_victory_desc
+
+	on_victory = {
+		on_victory_aggressive_war_effect = yes
+		scope:attacker = { accolade_attacker_war_end_glory_gain_high_effect = yes }
+
+		create_title_and_vassal_change = {
+			type = conquest
+			save_scope_as = hyw_drive_out_change
+			add_claim_on_loss = yes
+		}
+		every_county_in_region = {
+			region = MOH_Hundred_Years_War_struggle_region
+			limit = {
+				NOT = { this = title:c_ponthieu }
+				title_province = {
+					NOT = { geographical_region = world_europe_west_britannia }
+				}
+				holder ?= {
+					OR = {
+						this = scope:defender
+						any_liege_or_above = { this = scope:defender }
+					}
+				}
+			}
+			change_title_holder = {
+				holder = scope:attacker
+				change = scope:hyw_drive_out_change
+			}
+		}
+		title:k_france = {
+			every_de_jure_county = {
+				limit = {
+					NOT = { this = title:c_ponthieu }
+					holder ?= {
+						OR = {
+							this = scope:defender
+							any_liege_or_above = { this = scope:defender }
+						}
+					}
+				}
+				change_title_holder = {
+					holder = scope:attacker
+					change = scope:hyw_drive_out_change
+				}
+			}
+		}
+		resolve_title_and_vassal_change = scope:hyw_drive_out_change
+
+		scope:attacker = {
+			add_prestige_experience = major_prestige_value
+		}
+		modify_allies_of_participants_fame_values = {
+			WINNER = scope:attacker
+			FAME_BASE = major_prestige_value
+			IS_RELIGIOUS_WAR = no
+			WINNER_ALLY_FAME_SCALE = 1
+			LOSER_ALLY_FAME_SCALE = 1
+		}
+	}
+
+	on_white_peace_desc = de_jure_cb_white_peace_desc
+	on_white_peace = {
+		on_white_peace_effect = yes
+		scope:attacker = { add_prestige = -250 }
+	}
+
+	on_defeat_desc = de_jure_cb_defeat_desc
+	on_defeat = {
+		on_defeat_aggressive_war_effect = yes
+		scope:defender = { accolade_defender_war_end_glory_gain_high_effect = yes }
+		scope:attacker = {
+			pay_short_term_gold_reparations_effect = { GOLD_VALUE = 3 }
+			add_prestige = -500
+		}
+		scope:defender = {
+			add_prestige_war_defender_effect = { PRESTIGE_VALUE = major_prestige_value }
+		}
+	}
+
+	ai_can_target_all_titles = { always = no }
+}

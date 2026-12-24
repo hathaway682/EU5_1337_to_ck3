@@ -312,3 +312,40 @@ MOH_hyw_on_title_gain = {
 		}
 	}
 }
+
+# 特鲁瓦条约：当法王在统一阶段去世时，由条约指定的英王继承法兰西王国
+on_death = {
+	on_actions = { MOH_hyw_on_troyes_king_death }
+}
+
+MOH_hyw_on_troyes_king_death = {
+	trigger = {
+		exists = situation:moh_hundred_years_war
+		has_global_variable = moh_hyw_troyes_signed
+		exists = global_var:moh_hyw_troyes_france_king
+		exists = global_var:moh_hyw_troyes_heir
+		this = global_var:moh_hyw_troyes_france_king
+		has_title = title:k_france
+		global_var:moh_hyw_troyes_heir = { is_alive = yes }
+		situation:moh_hundred_years_war ?= {
+			situation_current_phase = moh_hyw_union
+		}
+	}
+	effect = {
+		global_var:moh_hyw_troyes_heir = { save_scope_as = troyes_new_king }
+		remove_global_variable = moh_hyw_troyes_france_king
+		remove_global_variable = moh_hyw_troyes_heir
+		create_title_and_vassal_change = {
+			type = inheritance
+			save_scope_as = troyes_inheritance_change
+			add_claim_on_loss = yes
+		}
+		title:k_france = {
+			change_title_holder = {
+				holder = scope:troyes_new_king
+				change = scope:troyes_inheritance_change
+			}
+		}
+		resolve_title_and_vassal_change = scope:troyes_inheritance_change
+	}
+}
