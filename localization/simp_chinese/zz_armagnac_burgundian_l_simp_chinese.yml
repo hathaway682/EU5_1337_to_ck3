@@ -1,0 +1,111 @@
+﻿l_simp_chinese:
+ # 游戏规则：法王疯狂事件
+ rule_ab_french_king_madness_rule: "法兰西国王疯狂事件"
+ setting_ab_french_king_madness_always: "总是触发"
+ setting_ab_french_king_madness_always_desc: "无论法兰西国王由玩家还是 AI 扮演，1392 年后处于停息或冲突阶段时都会高概率触发林间发狂与燃烧舞会事件。"
+ setting_ab_french_king_madness_ai_only: "仅 AI 触发"
+ setting_ab_french_king_madness_ai_only_desc: "仅在法兰西国王由 AI 扮演时才会触发林间发狂与燃烧舞会事件；玩家担任法王时不会强制发狂。"
+ setting_ab_french_king_madness_disabled: "不触发"
+ setting_ab_french_king_madness_disabled_desc: "关闭脚本触发的法王疯狂事件（若法王自然进入摄政时期，仍可能引发勃艮第与阿马尼亚克派内战）。"
+
+ # CB 本地化
+ armagnac_burgundian_regency_cb_war_name: "法兰西摄政权之战"
+ armagnac_burgundian_regency_cb_victory_desc: "[attacker.GetShortUIName]夺取了法兰西摄政之位，朝堂局势随之改写。"
+ armagnac_burgundian_regency_cb_white_peace_desc: "双方暂歇兵戈，但裂痕并未弥合。"
+ armagnac_burgundian_regency_cb_defeat_desc: "[defender.GetShortUIName]守住了摄政大权，压制住了挑战者。"
+
+ # 0001 AI法王突发精神错乱（参考原版精神错乱/附身事件文风）
+ armagnac_burgundian.0001.t: "阴影里的铁蹄"
+ armagnac_burgundian.0001.desc: "林间的太阳烫得发白，蝉鸣像针一样扎进耳朵里。忽然，“叮”地一声——有人掉了长矛？还是……#EMP 他们动起来了#!？！树影里那些原本熟悉的侍卫一张张扭曲成了陌生的叛徒，嘴里喊着我听不清的哑谜，眼神冷得像刀尖！\n\n我抽剑策马冲了出去，可四周的树干转啊转啊，到底哪张脸才是#EMP 真的#!？等我再次闻到马鞍上的汗味时，几双发抖的手正死死按着我的胳膊……他们看着我，好像我的身子里住进了什么别的东西。"
+ armagnac_burgundian.0001.a: "嘘——你们听不见吗？他们在那儿！"
+
+ # 0002 燃烧舞会（Bal des Ardents，参考原版精神错乱/附身事件文风）
+ armagnac_burgundian.0002.t: "火舌与舞步"
+ armagnac_burgundian.0002.desc: "松脂的气味好熟悉……我在哪儿闻过？不对，等等，厅堂的门怎么在我眼前越缩越小？火把晃了一晃，亚麻毛皮上骤然炸开了亮得刺眼的火海——尖叫声、热浪、烧焦的味道一齐涌进喉咙，我张开嘴，却什么也喊不出来！\n\n有什么东西死死攥住了我的胸口，把我拖回了黑暗里。等我睁开眼时，大臣们正低着头不敢看我，我只觉得头疼欲裂……连手里的权杖也重得再也抬不起来了。"
+ armagnac_burgundian.0002.a: "谁在笑……把火扑灭，把印信拿走吧……"
+ armagnac_burgundian.0002.a.tt: "法兰西将进入摄政时期，并由宫廷重臣执掌摄政之位。"
+
+ # 0003 第一幕：摄政权之争
+ armagnac_burgundian.0003.t: "摄政之位的争夺"
+ armagnac_burgundian.0003.desc: "议事厅里的争吵已经压不住了。[burgundian_leader.GetTitledFirstName]与[armagnac_leader.GetTitledFirstName]各自带着亲信守在长桌两侧，一个怒斥国库空虚、税赋横行，一个反唇相讥对方私蓄党羽、觊觎王权。\n\n众臣都在等我表态，究竟把摄政的重任托付给哪一位。"
+ armagnac_burgundian.0003.a: "继续由[armagnac_leader.GetFirstName]主持国政。"
+ armagnac_burgundian.0003.a.tt: "[armagnac_leader.GetFirstName]将稳固摄政地位，两大家族结为世仇。"
+ armagnac_burgundian.0003.b: "改由[burgundian_leader.GetFirstName]接掌摄政。"
+ armagnac_burgundian.0003.b.tt: "[burgundian_leader.GetFirstName]将成为新的摄政，两大家族结为世仇。"
+ armagnac_burgundian.0003.c: "两位都退一步，朝廷经不起你们这样争斗。"
+
+ # 家族世仇与宿敌描述
+ ab_house_feud_desc: "因争夺法兰西摄政大权，两大家族结下了不共戴天的世仇。"
+ ab_regency_rival_reason: "[TARGET_CHARACTER.GetShortUIName]与[CHARACTER.GetShortUIName]因争夺法兰西摄政大权反目成仇。"
+
+ # 0004 第二幕：暗杀得手 / 密谋败露（参考高师直与足利直义）
+ armagnac_burgundian.0004.t.killed: "巴黎街头喋血"
+ armagnac_burgundian.0004.t.exposed: "刺杀密谋败露"
+ armagnac_burgundian.0004.desc.killed: "急报传进王宫时，议事厅里瞬间死一般寂静。[ab_rival_leader.GetTitledFirstName]昨夜在回府的石板街上遇刺身亡，凶手连夜逃之夭夭。\n\n满朝文武心里都明白，这场血案绝不只是寻常仇杀——法兰西两派最后的体面已经彻底撕破了。"
+ armagnac_burgundian.0004.desc.exposed: "[informant.GetTitledFirstName]神色凝重地快步走进厅内，压低声音向我禀报：“陛下，我们在城里截获了一批行刺的密探。他们招供的幕后主使，正是[ab_assassin_actor.GetTitledFirstName]——目标就是[ab_rival_leader.GetTitledFirstName]。”\n\n消息根本捂不住，另一派的兵马已经在城外开始集结了。"
+ armagnac_burgundian.0004.desc.exposed_fallback: "密探在巴黎城里截获了一桩尚未得手的刺杀阴谋：有人暗中买凶，准备在夜路上除掉[ab_rival_leader.GetTitledFirstName]。\n\n消息传开后，两派再无回旋余地，整座朝堂已然滑向内战边缘。"
+ armagnac_burgundian.0004.a: "事已至此，再也拦不住了……"
+ armagnac_burgundian.0004.a.tt: "法兰西随即爆发争夺摄政权的内战。"
+
+ # 0006 第四幕：蒙特罗桥会谈
+ armagnac_burgundian.0006.t: "蒙特罗桥上的会谈"
+ armagnac_burgundian.0006.desc: "桥面狭窄，河风刺骨。[burgundian_leader.GetTitledFirstName]就在栅栏另一侧，四周全是彼此紧盯着的甲士。我们说好是来谈停战、弥合法兰西的裂痕的——可贴身侍卫已经悄悄把手按在了剑柄上，只等我点一个头。\n\n这一次见面，究竟是握手言和，还是让宿怨在桥板上彻底了断？"
+ armagnac_burgundian.0006.a: "就在桥上解决他！"
+ armagnac_burgundian.0006.a.tt: "[burgundian_leader.GetFirstName]将遇刺身亡，新的勃艮第统治者将立即脱离法国独立并倒向英格兰阵营。"
+ armagnac_burgundian.0006.b: "放下兵刃，法兰西再也流不起血了。"
+ armagnac_burgundian.0006.b.tt: "双方达成和解，关系显著改善。"
+
+ # 0007 英王视角：乘虚而入
+ armagnac_burgundian.0007.t: "法兰西自相残杀"
+ armagnac_burgundian.0007.desc: "探马飞报，巴黎街头流血之后，法兰西的两大权贵派系已经彻底撕破脸皮、举兵内斗。\n\n对岸的朝堂如今四分五裂，正是最虚弱的时候。若趁现在出手资助[burgundian_leader.GetTitledFirstName]并重燃战火，我们或许能一举夺回乃至扩大在大陆上的基业。"
+ armagnac_burgundian.0007.a: "立刻送去军饷，趁虚发动入侵！"
+ armagnac_burgundian.0007.a.tt: "向[burgundian_leader.GetFirstName]提供资助，并将停息中的百年战争推进至入侵阶段。"
+ armagnac_burgundian.0007.b: "先冷眼旁观，等他们两败俱伤。"
+
+ # 0008 广播：勃艮第倒向英格兰
+ armagnac_burgundian.0008.t: "勃艮第与英格兰结盟"
+ armagnac_burgundian.0008.desc: "蒙特罗桥上的血迹还没干，震撼西欧的消息便已传遍各国：[ab_defecting_burgundy.GetFullName]怒斥法兰西王室背信弃义，正式宣布脱离法王统治，转身与英格兰站到了同一面旗帜之下。\n\n整场百年战争的格局，从这一刻起彻底改写。"
+ armagnac_burgundian.0008.a: "一场更大的风暴要来了。"
+ armagnac_burgundian.0008.a.tt: "[ab_defecting_burgundy.GetFirstName]已独立并加入英格兰阵营。"
+
+ # 0009 法兰西封臣站队
+ armagnac_burgundian.0009.t: "巴黎的战书"
+ armagnac_burgundian.0009.desc: "两位权贵各自派来了信使，书信里的措辞同样强硬。[ab_war_attacker.GetTitledFirstName]誓言扫清奸佞、重整摄政；[ab_war_defender.GetTitledFirstName]则宣称奉王命讨伐叛逆、护卫王座。\n\n我的领地就在这片动荡之中，是押上兵马跟着其中一方搏个前程，还是暂且闭门观望？"
+ armagnac_burgundian.0009.a: "支持[ab_war_attacker.GetFirstName]。"
+ armagnac_burgundian.0009.a.tt: "你将加入进攻方参加这场摄政内战。"
+ armagnac_burgundian.0009.b: "支持[ab_war_defender.GetFirstName]。"
+ armagnac_burgundian.0009.b.tt: "你将加入防守方参加这场摄政内战。"
+ armagnac_burgundian.0009.c: "暂守中立，静观局势变化。"
+
+ # 0010 法国封臣通知：法王林间失心疯
+ armagnac_burgundian.0010.t: "关于国王的疯癫传闻"
+ armagnac_burgundian.0010.desc: "来自巴黎的信使压低声音带来了骇人的消息：就在前几天行军途中，[ab_french_king.GetTitledFirstName]突然神智错乱，对着空气挥剑砍向自己的护卫，直到精疲力竭才被人按倒。\n\n宫里都在悄悄议论，国王是不是被什么#EMP 不干净的东西#!缠上了。朝堂之上，已经有人开始打起摄政权的算盘。"
+ armagnac_burgundian.0010.a: "愿主护佑法兰西的王冠……"
+
+ # 0011 法国封臣通知：燃烧舞会与摄政开启
+ armagnac_burgundian.0011.t: "巴黎的火海"
+ armagnac_burgundian.0011.desc: "王宫里的化装舞会酿成了惨剧：几名贵族的松脂礼服被火把点燃，整座厅堂化作火海。[ab_french_king.GetTitledFirstName]虽被救出，却彻底惊惧失控，再也无法亲自理政。\n\n宗亲与重臣们已经接管了王室印信，正式开启摄政——巴黎的风向，怕是要彻底变了。"
+ armagnac_burgundian.0011.a: "这恐怕只是更大乱局的开始。"
+ armagnac_burgundian.0011.a.tt: "法兰西已正式进入摄政时期。"
+
+ # 0012 法国封臣通知：摄政人选确定、两派结成世仇
+ armagnac_burgundian.0012.t: "摄政之位已定，朝堂暗潮汹涌"
+ armagnac_burgundian.0012.desc: "巴黎刚传出新任摄政的任命消息，各地便已议论纷纷。[burgundian_leader.GetTitledFirstName]与[armagnac_leader.GetTitledFirstName]彻底决裂，两大家族的世仇摆到了明面上。\n\n看起来，这场围绕摄政权的风波远没有结束。"
+ armagnac_burgundian.0012.a: "但愿别闹到动刀兵的地步。"
+
+ # 0013 法国封臣通知：暗杀得手 / 密谋败露
+ armagnac_burgundian.0013.t.killed: "巴黎血案震惊全国"
+ armagnac_burgundian.0013.t.exposed: "巴黎暗杀密谋败露"
+ armagnac_burgundian.0013.desc.killed: "消息如野火般传遍法兰西：[ab_rival_leader.GetTitledFirstName]昨夜在巴黎街头遇刺身亡，满城哗然。\n\n所有人都在猜测凶手背后的主使，两派之间的最后一点克制彻底崩塌了。"
+ armagnac_burgundian.0013.desc.exposed: "来自巴黎的密报令人脊背发凉：[ab_assassin_actor.GetTitledFirstName]暗中买凶刺杀[ab_rival_leader.GetTitledFirstName]的图谋刚刚被人揭穿。\n\n消息根本捂不住，另一派的旗帜已经升起来了。"
+ armagnac_burgundian.0013.a: "法兰西恐怕要陷入内战了。"
+
+ # 0014 法国间接/神职封臣通知：摄政内战爆发
+ armagnac_burgundian.0014.t: "摄政内战爆发"
+ armagnac_burgundian.0014.desc: "战火终于从巴黎烧向了全国。[ab_war_attacker.GetTitledFirstName]与[ab_war_defender.GetTitledFirstName]围绕法兰西摄政权正式兵戎相见，各地领主纷纷被迫选边站队。\n\n无论哪一方笑到最后，受苦的恐怕都是这片土地。"
+ armagnac_burgundian.0014.a: "愿主保佑这片受苦的国土。"
+
+ # 0015 法国封臣通知：蒙特罗桥和解
+ armagnac_burgundian.0015.t: "蒙特罗桥达成和解"
+ armagnac_burgundian.0015.desc: "让人松了一口气的消息从蒙特罗桥传来：法王一方与[burgundian_leader.GetTitledFirstName]在桥头放下兵刃，达成和解。\n\n这场撕裂法兰西的摄政内争，总算暂时画上了句号。"
+ armagnac_burgundian.0015.a: "总算等来了一点好消息。"

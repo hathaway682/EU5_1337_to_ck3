@@ -1,0 +1,847 @@
+namespace = armagnac_burgundian
+
+### 勃艮第派与阿马尼亚克派内战事件链（结合 CK3 原生 regency 摄政机制） ###
+# 0001  (AI法王) 突发精神错乱（确保历史危机能够稳定触发）
+# 0002  (AI法王) 燃烧舞会（Bal des Ardents），强制开启原生 regency 摄政并指任 diarch
+# 0003  第一幕：摄政权之争（读写 diarch/diarchy_swing，开启原生家族世仇与谋杀密谋）
+# 0004  第二幕：暗杀得手 / 密谋败露（由 on_death / on_scheme_discovered 触发，参考高师直与足利直义）
+# 0005  第三幕：(隐藏) 正式开启摄政内战、派发封臣站队与英王介入
+# 0006  第四幕：蒙特罗桥会谈（复刻 1419 年刺杀，引爆勃艮第独立倒向英格兰）
+# 0007  英王视角：法兰西两派内讧（乘虚而入，可切入 moh_hyw_invasion）
+# 0008  全体百年战争玩家参与者广播：勃艮第脱离法国、倒向英格兰
+# 0009  法兰西直属封臣站队事件（不搞临时独立，直接 add_attacker / add_defender）
+# 0010  法国封臣通知：法王林间失心疯
+# 0011  法国封臣通知：燃烧舞会与摄政开启
+# 0012  法国封臣通知：摄政人选确定、两派结成世仇
+# 0013  法国封臣通知：暗杀得手 / 密谋败露
+# 0014  法国间接封臣通知：摄政内战爆发
+# 0015  法国封臣通知：蒙特罗桥和解
+###############################################################################
+
+# 0001 — AI 法王突发精神错乱（对应 1392 年勒芒森林发狂）
+armagnac_burgundian.0001 = {
+	type = character_event
+	title = armagnac_burgundian.0001.t
+	desc = armagnac_burgundian.0001.desc
+	theme = intrigue
+	override_background = { reference = army_camp }
+
+	left_portrait = {
+		character = root
+		animation = shock
+	}
+
+	trigger = {
+		is_alive = yes
+		this = title:k_france.holder
+	}
+
+	immediate = {
+		save_scope_as = ab_french_king
+		add_trait = lunatic_1
+		set_global_variable = { name = ab_french_king_mad value = yes }
+		every_vassal_or_below = {
+			limit = { is_ai = no }
+			trigger_event = {
+				id = armagnac_burgundian.0010
+				days = { 3 10 }
+			}
+		}
+	}
+
+	option = {
+		name = armagnac_burgundian.0001.a
+		trigger_event = {
+			id = armagnac_burgundian.0002
+			days = { 60 180 }
+		}
+	}
+}
+
+# 0002 — 燃烧舞会（Bal des Ardents），让 AI 法王进入原生 regency 摄政
+armagnac_burgundian.0002 = {
+	type = character_event
+	title = armagnac_burgundian.0002.t
+	desc = armagnac_burgundian.0002.desc
+	theme = death
+	override_background = { reference = throne_room }
+
+	left_portrait = {
+		character = root
+		animation = grief
+	}
+
+	trigger = {
+		is_alive = yes
+		this = title:k_france.holder
+		has_global_variable = ab_french_king_mad
+	}
+
+	immediate = {
+		save_scope_as = ab_french_king
+		ab_resolve_faction_leaders_effect = yes
+		if = {
+			limit = { NOT = { has_diarchy_type = regency } }
+			try_start_diarchy = regency
+		}
+		if = {
+			limit = { has_diarchy_type = regency }
+			if = {
+				limit = { exists = scope:armagnac_leader }
+				set_diarch = scope:armagnac_leader
+				set_global_variable = { name = ab_regent_side value = flag:armagnac }
+			}
+			else_if = {
+				limit = { exists = scope:burgundian_leader }
+				set_diarch = scope:burgundian_leader
+				set_global_variable = { name = ab_regent_side value = flag:burgundian }
+			}
+			set_diarchy_swing = 60
+		}
+		set_global_variable = { name = ab_civil_war_started value = yes }
+		every_vassal_or_below = {
+			limit = { is_ai = no }
+			trigger_event = {
+				id = armagnac_burgundian.0011
+				days = { 3 10 }
+			}
+		}
+	}
+
+	option = {
+		name = armagnac_burgundian.0002.a
+		custom_tooltip = armagnac_burgundian.0002.a.tt
+		trigger_event = {
+			id = armagnac_burgundian.0003
+			days = { 30 60 }
+		}
+	}
+}
+
+# 0003 — 第一幕：摄政权之争（读写原版 diarch 与 diarchy_swing）
+armagnac_burgundian.0003 = {
+	type = character_event
+	title = armagnac_burgundian.0003.t
+	desc = armagnac_burgundian.0003.desc
+	theme = realm
+	override_background = { reference = council_chamber }
+
+	left_portrait = {
+		character = root
+		animation = pondering
+	}
+	right_portrait = {
+		character = scope:burgundian_leader
+		animation = disapproval
+	}
+	lower_right_portrait = scope:armagnac_leader
+
+	trigger = {
+		is_alive = yes
+		this = title:k_france.holder
+		has_diarchy_type = regency
+	}
+
+	immediate = {
+		ab_resolve_faction_leaders_effect = yes
+	}
+
+	# A：维持现任摄政（偏向阿马尼亚克/奥尔良派）
+	option = {
+		name = armagnac_burgundian.0003.a
+		custom_tooltip = armagnac_burgundian.0003.a.tt
+
+		if = {
+			limit = { exists = scope:armagnac_leader }
+			set_diarch = scope:armagnac_leader
+			change_diarchy_swing = 10
+			set_global_variable = { name = ab_regent_side value = flag:armagnac }
+		}
+		if = {
+			limit = {
+				exists = scope:burgundian_leader
+				exists = scope:armagnac_leader
+			}
+			scope:burgundian_leader = {
+				if = {
+					limit = { NOT = { has_relation_nemesis = scope:armagnac_leader } }
+					set_relation_nemesis = {
+						reason = ab_regency_rival_reason
+						target = scope:armagnac_leader
+					}
+				}
+			}
+			if = {
+				limit = {
+					exists = scope:burgundian_leader.house
+					exists = scope:armagnac_leader.house
+					scope:burgundian_leader.house != scope:armagnac_leader.house
+				}
+				scope:burgundian_leader.house = {
+					set_house_relation = {
+						target = scope:armagnac_leader.house
+						level = feud
+						description = ab_house_feud_desc
+					}
+				}
+			}
+			hidden_effect = {
+				if = {
+					limit = {
+						scope:burgundian_leader = {
+							is_ai = yes
+							is_alive = yes
+							is_imprisoned = no
+							can_start_scheme = { type = murder target_character = scope:armagnac_leader }
+						}
+					}
+					scope:burgundian_leader = {
+						start_scheme = { type = murder target_character = scope:armagnac_leader }
+					}
+				}
+			}
+		}
+		every_vassal_or_below = {
+			limit = {
+				is_ai = no
+				NOT = { this = scope:burgundian_leader }
+				NOT = { this = scope:armagnac_leader }
+			}
+			trigger_event = {
+				id = armagnac_burgundian.0012
+				days = { 3 8 }
+			}
+		}
+
+		ai_chance = { base = 65 }
+	}
+
+	# B：改换勃艮第派执掌摄政
+	option = {
+		name = armagnac_burgundian.0003.b
+		custom_tooltip = armagnac_burgundian.0003.b.tt
+
+		if = {
+			limit = { exists = scope:burgundian_leader }
+			set_diarch = scope:burgundian_leader
+			set_diarchy_swing = 50
+			set_global_variable = { name = ab_regent_side value = flag:burgundian }
+		}
+		if = {
+			limit = {
+				exists = scope:burgundian_leader
+				exists = scope:armagnac_leader
+			}
+			scope:armagnac_leader = {
+				if = {
+					limit = { NOT = { has_relation_nemesis = scope:burgundian_leader } }
+					set_relation_nemesis = {
+						reason = ab_regency_rival_reason
+						target = scope:burgundian_leader
+					}
+				}
+			}
+			if = {
+				limit = {
+					exists = scope:armagnac_leader.house
+					exists = scope:burgundian_leader.house
+					scope:armagnac_leader.house != scope:burgundian_leader.house
+				}
+				scope:armagnac_leader.house = {
+					set_house_relation = {
+						target = scope:burgundian_leader.house
+						level = feud
+						description = ab_house_feud_desc
+					}
+				}
+			}
+			hidden_effect = {
+				if = {
+					limit = {
+						scope:armagnac_leader = {
+							is_ai = yes
+							is_alive = yes
+							is_imprisoned = no
+							can_start_scheme = { type = murder target_character = scope:burgundian_leader }
+						}
+					}
+					scope:armagnac_leader = {
+						start_scheme = { type = murder target_character = scope:burgundian_leader }
+					}
+				}
+			}
+		}
+		every_vassal_or_below = {
+			limit = {
+				is_ai = no
+				NOT = { this = scope:burgundian_leader }
+				NOT = { this = scope:armagnac_leader }
+			}
+			trigger_event = {
+				id = armagnac_burgundian.0012
+				days = { 3 8 }
+			}
+		}
+
+		ai_chance = { base = 25 }
+	}
+
+	# C：强行调停（外交 >= 15）
+	option = {
+		name = armagnac_burgundian.0003.c
+		trigger = { diplomacy >= 15 }
+		skill = diplomacy
+
+		add_prestige = 100
+		if = {
+			limit = { has_diarchy_type = regency }
+			change_diarchy_swing = -10
+		}
+
+		ai_chance = { base = 10 }
+	}
+}
+
+# 0004 — 第二幕：刺杀得手 / 密谋败露（参考高师直与足利直义，由原生 on_death / on_scheme_discovered 触发）
+armagnac_burgundian.0004 = {
+	type = character_event
+	title = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { has_global_variable = ab_assassination_succeeded }
+				desc = armagnac_burgundian.0004.t.killed
+			}
+			desc = armagnac_burgundian.0004.t.exposed
+		}
+	}
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { has_global_variable = ab_assassination_succeeded }
+				desc = armagnac_burgundian.0004.desc.killed
+			}
+			triggered_desc = {
+				trigger = { exists = scope:informant }
+				desc = armagnac_burgundian.0004.desc.exposed
+			}
+			desc = armagnac_burgundian.0004.desc.exposed_fallback
+		}
+	}
+	theme = intrigue
+	override_background = { reference = council_chamber }
+
+	left_portrait = {
+		character = root
+		animation = shock
+	}
+	right_portrait = {
+		character = scope:informant
+		trigger = { exists = scope:informant }
+		animation = worry
+	}
+	lower_left_portrait = scope:ab_assassin_actor
+	lower_right_portrait = scope:ab_rival_leader
+
+	trigger = {
+		is_alive = yes
+		this = title:k_france.holder
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				cp:councillor_spymaster ?= {
+					is_alive = yes
+					NOT = { this = root }
+					NOT = { this = scope:ab_assassin_actor }
+					NOT = { this = scope:ab_rival_leader }
+				}
+			}
+			cp:councillor_spymaster = {
+				save_scope_as = informant
+			}
+		}
+		every_vassal_or_below = {
+			limit = {
+				is_ai = no
+				NOT = { this = scope:ab_assassin_actor }
+				NOT = { this = scope:ab_rival_leader }
+			}
+			trigger_event = {
+				id = armagnac_burgundian.0013
+				days = { 2 7 }
+			}
+		}
+	}
+
+	# A：两派撕破脸皮，内战全面爆发
+	option = {
+		name = armagnac_burgundian.0004.a
+		custom_tooltip = armagnac_burgundian.0004.a.tt
+
+		trigger_event = {
+			id = armagnac_burgundian.0005
+			days = { 5 10 }
+		}
+	}
+}
+
+# 0005 — 第三幕：(隐藏) 正式开启摄政内战、派发封臣站队与英王介入
+armagnac_burgundian.0005 = {
+	hidden = yes
+
+	trigger = {
+		exists = title:k_france.holder
+		title:k_france.holder = { is_alive = yes }
+	}
+
+	immediate = {
+		ab_resolve_faction_leaders_effect = yes
+		if = {
+			limit = {
+				exists = scope:burgundian_leader
+				exists = scope:armagnac_leader
+				scope:burgundian_leader = { is_alive = yes }
+				scope:armagnac_leader = { is_alive = yes }
+				NOT = { scope:burgundian_leader = scope:armagnac_leader }
+			}
+			# 由在野方对掌权方发起摄政内战
+			if = {
+				limit = {
+					global_var:ab_regent_side ?= flag:burgundian
+				}
+				scope:armagnac_leader = { save_scope_as = ab_war_attacker }
+				scope:burgundian_leader = { save_scope_as = ab_war_defender }
+			}
+			else = {
+				scope:burgundian_leader = { save_scope_as = ab_war_attacker }
+				scope:armagnac_leader = { save_scope_as = ab_war_defender }
+			}
+
+			set_global_variable = { name = ab_civil_war_active value = yes }
+			scope:ab_war_attacker = {
+				start_war = {
+					cb = armagnac_burgundian_regency_cb
+					target = scope:ab_war_defender
+				}
+				random_character_war = {
+					limit = { using_cb = armagnac_burgundian_regency_cb }
+					save_scope_as = ab_civil_war
+				}
+			}
+
+			# 法王直属有地封臣站队（不搞临时独立，直接 add_attacker / add_defender）
+			if = {
+				limit = { exists = scope:ab_civil_war }
+				title:k_france.holder = {
+					every_vassal = {
+						limit = {
+							is_alive = yes
+							is_landed = yes
+							NOT = { government_has_flag = government_is_theocracy }
+							NOT = { this = scope:ab_war_attacker }
+							NOT = { this = scope:ab_war_defender }
+						}
+						trigger_event = {
+							id = armagnac_burgundian.0009
+							days = { 3 10 }
+						}
+					}
+					every_vassal_or_below = {
+						limit = {
+							is_ai = no
+							NOT = { this = scope:ab_war_attacker }
+							NOT = { this = scope:ab_war_defender }
+							OR = {
+								NOT = { liege = title:k_france.holder }
+								government_has_flag = government_is_theocracy
+							}
+						}
+						trigger_event = {
+							id = armagnac_burgundian.0014
+							days = { 3 10 }
+						}
+					}
+				}
+			}
+
+			# 通知英格兰国王：乘虚而入
+			if = {
+				limit = {
+					exists = title:k_england.holder
+					title:k_england.holder = { is_alive = yes }
+				}
+				title:k_england.holder = {
+					trigger_event = {
+						id = armagnac_burgundian.0007
+						days = { 10 20 }
+					}
+				}
+			}
+		}
+	}
+}
+
+# 0006 — 第四幕：蒙特罗桥会谈（复刻 1419 年刺杀，引爆勃艮第独立倒向英格兰）
+armagnac_burgundian.0006 = {
+	type = character_event
+	title = armagnac_burgundian.0006.t
+	desc = armagnac_burgundian.0006.desc
+	theme = intrigue
+	override_background = { reference = courtyard }
+
+	left_portrait = {
+		character = root
+		animation = pondering
+	}
+	right_portrait = {
+		character = scope:burgundian_leader
+		animation = disapproval
+	}
+
+	trigger = {
+		NOT = { has_global_variable = ab_burgundy_defected }
+		exists = scope:burgundian_leader
+		scope:burgundian_leader = { is_alive = yes }
+	}
+
+	# A（历史线）：桥上伏兵刺杀勃艮第领袖 → 新公爵直接独立并倒向英格兰阵营！
+	option = {
+		name = armagnac_burgundian.0006.a
+		custom_tooltip = armagnac_burgundian.0006.a.tt
+
+		scope:burgundian_leader = {
+			death = {
+				death_reason = death_murder
+				killer = root
+			}
+		}
+		ab_burgundy_defects_to_england_effect = yes
+
+		ai_chance = { base = 70 }
+	}
+
+	# B：诚意和解，平息内争
+	option = {
+		name = armagnac_burgundian.0006.b
+		custom_tooltip = armagnac_burgundian.0006.b.tt
+
+		add_piety = 100
+		scope:burgundian_leader = {
+			add_opinion = {
+				target = root
+				modifier = grateful_opinion
+				opinion = 35
+			}
+		}
+		title:k_france.holder ?= {
+			every_vassal_or_below = {
+				limit = {
+					is_ai = no
+					NOT = { this = root }
+					NOT = { this = scope:burgundian_leader }
+				}
+				trigger_event = {
+					id = armagnac_burgundian.0015
+					days = { 3 8 }
+				}
+			}
+		}
+
+		ai_chance = { base = 30 }
+	}
+}
+
+# 0007 — 英王视角：法兰西两派内讧（乘虚而入）
+armagnac_burgundian.0007 = {
+	type = character_event
+	title = armagnac_burgundian.0007.t
+	desc = armagnac_burgundian.0007.desc
+	theme = war
+	override_background = { reference = council_chamber }
+
+	left_portrait = {
+		character = root
+		animation = personality_bold
+	}
+	right_portrait = {
+		character = scope:burgundian_leader
+		animation = personality_honorable
+	}
+
+	# A：资助勃艮第派并趁机发动入侵（停息阶段直接切入 moh_hyw_invasion）
+	option = {
+		name = armagnac_burgundian.0007.a
+		custom_tooltip = armagnac_burgundian.0007.a.tt
+
+		remove_short_term_gold = 150
+		scope:burgundian_leader ?= {
+			add_gold = 150
+			add_opinion = {
+				target = root
+				modifier = grateful_opinion
+				opinion = 30
+			}
+		}
+		if = {
+			limit = { exists = situation:moh_hundred_years_war }
+			moh_hyw_enter_invasion_effect = yes
+			moh_hyw_untargeted_catalyst_effect = { CATALYST = catalyst_moh_hyw_side_changed_to_english }
+		}
+
+		ai_chance = { base = 85 }
+	}
+
+	# B：静观其变
+	option = {
+		name = armagnac_burgundian.0007.b
+		add_prestige = 50
+
+		ai_chance = { base = 15 }
+	}
+}
+
+# 0008 — 广播：勃艮第脱离法国、倒向英格兰阵营
+armagnac_burgundian.0008 = {
+	type = character_event
+	title = armagnac_burgundian.0008.t
+	desc = armagnac_burgundian.0008.desc
+	theme = war
+	override_background = { reference = throne_room }
+
+	left_portrait = {
+		character = root
+		animation = pondering
+	}
+	right_portrait = {
+		character = scope:ab_defecting_burgundy
+		animation = personality_bold
+	}
+
+	option = {
+		name = armagnac_burgundian.0008.a
+		custom_tooltip = armagnac_burgundian.0008.a.tt
+	}
+}
+
+# 0009 — 法兰西直属封臣站队事件
+armagnac_burgundian.0009 = {
+	type = character_event
+	title = armagnac_burgundian.0009.t
+	desc = armagnac_burgundian.0009.desc
+	theme = war
+	override_background = { reference = army_camp }
+
+	left_portrait = {
+		character = root
+		animation = pondering
+	}
+	right_portrait = {
+		character = scope:ab_war_attacker
+		animation = marshal
+	}
+	lower_right_portrait = scope:ab_war_defender
+
+	trigger = {
+		exists = scope:ab_civil_war
+		scope:ab_civil_war = { is_war_ended = no }
+		NOT = { is_at_war_with = scope:ab_war_defender }
+		NOT = { is_at_war_with = scope:ab_war_attacker }
+	}
+
+	# A：支持发起挑战的一方
+	option = {
+		name = armagnac_burgundian.0009.a
+		custom_tooltip = armagnac_burgundian.0009.a.tt
+
+		scope:ab_civil_war = {
+			add_attacker = root
+		}
+
+		ai_chance = {
+			base = 25
+			modifier = {
+				add = 30
+				opinion = { target = scope:ab_war_attacker value >= 25 }
+			}
+		}
+	}
+
+	# B：支持现任摄政一方
+	option = {
+		name = armagnac_burgundian.0009.b
+		custom_tooltip = armagnac_burgundian.0009.b.tt
+
+		scope:ab_civil_war = {
+			add_defender = root
+		}
+
+		ai_chance = {
+			base = 30
+			modifier = {
+				add = 30
+				opinion = { target = scope:ab_war_defender value >= 25 }
+			}
+		}
+	}
+
+	# C：暂守中立
+	option = {
+		name = armagnac_burgundian.0009.c
+		add_prestige = -25
+
+		ai_chance = { base = 45 }
+	}
+}
+
+# 0010 — 法国封臣通知：法王林间失心疯
+armagnac_burgundian.0010 = {
+	type = character_event
+	title = armagnac_burgundian.0010.t
+	desc = armagnac_burgundian.0010.desc
+	theme = intrigue
+	override_background = { reference = army_camp }
+
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	right_portrait = {
+		character = scope:ab_french_king
+		animation = shock
+	}
+
+	option = {
+		name = armagnac_burgundian.0010.a
+	}
+}
+
+# 0011 — 法国封臣通知：燃烧舞会与摄政开启
+armagnac_burgundian.0011 = {
+	type = character_event
+	title = armagnac_burgundian.0011.t
+	desc = armagnac_burgundian.0011.desc
+	theme = death
+	override_background = { reference = throne_room }
+
+	left_portrait = {
+		character = root
+		animation = shock
+	}
+	right_portrait = {
+		character = scope:ab_french_king
+		animation = grief
+	}
+
+	option = {
+		name = armagnac_burgundian.0011.a
+		custom_tooltip = armagnac_burgundian.0011.a.tt
+	}
+}
+
+# 0012 — 法国封臣通知：摄政人选确定、两派结成世仇
+armagnac_burgundian.0012 = {
+	type = character_event
+	title = armagnac_burgundian.0012.t
+	desc = armagnac_burgundian.0012.desc
+	theme = realm
+	override_background = { reference = council_chamber }
+
+	left_portrait = {
+		character = root
+		animation = pondering
+	}
+	right_portrait = {
+		character = scope:burgundian_leader
+		animation = disapproval
+	}
+	lower_right_portrait = scope:armagnac_leader
+
+	option = {
+		name = armagnac_burgundian.0012.a
+	}
+}
+
+# 0013 — 法国封臣通知：暗杀得手 / 密谋败露
+armagnac_burgundian.0013 = {
+	type = character_event
+	title = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { has_global_variable = ab_assassination_succeeded }
+				desc = armagnac_burgundian.0013.t.killed
+			}
+			desc = armagnac_burgundian.0013.t.exposed
+		}
+	}
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { has_global_variable = ab_assassination_succeeded }
+				desc = armagnac_burgundian.0013.desc.killed
+			}
+			desc = armagnac_burgundian.0013.desc.exposed
+		}
+	}
+	theme = intrigue
+	override_background = { reference = council_chamber }
+
+	left_portrait = {
+		character = root
+		animation = shock
+	}
+	right_portrait = {
+		character = scope:ab_rival_leader
+		animation = worry
+	}
+	lower_left_portrait = scope:ab_assassin_actor
+
+	option = {
+		name = armagnac_burgundian.0013.a
+	}
+}
+
+# 0014 — 法国间接/神职封臣通知：摄政内战爆发
+armagnac_burgundian.0014 = {
+	type = character_event
+	title = armagnac_burgundian.0014.t
+	desc = armagnac_burgundian.0014.desc
+	theme = war
+	override_background = { reference = army_camp }
+
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	right_portrait = {
+		character = scope:ab_war_attacker
+		animation = marshal
+	}
+	lower_right_portrait = scope:ab_war_defender
+
+	option = {
+		name = armagnac_burgundian.0014.a
+	}
+}
+
+# 0015 — 法国封臣通知：蒙特罗桥和解
+armagnac_burgundian.0015 = {
+	type = character_event
+	title = armagnac_burgundian.0015.t
+	desc = armagnac_burgundian.0015.desc
+	theme = realm
+	override_background = { reference = courtyard }
+
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+	right_portrait = {
+		character = scope:burgundian_leader
+		animation = personality_content
+	}
+
+	option = {
+		name = armagnac_burgundian.0015.a
+	}
+}

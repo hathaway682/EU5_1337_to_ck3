@@ -38,13 +38,17 @@ moh_hyw_change_phase_effect = {
 	}
 }
 
-# Situation scope. No longer shifts by power percentage; enters Union if England holds France,
-# and breaks Union back to Contention if the treaty king dies or no longer rules England without holding France.
+# Situation scope. Enters Union if England holds France or either side reaches 70% score share;
+# breaks Union back to Contention if the treaty king dies or leaves without holding France or 70% share.
 moh_hyw_monthly_phase_review_effect = {
 	if = {
 		limit = {
 			NOT = { situation_current_phase = moh_hyw_union }
-			title:k_england.holder ?= { has_title = title:k_france }
+			OR = {
+				title:k_england.holder ?= { has_title = title:k_france }
+				moh_hyw_english_score_percentage >= 70
+				moh_hyw_french_score_percentage >= 70
+			}
 		}
 		moh_hyw_change_phase_effect = { PHASE = moh_hyw_union }
 	}
@@ -53,6 +57,8 @@ moh_hyw_monthly_phase_review_effect = {
 			situation_current_phase = moh_hyw_union
 			has_variable = moh_hyw_union_ruler
 			NOT = { title:k_england.holder ?= { has_title = title:k_france } }
+			moh_hyw_english_score_percentage < 70
+			moh_hyw_french_score_percentage < 70
 		}
 		if = {
 			limit = {

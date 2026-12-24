@@ -1,0 +1,91 @@
+# 勃艮第派与阿马尼亚克派内战专用宣战理由（争夺法兰西摄政权，不强夺封地）
+armagnac_burgundian_regency_cb = {
+	icon = dissolution_war
+	group = civil_war
+	interface_priority = 80
+	war_name = "armagnac_burgundian_regency_cb_war_name"
+
+	on_victory_desc = armagnac_burgundian_regency_cb_victory_desc
+	on_white_peace_desc = armagnac_burgundian_regency_cb_white_peace_desc
+	on_defeat_desc = armagnac_burgundian_regency_cb_defeat_desc
+	on_invalidated_desc = msg_invalidate_war_title
+
+	check_attacker_inheritance_validity = no
+	on_primary_attacker_death = inherit
+	on_primary_defender_death = inherit
+	transfer_behavior = transfer
+	attacker_allies_inherit = yes
+	defender_allies_inherit = yes
+	allow_hostages = no
+
+	max_attacker_score_from_battles = 100
+	max_defender_score_from_battles = 100
+	max_attacker_score_from_occupation = 150
+	max_defender_score_from_occupation = 150
+	attacker_ticking_warscore_delay = { months = 6 }
+	defender_ticking_warscore_delay = { months = 6 }
+	defender_ticking_warscore = 0.1
+
+	allowed_for_character = {
+		always = no # 仅由事件链发起，避免平时出现在宣战面板
+	}
+
+	allowed_against_character = {
+		always = yes
+	}
+
+	should_invalidate = {
+		OR = {
+			NOT = { exists = title:k_france.holder }
+			scope:attacker = { is_alive = no }
+			scope:defender = { is_alive = no }
+		}
+	}
+
+	on_victory = {
+		remove_global_variable = ab_civil_war_active
+		title:k_france.holder ?= {
+			if = {
+				limit = { has_diarchy_type = regency }
+				set_diarch = scope:attacker
+				set_diarchy_swing = 60
+			}
+		}
+		if = {
+			limit = {
+				scope:attacker = { has_character_flag = ab_is_burgundian_leader }
+			}
+			set_global_variable = { name = ab_regent_side value = flag:burgundian }
+		}
+		else = {
+			set_global_variable = { name = ab_regent_side value = flag:armagnac }
+		}
+		ab_trigger_montreau_bridge_effect = yes
+	}
+
+	on_white_peace = {
+		remove_global_variable = ab_civil_war_active
+		ab_trigger_montreau_bridge_effect = yes
+	}
+
+	on_defeat = {
+		remove_global_variable = ab_civil_war_active
+		title:k_france.holder ?= {
+			if = {
+				limit = { has_diarchy_type = regency }
+				set_diarch = scope:defender
+				change_diarchy_swing = 15
+			}
+		}
+		ab_trigger_montreau_bridge_effect = yes
+	}
+
+	on_invalidated = {
+		remove_global_variable = ab_civil_war_active
+	}
+
+	ai_can_target_all_titles = {
+		always = no
+	}
+	should_show_war_goal_subview = no
+}

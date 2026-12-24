@@ -1,0 +1,190 @@
+# 勃艮第派与阿马尼亚克派内战辅助脚本效果
+
+# 动态确定两派领袖（勃艮第优先 d_burgundy，阿马尼亚克优先 c_orleanais / c_armagnac，缺失时按兵力回退）
+ab_resolve_faction_leaders_effect = {
+	title:k_france.holder ?= {
+		save_scope_as = ab_french_king
+
+		# 1. 勃艮第派领袖
+		if = {
+			limit = {
+				exists = title:d_burgundy.holder
+				title:d_burgundy.holder = {
+					is_alive = yes
+					is_landed = yes
+					NOT = { this = scope:ab_french_king }
+					any_liege_or_above = { this = scope:ab_french_king }
+				}
+			}
+			title:d_burgundy.holder = {
+				save_scope_as = burgundian_leader
+			}
+		}
+		else = {
+			ordered_vassal = {
+				limit = {
+					is_alive = yes
+					is_landed = yes
+					NOT = { government_has_flag = government_is_theocracy }
+				}
+				order_by = max_military_strength
+				save_scope_as = burgundian_leader
+			}
+		}
+
+		# 2. 阿马尼亚克派领袖
+		if = {
+			limit = {
+				exists = title:c_orleanais.holder
+				title:c_orleanais.holder = {
+					is_alive = yes
+					is_landed = yes
+					NOT = { this = scope:ab_french_king }
+					NOT = { this = scope:burgundian_leader }
+					any_liege_or_above = { this = scope:ab_french_king }
+				}
+			}
+			title:c_orleanais.holder = {
+				save_scope_as = armagnac_leader
+			}
+		}
+		else_if = {
+			limit = {
+				exists = title:c_armagnac.holder
+				title:c_armagnac.holder = {
+					is_alive = yes
+					is_landed = yes
+					NOT = { this = scope:ab_french_king }
+					NOT = { this = scope:burgundian_leader }
+					any_liege_or_above = { this = scope:ab_french_king }
+				}
+			}
+			title:c_armagnac.holder = {
+				save_scope_as = armagnac_leader
+			}
+		}
+		else = {
+			ordered_vassal = {
+				limit = {
+					is_alive = yes
+					is_landed = yes
+					NOT = { government_has_flag = government_is_theocracy }
+					NOT = { this = scope:burgundian_leader }
+				}
+				order_by = max_military_strength
+				save_scope_as = armagnac_leader
+			}
+		}
+	}
+
+	if = {
+		limit = { exists = scope:burgundian_leader }
+		scope:burgundian_leader = { add_character_flag = ab_is_burgundian_leader }
+		set_global_variable = { name = ab_burgundian_leader value = scope:burgundian_leader }
+	}
+	if = {
+		limit = { exists = scope:armagnac_leader }
+		scope:armagnac_leader = { add_character_flag = ab_is_armagnac_leader }
+		set_global_variable = { name = ab_armagnac_leader value = scope:armagnac_leader }
+	}
+}
+
+# 战后转入蒙特罗桥会谈（只触发一次）
+ab_trigger_montreau_bridge_effect = {
+	if = {
+		limit = {
+			NOT = { has_global_variable = ab_montreau_bridge_triggered }
+			NOT = { has_global_variable = ab_burgundy_defected }
+		}
+		set_global_variable = { name = ab_montreau_bridge_triggered value = yes }
+		ab_resolve_faction_leaders_effect = yes
+		if = {
+			limit = {
+				exists = title:k_france.holder
+				title:k_france.holder = { is_alive = yes }
+			}
+			title:k_france.holder = {
+				trigger_event = {
+					id = armagnac_burgundian.0006
+					days = { 15 45 }
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				exists = scope:armagnac_leader
+				scope:armagnac_leader = { is_alive = yes }
+			}
+			scope:armagnac_leader = {
+				trigger_event = {
+					id = armagnac_burgundian.0006
+					days = { 15 45 }
+				}
+			}
+		}
+	}
+}
+
+# 勃艮第直接脱离法国独立并倒向英格兰阵营
+ab_burgundy_defects_to_england_effect = {
+	if = {
+		limit = { NOT = { has_global_variable = ab_burgundy_defected } }
+		set_global_variable = { name = ab_burgundy_defected value = yes }
+
+		if = {
+			limit = {
+				exists = title:d_burgundy.holder
+				title:d_burgundy.holder = { is_alive = yes }
+			}
+			title:d_burgundy.holder = {
+				save_scope_as = ab_defecting_burgundy
+			}
+		}
+		else_if = {
+			limit = {
+				exists = global_var:ab_burgundian_leader
+				global_var:ab_burgundian_leader = { is_alive = yes }
+			}
+			global_var:ab_burgundian_leader = {
+				save_scope_as = ab_defecting_burgundy
+			}
+		}
+
+		scope:ab_defecting_burgundy ?= {
+			if = {
+				limit = {
+					is_independent_ruler = no
+					exists = title:k_france.holder
+					any_liege_or_above = { this = title:k_france.holder }
+				}
+				create_title_and_vassal_change = {
+					type = independency
+					save_scope_as = ab_burgundy_indep_change
+					add_claim_on_loss = no
+				}
+				becomes_independent = {
+					change = scope:ab_burgundy_indep_change
+				}
+				resolve_title_and_vassal_change = scope:ab_burgundy_indep_change
+			}
+			if = {
+				limit = { exists = situation:moh_hundred_years_war }
+				moh_hyw_set_side_effect = { SIDE = english }
+				moh_hyw_untargeted_catalyst_effect = { CATALYST = catalyst_moh_hyw_side_changed_to_english }
+			}
+		}
+
+		if = {
+			limit = { exists = situation:moh_hundred_years_war }
+			situation:moh_hundred_years_war = {
+				every_situation_participant = {
+					limit = { is_ai = no }
+					trigger_event = {
+						id = armagnac_burgundian.0008
+						days = 1
+					}
+				}
+			}
+		}
+	}
+}

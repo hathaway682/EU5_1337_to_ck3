@@ -1,0 +1,152 @@
+# 勃艮第派与阿马尼亚克派内战触发钩子
+# 1) 根据游戏规则 ab_french_king_madness_rule（总是触发 / 仅 AI / 不触发），1392 年起按高概率触发「突发精神错乱」→「燃烧舞会」强制进入摄政；
+# 2) 无论法王为玩家或 AI，只要处于原生 regency 摄政状态，即触发摄政权之争与内战事件链。
+
+on_yearly_playable = {
+	on_actions = {
+		zz_armagnac_burgundian_ai_madness_check
+		zz_armagnac_burgundian_regency_start_check
+	}
+}
+
+zz_armagnac_burgundian_ai_madness_check = {
+	trigger = {
+		NOT = { has_game_rule = ab_french_king_madness_disabled }
+		OR = {
+			has_game_rule = ab_french_king_madness_always
+			is_ai = yes
+		}
+		current_year >= 1392
+		exists = situation:moh_hundred_years_war
+		this = title:k_france.holder
+		is_landed = yes
+		is_adult = yes
+		is_imprisoned = no
+		NOT = { has_global_variable = ab_madness_triggered }
+		NOT = { has_global_variable = ab_civil_war_started }
+		NOR = {
+			has_trait = lunatic_1
+			has_trait = lunatic_genetic
+			has_trait = incapable
+			has_diarchy_type = regency
+		}
+		situation:moh_hundred_years_war ?= {
+			OR = {
+				situation_current_phase = moh_hyw_truce
+				situation_current_phase = moh_hyw_contention
+			}
+		}
+	}
+	effect = {
+		random = {
+			chance = 50
+			set_global_variable = { name = ab_madness_triggered value = yes }
+			trigger_event = {
+				id = armagnac_burgundian.0001
+				days = { 15 90 }
+			}
+		}
+	}
+}
+
+zz_armagnac_burgundian_regency_start_check = {
+	trigger = {
+		current_year >= 1395
+		exists = situation:moh_hundred_years_war
+		this = title:k_france.holder
+		is_landed = yes
+		NOT = { has_global_variable = ab_civil_war_started }
+		has_diarchy_type = regency
+		any_vassal = {
+			count >= 2
+			is_alive = yes
+			is_landed = yes
+			NOT = { government_has_flag = government_is_theocracy }
+		}
+		situation:moh_hundred_years_war ?= {
+			OR = {
+				situation_current_phase = moh_hyw_truce
+				situation_current_phase = moh_hyw_contention
+			}
+		}
+	}
+	effect = {
+		random = {
+			chance = 80
+			set_global_variable = { name = ab_civil_war_started value = yes }
+			trigger_event = {
+				id = armagnac_burgundian.0003
+				days = { 15 60 }
+			}
+		}
+	}
+}
+
+# 参考高师直与足利直义：用原生刺杀密谋被揭露触发事件
+on_scheme_discovered = {
+	on_actions = { zz_ab_on_murder_scheme_discovered }
+}
+
+zz_ab_on_murder_scheme_discovered = {
+	trigger = {
+		exists = situation:moh_hundred_years_war
+		has_global_variable = ab_civil_war_started
+		NOT = { has_global_variable = ab_assassination_event_fired }
+		NOT = { has_global_variable = ab_civil_war_active }
+		scheme_type = murder
+		OR = {
+			AND = {
+				scheme_owner ?= { has_character_flag = ab_is_burgundian_leader }
+				scheme_target_character ?= { has_character_flag = ab_is_armagnac_leader }
+			}
+			AND = {
+				scheme_owner ?= { has_character_flag = ab_is_armagnac_leader }
+				scheme_target_character ?= { has_character_flag = ab_is_burgundian_leader }
+			}
+		}
+		title:k_france.holder ?= { is_alive = yes }
+	}
+	effect = {
+		set_global_variable = { name = ab_assassination_event_fired value = yes }
+		scheme_owner = { save_scope_as = ab_assassin_actor }
+		scheme_target_character = { save_scope_as = ab_rival_leader }
+		title:k_france.holder = {
+			trigger_event = {
+				id = armagnac_burgundian.0004
+				days = 1
+			}
+		}
+	}
+}
+
+# 参考高师直与足利直义：对应派系领袖被暗杀身亡时触发事件
+on_death = {
+	on_actions = { zz_ab_on_faction_leader_death }
+}
+
+zz_ab_on_faction_leader_death = {
+	trigger = {
+		exists = situation:moh_hundred_years_war
+		has_global_variable = ab_civil_war_started
+		NOT = { has_global_variable = ab_assassination_event_fired }
+		NOT = { has_global_variable = ab_civil_war_active }
+		death_reason = death_murder
+		OR = {
+			has_character_flag = ab_is_burgundian_leader
+			has_character_flag = ab_is_armagnac_leader
+		}
+		title:k_france.holder ?= { is_alive = yes }
+	}
+	effect = {
+		set_global_variable = { name = ab_assassination_event_fired value = yes }
+		set_global_variable = { name = ab_assassination_succeeded value = yes }
+		save_scope_as = ab_rival_leader
+		scope:killer ?= { save_scope_as = ab_assassin_actor }
+		title:k_france.holder = {
+			trigger_event = {
+				id = armagnac_burgundian.0004
+				days = 1
+			}
+		}
+	}
+}
