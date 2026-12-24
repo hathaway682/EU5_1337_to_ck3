@@ -1,0 +1,918 @@
+namespace = breton_succession
+
+### 布列塔尼继承战争事件链 ######################################################
+# 0001  法王：康弗朗判词（裁定布卢瓦系或蒙福尔系继承布列塔尼）
+# 0002  英王：让·德·蒙福尔渡海求援（决定是否出兵支持蒙福尔夺回布列塔尼）
+# 0003  法王：布列塔尼战火燃起（选择是否拨付军费增援布卢瓦的查理）
+# 0004  英王：法王认可蒙福尔继承（告知英王布列塔尼并未爆发分裂）
+###################################################################################
+
+# 0001 — 法王视角：康弗朗判词
+breton_succession.0001 = {
+	type = character_event
+	title = breton_succession.0001.t
+	desc = breton_succession.0001.desc
+	theme = realm
+	override_background = { reference = throne_room }
+
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:breton_charles
+		animation = beg
+	}
+	lower_left_portrait = scope:breton_jeanne
+	lower_right_portrait = scope:breton_montfort
+
+	immediate = {
+		character:bri_charles_chatillon = { save_scope_as = breton_charles }
+		character:bri_janed_penthievre = { save_scope_as = breton_jeanne }
+		character:mon_jean_montfort = { save_scope_as = breton_montfort }
+		title:k_england.holder = { save_scope_as = breton_england_king }
+
+		# 确保查理与让娜已经成婚（史实 1337.6.4，早于预设 1340 年条目时补齐）
+		if = {
+			limit = {
+				scope:breton_charles = {
+					is_alive = yes
+					NOT = { is_spouse_of = scope:breton_jeanne }
+					is_married = no
+				}
+				scope:breton_jeanne = {
+					is_alive = yes
+					is_married = no
+				}
+			}
+			scope:breton_charles = {
+				marry = scope:breton_jeanne
+			}
+		}
+	}
+
+	# 选项 A（历史线）：裁定布卢瓦的查理与让娜继承公国
+	option = {
+		name = breton_succession.0001.a
+		custom_tooltip = breton_succession.0001.a.tt
+
+		create_title_and_vassal_change = {
+			type = granted
+			save_scope_as = breton_title_change
+			add_claim_on_loss = no
+		}
+		title:d_brittany = {
+			change_title_holder = {
+				holder = scope:breton_charles
+				change = scope:breton_title_change
+			}
+		}
+		title:c_rennais = {
+			change_title_holder = {
+				holder = scope:breton_charles
+				change = scope:breton_title_change
+			}
+		}
+		title:c_nantais = {
+			change_title_holder = {
+				holder = scope:breton_charles
+				change = scope:breton_title_change
+			}
+		}
+		resolve_title_and_vassal_change = scope:breton_title_change
+
+		create_title_and_vassal_change = {
+			type = swear_fealty
+			save_scope_as = breton_liege_change
+			add_claim_on_loss = no
+		}
+		scope:breton_charles = {
+			change_liege = {
+				liege = root
+				change = scope:breton_liege_change
+			}
+		}
+		resolve_title_and_vassal_change = scope:breton_liege_change
+
+		scope:breton_montfort = {
+			add_pressed_claim = title:d_brittany
+			add_opinion = {
+				target = root
+				modifier = hate_opinion
+				opinion = -60
+			}
+		}
+		scope:breton_charles = {
+			add_opinion = {
+				target = root
+				modifier = grateful_opinion
+				opinion = 40
+			}
+		}
+
+		if = {
+			limit = { exists = situation:moh_hundred_years_war }
+			scope:breton_charles = {
+				moh_hyw_set_side_effect = { SIDE = french }
+			}
+		}
+
+		scope:breton_england_king = {
+			trigger_event = {
+				id = breton_succession.0002
+				days = 14
+			}
+		}
+
+		ai_chance = {
+			base = 90
+		}
+	}
+
+	# 选项 B（架空线）：承认让·德·蒙福尔继承公国
+	option = {
+		name = breton_succession.0001.b
+		custom_tooltip = breton_succession.0001.b.tt
+
+		create_title_and_vassal_change = {
+			type = granted
+			save_scope_as = breton_title_change
+			add_claim_on_loss = no
+		}
+		title:d_brittany = {
+			change_title_holder = {
+				holder = scope:breton_montfort
+				change = scope:breton_title_change
+			}
+		}
+		title:c_rennais = {
+			change_title_holder = {
+				holder = scope:breton_montfort
+				change = scope:breton_title_change
+			}
+		}
+		title:c_nantais = {
+			change_title_holder = {
+				holder = scope:breton_montfort
+				change = scope:breton_title_change
+			}
+		}
+		resolve_title_and_vassal_change = scope:breton_title_change
+
+		create_title_and_vassal_change = {
+			type = swear_fealty
+			save_scope_as = breton_liege_change
+			add_claim_on_loss = no
+		}
+		scope:breton_montfort = {
+			change_liege = {
+				liege = root
+				change = scope:breton_liege_change
+			}
+		}
+		resolve_title_and_vassal_change = scope:breton_liege_change
+
+		scope:breton_charles = {
+			add_pressed_claim = title:d_brittany
+			add_opinion = {
+				target = root
+				modifier = hate_opinion
+				opinion = -50
+			}
+		}
+		scope:breton_jeanne = {
+			add_pressed_claim = title:d_brittany
+		}
+		scope:breton_montfort = {
+			add_opinion = {
+				target = root
+				modifier = grateful_opinion
+				opinion = 40
+			}
+		}
+
+		if = {
+			limit = { exists = situation:moh_hundred_years_war }
+			scope:breton_montfort = {
+				moh_hyw_set_side_effect = { SIDE = french }
+			}
+		}
+
+		scope:breton_england_king = {
+			trigger_event = {
+				id = breton_succession.0004
+				days = 14
+			}
+		}
+
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+# 0002 — 英王视角：让·德·蒙福尔渡海求援
+breton_succession.0002 = {
+	type = character_event
+	title = breton_succession.0002.t
+	desc = breton_succession.0002.desc
+	theme = diplomacy
+	override_background = { reference = throne_room }
+
+	left_portrait = {
+		character = root
+		animation = pondering
+	}
+	right_portrait = {
+		character = scope:breton_montfort
+		animation = beg
+	}
+	lower_right_portrait = scope:breton_charles
+
+	immediate = {
+		character:mon_jean_montfort = { save_scope_as = breton_montfort }
+		character:bri_charles_chatillon = { save_scope_as = breton_charles }
+		title:k_france.holder = { save_scope_as = breton_france_king }
+	}
+
+	# 选项 A（历史线）：接纳蒙福尔，助其举兵争夺布列塔尼
+	option = {
+		name = breton_succession.0002.a
+		custom_tooltip = breton_succession.0002.a.tt
+
+		# 蒙福尔抢先控制南特，脱离法王独立举兵
+		create_title_and_vassal_change = {
+			type = usurped
+			save_scope_as = breton_nantes_change
+			add_claim_on_loss = no
+		}
+		title:c_nantais = {
+			change_title_holder = {
+				holder = scope:breton_montfort
+				change = scope:breton_nantes_change
+			}
+		}
+		resolve_title_and_vassal_change = scope:breton_nantes_change
+
+		create_title_and_vassal_change = {
+			type = independency
+			save_scope_as = breton_indep_change
+			add_claim_on_loss = no
+		}
+		scope:breton_montfort = {
+			becomes_independent = {
+				change = scope:breton_indep_change
+			}
+		}
+		resolve_title_and_vassal_change = scope:breton_indep_change
+
+		scope:breton_montfort = {
+			add_pressed_claim = title:d_brittany
+			add_gold = 250
+			add_opinion = {
+				target = root
+				modifier = grateful_opinion
+				opinion = 60
+			}
+		}
+
+		if = {
+			limit = { exists = situation:moh_hundred_years_war }
+			scope:breton_montfort = {
+				moh_hyw_set_side_effect = { SIDE = english }
+			}
+			scope:breton_charles = {
+				moh_hyw_set_side_effect = { SIDE = french }
+			}
+		}
+
+		# 发起布列塔尼继承战争（英法两王作为各自阵营援军加入）
+		if = {
+			limit = {
+				scope:breton_montfort = { is_alive = yes }
+				scope:breton_charles = { is_alive = yes }
+				title:d_brittany.holder = scope:breton_charles
+			}
+			set_global_variable = breton_succession_war_active
+			scope:breton_montfort = {
+				start_war = {
+					casus_belli = claim_cb
+					target = scope:breton_charles
+					target_title = title:d_brittany
+				}
+				random_character_war = {
+					limit = {
+						using_cb = claim_cb
+						primary_attacker = scope:breton_montfort
+						primary_defender = scope:breton_charles
+					}
+					add_attacker = root
+					add_defender = scope:breton_france_king
+				}
+			}
+		}
+
+		scope:breton_france_king = {
+			trigger_event = {
+				id = breton_succession.0003
+				days = 3
+			}
+		}
+
+		scope:breton_montfort = { save_scope_as = breton_rebel_claimant }
+		scope:breton_charles = { save_scope_as = breton_duke_defender }
+		scope:breton_duke_defender = {
+			every_vassal = {
+				limit = {
+					is_landed = yes
+					NOT = { this = scope:breton_rebel_claimant }
+				}
+				trigger_event = {
+					id = breton_succession.0008
+					days = 5
+				}
+			}
+		}
+
+		ai_chance = {
+			base = 90
+		}
+	}
+
+	# 选项 B（克制线）：婉拒蒙福尔，暂不卷入布列塔尼
+	option = {
+		name = breton_succession.0002.b
+		custom_tooltip = breton_succession.0002.b.tt
+
+		scope:breton_montfort = {
+			add_opinion = {
+				target = root
+				modifier = disappointed_opinion
+				opinion = -25
+			}
+		}
+
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+# 0003 — 法王视角：布列塔尼战火燃起
+breton_succession.0003 = {
+	type = character_event
+	title = breton_succession.0003.t
+	desc = breton_succession.0003.desc
+	theme = war
+	override_background = { reference = council_chamber }
+
+	left_portrait = {
+		character = root
+		animation = anger
+	}
+	right_portrait = {
+		character = scope:breton_charles
+		animation = marshal
+	}
+	lower_left_portrait = scope:breton_england_king
+	lower_right_portrait = scope:breton_montfort
+
+	immediate = {
+		character:bri_charles_chatillon = { save_scope_as = breton_charles }
+		character:mon_jean_montfort = { save_scope_as = breton_montfort }
+		title:k_england.holder = { save_scope_as = breton_england_king }
+	}
+
+	# 选项 A：拨付军费驰援查理
+	option = {
+		name = breton_succession.0003.a
+		custom_tooltip = breton_succession.0003.a.tt
+
+		remove_short_term_gold = 200
+		scope:breton_charles = {
+			add_gold = 200
+			add_opinion = {
+				target = root
+				modifier = grateful_opinion
+				opinion = 30
+			}
+		}
+		add_prestige = 100
+
+		ai_chance = {
+			base = 85
+		}
+	}
+
+	# 选项 B：暂由查理自行筹措军费
+	option = {
+		name = breton_succession.0003.b
+		custom_tooltip = breton_succession.0003.b.tt
+
+		scope:breton_charles = {
+			add_opinion = {
+				target = root
+				modifier = disappointed_opinion
+				opinion = -20
+			}
+		}
+
+		ai_chance = {
+			base = 15
+		}
+	}
+}
+
+# 0004 — 英王视角：法王认可蒙福尔继承后，布卢瓦的查理渡海求援
+breton_succession.0004 = {
+	type = character_event
+	title = breton_succession.0004.t
+	desc = breton_succession.0004.desc
+	theme = diplomacy
+	override_background = { reference = throne_room }
+
+	left_portrait = {
+		character = root
+		animation = pondering
+	}
+	right_portrait = {
+		character = scope:breton_charles
+		animation = beg
+	}
+	lower_left_portrait = scope:breton_jeanne
+	lower_right_portrait = scope:breton_montfort
+
+	immediate = {
+		character:bri_charles_chatillon = { save_scope_as = breton_charles }
+		character:bri_janed_penthievre = { save_scope_as = breton_jeanne }
+		character:mon_jean_montfort = { save_scope_as = breton_montfort }
+		title:k_france.holder = { save_scope_as = breton_france_king }
+	}
+
+	# 选项 A（反制线）：接纳布卢瓦的查理，助其举兵争夺布列塔尼
+	option = {
+		name = breton_succession.0004.a
+		custom_tooltip = breton_succession.0004.a.tt
+
+		create_title_and_vassal_change = {
+			type = usurped
+			save_scope_as = breton_nantes_change
+			add_claim_on_loss = no
+		}
+		title:c_nantais = {
+			change_title_holder = {
+				holder = scope:breton_charles
+				change = scope:breton_nantes_change
+			}
+		}
+		resolve_title_and_vassal_change = scope:breton_nantes_change
+
+		create_title_and_vassal_change = {
+			type = independency
+			save_scope_as = breton_indep_change
+			add_claim_on_loss = no
+		}
+		scope:breton_charles = {
+			becomes_independent = {
+				change = scope:breton_indep_change
+			}
+		}
+		resolve_title_and_vassal_change = scope:breton_indep_change
+
+		scope:breton_charles = {
+			add_pressed_claim = title:d_brittany
+			add_gold = 250
+			add_opinion = {
+				target = root
+				modifier = grateful_opinion
+				opinion = 60
+			}
+		}
+
+		if = {
+			limit = { exists = situation:moh_hundred_years_war }
+			scope:breton_charles = {
+				moh_hyw_set_side_effect = { SIDE = english }
+			}
+			scope:breton_montfort = {
+				moh_hyw_set_side_effect = { SIDE = french }
+			}
+		}
+
+		if = {
+			limit = {
+				scope:breton_charles = { is_alive = yes }
+				scope:breton_montfort = { is_alive = yes }
+				title:d_brittany.holder = scope:breton_montfort
+			}
+			set_global_variable = breton_blois_war_active
+			scope:breton_charles = {
+				start_war = {
+					casus_belli = claim_cb
+					target = scope:breton_montfort
+					target_title = title:d_brittany
+				}
+				random_character_war = {
+					limit = {
+						using_cb = claim_cb
+						primary_attacker = scope:breton_charles
+						primary_defender = scope:breton_montfort
+					}
+					add_attacker = root
+					add_defender = scope:breton_france_king
+				}
+			}
+		}
+
+		scope:breton_france_king = {
+			trigger_event = {
+				id = breton_succession.0006
+				days = 3
+			}
+		}
+
+		scope:breton_charles = { save_scope_as = breton_rebel_claimant }
+		scope:breton_montfort = { save_scope_as = breton_duke_defender }
+		scope:breton_duke_defender = {
+			every_vassal = {
+				limit = {
+					is_landed = yes
+					NOT = { this = scope:breton_rebel_claimant }
+				}
+				trigger_event = {
+					id = breton_succession.0008
+					days = 5
+				}
+			}
+		}
+
+		ai_chance = {
+			base = 50
+		}
+	}
+
+	# 选项 B（克制线）：婉拒查理，暂不卷入布列塔尼
+	option = {
+		name = breton_succession.0004.b
+		custom_tooltip = breton_succession.0004.b.tt
+
+		scope:breton_charles = {
+			add_opinion = {
+				target = root
+				modifier = disappointed_opinion
+				opinion = -25
+			}
+		}
+
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+# 0005 — 全体百年战争参与者：蒙福尔获胜，布列塔尼脱离法兰西独立并倒向英格兰
+breton_succession.0005 = {
+	type = character_event
+	title = breton_succession.0005.t
+	desc = breton_succession.0005.desc
+	theme = war
+	override_background = { reference = council_chamber }
+
+	left_portrait = {
+		character = root
+		animation = pondering
+	}
+	right_portrait = {
+		character = scope:breton_winner
+		animation = personality_bold
+	}
+
+	option = {
+		name = breton_succession.0005.a
+		custom_tooltip = breton_succession.0005.a.tt
+	}
+}
+
+# 0006 — 法王视角：英格兰反过来扶持布卢瓦的查理起兵
+breton_succession.0006 = {
+	type = character_event
+	title = breton_succession.0006.t
+	desc = breton_succession.0006.desc
+	theme = war
+	override_background = { reference = council_chamber }
+
+	left_portrait = {
+		character = root
+		animation = anger
+	}
+	right_portrait = {
+		character = scope:breton_montfort
+		animation = marshal
+	}
+	lower_left_portrait = scope:breton_england_king
+	lower_right_portrait = scope:breton_charles
+
+	immediate = {
+		character:mon_jean_montfort = { save_scope_as = breton_montfort }
+		character:bri_charles_chatillon = { save_scope_as = breton_charles }
+		title:k_england.holder = { save_scope_as = breton_england_king }
+	}
+
+	option = {
+		name = breton_succession.0006.a
+		custom_tooltip = breton_succession.0006.a.tt
+
+		remove_short_term_gold = 200
+		scope:breton_montfort = {
+			add_gold = 200
+			add_opinion = {
+				target = root
+				modifier = grateful_opinion
+				opinion = 30
+			}
+		}
+		add_prestige = 100
+
+		ai_chance = {
+			base = 85
+		}
+	}
+
+	option = {
+		name = breton_succession.0006.b
+		custom_tooltip = breton_succession.0006.b.tt
+
+		scope:breton_montfort = {
+			add_opinion = {
+				target = root
+				modifier = disappointed_opinion
+				opinion = -20
+			}
+		}
+
+		ai_chance = {
+			base = 15
+		}
+	}
+}
+
+# 0007 — 全体百年战争参与者：布卢瓦系反攻获胜，布列塔尼脱离法兰西独立并倒向英格兰
+breton_succession.0007 = {
+	type = character_event
+	title = breton_succession.0007.t
+	desc = breton_succession.0007.desc
+	theme = war
+	override_background = { reference = council_chamber }
+
+	left_portrait = {
+		character = root
+		animation = pondering
+	}
+	right_portrait = {
+		character = scope:breton_winner
+		animation = personality_bold
+	}
+
+	option = {
+		name = breton_succession.0007.a
+		custom_tooltip = breton_succession.0007.a.tt
+	}
+}
+
+# 0009 — 全体百年战争参与者：布卢瓦系守胜，布列塔尼留在法兰西阵营
+breton_succession.0009 = {
+	type = character_event
+	title = breton_succession.0009.t
+	desc = breton_succession.0009.desc
+	theme = war
+	override_background = { reference = council_chamber }
+
+	left_portrait = {
+		character = root
+		animation = pondering
+	}
+	right_portrait = {
+		character = scope:breton_winner
+		animation = personality_content
+	}
+
+	option = {
+		name = breton_succession.0009.a
+		custom_tooltip = breton_succession.0009.a.tt
+	}
+}
+
+# 0010 — 全体百年战争参与者：蒙福尔家族守胜，布列塔尼留在法兰西阵营
+breton_succession.0010 = {
+	type = character_event
+	title = breton_succession.0010.t
+	desc = breton_succession.0010.desc
+	theme = war
+	override_background = { reference = council_chamber }
+
+	left_portrait = {
+		character = root
+		animation = pondering
+	}
+	right_portrait = {
+		character = scope:breton_winner
+		animation = personality_content
+	}
+
+	option = {
+		name = breton_succession.0010.a
+		custom_tooltip = breton_succession.0010.a.tt
+	}
+}
+
+# 0008 — 布列塔尼封臣视角：在继任战争中决定站队
+breton_succession.0008 = {
+	type = character_event
+	title = breton_succession.0008.t
+	desc = breton_succession.0008.desc
+	theme = war
+	override_background = { reference = council_chamber }
+
+	left_portrait = {
+		character = scope:breton_duke_defender
+		animation = stern
+	}
+	right_portrait = {
+		character = scope:breton_rebel_claimant
+		animation = personality_bold
+	}
+
+	trigger = {
+		is_landed = yes
+		exists = scope:breton_rebel_claimant
+		exists = scope:breton_duke_defender
+		scope:breton_rebel_claimant = { is_alive = yes }
+		scope:breton_duke_defender = { is_alive = yes }
+	}
+
+	# 选项 A：倒向举兵宣称者（蒙福尔或反攻的布卢瓦）
+	option = {
+		name = breton_succession.0008.a
+		custom_tooltip = breton_succession.0008.a.tt
+
+		scope:breton_rebel_claimant = {
+			random_character_war = {
+				limit = {
+					using_cb = claim_cb
+					primary_attacker = scope:breton_rebel_claimant
+					primary_defender = scope:breton_duke_defender
+				}
+				add_attacker = root
+			}
+			add_opinion = {
+				target = root
+				modifier = grateful_opinion
+				opinion = 30
+			}
+		}
+		scope:breton_duke_defender = {
+			add_opinion = {
+				target = root
+				modifier = hate_opinion
+				opinion = -40
+			}
+		}
+
+		if = {
+			limit = { exists = situation:moh_hundred_years_war }
+			moh_hyw_set_side_effect = { SIDE = english }
+		}
+
+		ai_chance = {
+			base = 35
+			# 科尔努艾倾向蒙福尔；庞蒂埃夫与罗昂倾向布卢瓦
+			modifier = {
+				add = 45
+				this = character:mb_bri_jean_cornouaille
+				scope:breton_rebel_claimant = character:mon_jean_montfort
+			}
+			modifier = {
+				add = 65
+				this = character:mb_bri_marguerite_penthievre
+				scope:breton_rebel_claimant = character:bri_charles_chatillon
+			}
+			modifier = {
+				add = 40
+				this = character:mb_bri_olivier_rohan
+				scope:breton_rebel_claimant = character:bri_charles_chatillon
+			}
+			modifier = {
+				add = -25
+				this = character:mb_bri_marguerite_penthievre
+				scope:breton_rebel_claimant = character:mon_jean_montfort
+			}
+			modifier = {
+				add = -20
+				this = character:mb_bri_olivier_rohan
+				scope:breton_rebel_claimant = character:mon_jean_montfort
+			}
+			modifier = {
+				add = -20
+				this = character:mb_bri_jean_cornouaille
+				scope:breton_rebel_claimant = character:bri_charles_chatillon
+			}
+		}
+	}
+
+	# 选项 B：效忠现任布列塔尼公爵
+	option = {
+		name = breton_succession.0008.b
+		custom_tooltip = breton_succession.0008.b.tt
+
+		scope:breton_rebel_claimant = {
+			random_character_war = {
+				limit = {
+					using_cb = claim_cb
+					primary_attacker = scope:breton_rebel_claimant
+					primary_defender = scope:breton_duke_defender
+				}
+				add_defender = root
+			}
+			add_opinion = {
+				target = root
+				modifier = disappointed_opinion
+				opinion = -30
+			}
+		}
+		scope:breton_duke_defender = {
+			add_opinion = {
+				target = root
+				modifier = grateful_opinion
+				opinion = 30
+			}
+		}
+
+		if = {
+			limit = { exists = situation:moh_hundred_years_war }
+			moh_hyw_set_side_effect = { SIDE = french }
+		}
+
+		ai_chance = {
+			base = 40
+			modifier = {
+				add = 65
+				this = character:mb_bri_marguerite_penthievre
+				scope:breton_duke_defender = character:bri_charles_chatillon
+			}
+			modifier = {
+				add = 40
+				this = character:mb_bri_olivier_rohan
+				scope:breton_duke_defender = character:bri_charles_chatillon
+			}
+			modifier = {
+				add = 45
+				this = character:mb_bri_jean_cornouaille
+				scope:breton_duke_defender = character:mon_jean_montfort
+			}
+			modifier = {
+				add = -25
+				this = character:mb_bri_marguerite_penthievre
+				scope:breton_duke_defender = character:mon_jean_montfort
+			}
+			modifier = {
+				add = -20
+				this = character:mb_bri_olivier_rohan
+				scope:breton_duke_defender = character:mon_jean_montfort
+			}
+			modifier = {
+				add = -20
+				this = character:mb_bri_jean_cornouaille
+				scope:breton_duke_defender = character:bri_charles_chatillon
+			}
+		}
+	}
+
+	# 选项 C：暂守中立，观望战局
+	option = {
+		name = breton_succession.0008.c
+		custom_tooltip = breton_succession.0008.c.tt
+
+		scope:breton_rebel_claimant = {
+			add_opinion = {
+				target = root
+				modifier = disappointed_opinion
+				opinion = -15
+			}
+		}
+		scope:breton_duke_defender = {
+			add_opinion = {
+				target = root
+				modifier = disappointed_opinion
+				opinion = -15
+			}
+		}
+
+		ai_chance = {
+			base = 20
+			modifier = {
+				add = 25
+				this = character:mb_bri_guillaume_rieux
+			}
+		}
+	}
+}

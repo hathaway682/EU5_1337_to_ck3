@@ -583,8 +583,16 @@ moh_hyw_change_side_decision = {
 
 	is_shown = {
 		is_landed = yes
+		is_independent_ruler = no
 		moh_hyw_is_member_trigger = yes
-		highest_held_title_tier >= tier_duchy
+		highest_held_title_tier >= tier_county
+		trigger_if = {
+			limit = { moh_hyw_is_french_trigger = yes }
+			liege ?= title:k_france.holder
+		}
+		trigger_else = {
+			liege ?= title:k_england.holder
+		}
 	}
 
 	is_valid_showing_failures_only = {
@@ -617,11 +625,77 @@ moh_hyw_change_side_decision = {
 			limit = { moh_hyw_is_french_trigger = yes }
 			title:k_france.holder ?= { save_scope_as = moh_hyw_old_leader }
 			title:k_england.holder ?= { save_scope_as = moh_hyw_new_leader }
+			if = {
+				limit = {
+					highest_held_title_tier >= tier_duchy
+					OR = {
+						is_powerful_vassal = yes
+						has_trait = ambitious
+					}
+				}
+				custom_tooltip = moh_hyw_change_side_become_independent_tt
+				create_title_and_vassal_change = {
+					type = independency
+					save_scope_as = moh_hyw_defect_change
+					add_claim_on_loss = no
+				}
+				becomes_independent = {
+					change = scope:moh_hyw_defect_change
+				}
+				resolve_title_and_vassal_change = scope:moh_hyw_defect_change
+			}
+			else_if = {
+				limit = { exists = scope:moh_hyw_new_leader }
+				custom_tooltip = moh_hyw_change_side_swear_fealty_tt
+				create_title_and_vassal_change = {
+					type = swear_fealty
+					save_scope_as = moh_hyw_defect_change
+					add_claim_on_loss = no
+				}
+				change_liege = {
+					liege = scope:moh_hyw_new_leader
+					change = scope:moh_hyw_defect_change
+				}
+				resolve_title_and_vassal_change = scope:moh_hyw_defect_change
+			}
 			moh_hyw_set_side_effect = { SIDE = english }
 		}
 		else = {
 			title:k_england.holder ?= { save_scope_as = moh_hyw_old_leader }
 			title:k_france.holder ?= { save_scope_as = moh_hyw_new_leader }
+			if = {
+				limit = {
+					highest_held_title_tier >= tier_duchy
+					OR = {
+						is_powerful_vassal = yes
+						has_trait = ambitious
+					}
+				}
+				custom_tooltip = moh_hyw_change_side_become_independent_tt
+				create_title_and_vassal_change = {
+					type = independency
+					save_scope_as = moh_hyw_defect_change
+					add_claim_on_loss = no
+				}
+				becomes_independent = {
+					change = scope:moh_hyw_defect_change
+				}
+				resolve_title_and_vassal_change = scope:moh_hyw_defect_change
+			}
+			else_if = {
+				limit = { exists = scope:moh_hyw_new_leader }
+				custom_tooltip = moh_hyw_change_side_swear_fealty_tt
+				create_title_and_vassal_change = {
+					type = swear_fealty
+					save_scope_as = moh_hyw_defect_change
+					add_claim_on_loss = no
+				}
+				change_liege = {
+					liege = scope:moh_hyw_new_leader
+					change = scope:moh_hyw_defect_change
+				}
+				resolve_title_and_vassal_change = scope:moh_hyw_defect_change
+			}
 			moh_hyw_set_side_effect = { SIDE = french }
 		}
 		scope:moh_hyw_old_leader ?= {
@@ -666,10 +740,19 @@ moh_hyw_change_side_decision = {
 	ai_check_interval = 120
 
 	ai_potential = {
+		is_landed = yes
+		is_independent_ruler = no
 		moh_hyw_is_member_trigger = yes
-		highest_held_title_tier >= tier_duchy
+		highest_held_title_tier >= tier_county
 		exists = title:k_england.holder
 		exists = title:k_france.holder
+		trigger_if = {
+			limit = { moh_hyw_is_french_trigger = yes }
+			liege ?= title:k_france.holder
+		}
+		trigger_else = {
+			liege ?= title:k_england.holder
+		}
 	}
 
 	ai_will_do = {

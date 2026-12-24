@@ -1,0 +1,248 @@
+# 布列塔尼继承战争：让三世无嗣去世后触发事件链
+on_death = {
+	on_actions = { zz_breton_succession_on_death }
+}
+
+zz_breton_succession_on_death = {
+	trigger = {
+		NOT = { has_global_variable = breton_succession_triggered }
+		this = character:bri_yann_iii_dreux
+		NOT = { any_child = { is_alive = yes } }
+		exists = character:bri_janed_penthievre
+		character:bri_janed_penthievre = { is_alive = yes }
+		exists = character:bri_charles_chatillon
+		character:bri_charles_chatillon = { is_alive = yes }
+		exists = character:mon_jean_montfort
+		character:mon_jean_montfort = { is_alive = yes }
+		exists = title:k_france.holder
+		exists = title:k_england.holder
+	}
+	effect = {
+		set_global_variable = breton_succession_triggered
+		title:k_france.holder = {
+			trigger_event = {
+				id = breton_succession.0001
+				days = 1
+			}
+		}
+	}
+}
+
+# 蒙福尔家族（或反过来由英格兰支持的布卢瓦系）打赢布列塔尼继承战争时，确保布列塔尼脱离法国独立并加入英格兰阵营
+on_war_won_attacker = {
+	on_actions = { zz_breton_succession_montfort_win zz_breton_succession_blois_rebel_win }
+}
+
+zz_breton_succession_montfort_win = {
+	trigger = {
+		has_global_variable = breton_succession_war_active
+		exists = title:d_brittany.holder
+		title:d_brittany.holder = {
+			house = house:house_montfort
+		}
+		scope:attacker = {
+			house = house:house_montfort
+		}
+	}
+	effect = {
+		remove_global_variable = breton_succession_war_active
+		title:d_brittany.holder = {
+			save_scope_as = breton_winner
+			if = {
+				limit = {
+					is_independent_ruler = no
+					exists = title:k_france.holder
+					any_liege_or_above = { this = title:k_france.holder }
+				}
+				create_title_and_vassal_change = {
+					type = independency
+					save_scope_as = breton_victory_indep
+					add_claim_on_loss = no
+				}
+				becomes_independent = {
+					change = scope:breton_victory_indep
+				}
+				resolve_title_and_vassal_change = scope:breton_victory_indep
+			}
+			if = {
+				limit = { exists = situation:moh_hundred_years_war }
+				moh_hyw_set_side_effect = { SIDE = english }
+			}
+		}
+		if = {
+			limit = { exists = situation:moh_hundred_years_war }
+			situation:moh_hundred_years_war = {
+				every_situation_participant = {
+					limit = { is_ai = no }
+					trigger_event = {
+						id = breton_succession.0005
+						days = 1
+					}
+				}
+			}
+		}
+		else = {
+			title:k_france.holder ?= {
+				trigger_event = {
+					id = breton_succession.0005
+					days = 1
+				}
+			}
+			title:k_england.holder ?= {
+				trigger_event = {
+					id = breton_succession.0005
+					days = 1
+				}
+			}
+		}
+	}
+}
+
+zz_breton_succession_blois_rebel_win = {
+	trigger = {
+		has_global_variable = breton_blois_war_active
+		exists = title:d_brittany.holder
+		title:d_brittany.holder = scope:attacker
+		scope:defender = {
+			house = house:house_montfort
+		}
+	}
+	effect = {
+		remove_global_variable = breton_blois_war_active
+		title:d_brittany.holder = {
+			save_scope_as = breton_winner
+			if = {
+				limit = {
+					is_independent_ruler = no
+					exists = title:k_france.holder
+					any_liege_or_above = { this = title:k_france.holder }
+				}
+				create_title_and_vassal_change = {
+					type = independency
+					save_scope_as = breton_victory_indep
+					add_claim_on_loss = no
+				}
+				becomes_independent = {
+					change = scope:breton_victory_indep
+				}
+				resolve_title_and_vassal_change = scope:breton_victory_indep
+			}
+			if = {
+				limit = { exists = situation:moh_hundred_years_war }
+				moh_hyw_set_side_effect = { SIDE = english }
+			}
+		}
+		if = {
+			limit = { exists = situation:moh_hundred_years_war }
+			situation:moh_hundred_years_war = {
+				every_situation_participant = {
+					limit = { is_ai = no }
+					trigger_event = {
+						id = breton_succession.0007
+						days = 1
+					}
+				}
+			}
+		}
+		else = {
+			title:k_france.holder ?= {
+				trigger_event = {
+					id = breton_succession.0007
+					days = 1
+				}
+			}
+			title:k_england.holder ?= {
+				trigger_event = {
+					id = breton_succession.0007
+					days = 1
+				}
+			}
+		}
+	}
+}
+
+on_war_won_defender = {
+	on_actions = { zz_breton_succession_blois_win zz_breton_succession_montfort_hold }
+}
+
+zz_breton_succession_blois_win = {
+	trigger = {
+		has_global_variable = breton_succession_war_active
+		scope:attacker = {
+			house = house:house_montfort
+		}
+	}
+	effect = {
+		remove_global_variable = breton_succession_war_active
+		title:d_brittany.holder ?= {
+			save_scope_as = breton_winner
+		}
+		if = {
+			limit = { exists = situation:moh_hundred_years_war }
+			situation:moh_hundred_years_war = {
+				every_situation_participant = {
+					limit = { is_ai = no }
+					trigger_event = {
+						id = breton_succession.0009
+						days = 1
+					}
+				}
+			}
+		}
+		else = {
+			title:k_france.holder ?= {
+				trigger_event = {
+					id = breton_succession.0009
+					days = 1
+				}
+			}
+			title:k_england.holder ?= {
+				trigger_event = {
+					id = breton_succession.0009
+					days = 1
+				}
+			}
+		}
+	}
+}
+
+zz_breton_succession_montfort_hold = {
+	trigger = {
+		has_global_variable = breton_blois_war_active
+		scope:defender = {
+			house = house:house_montfort
+		}
+	}
+	effect = {
+		remove_global_variable = breton_blois_war_active
+		title:d_brittany.holder ?= {
+			save_scope_as = breton_winner
+		}
+		if = {
+			limit = { exists = situation:moh_hundred_years_war }
+			situation:moh_hundred_years_war = {
+				every_situation_participant = {
+					limit = { is_ai = no }
+					trigger_event = {
+						id = breton_succession.0010
+						days = 1
+					}
+				}
+			}
+		}
+		else = {
+			title:k_france.holder ?= {
+				trigger_event = {
+					id = breton_succession.0010
+					days = 1
+				}
+			}
+			title:k_england.holder ?= {
+				trigger_event = {
+					id = breton_succession.0010
+					days = 1
+				}
+			}
+		}
+	}
+}
