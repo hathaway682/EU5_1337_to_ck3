@@ -248,6 +248,10 @@ SCONTRACT_Feudal_admin_candidate_preference = {
 			parent = OBLIGATION_Feudal_Governor_candidate_preference_POWERFUL_GENTRY
 			parent = OBLIGATION_Feudal_Governor_candidate_preference_LOCAL_TALENT
 			
+			is_valid = {
+				scope:liege = { culture = { has_innovation = innovation_eu5_government_size_absolutism } }
+			}
+			
 			subject_opinion = 20
 			
 			ai_liege_desire = 6
@@ -261,6 +265,10 @@ SCONTRACT_Feudal_admin_candidate_preference = {
 			parent = OBLIGATION_Feudal_Governor_candidate_preference_POWERFUL_GENTRY
 			parent = OBLIGATION_Feudal_Governor_candidate_preference_LOCAL_TALENT
 			parent = OBLIGATION_Feudal_Governor_candidate_preference_COURT_NEPOTISM
+			
+			is_valid = {
+				scope:liege = { culture = { has_innovation = innovation_eu5_government_size_absolutism } }
+			}
 			
 			subject_opinion = 0
 			
@@ -279,7 +287,7 @@ SCONTRACT_Feudal_admin_candidate_preference = {
 
 			is_valid = {
 				custom_tooltip = { text = eu5_feudal_bureaucratic_promotion_tt always = yes }
-		scope:liege = { culture = { has_innovation = innovation_eu5_government_size_absolutism } }
+				scope:liege = { culture = { has_innovation = innovation_eu5_modern_bureaucracy } }
 				scope:liege = {
 					trigger_if = {
 						limit = {

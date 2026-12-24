@@ -1084,7 +1084,7 @@ window = {
 											parentanchor = center
 
 											value = "[SituationSubRegion.GetCurrentPhase.GetPhaseRelativeProgressPercent]"
-											visible = "[ObjectsEqual( SituationWindow.GetSelectedSubRegion.GetCurrentPhase.GetType, GetSituationType('moh_hundred_years_war').GetPhaseType('moh_hyw_truce') )]"
+											visible = "[Not(ObjectsEqual( SituationWindow.GetSelectedSubRegion.GetCurrentPhase.GetType, GetSituationType('moh_hundred_years_war').GetPhaseType('moh_hyw_union') ))]"
 											blockoverride "progress_textures"
 											{
 												progresstexture = "gfx/interface/progressbars/progress_grandeur_decrease.dds"
@@ -1093,7 +1093,15 @@ window = {
 
 											text_single = {
 												datacontext = "[SituationWindow.GetSelectedSubRegion.GetCurrentPhase.GetFuturePhaseByType( GetSituationType('moh_hundred_years_war').GetPhaseType('moh_hyw_contention') )]"
-												visible = "[FutureSituationPhase.HasPointsTakeoverType]"
+												visible = "[And( Not(ObjectsEqual( SituationWindow.GetSelectedSubRegion.GetCurrentPhase.GetType, GetSituationType('moh_hundred_years_war').GetPhaseType('moh_hyw_contention') )), FutureSituationPhase.HasPointsTakeoverType )]"
+												text = "moh_hyw_progressbar_catalyst_count"
+												parentanchor = center
+												align = nobaseline
+											}
+
+											text_single = {
+												datacontext = "[SituationWindow.GetSelectedSubRegion.GetCurrentPhase.GetFuturePhaseByType( GetSituationType('moh_hundred_years_war').GetPhaseType('moh_hyw_invasion') )]"
+												visible = "[And( ObjectsEqual( SituationWindow.GetSelectedSubRegion.GetCurrentPhase.GetType, GetSituationType('moh_hundred_years_war').GetPhaseType('moh_hyw_contention') ), FutureSituationPhase.HasPointsTakeoverType )]"
 												text = "moh_hyw_progressbar_catalyst_count"
 												parentanchor = center
 												align = nobaseline
@@ -1105,7 +1113,7 @@ window = {
 											parentanchor = center
 
 											value = 100
-											visible = "[Not(ObjectsEqual( SituationWindow.GetSelectedSubRegion.GetCurrentPhase.GetType, GetSituationType('moh_hundred_years_war').GetPhaseType('moh_hyw_truce') ))]"
+											visible = "[ObjectsEqual( SituationWindow.GetSelectedSubRegion.GetCurrentPhase.GetType, GetSituationType('moh_hundred_years_war').GetPhaseType('moh_hyw_union') )]"
 											enabled = no
 
 											tooltip = "moh_hyw_tt_contention_progressbar_disabled"
@@ -1214,21 +1222,21 @@ window = {
 										button_standard = {
 											size = { 180 30 }
 											text = "moh_hyw_contention_catalysts_button"
-											visible = "[And( ObjectsEqual( SituationWindow.GetSelectedSubRegion.GetCurrentPhase.GetType, GetSituationType( 'moh_hundred_years_war' ).GetPhaseType( 'moh_hyw_truce' ) ), Not( GetVariableSystem.Exists( 'moh_hyw_catalyst_window' ) ) )]"
+											visible = "[And( Not( ObjectsEqual( SituationWindow.GetSelectedSubRegion.GetCurrentPhase.GetType, GetSituationType( 'moh_hundred_years_war' ).GetPhaseType( 'moh_hyw_union' ) ) ), Not( GetVariableSystem.Exists( 'moh_hyw_catalyst_window' ) ) )]"
 											onclick = "[GetVariableSystem.Set( 'moh_hyw_catalyst_window', 'true' )]"
 										}
 
 										button_standard = {
 											size = { 180 30 }
 											text = "moh_hyw_contention_catalysts_button"
-											visible = "[And( ObjectsEqual( SituationWindow.GetSelectedSubRegion.GetCurrentPhase.GetType, GetSituationType( 'moh_hundred_years_war' ).GetPhaseType( 'moh_hyw_truce' ) ), GetVariableSystem.Exists( 'moh_hyw_catalyst_window' ) )]"
+											visible = "[And( Not( ObjectsEqual( SituationWindow.GetSelectedSubRegion.GetCurrentPhase.GetType, GetSituationType( 'moh_hundred_years_war' ).GetPhaseType( 'moh_hyw_union' ) ) ), GetVariableSystem.Exists( 'moh_hyw_catalyst_window' ) )]"
 											onclick = "[GetVariableSystem.Clear( 'moh_hyw_catalyst_window' )]"
 										}
 
 										button_standard = {
 											size = { 180 30 }
 											text = "moh_hyw_contention_catalysts_button"
-											visible = "[Not( ObjectsEqual( SituationWindow.GetSelectedSubRegion.GetCurrentPhase.GetType, GetSituationType( 'moh_hundred_years_war' ).GetPhaseType( 'moh_hyw_truce' ) ) )]"
+											visible = "[ObjectsEqual( SituationWindow.GetSelectedSubRegion.GetCurrentPhase.GetType, GetSituationType( 'moh_hundred_years_war' ).GetPhaseType( 'moh_hyw_union' ) )]"
 											enabled = no
 											tooltip = "moh_hyw_tt_catalysts_disabled"
 											default_format = disabled

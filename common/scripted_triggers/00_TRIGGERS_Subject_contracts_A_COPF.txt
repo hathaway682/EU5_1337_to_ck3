@@ -30,15 +30,19 @@ TRIGGER_Can_change_hereditary_power_level = {
 		liege.culture = { has_innovation = innovation_court_officials }
 	}
 	trigger_else_if = {
-		limit = { scope:effect_target_total_level >= 4 scope:effect_target_total_level <= 7 }
+		limit = { scope:effect_target_total_level >= 4 scope:effect_target_total_level <= 5 }
 		OR = {
 			liege.culture = { has_innovation = innovation_eu5_government_size_discovery }
 			has_title = title:d_ireland_lordship
 		}
 	}
 	trigger_else_if = {
-		limit = { scope:effect_target_total_level >= 8 }
+		limit = { scope:effect_target_total_level >= 6 scope:effect_target_total_level <= 7 }
 		liege.culture = { has_innovation = innovation_eu5_government_size_absolutism }
+	}
+	trigger_else_if = {
+		limit = { scope:effect_target_total_level >= 8 }
+		liege.culture = { has_innovation = innovation_eu5_modern_bureaucracy }
 	}
 	trigger_else = { always = yes }
 }

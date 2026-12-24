@@ -580,6 +580,7 @@ LAW_Feudal_Governor_candidate_preference_policy_COURT_NEPOTISM = {
 	flag = FLAG_LAW_Feudal_Governor_candidate_preference_policy
 
 	should_start_with = {
+		culture = { has_innovation = innovation_eu5_government_size_absolutism }
 		TRIGGER_Most_vassals_have_Court_nepotism_or_above = yes
 		NOT = {	TRIGGER_Most_vassals_have_Meritocracy_or_above = yes }
 	}
@@ -619,6 +620,7 @@ LAW_Feudal_Governor_candidate_preference_policy_COURT_NEPOTISM = {
 		}
 	}
 	can_pass = {
+		culture = { has_innovation = innovation_eu5_government_size_absolutism }
 		trigger_if = {
 			limit = { NOT = { subject_contract_has_flag = FLAG_Candidate_preference_COURT_NEPOTISM } }
 			TRIGGER_Most_vassals_have_Court_nepotism_or_above = yes
@@ -662,6 +664,7 @@ LAW_Feudal_Governor_candidate_preference_policy_MERITOCRACY = {
 	flag = FLAG_LAW_Feudal_Governor_candidate_preference_policy
 
 	should_start_with = {
+		culture = { has_innovation = innovation_eu5_government_size_absolutism }
 		TRIGGER_Most_vassals_have_Meritocracy_or_above = yes
 		NOT = {	TRIGGER_Most_vassals_have_Bureaucrat_promotion = yes }
 	}
@@ -701,6 +704,7 @@ LAW_Feudal_Governor_candidate_preference_policy_MERITOCRACY = {
 		}
 	}
 	can_pass = {
+		culture = { has_innovation = innovation_eu5_government_size_absolutism }
 		trigger_if = {
 			limit = { NOT = { subject_contract_has_flag = FLAG_Candidate_preference_MERITOCRACY } }
 			TRIGGER_Most_vassals_have_Meritocracy_or_above = yes
@@ -739,7 +743,7 @@ LAW_Feudal_Governor_candidate_preference_policy_BUREAUCRAT_PROMOTION = {
 	flag = FLAG_LAW_Feudal_Governor_candidate_preference_policy
 
 	should_start_with = {
-		culture = { has_innovation = innovation_eu5_government_size_absolutism }
+		culture = { has_innovation = innovation_eu5_modern_bureaucracy }
 		TRIGGER_Most_vassals_have_Bureaucrat_promotion = yes
 	}
 
@@ -778,7 +782,7 @@ LAW_Feudal_Governor_candidate_preference_policy_BUREAUCRAT_PROMOTION = {
 		}
 	}
 	can_pass = {
-		culture = { has_innovation = innovation_eu5_government_size_absolutism }
+		culture = { has_innovation = innovation_eu5_modern_bureaucracy }
 		trigger_if = {
 			limit = { NOT = { subject_contract_has_flag = FLAG_Candidate_preference_BUREAUCRAT_PROMOTION } }
 			TRIGGER_Most_vassals_have_Bureaucrat_promotion = yes
