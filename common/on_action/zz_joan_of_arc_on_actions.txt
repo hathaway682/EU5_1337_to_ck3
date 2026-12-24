@@ -1,0 +1,153 @@
+# 圣女贞德事件链触发钩子（完整复刻 CK2 SoA.5350–5398 + SoA.5450）
+# 启动条件保留用户设定：1400 年后、百年战争局势存在且分数对法国不利
+
+on_yearly_playable = {
+	on_actions = { zz_joan_of_arc_yearly_check }
+}
+
+zz_joan_of_arc_yearly_check = {
+	trigger = {
+		current_year >= 1400
+		exists = situation:moh_hundred_years_war
+		NOT = { exists = global_var:hchar_joan_of_arc }
+		NOT = { has_global_variable = joan_of_arc_chain_started }
+		this = title:k_france.holder
+		moh_hyw_french_score < moh_hyw_english_score
+		is_landed = yes
+		is_adult = yes
+		is_imprisoned = no
+	}
+	effect = {
+		if = {
+			limit = {
+				OR = {
+					is_at_war = yes
+					situation:moh_hundred_years_war ?= {
+						OR = {
+							situation_current_phase = moh_hyw_invasion
+							situation_current_phase = moh_hyw_union
+						}
+					}
+				}
+			}
+			random = {
+				chance = 70
+				set_global_variable = joan_of_arc_chain_started
+				trigger_event = {
+					id = joan_of_arc.5350
+					days = { 10 90 }
+				}
+			}
+		}
+		else = {
+			random = {
+				chance = 35
+				set_global_variable = joan_of_arc_chain_started
+				trigger_event = {
+					id = joan_of_arc.5350
+					days = { 10 120 }
+				}
+			}
+		}
+	}
+}
+
+# 对应 CK2 SoA.5380：贞德成婚
+on_marriage = {
+	on_actions = { zz_joan_of_arc_on_marriage }
+}
+
+zz_joan_of_arc_on_marriage = {
+	trigger = {
+		exists = global_var:hchar_joan_of_arc
+		NOT = { exists = global_var:joan_of_arc_married }
+		OR = {
+			has_character_flag = is_jeanne_darc
+			scope:spouse ?= { has_character_flag = is_jeanne_darc }
+		}
+	}
+	effect = {
+		set_global_variable = { name = joan_of_arc_married value = yes }
+		if = {
+			limit = { has_character_flag = is_jeanne_darc }
+			trigger_event = {
+				id = joan_of_arc.5381
+				days = 1
+			}
+		}
+		else = {
+			scope:spouse = {
+				trigger_event = {
+					id = joan_of_arc.5381
+					days = 1
+				}
+			}
+		}
+	}
+}
+
+# 对应 CK2 SoA.5383：贞德产子
+on_birth_mother = {
+	on_actions = { zz_joan_of_arc_on_birth_mother }
+}
+
+zz_joan_of_arc_on_birth_mother = {
+	trigger = {
+		exists = global_var:hchar_joan_of_arc
+		NOT = { exists = global_var:joan_of_arc_mother }
+		scope:mother ?= { has_character_flag = is_jeanne_darc }
+	}
+	effect = {
+		set_global_variable = { name = joan_of_arc_mother value = yes }
+		scope:mother = {
+			trigger_event = {
+				id = joan_of_arc.5384
+				days = 1
+			}
+		}
+	}
+}
+
+# 英格兰一方领主俘虏贞德时触发（通向火刑结局）
+on_imprison = {
+	on_actions = { zz_joan_of_arc_on_imprison }
+}
+
+zz_joan_of_arc_on_imprison = {
+	trigger = {
+		exists = global_var:hchar_joan_of_arc
+		has_character_flag = is_jeanne_darc
+		NOT = { has_character_flag = joan_english_captivity_triggered }
+		NOT = { has_character_flag = jeanne_guilty }
+		NOT = { has_character_flag = jeanne_innocent }
+		exists = situation:moh_hundred_years_war
+		exists = scope:imprisoner
+		scope:imprisoner = {
+			is_landed = yes
+			moh_hyw_is_english_trigger = yes
+		}
+	}
+	effect = {
+		add_character_flag = joan_english_captivity_triggered
+		save_scope_as = joan_of_arc_char
+		if = {
+			limit = {
+				scope:imprisoner = { moh_hyw_is_english_leader_trigger = yes }
+			}
+			scope:imprisoner = {
+				trigger_event = {
+					id = joan_of_arc.5401
+					days = { 3 7 }
+				}
+			}
+		}
+		else = {
+			scope:imprisoner = {
+				trigger_event = {
+					id = joan_of_arc.5400
+					days = { 3 7 }
+				}
+			}
+		}
+	}
+}

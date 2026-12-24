@@ -1,0 +1,1718 @@
+namespace = joan_of_arc
+
+### 圣女贞德事件链 — 完整复刻 CK2 SoA.5350–5398 + SoA.5450 ###
+# 人物出身地与基础形象参考模组现有历史回响贞德（b_chaumont / Jehanne / nick_the_maid）
+# 启动条件保留用户要求：1400 年后、百年战争局势存在且分数对法国不利
+# 事件编号与 CK2 SoA.53xx / 5450 严格一一对应：
+#   5350  (隐藏) 生成贞德（对应 SoA.5350）
+#   5351  (隐藏) 寻访家乡伯爵领（对应 SoA.5351）
+#   5352  (隐藏) 标记家乡并通知法王（对应 SoA.5352）
+#   5353  来自家乡的少女抵达宫廷（对应 SoA.5353）
+#   5354  (隐藏) 转递贵族反应（对应 SoA.5354）
+#   5355  贵族的不满与质疑（对应 SoA.5355）
+#   5356  (隐藏) 转递夜谈（对应 SoA.5356）
+#   5357  私下长谈（对应 SoA.5357，含 A/B/C/D 含诱惑分支）
+#   5358  回应：天命所托（对应 SoA.5358）
+#   5359  回应：虔诚狂热（对应 SoA.5359）
+#   5360  回应：怀疑与心碎（对应 SoA.5360）
+#   5361  回应：恋人相许（对应 SoA.5361）
+#   5362  回应：坚拒诱惑（对应 SoA.5362）
+#   5363  (隐藏) 转递民间声望（对应 SoA.5363）
+#   5364  民间的热议与崇拜（对应 SoA.5364）
+#   5365  (隐藏) 转递御前建言（对应 SoA.5365）
+#   5366  请求在御前会议建言（对应 SoA.5366）
+#   5367  (隐藏) 转递教会反应（对应 SoA.5367）
+#   5368  教会的忧虑与施压（对应 SoA.5368）
+#   5369  (隐藏) 转递贞德对君主的影响（对应 SoA.5369）
+#   5370  她对朝野与君主的影响（对应 SoA.5370）
+#   5371  (隐藏) 检索家乡（对应 SoA.5371）
+#   5372  (隐藏) 转递出身风波（对应 SoA.5372）
+#   5373  出身微寒之争 / 册封贵族（对应 SoA.5373，C 分支册封 d'Arc 家族！）
+#   5381  (隐藏) 成婚转递（对应 SoA.5380/5381，由 on_marriage 触发）
+#   5382  贞德成婚（对应 SoA.5382）
+#   5384  (隐藏) 产子转递（对应 SoA.5383/5384，由 on_birth_mother 触发）
+#   5385  成为母亲的贞德（对应 SoA.5385）
+#   5390  (隐藏) 宗教审判开启转递（对应 SoA.5390）
+#   5391  异端审判开始（对应 SoA.5391）
+#   5450  (隐藏) 审讯一月后转递判决（对应 SoA.5450）
+#   5392  审判的裁决（对应 SoA.5392）
+#   5393  (隐藏) 分流处决/无罪（对应 SoA.5393）
+#   5394  火刑架上的处决（对应 SoA.5394）
+#   5395  无罪释放与归隐修院（对应 SoA.5395）
+#   5396  (隐藏) 四年后检索家乡（对应 SoA.5396）
+#   5397  (隐藏) 四年后转递尾声（对应 SoA.5397）
+#   5398  数年之后……（对应 SoA.5398）
+#   5400  英格兰阵营领主俘获贞德（移交英王或自行审判）
+#   5401  敌国圣女落网——召开异端法庭
+#   5402  (隐藏) 英方审讯一月后转递裁决
+#   5403  英方审判裁决（通向 5394 火刑 / 5395 无罪释放）
+###############################################################################
+
+# 5350 — (隐藏) 生成贞德（对应 CK2 SoA.5350）
+joan_of_arc.5350 = {
+	hidden = yes
+
+	trigger = {
+		is_landed = yes
+		is_adult = yes
+		is_imprisoned = no
+		NOT = { exists = global_var:hchar_joan_of_arc }
+	}
+
+	immediate = {
+		set_global_variable = { name = hchar_joan_of_arc value = yes }
+		save_scope_as = joan_liege
+
+		# 出身地与基础人设参考模组历史回响贞德（b_chaumont = 栋雷米附近）
+		# 初始为平民出身，若触发 5373 并选择册封则正式纳入 d'Arc 家族（呼应 CK2 5373.C 与史实 1429 赐爵）
+		title:b_chaumont = {
+			save_scope_as = birth_location
+			create_character = {
+				age = 17
+				name = "Jehanne"
+				gender_female_chance = 100
+				random_traits = no
+				location = scope:birth_location.title_province
+				faith = scope:birth_location.title_province.faith
+				rite = scope:birth_location.title_province.rite
+				culture = scope:birth_location.title_province.culture
+				trait = education_martial_4
+				trait = zealous
+				trait = celibate
+				trait = chaste
+				trait = honest
+				trait = brave
+				trait = trusting
+				trait = aggressive_attacker
+				trait = lifestyle_blademaster
+				diplomacy = { 13 15 }
+				martial = { 18 20 }
+				stewardship = { 4 6 }
+				intrigue = { 3 5 }
+				learning = { 3 6 }
+				prowess = { 16 18 }
+				save_scope_as = joan_of_arc_char
+			}
+		}
+
+		scope:joan_of_arc_char ?= {
+			set_variable = joan_of_arc
+			add_character_flag = is_jeanne_darc
+			add_character_flag = special_marshal
+			add_character_flag = ai_will_not_convert
+			give_nickname = nick_the_maid
+			add_character_modifier = {
+				modifier = joan_of_arc_voice_of_jesus_modifier
+			}
+			add_opinion = {
+				target = scope:joan_liege
+				modifier = loyal_servant
+			}
+			set_knight_status = force
+		}
+		add_courtier = scope:joan_of_arc_char
+		scope:joan_of_arc_char = {
+			trigger_event = { id = joan_of_arc.5351 }
+		}
+	}
+}
+
+# 5351 — (隐藏) 寻访家乡伯爵领（对应 CK2 SoA.5351）
+joan_of_arc.5351 = {
+	hidden = yes
+
+	immediate = {
+		save_scope_as = joan_of_arc_char
+		title:b_chaumont.county = {
+			save_scope_as = joan_home_county
+		}
+		trigger_event = { id = joan_of_arc.5352 }
+	}
+}
+
+# 5352 — (隐藏) 标记家乡并通知法王（对应 CK2 SoA.5352）
+joan_of_arc.5352 = {
+	hidden = yes
+
+	immediate = {
+		set_global_variable = {
+			name = joan_of_arc_home_county
+			value = title:b_chaumont.county
+		}
+		title:b_chaumont.county = {
+			save_scope_as = joan_home_county
+		}
+		if = {
+			limit = { exists = liege }
+			liege = {
+				trigger_event = { id = joan_of_arc.5353 }
+			}
+		}
+	}
+}
+
+# 5353 — 通知君主：乡野少女前来投效（对应 CK2 SoA.5353）
+joan_of_arc.5353 = {
+	type = character_event
+	title = joan_of_arc.5353.t
+	desc = joan_of_arc.5353.desc
+	theme = faith
+	override_background = { reference = throne_room }
+
+	left_portrait = {
+		character = root
+		animation = pondering
+	}
+	right_portrait = {
+		character = scope:joan_of_arc_char
+		animation = personality_zealous
+	}
+
+	option = {
+		name = joan_of_arc.5353.a
+		custom_tooltip = joan_of_arc.5353.a.tt
+
+		scope:joan_of_arc_char = {
+			trigger_event = {
+				id = joan_of_arc.5354
+				days = { 90 150 }
+			}
+		}
+	}
+}
+
+# 5354 — (隐藏) 转递贵族反应（对应 CK2 SoA.5354）
+joan_of_arc.5354 = {
+	hidden = yes
+
+	trigger = {
+		is_alive = yes
+		is_imprisoned = no
+		exists = liege
+		liege = { is_landed = yes }
+	}
+
+	immediate = {
+		save_scope_as = joan_of_arc_char
+		liege = {
+			trigger_event = { id = joan_of_arc.5355 }
+		}
+	}
+}
+
+# 5355 — 贵族的反应与非议（对应 CK2 SoA.5355）
+joan_of_arc.5355 = {
+	type = character_event
+	title = joan_of_arc.5355.t
+	desc = joan_of_arc.5355.desc
+	theme = realm
+	override_background = { reference = council_chamber }
+
+	left_portrait = {
+		character = root
+		animation = disapproval
+	}
+	right_portrait = {
+		character = scope:joan_of_arc_char
+		animation = personality_honorable
+	}
+
+	# A：不理会贵族抱怨
+	option = {
+		name = joan_of_arc.5355.a
+		custom_tooltip = joan_of_arc.most_lords_angry_tt
+
+		hidden_effect = {
+			every_vassal_or_below = {
+				limit = {
+					NOT = { government_has_flag = government_is_theocracy }
+					NOT = { government_has_flag = government_is_republic }
+					NOT = { has_trait = generous }
+					NOT = { has_trait = compassionate }
+					NOT = { has_trait = humble }
+				}
+				add_opinion = {
+					target = root
+					modifier = angry_opinion
+					opinion = -25
+				}
+			}
+		}
+		scope:joan_of_arc_char = {
+			trigger_event = {
+				id = joan_of_arc.5356
+				days = { 90 150 }
+			}
+		}
+
+		ai_chance = { base = 60 }
+	}
+
+	# B：外交周旋（外交 >= 15）
+	option = {
+		name = joan_of_arc.5355.b
+		trigger = { diplomacy >= 15 }
+		skill = diplomacy
+
+		add_prestige = 30
+		scope:joan_of_arc_char = {
+			trigger_event = {
+				id = joan_of_arc.5356
+				days = { 90 150 }
+			}
+		}
+
+		ai_chance = { base = 85 }
+	}
+
+	# C：以异端之名收押审判
+	option = {
+		name = joan_of_arc.5355.c
+		custom_tooltip = joan_of_arc.trial_begins_tt
+
+		imprison = {
+			target = scope:joan_of_arc_char
+			type = dungeon
+		}
+		scope:joan_of_arc_char = {
+			remove_character_flag = special_marshal
+			set_knight_status = allow
+			if = {
+				limit = { is_councillor_of = root }
+				root = { fire_councillor = scope:joan_of_arc_char }
+			}
+			trigger_event = {
+				id = joan_of_arc.5390
+				days = 5
+			}
+		}
+
+		ai_chance = { base = 10 }
+	}
+}
+
+# 5356 — (隐藏) 转递夜晚私谈（对应 CK2 SoA.5356）
+joan_of_arc.5356 = {
+	hidden = yes
+
+	trigger = {
+		is_alive = yes
+		is_imprisoned = no
+		exists = liege
+		liege = { is_landed = yes }
+	}
+
+	immediate = {
+		save_scope_as = joan_of_arc_char
+		liege = {
+			trigger_event = { id = joan_of_arc.5357 }
+		}
+	}
+}
+
+# 5357 — 贞德与君主的私下夜谈（对应 CK2 SoA.5357）
+joan_of_arc.5357 = {
+	type = character_event
+	title = joan_of_arc.5357.t
+	desc = joan_of_arc.5357.desc
+	theme = faith
+	override_background = { reference = bedchamber }
+
+	left_portrait = {
+		character = root
+		animation = pondering
+	}
+	right_portrait = {
+		character = scope:joan_of_arc_char
+		animation = personality_zealous
+	}
+
+	# A：感谢她的造访
+	option = {
+		name = joan_of_arc.5357.a
+		trigger_event = { id = joan_of_arc.5358 }
+		ai_chance = { base = 45 }
+	}
+
+	# B：赞叹她确系受主差遣
+	option = {
+		name = joan_of_arc.5357.b
+		add_piety = 60
+		if = {
+			limit = { NOT = { has_trait = zealous } }
+			add_trait = zealous
+		}
+		trigger_event = { id = joan_of_arc.5359 }
+		ai_chance = { base = 35 }
+	}
+
+	# C：斥她为贪权的骗子
+	option = {
+		name = joan_of_arc.5357.c
+		add_prestige = 60
+		scope:joan_of_arc_char = {
+			add_prestige = -60
+		}
+		trigger_event = { id = joan_of_arc.5360 }
+		ai_chance = { base = 15 }
+	}
+
+	# D：试图引诱她（纵欲 + 愤世嫉俗 + 谋略 >= 10 + 成年男性 + 非阉人）
+	option = {
+		name = joan_of_arc.5357.d
+		custom_tooltip = joan_of_arc.5357.d.tt
+		trigger = {
+			has_trait = lustful
+			has_trait = cynical
+			intrigue >= 10
+			is_male = yes
+			is_adult = yes
+			is_eunuch_trigger = no
+			NOT = { has_relation_lover = scope:joan_of_arc_char }
+		}
+		skill = intrigue
+
+		random_list = {
+			20 = {
+				set_relation_lover = {
+					reason = lover_magnificently_seduced
+					target = scope:joan_of_arc_char
+					involved_character = root
+				}
+				scope:joan_of_arc_char = {
+					remove_trait = celibate
+					add_prestige = -100
+					if = {
+						limit = { has_nickname = nick_the_maid }
+						give_nickname = nick_the_bold
+					}
+				}
+				trigger_event = { id = joan_of_arc.5361 }
+			}
+			80 = {
+				trigger_event = { id = joan_of_arc.5362 }
+			}
+		}
+
+		ai_chance = { base = 20 }
+	}
+}
+
+# 5358 — 使命（对应 CK2 SoA.5358）
+joan_of_arc.5358 = {
+	type = character_event
+	title = joan_of_arc.5358.t
+	desc = joan_of_arc.5358.desc
+	theme = faith
+	override_background = { reference = bedchamber }
+
+	left_portrait = {
+		character = root
+		animation = pondering
+	}
+	right_portrait = {
+		character = scope:joan_of_arc_char
+		animation = personality_honorable
+	}
+
+	option = {
+		name = joan_of_arc.5358.a
+		scope:joan_of_arc_char = {
+			trigger_event = {
+				id = joan_of_arc.5363
+				days = { 90 150 }
+			}
+		}
+	}
+}
+
+# 5359 — 热忱（对应 CK2 SoA.5359）
+joan_of_arc.5359 = {
+	type = character_event
+	title = joan_of_arc.5359.t
+	desc = joan_of_arc.5359.desc
+	theme = faith
+	override_background = { reference = bedchamber }
+
+	left_portrait = {
+		character = root
+		animation = admiration
+	}
+	right_portrait = {
+		character = scope:joan_of_arc_char
+		animation = personality_zealous
+	}
+
+	option = {
+		name = joan_of_arc.5359.a
+		scope:joan_of_arc_char = {
+			trigger_event = {
+				id = joan_of_arc.5363
+				days = { 90 150 }
+			}
+		}
+	}
+}
+
+# 5360 — 疑忌（对应 CK2 SoA.5360）
+joan_of_arc.5360 = {
+	type = character_event
+	title = joan_of_arc.5360.t
+	desc = joan_of_arc.5360.desc
+	theme = faith
+	override_background = { reference = bedchamber }
+
+	left_portrait = {
+		character = root
+		animation = disapproval
+	}
+	right_portrait = {
+		character = scope:joan_of_arc_char
+		animation = grief
+	}
+
+	option = {
+		name = joan_of_arc.5360.a
+		scope:joan_of_arc_char = {
+			trigger_event = {
+				id = joan_of_arc.5363
+				days = { 90 150 }
+			}
+		}
+	}
+}
+
+# 5361 — 恋人（对应 CK2 SoA.5361）
+joan_of_arc.5361 = {
+	type = character_event
+	title = joan_of_arc.5361.t
+	desc = joan_of_arc.5361.desc
+	theme = love
+	override_background = { reference = bedchamber }
+
+	left_portrait = {
+		character = root
+		animation = flirtation
+	}
+	right_portrait = {
+		character = scope:joan_of_arc_char
+		animation = love
+	}
+
+	option = {
+		name = joan_of_arc.5361.a
+		scope:joan_of_arc_char = {
+			trigger_event = {
+				id = joan_of_arc.5363
+				days = { 90 150 }
+			}
+		}
+	}
+}
+
+# 5362 — 贞洁的拒斥（对应 CK2 SoA.5362）
+joan_of_arc.5362 = {
+	type = character_event
+	title = joan_of_arc.5362.t
+	desc = joan_of_arc.5362.desc
+	theme = faith
+	override_background = { reference = bedchamber }
+
+	left_portrait = {
+		character = root
+		animation = shock
+	}
+	right_portrait = {
+		character = scope:joan_of_arc_char
+		animation = disapproval
+	}
+
+	option = {
+		name = joan_of_arc.5362.a
+		scope:joan_of_arc_char = {
+			trigger_event = {
+				id = joan_of_arc.5363
+				days = { 90 150 }
+			}
+		}
+	}
+}
+
+# 5363 — (隐藏) 转递民间声望（对应 CK2 SoA.5363）
+joan_of_arc.5363 = {
+	hidden = yes
+
+	trigger = {
+		is_alive = yes
+		is_imprisoned = no
+		exists = liege
+		liege = { is_landed = yes }
+	}
+
+	immediate = {
+		save_scope_as = joan_of_arc_char
+		liege = {
+			trigger_event = { id = joan_of_arc.5364 }
+		}
+	}
+}
+
+# 5364 — 贞德与普通百姓（对应 CK2 SoA.5364）
+joan_of_arc.5364 = {
+	type = character_event
+	title = joan_of_arc.5364.t
+	desc = joan_of_arc.5364.desc
+	theme = faith
+	override_background = { reference = temple }
+
+	left_portrait = {
+		character = root
+		animation = admiration
+	}
+	right_portrait = {
+		character = scope:joan_of_arc_char
+		animation = personality_zealous
+	}
+
+	option = {
+		name = joan_of_arc.5364.a
+		add_character_modifier = {
+			modifier = joan_of_arc_realm_religious_fervor_modifier
+			years = 1
+		}
+		scope:joan_of_arc_char = {
+			trigger_event = {
+				id = joan_of_arc.5365
+				days = { 90 150 }
+			}
+		}
+	}
+}
+
+# 5365 — (隐藏) 转递御前建言（对应 CK2 SoA.5365）
+joan_of_arc.5365 = {
+	hidden = yes
+
+	trigger = {
+		is_alive = yes
+		is_imprisoned = no
+		exists = liege
+		liege = { is_landed = yes }
+	}
+
+	immediate = {
+		save_scope_as = joan_of_arc_char
+		liege = {
+			trigger_event = { id = joan_of_arc.5366 }
+		}
+	}
+}
+
+# 5366 — 贞德请求御前建言（对应 CK2 SoA.5366）
+joan_of_arc.5366 = {
+	type = character_event
+	title = joan_of_arc.5366.t
+	desc = joan_of_arc.5366.desc
+	theme = war
+	override_background = { reference = throne_room }
+
+	left_portrait = {
+		character = root
+		animation = pondering
+	}
+	right_portrait = {
+		character = scope:joan_of_arc_char
+		animation = marshal
+	}
+
+	# A：采纳她的军事建言
+	option = {
+		name = joan_of_arc.5366.a
+		custom_tooltip = joan_of_arc.most_lords_angry_tt
+
+		add_piety = 60
+		add_martial_lifestyle_xp = medium_lifestyle_xp
+		hidden_effect = {
+			every_vassal_or_below = {
+				limit = {
+					NOT = { government_has_flag = government_is_theocracy }
+					NOT = { government_has_flag = government_is_republic }
+					NOT = { has_trait = education_martial_4 }
+					NOT = { has_trait = education_martial_3 }
+					NOT = { has_trait = humble }
+				}
+				add_opinion = {
+					target = root
+					modifier = angry_opinion
+					opinion = -25
+				}
+			}
+		}
+		scope:joan_of_arc_char = {
+			trigger_event = {
+				id = joan_of_arc.5367
+				days = { 90 150 }
+			}
+		}
+
+		ai_chance = { base = 60 }
+	}
+
+	# B：冷言打断
+	option = {
+		name = joan_of_arc.5366.b
+		add_prestige = 60
+		scope:joan_of_arc_char = {
+			add_prestige = -60
+			trigger_event = {
+				id = joan_of_arc.5367
+				days = { 90 150 }
+			}
+		}
+
+		ai_chance = { base = 30 }
+	}
+
+	# C：以僭越之名逮捕审判
+	option = {
+		name = joan_of_arc.5366.c
+		custom_tooltip = joan_of_arc.trial_begins_tt
+
+		imprison = {
+			target = scope:joan_of_arc_char
+			type = dungeon
+		}
+		scope:joan_of_arc_char = {
+			remove_character_flag = special_marshal
+			set_knight_status = allow
+			if = {
+				limit = { is_councillor_of = root }
+				root = { fire_councillor = scope:joan_of_arc_char }
+			}
+			trigger_event = {
+				id = joan_of_arc.5390
+				days = 5
+			}
+		}
+
+		ai_chance = { base = 10 }
+	}
+}
+
+# 5367 — (隐藏) 转递教会反应（对应 CK2 SoA.5367）
+joan_of_arc.5367 = {
+	hidden = yes
+
+	trigger = {
+		is_alive = yes
+		is_imprisoned = no
+		exists = liege
+		liege = { is_landed = yes }
+	}
+
+	immediate = {
+		save_scope_as = joan_of_arc_char
+		liege = {
+			trigger_event = { id = joan_of_arc.5368 }
+		}
+	}
+}
+
+# 5368 — 贞德与教会（对应 CK2 SoA.5368）
+joan_of_arc.5368 = {
+	type = character_event
+	title = joan_of_arc.5368.t
+	desc = joan_of_arc.5368.desc
+	theme = faith
+	override_background = { reference = council_chamber }
+
+	left_portrait = {
+		character = root
+		animation = pondering
+	}
+	right_portrait = {
+		character = scope:chaplain_speaker
+		animation = disapproval
+	}
+
+	immediate = {
+		if = {
+			limit = { exists = cp:councillor_court_chaplain }
+			cp:councillor_court_chaplain = {
+				save_scope_as = chaplain_speaker
+			}
+		}
+		else = {
+			scope:joan_of_arc_char = {
+				save_scope_as = chaplain_speaker
+			}
+		}
+	}
+
+	# A：提醒教士谁才是国君
+	option = {
+		name = joan_of_arc.5368.a
+		custom_tooltip = joan_of_arc.most_clergy_angry_tt
+
+		hidden_effect = {
+			every_vassal_or_below = {
+				limit = {
+					government_has_flag = government_is_theocracy
+					NOT = { has_trait = generous }
+					NOT = { has_trait = compassionate }
+					NOT = { has_trait = humble }
+				}
+				add_opinion = {
+					target = root
+					modifier = angry_opinion
+					opinion = -25
+				}
+			}
+			if = {
+				limit = {
+					exists = cp:councillor_court_chaplain
+					cp:councillor_court_chaplain = {
+						NOT = { has_trait = generous }
+						NOT = { has_trait = compassionate }
+						NOT = { has_trait = humble }
+					}
+				}
+				cp:councillor_court_chaplain = {
+					add_opinion = {
+						target = root
+						modifier = angry_opinion
+						opinion = -25
+					}
+				}
+			}
+		}
+		scope:joan_of_arc_char = {
+			trigger_event = {
+				id = joan_of_arc.5369
+				days = { 90 150 }
+			}
+		}
+
+		ai_chance = { base = 55 }
+	}
+
+	# B：外交安抚（外交 >= 15）
+	option = {
+		name = joan_of_arc.5368.b
+		trigger = { diplomacy >= 15 }
+		skill = diplomacy
+
+		add_prestige = 40
+		scope:joan_of_arc_char = {
+			trigger_event = {
+				id = joan_of_arc.5369
+				days = { 90 150 }
+			}
+		}
+
+		ai_chance = { base = 85 }
+	}
+
+	# C：送交异端审判
+	option = {
+		name = joan_of_arc.5368.c
+		custom_tooltip = joan_of_arc.trial_begins_tt
+
+		imprison = {
+			target = scope:joan_of_arc_char
+			type = dungeon
+		}
+		scope:joan_of_arc_char = {
+			remove_character_flag = special_marshal
+			set_knight_status = allow
+			if = {
+				limit = { is_councillor_of = root }
+				root = { fire_councillor = scope:joan_of_arc_char }
+			}
+			trigger_event = {
+				id = joan_of_arc.5390
+				days = 5
+			}
+		}
+
+		ai_chance = { base = 15 }
+	}
+}
+
+# 5369 — (隐藏) 转递贞德对君主的影响（对应 CK2 SoA.5369）
+joan_of_arc.5369 = {
+	hidden = yes
+
+	trigger = {
+		is_alive = yes
+		is_imprisoned = no
+		exists = liege
+		liege = { is_landed = yes }
+	}
+
+	immediate = {
+		save_scope_as = joan_of_arc_char
+		liege = {
+			trigger_event = { id = joan_of_arc.5370 }
+		}
+	}
+}
+
+# 5370 — 贞德的影响（对应 CK2 SoA.5370）
+joan_of_arc.5370 = {
+	type = character_event
+	title = joan_of_arc.5370.t
+	desc = joan_of_arc.5370.desc
+	theme = faith
+	override_background = { reference = temple }
+
+	left_portrait = {
+		character = root
+		animation = pondering
+	}
+	right_portrait = {
+		character = scope:joan_of_arc_char
+		animation = personality_zealous
+	}
+
+	# A：我们都该向她学习
+	option = {
+		name = joan_of_arc.5370.a
+		add_piety = 60
+		if = {
+			limit = { NOT = { has_trait = zealous } }
+			random = {
+				chance = 20
+				add_trait = zealous
+			}
+		}
+		scope:joan_of_arc_char = {
+			trigger_event = {
+				id = joan_of_arc.5371
+				days = { 90 150 }
+			}
+		}
+
+		ai_chance = { base = 60 }
+	}
+
+	# B：我不喜欢狂热分子，但暂且容忍
+	option = {
+		name = joan_of_arc.5370.b
+		if = {
+			limit = { NOT = { has_trait = cynical } }
+			random = {
+				chance = 30
+				add_trait = cynical
+			}
+		}
+		scope:joan_of_arc_char = {
+			trigger_event = {
+				id = joan_of_arc.5371
+				days = { 90 150 }
+			}
+		}
+
+		ai_chance = { base = 40 }
+	}
+}
+
+# 5371 — (隐藏) 检索家乡（对应 CK2 SoA.5371）
+joan_of_arc.5371 = {
+	hidden = yes
+
+	trigger = {
+		is_alive = yes
+		is_imprisoned = no
+		exists = liege
+		liege = { is_landed = yes }
+	}
+
+	immediate = {
+		save_scope_as = joan_of_arc_char
+		if = {
+			limit = { exists = global_var:joan_of_arc_home_county }
+			global_var:joan_of_arc_home_county = {
+				save_scope_as = joan_home_county
+			}
+		}
+		else = {
+			title:b_chaumont.county = {
+				save_scope_as = joan_home_county
+			}
+		}
+		trigger_event = { id = joan_of_arc.5372 }
+	}
+}
+
+# 5372 — (隐藏) 转递出身风波（对应 CK2 SoA.5372）
+joan_of_arc.5372 = {
+	hidden = yes
+
+	immediate = {
+		save_scope_as = joan_of_arc_char
+		liege = {
+			trigger_event = { id = joan_of_arc.5373 }
+		}
+	}
+}
+
+# 5373 — 出身微寒的少女与册封贵族（对应 CK2 SoA.5373）
+joan_of_arc.5373 = {
+	type = character_event
+	title = joan_of_arc.5373.t
+	desc = joan_of_arc.5373.desc
+	theme = realm
+	override_background = { reference = council_chamber }
+
+	left_portrait = {
+		character = root
+		animation = pondering
+	}
+	right_portrait = {
+		character = scope:chancellor_speaker
+		animation = worry
+	}
+
+	immediate = {
+		if = {
+			limit = { exists = cp:councillor_chancellor }
+			cp:councillor_chancellor = {
+				save_scope_as = chancellor_speaker
+			}
+		}
+		else = {
+			scope:joan_of_arc_char = {
+				save_scope_as = chancellor_speaker
+			}
+		}
+	}
+
+	# A：呵斥贵族只是嫉妒
+	option = {
+		name = joan_of_arc.5373.a
+		custom_tooltip = joan_of_arc.most_lords_angry_tt
+
+		hidden_effect = {
+			every_vassal_or_below = {
+				limit = {
+					NOT = { government_has_flag = government_is_theocracy }
+					NOT = { government_has_flag = government_is_republic }
+					NOT = { has_trait = generous }
+					NOT = { has_trait = compassionate }
+					NOT = { has_trait = humble }
+				}
+				add_opinion = {
+					target = root
+					modifier = angry_opinion
+					opinion = -25
+				}
+			}
+		}
+		scope:joan_of_arc_char = {
+			trigger_event = {
+				id = joan_of_arc.5396
+				days = 1460
+			}
+		}
+
+		ai_chance = { base = 25 }
+	}
+
+	# B：命令她日后谦卑行事
+	option = {
+		name = joan_of_arc.5373.b
+		scope:joan_of_arc_char = {
+			add_prestige = -200
+			trigger_event = {
+				id = joan_of_arc.5396
+				days = 1460
+			}
+		}
+
+		ai_chance = { base = 20 }
+	}
+
+	# C：册封她为贵族！（对应 CK2 赐予 d'Arc / Gladius Christi 家族）
+	option = {
+		name = joan_of_arc.5373.c
+		custom_tooltip = joan_of_arc.5373.c.tt
+
+		scope:joan_of_arc_char = {
+			add_prestige = 300
+			if = {
+				limit = {
+					culture = { has_cultural_pillar = heritage_frankish }
+				}
+				set_house = house:house_d_arc
+			}
+			else = {
+				create_dynasty = {
+					spread_to_descendants = yes
+				}
+			}
+			if = {
+				limit = { NOT = { has_nickname = nick_the_maid } }
+				give_nickname = nick_the_maid
+			}
+			trigger_event = {
+				id = joan_of_arc.5396
+				days = 1460
+			}
+		}
+
+		ai_chance = { base = 45 }
+	}
+
+	# D：将她锁链囚禁，移交审判
+	option = {
+		name = joan_of_arc.5373.d
+		custom_tooltip = joan_of_arc.trial_begins_tt
+
+		imprison = {
+			target = scope:joan_of_arc_char
+			type = dungeon
+		}
+		scope:joan_of_arc_char = {
+			remove_character_flag = special_marshal
+			set_knight_status = allow
+			if = {
+				limit = { is_councillor_of = root }
+				root = { fire_councillor = scope:joan_of_arc_char }
+			}
+			trigger_event = {
+				id = joan_of_arc.5390
+				days = 5
+			}
+		}
+
+		ai_chance = { base = 10 }
+	}
+}
+
+# 5381 — (隐藏) 成婚转递（对应 CK2 SoA.5381，由 on_marriage 触发）
+joan_of_arc.5381 = {
+	hidden = yes
+
+	trigger = {
+		is_alive = yes
+	}
+
+	immediate = {
+		save_scope_as = joan_of_arc_char
+		if = {
+			limit = { exists = liege }
+			liege = {
+				trigger_event = { id = joan_of_arc.5382 }
+			}
+		}
+		else = {
+			trigger_event = { id = joan_of_arc.5382 }
+		}
+	}
+}
+
+# 5382 — 贞德成婚（对应 CK2 SoA.5382）
+joan_of_arc.5382 = {
+	type = character_event
+	title = joan_of_arc.5382.t
+	desc = joan_of_arc.5382.desc
+	theme = marriage
+	override_background = { reference = courtyard }
+
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+	right_portrait = {
+		character = scope:joan_of_arc_char
+		animation = admiration
+	}
+
+	option = {
+		name = joan_of_arc.5382.a
+		custom_tooltip = joan_of_arc.5382.a.tt
+
+		scope:joan_of_arc_char = {
+			remove_character_flag = special_marshal
+			set_knight_status = allow
+			if = {
+				limit = { is_councillor_of = root }
+				root = { fire_councillor = scope:joan_of_arc_char }
+			}
+			if = {
+				limit = { has_nickname = nick_the_maid }
+				give_nickname = nick_the_bold
+			}
+		}
+	}
+}
+
+# 5384 — (隐藏) 产子转递（对应 CK2 SoA.5384，由 on_birth_mother 触发）
+joan_of_arc.5384 = {
+	hidden = yes
+
+	trigger = {
+		is_alive = yes
+	}
+
+	immediate = {
+		save_scope_as = joan_of_arc_char
+		if = {
+			limit = { exists = liege }
+			liege = {
+				trigger_event = { id = joan_of_arc.5385 }
+			}
+		}
+		else = {
+			trigger_event = { id = joan_of_arc.5385 }
+		}
+	}
+}
+
+# 5385 — 成为母亲的贞德（对应 CK2 SoA.5385）
+joan_of_arc.5385 = {
+	type = character_event
+	title = joan_of_arc.5385.t
+	desc = joan_of_arc.5385.desc
+	theme = family
+	override_background = { reference = bedchamber }
+
+	left_portrait = {
+		character = root
+		animation = admiration
+	}
+	right_portrait = {
+		character = scope:joan_of_arc_char
+		animation = personality_bold
+	}
+
+	option = {
+		name = joan_of_arc.5385.a
+		custom_tooltip = joan_of_arc.5385.a.tt
+
+		scope:joan_of_arc_char = {
+			if = {
+				limit = { has_nickname = nick_the_maid }
+				give_nickname = nick_the_bold
+			}
+		}
+	}
+}
+
+# 5390 — (隐藏) 异端审判转递（对应 CK2 SoA.5390）
+joan_of_arc.5390 = {
+	hidden = yes
+
+	trigger = {
+		is_alive = yes
+		exists = liege
+	}
+
+	immediate = {
+		save_scope_as = joan_of_arc_char
+		liege = {
+			trigger_event = { id = joan_of_arc.5391 }
+		}
+	}
+}
+
+# 5391 — 异端审判开启（对应 CK2 SoA.5391）
+joan_of_arc.5391 = {
+	type = character_event
+	title = joan_of_arc.5391.t
+	desc = joan_of_arc.5391.desc
+	theme = faith
+	override_background = { reference = temple }
+
+	left_portrait = {
+		character = root
+		animation = disapproval
+	}
+	right_portrait = {
+		character = scope:joan_of_arc_char
+		animation = worry
+	}
+
+	option = {
+		name = joan_of_arc.5391.a
+		scope:joan_of_arc_char = {
+			trigger_event = {
+				id = joan_of_arc.5450
+				days = { 30 60 }
+			}
+		}
+	}
+}
+
+# 5450 — (隐藏) 审讯结束转递裁决（对应 CK2 SoA.5450）
+joan_of_arc.5450 = {
+	hidden = yes
+
+	trigger = {
+		is_alive = yes
+		exists = liege
+	}
+
+	immediate = {
+		save_scope_as = joan_of_arc_char
+		liege = {
+			trigger_event = { id = joan_of_arc.5392 }
+		}
+	}
+}
+
+# 5392 — 异端审判：裁决（对应 CK2 SoA.5392）
+joan_of_arc.5392 = {
+	type = character_event
+	title = joan_of_arc.5392.t
+	desc = joan_of_arc.5392.desc
+	theme = faith
+	override_background = { reference = dungeon }
+
+	left_portrait = {
+		character = root
+		animation = pondering
+	}
+	right_portrait = {
+		character = scope:joan_of_arc_char
+		animation = sadness
+	}
+
+	# A：判她有罪
+	option = {
+		name = joan_of_arc.5392.a
+		custom_tooltip = joan_of_arc.5392.a.tt
+
+		scope:joan_of_arc_char = {
+			add_character_flag = jeanne_guilty
+			trigger_event = { id = joan_of_arc.5393 }
+		}
+
+		ai_chance = { base = 50 }
+	}
+
+	# B：判她无罪
+	option = {
+		name = joan_of_arc.5392.b
+		custom_tooltip = joan_of_arc.5392.b.tt
+
+		scope:joan_of_arc_char = {
+			add_character_flag = jeanne_innocent
+			trigger_event = { id = joan_of_arc.5393 }
+		}
+
+		ai_chance = { base = 50 }
+	}
+}
+
+# 5393 — (隐藏) 分流有罪/无罪结局（对应 CK2 SoA.5393）
+joan_of_arc.5393 = {
+	hidden = yes
+
+	trigger = {
+		is_alive = yes
+		exists = liege
+	}
+
+	immediate = {
+		save_scope_as = joan_of_arc_char
+		if = {
+			limit = { has_character_flag = jeanne_guilty }
+			liege = {
+				trigger_event = { id = joan_of_arc.5394 }
+			}
+		}
+		else_if = {
+			limit = { has_character_flag = jeanne_innocent }
+			liege = {
+				trigger_event = { id = joan_of_arc.5395 }
+			}
+		}
+	}
+}
+
+# 5394 — 火刑架上的处决（对应 CK2 SoA.5394）
+joan_of_arc.5394 = {
+	type = character_event
+	title = joan_of_arc.5394.t
+	desc = joan_of_arc.5394.desc
+	theme = death
+	override_background = { reference = temple }
+
+	left_portrait = {
+		character = root
+		animation = grief
+	}
+	right_portrait = {
+		character = scope:joan_of_arc_char
+		animation = crying
+	}
+
+	option = {
+		name = joan_of_arc.5394.a
+		scope:joan_of_arc_char = {
+			death = {
+				death_reason = death_burned
+			}
+		}
+		if = {
+			limit = {
+				has_dlc_feature = legends
+				NOT = { has_global_variable = joan_of_arc_legend_seed_granted }
+			}
+			if = {
+				limit = { exists = title:k_france.holder }
+				set_global_variable = { name = joan_of_arc_legend_seed_granted value = yes }
+				title:k_france.holder = {
+					create_legend_seed = {
+						type = holy
+						quality = famed
+						chronicle = joan_of_arc_chronicle
+						properties = {
+							hero = scope:joan_of_arc_char
+							title = title:k_france
+							religion = scope:joan_of_arc_char.religion
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = { exists = title:e_france.holder }
+				set_global_variable = { name = joan_of_arc_legend_seed_granted value = yes }
+				title:e_france.holder = {
+					create_legend_seed = {
+						type = holy
+						quality = famed
+						chronicle = joan_of_arc_chronicle
+						properties = {
+							hero = scope:joan_of_arc_char
+							title = title:e_france
+							religion = scope:joan_of_arc_char.religion
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+# 5395 — 无罪释放与修女生活（对应 CK2 SoA.5395）
+joan_of_arc.5395 = {
+	type = character_event
+	title = joan_of_arc.5395.t
+	desc = joan_of_arc.5395.desc
+	theme = faith
+	override_background = { reference = temple }
+
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+	right_portrait = {
+		character = scope:joan_of_arc_char
+		animation = personality_content
+	}
+
+	option = {
+		name = joan_of_arc.5395.a
+		scope:joan_of_arc_char = {
+			release_from_prison = yes
+			if = {
+				limit = { NOT = { has_trait = devoted } }
+				add_trait = devoted
+			}
+			trigger_event = {
+				id = joan_of_arc.5396
+				days = 1460
+			}
+		}
+	}
+}
+
+# 5396 — (隐藏) 四年后检索家乡（对应 CK2 SoA.5396）
+joan_of_arc.5396 = {
+	hidden = yes
+
+	trigger = {
+		is_alive = yes
+		exists = liege
+	}
+
+	immediate = {
+		save_scope_as = joan_of_arc_char
+		if = {
+			limit = { exists = global_var:joan_of_arc_home_county }
+			global_var:joan_of_arc_home_county = {
+				save_scope_as = joan_home_county
+			}
+		}
+		else = {
+			title:b_chaumont.county = {
+				save_scope_as = joan_home_county
+			}
+		}
+		trigger_event = { id = joan_of_arc.5397 }
+	}
+}
+
+# 5397 — (隐藏) 四年后转递尾声（对应 CK2 SoA.5397）
+joan_of_arc.5397 = {
+	hidden = yes
+
+	immediate = {
+		save_scope_as = joan_of_arc_char
+		liege = {
+			trigger_event = { id = joan_of_arc.5398 }
+		}
+	}
+}
+
+# 5398 — 数年之后……（对应 CK2 SoA.5398）
+joan_of_arc.5398 = {
+	type = character_event
+	title = joan_of_arc.5398.t
+	desc = joan_of_arc.5398.desc
+	theme = faith
+	override_background = { reference = courtyard }
+
+	left_portrait = {
+		character = root
+		animation = pondering
+	}
+	right_portrait = {
+		character = scope:joan_of_arc_char
+		animation = personality_content
+	}
+
+	option = {
+		name = joan_of_arc.5398.a
+		if = {
+			limit = {
+				has_dlc_feature = legends
+				NOT = { has_global_variable = joan_of_arc_legend_seed_granted }
+			}
+			if = {
+				limit = { exists = title:k_france.holder }
+				set_global_variable = { name = joan_of_arc_legend_seed_granted value = yes }
+				title:k_france.holder = {
+					create_legend_seed = {
+						type = holy
+						quality = famed
+						chronicle = joan_of_arc_chronicle
+						properties = {
+							hero = scope:joan_of_arc_char
+							title = title:k_france
+							religion = scope:joan_of_arc_char.religion
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = { exists = title:e_france.holder }
+				set_global_variable = { name = joan_of_arc_legend_seed_granted value = yes }
+				title:e_france.holder = {
+					create_legend_seed = {
+						type = holy
+						quality = famed
+						chronicle = joan_of_arc_chronicle
+						properties = {
+							hero = scope:joan_of_arc_char
+							title = title:e_france
+							religion = scope:joan_of_arc_char.religion
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+# 5400 — 英格兰阵营成员俘获贞德（可移交英王或自行开庭审判）
+joan_of_arc.5400 = {
+	type = character_event
+	title = joan_of_arc.5400.t
+	desc = joan_of_arc.5400.desc
+	theme = war
+	override_background = { reference = dungeon }
+
+	left_portrait = {
+		character = root
+		animation = personality_bold
+	}
+	right_portrait = {
+		character = scope:joan_of_arc_char
+		animation = worry
+	}
+
+	trigger = {
+		exists = scope:joan_of_arc_char
+		scope:joan_of_arc_char = {
+			is_alive = yes
+			is_imprisoned = yes
+		}
+	}
+
+	# A：移交给英格兰国王处置并领取赏金
+	option = {
+		name = joan_of_arc.5400.a
+		custom_tooltip = joan_of_arc.5400.a.tt
+		trigger = {
+			exists = title:k_england.holder
+			NOT = { this = title:k_england.holder }
+		}
+
+		add_gold = 150
+		scope:joan_of_arc_char = {
+			release_from_prison = yes
+		}
+		title:k_england.holder = {
+			remove_short_term_gold = 150
+			imprison = {
+				target = scope:joan_of_arc_char
+				type = dungeon
+			}
+			trigger_event = {
+				id = joan_of_arc.5401
+				days = { 5 10 }
+			}
+		}
+
+		ai_chance = { base = 85 }
+	}
+
+	# B：在自己领地内自行召开异端审判
+	option = {
+		name = joan_of_arc.5400.b
+		custom_tooltip = joan_of_arc.5400.b.tt
+
+		trigger_event = {
+			id = joan_of_arc.5401
+			days = { 3 7 }
+		}
+
+		ai_chance = { base = 10 }
+	}
+
+	# C：暂且作为普通战俘关押
+	option = {
+		name = joan_of_arc.5400.c
+		add_prestige = 50
+
+		ai_chance = { base = 5 }
+	}
+}
+
+# 5401 — 英方主持审判开启（类似法方 5391，同样通向火刑结局）
+joan_of_arc.5401 = {
+	type = character_event
+	title = joan_of_arc.5401.t
+	desc = joan_of_arc.5401.desc
+	theme = faith
+	override_background = { reference = temple }
+
+	left_portrait = {
+		character = root
+		animation = disapproval
+	}
+	right_portrait = {
+		character = scope:joan_of_arc_char
+		animation = worry
+	}
+
+	trigger = {
+		exists = scope:joan_of_arc_char
+		scope:joan_of_arc_char = {
+			is_alive = yes
+			is_imprisoned = yes
+		}
+	}
+
+	# A：召集教会法庭，以异端与巫术罪名审讯她
+	option = {
+		name = joan_of_arc.5401.a
+		custom_tooltip = joan_of_arc.trial_begins_tt
+
+		scope:joan_of_arc_char = {
+			remove_character_flag = special_marshal
+			set_knight_status = allow
+			trigger_event = {
+				id = joan_of_arc.5402
+				days = { 30 60 }
+			}
+		}
+
+		ai_chance = { base = 90 }
+	}
+
+	# B：暂且收押作为谈判筹码
+	option = {
+		name = joan_of_arc.5401.b
+		add_prestige = 50
+
+		ai_chance = { base = 10 }
+	}
+}
+
+# 5402 — (隐藏) 英方审讯结束转递裁决
+joan_of_arc.5402 = {
+	hidden = yes
+
+	trigger = {
+		is_alive = yes
+		is_imprisoned = yes
+		exists = imprisoner
+		imprisoner = { is_landed = yes }
+	}
+
+	immediate = {
+		save_scope_as = joan_of_arc_char
+		imprisoner = {
+			trigger_event = { id = joan_of_arc.5403 }
+		}
+	}
+}
+
+# 5403 — 英方异端审判：裁决（通向 5394 火刑 / 5395 无罪释放）
+joan_of_arc.5403 = {
+	type = character_event
+	title = joan_of_arc.5403.t
+	desc = joan_of_arc.5403.desc
+	theme = faith
+	override_background = { reference = dungeon }
+
+	left_portrait = {
+		character = root
+		animation = pondering
+	}
+	right_portrait = {
+		character = scope:joan_of_arc_char
+		animation = sadness
+	}
+
+	# A：判她有罪，送上火刑架
+	option = {
+		name = joan_of_arc.5403.a
+		custom_tooltip = joan_of_arc.5392.a.tt
+
+		scope:joan_of_arc_char = {
+			add_character_flag = jeanne_guilty
+		}
+		trigger_event = { id = joan_of_arc.5394 }
+
+		ai_chance = { base = 85 }
+	}
+
+	# B：判她无罪并释放
+	option = {
+		name = joan_of_arc.5403.b
+		custom_tooltip = joan_of_arc.5392.b.tt
+
+		scope:joan_of_arc_char = {
+			add_character_flag = jeanne_innocent
+		}
+		trigger_event = { id = joan_of_arc.5395 }
+
+		ai_chance = { base = 15 }
+	}
+}
