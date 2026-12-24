@@ -1,6 +1,6 @@
 ﻿# 英法百年战争
-# 仿照原版归尔甫派与吉伯林派局势：英王与法王各领一派，按双方在局势区域内持有的伯爵领计算势力。
-# 间歇（停息）→ 拉锯（动荡）由诱因推动；拉锯中某方势力达到70%进入该方得势阶段。
+# 四个阶段：停息、入侵、冲突、统一；不再按双方领地百分比自动进入得势阶段。
+# 停息禁止对立阵营之间宣战；入侵给予英格兰公国级征服CB；冲突给予法兰西公国级法理收复CB并开放边境劫掠。
 moh_hundred_years_war = {
 	situation_group_type = major
 	is_unique = yes
@@ -92,18 +92,18 @@ moh_hundred_years_war = {
 				add = 1
 			}
 		}
-		# The leader of the side with the upper hand gains Involvement every year
+		# The leading crown gains Involvement during Invasion and Union
 		if = {
-			limit = { situation_current_phase = moh_hyw_english_advantage }
+			limit = { situation_current_phase = moh_hyw_invasion }
 			every_situation_participant = {
 				limit = { moh_hyw_is_english_leader_trigger = yes }
 				moh_hyw_add_involvement_effect = { AMOUNT = moh_hyw_involvement_interaction_value }
 			}
 		}
 		if = {
-			limit = { situation_current_phase = moh_hyw_french_advantage }
+			limit = { situation_current_phase = moh_hyw_union }
 			every_situation_participant = {
-				limit = { moh_hyw_is_french_leader_trigger = yes }
+				limit = { moh_hyw_is_english_leader_trigger = yes }
 				moh_hyw_add_involvement_effect = { AMOUNT = moh_hyw_involvement_interaction_value }
 			}
 		}
@@ -151,7 +151,7 @@ moh_hundred_years_war = {
 			opposite_participant_group_opinion = -20
 
 			is_character_valid = {
-				has_title = title:k_england
+				moh_hyw_crown_is_english_primary_trigger = yes
 			}
 		}
 		french_leader = {
@@ -165,7 +165,7 @@ moh_hundred_years_war = {
 			opposite_participant_group_opinion = -20
 
 			is_character_valid = {
-				has_title = title:k_france
+				moh_hyw_crown_is_french_primary_trigger = yes
 			}
 		}
 		english_member = {
@@ -225,18 +225,20 @@ moh_hundred_years_war = {
 	##################################################
 	# Phases
 	##################################################
-	start_phase = moh_hyw_contention
+	start_phase = moh_hyw_truce
 
 	phases = {
-		# 间歇：停战、使节往返与恢复
+		# 停息：停战协定期间，禁止对立阵营之间互相宣战
 		moh_hyw_truce = {
 			icon = "gfx/interface/icons/struggle_types/struggle_england_france_phase_interlude.dds"
 			illustration = "gfx/interface/illustrations/struggle_backgrounds/struggle_england_france_phase_interlude_bg.dds"
 			on_start = {
 				moh_hyw_phase_started_effect = { PHASE = moh_hyw_truce }
 				remove_variable = moh_hyw_contention_years
+				remove_variable = moh_hyw_union_ruler
 			}
 			parameters = {
+				moh_hyw_truce_bans_war = yes
 				moh_hyw_truces_longer = yes
 				moh_hyw_involvement_gain = yes
 			}
@@ -285,6 +287,7 @@ moh_hundred_years_war = {
 					icon = "gfx/interface/icons/struggle_types/struggle_england_france_phase_interlude.dds"
 					all = {
 						parameters = {
+							moh_hyw_truce_bans_war = yes
 							moh_hyw_truces_longer = yes
 							moh_hyw_involvement_gain = yes
 						}
@@ -315,14 +318,16 @@ moh_hundred_years_war = {
 				}
 			}
 		}
-		# 拉锯：边境守军与袭扰部队反复交锋
+		# 冲突：常态化交战，开放边境劫掠，法兰西获得公国级法理收复CB
 		moh_hyw_contention = {
 			icon = "gfx/interface/icons/struggle_types/struggle_england_france_phase_contention.dds"
 			illustration = "gfx/interface/illustrations/struggle_backgrounds/struggle_england_france_phase_contention_bg.dds"
 			on_start = {
 				moh_hyw_phase_started_effect = { PHASE = moh_hyw_contention }
+				remove_variable = moh_hyw_union_ruler
 			}
 			parameters = {
+				moh_unlocks_hyw_french_reconquest_cb = yes
 				moh_unlocks_hundred_years_war_border_raid = yes
 				moh_hyw_truces_shorter = yes
 				moh_hyw_involvement_gain_is_double = yes
@@ -330,12 +335,30 @@ moh_hundred_years_war = {
 			modifier_sets = {
 				moh_hyw_military_effects = {
 					icon = "gfx/interface/icons/situations/situation_modifier_military.dds"
-					all = {
+					french_leader = {
 						character_modifier = {
+							army_siege_value_mult = 0.15
 							mercenary_hire_cost_mult = -0.25
 							levy_reinforcement_rate_friendly_territory = 0.25
-							garrison_size = 0.15
+						}
+					}
+					french_member = {
+						character_modifier = {
+							army_siege_value_mult = 0.1
+							levy_reinforcement_rate_friendly_territory = 0.15
+						}
+					}
+					english_leader = {
+						character_modifier = {
 							defender_advantage = 3
+							garrison_size = 0.15
+							mercenary_hire_cost_mult = -0.15
+						}
+					}
+					english_member = {
+						character_modifier = {
+							defender_advantage = 2
+							garrison_size = 0.1
 						}
 					}
 				}
@@ -354,6 +377,7 @@ moh_hundred_years_war = {
 					icon = "gfx/interface/icons/struggle_types/struggle_england_france_phase_contention.dds"
 					all = {
 						parameters = {
+							moh_unlocks_hyw_french_reconquest_cb = yes
 							moh_unlocks_hundred_years_war_border_raid = yes
 							moh_hyw_truces_shorter = yes
 							moh_hyw_involvement_gain_is_double = yes
@@ -362,21 +386,43 @@ moh_hundred_years_war = {
 				}
 			}
 			future_phases = {
-				moh_hyw_english_advantage = {} # Reached when the English side holds 70% of the power
-				moh_hyw_french_advantage = {} # Reached when the French side holds 70% of the power
-				moh_hyw_truce = {} # Reached by a crown's decision or a truce between the crowns
+				moh_hyw_invasion = {
+					takeover_type = points
+					takeover_points = 15
+					catalysts = {
+						# 对英国有利：拉向入侵
+						catalyst_moh_hyw_french_leader_imprisoned = 5
+						catalyst_moh_hyw_english_war_won = 4
+						catalyst_moh_hyw_side_changed_to_english = 3
+						catalyst_moh_hyw_english_title_usurped = 3
+						catalyst_moh_hyw_english_war_declared = 2
+						catalyst_moh_hyw_english_partisan_imprisoned = 2
+						catalyst_moh_hyw_english_claim_gained = 1
+						# 对法国有利：拉回/稳住冲突
+						catalyst_moh_hyw_english_leader_imprisoned = -5
+						catalyst_moh_hyw_french_war_won = -4
+						catalyst_moh_hyw_side_changed_to_french = -3
+						catalyst_moh_hyw_french_title_usurped = -3
+						catalyst_moh_hyw_french_war_declared = -2
+						catalyst_moh_hyw_french_partisan_imprisoned = -2
+						catalyst_moh_hyw_french_claim_gained = -1
+					}
+				}
+				moh_hyw_union = {}
+				moh_hyw_truce = {}
 			}
 		}
-		# 英格兰得势
-		moh_hyw_english_advantage = {
+		# 入侵：英格兰发动全面渡海入侵，获得公国级征服CB
+		moh_hyw_invasion = {
 			icon = "gfx/interface/moh_hyw/phase_english_advantage.dds"
 			illustration = "gfx/interface/illustrations/struggle_backgrounds/struggle_england_france_phase_campaign_bg.dds"
 			on_start = {
-				moh_hyw_phase_started_effect = { PHASE = moh_hyw_english_advantage }
+				moh_hyw_phase_started_effect = { PHASE = moh_hyw_invasion }
 				remove_variable = moh_hyw_contention_years
+				remove_variable = moh_hyw_union_ruler
 			}
 			parameters = {
-				moh_unlocks_hundred_years_war_border_raid = yes
+				moh_unlocks_hyw_english_invasion_cb = yes
 				moh_hyw_truces_shorter = yes
 				moh_hyw_involvement_gain_is_double = yes
 			}
@@ -387,6 +433,7 @@ moh_hundred_years_war = {
 						character_modifier = {
 							army_siege_value_mult = 0.15
 							mercenary_hire_cost_mult = -0.25
+							embarkation_cost_mult = -0.25
 						}
 					}
 					english_member = {
@@ -432,11 +479,11 @@ moh_hundred_years_war = {
 						}
 					}
 				}
-				moh_hyw_english_advantage_effects = {
+				moh_hyw_invasion_effects = {
 					icon = "gfx/interface/moh_hyw/phase_english_advantage.dds"
 					all = {
 						parameters = {
-							moh_unlocks_hundred_years_war_border_raid = yes
+							moh_unlocks_hyw_english_invasion_cb = yes
 							moh_hyw_truces_shorter = yes
 							moh_hyw_involvement_gain_is_double = yes
 						}
@@ -444,91 +491,116 @@ moh_hundred_years_war = {
 				}
 			}
 			future_phases = {
-				moh_hyw_contention = {} # None
-				moh_hyw_french_advantage = {} # None
-				moh_hyw_truce = {} # None
+				moh_hyw_contention = {
+					takeover_type = points
+					takeover_points = 15
+					catalysts = {
+						# 对法国有利：将入侵拉回冲突
+						catalyst_moh_hyw_english_leader_imprisoned = 5
+						catalyst_moh_hyw_french_war_won = 4
+						catalyst_moh_hyw_side_changed_to_french = 3
+						catalyst_moh_hyw_french_title_usurped = 3
+						catalyst_moh_hyw_french_war_declared = 2
+						catalyst_moh_hyw_french_partisan_imprisoned = 2
+						catalyst_moh_hyw_french_claim_gained = 1
+						# 对英国有利：维持入侵
+						catalyst_moh_hyw_french_leader_imprisoned = -5
+						catalyst_moh_hyw_english_war_won = -4
+						catalyst_moh_hyw_side_changed_to_english = -3
+						catalyst_moh_hyw_english_title_usurped = -3
+						catalyst_moh_hyw_english_war_declared = -2
+						catalyst_moh_hyw_english_partisan_imprisoned = -2
+						catalyst_moh_hyw_english_claim_gained = -1
+					}
+				}
+				moh_hyw_union = {}
+				moh_hyw_truce = {}
 			}
 		}
-		# 法兰西得势
-		moh_hyw_french_advantage = {
+		# 统一：特鲁瓦条约式的暂定联合阶段；签约君主去世或联合破裂后重回冲突
+		moh_hyw_union = {
 			icon = "gfx/interface/moh_hyw/phase_french_advantage.dds"
 			illustration = "gfx/interface/illustrations/struggle_backgrounds/struggle_england_france_phase_campaign_bg.dds"
 			on_start = {
-				moh_hyw_phase_started_effect = { PHASE = moh_hyw_french_advantage }
+				moh_hyw_phase_started_effect = { PHASE = moh_hyw_union }
 				remove_variable = moh_hyw_contention_years
+				if = {
+					limit = { exists = title:k_england.holder }
+					set_variable = {
+						name = moh_hyw_union_ruler
+						value = title:k_england.holder
+					}
+				}
 			}
 			parameters = {
-				moh_unlocks_hundred_years_war_border_raid = yes
-				moh_hyw_truces_shorter = yes
+				moh_hyw_truces_longer = yes
 				moh_hyw_involvement_gain_is_double = yes
 			}
 			modifier_sets = {
 				moh_hyw_military_effects = {
 					icon = "gfx/interface/icons/situations/situation_modifier_military.dds"
-					french_leader = {
-						character_modifier = {
-							army_siege_value_mult = 0.15
-							mercenary_hire_cost_mult = -0.25
-						}
-					}
-					french_member = {
-						character_modifier = {
-							army_siege_value_mult = 0.1
-						}
-					}
 					english_leader = {
 						character_modifier = {
-							levy_reinforcement_rate_friendly_territory = 0.5
-							defender_advantage = 5
-							garrison_size = 0.25
+							monthly_control_change = 0.15
+							domain_tax_mult = 0.1
+							vassal_opinion = 5
 						}
 					}
 					english_member = {
 						character_modifier = {
-							levy_reinforcement_rate_friendly_territory = 0.25
+							monthly_control_change = 0.1
+						}
+					}
+					french_leader = {
+						character_modifier = {
+							levy_reinforcement_rate_friendly_territory = 0.35
 							defender_advantage = 3
+						}
+					}
+					french_member = {
+						character_modifier = {
+							levy_reinforcement_rate_friendly_territory = 0.2
 						}
 					}
 				}
 				moh_hyw_character_effects = {
 					icon = "gfx/interface/icons/situations/situation_modifier_character.dds"
-					french_leader = {
-						character_modifier = {
-							monthly_prestige_gain_mult = 0.1
-							monthly_control_change = 0.1
-						}
-					}
-					french_member = {
-						character_modifier = {
-							monthly_prestige_gain_mult = 0.1
-						}
-					}
 					english_leader = {
 						character_modifier = {
-							max_hostile_schemes_add = 1
+							monthly_prestige_gain_mult = 0.15
+							legitimacy_gain_mult = 0.1
 						}
 					}
 					english_member = {
+						character_modifier = {
+							monthly_prestige_gain_mult = 0.1
+						}
+					}
+					french_leader = {
+						character_modifier = {
+							max_hostile_schemes_add = 1
+							max_political_schemes_add = 1
+						}
+					}
+					french_member = {
 						character_modifier = {
 							max_hostile_schemes_add = 1
 						}
 					}
 				}
-				moh_hyw_french_advantage_effects = {
+				moh_hyw_union_effects = {
 					icon = "gfx/interface/moh_hyw/phase_french_advantage.dds"
 					all = {
 						parameters = {
-							moh_unlocks_hundred_years_war_border_raid = yes
-							moh_hyw_truces_shorter = yes
+							moh_hyw_truces_longer = yes
 							moh_hyw_involvement_gain_is_double = yes
 						}
 					}
 				}
 			}
 			future_phases = {
-				moh_hyw_contention = {} # None
-				moh_hyw_english_advantage = {} # None
-				moh_hyw_truce = {} # None
+				moh_hyw_contention = {}
+				moh_hyw_truce = {}
 			}
 		}
 	}

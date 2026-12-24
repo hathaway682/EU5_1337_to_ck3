@@ -380,20 +380,20 @@ moh_hyw_change_phase_decision = {
 		is_at_war = no
 		trigger_if = {
 			limit = {
-				situation:moh_hundred_years_war ?= { situation_current_phase = moh_hyw_english_advantage }
+				situation:moh_hundred_years_war ?= { situation_current_phase = moh_hyw_invasion }
 			}
 			custom_tooltip = {
-				text = moh_hyw_not_english_advantage_leader_tt
-				moh_hyw_is_english_leader_with_advantage_trigger = yes
+				text = moh_hyw_not_invasion_leader_tt
+				moh_hyw_is_english_leader_in_invasion_trigger = yes
 			}
 		}
 		trigger_if = {
 			limit = {
-				situation:moh_hundred_years_war ?= { situation_current_phase = moh_hyw_french_advantage }
+				situation:moh_hundred_years_war ?= { situation_current_phase = moh_hyw_union }
 			}
 			custom_tooltip = {
-				text = moh_hyw_not_french_advantage_leader_tt
-				moh_hyw_is_french_leader_with_advantage_trigger = yes
+				text = moh_hyw_not_union_leader_tt
+				moh_hyw_is_english_leader_in_union_trigger = yes
 			}
 		}
 		trigger_if = {
@@ -456,8 +456,8 @@ moh_hyw_change_phase_decision = {
 				moh_hyw_has_upper_hand_trigger = yes
 			}
 			# A dominant crown secures its gains
-			moh_hyw_is_english_leader_with_advantage_trigger = yes
-			moh_hyw_is_french_leader_with_advantage_trigger = yes
+			moh_hyw_is_english_leader_in_invasion_trigger = yes
+			moh_hyw_is_english_leader_in_union_trigger = yes
 		}
 		# Left alone, the AI crowns follow the historical course to 1453
 		moh_hyw_ai_historical_course_trigger = no
@@ -472,15 +472,15 @@ moh_hyw_change_phase_decision = {
 		modifier = {
 			add = 10
 			OR = {
-				moh_hyw_is_english_leader_with_advantage_trigger = yes
-				moh_hyw_is_french_leader_with_advantage_trigger = yes
+				moh_hyw_is_english_leader_in_invasion_trigger = yes
+				moh_hyw_is_english_leader_in_union_trigger = yes
 			}
 		}
 		modifier = {
 			add = 20
 			OR = {
-				moh_hyw_is_english_leader_with_advantage_trigger = yes
-				moh_hyw_is_french_leader_with_advantage_trigger = yes
+				moh_hyw_is_english_leader_in_invasion_trigger = yes
+				moh_hyw_is_english_leader_in_union_trigger = yes
 			}
 			ai_compassion > 0
 		}
@@ -637,6 +637,14 @@ moh_hyw_change_side_decision = {
 			}
 		}
 		moh_hyw_untargeted_catalyst_effect = { CATALYST = catalyst_moh_hyw_side_changed }
+		if = {
+			limit = { moh_hyw_is_english_trigger = yes }
+			moh_hyw_untargeted_catalyst_effect = { CATALYST = catalyst_moh_hyw_side_changed_to_english }
+		}
+		else_if = {
+			limit = { moh_hyw_is_french_trigger = yes }
+			moh_hyw_untargeted_catalyst_effect = { CATALYST = catalyst_moh_hyw_side_changed_to_french }
+		}
 		moh_hyw_add_involvement_effect = { AMOUNT = moh_hyw_involvement_interaction_value }
 		save_scope_as = moh_hyw_partisan
 		hidden_effect = {
@@ -791,9 +799,9 @@ moh_hyw_claim_french_throne_decision = {
 			add_pressed_claim = title:k_france
 		}
 		custom_tooltip = {
-			text = moh_hyw_phase_changed_to_moh_hyw_contention_tt
+			text = moh_hyw_phase_changed_to_moh_hyw_invasion_tt
 			situation:moh_hundred_years_war ?= {
-				moh_hyw_change_phase_effect = { PHASE = moh_hyw_contention }
+				moh_hyw_change_phase_effect = { PHASE = moh_hyw_invasion }
 			}
 		}
 		moh_hyw_add_involvement_effect = { AMOUNT = moh_hyw_involvement_interaction_value }

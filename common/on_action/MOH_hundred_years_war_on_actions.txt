@@ -6,14 +6,52 @@ MOH_on_action_game_start = {
     effect = {
         if = {
 			limit = {
-                game_start_date >= 1337.5.24
+                game_start_date >= 1328.4.1
 				game_start_date <= 1453.10.19
                 NOT = { has_game_rule = Hundred_Years_War_struggle_disabled }
                 NOT = { exists = situation:moh_hundred_years_war }
 			}
-			start_situation = {
-				type = moh_hundred_years_war
-				start_phase = moh_hyw_contention
+			if = {
+				limit = {
+					OR = {
+						AND = { game_start_date >= 1337.10.1 game_start_date < 1346.8.26 }
+						AND = { game_start_date >= 1415.8.14 game_start_date < 1420.5.21 }
+					}
+				}
+				start_situation = {
+					type = moh_hundred_years_war
+					start_phase = moh_hyw_invasion
+				}
+			}
+			else_if = {
+				limit = {
+					game_start_date >= 1420.5.21
+					game_start_date < 1422.8.31
+				}
+				start_situation = {
+					type = moh_hundred_years_war
+					start_phase = moh_hyw_union
+				}
+			}
+			else_if = {
+				limit = {
+					OR = {
+						AND = { game_start_date >= 1346.8.26 game_start_date < 1360.5.8 }
+						AND = { game_start_date >= 1369.1.1 game_start_date < 1389.8.18 }
+						AND = { game_start_date >= 1422.8.31 game_start_date < 1444.5.28 }
+						game_start_date >= 1449.4.1
+					}
+				}
+				start_situation = {
+					type = moh_hundred_years_war
+					start_phase = moh_hyw_contention
+				}
+			}
+			else = {
+				start_situation = {
+					type = moh_hundred_years_war
+					start_phase = moh_hyw_truce
+				}
 			}
 		}
     }
@@ -99,6 +137,12 @@ moh_hyw_on_imprison = {
 				RECIPIENT = root
 				CATALYST = catalyst_moh_hyw_leader_imprisoned
 			}
+			moh_hyw_sided_catalyst_effect = {
+				ACTOR = scope:imprisoner
+				RECIPIENT = root
+				EN_CATALYST = catalyst_moh_hyw_french_leader_imprisoned
+				FR_CATALYST = catalyst_moh_hyw_english_leader_imprisoned
+			}
 		}
 		else_if = {
 			limit = { is_landed = yes }
@@ -106,6 +150,12 @@ moh_hyw_on_imprison = {
 				ACTOR = scope:imprisoner
 				RECIPIENT = root
 				CATALYST = catalyst_moh_hyw_partisan_imprisoned
+			}
+			moh_hyw_sided_catalyst_effect = {
+				ACTOR = scope:imprisoner
+				RECIPIENT = root
+				EN_CATALYST = catalyst_moh_hyw_english_partisan_imprisoned
+				FR_CATALYST = catalyst_moh_hyw_french_partisan_imprisoned
 			}
 		}
 	}
@@ -183,6 +233,12 @@ MOH_on_title_gain_usurpation = {
 				RECIPIENT = scope:previous_holder
 				CATALYST = catalyst_moh_hyw_title_usurped
 			}
+			moh_hyw_sided_catalyst_effect = {
+				ACTOR = root
+				RECIPIENT = scope:previous_holder
+				EN_CATALYST = catalyst_moh_hyw_english_title_usurped
+				FR_CATALYST = catalyst_moh_hyw_french_title_usurped
+			}
 		}
 	}
 }
@@ -210,6 +266,12 @@ MOH_on_explicit_claim_gain = {
 				RECIPIENT = scope:moh_hyw_claimed_holder
 				CATALYST = catalyst_moh_hyw_claim_gained
 			}
+			moh_hyw_sided_catalyst_effect = {
+				ACTOR = root
+				RECIPIENT = scope:moh_hyw_claimed_holder
+				EN_CATALYST = catalyst_moh_hyw_english_claim_gained
+				FR_CATALYST = catalyst_moh_hyw_french_claim_gained
+			}
 		}
 	}
 }
@@ -220,4 +282,33 @@ on_war_started = {
 
 MOH_on_war_started = {
     effect = { moh_hyw_war_declared_effect = yes }
+}
+
+# 英格兰获得法兰西王国或法兰西获得英格兰王国头衔时立刻进入统一阶段
+on_title_gain = {
+	on_actions = { MOH_hyw_on_title_gain }
+}
+
+MOH_hyw_on_title_gain = {
+	trigger = {
+		exists = situation:moh_hundred_years_war
+		OR = {
+			AND = {
+				scope:title = title:k_france
+				has_title = title:k_england
+			}
+			AND = {
+				scope:title = title:k_england
+				has_title = title:k_france
+			}
+		}
+	}
+	effect = {
+		situation:moh_hundred_years_war ?= {
+			if = {
+				limit = { NOT = { situation_current_phase = moh_hyw_union } }
+				moh_hyw_change_phase_effect = { PHASE = moh_hyw_union }
+			}
+		}
+	}
 }

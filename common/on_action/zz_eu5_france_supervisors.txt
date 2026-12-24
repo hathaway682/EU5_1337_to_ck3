@@ -1,0 +1,68 @@
+# 开局为法王启用「宫廷监察」政策：
+# 1) 将从法国王室领地分封出去的 14 位世俗封臣（排除主教 mb_fra_amanieu_farges、mbplus_clergy_91186 以及属 EU5 appanage 的 bou_louis_i_bourbon）设为「宫廷监察」并派驻监察官；
+# 2) 将 EU5 全部 10 个法国 appanage（ALE/ANG/ANJ/ARS/BOU/BUR/DRE/ETA/EVR/NRM）对应的 8 位 CK3 角色设为「御赐承认」契约。
+
+on_game_start_after_lobby = {
+	on_actions = { zz_eu5_france_supervisors_init }
+}
+
+zz_eu5_france_supervisors_init = {
+	trigger = {
+		game_start_date = 1337.4.1
+		exists = title:k_france.holder
+	}
+	effect = {
+		title:k_france.holder = {
+			if = {
+				limit = { NOT = { has_realm_law = LAW_Feudal_Vassal_succession_rights_policy_COURT_SUPERVISION } }
+				add_realm_law = LAW_Feudal_Vassal_succession_rights_policy_COURT_SUPERVISION
+			}
+			every_vassal_or_below = {
+				limit = {
+					NOT = { government_has_flag = government_is_theocracy }
+					OR = {
+						this = character:fra_enguerrand_vi_coucy
+						this = character:fra_guillaume_ii_coucy
+						this = character:fra_jean_chatillon
+						this = character:fra_louis_i_thouars
+						this = character:fla_louis_i_dampierre
+						this = character:mb_fra_eudes_amiens
+						this = character:mb_fra_ansel_joinville
+						this = character:mb_fra_eschivard_preuilly
+						this = character:mb_fra_humbert_thoire
+						this = character:mb_fra_rossolin_quercy
+						this = character:mb_fra_jean_i_rochechouart
+						this = character:mb_fra_bertrand_gevaudan
+						this = character:mb_fra_robert_uzes
+						this = character:mb_fra_jean_ii_auxerre
+					}
+				}
+				vassal_contract_set_obligation_level = {
+					type = SCONTRACT_Feudal_succession_rights
+					level = OBLIGATION_Feudal_Vassal_succession_rights_COURT_SUPERVISION
+				}
+				EFFECT_Establish_feudal_subject_supervisor = {
+					TARGET_SUBJECT = this
+				}
+			}
+			every_vassal_or_below = {
+				limit = {
+					OR = {
+						this = character:ale_charles_ii_valois
+						this = character:nav_philip_iii_evreux
+						this = character:fra_jean_ii_valois
+						this = character:bur_jeanne_iii_capet
+						this = character:bou_louis_i_bourbon
+						this = character:bur_eudes_iv_burgundy
+						this = character:dre_pierre_i_dreux
+						this = character:eta_louis_evreux
+					}
+				}
+				vassal_contract_set_obligation_level = {
+					type = SCONTRACT_Feudal_succession_rights
+					level = OBLIGATION_Feudal_Vassal_succession_rights_GRANT_RECOGNITION
+				}
+			}
+		}
+	}
+}

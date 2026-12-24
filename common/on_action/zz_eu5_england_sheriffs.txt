@@ -1,0 +1,49 @@
+# 开局为英王启用「宫廷监察」政策，并将英格兰下属从 MB+ 引入的 14 位封建封臣（17 个伯爵领，排除教会）
+# 保持封建制并设为「宫廷监察」契约、派驻监察官，以模拟国王派郡长监督地方贵族。
+
+on_game_start_after_lobby = {
+	on_actions = { zz_eu5_england_sheriffs_init }
+}
+
+zz_eu5_england_sheriffs_init = {
+	trigger = {
+		game_start_date = 1337.4.1
+		exists = title:k_england.holder
+	}
+	effect = {
+		title:k_england.holder = {
+			if = {
+				limit = { NOT = { has_realm_law = LAW_Feudal_Vassal_succession_rights_policy_COURT_SUPERVISION } }
+				add_realm_law = LAW_Feudal_Vassal_succession_rights_policy_COURT_SUPERVISION
+			}
+			every_vassal = {
+				limit = {
+					NOT = { government_has_flag = government_is_theocracy }
+					OR = {
+						this = character:mb_eng_anselm_cumberland
+						this = character:mb_eng_reginald_cobham
+						this = character:mb_eng_hugh_de_courtenay
+						this = character:mb_eng_thomas_berkeley
+						this = character:mb_eng_alice_de_lacy
+						this = character:mb_eng_william_de_bohun
+						this = character:mb_eng_gilbert_de_umfraville
+						this = character:mb_eng_john_de_vere
+						this = character:mb_eng_ralph_de_stafford
+						this = character:mb_eng_robert_de_ufford
+						this = character:mb_eng_thomas_de_beauchamp
+						this = character:mb_eng_hugh_frenes
+						this = character:mb_eng_robert_de_clifford
+						this = character:mb_ire_simon_craig
+					}
+				}
+				vassal_contract_set_obligation_level = {
+					type = SCONTRACT_Feudal_succession_rights
+					level = OBLIGATION_Feudal_Vassal_succession_rights_COURT_SUPERVISION
+				}
+				EFFECT_Establish_feudal_subject_supervisor = {
+					TARGET_SUBJECT = this
+				}
+			}
+		}
+	}
+}

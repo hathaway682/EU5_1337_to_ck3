@@ -22,12 +22,16 @@ TRIGGER_Can_change_hereditary_power_level = {
 
 	# Cultural prerequisites also apply to scripted contract reforms.
 	trigger_if = {
-		limit = { scope:effect_target_total_level >= 1 scope:effect_target_total_level <= 2 }
-		liege.culture = { has_innovation = innovation_eu5_government_size_discovery }
+		limit = { scope:effect_target_total_level = 2 }
+		liege.culture = { has_innovation = innovation_land_grants }
 	}
 	trigger_else_if = {
-		limit = { scope:effect_target_total_level >= 3 scope:effect_target_total_level <= 7 }
-		liege.culture = { has_innovation = innovation_eu5_generic_bureaucracy_4_advance }
+		limit = { scope:effect_target_total_level = 3 }
+		liege.culture = { has_innovation = innovation_court_officials }
+	}
+	trigger_else_if = {
+		limit = { scope:effect_target_total_level >= 4 scope:effect_target_total_level <= 7 }
+		liege.culture = { has_innovation = innovation_eu5_government_size_discovery }
 	}
 	trigger_else_if = {
 		limit = { scope:effect_target_total_level >= 8 }

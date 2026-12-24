@@ -1,8 +1,142 @@
-﻿1328.4.1 = {
+﻿# 英法百年战争历史阶段时间线
+# 1328年开局处于停息，随1337–1453历史节点切换至入侵、冲突、停息、统一阶段。
+
+# 1328.4.1：查理四世去世，局势开始于停息阶段
+1328.4.1 = {
 	effect = {
 		start_situation = {
 			type = moh_hundred_years_war
 			start_phase = moh_hyw_truce
+		}
+	}
+}
+
+# 1337年10月：【入侵】爱德华三世因加斯科尼争端与法兰西王位宣称开启初期入侵
+1337.10.1 = {
+	effect = {
+		situation:moh_hundred_years_war ?= {
+			situation_top_sub_region = { change_phase = moh_hyw_invasion }
+			record_situation_special_event = {
+				key = moh_hyw_history_1337_invasion
+				phase = moh_hyw_invasion
+			}
+		}
+	}
+}
+
+# 1346年8月：【冲突】克雷西会战大败法军，战争进入允许大规模劫掠与破坏的常态化阶段
+1346.8.26 = {
+	effect = {
+		situation:moh_hundred_years_war ?= {
+			situation_top_sub_region = { change_phase = moh_hyw_contention }
+			record_situation_special_event = {
+				key = moh_hyw_history_1346_crecy
+				phase = moh_hyw_contention
+			}
+		}
+	}
+}
+
+# 1360年5月：【停息】《布勒丁尼和约》，英王放弃法王位宣称以换取大片领土
+1360.5.8 = {
+	effect = {
+		situation:moh_hundred_years_war ?= {
+			situation_top_sub_region = { change_phase = moh_hyw_truce }
+			record_situation_special_event = {
+				key = moh_hyw_history_1360_bretigny
+				phase = moh_hyw_truce
+			}
+		}
+	}
+}
+
+# 1369年1月：【冲突】查理五世重整军队发动反攻，打破停息
+1369.1.1 = {
+	effect = {
+		situation:moh_hundred_years_war ?= {
+			situation_top_sub_region = { change_phase = moh_hyw_contention }
+			record_situation_special_event = {
+				key = moh_hyw_history_1369_charles_v
+				phase = moh_hyw_contention
+			}
+		}
+	}
+}
+
+# 1389年8月：【停息】双方签订20年停战协定
+1389.8.18 = {
+	effect = {
+		situation:moh_hundred_years_war ?= {
+			situation_top_sub_region = { change_phase = moh_hyw_truce }
+			record_situation_special_event = {
+				key = moh_hyw_history_1389_truce
+				phase = moh_hyw_truce
+			}
+		}
+	}
+}
+
+# 1415年8月：【入侵】亨利五世登陆哈弗勒，开启新一轮全面入侵
+1415.8.14 = {
+	effect = {
+		situation:moh_hundred_years_war ?= {
+			situation_top_sub_region = { change_phase = moh_hyw_invasion }
+			record_situation_special_event = {
+				key = moh_hyw_history_1415_harfleur
+				phase = moh_hyw_invasion
+			}
+		}
+	}
+}
+
+# 1420年5月：【统一】《特鲁瓦条约》，亨利五世成为法王位继承人并控制法北
+1420.5.21 = {
+	effect = {
+		situation:moh_hundred_years_war ?= {
+			situation_top_sub_region = { change_phase = moh_hyw_union }
+			record_situation_special_event = {
+				key = moh_hyw_history_1420_troyes
+				phase = moh_hyw_union
+			}
+		}
+	}
+}
+
+# 1422年8月：【冲突】亨利五世病逝，统一破裂，重回冲突状态
+1422.8.31 = {
+	effect = {
+		situation:moh_hundred_years_war ?= {
+			situation_top_sub_region = { change_phase = moh_hyw_contention }
+			record_situation_special_event = {
+				key = moh_hyw_history_1422_henry_v_death
+				phase = moh_hyw_contention
+			}
+		}
+	}
+}
+
+# 1444年5月：【停息】《图尔停战协定》
+1444.5.28 = {
+	effect = {
+		situation:moh_hundred_years_war ?= {
+			situation_top_sub_region = { change_phase = moh_hyw_truce }
+			record_situation_special_event = {
+				key = moh_hyw_history_1444_tours
+				phase = moh_hyw_truce
+			}
+		}
+	}
+}
+
+# 1449年：【冲突】查理七世完成军事改革后撕毁停战协议，入侵诺曼底
+1449.4.1 = {
+	effect = {
+		situation:moh_hundred_years_war ?= {
+			situation_top_sub_region = { change_phase = moh_hyw_contention }
+			record_situation_special_event = {
+				key = moh_hyw_history_1449_normandy
+				phase = moh_hyw_contention
+			}
 		}
 	}
 }

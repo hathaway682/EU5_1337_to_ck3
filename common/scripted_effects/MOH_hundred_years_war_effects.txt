@@ -38,42 +38,30 @@ moh_hyw_change_phase_effect = {
 	}
 }
 
-# Situation scope. Score-driven moves between Contention and the two Advantage phases.
+# Situation scope. No longer shifts by power percentage; enters Union if England holds France,
+# and breaks Union back to Contention if the treaty king dies or no longer rules England without holding France.
 moh_hyw_monthly_phase_review_effect = {
-	save_temporary_scope_value_as = { name = moh_hyw_english_power value = moh_hyw_english_score }
-	save_temporary_scope_value_as = { name = moh_hyw_french_power value = moh_hyw_french_score }
-	save_temporary_scope_value_as = { name = moh_hyw_advantage_power value = moh_hyw_score_advantage_threshold }
-	save_temporary_scope_value_as = { name = moh_hyw_keep_power value = moh_hyw_score_advantage_keep_threshold }
 	if = {
-		limit = { situation_current_phase = moh_hyw_contention }
-		if = {
-			limit = { scope:moh_hyw_english_power >= scope:moh_hyw_advantage_power }
-			moh_hyw_change_phase_effect = { PHASE = moh_hyw_english_advantage }
+		limit = {
+			NOT = { situation_current_phase = moh_hyw_union }
+			title:k_england.holder ?= { has_title = title:k_france }
 		}
-		else_if = {
-			limit = { scope:moh_hyw_french_power >= scope:moh_hyw_advantage_power }
-			moh_hyw_change_phase_effect = { PHASE = moh_hyw_french_advantage }
-		}
+		moh_hyw_change_phase_effect = { PHASE = moh_hyw_union }
 	}
 	else_if = {
-		limit = { situation_current_phase = moh_hyw_english_advantage }
+		limit = {
+			situation_current_phase = moh_hyw_union
+			has_variable = moh_hyw_union_ruler
+			NOT = { title:k_england.holder ?= { has_title = title:k_france } }
+		}
 		if = {
-			limit = { scope:moh_hyw_french_power >= scope:moh_hyw_advantage_power }
-			moh_hyw_change_phase_effect = { PHASE = moh_hyw_french_advantage }
-		}
-		else_if = {
-			limit = { scope:moh_hyw_english_power < scope:moh_hyw_keep_power }
-			moh_hyw_change_phase_effect = { PHASE = moh_hyw_contention }
-		}
-	}
-	else_if = {
-		limit = { situation_current_phase = moh_hyw_french_advantage }
-		if = {
-			limit = { scope:moh_hyw_english_power >= scope:moh_hyw_advantage_power }
-			moh_hyw_change_phase_effect = { PHASE = moh_hyw_english_advantage }
-		}
-		else_if = {
-			limit = { scope:moh_hyw_french_power < scope:moh_hyw_keep_power }
+			limit = {
+				OR = {
+					var:moh_hyw_union_ruler ?= { is_alive = no }
+					NOT = { var:moh_hyw_union_ruler ?= title:k_england.holder }
+				}
+			}
+			remove_variable = moh_hyw_union_ruler
 			moh_hyw_change_phase_effect = { PHASE = moh_hyw_contention }
 		}
 	}
@@ -102,6 +90,43 @@ moh_hyw_triggered_catalyst_effect = {
 			}
 		}
 		$ACTOR$ = { moh_hyw_add_involvement_effect = { AMOUNT = moh_hyw_involvement_catalyst_value } }
+	}
+}
+
+# Directional hostile catalyst (Contention <-> Invasion) based on the actor's side
+moh_hyw_sided_catalyst_effect = {
+	if = {
+		limit = {
+			moh_hyw_first_and_second_are_opposite_sides_trigger = { FIRST = $ACTOR$ SECOND = $RECIPIENT$ }
+		}
+		if = {
+			limit = {
+				$ACTOR$ = { moh_hyw_is_english_trigger = yes }
+				situation:moh_hundred_years_war ?= { situation_top_has_catalyst = $EN_CATALYST$ }
+			}
+			custom_tooltip = {
+				text = $EN_CATALYST$_triggered_tt
+				situation:moh_hundred_years_war ?= {
+					trigger_situation_catalyst = $EN_CATALYST$
+					moh_hyw_record_hostility_effect = yes
+				}
+			}
+			$ACTOR$ = { moh_hyw_add_involvement_effect = { AMOUNT = moh_hyw_involvement_catalyst_value } }
+		}
+		else_if = {
+			limit = {
+				$ACTOR$ = { moh_hyw_is_french_trigger = yes }
+				situation:moh_hundred_years_war ?= { situation_top_has_catalyst = $FR_CATALYST$ }
+			}
+			custom_tooltip = {
+				text = $FR_CATALYST$_triggered_tt
+				situation:moh_hundred_years_war ?= {
+					trigger_situation_catalyst = $FR_CATALYST$
+					moh_hyw_record_hostility_effect = yes
+				}
+			}
+			$ACTOR$ = { moh_hyw_add_involvement_effect = { AMOUNT = moh_hyw_involvement_catalyst_value } }
+		}
 	}
 }
 
@@ -197,10 +222,6 @@ moh_hyw_set_side_effect = {
 	if = {
 		limit = { exists = scope:moh_hyw_situation }
 		recalculate_participant_group = scope:moh_hyw_situation
-		every_vassal_or_below = {
-			limit = { NOT = { has_variable = moh_hyw_side } }
-			recalculate_participant_group = scope:moh_hyw_situation
-		}
 	}
 }
 
@@ -224,6 +245,12 @@ moh_hyw_war_declared_effect = {
 				RECIPIENT = scope:defender
 				CATALYST = catalyst_moh_hyw_war_declared
 			}
+			moh_hyw_sided_catalyst_effect = {
+				ACTOR = scope:attacker
+				RECIPIENT = scope:defender
+				EN_CATALYST = catalyst_moh_hyw_english_war_declared
+				FR_CATALYST = catalyst_moh_hyw_french_war_declared
+			}
 		}
 	}
 }
@@ -238,6 +265,12 @@ moh_hyw_war_won_effect = {
 			ACTOR = $WINNER$
 			RECIPIENT = $LOSER$
 			CATALYST = catalyst_moh_hyw_war_won
+		}
+		moh_hyw_sided_catalyst_effect = {
+			ACTOR = $WINNER$
+			RECIPIENT = $LOSER$
+			EN_CATALYST = catalyst_moh_hyw_english_war_won
+			FR_CATALYST = catalyst_moh_hyw_french_war_won
 		}
 		$WINNER$ = { moh_hyw_add_involvement_effect = { AMOUNT = moh_hyw_involvement_war_victory_value } }
 		$LOSER$ = { moh_hyw_add_involvement_effect = { AMOUNT = moh_hyw_involvement_war_defeat_value } }
@@ -268,7 +301,60 @@ moh_hyw_enter_contention_effect = {
 	}
 }
 
+moh_hyw_enter_invasion_effect = {
+	situation:moh_hundred_years_war ?= {
+		if = {
+			limit = { situation_current_phase = moh_hyw_truce }
+			moh_hyw_change_phase_effect = { PHASE = moh_hyw_invasion }
+		}
+	}
+}
+
+moh_hyw_initialize_scottish_civil_war_sides_effect = {
+	if = {
+		limit = {
+			exists = situation:moh_hundred_years_war
+			title:k_scotland.holder ?= {
+				any_character_war = {
+					using_cb = eu5_scottish_claimant_faction_war
+				}
+			}
+		}
+		situation:moh_hundred_years_war = {
+			save_temporary_scope_as = moh_hyw_situation
+		}
+		title:k_scotland.holder = {
+			every_character_war = {
+				limit = { using_cb = eu5_scottish_claimant_faction_war }
+				every_war_attacker = {
+					limit = {
+						NOT = { has_title = title:k_france }
+						NOT = { has_variable = moh_hyw_side }
+					}
+					set_variable = {
+						name = moh_hyw_side
+						value = flag:english
+					}
+					recalculate_participant_group = scope:moh_hyw_situation
+				}
+				every_war_defender = {
+					limit = {
+						NOT = { has_title = title:k_england }
+						NOT = { has_variable = moh_hyw_side }
+					}
+					set_variable = {
+						name = moh_hyw_side
+						value = flag:french
+					}
+					recalculate_participant_group = scope:moh_hyw_situation
+				}
+			}
+		}
+	}
+}
+
 moh_hyw_initialize_robert_artois_effect = {
+	moh_hyw_initialize_scottish_civil_war_sides_effect = yes
 	if = {
 		limit = {
 			NOT = { has_game_rule = Hundred_Years_War_struggle_disabled }
@@ -803,7 +889,7 @@ moh_hyw_yearly_crown_bonuses_effect = {
 	every_situation_participant = {
 		limit = {
 			moh_hyw_is_english_leader_trigger = yes
-			title:c_guines.holder ?= {
+			title:c_ponthieu.holder ?= {
 				OR = {
 					this = prev
 					top_liege = prev
@@ -854,6 +940,10 @@ moh_hyw_ai_historical_course_effect = {
 			NOT = { has_global_variable = moh_hyw_ending_resolved }
 			moh_hyw_ai_historical_course_trigger = yes
 		}
+		if = {
+			limit = { situation_current_phase = moh_hyw_truce }
+			moh_hyw_change_phase_effect = { PHASE = moh_hyw_contention }
+		}
 		# 收复诺曼底
 		if = {
 			limit = {
@@ -873,14 +963,14 @@ moh_hyw_ai_historical_course_effect = {
 				current_date >= 1451.1.1
 				NOT = { has_global_variable = moh_hyw_gascony_campaign }
 				NOT = { moh_hyw_england_holds_in_duchy_trigger = { DUCHY = title:d_normandy } }
-				moh_hyw_england_holds_in_duchy_trigger = { DUCHY = title:d_gascogne }
+				moh_hyw_england_holds_in_duchy_trigger = { DUCHY = title:d_gascony }
 				moh_hyw_french_campaign_possible_trigger = yes
 			}
 			set_global_variable = {
 				name = moh_hyw_gascony_campaign
 				years = 5
 			}
-			moh_hyw_start_french_campaign_effect = { DUCHY = title:d_gascogne }
+			moh_hyw_start_french_campaign_effect = { DUCHY = title:d_gascony }
 		}
 		# 卡斯蒂永之后
 		if = {
@@ -911,7 +1001,7 @@ moh_hyw_start_french_campaign_effect = {
 			years = 5
 		}
 		start_war = {
-			casus_belli = individual_duchy_de_jure_cb
+			casus_belli = moh_hundred_years_war_french_reconquest_cb
 			target = scope:moh_hyw_england
 			target_title = $DUCHY$
 		}
