@@ -174,7 +174,10 @@
 			
 			is_valid = {
 				custom_tooltip = { text = eu5_feudal_governor_appointment_tt always = yes }
-		scope:liege = { culture = { has_innovation = innovation_eu5_government_size_discovery } }
+				OR = {
+					scope:liege = { culture = { has_innovation = innovation_eu5_government_size_discovery } }
+					scope:subject = { has_title = title:d_ireland_lordship }
+				}
 			}
 			
 			subject_opinion = 20

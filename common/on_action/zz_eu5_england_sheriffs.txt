@@ -1,5 +1,8 @@
-# 开局为英王启用「宫廷监察」政策，并将英格兰下属从 MB+ 引入的 14 位封建封臣（17 个伯爵领，排除教会）
-# 保持封建制并设为「宫廷监察」契约、派驻监察官，以模拟国王派郡长监督地方贵族。
+# 开局为英王启用「宫廷监察」政策：
+# 1) 将英格兰下属从 MB+ 引入、在 EU5 原为无地，以及仅兼持单一威尔士男爵领的 22 位世俗封建封臣（排除教会、其余 EU5 原生有地封臣及下方御赐承认角色）
+#    保持封建制并设为「宫廷监察」契约、派驻监察官，以模拟国王派郡长监督地方贵族；
+# 2) 将黑太子、兰开斯特、彭布罗克与吉尔伯特·昂夫拉维尔设为「御赐承认」契约；
+# 3) 将爱尔兰领主领（d_ireland_lordship）专门设为「总督委任」契约与继承法。
 
 on_game_start_after_lobby = {
 	on_actions = { zz_eu5_england_sheriffs_init }
@@ -26,7 +29,6 @@ zz_eu5_england_sheriffs_init = {
 						this = character:mb_eng_thomas_berkeley
 						this = character:mb_eng_alice_de_lacy
 						this = character:mb_eng_william_de_bohun
-						this = character:mb_eng_gilbert_de_umfraville
 						this = character:mb_eng_john_de_vere
 						this = character:mb_eng_ralph_de_stafford
 						this = character:mb_eng_robert_de_ufford
@@ -34,6 +36,17 @@ zz_eu5_england_sheriffs_init = {
 						this = character:mb_eng_hugh_frenes
 						this = character:mb_eng_robert_de_clifford
 						this = character:mb_ire_simon_craig
+						# EU5 原为无地角色（见 05_characters.txt，10_countries.txt 中无对应领地）与 MB+ 补充的加斯科涅封臣
+						this = character:eng_henry_percy_ii
+						this = character:eng_john_of_kent
+						this = character:eng_john_warenne_ii
+						this = character:eng_thomas_of_brotherton
+						this = character:eng_thomas_wake
+						this = character:aqn_bernard_ezi_v_albret
+						this = character:mb_aq_navar_de_dax
+						# 仅兼持单一威尔士男爵领（b_brecknock / b_oswestry）
+						this = character:eng_humphrey_de_bohun_6th_earl_of_hereford
+						this = character:eng_richard_fitzalan_ii
 					}
 				}
 				vassal_contract_set_obligation_level = {
@@ -42,6 +55,46 @@ zz_eu5_england_sheriffs_init = {
 				}
 				EFFECT_Establish_feudal_subject_supervisor = {
 					TARGET_SUBJECT = this
+				}
+			}
+			# 黑太子、兰开斯特、彭布罗克、吉尔伯特·昂夫拉维尔设为「御赐承认」
+			every_vassal_or_below = {
+				limit = {
+					OR = {
+						this = character:eng_edward_the_black_prince
+						this = character:eng_henry_lancaster
+						this = character:eng_laurence_hastings_1st_earl_of_pembroke
+						this = character:mb_eng_gilbert_de_umfraville
+					}
+				}
+				vassal_contract_set_obligation_level = {
+					type = SCONTRACT_Feudal_succession_rights
+					level = OBLIGATION_Feudal_Vassal_succession_rights_GRANT_RECOGNITION
+				}
+			}
+			# 爱尔兰领主领（d_ireland_lordship）专门设为「总督委任」
+			title:d_ireland_lordship.holder ?= {
+				if = {
+					limit = {
+						NOT = { this = title:k_england.holder }
+						top_liege = title:k_england.holder
+					}
+					vassal_contract_set_obligation_level = {
+						type = SCONTRACT_Feudal_succession_rights
+						level = OBLIGATION_Feudal_Vassal_succession_rights_GOVERNOR_APPOINTMENT
+					}
+					if = {
+						limit = { NOT = { has_realm_law = LAW_Succession_Feudal_governor_appointment } }
+						add_realm_law = LAW_Succession_Feudal_governor_appointment
+					}
+					if = {
+						limit = { NOT = { has_realm_law = LAW_Feudal_Vassal_succession_rights_policy_GOVERNOR_APPOINTMENT } }
+						add_realm_law = LAW_Feudal_Vassal_succession_rights_policy_GOVERNOR_APPOINTMENT
+					}
+					if = {
+						limit = { NOT = { government_has_flag = FLAG_Government_is_Feudal_admin } }
+						EFFECT_Change_to_feudal_admin = yes
+					}
 				}
 			}
 		}

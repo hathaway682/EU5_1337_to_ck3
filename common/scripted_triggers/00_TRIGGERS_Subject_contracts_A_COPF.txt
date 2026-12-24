@@ -31,7 +31,10 @@ TRIGGER_Can_change_hereditary_power_level = {
 	}
 	trigger_else_if = {
 		limit = { scope:effect_target_total_level >= 4 scope:effect_target_total_level <= 7 }
-		liege.culture = { has_innovation = innovation_eu5_government_size_discovery }
+		OR = {
+			liege.culture = { has_innovation = innovation_eu5_government_size_discovery }
+			has_title = title:d_ireland_lordship
+		}
 	}
 	trigger_else_if = {
 		limit = { scope:effect_target_total_level >= 8 }
