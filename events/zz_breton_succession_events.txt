@@ -31,6 +31,7 @@ breton_succession.0001 = {
 		character:bri_janed_penthievre = { save_scope_as = breton_jeanne }
 		character:mon_jean_montfort = { save_scope_as = breton_montfort }
 		title:k_england.holder = { save_scope_as = breton_england_king }
+		title:d_brittany.holder ?= { save_scope_as = breton_old_duke }
 
 		# 确保查理与让娜已经成婚（史实 1337.6.4，早于预设 1340 年条目时补齐）
 		if = {
@@ -93,6 +94,52 @@ breton_succession.0001 = {
 			}
 		}
 		resolve_title_and_vassal_change = scope:breton_liege_change
+
+		create_title_and_vassal_change = {
+			type = swear_fealty
+			save_scope_as = breton_vassal_change
+			add_claim_on_loss = no
+		}
+		root = {
+			every_vassal = {
+				limit = {
+					is_landed = yes
+					highest_held_title_tier < tier_duchy
+					NOT = { this = scope:breton_charles }
+					primary_title ?= { target_is_de_jure_liege_or_above = title:d_brittany }
+				}
+				change_liege = {
+					liege = scope:breton_charles
+					change = scope:breton_vassal_change
+				}
+			}
+		}
+		if = {
+			limit = {
+				exists = scope:breton_old_duke
+				scope:breton_old_duke = {
+					is_alive = yes
+					is_landed = yes
+				}
+				NOT = { scope:breton_old_duke = root }
+				NOT = { scope:breton_old_duke = scope:breton_charles }
+			}
+			scope:breton_old_duke = {
+				every_vassal = {
+					limit = {
+						is_landed = yes
+						highest_held_title_tier < tier_duchy
+						NOT = { this = scope:breton_charles }
+						primary_title ?= { target_is_de_jure_liege_or_above = title:d_brittany }
+					}
+					change_liege = {
+						liege = scope:breton_charles
+						change = scope:breton_vassal_change
+					}
+				}
+			}
+		}
+		resolve_title_and_vassal_change = scope:breton_vassal_change
 
 		scope:breton_montfort = {
 			add_pressed_claim = title:d_brittany
@@ -172,6 +219,52 @@ breton_succession.0001 = {
 		}
 		resolve_title_and_vassal_change = scope:breton_liege_change
 
+		create_title_and_vassal_change = {
+			type = swear_fealty
+			save_scope_as = breton_vassal_change
+			add_claim_on_loss = no
+		}
+		root = {
+			every_vassal = {
+				limit = {
+					is_landed = yes
+					highest_held_title_tier < tier_duchy
+					NOT = { this = scope:breton_montfort }
+					primary_title ?= { target_is_de_jure_liege_or_above = title:d_brittany }
+				}
+				change_liege = {
+					liege = scope:breton_montfort
+					change = scope:breton_vassal_change
+				}
+			}
+		}
+		if = {
+			limit = {
+				exists = scope:breton_old_duke
+				scope:breton_old_duke = {
+					is_alive = yes
+					is_landed = yes
+				}
+				NOT = { scope:breton_old_duke = root }
+				NOT = { scope:breton_old_duke = scope:breton_montfort }
+			}
+			scope:breton_old_duke = {
+				every_vassal = {
+					limit = {
+						is_landed = yes
+						highest_held_title_tier < tier_duchy
+						NOT = { this = scope:breton_montfort }
+						primary_title ?= { target_is_de_jure_liege_or_above = title:d_brittany }
+					}
+					change_liege = {
+						liege = scope:breton_montfort
+						change = scope:breton_vassal_change
+					}
+				}
+			}
+		}
+		resolve_title_and_vassal_change = scope:breton_vassal_change
+
 		scope:breton_charles = {
 			add_pressed_claim = title:d_brittany
 			add_opinion = {
@@ -240,7 +333,7 @@ breton_succession.0002 = {
 		name = breton_succession.0002.a
 		custom_tooltip = breton_succession.0002.a.tt
 
-		# 蒙福尔抢先控制南特，脱离法王独立举兵
+		# 蒙福尔抢先控制南特，作为布列塔尼公国封臣举兵反叛
 		create_title_and_vassal_change = {
 			type = usurped
 			save_scope_as = breton_nantes_change
@@ -255,16 +348,17 @@ breton_succession.0002 = {
 		resolve_title_and_vassal_change = scope:breton_nantes_change
 
 		create_title_and_vassal_change = {
-			type = independency
-			save_scope_as = breton_indep_change
+			type = swear_fealty
+			save_scope_as = breton_vassal_rebel_change
 			add_claim_on_loss = no
 		}
 		scope:breton_montfort = {
-			becomes_independent = {
-				change = scope:breton_indep_change
+			change_liege = {
+				liege = scope:breton_charles
+				change = scope:breton_vassal_rebel_change
 			}
 		}
-		resolve_title_and_vassal_change = scope:breton_indep_change
+		resolve_title_and_vassal_change = scope:breton_vassal_rebel_change
 
 		scope:breton_montfort = {
 			add_pressed_claim = title:d_brittany
@@ -299,6 +393,7 @@ breton_succession.0002 = {
 					casus_belli = claim_cb
 					target = scope:breton_charles
 					target_title = title:d_brittany
+					claimant = scope:breton_montfort
 				}
 				random_character_war = {
 					limit = {
@@ -468,16 +563,17 @@ breton_succession.0004 = {
 		resolve_title_and_vassal_change = scope:breton_nantes_change
 
 		create_title_and_vassal_change = {
-			type = independency
-			save_scope_as = breton_indep_change
+			type = swear_fealty
+			save_scope_as = breton_vassal_rebel_change
 			add_claim_on_loss = no
 		}
 		scope:breton_charles = {
-			becomes_independent = {
-				change = scope:breton_indep_change
+			change_liege = {
+				liege = scope:breton_montfort
+				change = scope:breton_vassal_rebel_change
 			}
 		}
-		resolve_title_and_vassal_change = scope:breton_indep_change
+		resolve_title_and_vassal_change = scope:breton_vassal_rebel_change
 
 		scope:breton_charles = {
 			add_pressed_claim = title:d_brittany
@@ -511,6 +607,7 @@ breton_succession.0004 = {
 					casus_belli = claim_cb
 					target = scope:breton_montfort
 					target_title = title:d_brittany
+					claimant = scope:breton_charles
 				}
 				random_character_war = {
 					limit = {
