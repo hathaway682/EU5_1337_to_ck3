@@ -67,6 +67,14 @@ moh_hyw_monthly_phase_review_effect = {
 				}
 			}
 			remove_variable = moh_hyw_union_ruler
+			remove_global_variable = moh_hyw_troyes_heir
+			remove_global_variable = moh_hyw_troyes_france_king
+			title:k_france = {
+				if = {
+					limit = { has_title_law = moh_hyw_troyes_succession_law }
+					remove_title_law = moh_hyw_troyes_succession_law
+				}
+			}
 			moh_hyw_change_phase_effect = { PHASE = moh_hyw_contention }
 		}
 	}

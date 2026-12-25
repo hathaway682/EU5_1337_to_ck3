@@ -1,0 +1,37 @@
+﻿moh_hyw_troyes_elective = {
+	electors = {
+		character_sets = {
+			moh_hyw_troyes_elector_holder = {
+				type = holder
+			}
+		}
+	}
+
+	elector_vote_strength = {
+		base = 1
+	}
+
+	candidates = {
+		character_sets = {
+			moh_hyw_troyes_candidate_heir = {
+				type = title_claimants
+				limit = {
+					has_global_variable = moh_hyw_troyes_signed
+					exists = global_var:moh_hyw_troyes_heir
+					this = global_var:moh_hyw_troyes_heir
+					is_alive = yes
+				}
+			}
+		}
+	}
+
+	candidate_score = {
+		base = 0
+		modifier = {
+			add = 1000
+			has_global_variable = moh_hyw_troyes_signed
+			exists = global_var:moh_hyw_troyes_heir
+			scope:candidate = global_var:moh_hyw_troyes_heir
+		}
+	}
+}
