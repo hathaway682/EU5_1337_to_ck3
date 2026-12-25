@@ -1,0 +1,21 @@
+# 弗里斯兰（FRI / d_friesland）开局共和国行政改为平民共和国（republic_type_popular）
+# 默认因首都沿海被 republic_type_maritime 的 should_start_with 自动选为海上共和国
+on_game_start = {
+	on_actions = { zz_eu5_friesland_republic_setup }
+}
+
+zz_eu5_friesland_republic_setup = {
+	effect = {
+		character:eu5_regent_fri ?= {
+			if = {
+				limit = {
+					is_alive = yes
+					government_has_flag = government_is_republic
+					highest_held_title_tier >= tier_duchy
+					NOT = { has_realm_law = republic_type_popular }
+				}
+				add_realm_law_skip_effects = republic_type_popular
+			}
+		}
+	}
+}

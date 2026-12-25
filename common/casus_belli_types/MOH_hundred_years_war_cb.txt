@@ -1,6 +1,6 @@
 ﻿# 模仿原版 fp2_border_raid：冲突阶段双方成员通用的边境劫掠 CB
 moh_hundred_years_war_border_raid = {
-	group = struggle
+	group = moh_hyw
 	icon = struggle
 	combine_into_one = yes
 	should_show_war_goal_subview = yes
@@ -194,7 +194,7 @@ moh_hundred_years_war_border_raid = {
 
 # 英格兰【入侵】阶段专属：低消耗公国级征服 CB
 moh_hundred_years_war_english_invasion_cb = {
-	group = struggle
+	group = moh_hyw
 	icon = duchy_conquest_cb
 	combine_into_one = yes
 	should_show_war_goal_subview = yes
@@ -372,7 +372,7 @@ moh_hundred_years_war_english_invasion_cb = {
 
 # 法兰西【冲突】阶段专属：低消耗公国级法理收复 CB
 moh_hundred_years_war_french_reconquest_cb = {
-	group = struggle
+	group = moh_hyw
 	icon = individual_duchy_de_jure_cb
 	combine_into_one = yes
 	should_show_war_goal_subview = yes
@@ -591,7 +591,7 @@ moh_hundred_years_war_french_reconquest_cb = {
 
 # 模仿原版 county_struggle_cb：非停息阶段双方阵营通用的统一伯国级斗争冲突 CB（不再分英法两侧，可多选目标伯国）
 moh_hundred_years_war_struggle_clash_cb = {
-	group = struggle
+	group = moh_hyw
 	icon = struggle
 	combine_into_one = yes
 	should_show_war_goal_subview = yes
@@ -611,14 +611,14 @@ moh_hundred_years_war_struggle_clash_cb = {
 		is_landed = yes
 		moh_hyw_is_partisan_trigger = yes
 		situation:moh_hundred_years_war ?= {
-			NOT = { situation_current_phase = moh_hyw_truce }
+			has_situation_top_phase_parameter = moh_unlocks_hyw_struggle_clash_cb
 		}
 		NOT = { government_has_flag = government_is_landless_adventurer }
 	}
 
 	allowed_against_character = {
 		is_landed = yes
-		moh_hyw_first_and_second_are_opposite_sides_trigger = { FIRST = scope:attacker SECOND = root }
+		moh_hyw_first_and_second_are_opposite_sides_trigger = { FIRST = scope:attacker SECOND = scope:defender }
 		top_liege != scope:attacker.top_liege
 		NOT = { scope:attacker = { any_liege_or_above = { this = scope:defender } } }
 	}
@@ -824,7 +824,7 @@ moh_hundred_years_war_struggle_clash_cb = {
 
 # 法兰西「把英国人推下海」决议专用 CB：收回加莱（c_ponthieu）以外所有英格兰占据的法兰西历史领土
 moh_hyw_drive_english_out_cb = {
-	group = struggle
+	group = moh_hyw
 	icon = individual_duchy_de_jure_cb
 	interface_priority = 90
 	war_name = "MOH_HYW_DRIVE_ENGLISH_OUT_WAR_NAME"
