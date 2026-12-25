@@ -1,4 +1,4 @@
-###################################################
+﻿###################################################
 # 
 # 英法百年战争局势：结局与局势决议
 # 
@@ -810,6 +810,13 @@ moh_hyw_ordonnance_decision = {
 		NOT = { has_global_variable = moh_hyw_ordonnance_established }
 	}
 
+	is_valid = {
+		custom_tooltip = {
+			text = moh_hyw_ordonnance_needs_chanson_de_geste_tt
+			culture = { has_cultural_tradition = tradition_chanson_de_geste }
+		}
+	}
+
 	is_valid_showing_failures_only = {
 		is_adult = yes
 		is_at_war = no
@@ -828,6 +835,12 @@ moh_hyw_ordonnance_decision = {
 		add_character_modifier = {
 			modifier = moh_hyw_compagnies_dordonnance_modifier
 			years = 1
+		}
+		culture = {
+			if = {
+				limit = { NOT = { has_innovation = innovation_valets } }
+				add_innovation = innovation_valets
+			}
 		}
 		custom_tooltip = moh_hyw_ordonnance_effect_tt
 		add_prestige = medium_prestige_gain
@@ -947,8 +960,9 @@ moh_hyw_reclaim_english_lands_decision = {
 		custom_tooltip = moh_hyw_reclaim_english_lands_claims_tt
 		hidden_effect = {
 			title:k_france = {
-				every_de_jure_duchy = {
+				every_in_de_jure_hierarchy = {
 					limit = {
+						tier = tier_duchy
 						holder ?= { top_liege = scope:moh_hyw_english_target }
 						root = { NOT = { has_claim_on = prev } }
 						NOT = {
@@ -1001,10 +1015,14 @@ moh_hyw_reclaim_english_lands_decision = {
 
 # 英格兰占比 > 70%：解锁《特鲁瓦条约》决议，指定英王为法兰西王位继承人并进入统一阶段
 moh_hyw_treaty_of_troyes_decision = {
+	decision_group_type = major
+	title = moh_hyw_treaty_of_troyes_decision
+	desc = moh_hyw_treaty_of_troyes_decision_desc
+	selection_tooltip = moh_hyw_treaty_of_troyes_decision_tooltip
 	picture = {
 		reference = "gfx/interface/illustrations/decisions/struggle_france_england_ending_england_decision.dds"
 	}
-	decision_group_type = major
+	is_invisible = yes
 	sort_order = 85
 
 	is_shown = {
@@ -1064,10 +1082,14 @@ moh_hyw_treaty_of_troyes_decision = {
 
 # 法兰西占比 > 70%：解锁「把英国人推下海」决议，发动收回加莱（c_ponthieu）以外所有法国历史领土的战争
 moh_hyw_drive_english_out_decision = {
+	decision_group_type = major
+	title = moh_hyw_drive_english_out_decision
+	desc = moh_hyw_drive_english_out_decision_desc
+	selection_tooltip = moh_hyw_drive_english_out_decision_tooltip
 	picture = {
 		reference = "gfx/interface/illustrations/decisions/struggle_france_england_ending_france_decision.dds"
 	}
-	decision_group_type = major
+	is_invisible = yes
 	sort_order = 85
 
 	is_shown = {

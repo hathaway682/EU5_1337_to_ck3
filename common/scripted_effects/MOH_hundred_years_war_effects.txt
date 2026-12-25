@@ -39,7 +39,7 @@ moh_hyw_change_phase_effect = {
 }
 
 # Situation scope. Auto-enters Union only if England holds France (70% now unlocks the Treaty of Troyes decision);
-# breaks Union back to Contention if the treaty king dies or leaves without holding France.
+# breaks Union back to Contention if English score share drops below 60% or the treaty king dies/leaves without holding France.
 moh_hyw_monthly_phase_review_effect = {
 	if = {
 		limit = {
@@ -51,14 +51,19 @@ moh_hyw_monthly_phase_review_effect = {
 	else_if = {
 		limit = {
 			situation_current_phase = moh_hyw_union
-			has_variable = moh_hyw_union_ruler
 			NOT = { title:k_england.holder ?= { has_title = title:k_france } }
 		}
 		if = {
 			limit = {
 				OR = {
-					var:moh_hyw_union_ruler ?= { is_alive = no }
-					NOT = { var:moh_hyw_union_ruler ?= title:k_england.holder }
+					moh_hyw_english_score_percentage < 60
+					AND = {
+						has_variable = moh_hyw_union_ruler
+						OR = {
+							var:moh_hyw_union_ruler ?= { is_alive = no }
+							NOT = { var:moh_hyw_union_ruler ?= title:k_england.holder }
+						}
+					}
 				}
 			}
 			remove_variable = moh_hyw_union_ruler

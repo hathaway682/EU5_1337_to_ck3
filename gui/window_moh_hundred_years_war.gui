@@ -688,13 +688,9 @@ window = {
 							size = { 38 38 }
 							position = { -175 40 }
 							parentanchor = right
-							datacontext = "[GetSituationType('moh_hundred_years_war').GetPhaseType('moh_hyw_invasion')]"
+							datacontext = "[GetSituationType('moh_hundred_years_war').GetPhaseType('moh_hyw_union')]"
 							texture = "[SituationPhaseType.GetIcon]"
-							tooltipwidget = {
-								using = situation_phase_type_tooltip
-							}
-
-							visible = "[ObjectsEqual( SituationWindow.GetSelectedSubRegion.GetCurrentPhase.GetType, GetSituationType('moh_hundred_years_war').GetPhaseType('moh_hyw_contention') )]"
+							tooltip = "moh_hyw_ui_english_troyes_70_tt"
 
 							background = {
 								texture = "gfx/interface/window_regency/regency_level_bg.dds"
@@ -706,47 +702,9 @@ window = {
 							size = { 38 38 }
 							position = { 175 40 }
 							parentanchor = left
-							datacontext = "[GetSituationType('moh_hundred_years_war').GetPhaseType('moh_hyw_union')]"
+							datacontext = "[GetSituationType('moh_hundred_years_war').GetPhaseType('moh_hyw_contention')]"
 							texture = "[SituationPhaseType.GetIcon]"
-							tooltipwidget = {
-								using = situation_phase_type_tooltip
-							}
-
-							visible = "[ObjectsEqual( SituationWindow.GetSelectedSubRegion.GetCurrentPhase.GetType, GetSituationType('moh_hundred_years_war').GetPhaseType('moh_hyw_contention') )]"
-
-							background = {
-								texture = "gfx/interface/window_regency/regency_level_bg.dds"
-								margin = { 5 5 }
-							}
-						}
-
-						icon = {
-							size = { 38 38 }
-							position = { -175 40 }
-							parentanchor = right
-							datacontext = "[GetSituationType('moh_hundred_years_war').GetPhaseType('moh_hyw_invasion')]"
-							texture = "[SituationPhaseType.GetIcon]"
-							tooltip = "moh_hyw_need_contention_tt"
-
-							visible = "[Not( Or( ObjectsEqual( SituationWindow.GetSelectedSubRegion.GetCurrentPhase.GetType, GetSituationType('moh_hundred_years_war').GetPhaseType('moh_hyw_contention') ), ObjectsEqual( SituationWindow.GetSelectedSubRegion.GetCurrentPhase.GetType, GetSituationType('moh_hundred_years_war').GetPhaseType('moh_hyw_invasion') ) ) )]"
-							enabled = no
-
-							background = {
-								texture = "gfx/interface/window_regency/regency_level_bg.dds"
-								margin = { 5 5 }
-							}
-						}
-
-						icon = {
-							size = { 38 38 }
-							position = { 175 40 }
-							parentanchor = left
-							datacontext = "[GetSituationType('moh_hundred_years_war').GetPhaseType('moh_hyw_union')]"
-							texture = "[SituationPhaseType.GetIcon]"
-							tooltip = "moh_hyw_need_contention_tt"
-
-							visible = "[Not( Or( ObjectsEqual( SituationWindow.GetSelectedSubRegion.GetCurrentPhase.GetType, GetSituationType('moh_hundred_years_war').GetPhaseType('moh_hyw_contention') ), ObjectsEqual( SituationWindow.GetSelectedSubRegion.GetCurrentPhase.GetType, GetSituationType('moh_hundred_years_war').GetPhaseType('moh_hyw_union') ) ) )]"
-							enabled = no
+							tooltip = "moh_hyw_ui_french_drive_out_70_tt"
 
 							background = {
 								texture = "gfx/interface/window_regency/regency_level_bg.dds"
@@ -760,23 +718,7 @@ window = {
 							parentanchor = right
 							datacontext = "[GetSituationType('moh_hundred_years_war').GetPhaseType('moh_hyw_contention')]"
 							texture = "[SituationPhaseType.GetIcon]"
-							tooltip = "moh_hyw_return_contention_tt"
-
-							visible = "[ObjectsEqual( SituationWindow.GetSelectedSubRegion.GetCurrentPhase.GetType, GetSituationType('moh_hundred_years_war').GetPhaseType('moh_hyw_invasion') ) ]"
-
-							background = {
-								texture = "gfx/interface/window_regency/regency_level_bg.dds"
-								margin = { 5 5 }
-							}
-						}
-
-						icon = {
-							size = { 38 38 }
-							position = { 218 40 }
-							parentanchor = left
-							datacontext = "[GetSituationType('moh_hundred_years_war').GetPhaseType('moh_hyw_contention')]"
-							texture = "[SituationPhaseType.GetIcon]"
-							tooltip = "moh_hyw_return_contention_tt"
+							tooltip = "moh_hyw_ui_union_exit_60_tt"
 
 							visible = "[ObjectsEqual( SituationWindow.GetSelectedSubRegion.GetCurrentPhase.GetType, GetSituationType('moh_hundred_years_war').GetPhaseType('moh_hyw_union') ) ]"
 
@@ -800,8 +742,6 @@ window = {
 							parentanchor = bottom
 							size = { 4 26 }
 							position = { -92 -6 }
-
-							visible = "[Not(ObjectsEqual( SituationWindow.GetSelectedSubRegion.GetCurrentPhase.GetType, GetSituationType('moh_hundred_years_war').GetPhaseType('moh_hyw_union') )) ]"
 						}
 
 						divider = {
@@ -809,15 +749,7 @@ window = {
 							size = { 4 26 }
 							position = { 88 -6 }
 
-							visible = "[Not(ObjectsEqual( SituationWindow.GetSelectedSubRegion.GetCurrentPhase.GetType, GetSituationType('moh_hundred_years_war').GetPhaseType('moh_hyw_invasion') )) ]"
-						}
-
-						divider = {
-							parentanchor = bottom
-							size = { 4 26 }
-							position = { -46 -6 }
-
-							visible = "[ObjectsEqual( SituationWindow.GetSelectedSubRegion.GetCurrentPhase.GetType, GetSituationType('moh_hundred_years_war').GetPhaseType('moh_hyw_union') ) ]"
+							visible = "[Not(ObjectsEqual( SituationWindow.GetSelectedSubRegion.GetCurrentPhase.GetType, GetSituationType('moh_hundred_years_war').GetPhaseType('moh_hyw_union') )) ]"
 						}
 
 						divider = {
@@ -825,7 +757,7 @@ window = {
 							size = { 4 26 }
 							position = { 42 -6 }
 
-							visible = "[ObjectsEqual( SituationWindow.GetSelectedSubRegion.GetCurrentPhase.GetType, GetSituationType('moh_hundred_years_war').GetPhaseType('moh_hyw_invasion') ) ]"
+							visible = "[ObjectsEqual( SituationWindow.GetSelectedSubRegion.GetCurrentPhase.GetType, GetSituationType('moh_hundred_years_war').GetPhaseType('moh_hyw_union') ) ]"
 						}
 					}
 	

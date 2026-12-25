@@ -1,4 +1,5 @@
-﻿moh_hundred_years_war_border_raid = {
+﻿# 模仿原版 fp2_border_raid：冲突阶段双方成员通用的边境劫掠 CB
+moh_hundred_years_war_border_raid = {
 	group = struggle
 	icon = struggle
 	combine_into_one = yes
@@ -10,6 +11,7 @@
 	target_titles = neighbor_land
 	target_title_tier = county
 	target_de_jure_regions_above = no
+	ignore_effect = change_title_holder
 	use_de_jure_wargoal_only = yes
 
 	attacker_score_from_occupation_scale = 150
@@ -17,6 +19,11 @@
 	defender_score_from_battles_scale = 150
 	defender_ticking_warscore_delay = { months = 3 }
 	defender_ticking_warscore = 0.15
+	attacker_wargoal_percentage = 1
+	attacker_ticking_warscore = 1
+	max_defender_score_from_occupation = 100
+	max_attacker_score_from_occupation = 1
+	ticking_war_score_targets_entire_realm = no
 
 	allowed_for_character = {
 		is_landed = yes
@@ -24,6 +31,7 @@
 		situation:moh_hundred_years_war ?= {
 			has_situation_top_phase_parameter = moh_unlocks_hundred_years_war_border_raid
 		}
+		NOT = { government_has_flag = government_is_landless_adventurer }
 	}
 
 	allowed_against_character = {
@@ -48,73 +56,135 @@
 	}
 
 	should_invalidate = {
-		NOT = {
-			any_in_list = {
-				list = target_titles
-				holder ?= { target_is_same_character_or_above = scope:defender }
-			}
-		}
+		war_should_invalidate_defender_lost_target_lands_trigger = yes
 	}
 	on_invalidated_desc = msg_county_conquest_war_invalidated_message
 	on_invalidated = {}
-	transfer_behavior = invalidate
+	transfer_behavior = transfer
 	on_primary_attacker_death = invalidate
 	on_primary_defender_death = inherit
 	attacker_allies_inherit = no
 	defender_allies_inherit = no
 
 	cost = {
+		piety = {
+			value = 0
+			if = {
+				limit = { scope:defender.faith = scope:attacker.faith }
+				add = {
+					value = minor_piety_value
+					desc = CB_SAME_FAITH_COST
+				}
+			}
+			multiply = common_cb_piety_cost_multiplier
+		}
 		prestige = {
 			value = minor_prestige_value
+			if = {
+				limit = { scope:defender.faith != scope:attacker.faith }
+				add = {
+					value = minor_prestige_value
+					desc = CB_COST_DIFFERENT_FAITH
+				}
+			}
 			multiply = common_cb_prestige_cost_multiplier
 		}
 	}
 	ai_score_mult = {
 		value = 0.5
+		add = common_cb_ai_score_mult_additive
+		multiply = common_cb_ai_score_mult
 		multiply = frankokratia_leader_protection_value
 	}
 
 	on_declaration = { on_declared_war = yes }
 
-	on_victory_desc = { desc = moh_hundred_years_war_border_raid_victory_desc }
+	on_victory_desc = {
+		triggered_desc = {
+			trigger = { scope:attacker = { is_local_player = yes } }
+			desc = border_raid_cb_desc_victory_attacker
+		}
+		triggered_desc = {
+			trigger = { scope:defender = { is_local_player = yes } }
+			desc = border_raid_cb_desc_victory_defender
+		}
+	}
 	on_victory = {
+		on_victory_effect = yes
+		scope:attacker = { accolade_attacker_war_end_glory_gain_low_effect = yes }
+		fp2_border_raid_effect = yes
 		every_in_list = {
 			list = target_titles
 			scope:attacker = {
-				add_gold = {
-					value = prev.prosperity_level
-					multiply = 5
-				}
 				add_prestige_experience = miniscule_prestige_value
 			}
-			change_county_control = -25
-			change_prosperity_level = -1
-			title_province = {
-				add_province_modifier = {
-					modifier = recently_looted_modifier
-					years = 5
-				}
+		}
+		modify_allies_of_participants_fame_values = {
+			WINNER = scope:attacker
+			FAME_BASE = minor_prestige_value
+			IS_RELIGIOUS_WAR = no
+			WINNER_ALLY_FAME_SCALE = 1
+			LOSER_ALLY_FAME_SCALE = 1
+		}
+	}
+
+	on_white_peace_desc = {
+		triggered_desc = {
+			trigger = { scope:attacker = { is_local_player = yes } }
+			desc = border_raid_cb_desc_white_peace_attacker
+		}
+		triggered_desc = {
+			trigger = { scope:defender = { is_local_player = yes } }
+			desc = border_raid_cb_desc_white_peace_defender
+		}
+	}
+	on_white_peace = {
+		on_white_peace_effect = yes
+		scope:attacker = {
+			add_prestige = {
+				value = miniscule_prestige_value
+				multiply = -1.0
 			}
 		}
-		add_truce_attacker_victory_effect = yes
-	}
-
-	on_white_peace_desc = { desc = moh_hundred_years_war_border_raid_white_peace_desc }
-	on_white_peace = {
-		scope:attacker = { add_prestige = -35 }
-		add_truce_white_peace_effect = yes
-	}
-
-	on_defeat_desc = { desc = moh_hundred_years_war_border_raid_defeat_desc }
-	on_defeat = {
-		scope:attacker = {
-			pay_short_term_gold_reparations_effect = { GOLD_VALUE = 1 }
-			add_prestige = -150
+		modify_allies_of_participants_fame_values = {
+			WINNER = scope:attacker
+			FAME_BASE = minor_prestige_value
+			IS_RELIGIOUS_WAR = no
+			WINNER_ALLY_FAME_SCALE = 1
+			LOSER_ALLY_FAME_SCALE = 1
 		}
+	}
+
+	on_defeat_desc = {
+		triggered_desc = {
+			trigger = { scope:attacker = { is_local_player = yes } }
+			desc = border_raid_cb_desc_defeat_attacker
+		}
+		triggered_desc = {
+			trigger = { scope:defender = { is_local_player = yes } }
+			desc = border_raid_cb_desc_defeat_defender
+		}
+	}
+	on_defeat = {
+		on_defeat_aggressive_war_effect = yes
 		scope:defender = {
+			accolade_defender_war_end_glory_gain_high_effect = yes
 			add_prestige_war_defender_effect = { PRESTIGE_VALUE = medium_prestige_value }
 		}
-		add_truce_attacker_defeat_effect = yes
+		scope:attacker = {
+			pay_short_term_gold_reparations_effect = { GOLD_VALUE = 1 }
+			add_prestige = {
+				value = medium_prestige_value
+				multiply = -1.0
+			}
+		}
+		modify_allies_of_participants_fame_values = {
+			WINNER = scope:defender
+			FAME_BASE = minor_prestige_value
+			IS_RELIGIOUS_WAR = no
+			WINNER_ALLY_FAME_SCALE = 1
+			LOSER_ALLY_FAME_SCALE = 1
+		}
 	}
 
 	war_name = "MOH_HUNDRED_YEARS_WAR_BORDER_RAID_WAR_NAME"
@@ -519,39 +589,46 @@ moh_hundred_years_war_french_reconquest_cb = {
 	cb_name = "MOH_HYW_FRENCH_RECONQUEST_CB_NAME"
 }
 
-# 英格兰【非停息】阶段通用：伯国级征服 CB
-moh_hundred_years_war_english_county_conquest_cb = {
+# 模仿原版 county_struggle_cb：非停息阶段双方阵营通用的统一伯国级斗争冲突 CB（不再分英法两侧，可多选目标伯国）
+moh_hundred_years_war_struggle_clash_cb = {
 	group = struggle
-	icon = county_conquest_cb
+	icon = struggle
 	combine_into_one = yes
 	should_show_war_goal_subview = yes
-	mutually_exclusive_titles = { always = yes }
 	interface_priority = 82
 
 	target_titles = all
 	target_title_tier = county
-	target_de_jure_regions_above = no
 	ignore_effect = change_title_holder
 
 	attacker_score_from_occupation_scale = 150
 	attacker_score_from_battles_scale = 150
 	defender_score_from_battles_scale = 150
-	attacker_wargoal_percentage = 0.8
-	max_defender_score_from_occupation = 150
-	max_attacker_score_from_occupation = 150
+	defender_ticking_warscore = 0.125
+	attacker_ticking_warscore = 0.125
 
 	allowed_for_character = {
 		is_landed = yes
-		moh_hyw_is_english_trigger = yes
+		moh_hyw_is_partisan_trigger = yes
 		situation:moh_hundred_years_war ?= {
 			NOT = { situation_current_phase = moh_hyw_truce }
 		}
+		NOT = { government_has_flag = government_is_landless_adventurer }
 	}
 
 	allowed_against_character = {
 		is_landed = yes
-		moh_hyw_is_french_trigger = yes
+		moh_hyw_first_and_second_are_opposite_sides_trigger = { FIRST = scope:attacker SECOND = root }
 		top_liege != scope:attacker.top_liege
+		NOT = { scope:attacker = { any_liege_or_above = { this = scope:defender } } }
+	}
+
+	ai_only_against_neighbors = yes
+	ai_score_mult = {
+		value = 1.2
+		add = common_cb_ai_score_mult_additive
+		multiply = aggressive_cb_ai_score_mult
+		multiply = common_cb_ai_score_mult
 	}
 
 	valid_to_start = {
@@ -560,7 +637,6 @@ moh_hundred_years_war_english_county_conquest_cb = {
 			is_landless_type_title = no
 			title_province = {
 				geographical_region = MOH_Hundred_Years_War_struggle_region
-				NOT = { geographical_region = world_europe_west_britannia }
 			}
 			holder ?= { target_is_same_character_or_above = scope:defender }
 		}
@@ -569,7 +645,7 @@ moh_hundred_years_war_english_county_conquest_cb = {
 	should_invalidate = {
 		war_should_invalidate_defender_lost_target_lands_trigger = yes
 	}
-	on_invalidated_desc = msg_religious_war_invalidation_region_message
+	on_invalidated_desc = msg_county_conquest_war_invalidated_message
 	on_invalidated = {}
 	transfer_behavior = transfer
 	on_primary_attacker_death = inherit
@@ -578,18 +654,28 @@ moh_hundred_years_war_english_county_conquest_cb = {
 	defender_allies_inherit = yes
 
 	cost = {
+		piety = {
+			value = 0
+			if = {
+				limit = { scope:defender.faith = scope:attacker.faith }
+				add = {
+					value = minor_piety_value
+					desc = CB_SAME_FAITH_COST
+				}
+			}
+			multiply = common_cb_piety_cost_multiplier
+		}
 		prestige = {
-			value = minor_prestige_value
+			value = 0
+			if = {
+				limit = { scope:defender.faith != scope:attacker.faith }
+				add = {
+					value = minor_prestige_value
+					desc = CB_COST_DIFFERENT_FAITH
+				}
+			}
 			multiply = common_cb_prestige_cost_multiplier
 		}
-	}
-
-	ai_can_target_all_titles = { always = yes }
-	ai_score_mult = {
-		value = 1.2
-		add = common_cb_ai_score_mult_additive
-		multiply = aggressive_cb_ai_score_mult
-		multiply = common_cb_ai_score_mult
 	}
 
 	on_declaration = { on_declared_war = yes }
@@ -597,16 +683,27 @@ moh_hundred_years_war_english_county_conquest_cb = {
 	on_victory_desc = {
 		first_valid = {
 			triggered_desc = {
-				trigger = { scope:attacker = { is_local_player = yes } }
-				desc = county_conquest_cb_victory_desc_attacker
+				trigger = {
+					struggle_conquest_cb_target_is_ocm_trigger = yes
+					scope:attacker = { is_local_player = yes }
+				}
+				desc = county_struggle_cb_victory_desc_opm_attacker
 			}
-			desc = county_conquest_cb_victory_desc
+			triggered_desc = {
+				trigger = { struggle_conquest_cb_target_is_ocm_trigger = yes }
+				desc = county_struggle_cb_victory_desc_opm
+			}
+			triggered_desc = {
+				trigger = { scope:attacker = { is_local_player = yes } }
+				desc = county_struggle_cb_victory_desc_attacker
+			}
+			desc = county_struggle_cb_victory_desc
 		}
 	}
 
 	on_victory = {
 		on_victory_aggressive_war_effect = yes
-		scope:attacker = { accolade_attacker_war_end_glory_gain_med_effect = yes }
+		scope:attacker = { accolade_attacker_war_end_glory_gain_low_effect = yes }
 
 		create_title_and_vassal_change = {
 			type = conquest
@@ -620,14 +717,35 @@ moh_hundred_years_war_english_county_conquest_cb = {
 				RELIGIOUS_WAR = no
 			}
 		}
+		every_in_list = {
+			list = vassals_taken
+			change_liege = {
+				liege = scope:attacker
+				change = scope:change
+			}
+		}
+		every_in_list = {
+			list = titles_taken
+			change_title_holder = {
+				holder = scope:attacker
+				change = scope:change
+				take_baronies = no
+			}
+		}
 		resolve_title_and_vassal_change = scope:change
 
 		scope:attacker = {
-			add_prestige_experience = minor_prestige_value
+			add_prestige_experience = {
+				value = 0
+				every_in_list = {
+					list = target_titles
+					add = minor_prestige_value
+				}
+			}
 		}
 		modify_allies_of_participants_fame_values = {
 			WINNER = scope:attacker
-			FAME_BASE = minor_prestige_value
+			FAME_BASE = medium_prestige_value
 			IS_RELIGIOUS_WAR = no
 			WINNER_ALLY_FAME_SCALE = 1
 			LOSER_ALLY_FAME_SCALE = 1
@@ -638,18 +756,23 @@ moh_hundred_years_war_english_county_conquest_cb = {
 		first_valid = {
 			triggered_desc = {
 				trigger = { scope:defender = { is_local_player = yes } }
-				desc = county_conquest_cb_white_peace_desc_defender
+				desc = county_struggle_cb_white_peace_desc_defender
 			}
-			desc = county_conquest_cb_white_peace_desc
+			desc = county_struggle_cb_white_peace_desc
 		}
 	}
 
 	on_white_peace = {
 		on_white_peace_effect = yes
-		scope:attacker = { add_prestige = -75 }
+		scope:attacker = {
+			add_prestige = {
+				value = minor_prestige_value
+				multiply = -1.0
+			}
+		}
 		modify_allies_of_participants_fame_values = {
 			WINNER = scope:attacker
-			FAME_BASE = minor_prestige_value
+			FAME_BASE = medium_prestige_value
 			IS_RELIGIOUS_WAR = no
 			WINNER_ALLY_FAME_SCALE = 1
 			LOSER_ALLY_FAME_SCALE = 1
@@ -660,254 +783,43 @@ moh_hundred_years_war_english_county_conquest_cb = {
 		first_valid = {
 			triggered_desc = {
 				trigger = { scope:defender = { is_local_player = yes } }
-				desc = county_conquest_cb_defeat_desc_defender
+				desc = county_struggle_cb_defeat_desc_defender
 			}
 			triggered_desc = {
-				trigger = { scope:attacker = { is_local_player = yes } }
-				desc = county_conquest_cb_defeat_desc_attacker
+				trigger = {
+					scope:attacker = {
+						is_local_player = yes
+						has_targeting_faction = yes
+					}
+				}
+				desc = county_struggle_cb_defeat_desc_attacker
 			}
-			desc = county_conquest_cb_defeat_desc
+			desc = county_struggle_cb_defeat_desc
 		}
 	}
 
 	on_defeat = {
 		on_defeat_aggressive_war_effect = yes
-		scope:defender = { accolade_defender_war_end_glory_gain_med_effect = yes }
+		scope:defender = {
+			accolade_defender_war_end_glory_gain_high_effect = yes
+			add_prestige_war_defender_effect = { PRESTIGE_VALUE = medium_prestige_value }
+		}
 		scope:attacker = {
 			pay_short_term_gold_reparations_effect = { GOLD_VALUE = 2 }
 			add_prestige = -150
 		}
-		scope:defender = {
-			add_prestige_war_defender_effect = { PRESTIGE_VALUE = medium_prestige_value }
-		}
 		modify_allies_of_participants_fame_values = {
 			WINNER = scope:defender
-			FAME_BASE = minor_prestige_value
+			FAME_BASE = medium_prestige_value
 			IS_RELIGIOUS_WAR = no
 			WINNER_ALLY_FAME_SCALE = 1
 			LOSER_ALLY_FAME_SCALE = 1
 		}
 	}
 
-	war_name = "MOH_HYW_ENGLISH_COUNTY_CONQUEST_WAR_NAME"
-	war_name_base = "MOH_HYW_ENGLISH_COUNTY_CONQUEST_WAR_NAME_BASE"
-	cb_name = "MOH_HYW_ENGLISH_COUNTY_CONQUEST_CB_NAME"
-}
-
-# 法兰西【非停息】阶段通用：伯国级法理收复 CB
-moh_hundred_years_war_french_county_reconquest_cb = {
-	group = struggle
-	icon = individual_county_de_jure_cb
-	combine_into_one = yes
-	should_show_war_goal_subview = yes
-	mutually_exclusive_titles = { always = yes }
-	interface_priority = 82
-
-	target_titles = all
-	target_title_tier = county
-	target_de_jure_regions_above = no
-	ignore_effect = change_title_holder
-
-	attacker_score_from_occupation_scale = 150
-	attacker_score_from_battles_scale = 150
-	defender_score_from_battles_scale = 150
-	attacker_wargoal_percentage = 0.8
-	max_defender_score_from_occupation = 150
-	max_attacker_score_from_occupation = 150
-
-	allowed_for_character = {
-		is_landed = yes
-		moh_hyw_is_french_trigger = yes
-		situation:moh_hundred_years_war ?= {
-			NOT = { situation_current_phase = moh_hyw_truce }
-		}
-	}
-
-	allowed_against_character = {
-		is_landed = yes
-		moh_hyw_is_english_trigger = yes
-		top_liege != scope:attacker.top_liege
-	}
-
-	valid_to_start = {
-		exists = scope:target
-		scope:target = {
-			is_landless_type_title = no
-			any_this_title_or_de_jure_above = {
-				OR = {
-					this = title:k_france
-					holder ?= { target_is_same_character_or_above = scope:attacker }
-				}
-			}
-			title_province = {
-				geographical_region = MOH_Hundred_Years_War_struggle_region
-				NOT = { geographical_region = world_europe_west_britannia }
-			}
-			holder ?= { target_is_same_character_or_above = scope:defender }
-		}
-	}
-
-	should_invalidate = {
-		war_should_invalidate_defender_lost_target_lands_trigger = yes
-	}
-	on_invalidated_desc = msg_de_jure_county_war_invalidated_message
-	on_invalidated = {}
-	transfer_behavior = transfer
-	on_primary_attacker_death = inherit
-	on_primary_defender_death = inherit
-	attacker_allies_inherit = yes
-	defender_allies_inherit = yes
-
-	cost = {
-		prestige = {
-			value = minor_prestige_value
-			multiply = common_cb_prestige_cost_multiplier
-		}
-	}
-
-	ai_can_target_all_titles = { always = yes }
-	ai_score_mult = {
-		value = 1.2
-		add = common_cb_ai_score_mult_additive
-		multiply = aggressive_cb_ai_score_mult
-		multiply = common_cb_ai_score_mult
-	}
-
-	on_declaration = { on_declared_war = yes }
-
-	on_victory_desc = {
-		first_valid = {
-			triggered_desc = {
-				trigger = { scope:attacker = { is_local_player = yes } }
-				desc = de_jure_cb_victory_desc_attacker
-			}
-			desc = de_jure_cb_victory_desc
-		}
-	}
-
-	on_victory = {
-		on_victory_aggressive_war_effect = yes
-		scope:attacker = { accolade_attacker_war_end_glory_gain_med_effect = yes }
-
-		every_in_list = {
-			list = target_titles
-			limit = { exists = holder }
-			holder = { save_scope_as = temp_de_jure_liege }
-			add_hook_from_temp_de_jure_liege_to_attacker = yes
-		}
-
-		create_title_and_vassal_change = {
-			type = conquest
-			save_scope_as = change
-			add_claim_on_loss = yes
-		}
-		every_in_list = {
-			list = target_titles
-			save_temporary_scope_as = target
-		}
-		setup_de_jure_cb = {
-			attacker = scope:attacker
-			defender = scope:defender
-			change = scope:change
-			title = scope:target
-		}
-		resolve_title_and_vassal_change = scope:change
-
-		modify_all_participants_fame_values = {
-			WINNER = scope:attacker
-			LOSER = scope:defender
-			FAME_BASE = scope:cb_prestige_factor
-			IS_RELIGIOUS_WAR = no
-			WINNER_FAME_SCALE = 5
-			LOSER_FAME_SCALE = -5
-			WINNER_ALLY_FAME_SCALE = 100
-			LOSER_ALLY_FAME_SCALE = 100
-		}
-	}
-
-	on_white_peace_desc = {
-		first_valid = {
-			triggered_desc = {
-				trigger = { scope:defender = { is_local_player = yes } }
-				desc = de_jure_cb_white_peace_desc_defender
-			}
-			desc = de_jure_cb_white_peace_desc
-		}
-	}
-
-	on_white_peace = {
-		on_white_peace_effect = yes
-		scope:defender = { accolade_defender_war_end_glory_gain_low_effect = yes }
-		every_in_list = {
-			list = target_titles
-			save_temporary_scope_as = target
-		}
-		setup_de_jure_cb = {
-			attacker = scope:attacker
-			defender = scope:defender
-			victory = no
-			title = scope:target
-		}
-		scope:attacker = {
-			add_prestige = {
-				value = scope:cb_prestige_factor
-				multiply = -3.0
-			}
-		}
-		modify_allies_of_participants_fame_values = {
-			WINNER = scope:attacker
-			FAME_BASE = scope:cb_prestige_factor
-			IS_RELIGIOUS_WAR = no
-			WINNER_ALLY_FAME_SCALE = 100
-			LOSER_ALLY_FAME_SCALE = 100
-		}
-	}
-
-	on_defeat_desc = {
-		first_valid = {
-			triggered_desc = {
-				trigger = { scope:defender = { is_local_player = yes } }
-				desc = de_jure_cb_defeat_desc_defender
-			}
-			triggered_desc = {
-				trigger = { scope:attacker = { is_local_player = yes } }
-				desc = de_jure_cb_defeat_desc_attacker
-			}
-			desc = de_jure_cb_defeat_desc
-		}
-	}
-
-	on_defeat = {
-		on_defeat_aggressive_war_effect = yes
-		scope:defender = { accolade_defender_war_end_glory_gain_med_effect = yes }
-		scope:attacker = {
-			pay_short_term_gold_reparations_effect = { GOLD_VALUE = 2 }
-		}
-		every_in_list = {
-			list = target_titles
-			save_temporary_scope_as = target
-		}
-		setup_de_jure_cb = {
-			attacker = scope:attacker
-			defender = scope:defender
-			victory = no
-			title = scope:target
-		}
-		modify_all_participants_fame_values = {
-			WINNER = scope:defender
-			LOSER = scope:attacker
-			FAME_BASE = scope:cb_prestige_factor
-			IS_RELIGIOUS_WAR = no
-			WINNER_FAME_SCALE = 5
-			LOSER_FAME_SCALE = -5
-			WINNER_ALLY_FAME_SCALE = 100
-			LOSER_ALLY_FAME_SCALE = 100
-		}
-	}
-
-	war_name = "MOH_HYW_FRENCH_COUNTY_RECONQUEST_WAR_NAME"
-	war_name_base = "MOH_HYW_FRENCH_COUNTY_RECONQUEST_WAR_NAME_BASE"
-	cb_name = "MOH_HYW_FRENCH_COUNTY_RECONQUEST_CB_NAME"
+	war_name = "MOH_HYW_STRUGGLE_CLASH_WAR_NAME"
+	war_name_base = "MOH_HYW_STRUGGLE_CLASH_WAR_NAME_BASE"
+	cb_name = "MOH_HYW_STRUGGLE_CLASH_CB_NAME"
 }
 
 # 法兰西「把英国人推下海」决议专用 CB：收回加莱（c_ponthieu）以外所有英格兰占据的法兰西历史领土
