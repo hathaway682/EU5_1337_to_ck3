@@ -7,6 +7,8 @@
  story_wotr_wat_tyler_rebel_desc: "Peasants exhausted by crushing taxes and labor dues have rallied around my camp. Our march leads toward London, where the crown must finally answer."
  story_wotr_wat_tyler_crown: "The Revolt of Kent and Essex"
  story_wotr_wat_tyler_crown_desc: "Rebels from the southeastern shires have risen against royal rule and are marching on London. I must decide how to face this threat to the throne."
+ story_wotr_lords_appellant: "The Lords Appellant"
+ story_wotr_lords_appellant_desc: "A coalition of great lords has risen to curb the crown's power, with the heir of Lancaster standing among them. Their quarrel will shape the fate of England."
 
  # Game rules
  rule_wotr_lancaster_usurpation_rule: "Wat Tyler's Revolt & Lancaster Usurpation"
@@ -56,7 +58,13 @@
  FACTION_REASON_WOTR_TYLER_UNCRUSHED: "Failed to Crush Wat Tyler's Revolt"
  FACTION_REASON_WOTR_TYLER_TREACHEROUS: "Treachery Against the Revolt Leader"
  FACTION_REASON_WOTR_LONDON_SACKED: "London Sacked by Rebels"
+ FACTION_REASON_WOTR_LANCASTER_CONFISCATED: "Crown Confiscated Lancaster Estates"
+ FACTION_REASON_WOTR_DESIGNATED_CLAIMANT: "Designated Lancastrian Claimant"
  FACTION_REASON_WOTR_KING_AT_WAR: "King of England at War"
+
+ wotr_lords_appellant_faction_name: "Lords Appellant"
+ wotr_lords_appellant_faction_desc: "A coalition of aggrieved English magnates demanding curbs on royal authority and a purge of the council."
+ FACTION_REASON_WOTR_LORDS_APPELLANT: "Core Appellant Lord"
 
  wotr_york_claimant_faction_name: "Yorkist Claimant Faction"
  wotr_york_claimant_faction_desc: "English lords rallying behind House York after defeat in France, challenging the king's competence and right to rule."
@@ -188,6 +196,34 @@
  wotr.0121.a: "Light the fuse."
  wotr.0121.a.win: "The locals turn openly against the crown"
  wotr.0121.a.lose: "The crowd disperses"
+
+ # 0130-0133 Lords Appellant, Merciless Parliament, Reckoning & Lancaster estates
+ wotr.0130.t: "The Lords Appellant"
+ wotr.0130.desc: "A coalition of great English lords has risen against my council, accusing my favorites of corruption and weakness toward France. Led by [appellant_lead.GetTitledFirstName], the young [lancaster_heir.GetTitledFirstName] has thrown his weight behind them. Their armies now wait outside London, demanding a noble commission to oversee the realm and put my councillors on trial."
+ wotr.0130.a: "Yield and accept the noble commission."
+ wotr.0130.a.tt: "The noble commission will soon summon Parliament to put your councillors on trial."
+ wotr.0130.b: "Refuse to yield and crush them in battle."
+
+ wotr.0131.t: "The Merciless Parliament"
+ wotr.0131.desc: "The noble commission controls London. Before Parliament, they charge my closest councillors with treason, and [appellant_lead.GetTitledFirstName] and [lancaster_heir.GetTitledFirstName] refuse to give ground.\n\nOnly three choices remain: submit to their verdict, buy off enough peers to dissolve the commission, or sacrifice a single councillor to calm the storm."
+ wotr.0131.a: "Accept the verdict and execute the accused councillors."
+ wotr.0131.b: "Bribe the peers to dissolve the commission."
+ wotr.0131.c: "Strike a compromise and surrender only one councillor."
+
+ wotr.0132.t: "The Reckoning"
+ wotr.0132.desc: "I have not forgotten the humiliation of the Lords Appellant. The tide has turned in London: the senior lords who once forced me to kneel have lost their grip, and [lancaster_heir.GetTitledFirstName]—who joined their coalition against my councillors—has now become embroiled in bitter court feuds of his own.\n\nI can banish him from England while I hold the upper hand, or spare him to preserve an uneasy peace."
+ wotr.0132.a: "Settle the score and banish [lancaster_heir.GetFirstName]."
+ wotr.0132.b: "Spare him and let him remain in England."
+ wotr.0132.b.tt: "The Lancastrian claimant faction remains locked until you next go to war."
+
+ wotr.0133.t: "The Lancaster Inheritance"
+ wotr.0133.desc: "[lancaster_elder.GetTitledFirstName] is dead, leaving the vast estates and wealth of Lancaster without a clear hand.\n\nBy custom, they belong to [lancaster_heir.GetTitledFirstName]—a man who once stood with the Lords Appellant against me. Should I permit his inheritance, or seize those lands for the crown?"
+ wotr.0133.a: "Let [lancaster_heir.GetFirstName] inherit as custom demands."
+ wotr.0133.a.tt: "The Lancastrian claimant faction remains locked until you next go to war."
+ wotr.0133.b: "Confiscate the estates of Lancaster!"
+ wotr.0133.b.tt: "Immediately unlocks the Lancastrian claimant faction and greatly boosts noble support for it."
+
+ wotr_lancaster_heir_health_modifier: "Resilient Constitution"
 
  # 0109
  wotr.0109.t: "A Letter from Lancaster"

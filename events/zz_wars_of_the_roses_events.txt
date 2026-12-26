@@ -1514,6 +1514,535 @@ wotr.0121 = {
 	}
 }
 
+# 0130 — 追诉派贵族（1387–1388，参照 EU5 flavor_eng.72 Lords Appellant）
+# 年轻的兰开斯特继承人作为后加入成员参与追诉派大贵族联盟，并非首领
+wotr.0130 = {
+	type = character_event
+	title = wotr.0130.t
+	desc = wotr.0130.desc
+	theme = realm
+	override_background = { reference = council_chamber }
+
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	right_portrait = {
+		character = scope:appellant_lead
+		animation = disapproval
+	}
+
+	trigger = {
+		is_alive = yes
+		this = title:k_england.holder
+		NOT = { has_global_variable = wotr_lancaster_faction_unlocked }
+		NOT = { has_global_variable = wotr_lancaster_faction_done }
+	}
+
+	immediate = {
+		save_scope_as = wotr_england_king
+		if = {
+			limit = { NOT = { any_owned_story = { type = story_wotr_lords_appellant } } }
+			create_story = story_wotr_lords_appellant
+		}
+		wotr_resolve_lancaster_heir_effect = yes
+		set_global_variable = { name = wotr_appellant_faction_active value = yes }
+
+		scope:lancaster_heir ?= {
+			add_character_flag = wotr_is_appellant_lord
+		}
+		ordered_vassal = {
+			limit = {
+				is_alive = yes
+				is_landed = yes
+				NOT = { government_has_flag = government_is_theocracy }
+				NOT = { this = scope:lancaster_elder }
+				NOT = { this = scope:lancaster_heir }
+			}
+			order_by = max_military_strength
+			max = 2
+			add_character_flag = wotr_is_appellant_lord
+		}
+
+		ordered_vassal = {
+			limit = {
+				is_alive = yes
+				is_landed = yes
+				NOT = { government_has_flag = government_is_theocracy }
+				NOT = { this = scope:lancaster_elder }
+				NOT = { this = scope:lancaster_heir }
+				has_character_flag = wotr_is_appellant_lord
+			}
+			order_by = max_military_strength
+			save_scope_as = appellant_lead
+			set_global_variable = {
+				name = wotr_appellant_lead
+				value = this
+			}
+		}
+		if = {
+			limit = { NOT = { exists = scope:appellant_lead } }
+			scope:lancaster_heir ?= {
+				save_scope_as = appellant_lead
+				set_global_variable = {
+					name = wotr_appellant_lead
+					value = this
+				}
+			}
+		}
+
+		if = {
+			limit = {
+				any_vassal = {
+					is_alive = yes
+					is_landed = yes
+					has_character_flag = wotr_is_appellant_lord
+				}
+			}
+			random_vassal = {
+				limit = {
+					is_alive = yes
+					is_landed = yes
+					this = scope:appellant_lead
+				}
+				create_faction = {
+					type = wotr_lords_appellant_faction
+					target = root
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						any_targeting_faction = {
+							faction_type = wotr_lords_appellant_faction
+						}
+					}
+				}
+				random_vassal = {
+					limit = {
+						is_alive = yes
+						is_landed = yes
+						has_character_flag = wotr_is_appellant_lord
+					}
+					create_faction = {
+						type = wotr_lords_appellant_faction
+						target = root
+					}
+				}
+			}
+			random_targeting_faction = {
+				limit = { faction_type = wotr_lords_appellant_faction }
+				save_scope_as = appellant_faction
+			}
+			every_vassal = {
+				limit = {
+					is_alive = yes
+					is_landed = yes
+					has_character_flag = wotr_is_appellant_lord
+					NOT = { joined_faction ?= scope:appellant_faction }
+				}
+				join_faction_skip_check = scope:appellant_faction
+			}
+			scope:lancaster_heir ?= {
+				if = {
+					limit = {
+						is_alive = yes
+						is_landed = yes
+						NOT = { joined_faction ?= scope:appellant_faction }
+					}
+					join_faction_skip_check = scope:appellant_faction
+				}
+			}
+		}
+	}
+
+	# A：向追诉派让步，成立贵族委员会（参照 flavor_eng.72.a → 随后触发无情议会 wotr.0131）
+	option = {
+		name = wotr.0130.a
+		custom_tooltip = wotr.0130.a.tt
+		set_global_variable = { name = wotr_appellant_commission_established value = yes }
+		add_prestige = -150
+		trigger_event = {
+			id = wotr.0131
+			days = { 30 90 }
+		}
+		ai_chance = { base = 60 }
+	}
+
+	# B：强硬拒绝，与追诉派开战（参照 flavor_eng.72.b）
+	# 若派系迫降则触发无情议会 wotr.0131；若英王击败派系则由 story 在战后触发秋后算账 wotr.0132
+	option = {
+		name = wotr.0130.b
+		set_global_variable = { name = wotr_appellant_war_started value = yes }
+		add_prestige = -50
+		random_targeting_faction = {
+			limit = {
+				faction_type = wotr_lords_appellant_faction
+				faction_is_at_war = no
+			}
+			faction_start_war = {}
+		}
+		ai_chance = { base = 40 }
+	}
+}
+
+# 0131 — 无情议会（1388，参照 EU5 flavor_eng.73 Merciless Parliament）
+wotr.0131 = {
+	type = character_event
+	title = wotr.0131.t
+	desc = wotr.0131.desc
+	theme = realm
+	override_background = { reference = council_chamber }
+
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	right_portrait = {
+		character = scope:appellant_lead
+		animation = disapproval
+	}
+
+	trigger = {
+		is_alive = yes
+		this = title:k_england.holder
+		NOT = { has_global_variable = wotr_merciless_parliament_done }
+		NOT = { has_global_variable = wotr_lancaster_faction_unlocked }
+		any_owned_story = { type = story_wotr_lords_appellant }
+	}
+
+	immediate = {
+		save_scope_as = wotr_england_king
+		global_var:wotr_lancaster_elder ?= { save_scope_as = lancaster_elder }
+		global_var:wotr_lancaster_heir ?= { save_scope_as = lancaster_heir }
+		if = {
+			limit = {
+				exists = global_var:wotr_appellant_lead
+				global_var:wotr_appellant_lead = { is_alive = yes }
+			}
+			global_var:wotr_appellant_lead = { save_scope_as = appellant_lead }
+		}
+		else_if = {
+			limit = { exists = scope:lancaster_heir }
+			scope:lancaster_heir = { save_scope_as = appellant_lead }
+		}
+	}
+
+	# A：接受裁决，处决最多 3 名王室近臣（参照 flavor_eng.73.a）
+	option = {
+		name = wotr.0131.a
+		set_global_variable = { name = wotr_merciless_parliament_done value = yes }
+		remove_global_variable = wotr_appellant_faction_active
+		set_global_variable = { name = wotr_appellant_resolved value = yes }
+		set_global_variable = { name = wotr_reckoning_scheduled value = yes }
+		random_targeting_faction = {
+			limit = { faction_type = wotr_lords_appellant_faction }
+			destroy_faction = yes
+		}
+		add_prestige = -200
+		while = {
+			count = 3
+			random_councillor = {
+				limit = {
+					is_alive = yes
+					NOT = { this = root }
+					NOT = { this = scope:lancaster_elder }
+					NOT = { this = scope:lancaster_heir }
+					NOT = { this = scope:appellant_lead }
+				}
+				death = {
+					death_reason = death_execution
+					killer = scope:appellant_lead
+				}
+			}
+		}
+		scope:appellant_lead ?= {
+			if = {
+				limit = { NOT = { this = root } }
+				add_opinion = {
+					target = root
+					modifier = respected_opinion
+					opinion = 10
+				}
+			}
+		}
+		trigger_event = {
+			id = wotr.0132
+			days = { 540 1095 }
+		}
+		ai_chance = { base = 60 }
+	}
+
+	# B：重金贿买贵族解散委员会，保全近臣（参照 flavor_eng.73.b）
+	option = {
+		name = wotr.0131.b
+		set_global_variable = { name = wotr_merciless_parliament_done value = yes }
+		remove_global_variable = wotr_appellant_faction_active
+		set_global_variable = { name = wotr_appellant_resolved value = yes }
+		set_global_variable = { name = wotr_reckoning_scheduled value = yes }
+		random_targeting_faction = {
+			limit = { faction_type = wotr_lords_appellant_faction }
+			destroy_faction = yes
+		}
+		remove_short_term_gold = 250
+		add_prestige = -150
+		trigger_event = {
+			id = wotr.0132
+			days = { 540 1095 }
+		}
+		ai_chance = { base = 25 }
+	}
+
+	# C：外交妥协，仅交出 1 名近臣以解散委员会（参照 flavor_eng.73.c）
+	option = {
+		name = wotr.0131.c
+		trigger = { diplomacy >= 12 }
+		set_global_variable = { name = wotr_merciless_parliament_done value = yes }
+		remove_global_variable = wotr_appellant_faction_active
+		set_global_variable = { name = wotr_appellant_resolved value = yes }
+		set_global_variable = { name = wotr_reckoning_scheduled value = yes }
+		random_targeting_faction = {
+			limit = { faction_type = wotr_lords_appellant_faction }
+			destroy_faction = yes
+		}
+		add_prestige = -100
+		random_councillor = {
+			limit = {
+				is_alive = yes
+				NOT = { this = root }
+				NOT = { this = scope:lancaster_elder }
+				NOT = { this = scope:lancaster_heir }
+				NOT = { this = scope:appellant_lead }
+			}
+			death = {
+				death_reason = death_execution
+				killer = scope:appellant_lead
+			}
+		}
+		trigger_event = {
+			id = wotr.0132
+			days = { 540 1095 }
+		}
+		ai_chance = { base = 15 }
+	}
+}
+
+# 0132 — 秋后算账（对应 1397–1398 年理查二世反击清算旧追诉派，并借争端流放亨利·博林布鲁克）
+wotr.0132 = {
+	type = character_event
+	title = wotr.0132.t
+	desc = wotr.0132.desc
+	theme = realm
+	override_background = { reference = council_chamber }
+
+	left_portrait = {
+		character = root
+		animation = disapproval
+	}
+	right_portrait = {
+		character = scope:lancaster_heir
+		animation = anger
+	}
+
+	trigger = {
+		is_alive = yes
+		this = title:k_england.holder
+		NOT = { has_global_variable = wotr_reckoning_done }
+		NOT = { has_global_variable = wotr_lancaster_faction_unlocked }
+		any_owned_story = { type = story_wotr_lords_appellant }
+	}
+
+	immediate = {
+		save_scope_as = wotr_england_king
+		global_var:wotr_lancaster_elder ?= { save_scope_as = lancaster_elder }
+		global_var:wotr_lancaster_heir ?= { save_scope_as = lancaster_heir }
+	}
+
+	# A：秋后算账，流放曾参与追诉派的兰开斯特继承人（赋予隐藏健康奖励，待其父死后再决定继承或没收）
+	option = {
+		name = wotr.0132.a
+		set_global_variable = { name = wotr_reckoning_done value = yes }
+		add_prestige = 100
+		scope:lancaster_heir ?= {
+			set_global_variable = { name = wotr_lancaster_heir_exiled value = yes }
+			add_character_flag = wotr_lancaster_heir_exiled
+			add_opinion = {
+				target = root
+				modifier = hate_opinion
+				opinion = -60
+			}
+			hidden_effect = {
+				add_character_modifier = {
+					modifier = wotr_lancaster_heir_health_modifier
+					years = 15
+				}
+			}
+			if = {
+				limit = {
+					is_landed = no
+					is_imprisoned = no
+				}
+				if = {
+					limit = {
+						exists = title:k_france.holder
+						title:k_france.holder = {
+							is_alive = yes
+							NOT = { this = root }
+						}
+					}
+					title:k_france.holder = {
+						add_courtier = scope:lancaster_heir
+					}
+				}
+				else = {
+					banish = yes
+				}
+			}
+		}
+		if = {
+			limit = {
+				exists = scope:lancaster_elder
+				scope:lancaster_elder = { is_alive = no }
+				exists = scope:lancaster_heir
+				scope:lancaster_heir = { is_alive = yes }
+				NOT = { has_global_variable = wotr_lancaster_estate_event_fired }
+			}
+			set_global_variable = { name = wotr_lancaster_estate_event_fired value = yes }
+			trigger_event = {
+				id = wotr.0133
+				days = 15
+			}
+		}
+		ai_chance = { base = 65 }
+	}
+
+	# B：暂且宽赦，不流放继承人（直到下次战争才解锁兰开斯特宣称派系）
+	option = {
+		name = wotr.0132.b
+		custom_tooltip = wotr.0132.b.tt
+		set_global_variable = { name = wotr_reckoning_done value = yes }
+		set_global_variable = { name = wotr_appellant_settled_awaiting_war value = yes }
+		remove_short_term_gold = 150
+		add_prestige = -100
+		scope:lancaster_heir ?= {
+			hidden_effect = {
+				add_character_modifier = {
+					modifier = wotr_lancaster_heir_health_modifier
+					years = 15
+				}
+			}
+		}
+		if = {
+			limit = {
+				exists = scope:lancaster_elder
+				scope:lancaster_elder = { is_alive = no }
+				exists = scope:lancaster_heir
+				scope:lancaster_heir = { is_alive = yes }
+				NOT = { has_global_variable = wotr_lancaster_estate_event_fired }
+			}
+			set_global_variable = { name = wotr_lancaster_estate_event_fired value = yes }
+			trigger_event = {
+				id = wotr.0133
+				days = 15
+			}
+		}
+		ai_chance = { base = 35 }
+	}
+}
+
+# 0133 — 兰开斯特指定人物去世（1399，约翰·冈特去世后）：允许继承或没收领地
+wotr.0133 = {
+	type = character_event
+	title = wotr.0133.t
+	desc = wotr.0133.desc
+	theme = realm
+	override_background = { reference = council_chamber }
+
+	left_portrait = {
+		character = root
+		animation = pondering
+	}
+	right_portrait = {
+		character = scope:lancaster_heir
+		animation = anger
+	}
+
+	trigger = {
+		is_alive = yes
+		this = title:k_england.holder
+		NOT = { has_global_variable = wotr_lancaster_faction_unlocked }
+		any_owned_story = { type = story_wotr_lords_appellant }
+	}
+
+	immediate = {
+		save_scope_as = wotr_england_king
+		global_var:wotr_lancaster_elder ?= { save_scope_as = lancaster_elder }
+		global_var:wotr_lancaster_heir ?= { save_scope_as = lancaster_heir }
+	}
+
+	# A：允许继承兰开斯特领地（直到下次战争才解锁兰开斯特宣称派系）
+	option = {
+		name = wotr.0133.a
+		custom_tooltip = wotr.0133.a.tt
+		set_global_variable = { name = wotr_appellant_settled_awaiting_war value = yes }
+		scope:lancaster_heir ?= {
+			add_opinion = {
+				target = root
+				modifier = grateful_opinion
+				opinion = 25
+			}
+		}
+		ai_chance = { base = 35 }
+	}
+
+	# B：没收兰开斯特领地（立刻解锁兰开斯特宣称派系）
+	option = {
+		name = wotr.0133.b
+		custom_tooltip = wotr.0133.b.tt
+		set_global_variable = { name = wotr_lancaster_estates_confiscated value = yes }
+		remove_global_variable = wotr_appellant_settled_awaiting_war
+		create_title_and_vassal_change = {
+			type = revoked
+			save_scope_as = lancaster_confiscation
+			add_claim_on_loss = yes
+		}
+		if = {
+			limit = {
+				title:d_lancaster.holder ?= scope:lancaster_heir
+			}
+			title:d_lancaster = {
+				change_title_holder = {
+					holder = root
+					change = scope:lancaster_confiscation
+				}
+			}
+		}
+		scope:lancaster_heir ?= {
+			every_held_title = {
+				limit = {
+					tier = tier_county
+					target_is_de_jure_liege_or_above = title:k_england
+				}
+				change_title_holder = {
+					holder = root
+					change = scope:lancaster_confiscation
+				}
+			}
+			add_opinion = {
+				target = root
+				modifier = hate_opinion
+				opinion = -80
+			}
+		}
+		resolve_title_and_vassal_change = scope:lancaster_confiscation
+		trigger_event = {
+			id = wotr.0104
+			days = 1
+		}
+		ai_chance = { base = 65 }
+	}
+}
+
 # 0202 — 英格兰封臣通知：玫瑰战争开启
 wotr.0202 = {
 	type = character_event

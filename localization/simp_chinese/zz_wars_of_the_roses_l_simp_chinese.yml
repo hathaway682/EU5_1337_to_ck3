@@ -7,6 +7,8 @@
  story_wotr_wat_tyler_rebel_desc: "不堪重税与苛役的乡民已经集结在我的营地周围。这场起义将一路走向伦敦，直至王室作出回应。"
  story_wotr_wat_tyler_crown: "肯特与埃塞克斯叛乱"
  story_wotr_wat_tyler_crown_desc: "东南各郡的农夫揭竿而起，正向伦敦逼近。我必须尽快决定如何应对这场威胁王座的风暴。"
+ story_wotr_lords_appellant: "追诉派与兰开斯特风波"
+ story_wotr_lords_appellant_desc: "几名大贵族联合起来要求限制王室的权力，而兰开斯特的继承人正站在他们之中。这场风波将决定王座与兰开斯特家族日后的宿命。"
 
  # 游戏规则
  rule_wotr_lancaster_usurpation_rule: "瓦特·泰勒起义与兰开斯特篡位"
@@ -56,7 +58,13 @@
  FACTION_REASON_WOTR_TYLER_UNCRUSHED: "未能镇压瓦特·泰勒起义"
  FACTION_REASON_WOTR_TYLER_TREACHEROUS: "王室诱杀起义首领失信于众"
  FACTION_REASON_WOTR_LONDON_SACKED: "起义军曾攻克伦敦"
+ FACTION_REASON_WOTR_LANCASTER_CONFISCATED: "王室没收兰开斯特领地"
+ FACTION_REASON_WOTR_DESIGNATED_CLAIMANT: "兰开斯特指定宣称者"
  FACTION_REASON_WOTR_KING_AT_WAR: "英王正陷于战事"
+
+ wotr_lords_appellant_faction_name: "追诉派贵族"
+ wotr_lords_appellant_faction_desc: "不满王室独断的大贵族联合起来，要求限制王权并整顿内阁。"
+ FACTION_REASON_WOTR_LORDS_APPELLANT: "追诉派核心贵族"
 
  wotr_york_claimant_faction_name: "约克宣称派系"
  wotr_york_claimant_faction_desc: "在百年战争惨败后围绕约克一方集结的英格兰贵族派系，质疑现任君主的能力并谋求改朝换代。"
@@ -188,6 +196,34 @@
  wotr.0121.a: "点燃怒火。"
  wotr.0121.a.win: "当地民众开始公开抗拒王室"
  wotr.0121.a.lose: "人群很快散去了"
+
+ # 0130–0133 追诉派贵族、无情议会、秋后算账与兰开斯特遗产处置
+ wotr.0130.t: "追诉派贵族"
+ wotr.0130.desc: "几位英格兰大贵族联名上书，指责我的近臣贪腐专权、对法兰西过分软弱。在[appellant_lead.GetTitledFirstName]的带领下，年轻的[lancaster_heir.GetTitledFirstName]也站到了他们一边。他们集结兵马逼近伦敦，要求我成立贵族委员会，交出近臣受审。"
+ wotr.0130.a: "屈服，成立贵族委员会。"
+ wotr.0130.a.tt: "贵族委员会将在不久后召开议会，审判你的近臣。"
+ wotr.0130.b: "绝不低头，举兵讨伐他们。"
+
+ wotr.0131.t: "无情议会"
+ wotr.0131.desc: "贵族委员会掌控了伦敦。他们在议会里以叛国罪指控我的近臣，[appellant_lead.GetTitledFirstName]与[lancaster_heir.GetTitledFirstName]等人寸步不让，逼我签署处决令。\n\n眼下只有三条路：顺从他们的裁决、重金拉拢各郡贵族解散委员会，或是以一人之命换取双方退步。"
+ wotr.0131.a: "接受裁决，处决他们指认的近臣。"
+ wotr.0131.b: "重金贿买贵族，解散委员会。"
+ wotr.0131.c: "周旋妥协，只交出一人平息众怒。"
+
+ wotr.0132.t: "秋后算账"
+ wotr.0132.desc: "当年追诉派逼我低头的屈辱，我一天也没有忘记。如今局势已然扭转，几位为首的老派贵族各自退让失势，当年跟随他们弹劾我近臣的[lancaster_heir.GetTitledFirstName]也成了众矢之的，近来又与宫廷内的权贵结下怨隙。\n\n我完全可以趁此时机将他逐出英格兰，也可以暂且宽赦，换取眼前的安稳。"
+ wotr.0132.a: "清算旧账，流放[lancaster_heir.GetFirstName]。"
+ wotr.0132.b: "暂且宽赦，让他留在国内。"
+ wotr.0132.b.tt: "兰开斯特宣称派系暂不解锁，直至你下次陷入战争。"
+
+ wotr.0133.t: "兰开斯特的遗产"
+ wotr.0133.desc: "[lancaster_elder.GetTitledFirstName]去世了。兰开斯特家族庞大的封地与财富一时悬而未决。\n\n按惯例，这些领地应当传给[lancaster_heir.GetTitledFirstName]——可他当年曾站在追诉派一边与我作对。是依礼放行，还是趁机将这些领地收归王室？"
+ wotr.0133.a: "按惯例让[lancaster_heir.GetFirstName]继承。"
+ wotr.0133.a.tt: "兰开斯特宣称派系暂不解锁，直至你下次陷入战争。"
+ wotr.0133.b: "没收兰开斯特的领地！"
+ wotr.0133.b.tt: "立即解锁兰开斯特宣称派系，并大幅提升贵族加入该派系的倾向。"
+
+ wotr_lancaster_heir_health_modifier: "坚韧之体"
 
  # 0109
  wotr.0109.t: "兰开斯特的来信"

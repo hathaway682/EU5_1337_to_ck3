@@ -13,6 +13,12 @@ on_siege_completion = {
 	}
 }
 
+on_death = {
+	on_actions = {
+		wotr_on_lancaster_elder_death
+	}
+}
+
 # 1) 英王亲自创建/获得约克公国时触发册封约克支系事件（优先无地儿子，否则退选可用金雀花成员）
 wotr_on_york_created = {
 	trigger = {
@@ -130,6 +136,35 @@ wotr_on_london_occupied = {
 		scope:wat_tyler_holder = {
 			trigger_event = {
 				id = wotr.0112
+				days = 1
+			}
+		}
+	}
+}
+
+# 兰开斯特指定人物去世：触发继承或没收领地事件（wotr.0133）
+wotr_on_lancaster_elder_death = {
+	trigger = {
+		has_global_variable = wotr_appellant_started
+		has_global_variable = wotr_reckoning_done
+		NOT = { has_global_variable = wotr_lancaster_estate_event_fired }
+		NOT = { has_global_variable = wotr_lancaster_faction_unlocked }
+		NOT = { has_global_variable = wotr_lancaster_faction_done }
+		exists = global_var:wotr_lancaster_elder
+		this = global_var:wotr_lancaster_elder
+		exists = global_var:wotr_lancaster_heir
+		global_var:wotr_lancaster_heir = { is_alive = yes }
+		exists = title:k_england.holder
+	}
+	effect = {
+		set_global_variable = { name = wotr_lancaster_estate_event_fired value = yes }
+		save_scope_as = lancaster_elder
+		global_var:wotr_lancaster_heir = {
+			save_scope_as = lancaster_heir
+		}
+		title:k_england.holder = {
+			trigger_event = {
+				id = wotr.0133
 				days = 1
 			}
 		}

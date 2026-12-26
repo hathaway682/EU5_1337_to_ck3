@@ -355,6 +355,26 @@ wotr_lancaster_claimant_faction = {
 			FACTION_CLAIMANT = scope:claimant
 			FACTION_TITLE = scope:title
 		}
+		# 指定兰开斯特继承人在候选里始终最优先
+		modifier = {
+			desc = "FACTION_REASON_WOTR_DESIGNATED_CLAIMANT"
+			add = 100
+			exists = global_var:wotr_lancaster_heir
+			global_var:wotr_lancaster_heir = {
+				is_alive = yes
+				NOT = { this = scope:target }
+			}
+			scope:claimant = global_var:wotr_lancaster_heir
+		}
+		modifier = {
+			add = -200
+			exists = global_var:wotr_lancaster_heir
+			global_var:wotr_lancaster_heir = {
+				is_alive = yes
+				NOT = { this = scope:target }
+			}
+			NOT = { scope:claimant = global_var:wotr_lancaster_heir }
+		}
 		modifier = {
 			desc = "FACTION_REASON_WOTR_TYLER_UNCRUSHED"
 			add = 50
@@ -369,6 +389,11 @@ wotr_lancaster_claimant_faction = {
 			desc = "FACTION_REASON_WOTR_LONDON_SACKED"
 			add = 35
 			has_global_variable = wotr_london_sacked
+		}
+		modifier = {
+			desc = "FACTION_REASON_WOTR_LANCASTER_CONFISCATED"
+			add = 50
+			has_global_variable = wotr_lancaster_estates_confiscated
 		}
 		modifier = {
 			desc = "FACTION_REASON_WOTR_KING_AT_WAR"
@@ -399,6 +424,26 @@ wotr_lancaster_claimant_faction = {
 			FACTION_TITLE = scope:faction.special_title
 		}
 		join_faction_stacking_modifiers = yes
+		# 指定兰开斯特继承人在候选里始终最优先
+		modifier = {
+			desc = "FACTION_REASON_WOTR_DESIGNATED_CLAIMANT"
+			add = 100
+			exists = global_var:wotr_lancaster_heir
+			global_var:wotr_lancaster_heir = {
+				is_alive = yes
+				NOT = { this = scope:faction.faction_target }
+			}
+			scope:faction.special_character = global_var:wotr_lancaster_heir
+		}
+		modifier = {
+			add = -200
+			exists = global_var:wotr_lancaster_heir
+			global_var:wotr_lancaster_heir = {
+				is_alive = yes
+				NOT = { this = scope:faction.faction_target }
+			}
+			NOT = { scope:faction.special_character = global_var:wotr_lancaster_heir }
+		}
 		# 瓦特·泰勒起义未能镇压
 		modifier = {
 			desc = "FACTION_REASON_WOTR_TYLER_UNCRUSHED"
@@ -416,6 +461,12 @@ wotr_lancaster_claimant_faction = {
 			desc = "FACTION_REASON_WOTR_LONDON_SACKED"
 			add = 35
 			has_global_variable = wotr_london_sacked
+		}
+		# 英王没收兰开斯特领地
+		modifier = {
+			desc = "FACTION_REASON_WOTR_LANCASTER_CONFISCATED"
+			add = 50
+			has_global_variable = wotr_lancaster_estates_confiscated
 		}
 		# 国王正处于战争中（对应历史上趁远征爱尔兰篡位）
 		modifier = {
@@ -651,5 +702,140 @@ wotr_york_claimant_faction = {
 	character_allow_join = yes
 	multiple_targeting = yes
 	special_character_title = "FACTIONS_WINDOW_CLAIMANT"
+	ignore_soft_block = yes
+}
+
+# 追诉派贵族派系（参照 EU5 flavor_eng.72 Lords Appellant）
+wotr_lords_appellant_faction = {
+	casus_belli = liberty_faction_war
+	short_effect_desc = liberty_faction_short_effect_desc
+	sort_order = 2
+	name = wotr_lords_appellant_faction_name
+	desc = wotr_lords_appellant_faction_desc
+
+	is_shown = {
+		has_global_variable = wotr_appellant_faction_active
+		NOT = { has_global_variable = wotr_appellant_resolved }
+		exists = title:k_england.holder
+		top_liege = title:k_england.holder
+	}
+
+	discontent_progress = {
+		base = 8
+		common_discontent_progress_modifier = yes
+	}
+
+	power_threshold = {
+		base = 70
+		modifier = {
+			add = 20
+			faction_target = { has_perk = hard_rule_perk }
+			desc = "FACTION_POWER_HARD_RULE"
+		}
+	}
+
+	is_valid = {
+		has_global_variable = wotr_appellant_faction_active
+		NOT = { has_global_variable = wotr_appellant_resolved }
+		exists = title:k_england.holder
+		faction_target = title:k_england.holder
+	}
+
+	demand = {
+		save_scope_as = faction
+		faction_target = {
+			if = {
+				limit = {
+					NOT = { has_global_variable = wotr_merciless_parliament_done }
+				}
+				trigger_event = {
+					id = wotr.0131
+					days = 3
+				}
+			}
+		}
+	}
+
+	ai_demand_chance = {
+		base = 20
+		compare_modifier = {
+			value = faction_power
+			multiplier = 0.5
+		}
+		compare_modifier = {
+			trigger = { faction_power >= 100 }
+			value = 60
+		}
+	}
+
+	is_character_valid = {
+		OR = {
+			has_character_flag = wotr_is_appellant_lord
+			common_character_validity_trigger = {
+				FACTION_TARGET = scope:faction.faction_target
+			}
+		}
+	}
+
+	can_character_create = {
+		always = no # 由事件 wotr.0130 统一创建
+	}
+
+	can_character_join = {
+		has_global_variable = wotr_appellant_faction_active
+		NOT = { has_global_variable = wotr_appellant_resolved }
+		OR = {
+			has_character_flag = wotr_is_appellant_lord
+			common_can_character_join_trigger = {
+				FACTION_TARGET = scope:faction.faction_target
+			}
+		}
+	}
+
+	can_character_become_leader = {
+		OR = {
+			has_character_flag = wotr_is_appellant_lord
+			can_become_leader_of_faction_trigger = yes
+		}
+	}
+
+	ai_create_score = {
+		base = -10000
+	}
+
+	ai_join_score = {
+		base = 0
+		common_join_faction_blockers = {
+			FACTION_TARGET = scope:faction.faction_target
+		}
+		common_faction_modifiers = {
+			FACTION_TARGET = scope:faction.faction_target
+			OPINION_MULTIPLIER = -1
+			MAX_OPINION = 100
+			POWER = scope:faction.faction_power
+			THRESHOLD = scope:faction.faction_power_threshold
+		}
+		modifier = {
+			desc = "FACTION_REASON_WOTR_LORDS_APPELLANT"
+			add = 60
+			has_character_flag = wotr_is_appellant_lord
+		}
+		modifier = {
+			desc = "FACTION_REASON_WOTR_TYLER_UNCRUSHED"
+			add = 25
+			has_global_variable = wotr_wat_tyler_unpunished
+		}
+		modifier = {
+			desc = "FACTION_REASON_WOTR_TYLER_TREACHEROUS"
+			add = 25
+			has_global_variable = wotr_wat_tyler_treacherous_end
+		}
+	}
+
+	county_allow_join = no
+	county_allow_create = no
+	character_allow_create = no
+	character_allow_join = yes
+	multiple_targeting = no
 	ignore_soft_block = yes
 }
