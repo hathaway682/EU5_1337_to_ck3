@@ -264,6 +264,17 @@ moh_hundred_years_war_english_invasion_cb = {
 
 	ai_score_mult = {
 		value = 1.5
+		if = {
+			limit = {
+				scope:attacker = {
+					is_ai = yes
+					moh_hyw_is_english_leader_trigger = yes
+				}
+				scope:defender = { moh_hyw_is_french_leader_trigger = yes }
+				moh_hyw_phase_is_invasion_trigger = yes
+			}
+			add = 10
+		}
 		add = common_cb_ai_score_mult_additive
 		multiply = aggressive_cb_ai_score_mult
 		multiply = common_cb_ai_score_mult
@@ -449,6 +460,17 @@ moh_hundred_years_war_french_reconquest_cb = {
 
 	ai_score_mult = {
 		value = 1.5
+		if = {
+			limit = {
+				scope:attacker = {
+					is_ai = yes
+					moh_hyw_is_french_leader_trigger = yes
+				}
+				scope:defender = { moh_hyw_is_english_leader_trigger = yes }
+				moh_hyw_phase_is_contention_trigger = yes
+			}
+			add = 10
+		}
 		add = common_cb_ai_score_mult_additive
 		multiply = aggressive_cb_ai_score_mult
 		multiply = common_cb_ai_score_mult

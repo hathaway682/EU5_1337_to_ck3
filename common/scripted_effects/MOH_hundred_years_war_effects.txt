@@ -918,6 +918,166 @@ moh_hyw_yearly_crown_bonuses_effect = {
 	}
 }
 
+# Situation scope, yearly. Nudges the favored AI crown to attack its rival during Invasion/Contention
+# when idle, solvent, without a truce, and not heavily outmatched.
+moh_hyw_ai_phase_war_push_effect = {
+	if = {
+		limit = {
+			NOT = { has_global_variable = moh_hyw_ending_resolved }
+			NOT = { has_variable = moh_hyw_ai_war_push_cd }
+			moh_hyw_crowns_trigger = yes
+		}
+		if = {
+			limit = { situation_current_phase = moh_hyw_invasion }
+			title:k_england.holder ?= { save_scope_as = moh_hyw_push_attacker }
+			title:k_france.holder ?= { save_scope_as = moh_hyw_push_defender }
+			if = {
+				limit = {
+					exists = scope:moh_hyw_push_attacker
+					exists = scope:moh_hyw_push_defender
+					scope:moh_hyw_push_attacker = {
+						is_ai = yes
+						is_adult = yes
+						is_imprisoned = no
+						NOT = { has_trait = incapable }
+						is_at_war = no
+						gold >= 0
+						NOT = { has_truce = scope:moh_hyw_push_defender }
+						current_military_strength >= {
+							value = scope:moh_hyw_push_defender.current_military_strength
+							multiply = 0.75
+						}
+					}
+					scope:moh_hyw_push_defender = {
+						NOT = { has_truce = scope:moh_hyw_push_attacker }
+					}
+				}
+				random = {
+					chance = 35
+					title:k_france = {
+						random_in_de_jure_hierarchy = {
+							limit = {
+								tier = tier_duchy
+								is_landless_type_title = no
+								any_de_jure_county = {
+									title_province = {
+										geographical_region = MOH_Hundred_Years_War_struggle_region
+										NOT = { geographical_region = world_europe_west_britannia }
+									}
+									holder.top_liege ?= scope:moh_hyw_push_defender
+									any_neighboring_county = {
+										holder.top_liege ?= scope:moh_hyw_push_attacker
+									}
+								}
+							}
+							alternative_limit = {
+								tier = tier_duchy
+								is_landless_type_title = no
+								any_de_jure_county = {
+									title_province = {
+										geographical_region = MOH_Hundred_Years_War_struggle_region
+										NOT = { geographical_region = world_europe_west_britannia }
+									}
+									holder.top_liege ?= scope:moh_hyw_push_defender
+								}
+							}
+							save_scope_as = moh_hyw_push_duchy
+						}
+					}
+					if = {
+						limit = { exists = scope:moh_hyw_push_duchy }
+						set_variable = {
+							name = moh_hyw_ai_war_push_cd
+							years = 3
+						}
+						scope:moh_hyw_push_attacker = {
+							start_war = {
+								casus_belli = moh_hundred_years_war_english_invasion_cb
+								target = scope:moh_hyw_push_defender
+								target_title = scope:moh_hyw_push_duchy
+							}
+						}
+					}
+				}
+			}
+		}
+		else_if = {
+			limit = { situation_current_phase = moh_hyw_contention }
+			title:k_france.holder ?= { save_scope_as = moh_hyw_push_attacker }
+			title:k_england.holder ?= { save_scope_as = moh_hyw_push_defender }
+			if = {
+				limit = {
+					exists = scope:moh_hyw_push_attacker
+					exists = scope:moh_hyw_push_defender
+					scope:moh_hyw_push_attacker = {
+						is_ai = yes
+						is_adult = yes
+						is_imprisoned = no
+						NOT = { has_trait = incapable }
+						is_at_war = no
+						gold >= 0
+						NOT = { has_truce = scope:moh_hyw_push_defender }
+						current_military_strength >= {
+							value = scope:moh_hyw_push_defender.current_military_strength
+							multiply = 0.75
+						}
+					}
+					scope:moh_hyw_push_defender = {
+						NOT = { has_truce = scope:moh_hyw_push_attacker }
+					}
+				}
+				random = {
+					chance = 35
+					title:k_france = {
+						random_in_de_jure_hierarchy = {
+							limit = {
+								tier = tier_duchy
+								is_landless_type_title = no
+								any_de_jure_county = {
+									title_province = {
+										geographical_region = MOH_Hundred_Years_War_struggle_region
+										NOT = { geographical_region = world_europe_west_britannia }
+									}
+									holder.top_liege ?= scope:moh_hyw_push_defender
+									any_neighboring_county = {
+										holder.top_liege ?= scope:moh_hyw_push_attacker
+									}
+								}
+							}
+							alternative_limit = {
+								tier = tier_duchy
+								is_landless_type_title = no
+								any_de_jure_county = {
+									title_province = {
+										geographical_region = MOH_Hundred_Years_War_struggle_region
+										NOT = { geographical_region = world_europe_west_britannia }
+									}
+									holder.top_liege ?= scope:moh_hyw_push_defender
+								}
+							}
+							save_scope_as = moh_hyw_push_duchy
+						}
+					}
+					if = {
+						limit = { exists = scope:moh_hyw_push_duchy }
+						set_variable = {
+							name = moh_hyw_ai_war_push_cd
+							years = 3
+						}
+						scope:moh_hyw_push_attacker = {
+							start_war = {
+								casus_belli = moh_hundred_years_war_french_reconquest_cb
+								target = scope:moh_hyw_push_defender
+								target_title = scope:moh_hyw_push_duchy
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
 # Situation scope. Counts the years of unbroken truce; a generation of quiet ends the war.
 moh_hyw_yearly_truce_review_effect = {
 	if = {
