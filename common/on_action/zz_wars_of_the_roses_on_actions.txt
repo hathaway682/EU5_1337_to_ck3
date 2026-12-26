@@ -253,10 +253,30 @@ wotr_french_victory_roses_check = {
 		}
 	}
 	effect = {
+		save_scope_as = wotr_england_king
 		set_global_variable = { name = wotr_york_roses_triggered value = yes }
-		trigger_event = {
-			id = wotr.0201
-			days = { 30 90 }
+		wotr_resolve_york_leader_effect = yes
+		if = {
+			limit = {
+				exists = scope:york_leader
+				scope:york_leader = {
+					is_ai = no
+					is_alive = yes
+					NOT = { this = root }
+				}
+			}
+			scope:york_leader = {
+				trigger_event = {
+					id = wotr.0204
+					days = { 15 45 }
+				}
+			}
+		}
+		else = {
+			trigger_event = {
+				id = wotr.0201
+				days = { 30 90 }
+			}
 		}
 	}
 }

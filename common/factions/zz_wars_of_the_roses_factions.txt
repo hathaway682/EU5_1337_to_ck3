@@ -744,13 +744,76 @@ wotr_lords_appellant_faction = {
 	demand = {
 		save_scope_as = faction
 		faction_target = {
+			save_scope_as = wotr_england_king
 			if = {
 				limit = {
+					NOT = { has_global_variable = wotr_mp_started }
 					NOT = { has_global_variable = wotr_merciless_parliament_done }
 				}
-				trigger_event = {
-					id = wotr.0131
-					days = 3
+				set_global_variable = { name = wotr_mp_started value = yes }
+				if = {
+					limit = {
+						exists = global_var:wotr_appellant_lead
+						global_var:wotr_appellant_lead = {
+							is_alive = yes
+							NOT = { this = scope:wotr_england_king }
+						}
+					}
+					global_var:wotr_appellant_lead = {
+						save_scope_as = appellant_lead
+						if = {
+							limit = { is_ai = no }
+							trigger_event = {
+								id = wotr.0140
+								days = 3
+							}
+						}
+						else = {
+							trigger_event = {
+								id = wotr.0143
+								days = 3
+							}
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						exists = global_var:wotr_lancaster_heir
+						global_var:wotr_lancaster_heir = {
+							is_alive = yes
+							NOT = { this = scope:wotr_england_king }
+						}
+					}
+					global_var:wotr_lancaster_heir = {
+						save_scope_as = appellant_lead
+						if = {
+							limit = { is_ai = no }
+							trigger_event = {
+								id = wotr.0140
+								days = 3
+							}
+						}
+						else = {
+							trigger_event = {
+								id = wotr.0143
+								days = 3
+							}
+						}
+					}
+				}
+				else = {
+					set_global_variable = { name = wotr_merciless_parliament_done value = yes }
+					remove_global_variable = wotr_appellant_faction_active
+					set_global_variable = { name = wotr_appellant_resolved value = yes }
+					set_global_variable = { name = wotr_reckoning_scheduled value = yes }
+					random_targeting_faction = {
+						limit = { faction_type = wotr_lords_appellant_faction }
+						destroy_faction = yes
+					}
+					trigger_event = {
+						id = wotr.0142
+						days = 3
+					}
 				}
 			}
 		}
@@ -819,6 +882,11 @@ wotr_lords_appellant_faction = {
 			desc = "FACTION_REASON_WOTR_LORDS_APPELLANT"
 			add = 60
 			has_character_flag = wotr_is_appellant_lord
+		}
+		modifier = {
+			desc = "FACTION_REASON_WOTR_IS_ROYAL_COUNCILLOR"
+			add = -100
+			is_councillor_of = scope:faction.faction_target
 		}
 		modifier = {
 			desc = "FACTION_REASON_WOTR_TYLER_UNCRUSHED"

@@ -27,11 +27,35 @@ armagnac_burgundian_regency_cb = {
 	defender_ticking_warscore = 0.1
 
 	allowed_for_character = {
-		always = no # 仅由事件链发起，避免平时出现在宣战面板
+		has_global_variable = ab_regency_cb_unlocked
+		NOT = { has_global_variable = ab_civil_war_active }
+		NOT = { has_global_variable = ab_montreau_bridge_triggered }
+		exists = global_var:ab_burgundian_leader
+		exists = global_var:ab_armagnac_leader
+		OR = {
+			this = global_var:ab_burgundian_leader
+			this = global_var:ab_armagnac_leader
+		}
 	}
 
 	allowed_against_character = {
-		always = yes
+		exists = global_var:ab_burgundian_leader
+		exists = global_var:ab_armagnac_leader
+		OR = {
+			AND = {
+				scope:attacker = global_var:ab_burgundian_leader
+				this = global_var:ab_armagnac_leader
+			}
+			AND = {
+				scope:attacker = global_var:ab_armagnac_leader
+				this = global_var:ab_burgundian_leader
+			}
+		}
+	}
+
+	on_declaration = {
+		set_global_variable = { name = ab_civil_war_active value = yes }
+		remove_global_variable = ab_regency_cb_unlocked
 	}
 
 	should_invalidate = {
@@ -44,6 +68,7 @@ armagnac_burgundian_regency_cb = {
 
 	on_victory = {
 		remove_global_variable = ab_civil_war_active
+		remove_global_variable = ab_regency_cb_unlocked
 		title:k_france.holder ?= {
 			if = {
 				limit = { has_diarchy_type = regency }
@@ -65,11 +90,13 @@ armagnac_burgundian_regency_cb = {
 
 	on_white_peace = {
 		remove_global_variable = ab_civil_war_active
+		remove_global_variable = ab_regency_cb_unlocked
 		ab_trigger_montreau_bridge_effect = yes
 	}
 
 	on_defeat = {
 		remove_global_variable = ab_civil_war_active
+		remove_global_variable = ab_regency_cb_unlocked
 		title:k_france.holder ?= {
 			if = {
 				limit = { has_diarchy_type = regency }
@@ -82,6 +109,7 @@ armagnac_burgundian_regency_cb = {
 
 	on_invalidated = {
 		remove_global_variable = ab_civil_war_active
+		remove_global_variable = ab_regency_cb_unlocked
 	}
 
 	should_show_war_goal_subview = no

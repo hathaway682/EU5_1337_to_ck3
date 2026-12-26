@@ -179,9 +179,31 @@ story_wotr_lords_appellant = {
 			effect = {
 				remove_global_variable = wotr_appellant_settled_awaiting_war
 				story_owner = {
-					trigger_event = {
-						id = wotr.0104
-						days = 1
+					save_scope_as = wotr_england_king
+					wotr_resolve_lancaster_leader_effect = yes
+					if = {
+						limit = {
+							exists = scope:lancaster_leader
+							scope:lancaster_leader = {
+								is_ai = no
+								is_alive = yes
+								NOT = { this = scope:wotr_england_king }
+							}
+							NOT = { has_global_variable = wotr_lancaster_player_prompted }
+						}
+						set_global_variable = { name = wotr_lancaster_player_prompted value = yes }
+						scope:lancaster_leader = {
+							trigger_event = {
+								id = wotr.0144
+								days = 1
+							}
+						}
+					}
+					else = {
+						trigger_event = {
+							id = wotr.0104
+							days = 1
+						}
 					}
 				}
 			}

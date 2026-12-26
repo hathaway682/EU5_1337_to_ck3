@@ -672,10 +672,27 @@ Hundred_Years_War_struggle.1100 = {
 				name = moh_hyw_france_no_robert_interest
 				years = 30
 			}
-			scope:moh_hyw_england = {
-				trigger_event = {
-					id = Hundred_Years_War_struggle.1104
-					days = { 45 75 }
+			if = {
+				limit = {
+					scope:fugitive_robert_de_artois = {
+						is_ai = no
+						is_alive = yes
+						NOT = { this = scope:moh_hyw_england }
+					}
+				}
+				scope:fugitive_robert_de_artois = {
+					trigger_event = {
+						id = Hundred_Years_War_struggle.1110
+						days = { 15 30 }
+					}
+				}
+			}
+			else = {
+				scope:moh_hyw_england = {
+					trigger_event = {
+						id = Hundred_Years_War_struggle.1104
+						days = { 45 75 }
+					}
 				}
 			}
 		}
@@ -751,6 +768,17 @@ Hundred_Years_War_struggle.1101 = {
 		add_opinion = {
 			target = scope:moh_hyw_france
 			modifier = moh_hyw_surrendered_robert_opinion
+		}
+		if = {
+			limit = {
+				scope:fugitive_robert_de_artois = { is_alive = yes }
+			}
+			scope:fugitive_robert_de_artois = {
+				trigger_event = {
+					id = Hundred_Years_War_struggle.1106
+					days = 1
+				}
+			}
 		}
 		hidden_effect = {
 			remove_global_variable = moh_hyw_robert_fugitive_demanded
@@ -849,6 +877,10 @@ Hundred_Years_War_struggle.1103 = {
 			type = house_arrest
 		}
 		add_legitimacy = minor_legitimacy_gain
+		set_global_variable = { name = moh_hyw_robert_france_outcome value = flag:arrest }
+		scope:fugitive_robert_de_artois = {
+			trigger_event = { id = Hundred_Years_War_struggle.1107 days = 1 }
+		}
 		ai_chance = { base = 20 }
 	}
 
@@ -876,6 +908,10 @@ Hundred_Years_War_struggle.1103 = {
 				years = 20
 			}
 		}
+		set_global_variable = { name = moh_hyw_robert_france_outcome value = flag:pardon }
+		scope:fugitive_robert_de_artois = {
+			trigger_event = { id = Hundred_Years_War_struggle.1107 days = 1 }
+		}
 		ai_chance = { base = 10 }
 	}
 
@@ -891,6 +927,10 @@ Hundred_Years_War_struggle.1103 = {
 			RECIPIENT = scope:fugitive_robert_de_artois
 			LIEGE = root
 			INCLUDE_PONTHIEU = no
+		}
+		set_global_variable = { name = moh_hyw_robert_france_outcome value = flag:granted }
+		scope:fugitive_robert_de_artois = {
+			trigger_event = { id = Hundred_Years_War_struggle.1107 days = 1 }
 		}
 		ai_chance = { base = 0 }
 	}
@@ -938,6 +978,10 @@ Hundred_Years_War_struggle.1104 = {
 		moh_hyw_grant_artois_claims_to_england_effect = yes
 		moh_hyw_enter_invasion_effect = yes
 		custom_tooltip = moh_hyw_phase_changed_to_moh_hyw_invasion_tt
+		set_global_variable = { name = moh_hyw_robert_england_outcome value = flag:backed }
+		scope:fugitive_robert_de_artois = {
+			trigger_event = { id = Hundred_Years_War_struggle.1108 days = 1 }
+		}
 		hidden_effect = {
 			set_global_variable = moh_hyw_robert_provoked_war
 			remove_global_variable = moh_hyw_france_no_robert_interest
@@ -952,6 +996,10 @@ Hundred_Years_War_struggle.1104 = {
 		custom_tooltip = Hundred_Years_War_struggle.1102.b.tt
 		add_legitimacy = miniscule_legitimacy_gain
 		add_prestige = major_prestige_loss
+		set_global_variable = { name = moh_hyw_robert_england_outcome value = flag:declined }
+		scope:fugitive_robert_de_artois = {
+			trigger_event = { id = Hundred_Years_War_struggle.1108 days = 1 }
+		}
 		hidden_effect = {
 			remove_global_variable = moh_hyw_france_no_robert_interest
 			set_global_variable = moh_hyw_robert_chain_resolved
@@ -1010,6 +1058,10 @@ Hundred_Years_War_struggle.1105 = {
 			LIEGE = root
 			INCLUDE_PONTHIEU = yes
 		}
+		set_global_variable = { name = moh_hyw_robert_reward_outcome value = flag:full }
+		scope:fugitive_robert_de_artois = {
+			trigger_event = { id = Hundred_Years_War_struggle.1109 days = 1 }
+		}
 		ai_chance = { base = 30 }
 	}
 
@@ -1026,6 +1078,10 @@ Hundred_Years_War_struggle.1105 = {
 			LIEGE = root
 			INCLUDE_PONTHIEU = no
 		}
+		set_global_variable = { name = moh_hyw_robert_reward_outcome value = flag:partial }
+		scope:fugitive_robert_de_artois = {
+			trigger_event = { id = Hundred_Years_War_struggle.1109 days = 1 }
+		}
 		ai_chance = { base = 50 }
 	}
 
@@ -1033,7 +1089,133 @@ Hundred_Years_War_struggle.1105 = {
 	option = {
 		name = Hundred_Years_War_struggle.1105.c
 		add_prestige = minor_prestige_loss
+		set_global_variable = { name = moh_hyw_robert_reward_outcome value = flag:kept }
+		scope:fugitive_robert_de_artois = {
+			trigger_event = { id = Hundred_Years_War_struggle.1109 days = 1 }
+		}
 		ai_chance = { base = 20 }
+	}
+}
+
+# 1106: 罗贝尔当事人：被英王交还给法兰西
+Hundred_Years_War_struggle.1106 = {
+	type = character_event
+	title = Hundred_Years_War_struggle.1106.t
+	desc = Hundred_Years_War_struggle.1106.desc
+	theme = diplomacy
+	left_portrait = { character = root animation = shock }
+	right_portrait = { character = scope:moh_hyw_england animation = disapproval }
+	lower_right_portrait = { character = scope:moh_hyw_france }
+
+	option = {
+		name = Hundred_Years_War_struggle.1106.a
+	}
+}
+
+# 1107: 罗贝尔当事人：法王的处置（软禁 / 宽恕 / 封还阿图瓦）
+Hundred_Years_War_struggle.1107 = {
+	type = character_event
+	title = Hundred_Years_War_struggle.1107.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { global_var:moh_hyw_robert_france_outcome ?= flag:granted }
+				desc = Hundred_Years_War_struggle.1107.desc.granted
+			}
+			triggered_desc = {
+				trigger = { global_var:moh_hyw_robert_france_outcome ?= flag:pardon }
+				desc = Hundred_Years_War_struggle.1107.desc.pardon
+			}
+			desc = Hundred_Years_War_struggle.1107.desc.arrest
+		}
+	}
+	theme = diplomacy
+	left_portrait = { character = root animation = pondering }
+	right_portrait = { character = scope:moh_hyw_france animation = stern }
+
+	option = {
+		name = Hundred_Years_War_struggle.1107.a
+	}
+}
+
+# 1108: 罗贝尔当事人：英王采纳进言或暂缓开战
+Hundred_Years_War_struggle.1108 = {
+	type = character_event
+	title = Hundred_Years_War_struggle.1108.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { global_var:moh_hyw_robert_england_outcome ?= flag:backed }
+				desc = Hundred_Years_War_struggle.1108.desc.backed
+			}
+			desc = Hundred_Years_War_struggle.1108.desc.declined
+		}
+	}
+	theme = crown
+	left_portrait = { character = root animation = personality_bold }
+	right_portrait = { character = scope:moh_hyw_england animation = pondering }
+
+	option = {
+		name = Hundred_Years_War_struggle.1108.a
+	}
+}
+
+# 1109: 罗贝尔当事人：英格兰夺得阿图瓦后的封赏结果
+Hundred_Years_War_struggle.1109 = {
+	type = character_event
+	title = Hundred_Years_War_struggle.1109.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { global_var:moh_hyw_robert_reward_outcome ?= flag:full }
+				desc = Hundred_Years_War_struggle.1109.desc.full
+			}
+			triggered_desc = {
+				trigger = { global_var:moh_hyw_robert_reward_outcome ?= flag:partial }
+				desc = Hundred_Years_War_struggle.1109.desc.partial
+			}
+			desc = Hundred_Years_War_struggle.1109.desc.kept
+		}
+	}
+	theme = diplomacy
+	left_portrait = { character = root animation = personality_honorable }
+	right_portrait = { character = scope:moh_hyw_england animation = personality_content }
+
+	option = {
+		name = Hundred_Years_War_struggle.1109.a
+	}
+}
+
+# 1110: 玩家罗贝尔主动发起事件：是否游说英王宣称法兰西王冠
+Hundred_Years_War_struggle.1110 = {
+	type = character_event
+	title = Hundred_Years_War_struggle.1110.t
+	desc = Hundred_Years_War_struggle.1110.desc
+	theme = diplomacy
+	left_portrait = { character = root animation = personality_bold }
+	right_portrait = { character = scope:moh_hyw_england animation = pondering }
+	lower_right_portrait = { character = scope:moh_hyw_france }
+
+	# A：游说英王争夺法兰西王位
+	option = {
+		name = Hundred_Years_War_struggle.1110.a
+		custom_tooltip = Hundred_Years_War_struggle.1110.a.tt
+		scope:moh_hyw_england = {
+			trigger_event = {
+				id = Hundred_Years_War_struggle.1104
+				days = 14
+			}
+		}
+	}
+
+	# B：暂且隐忍不劝战
+	option = {
+		name = Hundred_Years_War_struggle.1110.b
+		add_prestige = -25
+		hidden_effect = {
+			remove_global_variable = moh_hyw_france_no_robert_interest
+			set_global_variable = moh_hyw_robert_chain_resolved
+		}
 	}
 }
 
