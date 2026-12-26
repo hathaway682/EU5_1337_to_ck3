@@ -248,8 +248,8 @@ wotr_start_wat_tyler_faction_effect = {
 		}
 		title:k_england.holder = {
 			if = {
-				limit = { NOT = { any_owned_story = { type = story_wotr_wat_tyler_crown } } }
-				create_story = story_wotr_wat_tyler_crown
+				limit = { NOT = { any_owned_story = { type = story_wotr_plantagenet_crisis } } }
+				create_story = story_wotr_plantagenet_crisis
 			}
 		}
 		title:k_england.holder = {
@@ -431,12 +431,6 @@ wotr_finish_wat_tyler_effect = {
 	global_var:wotr_last_tyler_leader ?= {
 		every_owned_story = {
 			limit = { type = story_wotr_wat_tyler_rebel }
-			end_story = yes
-		}
-	}
-	title:k_england.holder ?= {
-		every_owned_story = {
-			limit = { type = story_wotr_wat_tyler_crown }
 			end_story = yes
 		}
 	}
