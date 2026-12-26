@@ -1022,3 +1022,266 @@ moh_hyw_start_french_campaign_effect = {
 		}
 	}
 }
+
+##################################################
+# 拉拢倒戈（交互与密谋共用）
+##################################################
+# Character scope (the target switching sides). Actor is saved as scope:moh_hyw_recruiter.
+# Mirrors moh_hyw_change_side_decision: direct vassals of the opposing crown become independent
+# if duke+ and (powerful vassal or ambitious); otherwise they swear fealty to the new crown.
+moh_hyw_defect_to_side_effect = {
+	save_scope_as = moh_hyw_partisan
+	if = {
+		limit = {
+			NOT = { has_variable = moh_hyw_recently_recruited }
+		}
+		set_variable = {
+			name = moh_hyw_recently_recruited
+			years = 2
+		}
+	}
+	if = {
+		limit = {
+			scope:moh_hyw_recruiter = { moh_hyw_is_english_trigger = yes }
+		}
+		if = {
+			limit = { moh_hyw_is_french_trigger = yes }
+			save_scope_value_as = { name = moh_hyw_was_opposing value = yes }
+			title:k_france.holder ?= { save_scope_as = moh_hyw_old_leader }
+		}
+		title:k_england.holder ?= { save_scope_as = moh_hyw_new_leader }
+		if = {
+			limit = {
+				exists = scope:moh_hyw_old_leader
+				liege ?= scope:moh_hyw_old_leader
+			}
+			if = {
+				limit = {
+					highest_held_title_tier >= tier_duchy
+					OR = {
+						is_powerful_vassal = yes
+						has_trait = ambitious
+					}
+				}
+				custom_tooltip = moh_hyw_target_defect_independent_tt
+				save_scope_value_as = { name = moh_hyw_defect_outcome value = flag:independent }
+				create_title_and_vassal_change = {
+					type = independency
+					save_scope_as = moh_hyw_defect_change
+					add_claim_on_loss = no
+				}
+				becomes_independent = {
+					change = scope:moh_hyw_defect_change
+				}
+				resolve_title_and_vassal_change = scope:moh_hyw_defect_change
+			}
+			else_if = {
+				limit = { exists = scope:moh_hyw_new_leader }
+				custom_tooltip = moh_hyw_target_defect_swear_fealty_tt
+				save_scope_value_as = { name = moh_hyw_defect_outcome value = flag:swear_fealty }
+				create_title_and_vassal_change = {
+					type = swear_fealty
+					save_scope_as = moh_hyw_defect_change
+					add_claim_on_loss = no
+				}
+				change_liege = {
+					liege = scope:moh_hyw_new_leader
+					change = scope:moh_hyw_defect_change
+				}
+				resolve_title_and_vassal_change = scope:moh_hyw_defect_change
+			}
+		}
+		moh_hyw_set_side_effect = { SIDE = english }
+		if = {
+			limit = { exists = scope:moh_hyw_was_opposing }
+			moh_hyw_untargeted_catalyst_effect = { CATALYST = catalyst_moh_hyw_side_changed }
+			moh_hyw_untargeted_catalyst_effect = { CATALYST = catalyst_moh_hyw_side_changed_to_english }
+		}
+		situation:moh_hundred_years_war ?= {
+			every_situation_participant = {
+				limit = {
+					is_ai = no
+					this != scope:moh_hyw_partisan
+					this != scope:moh_hyw_old_leader
+					this != scope:moh_hyw_new_leader
+				}
+				if = {
+					limit = { scope:moh_hyw_defect_outcome ?= flag:independent }
+					send_interface_message = {
+						type = msg_moh_hyw_english_side
+						title = moh_hyw_recipient_joined_english_t
+						left_icon = scope:moh_hyw_recruiter
+						right_icon = scope:moh_hyw_partisan
+						desc = moh_hyw_recipient_joined_english_independent_desc
+					}
+				}
+				else_if = {
+					limit = { scope:moh_hyw_defect_outcome ?= flag:swear_fealty }
+					send_interface_message = {
+						type = msg_moh_hyw_english_side
+						title = moh_hyw_recipient_joined_english_t
+						left_icon = scope:moh_hyw_recruiter
+						right_icon = scope:moh_hyw_partisan
+						desc = moh_hyw_recipient_joined_english_fealty_desc
+					}
+				}
+				else = {
+					send_interface_message = {
+						type = msg_moh_hyw_english_side
+						title = moh_hyw_recipient_joined_english_t
+						left_icon = scope:moh_hyw_recruiter
+						right_icon = scope:moh_hyw_partisan
+						desc = moh_hyw_recipient_joined_english_desc
+					}
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			scope:moh_hyw_recruiter = { moh_hyw_is_french_trigger = yes }
+		}
+		if = {
+			limit = { moh_hyw_is_english_trigger = yes }
+			save_scope_value_as = { name = moh_hyw_was_opposing value = yes }
+			title:k_england.holder ?= { save_scope_as = moh_hyw_old_leader }
+		}
+		title:k_france.holder ?= { save_scope_as = moh_hyw_new_leader }
+		if = {
+			limit = {
+				exists = scope:moh_hyw_old_leader
+				liege ?= scope:moh_hyw_old_leader
+			}
+			if = {
+				limit = {
+					highest_held_title_tier >= tier_duchy
+					OR = {
+						is_powerful_vassal = yes
+						has_trait = ambitious
+					}
+				}
+				custom_tooltip = moh_hyw_target_defect_independent_tt
+				save_scope_value_as = { name = moh_hyw_defect_outcome value = flag:independent }
+				create_title_and_vassal_change = {
+					type = independency
+					save_scope_as = moh_hyw_defect_change
+					add_claim_on_loss = no
+				}
+				becomes_independent = {
+					change = scope:moh_hyw_defect_change
+				}
+				resolve_title_and_vassal_change = scope:moh_hyw_defect_change
+			}
+			else_if = {
+				limit = { exists = scope:moh_hyw_new_leader }
+				custom_tooltip = moh_hyw_target_defect_swear_fealty_tt
+				save_scope_value_as = { name = moh_hyw_defect_outcome value = flag:swear_fealty }
+				create_title_and_vassal_change = {
+					type = swear_fealty
+					save_scope_as = moh_hyw_defect_change
+					add_claim_on_loss = no
+				}
+				change_liege = {
+					liege = scope:moh_hyw_new_leader
+					change = scope:moh_hyw_defect_change
+				}
+				resolve_title_and_vassal_change = scope:moh_hyw_defect_change
+			}
+		}
+		moh_hyw_set_side_effect = { SIDE = french }
+		if = {
+			limit = { exists = scope:moh_hyw_was_opposing }
+			moh_hyw_untargeted_catalyst_effect = { CATALYST = catalyst_moh_hyw_side_changed }
+			moh_hyw_untargeted_catalyst_effect = { CATALYST = catalyst_moh_hyw_side_changed_to_french }
+		}
+		situation:moh_hundred_years_war ?= {
+			every_situation_participant = {
+				limit = {
+					is_ai = no
+					this != scope:moh_hyw_partisan
+					this != scope:moh_hyw_old_leader
+					this != scope:moh_hyw_new_leader
+				}
+				if = {
+					limit = { scope:moh_hyw_defect_outcome ?= flag:independent }
+					send_interface_message = {
+						type = msg_moh_hyw_french_side
+						title = moh_hyw_recipient_joined_french_t
+						left_icon = scope:moh_hyw_recruiter
+						right_icon = scope:moh_hyw_partisan
+						desc = moh_hyw_recipient_joined_french_independent_desc
+					}
+				}
+				else_if = {
+					limit = { scope:moh_hyw_defect_outcome ?= flag:swear_fealty }
+					send_interface_message = {
+						type = msg_moh_hyw_french_side
+						title = moh_hyw_recipient_joined_french_t
+						left_icon = scope:moh_hyw_recruiter
+						right_icon = scope:moh_hyw_partisan
+						desc = moh_hyw_recipient_joined_french_fealty_desc
+					}
+				}
+				else = {
+					send_interface_message = {
+						type = msg_moh_hyw_french_side
+						title = moh_hyw_recipient_joined_french_t
+						left_icon = scope:moh_hyw_recruiter
+						right_icon = scope:moh_hyw_partisan
+						desc = moh_hyw_recipient_joined_french_desc
+					}
+				}
+			}
+		}
+	}
+	if = {
+		limit = { exists = scope:moh_hyw_was_opposing }
+		scope:moh_hyw_old_leader ?= {
+			add_opinion = {
+				target = scope:moh_hyw_partisan
+				modifier = moh_hyw_defected_opinion
+			}
+			reverse_add_opinion = {
+				target = scope:moh_hyw_partisan
+				modifier = moh_hyw_abandoned_liege_opinion
+			}
+		}
+	}
+	scope:moh_hyw_new_leader ?= {
+		add_opinion = {
+			target = scope:moh_hyw_partisan
+			modifier = moh_hyw_joined_side_opinion
+		}
+		reverse_add_opinion = {
+			target = scope:moh_hyw_partisan
+			modifier = moh_hyw_new_patron_opinion
+		}
+	}
+	hidden_effect = {
+		if = {
+			limit = { exists = scope:moh_hyw_was_opposing }
+			scope:moh_hyw_old_leader ?= {
+				if = {
+					limit = { is_ai = no }
+					trigger_event = Hundred_Years_War_struggle.2102
+				}
+			}
+		}
+		scope:moh_hyw_new_leader ?= {
+			if = {
+				limit = { is_ai = no }
+				trigger_event = Hundred_Years_War_struggle.2103
+			}
+		}
+	}
+}
+
+# Scheme scope. Uses the standard critical-moment entry point.
+moh_hyw_switch_sides_prep_effect = {
+	save_scope_as = scheme
+	save_scope_value_as = { name = follow_up_event value = event_id:Hundred_Years_War_struggle.2111 }
+	if = {
+		limit = { NOT = { exists = scope:suppress_next_event } }
+		scheme_owner = { trigger_event = scheme_critical_moments.0002 }
+	}
+}

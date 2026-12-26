@@ -1239,7 +1239,19 @@ Hundred_Years_War_struggle.2100 = {
 Hundred_Years_War_struggle.2102 = {
 	type = character_event
 	title = Hundred_Years_War_struggle.2102.t
-	desc = Hundred_Years_War_struggle.2102.desc
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:moh_hyw_defect_outcome ?= flag:independent }
+				desc = Hundred_Years_War_struggle.2102.desc.independent
+			}
+			triggered_desc = {
+				trigger = { scope:moh_hyw_defect_outcome ?= flag:swear_fealty }
+				desc = Hundred_Years_War_struggle.2102.desc.fealty
+			}
+			desc = Hundred_Years_War_struggle.2102.desc
+		}
+	}
 	theme = diplomacy
 	left_portrait = { character = root }
 	right_portrait = { character = scope:moh_hyw_partisan }
@@ -1253,13 +1265,180 @@ Hundred_Years_War_struggle.2102 = {
 Hundred_Years_War_struggle.2103 = {
 	type = character_event
 	title = Hundred_Years_War_struggle.2103.t
-	desc = Hundred_Years_War_struggle.2103.desc
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:moh_hyw_defect_outcome ?= flag:independent }
+				desc = Hundred_Years_War_struggle.2103.desc.independent
+			}
+			triggered_desc = {
+				trigger = { scope:moh_hyw_defect_outcome ?= flag:swear_fealty }
+				desc = Hundred_Years_War_struggle.2103.desc.fealty
+			}
+			desc = Hundred_Years_War_struggle.2103.desc
+		}
+	}
 	theme = diplomacy
 	left_portrait = { character = root }
 	right_portrait = { character = scope:moh_hyw_partisan }
 
 	option = {
 		name = Hundred_Years_War_struggle.2103.a
+	}
+}
+
+###################################
+# 拉拢与策划倒戈事件
+###################################
+# 拉拢被拒
+Hundred_Years_War_struggle.2110 = {
+	type = character_event
+	title = Hundred_Years_War_struggle.2110.t
+	desc = Hundred_Years_War_struggle.2110.desc
+	theme = diplomacy
+	left_portrait = { character = root animation = disappointed }
+	right_portrait = { character = scope:recipient animation = dismissal }
+
+	option = {
+		name = Hundred_Years_War_struggle.2110.a
+	}
+}
+
+# 策划倒戈密谋结算（隐藏掷骰）
+Hundred_Years_War_struggle.2111 = {
+	hidden = yes
+	immediate = {
+		scope:scheme = {
+			scheme_target_character = { save_scope_as = target }
+			scheme_owner = {
+				save_scope_as = owner
+				random = {
+					chance = scope:scheme.scheme_success_chance
+					save_scope_value_as = { name = moh_hyw_scheme_success value = yes }
+				}
+				if = {
+					limit = { exists = scope:moh_hyw_scheme_success }
+					trigger_event = { id = Hundred_Years_War_struggle.2112 days = 1 }
+				}
+				else = {
+					trigger_event = { id = Hundred_Years_War_struggle.2113 days = 1 }
+				}
+			}
+		}
+	}
+}
+
+# 策划倒戈密谋成功
+Hundred_Years_War_struggle.2112 = {
+	type = character_event
+	window = scheme_successful_event
+	title = Hundred_Years_War_struggle.2112.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					moh_hyw_is_english_trigger = yes
+					exists = scope:moh_hyw_will_go_independent
+				}
+				desc = Hundred_Years_War_struggle.2112.desc.english.independent
+			}
+			triggered_desc = {
+				trigger = { moh_hyw_is_english_trigger = yes }
+				desc = Hundred_Years_War_struggle.2112.desc.english.fealty
+			}
+			triggered_desc = {
+				trigger = { exists = scope:moh_hyw_will_go_independent }
+				desc = Hundred_Years_War_struggle.2112.desc.french.independent
+			}
+			desc = Hundred_Years_War_struggle.2112.desc.french.fealty
+		}
+	}
+	theme = intrigue
+	left_portrait = { character = root animation = scheme }
+	right_portrait = {
+		character = scope:target
+		camera = camera_event_scheme_vs_center_look_left
+		animation = interested_left
+	}
+	override_background = council_chamber
+
+	immediate = {
+		scope:target = {
+			if = {
+				limit = {
+					highest_held_title_tier >= tier_duchy
+					OR = {
+						is_powerful_vassal = yes
+						has_trait = ambitious
+					}
+				}
+				save_scope_value_as = { name = moh_hyw_will_go_independent value = yes }
+			}
+		}
+	}
+
+	option = {
+		name = Hundred_Years_War_struggle.2112.a
+		scope:scheme = { end_scheme = yes }
+		save_scope_as = moh_hyw_recruiter
+		scope:target = {
+			if = {
+				limit = {
+					is_alive = yes
+					moh_hyw_is_direct_vassal_of_opposing_crown_trigger = { ACTOR = scope:moh_hyw_recruiter }
+				}
+				moh_hyw_defect_to_side_effect = yes
+			}
+		}
+		moh_hyw_add_involvement_effect = { AMOUNT = 5 }
+	}
+}
+
+# 策划倒戈密谋失败
+Hundred_Years_War_struggle.2113 = {
+	type = character_event
+	window = scheme_failed_event
+	title = Hundred_Years_War_struggle.2113.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { moh_hyw_is_english_trigger = yes }
+				desc = Hundred_Years_War_struggle.2113.desc.english
+			}
+			desc = Hundred_Years_War_struggle.2113.desc.french
+		}
+	}
+	theme = intrigue
+	left_portrait = {
+		character = root
+		triggered_animation = {
+			trigger = { has_trait = wrathful }
+			animation = rage
+		}
+		animation = disappointed
+	}
+	override_background = council_chamber
+
+	immediate = {
+		stress_and_fulfillment_impact = {
+			base = minor_stress_impact_gain
+			ambitious = minor_stress_impact_gain
+			deceitful = minor_stress_impact_gain
+			wrathful = minor_stress_impact_gain
+		}
+	}
+
+	option = {
+		name = Hundred_Years_War_struggle.2113.a
+		scope:scheme = { end_scheme = yes }
+		scope:target = {
+			add_opinion = {
+				target = root
+				modifier = moh_hyw_switch_sides_denied_opinion
+				years = 10
+			}
+		}
+		moh_hyw_add_involvement_effect = { AMOUNT = 2 }
 	}
 }
 

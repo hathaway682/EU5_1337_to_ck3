@@ -232,3 +232,466 @@ moh_hyw_peace_treaty_interaction = {
 		}
 	}
 }
+
+# 拉拢阵营：参考原版圭尔夫吉伯林与南北朝
+# 可针对中立或敌对阵营的有地诸侯（不含两国国王）；对英王/法王封臣有额外减成，成功后按决议条件独立或改投。
+moh_hyw_recruit_partisan_interaction = {
+	icon = {
+		trigger = {
+			scope:actor = { moh_hyw_is_english_trigger = yes }
+		}
+		reference = recruit_partisan_ghibelline_interaction
+	}
+	icon = recruit_partisan_guelph_interaction
+	category = interaction_category_situation
+
+	ai_maybe = yes
+	ai_min_reply_days = 4
+	ai_max_reply_days = 9
+	popup_on_receive = yes
+	pause_on_receive = yes
+
+	common_interaction = yes
+
+	desc = moh_hyw_recruit_partisan_interaction_desc
+
+	greeting = positive
+	notification_text = moh_hyw_recruit_partisan_interaction_notification
+
+	is_available = {
+		exists = situation:moh_hundred_years_war
+		moh_hyw_is_partisan_trigger = yes
+		trigger_if = {
+			limit = { is_ai = yes }
+			is_adult = yes
+		}
+	}
+
+	is_shown = {
+		scope:actor != scope:recipient
+		exists = scope:recipient.top_participant_group:moh_hundred_years_war
+		scope:recipient = {
+			is_landed = yes
+			highest_held_title_tier >= tier_county
+			moh_hyw_is_leader_trigger = no
+		}
+		trigger_if = {
+			limit = { scope:actor = { moh_hyw_is_english_trigger = yes } }
+			scope:recipient = { moh_hyw_is_english_trigger = no }
+		}
+		trigger_if = {
+			limit = { scope:actor = { moh_hyw_is_french_trigger = yes } }
+			scope:recipient = { moh_hyw_is_french_trigger = no }
+		}
+		# 敌方英王/法王的间接封臣不能拉拢
+		trigger_if = {
+			limit = {
+				scope:recipient = {
+					moh_hyw_is_vassal_of_opposing_crown_trigger = { ACTOR = scope:actor }
+				}
+			}
+			scope:recipient = {
+				moh_hyw_is_direct_vassal_of_opposing_crown_trigger = { ACTOR = scope:actor }
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		scope:actor = {
+			is_adult = yes
+		}
+		scope:recipient = {
+			is_at_war = no
+			custom_tooltip = {
+				text = moh_hyw_recruit_denied_cooldown_tt
+				NOT = {
+					has_opinion_modifier = {
+						modifier = moh_hyw_recruit_partisan_denied_opinion
+						target = scope:actor
+					}
+				}
+			}
+			custom_tooltip = {
+				text = moh_hyw_recently_recruited_tt
+				NOT = { has_variable = moh_hyw_recently_recruited }
+			}
+			trigger_if = {
+				limit = {
+					scope:actor = { moh_hyw_is_english_trigger = yes }
+					moh_hyw_is_direct_vassal_of_opposing_crown_trigger = { ACTOR = scope:actor }
+					exists = title:k_england.holder
+				}
+				custom_tooltip = {
+					text = moh_hyw_target_at_war_with_new_side_tt
+					NOT = { is_at_war_with = title:k_england.holder }
+				}
+			}
+			trigger_if = {
+				limit = {
+					scope:actor = { moh_hyw_is_french_trigger = yes }
+					moh_hyw_is_direct_vassal_of_opposing_crown_trigger = { ACTOR = scope:actor }
+					exists = title:k_france.holder
+				}
+				custom_tooltip = {
+					text = moh_hyw_target_at_war_with_new_side_tt
+					NOT = { is_at_war_with = title:k_france.holder }
+				}
+			}
+		}
+	}
+
+	send_option = {
+		is_valid = {
+			scope:actor = { has_weak_hook = scope:recipient }
+			scope:recipient = { is_ai = yes }
+			NOT = { scope:strong_hook = yes }
+		}
+		flag = hook
+		localization = SCHEME_HOOK
+	}
+	send_option = {
+		is_valid = {
+			scope:actor = { has_strong_usable_hook = scope:recipient }
+			scope:recipient = { is_ai = yes }
+			NOT = { scope:hook = yes }
+		}
+		flag = strong_hook
+		localization = GENERIC_USE_STRONG_HOOK
+	}
+	should_use_extra_icon = {
+		scope:actor = { has_strong_usable_hook = scope:recipient }
+	}
+	extra_icon = "gfx/interface/icons/character_interactions/hook_strong.dds"
+
+	send_options_exclusive = no
+
+	cost = {
+		prestige = medium_prestige_value
+	}
+
+	on_accept = {
+		scope:actor = {
+			if = {
+				limit = {
+					OR = {
+						scope:hook = yes
+						scope:strong_hook = yes
+					}
+					has_usable_hook = scope:recipient
+				}
+				use_hook = scope:recipient
+			}
+			save_scope_as = moh_hyw_recruiter
+		}
+		scope:recipient = {
+			moh_hyw_defect_to_side_effect = yes
+		}
+		scope:actor = {
+			moh_hyw_add_involvement_effect = { AMOUNT = moh_hyw_involvement_interaction_value }
+		}
+	}
+
+	on_decline = {
+		scope:actor = {
+			trigger_event = Hundred_Years_War_struggle.2110
+		}
+		scope:recipient = {
+			add_opinion = {
+				modifier = moh_hyw_recruit_partisan_denied_opinion
+				target = scope:actor
+				years = 5
+			}
+		}
+	}
+
+	auto_accept = {
+		custom_description = {
+			text = "spending_hook"
+			subject = scope:puppet_or_actor
+			object = scope:recipient
+			scope:recipient = {
+				is_ai = yes
+				moh_hyw_is_leader_trigger = no
+				NOT = { moh_hyw_is_vassal_of_opposing_crown_trigger = { ACTOR = scope:actor } }
+			}
+			scope:strong_hook = yes
+		}
+	}
+
+	ai_accept = {
+		base = -50
+
+		modifier = {
+			desc = SCHEME_WEAK_HOOK_USED
+			add = 50
+			scope:hook ?= yes
+		}
+		modifier = {
+			desc = SCHEME_STRONG_HOOK_USED
+			add = 100
+			scope:strong_hook ?= yes
+		}
+
+		modifier = {
+			desc = MOH_HYW_RECIPIENT_IS_OPPOSING_SIDE
+			add = -50
+			moh_hyw_first_and_second_are_opposite_sides_trigger = { FIRST = scope:actor SECOND = scope:recipient }
+		}
+
+		# 对英王/法王的直属封臣有明显减成
+		modifier = {
+			desc = MOH_HYW_RECIPIENT_IS_CROWN_DIRECT_VASSAL
+			add = -50
+			scope:recipient = {
+				moh_hyw_is_direct_vassal_of_opposing_crown_trigger = { ACTOR = scope:actor }
+			}
+		}
+
+		# 对当前效忠的英王/法王：每点正关系 -1，每点负关系 +1
+		opinion_modifier = {
+			trigger = {
+				scope:recipient = {
+					moh_hyw_is_direct_vassal_of_opposing_crown_trigger = { ACTOR = scope:actor }
+					exists = liege
+				}
+			}
+			who = scope:recipient
+			opinion_target = scope:recipient.liege
+			multiplier = -1
+			desc = MOH_HYW_OPINION_OF_CROWN_LIEGE
+		}
+		modifier = {
+			desc = MOH_HYW_TARGET_IS_AMBITIOUS
+			add = 15
+			scope:recipient = { has_trait = ambitious }
+		}
+
+		modifier = {
+			scope:recipient = {
+				has_relation_friend = scope:actor
+				NOT = { has_relation_best_friend = scope:actor }
+			}
+			add = 10
+			desc = WE_ARE_FRIENDS
+		}
+		modifier = {
+			scope:recipient = { has_relation_best_friend = scope:actor }
+			add = 20
+			desc = offer_vassalization_interaction_aibehavior_best_friend_tt
+		}
+		modifier = {
+			scope:recipient = {
+				has_relation_lover = scope:actor
+				NOT = { has_relation_soulmate = scope:actor }
+			}
+			add = 10
+			desc = WE_ARE_LOVERS
+		}
+		modifier = {
+			scope:recipient = { has_relation_soulmate = scope:actor }
+			add = 20
+			desc = WE_ARE_SOULMATES
+		}
+		modifier = {
+			scope:recipient = { has_relation_rival = scope:actor }
+			add = -20
+			desc = WE_ARE_RIVALS
+		}
+		modifier = {
+			scope:recipient = { has_relation_nemesis = scope:actor }
+			add = -40
+			desc = WE_ARE_NEMESES
+		}
+
+		opinion_modifier = {
+			who = scope:recipient
+			opinion_target = scope:actor
+			multiplier = 1
+			desc = AI_SIMPLE_OPINION_REASON
+		}
+	}
+
+	ai_targets = {
+		ai_recipients = neighboring_rulers
+		ai_recipients = hooked_characters
+		ai_recipients = vassals
+	}
+
+	ai_frequency_by_tier = {
+		barony = 0
+		county = 36
+		duchy = 12
+		kingdom = 12
+		empire = 12
+		hegemony = 0
+	}
+
+	ai_will_do = {
+		base = 0
+		modifier = {
+			add = 40
+			OR = {
+				AND = {
+					moh_hyw_english_score_percentage > 55
+					scope:actor = { moh_hyw_is_english_trigger = yes }
+				}
+				AND = {
+					moh_hyw_french_score_percentage > 55
+					scope:actor = { moh_hyw_is_french_trigger = yes }
+				}
+			}
+		}
+		modifier = {
+			add = 1000
+			scope:recipient = { is_ai = yes }
+			scope:actor = { has_strong_hook = scope:recipient }
+		}
+		modifier = {
+			factor = 0
+			scope:recipient = { is_ai = no }
+		}
+	}
+}
+
+# 策划倒戈密谋：只能针对英王或法王的直属封臣
+start_moh_hyw_switch_sides_interaction = {
+	icon = icon_scheme_gg_switch_sides
+	category = interaction_category_situation
+	common_interaction = yes
+
+	send_name = START_SCHEME
+	interface_priority = 75
+	scheme = moh_hyw_switch_sides
+	ignores_pending_interaction_block = yes
+
+	desc = start_moh_hyw_switch_sides_interaction_desc
+
+	ai_targets = {
+		ai_recipients = neighboring_rulers
+		ai_recipients = hooked_characters
+		max = 10
+	}
+	ai_targets = {
+		ai_recipients = scripted_relations
+		max = 10
+	}
+	ai_frequency_by_tier = {
+		barony = 0
+		county = 36
+		duchy = 12
+		kingdom = 12
+		empire = 12
+		hegemony = 12
+	}
+
+	is_available = {
+		exists = situation:moh_hundred_years_war
+		is_adult = yes
+		moh_hyw_is_partisan_trigger = yes
+		trigger_if = {
+			limit = { is_ai = yes }
+			highest_skill = intrigue
+			NOT = {
+				any_scheme = { is_scheme_category = political }
+			}
+		}
+	}
+
+	is_shown = {
+		scope:actor != scope:recipient
+		moh_hyw_first_and_second_are_opposite_sides_trigger = { FIRST = scope:actor SECOND = scope:recipient }
+		scope:recipient = {
+			is_ai = yes
+			is_landed = yes
+			highest_held_title_tier >= tier_county
+			moh_hyw_is_leader_trigger = no
+			moh_hyw_is_direct_vassal_of_opposing_crown_trigger = { ACTOR = scope:actor }
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		scope:actor = {
+			can_start_scheme = {
+				type = moh_hyw_switch_sides
+				target_character = scope:recipient
+			}
+		}
+		scope:recipient = {
+			is_at_war = no
+			custom_tooltip = {
+				text = moh_hyw_switch_sides_interaction_cooldown_active_tt
+				NOT = {
+					has_opinion_modifier = {
+						modifier = moh_hyw_switch_sides_denied_opinion
+						target = scope:actor
+					}
+				}
+			}
+			custom_tooltip = {
+				text = moh_hyw_recently_recruited_tt
+				NOT = { has_variable = moh_hyw_recently_recruited }
+			}
+		}
+		trigger_if = {
+			limit = { scope:actor = { has_variable = no_scheming_allowed_var } }
+			custom_tooltip = {
+				text = no_scheming_allowed_var_tt
+				scope:actor.var:no_scheming_allowed_var != scope:recipient
+			}
+		}
+	}
+
+	on_accept = {
+		scope:actor = {
+			send_interface_toast = {
+				type = event_toast_effect_neutral
+				title = moh_hyw_switch_sides_interaction_notification
+				left_icon = scope:actor
+				right_icon = scope:recipient
+				begin_scheme_basic_effect = {
+					SCHEME_TYPE = moh_hyw_switch_sides
+					TARGET_TYPE = target_character
+					TARGET_SCOPE = scope:recipient
+				}
+			}
+		}
+	}
+
+	auto_accept = yes
+
+	ai_will_do = {
+		base = 10
+		modifier = {
+			add = 25
+			has_any_mild_bad_relationship_with_character_trigger = { CHARACTER = scope:recipient }
+		}
+		modifier = {
+			add = 50
+			has_any_moderate_bad_relationship_with_character_trigger = { CHARACTER = scope:recipient }
+		}
+		modifier = {
+			add = 100
+			has_any_worst_bad_relationship_with_character_trigger = { CHARACTER = scope:recipient }
+		}
+		modifier = {
+			add = -25
+			has_any_mild_good_relationship_with_character_trigger = { CHARACTER = scope:recipient }
+		}
+		modifier = {
+			add = -50
+			has_any_moderate_good_relationship_with_character_trigger = { CHARACTER = scope:recipient }
+		}
+		modifier = {
+			factor = 0
+			has_any_best_good_relationship_with_character_trigger = { CHARACTER = scope:recipient }
+		}
+		modifier = {
+			add = 20
+			scope:actor.primary_title.tier >= scope:recipient.primary_title.tier
+		}
+		modifier = {
+			add = -25
+			scope:actor.primary_title.tier < scope:recipient.primary_title.tier
+		}
+	}
+}

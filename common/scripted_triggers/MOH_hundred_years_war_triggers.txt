@@ -98,6 +98,44 @@ moh_hyw_first_and_second_are_leaders_trigger = {
 	moh_hyw_first_and_second_are_opposite_sides_trigger = { FIRST = $FIRST$ SECOND = $SECOND$ }
 }
 
+# Target scope. Checks whether this character is a direct vassal of the rival crown (for scheme gating & penalties).
+moh_hyw_is_direct_vassal_of_opposing_crown_trigger = {
+	OR = {
+		AND = {
+			$ACTOR$ = { moh_hyw_is_english_trigger = yes }
+			moh_hyw_is_french_trigger = yes
+			exists = title:k_france.holder
+			liege ?= title:k_france.holder
+		}
+		AND = {
+			$ACTOR$ = { moh_hyw_is_french_trigger = yes }
+			moh_hyw_is_english_trigger = yes
+			exists = title:k_england.holder
+			liege ?= title:k_england.holder
+		}
+	}
+}
+
+# Target scope. Checks whether this character is any vassal (direct or indirect) under the rival crown.
+moh_hyw_is_vassal_of_opposing_crown_trigger = {
+	OR = {
+		AND = {
+			$ACTOR$ = { moh_hyw_is_english_trigger = yes }
+			moh_hyw_is_french_trigger = yes
+			exists = title:k_france.holder
+			this != title:k_france.holder
+			top_liege ?= title:k_france.holder
+		}
+		AND = {
+			$ACTOR$ = { moh_hyw_is_french_trigger = yes }
+			moh_hyw_is_english_trigger = yes
+			exists = title:k_england.holder
+			this != title:k_england.holder
+			top_liege ?= title:k_england.holder
+		}
+	}
+}
+
 # When a single ruler holds both crowns, their primary title decides which side they lead.
 moh_hyw_crown_is_english_primary_trigger = {
 	has_title = title:k_england

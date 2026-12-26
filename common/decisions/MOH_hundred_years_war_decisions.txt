@@ -634,6 +634,7 @@ moh_hyw_change_side_decision = {
 					}
 				}
 				custom_tooltip = moh_hyw_change_side_become_independent_tt
+				save_scope_value_as = { name = moh_hyw_defect_outcome value = flag:independent }
 				create_title_and_vassal_change = {
 					type = independency
 					save_scope_as = moh_hyw_defect_change
@@ -647,6 +648,7 @@ moh_hyw_change_side_decision = {
 			else_if = {
 				limit = { exists = scope:moh_hyw_new_leader }
 				custom_tooltip = moh_hyw_change_side_swear_fealty_tt
+				save_scope_value_as = { name = moh_hyw_defect_outcome value = flag:swear_fealty }
 				create_title_and_vassal_change = {
 					type = swear_fealty
 					save_scope_as = moh_hyw_defect_change
@@ -672,6 +674,7 @@ moh_hyw_change_side_decision = {
 					}
 				}
 				custom_tooltip = moh_hyw_change_side_become_independent_tt
+				save_scope_value_as = { name = moh_hyw_defect_outcome value = flag:independent }
 				create_title_and_vassal_change = {
 					type = independency
 					save_scope_as = moh_hyw_defect_change
@@ -685,6 +688,7 @@ moh_hyw_change_side_decision = {
 			else_if = {
 				limit = { exists = scope:moh_hyw_new_leader }
 				custom_tooltip = moh_hyw_change_side_swear_fealty_tt
+				save_scope_value_as = { name = moh_hyw_defect_outcome value = flag:swear_fealty }
 				create_title_and_vassal_change = {
 					type = swear_fealty
 					save_scope_as = moh_hyw_defect_change
@@ -703,12 +707,24 @@ moh_hyw_change_side_decision = {
 				target = root
 				modifier = moh_hyw_defected_opinion
 			}
+			reverse_add_opinion = {
+				target = root
+				modifier = moh_hyw_abandoned_liege_opinion
+			}
 		}
 		scope:moh_hyw_new_leader ?= {
 			add_opinion = {
 				target = root
 				modifier = moh_hyw_joined_side_opinion
 			}
+			reverse_add_opinion = {
+				target = root
+				modifier = moh_hyw_new_patron_opinion
+			}
+		}
+		set_variable = {
+			name = moh_hyw_recently_recruited
+			years = 2
 		}
 		moh_hyw_untargeted_catalyst_effect = { CATALYST = catalyst_moh_hyw_side_changed }
 		if = {
