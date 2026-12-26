@@ -1,0 +1,89 @@
+﻿# Local frontier settlement is independent of the duchy-level Colonial Enterprise.
+uk_colonize_adjacent_county_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_found_kingdom.dds" }
+	desc = uk_colonize_adjacent_county_decision_desc
+	selection_tooltip = uk_colonize_adjacent_county_decision_tooltip
+	decision_group_type = realm
+	sort_order = 150
+
+	is_shown = {
+		is_landed = yes
+		NOT = { government_has_flag = government_is_uninteractable }
+		any_sub_realm_county = {
+			any_neighboring_county = {
+				uk_adjacent_colonization_target_trigger = { RULER = root }
+			}
+		}
+	}
+
+	is_valid = {
+		custom_tooltip = {
+			text = uk_colonize_adjacent_county_target_tt
+			scope:selected_item ?= {
+				uk_adjacent_colonization_target_trigger = { RULER = root }
+			}
+		}
+	}
+
+	cost = {
+		treasury_or_gold = colonize_cost
+		prestige = colonize_prestige_cost
+	}
+
+	widget = {
+		gui = "decision_view_widget_select_realm_county"
+		controller = select_scope_object
+		show_from_start = yes
+		decision_to_second_step_button = "SELECT"
+
+		setup_items = {
+			scope:actor = {
+				every_sub_realm_county = {
+					every_neighboring_county = {
+						limit = {
+							uk_adjacent_colonization_target_trigger = { RULER = scope:actor }
+							NOT = { is_in_list = item_list }
+						}
+						add_to_list = item_list
+					}
+				}
+			}
+		}
+
+		default_item = {
+			scope:actor = {
+				random_sub_realm_county = {
+					limit = {
+						any_neighboring_county = {
+							uk_adjacent_colonization_target_trigger = { RULER = scope:actor }
+						}
+					}
+					random_neighboring_county = {
+						limit = { uk_adjacent_colonization_target_trigger = { RULER = scope:actor } }
+						save_scope_as = selected_item
+					}
+				}
+			}
+		}
+
+		is_item_valid = {
+			uk_adjacent_colonization_target_trigger = { RULER = scope:actor }
+		}
+	}
+
+	effect = {
+		custom_tooltip = uk_colonize_adjacent_county_effect_tt
+		hidden_effect = {
+			if = {
+				limit = {
+					scope:selected_item ?= {
+						uk_adjacent_colonization_target_trigger = { RULER = root }
+					}
+				}
+				uk_colonize_adjacent_county_effect = { COUNTY = scope:selected_item }
+			}
+		}
+	}
+
+	ai_check_interval = 0
+}

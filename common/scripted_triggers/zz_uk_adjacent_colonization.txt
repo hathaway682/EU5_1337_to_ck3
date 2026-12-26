@@ -1,0 +1,16 @@
+﻿# County scope; true only for wilderness directly bordering the ruler's own subrealm.
+uk_adjacent_colonization_target_trigger = {
+	tier = tier_county
+	is_wilderness_county_trigger = yes
+	title_province ?= { has_holding_type = wilderness_holding }
+	NOT = { has_county_modifier = block_settlement_ability }
+	NOT = { has_county_modifier = settling_expedition_underway }
+	any_neighboring_county = {
+		holder ?= {
+			OR = {
+				this = $RULER$
+				target_is_liege_or_above = $RULER$
+			}
+		}
+	}
+}
