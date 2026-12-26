@@ -34,6 +34,8 @@
  armagnac_burgundian.0003.b: "Entrust the regency to [burgundian_leader.GetFirstName]."
  armagnac_burgundian.0003.b.tt: "[burgundian_leader.GetFirstName] becomes the new regent and the two houses enter a feud."
  armagnac_burgundian.0003.c: "Step back, both of you—the realm cannot endure this feud."
+ armagnac_burgundian.0003.c.success: "Mediation succeeds; both sides hold their tempers"
+ armagnac_burgundian.0003.c.failure: "Mediation fails; the two houses break into a feud"
 
  # House feud and rival descriptions
  ab_house_feud_desc: "The struggle over the French regency ignited a bitter feud between the two houses."
@@ -41,8 +43,10 @@
 
  # 0004 Act II: Assassination / Exposed murder plot
  armagnac_burgundian.0004.t.killed: "Blood in the Streets of Paris"
+ armagnac_burgundian.0004.t.died: "A Sudden Passing"
  armagnac_burgundian.0004.t.exposed: "Assassination Plot Exposed"
  armagnac_burgundian.0004.desc.killed: "Silence falls over the council chamber as the news arrives: [ab_rival_leader.GetTitledFirstName] was cut down last night along a dark Paris street.\n\nNo one in court doubts what comes next—the last pretense of unity between France's rival factions has shattered."
+ armagnac_burgundian.0004.desc.died: "Even as the funeral bells toll over Paris, the shouting in the council chamber only grows louder. With [ab_rival_leader.GetTitledFirstName] gone, loyalists rush through the gates to protect their standing while rival magnates move swiftly to seize the vacant authority.\n\nNo proof of murder has surfaced, yet rumors sweep every street and tavern—and the fragile truce between the two factions snaps all the same."
  armagnac_burgundian.0004.desc.exposed: "[informant.GetTitledFirstName] hurries into the chamber and lowers his voice: 'Your Grace, we caught hired assassins inside the city. They named [ab_assassin_actor.GetTitledFirstName] as the mastermind—targeting [ab_rival_leader.GetTitledFirstName].'\n\nThe news cannot be contained. Retainers on both sides are already reaching for their swords."
  armagnac_burgundian.0004.desc.exposed_fallback: "Word has leaked that an assassination plot against [ab_rival_leader.GetTitledFirstName] was uncovered inside Paris.\n\nWith both camps aware of the treachery, there is no turning back from open war."
  armagnac_burgundian.0004.a: "It can no longer be stopped..."
@@ -53,6 +57,7 @@
  armagnac_burgundian.0006.desc: "A bitter wind sweeps across the narrow bridge. [burgundian_leader.GetTitledFirstName] waits beyond the timber barrier surrounded by wary men-at-arms. We came ostensibly to mend France's wounds, yet my guards already rest their hands on their hilts, watching for my nod.\n\nWill we make peace here, or settle the grudge in blood?"
  armagnac_burgundian.0006.a: "Strike him down on the bridge!"
  armagnac_burgundian.0006.a.tt: "[burgundian_leader.GetFirstName] is murdered, and the next ruler of Burgundy immediately breaks away from France and joins England."
+ armagnac_burgundian.0006.a.player.tt: "Spring an ambush on [burgundian_leader.GetFirstName], who will get a chance to escape through intrigue or prowess."
  armagnac_burgundian.0006.b: "Lower your blades—France has bled enough."
  armagnac_burgundian.0006.b.tt: "Both sides reconcile and relations improve."
 
@@ -64,7 +69,7 @@
  armagnac_burgundian.0007.b: "Watch quietly while they exhaust each other."
 
  # 0008
- armagnac_burgundian.0008.t: "Burgundy Sides with England"
+ armagnac_burgundian.0008.t: "[ab_defecting_burgundy.GetPrimaryTitle.GetNameNoTooltip] Sides with England"
  armagnac_burgundian.0008.desc: "Hardly has the blood dried on the bridge at Montereau before word shakes the courts of Europe: [ab_defecting_burgundy.GetFullName] has renounced allegiance to France, proclaimed independence, and raised banners alongside England.\n\nThe balance of the Hundred Years' War has shifted dramatically."
  armagnac_burgundian.0008.a: "A fiercer storm is coming."
  armagnac_burgundian.0008.a.tt: "[ab_defecting_burgundy.GetFirstName] becomes independent and joins the English side."
@@ -96,8 +101,10 @@
 
  # 0013 French vassal notice: Assassination / Exposed plot
  armagnac_burgundian.0013.t.killed: "Murder in Paris"
+ armagnac_burgundian.0013.t.died: "Funeral Bells in Paris"
  armagnac_burgundian.0013.t.exposed: "Paris Plot Exposed"
  armagnac_burgundian.0013.desc.killed: "Shocking news races across France: [ab_rival_leader.GetTitledFirstName] was cut down in the streets of Paris last night.\n\nNo one doubts the political hand behind the blade, and the last restraint between the rival factions has snapped."
+ armagnac_burgundian.0013.desc.died: "Alarming word arrives from Paris: [ab_rival_leader.GetTitledFirstName] is dead, leaving the court in turmoil.\n\nThough no assassin has been named, whispers spread faster than riders, and both factions are already moving their men to claim what lies open."
  armagnac_burgundian.0013.desc.exposed: "Alarming word arrives from Paris: a murder plot by [ab_assassin_actor.GetTitledFirstName] against [ab_rival_leader.GetTitledFirstName] has just been uncovered.\n\nThe scandal cannot be buried, and banners are already being raised."
  armagnac_burgundian.0013.a: "Civil war looms over France."
 
@@ -110,3 +117,14 @@
  armagnac_burgundian.0015.t: "Reconciliation at Montereau"
  armagnac_burgundian.0015.desc: "Relieving news arrives from the bridge at Montereau: the crown and [burgundian_leader.GetTitledFirstName] have lowered their weapons and reached a settlement.\n\nThe bitter feud tearing France apart has finally quieted—at least for now."
  armagnac_burgundian.0015.a: "Welcome news at last."
+
+ # 0017 Montereau Bridge ambush reaction (player Burgundian leader)
+ armagnac_burgundian.0017.t: "Ambush on the Bridge"
+ armagnac_burgundian.0017.desc: "A cold wind cuts across the narrow barrier on the bridge at Montereau. As I begin to speak, I catch [ab_bridge_attacker.GetTitledFirstName] shifting aside while the guards behind tighten their grip on their hilts. Boots scrape along the planks to my flank, and the air turns icy.\n\nThis meeting is a trap. I have seconds to get out alive before steel flashes."
+ armagnac_burgundian.0017.a: "Feign a bow and slip away in the confusion."
+ armagnac_burgundian.0017.a.success: "Saw through the trap and escaped"
+ armagnac_burgundian.0017.a.failure: "Caught in the trap and struck down on the bridge"
+ armagnac_burgundian.0017.b: "Draw my sword and fight my way clear!"
+ armagnac_burgundian.0017.b.success: "Cut through the ambush and escaped"
+ armagnac_burgundian.0017.b.failure: "Overwhelmed and killed on the bridge"
+ armagnac_burgundian.0017.attacker_escaped.t: "[ab_escaped_burgundy.GetFirstName] escaped the ambush at Montereau"

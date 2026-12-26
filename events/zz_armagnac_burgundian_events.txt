@@ -1,4 +1,4 @@
-namespace = armagnac_burgundian
+﻿amespace = armagnac_burgundian
 
 ### 勃艮第派与阿马尼亚克派内战事件链（结合 CK3 原生 regency 摄政机制） ###
 # 0001  (AI法王) 突发精神错乱（确保历史危机能够稳定触发）
@@ -16,6 +16,8 @@ namespace = armagnac_burgundian
 # 0013  法国封臣通知：暗杀得手 / 密谋败露
 # 0014  法国间接封臣通知：摄政内战爆发
 # 0015  法国封臣通知：蒙特罗桥和解
+# 0016  (隐藏) 对立派系 AI 摄政保底暗杀（防 0004 不触发）
+# 0017  勃艮第方玩家领袖反应：蒙特罗桥伏击脱身（困难的密谋/勇武挑战）
 ###############################################################################
 
 # 0001 — AI 法王突发精神错乱（对应 1392 年勒芒森林发狂）
@@ -199,6 +201,21 @@ armagnac_burgundian.0003 = {
 						start_scheme = { type = murder target_character = scope:armagnac_leader }
 					}
 				}
+				if = {
+					limit = {
+						scope:armagnac_leader = {
+							is_ai = yes
+							is_alive = yes
+						}
+					}
+					scope:burgundian_leader = { save_scope_as = ab_fallback_assassin }
+					scope:armagnac_leader = {
+						trigger_event = {
+							id = armagnac_burgundian.0016
+							days = { 360 720 }
+						}
+					}
+				}
 			}
 		}
 		every_vassal_or_below = {
@@ -269,6 +286,21 @@ armagnac_burgundian.0003 = {
 						start_scheme = { type = murder target_character = scope:burgundian_leader }
 					}
 				}
+				if = {
+					limit = {
+						scope:burgundian_leader = {
+							is_ai = yes
+							is_alive = yes
+						}
+					}
+					scope:armagnac_leader = { save_scope_as = ab_fallback_assassin }
+					scope:burgundian_leader = {
+						trigger_event = {
+							id = armagnac_burgundian.0016
+							days = { 360 720 }
+						}
+					}
+				}
 			}
 		}
 		every_vassal_or_below = {
@@ -286,16 +318,201 @@ armagnac_burgundian.0003 = {
 		ai_chance = { base = 25 }
 	}
 
-	# C：强行调停（外交 >= 15）
+	# C：强行调停（外交挑战）
 	option = {
 		name = armagnac_burgundian.0003.c
-		trigger = { diplomacy >= 15 }
-		skill = diplomacy
-
-		add_prestige = 100
 		if = {
-			limit = { has_diarchy_type = regency }
-			change_diarchy_swing = -10
+			limit = { exists = scope:burgundian_leader }
+			duel = {
+				skill = diplomacy
+				target = scope:burgundian_leader
+				50 = {
+					desc = armagnac_burgundian.0003.c.success
+					compare_modifier = {
+						value = scope:duel_value
+						multiplier = 3.5
+						min = -49
+					}
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = armagnac_burgundian.0003.c.success
+						left_icon = root
+						add_prestige = 150
+						if = {
+							limit = { has_diarchy_type = regency }
+							change_diarchy_swing = -15
+						}
+						scope:burgundian_leader ?= {
+							add_opinion = {
+								target = root
+								modifier = respected_opinion
+								opinion = 20
+							}
+						}
+						scope:armagnac_leader ?= {
+							add_opinion = {
+								target = root
+								modifier = respected_opinion
+								opinion = 20
+							}
+						}
+					}
+					set_global_variable = { name = ab_mediation_succeeded value = yes }
+					set_global_variable = { name = ab_mediated_king value = root }
+					if = {
+						limit = { exists = diarch }
+						set_global_variable = { name = ab_mediated_regent value = diarch }
+					}
+					else = {
+						remove_global_variable = ab_mediated_regent
+					}
+				}
+				50 = {
+					desc = armagnac_burgundian.0003.c.failure
+					compare_modifier = {
+						value = scope:duel_value
+						multiplier = -3.5
+						min = -49
+					}
+					send_interface_toast = {
+						type = event_toast_effect_bad
+						title = armagnac_burgundian.0003.c.failure
+						left_icon = root
+						add_prestige = -75
+					}
+					if = {
+						limit = {
+							exists = scope:burgundian_leader
+							exists = scope:armagnac_leader
+						}
+						if = {
+							limit = { global_var:ab_regent_side ?= flag:burgundian }
+							scope:armagnac_leader = {
+								if = {
+									limit = { NOT = { has_relation_nemesis = scope:burgundian_leader } }
+									set_relation_nemesis = {
+										reason = ab_regency_rival_reason
+										target = scope:burgundian_leader
+									}
+								}
+							}
+							if = {
+								limit = {
+									exists = scope:armagnac_leader.house
+									exists = scope:burgundian_leader.house
+									scope:armagnac_leader.house != scope:burgundian_leader.house
+								}
+								scope:armagnac_leader.house = {
+									set_house_relation = {
+										target = scope:burgundian_leader.house
+										level = feud
+										description = ab_house_feud_desc
+									}
+								}
+							}
+							hidden_effect = {
+								if = {
+									limit = {
+										scope:armagnac_leader = {
+											is_ai = yes
+											is_alive = yes
+											is_imprisoned = no
+											can_start_scheme = { type = murder target_character = scope:burgundian_leader }
+										}
+									}
+									scope:armagnac_leader = {
+										start_scheme = { type = murder target_character = scope:burgundian_leader }
+									}
+								}
+								if = {
+									limit = {
+										scope:burgundian_leader = {
+											is_ai = yes
+											is_alive = yes
+										}
+									}
+									scope:armagnac_leader = { save_scope_as = ab_fallback_assassin }
+									scope:burgundian_leader = {
+										trigger_event = {
+											id = armagnac_burgundian.0016
+											days = { 360 720 }
+										}
+									}
+								}
+							}
+						}
+						else = {
+							scope:burgundian_leader = {
+								if = {
+									limit = { NOT = { has_relation_nemesis = scope:armagnac_leader } }
+									set_relation_nemesis = {
+										reason = ab_regency_rival_reason
+										target = scope:armagnac_leader
+									}
+								}
+							}
+							if = {
+								limit = {
+									exists = scope:burgundian_leader.house
+									exists = scope:armagnac_leader.house
+									scope:burgundian_leader.house != scope:armagnac_leader.house
+								}
+								scope:burgundian_leader.house = {
+									set_house_relation = {
+										target = scope:armagnac_leader.house
+										level = feud
+										description = ab_house_feud_desc
+									}
+								}
+							}
+							hidden_effect = {
+								if = {
+									limit = {
+										scope:burgundian_leader = {
+											is_ai = yes
+											is_alive = yes
+											is_imprisoned = no
+											can_start_scheme = { type = murder target_character = scope:armagnac_leader }
+										}
+									}
+									scope:burgundian_leader = {
+										start_scheme = { type = murder target_character = scope:armagnac_leader }
+									}
+								}
+								if = {
+									limit = {
+										scope:armagnac_leader = {
+											is_ai = yes
+											is_alive = yes
+										}
+									}
+									scope:burgundian_leader = { save_scope_as = ab_fallback_assassin }
+									scope:armagnac_leader = {
+										trigger_event = {
+											id = armagnac_burgundian.0016
+											days = { 360 720 }
+										}
+									}
+								}
+							}
+						}
+						every_vassal_or_below = {
+							limit = {
+								is_ai = no
+								NOT = { this = scope:burgundian_leader }
+								NOT = { this = scope:armagnac_leader }
+							}
+							trigger_event = {
+								id = armagnac_burgundian.0012
+								days = { 3 8 }
+							}
+						}
+					}
+				}
+			}
+		}
+		else = {
+			add_prestige = 100
 		}
 
 		ai_chance = { base = 10 }
@@ -311,6 +528,10 @@ armagnac_burgundian.0004 = {
 				trigger = { has_global_variable = ab_assassination_succeeded }
 				desc = armagnac_burgundian.0004.t.killed
 			}
+			triggered_desc = {
+				trigger = { has_global_variable = ab_leader_died_other }
+				desc = armagnac_burgundian.0004.t.died
+			}
 			desc = armagnac_burgundian.0004.t.exposed
 		}
 	}
@@ -319,6 +540,10 @@ armagnac_burgundian.0004 = {
 			triggered_desc = {
 				trigger = { has_global_variable = ab_assassination_succeeded }
 				desc = armagnac_burgundian.0004.desc.killed
+			}
+			triggered_desc = {
+				trigger = { has_global_variable = ab_leader_died_other }
+				desc = armagnac_burgundian.0004.desc.died
 			}
 			triggered_desc = {
 				trigger = { exists = scope:informant }
@@ -339,7 +564,13 @@ armagnac_burgundian.0004 = {
 		trigger = { exists = scope:informant }
 		animation = worry
 	}
-	lower_left_portrait = scope:ab_assassin_actor
+	lower_left_portrait = {
+		character = scope:ab_assassin_actor
+		trigger = {
+			exists = scope:ab_assassin_actor
+			NOT = { has_global_variable = ab_leader_died_other }
+		}
+	}
 	lower_right_portrait = scope:ab_rival_leader
 
 	trigger = {
@@ -465,11 +696,14 @@ armagnac_burgundian.0005 = {
 				}
 			}
 
-			# 通知英格兰国王：乘虚而入
+			# 通知英格兰国王：乘虚而入（仅停息期触发）
 			if = {
 				limit = {
 					exists = title:k_england.holder
 					title:k_england.holder = { is_alive = yes }
+					situation:moh_hundred_years_war ?= {
+						situation_current_phase = moh_hyw_truce
+					}
 				}
 				title:k_england.holder = {
 					trigger_event = {
@@ -506,17 +740,32 @@ armagnac_burgundian.0006 = {
 	}
 
 	# A（历史线）：桥上伏兵刺杀勃艮第领袖 → 新公爵直接独立并倒向英格兰阵营！
+	# 若勃艮第领袖为玩家，则触发反应事件允许其以困难的密谋/勇武挑战脱身
 	option = {
 		name = armagnac_burgundian.0006.a
-		custom_tooltip = armagnac_burgundian.0006.a.tt
-
-		scope:burgundian_leader = {
-			death = {
-				death_reason = death_murder
-				killer = root
+		if = {
+			limit = {
+				scope:burgundian_leader = { is_ai = no }
+			}
+			custom_tooltip = armagnac_burgundian.0006.a.player.tt
+			save_scope_as = ab_bridge_attacker
+			scope:burgundian_leader = {
+				trigger_event = {
+					id = armagnac_burgundian.0017
+					days = 1
+				}
 			}
 		}
-		ab_burgundy_defects_to_england_effect = yes
+		else = {
+			custom_tooltip = armagnac_burgundian.0006.a.tt
+			scope:burgundian_leader = {
+				death = {
+					death_reason = death_murder
+					killer = root
+				}
+			}
+			ab_burgundy_defects_to_england_effect = yes
+		}
 
 		ai_chance = { base = 70 }
 	}
@@ -567,6 +816,13 @@ armagnac_burgundian.0007 = {
 	right_portrait = {
 		character = scope:burgundian_leader
 		animation = personality_honorable
+	}
+
+	trigger = {
+		exists = situation:moh_hundred_years_war
+		situation:moh_hundred_years_war ?= {
+			situation_current_phase = moh_hyw_truce
+		}
 	}
 
 	# A：资助勃艮第派并趁机发动入侵（停息阶段直接切入 moh_hyw_invasion）
@@ -644,7 +900,7 @@ armagnac_burgundian.0009 = {
 
 	trigger = {
 		exists = scope:ab_civil_war
-		scope:ab_civil_war = { is_war_ended = no }
+		has_global_variable = ab_civil_war_active
 		NOT = { is_at_war_with = scope:ab_war_defender }
 		NOT = { is_at_war_with = scope:ab_war_attacker }
 	}
@@ -771,6 +1027,10 @@ armagnac_burgundian.0013 = {
 				trigger = { has_global_variable = ab_assassination_succeeded }
 				desc = armagnac_burgundian.0013.t.killed
 			}
+			triggered_desc = {
+				trigger = { has_global_variable = ab_leader_died_other }
+				desc = armagnac_burgundian.0013.t.died
+			}
 			desc = armagnac_burgundian.0013.t.exposed
 		}
 	}
@@ -779,6 +1039,10 @@ armagnac_burgundian.0013 = {
 			triggered_desc = {
 				trigger = { has_global_variable = ab_assassination_succeeded }
 				desc = armagnac_burgundian.0013.desc.killed
+			}
+			triggered_desc = {
+				trigger = { has_global_variable = ab_leader_died_other }
+				desc = armagnac_burgundian.0013.desc.died
 			}
 			desc = armagnac_burgundian.0013.desc.exposed
 		}
@@ -794,7 +1058,13 @@ armagnac_burgundian.0013 = {
 		character = scope:ab_rival_leader
 		animation = worry
 	}
-	lower_left_portrait = scope:ab_assassin_actor
+	lower_left_portrait = {
+		character = scope:ab_assassin_actor
+		trigger = {
+			exists = scope:ab_assassin_actor
+			NOT = { has_global_variable = ab_leader_died_other }
+		}
+	}
 
 	option = {
 		name = armagnac_burgundian.0013.a
@@ -843,5 +1113,188 @@ armagnac_burgundian.0015 = {
 
 	option = {
 		name = armagnac_burgundian.0015.a
+	}
+}
+
+# 0016 — (隐藏) 对立派系 AI 摄政保底暗杀（防 0004 长期不触发）
+armagnac_burgundian.0016 = {
+	hidden = yes
+
+	trigger = {
+		is_alive = yes
+		is_ai = yes
+		exists = situation:moh_hundred_years_war
+		has_global_variable = ab_civil_war_started
+		NOT = { has_global_variable = ab_assassination_event_fired }
+		NOT = { has_global_variable = ab_civil_war_active }
+		title:k_france.holder ?= { is_alive = yes }
+	}
+
+	immediate = {
+		set_global_variable = { name = ab_assassination_event_fired value = yes }
+		set_global_variable = { name = ab_assassination_succeeded value = yes }
+		save_scope_as = ab_rival_leader
+		if = {
+			limit = {
+				exists = scope:ab_fallback_assassin
+				scope:ab_fallback_assassin = { is_alive = yes }
+			}
+			scope:ab_fallback_assassin = { save_scope_as = ab_assassin_actor }
+		}
+		title:k_france.holder = {
+			trigger_event = {
+				id = armagnac_burgundian.0004
+				days = 1
+			}
+		}
+		if = {
+			limit = {
+				exists = scope:ab_fallback_assassin
+				scope:ab_fallback_assassin = { is_alive = yes }
+			}
+			death = {
+				death_reason = death_murder
+				killer = scope:ab_fallback_assassin
+			}
+		}
+		else = {
+			death = {
+				death_reason = death_murder
+			}
+		}
+	}
+}
+
+# 0017 — 勃艮第方玩家领袖反应：蒙特罗桥伏击（困难的密谋 / 勇武挑战脱身）
+armagnac_burgundian.0017 = {
+	type = character_event
+	title = armagnac_burgundian.0017.t
+	desc = armagnac_burgundian.0017.desc
+	theme = intrigue
+	override_background = { reference = courtyard }
+
+	left_portrait = {
+		character = root
+		animation = shock
+	}
+	right_portrait = {
+		character = scope:ab_bridge_attacker
+		animation = scheme
+	}
+
+	trigger = {
+		is_alive = yes
+		NOT = { has_global_variable = ab_burgundy_defected }
+		exists = scope:ab_bridge_attacker
+	}
+
+	# A：密谋挑战（困难）——察觉异样，趁乱脱身
+	option = {
+		name = armagnac_burgundian.0017.a
+		duel = {
+			skill = intrigue
+			target = scope:ab_bridge_attacker
+			25 = {
+				desc = armagnac_burgundian.0017.a.success
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = 2.5
+					min = -20
+				}
+				send_interface_toast = {
+					type = event_toast_effect_good
+					title = armagnac_burgundian.0017.a.success
+					left_icon = root
+					add_prestige = 150
+				}
+				save_scope_as = ab_escaped_burgundy
+				scope:ab_bridge_attacker = {
+					send_interface_toast = {
+						type = event_toast_effect_bad
+						title = armagnac_burgundian.0017.attacker_escaped.t
+						left_icon = scope:ab_escaped_burgundy
+					}
+				}
+				ab_burgundy_defects_to_england_effect = yes
+			}
+			75 = {
+				desc = armagnac_burgundian.0017.a.failure
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = -2.5
+					min = -40
+				}
+				send_interface_toast = {
+					type = event_toast_effect_bad
+					title = armagnac_burgundian.0017.a.failure
+					left_icon = root
+				}
+				save_scope_as = ab_doomed_burgundy
+				scope:ab_bridge_attacker = {
+					scope:ab_doomed_burgundy = {
+						death = {
+							death_reason = death_murder
+							killer = scope:ab_bridge_attacker
+						}
+					}
+					ab_burgundy_defects_to_england_effect = yes
+				}
+			}
+		}
+	}
+
+	# B：勇武挑战（困难）——拔剑突围，杀出血路
+	option = {
+		name = armagnac_burgundian.0017.b
+		duel = {
+			skill = prowess
+			target = scope:ab_bridge_attacker
+			25 = {
+				desc = armagnac_burgundian.0017.b.success
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = 2.5
+					min = -20
+				}
+				send_interface_toast = {
+					type = event_toast_effect_good
+					title = armagnac_burgundian.0017.b.success
+					left_icon = root
+					add_prestige = 150
+				}
+				save_scope_as = ab_escaped_burgundy
+				scope:ab_bridge_attacker = {
+					send_interface_toast = {
+						type = event_toast_effect_bad
+						title = armagnac_burgundian.0017.attacker_escaped.t
+						left_icon = scope:ab_escaped_burgundy
+					}
+				}
+				ab_burgundy_defects_to_england_effect = yes
+			}
+			75 = {
+				desc = armagnac_burgundian.0017.b.failure
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = -2.5
+					min = -40
+				}
+				send_interface_toast = {
+					type = event_toast_effect_bad
+					title = armagnac_burgundian.0017.b.failure
+					left_icon = root
+				}
+				save_scope_as = ab_doomed_burgundy
+				scope:ab_bridge_attacker = {
+					scope:ab_doomed_burgundy = {
+						death = {
+							death_reason = death_murder
+							killer = scope:ab_bridge_attacker
+						}
+					}
+					ab_burgundy_defects_to_england_effect = yes
+				}
+			}
+		}
 	}
 }

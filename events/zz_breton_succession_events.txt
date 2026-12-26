@@ -5,6 +5,8 @@ namespace = breton_succession
 # 0002  英王：让·德·蒙福尔渡海求援（决定是否出兵支持蒙福尔夺回布列塔尼）
 # 0003  法王：布列塔尼战火燃起（选择是否拨付军费增援布卢瓦的查理）
 # 0004  英王：法王认可蒙福尔继承（告知英王布列塔尼并未爆发分裂）
+# 0011  全体百年战争参与者：布列塔尼继承战争爆发（法王裁定布卢瓦，蒙福尔起兵）
+# 0012  全体百年战争参与者：布列塔尼继承战争爆发（法王裁定蒙福尔，布卢瓦起兵）
 ###################################################################################
 
 # 0001 — 法王视角：康弗朗判词
@@ -405,6 +407,25 @@ breton_succession.0002 = {
 					add_defender = scope:breton_france_king
 				}
 			}
+			if = {
+				limit = { exists = situation:moh_hundred_years_war }
+				situation:moh_hundred_years_war = {
+					every_situation_participant = {
+						limit = {
+							is_ai = no
+							NOT = { this = root }
+							NOT = { this = scope:breton_france_king }
+							NOT = { this = scope:breton_montfort }
+							NOT = { this = scope:breton_charles }
+							NOT = { liege = scope:breton_charles }
+						}
+						trigger_event = {
+							id = breton_succession.0011
+							days = 3
+						}
+					}
+				}
+			}
 		}
 
 		scope:breton_france_king = {
@@ -619,6 +640,25 @@ breton_succession.0004 = {
 					add_defender = scope:breton_france_king
 				}
 			}
+			if = {
+				limit = { exists = situation:moh_hundred_years_war }
+				situation:moh_hundred_years_war = {
+					every_situation_participant = {
+						limit = {
+							is_ai = no
+							NOT = { this = root }
+							NOT = { this = scope:breton_france_king }
+							NOT = { this = scope:breton_charles }
+							NOT = { this = scope:breton_montfort }
+							NOT = { liege = scope:breton_montfort }
+						}
+						trigger_event = {
+							id = breton_succession.0012
+							days = 3
+						}
+					}
+				}
+			}
 		}
 
 		scope:breton_france_king = {
@@ -819,6 +859,52 @@ breton_succession.0010 = {
 	option = {
 		name = breton_succession.0010.a
 		custom_tooltip = breton_succession.0010.a.tt
+	}
+}
+
+# 0011 — 全体百年战争参与者：战争爆发（法王支持布卢瓦，蒙福尔借英格兰起兵）
+breton_succession.0011 = {
+	type = character_event
+	title = breton_succession.0011.t
+	desc = breton_succession.0011.desc
+	theme = war
+	override_background = { reference = council_chamber }
+
+	left_portrait = {
+		character = scope:breton_charles
+		animation = marshal
+	}
+	right_portrait = {
+		character = scope:breton_montfort
+		animation = personality_bold
+	}
+
+	option = {
+		name = breton_succession.0011.a
+		custom_tooltip = breton_succession.0011.a.tt
+	}
+}
+
+# 0012 — 全体百年战争参与者：战争爆发（法王支持蒙福尔，布卢瓦的查理借英格兰起兵）
+breton_succession.0012 = {
+	type = character_event
+	title = breton_succession.0012.t
+	desc = breton_succession.0012.desc
+	theme = war
+	override_background = { reference = council_chamber }
+
+	left_portrait = {
+		character = scope:breton_montfort
+		animation = marshal
+	}
+	right_portrait = {
+		character = scope:breton_charles
+		animation = personality_bold
+	}
+
+	option = {
+		name = breton_succession.0012.a
+		custom_tooltip = breton_succession.0012.a.tt
 	}
 }
 

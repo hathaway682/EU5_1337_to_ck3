@@ -1,4 +1,4 @@
-﻿on_game_start = {
+on_game_start = {
 	on_actions = {
 		1337_de_jure_set
 	}
@@ -39,5 +39,45 @@
 			}
 		}
 		set_global_variable = mongol_empire_has_spawned
+	}
+}
+
+on_game_start_after_lobby = {
+	on_actions = {
+		1337_england_duchy_split
+	}
+}
+
+1337_england_duchy_split = {
+	trigger = {
+		game_start_date = 1337.4.1
+	}
+	effect = {
+		# 拆出新法理公国并归入英格兰王国（放在 lobby 之后，避免开局额外生成市场）
+		title:d_lancaster = { set_de_jure_liege_title = title:k_england }
+		title:d_york = { set_de_jure_liege_title = title:k_england }
+		title:d_cornwall = { set_de_jure_liege_title = title:k_england }
+		title:d_somerset = { set_de_jure_liege_title = title:k_england }
+
+		# 原诺森伯兰（9 伯）一分为二：兰开斯特（西 4 伯） / 约克（东 5 伯）
+		title:c_lancashire = { set_de_jure_liege_title = title:d_lancaster }
+		title:c_cheshire = { set_de_jure_liege_title = title:d_lancaster }
+		title:c_cumberland = { set_de_jure_liege_title = title:d_lancaster }
+		title:c_westmorland = { set_de_jure_liege_title = title:d_lancaster }
+
+		title:c_north_riding = { set_de_jure_liege_title = title:d_york }
+		title:c_east_riding = { set_de_jure_liege_title = title:d_york }
+		title:c_west_riding = { set_de_jure_liege_title = title:d_york }
+		title:c_durham = { set_de_jure_liege_title = title:d_york }
+		title:c_northumberland = { set_de_jure_liege_title = title:d_york }
+
+		# 原西南英格兰（6 伯）一分为二：康沃尔（2 伯） / 威塞克斯（d_somerset，4 伯）
+		title:c_cornwall = { set_de_jure_liege_title = title:d_cornwall }
+		title:c_devon = { set_de_jure_liege_title = title:d_cornwall }
+
+		title:c_somerset = { set_de_jure_liege_title = title:d_somerset }
+		title:c_dorset = { set_de_jure_liege_title = title:d_somerset }
+		title:c_wiltshire = { set_de_jure_liege_title = title:d_somerset }
+		title:c_gloucestershire = { set_de_jure_liege_title = title:d_somerset }
 	}
 }

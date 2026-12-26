@@ -94,9 +94,11 @@ moh_hyw_on_marriage = {
 				exists = house.house_head
 				exists = scope:spouse.house.house_head
 			}
+			house.house_head = { save_scope_as = moh_hyw_marriage_actor }
+			scope:spouse.house.house_head = { save_scope_as = moh_hyw_marriage_recipient }
 			moh_hyw_reconciliation_catalyst_effect = {
-				ACTOR = house.house_head
-				RECIPIENT = scope:spouse.house.house_head
+				ACTOR = scope:moh_hyw_marriage_actor
+				RECIPIENT = scope:moh_hyw_marriage_recipient
 				CATALYST = catalyst_moh_hyw_cross_marriage
 			}
 		}

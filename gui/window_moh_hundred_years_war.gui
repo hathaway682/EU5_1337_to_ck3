@@ -1109,7 +1109,6 @@ window = {
 											texture = "gfx/interface/icons/flat_icons/arrow.dds"
 											size = { 26 36 }
 											mirror = horizontal
-											visible = "[Not(ObjectsEqual( SituationWindow.GetSelectedSubRegion.GetCurrentPhase.GetType, GetSituationType('moh_hundred_years_war').GetPhaseType('moh_hyw_truce') ))]"
 										}
 
 										button_decision_entry = {
@@ -1131,7 +1130,7 @@ window = {
 										button_standard = {
 											datacontext = "[GetDecisionWithKey('moh_hyw_change_phase_decision')]"
 											#Otherwise shown disabled
-											visible = "[And( Not( ObjectsEqual( SituationWindow.GetSelectedSubRegion.GetCurrentPhase.GetType, GetSituationType('moh_hundred_years_war').GetPhaseType('moh_hyw_truce') ) ), Not( Or( ObjectsEqual( SituationWindow.GetSelectedSubRegion.GetCharacterParticipantGroup( GetPlayer ).Self, GetSituation('moh_hundred_years_war').GetTopParticipantGroupByKey('english_leader').Self ), And( ObjectsEqual( SituationWindow.GetSelectedSubRegion.GetCharacterParticipantGroup( GetPlayer ).Self, GetSituation('moh_hundred_years_war').GetTopParticipantGroupByKey('french_leader').Self ), ObjectsEqual( SituationWindow.GetSelectedSubRegion.GetCurrentPhase.GetType, GetSituationType('moh_hundred_years_war').GetPhaseType('moh_hyw_contention') ) ) ) ) )]"
+											visible = "[Not( And( Not( ObjectsEqual( SituationWindow.GetSelectedSubRegion.GetCurrentPhase.GetType, GetSituationType('moh_hundred_years_war').GetPhaseType('moh_hyw_truce') ) ), Or( ObjectsEqual( SituationWindow.GetSelectedSubRegion.GetCharacterParticipantGroup( GetPlayer ).Self, GetSituation('moh_hundred_years_war').GetTopParticipantGroupByKey('english_leader').Self ), And( ObjectsEqual( SituationWindow.GetSelectedSubRegion.GetCharacterParticipantGroup( GetPlayer ).Self, GetSituation('moh_hundred_years_war').GetTopParticipantGroupByKey('french_leader').Self ), ObjectsEqual( SituationWindow.GetSelectedSubRegion.GetCurrentPhase.GetType, GetSituationType('moh_hundred_years_war').GetPhaseType('moh_hyw_contention') ) ) ) ) )]"
 											onclick = "[OpenGameViewData( 'decision_detail', Decision.Self)]"
 
 											enabled = no
@@ -1141,12 +1140,6 @@ window = {
 
 											tooltip = "moh_hyw_tt_peace_privilege_disabled"
 											using = tooltip_se
-										}
-
-										icon = {
-											texture = "gfx/interface/icons/flat_icons/arrow.dds"
-											size = { 26 36 }
-											visible = "[ObjectsEqual( SituationWindow.GetSelectedSubRegion.GetCurrentPhase.GetType, GetSituationType( 'moh_hundred_years_war' ).GetPhaseType( 'moh_hyw_truce' ) )]"
 										}
 
 										spacer = {

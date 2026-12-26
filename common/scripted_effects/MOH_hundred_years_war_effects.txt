@@ -680,7 +680,6 @@ moh_hyw_french_victory_de_jure_effect = {
 	title:k_france = { set_de_jure_liege_title = title:e_france }
 	title:k_brittany = { set_de_jure_liege_title = title:e_france }
 	title:k_england = { set_de_jure_liege_title = title:e_britannia }
-	title:k_wales = { set_de_jure_liege_title = title:e_britannia }
 	title:k_scotland = { set_de_jure_liege_title = title:e_britannia }
 	title:k_ireland = { set_de_jure_liege_title = title:e_britannia }
 	if = {
@@ -711,9 +710,6 @@ MOH_france_england_union_effect = {
 	# 	set_de_jure_liege_title = title:e_angevin
 	# }
 	# title:k_england = {
-	# 	set_de_jure_liege_title = title:e_angevin
-	# }
-	# title:k_wales = {
 	# 	set_de_jure_liege_title = title:e_angevin
 	# }
 	# title:k_burgundy = {
@@ -855,18 +851,6 @@ MOH_Hundred_Years_War_struggle_de_jure_change_roman_effect = {
 				title_capital_county.title_province = { geographical_region = MOH_Hundred_Years_War_struggle_region }
 			}
 			set_de_jure_liege_title = title:e_byzantium
-		}
-	}
-	else_if = {
-		limit = {
-			has_title = title:e_western_roman_empire
-		}
-		every_kingdom = {
-			limit = {
-				is_titular = no
-				title_capital_county.title_province = { geographical_region = MOH_Hundred_Years_War_struggle_region }
-			}
-			set_de_jure_liege_title = title:e_western_roman_empire
 		}
 	}
 }

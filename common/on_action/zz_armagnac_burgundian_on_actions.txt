@@ -1,4 +1,4 @@
-# 勃艮第派与阿马尼亚克派内战触发钩子
+﻿ 勃艮第派与阿马尼亚克派内战触发钩子
 # 1) 根据游戏规则 ab_french_king_madness_rule（总是触发 / 仅 AI / 不触发），1392 年起按高概率触发「突发精神错乱」→「燃烧舞会」强制进入摄政；
 # 2) 无论法王为玩家或 AI，只要处于原生 regency 摄政状态，即触发摄政权之争与内战事件链。
 
@@ -31,10 +31,7 @@ zz_armagnac_burgundian_ai_madness_check = {
 			has_diarchy_type = regency
 		}
 		situation:moh_hundred_years_war ?= {
-			OR = {
-				situation_current_phase = moh_hyw_truce
-				situation_current_phase = moh_hyw_contention
-			}
+			situation_current_phase = moh_hyw_truce
 		}
 	}
 	effect = {
@@ -130,7 +127,6 @@ zz_ab_on_faction_leader_death = {
 		has_global_variable = ab_civil_war_started
 		NOT = { has_global_variable = ab_assassination_event_fired }
 		NOT = { has_global_variable = ab_civil_war_active }
-		death_reason = death_murder
 		OR = {
 			has_character_flag = ab_is_burgundian_leader
 			has_character_flag = ab_is_armagnac_leader
@@ -139,7 +135,13 @@ zz_ab_on_faction_leader_death = {
 	}
 	effect = {
 		set_global_variable = { name = ab_assassination_event_fired value = yes }
-		set_global_variable = { name = ab_assassination_succeeded value = yes }
+		if = {
+			limit = { death_reason = death_murder }
+			set_global_variable = { name = ab_assassination_succeeded value = yes }
+		}
+		else = {
+			set_global_variable = { name = ab_leader_died_other value = yes }
+		}
 		save_scope_as = ab_rival_leader
 		scope:killer ?= { save_scope_as = ab_assassin_actor }
 		title:k_france.holder = {
@@ -147,6 +149,57 @@ zz_ab_on_faction_leader_death = {
 				id = armagnac_burgundian.0004
 				days = 1
 			}
+		}
+	}
+}
+
+# 调解成功后，若摄政换人或法王身故后进入新摄政，重新触发 armagnac_burgundian.0003
+on_diarch_change = {
+	on_actions = { zz_ab_on_post_mediation_regency_reopen }
+}
+
+on_entered_diarchy = {
+	on_actions = { zz_ab_on_post_mediation_regency_reopen }
+}
+
+zz_ab_on_post_mediation_regency_reopen = {
+	trigger = {
+		exists = situation:moh_hundred_years_war
+		this = title:k_france.holder
+		is_landed = yes
+		has_diarchy_type = regency
+		has_global_variable = ab_mediation_succeeded
+		NOT = { has_global_variable = ab_assassination_event_fired }
+		NOT = { has_global_variable = ab_civil_war_active }
+		any_vassal = {
+			count >= 2
+			is_alive = yes
+			is_landed = yes
+			NOT = { government_has_flag = government_is_theocracy }
+		}
+		OR = {
+			# 法王更换并进入新的摄政
+			AND = {
+				exists = global_var:ab_mediated_king
+				NOT = { this = global_var:ab_mediated_king }
+			}
+			# 同一法王下摄政换人
+			AND = {
+				exists = diarch
+				OR = {
+					NOT = { exists = global_var:ab_mediated_regent }
+					NOT = { diarch = global_var:ab_mediated_regent }
+				}
+			}
+		}
+	}
+	effect = {
+		remove_global_variable = ab_mediation_succeeded
+		remove_global_variable = ab_mediated_king
+		remove_global_variable = ab_mediated_regent
+		trigger_event = {
+			id = armagnac_burgundian.0003
+			days = { 15 45 }
 		}
 	}
 }

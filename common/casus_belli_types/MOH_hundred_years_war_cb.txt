@@ -198,10 +198,9 @@ moh_hundred_years_war_english_invasion_cb = {
 	icon = duchy_conquest_cb
 	combine_into_one = yes
 	should_show_war_goal_subview = yes
-	mutually_exclusive_titles = { always = yes }
 	interface_priority = 85
 
-	target_titles = all
+	target_titles = neighbor_land
 	target_title_tier = duchy
 	target_de_jure_regions_above = yes
 	ignore_effect = change_title_holder
@@ -215,7 +214,10 @@ moh_hundred_years_war_english_invasion_cb = {
 
 	allowed_for_character = {
 		is_landed = yes
-		moh_hyw_is_english_trigger = yes
+		OR = {
+			moh_hyw_is_english_leader_trigger = yes
+			top_liege = { moh_hyw_is_english_leader_trigger = yes }
+		}
 		situation:moh_hundred_years_war ?= {
 			has_situation_top_phase_parameter = moh_unlocks_hyw_english_invasion_cb
 		}
@@ -223,7 +225,7 @@ moh_hundred_years_war_english_invasion_cb = {
 
 	allowed_against_character = {
 		is_landed = yes
-		moh_hyw_is_french_trigger = yes
+		moh_hyw_is_french_leader_trigger = yes
 		top_liege != scope:attacker.top_liege
 	}
 
@@ -260,7 +262,6 @@ moh_hundred_years_war_english_invasion_cb = {
 		}
 	}
 
-	ai_can_target_all_titles = { always = yes }
 	ai_score_mult = {
 		value = 1.5
 		add = common_cb_ai_score_mult_additive
@@ -376,10 +377,9 @@ moh_hundred_years_war_french_reconquest_cb = {
 	icon = individual_duchy_de_jure_cb
 	combine_into_one = yes
 	should_show_war_goal_subview = yes
-	mutually_exclusive_titles = { always = yes }
 	interface_priority = 85
 
-	target_titles = all
+	target_titles = neighbor_land
 	target_title_tier = duchy
 	target_de_jure_regions_above = yes
 	ignore_effect = change_title_holder
@@ -393,7 +393,10 @@ moh_hundred_years_war_french_reconquest_cb = {
 
 	allowed_for_character = {
 		is_landed = yes
-		moh_hyw_is_french_trigger = yes
+		OR = {
+			moh_hyw_is_french_leader_trigger = yes
+			top_liege = { moh_hyw_is_french_leader_trigger = yes }
+		}
 		situation:moh_hundred_years_war ?= {
 			has_situation_top_phase_parameter = moh_unlocks_hyw_french_reconquest_cb
 		}
@@ -401,7 +404,7 @@ moh_hundred_years_war_french_reconquest_cb = {
 
 	allowed_against_character = {
 		is_landed = yes
-		moh_hyw_is_english_trigger = yes
+		moh_hyw_is_english_leader_trigger = yes
 		top_liege != scope:attacker.top_liege
 	}
 
@@ -444,7 +447,6 @@ moh_hundred_years_war_french_reconquest_cb = {
 		}
 	}
 
-	ai_can_target_all_titles = { always = yes }
 	ai_score_mult = {
 		value = 1.5
 		add = common_cb_ai_score_mult_additive
@@ -941,6 +943,4 @@ moh_hyw_drive_english_out_cb = {
 			add_prestige_war_defender_effect = { PRESTIGE_VALUE = major_prestige_value }
 		}
 	}
-
-	ai_can_target_all_titles = { always = no }
 }

@@ -24,3 +24,19 @@ NanbokuchoShogunateDiarchTitle = {
 		localization_key = nanbokucho_diarch_title_shitsuji
 	}
 }
+
+# The petition UI must use the same recipient as the decision effect.
+NanbokuchoPetitionRecipientName = {
+	type = character
+	text = {
+		trigger = {
+			nanbokucho_is_south_trigger = yes
+			exists = title:k_nancho_throne.holder
+		}
+		localization_key = nanbokucho_petition_recipient_south_name
+	}
+	text = {
+		fallback = yes
+		localization_key = nanbokucho_petition_recipient_default_name
+	}
+}

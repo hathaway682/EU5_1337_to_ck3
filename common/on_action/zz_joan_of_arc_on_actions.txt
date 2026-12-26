@@ -9,6 +9,9 @@ zz_joan_of_arc_yearly_check = {
 	trigger = {
 		current_year >= 1400
 		exists = situation:moh_hundred_years_war
+		situation:moh_hundred_years_war ?= {
+			NOT = { situation_current_phase = moh_hyw_truce }
+		}
 		NOT = { exists = global_var:hchar_joan_of_arc }
 		NOT = { has_global_variable = joan_of_arc_chain_started }
 		this = title:k_france.holder
