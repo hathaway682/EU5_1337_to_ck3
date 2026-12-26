@@ -236,6 +236,23 @@ moh_hyw_set_side_effect = {
 		limit = { exists = scope:moh_hyw_situation }
 		recalculate_participant_group = scope:moh_hyw_situation
 	}
+	every_vassal_or_below = {
+		limit = { moh_hyw_is_leader_trigger = no }
+		if = {
+			limit = { moh_hyw_natural_side_is_$SIDE$_trigger = yes }
+			remove_variable = moh_hyw_side
+		}
+		else = {
+			set_variable = {
+				name = moh_hyw_side
+				value = flag:$SIDE$
+			}
+		}
+		if = {
+			limit = { exists = scope:moh_hyw_situation }
+			recalculate_participant_group = scope:moh_hyw_situation
+		}
+	}
 }
 
 # War hooks. Expects scope:attacker and scope:defender.

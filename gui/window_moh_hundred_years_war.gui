@@ -692,6 +692,8 @@ window = {
 							texture = "[SituationPhaseType.GetIcon]"
 							tooltip = "moh_hyw_ui_english_troyes_70_tt"
 
+							visible = "[Not(ObjectsEqual( SituationWindow.GetSelectedSubRegion.GetCurrentPhase.GetType, GetSituationType('moh_hundred_years_war').GetPhaseType('moh_hyw_union') )) ]"
+
 							background = {
 								texture = "gfx/interface/window_regency/regency_level_bg.dds"
 								margin = { 5 5 }
@@ -1263,9 +1265,6 @@ window = {
 							}
 						}
 
-						expand = {}
-					}
-
 					hbox = {
 						visible = "[GetVariableSystem.Exists( 'situation_endings' )]"
 						margin = { 0 12 }
@@ -1629,10 +1628,13 @@ window = {
 							}
 						}
 					}
+
+					expand = {}
 				}
 			}
 		}
 	}
+}
 
 	window_moh_hyw_participant_groups = {
 		datacontext = "[SituationWindow.AccessParticipantCharacterList]"

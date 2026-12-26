@@ -326,3 +326,36 @@ MOH_hyw_on_title_gain = {
 		}
 	}
 }
+
+# 封臣易主时自动将新封臣及其全部下级封臣同步至新领主阵营（英法双向）
+on_vassal_gained = {
+	on_actions = { moh_hyw_on_vassal_gained }
+}
+
+moh_hyw_on_vassal_gained = {
+	trigger = {
+		exists = situation:moh_hundred_years_war
+		exists = scope:vassal
+		moh_hyw_is_partisan_trigger = yes
+	}
+	effect = {
+		if = {
+			limit = { moh_hyw_is_english_trigger = yes }
+			scope:vassal = {
+				if = {
+					limit = { moh_hyw_is_leader_trigger = no }
+					moh_hyw_set_side_effect = { SIDE = english }
+				}
+			}
+		}
+		else_if = {
+			limit = { moh_hyw_is_french_trigger = yes }
+			scope:vassal = {
+				if = {
+					limit = { moh_hyw_is_leader_trigger = no }
+					moh_hyw_set_side_effect = { SIDE = french }
+				}
+			}
+		}
+	}
+}
