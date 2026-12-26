@@ -8174,13 +8174,28 @@ bri_guy_xii_laval = {
 }
 
 bri_janed_penthievre = {
+	# MB+ attributes at 1337.4.1, character 455753.
+	martial = 5
+	diplomacy = 5
+	stewardship = 8
+	intrigue = 6
+	trait = deceitful
+	trait = education_learning_3
 	female = yes
 	name = "eu5_cultural_name_joanna.breton_dialect"
 		dynasty_house = house_dreux
 	culture = breton
 	religion = catholic
 	father = bri_guy_vii_limoges
-	1324.1.1 = { birth = yes }
+	1319.1.1 = { birth = yes }
+	1329.1.1 = {
+		effect = {
+			if = {
+				limit = { character:fra_philip_vi_valois ?= { is_alive = yes } }
+				set_relation_friend = { reason = friend_generic_history target = character:fra_philip_vi_valois }
+			}
+		}
+	}
 	1340.1.1 = { add_spouse = bri_charles_chatillon }
 }
 
@@ -19988,6 +20003,14 @@ eng_henry_grosmont = {
 	father = eng_henry_lancaster
 	mother = eng_maud_de_chaworth
 	1310.1.1 = { birth = yes }
+	1334.1.2 = {
+		effect = {
+			if = {
+				limit = { character:eng_edward_iii ?= { is_alive = yes } }
+				set_relation_friend = { reason = friend_generic_history target = character:eng_edward_iii }
+			}
+		}
+	}
 }
 
 eng_henry_i = {
@@ -20980,12 +21003,21 @@ eng_william_ii_rufus = {
 }
 
 eng_william_montague = {
+	# MB+ character 420021 (no attributes or traits in MB+).
 	name = "name_william"
 		dynasty = montagu_dynasty
 	father = mb_eng_william_montagu_sr
 	culture = english
 	religion = catholic
 	1301.1.1 = { birth = yes }
+	1330.1.1 = {
+		effect = {
+			if = {
+				limit = { character:eng_edward_iii ?= { is_alive = yes } }
+				set_relation_friend = { reason = friend_generic_history target = character:eng_edward_iii }
+			}
+		}
+	}
 }
 
 eng_william_montague_2nd = {
