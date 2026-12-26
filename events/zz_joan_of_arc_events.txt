@@ -62,6 +62,10 @@ joan_of_arc.5350 = {
 	immediate = {
 		set_global_variable = { name = hchar_joan_of_arc value = yes }
 		save_scope_as = joan_liege
+		if = {
+			limit = { NOT = { any_owned_story = { type = story_joan_of_arc } } }
+			create_story = story_joan_of_arc
+		}
 
 		# 出身地与基础人设参考模组历史回响贞德（b_chaumont = 栋雷米附近）
 		# 初始为平民出身，若触发 5373 并选择册封则正式纳入 d'Arc 家族（呼应 CK2 5373.C 与史实 1429 赐爵）
@@ -168,6 +172,10 @@ joan_of_arc.5353 = {
 		animation = personality_zealous
 	}
 
+	trigger = {
+		any_owned_story = { type = story_joan_of_arc }
+	}
+
 	option = {
 		name = joan_of_arc.5353.a
 		custom_tooltip = joan_of_arc.5353.a.tt
@@ -206,6 +214,9 @@ joan_of_arc.5355 = {
 	title = joan_of_arc.5355.t
 	desc = joan_of_arc.5355.desc
 	theme = realm
+	trigger = {
+		any_owned_story = { type = story_joan_of_arc }
+	}
 	override_background = { reference = council_chamber }
 
 	left_portrait = {
@@ -316,6 +327,9 @@ joan_of_arc.5357 = {
 	title = joan_of_arc.5357.t
 	desc = joan_of_arc.5357.desc
 	theme = faith
+	trigger = {
+		any_owned_story = { type = story_joan_of_arc }
+	}
 	override_background = { reference = bedchamber }
 
 	left_portrait = {
@@ -563,6 +577,9 @@ joan_of_arc.5364 = {
 	title = joan_of_arc.5364.t
 	desc = joan_of_arc.5364.desc
 	theme = faith
+	trigger = {
+		any_owned_story = { type = story_joan_of_arc }
+	}
 	override_background = { reference = temple }
 
 	left_portrait = {
@@ -614,6 +631,9 @@ joan_of_arc.5366 = {
 	title = joan_of_arc.5366.t
 	desc = joan_of_arc.5366.desc
 	theme = war
+	trigger = {
+		any_owned_story = { type = story_joan_of_arc }
+	}
 	override_background = { reference = throne_room }
 
 	left_portrait = {
@@ -724,6 +744,9 @@ joan_of_arc.5368 = {
 	title = joan_of_arc.5368.t
 	desc = joan_of_arc.5368.desc
 	theme = faith
+	trigger = {
+		any_owned_story = { type = story_joan_of_arc }
+	}
 	override_background = { reference = council_chamber }
 
 	left_portrait = {
@@ -864,6 +887,9 @@ joan_of_arc.5370 = {
 	title = joan_of_arc.5370.t
 	desc = joan_of_arc.5370.desc
 	theme = faith
+	trigger = {
+		any_owned_story = { type = story_joan_of_arc }
+	}
 	override_background = { reference = temple }
 
 	left_portrait = {
@@ -963,6 +989,9 @@ joan_of_arc.5373 = {
 	title = joan_of_arc.5373.t
 	desc = joan_of_arc.5373.desc
 	theme = realm
+	trigger = {
+		any_owned_story = { type = story_joan_of_arc }
+	}
 	override_background = { reference = council_chamber }
 
 	left_portrait = {
@@ -1118,6 +1147,9 @@ joan_of_arc.5382 = {
 	title = joan_of_arc.5382.t
 	desc = joan_of_arc.5382.desc
 	theme = marriage
+	trigger = {
+		any_owned_story = { type = story_joan_of_arc }
+	}
 	override_background = { reference = courtyard }
 
 	left_portrait = {
@@ -1176,6 +1208,9 @@ joan_of_arc.5385 = {
 	title = joan_of_arc.5385.t
 	desc = joan_of_arc.5385.desc
 	theme = family
+	trigger = {
+		any_owned_story = { type = story_joan_of_arc }
+	}
 	override_background = { reference = bedchamber }
 
 	left_portrait = {
@@ -1223,6 +1258,9 @@ joan_of_arc.5391 = {
 	title = joan_of_arc.5391.t
 	desc = joan_of_arc.5391.desc
 	theme = faith
+	trigger = {
+		any_owned_story = { type = story_joan_of_arc }
+	}
 	override_background = { reference = temple }
 
 	left_portrait = {
@@ -1268,6 +1306,9 @@ joan_of_arc.5392 = {
 	title = joan_of_arc.5392.t
 	desc = joan_of_arc.5392.desc
 	theme = faith
+	trigger = {
+		any_owned_story = { type = story_joan_of_arc }
+	}
 	override_background = { reference = dungeon }
 
 	left_portrait = {
@@ -1351,6 +1392,17 @@ joan_of_arc.5394 = {
 
 	option = {
 		name = joan_of_arc.5394.a
+		set_global_variable = { name = joan_of_arc_chain_ended value = yes }
+		every_owned_story = {
+			limit = { type = story_joan_of_arc }
+			end_story = yes
+		}
+		title:k_france.holder ?= {
+			every_owned_story = {
+				limit = { type = story_joan_of_arc }
+				end_story = yes
+			}
+		}
 		scope:joan_of_arc_char = {
 			death = {
 				death_reason = death_burned
@@ -1485,8 +1537,23 @@ joan_of_arc.5398 = {
 		animation = personality_content
 	}
 
+	trigger = {
+		any_owned_story = { type = story_joan_of_arc }
+	}
+
 	option = {
 		name = joan_of_arc.5398.a
+		set_global_variable = { name = joan_of_arc_chain_ended value = yes }
+		every_owned_story = {
+			limit = { type = story_joan_of_arc }
+			end_story = yes
+		}
+		title:k_france.holder ?= {
+			every_owned_story = {
+				limit = { type = story_joan_of_arc }
+				end_story = yes
+			}
+		}
 		if = {
 			limit = {
 				has_dlc_feature = legends

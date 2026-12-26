@@ -1,4 +1,4 @@
-﻿amespace = wotr
+﻿namespace = wotr
 
 ### 玫瑰战争与瓦特·泰勒起义事件链 ############################################
 # 0001  英王：册封约克公爵并建立约克支系（house_york）
@@ -222,6 +222,10 @@ wotr.0101 = {
 		save_scope_as = wotr_england_king
 		wotr_spawn_wat_tyler_effect = yes
 		wotr_start_wat_tyler_faction_effect = yes
+		trigger_event = {
+			id = wotr.0115
+			days = { 10 25 }
+		}
 		if = {
 			limit = { is_ai = no }
 			trigger_event = {
@@ -314,6 +318,14 @@ wotr.0102 = {
 				name = wotr_wat_tyler_camp
 				value = primary_title
 			}
+			set_global_variable = {
+				name = wotr_last_tyler_leader
+				value = root
+			}
+		}
+		if = {
+			limit = { NOT = { any_owned_story = { type = story_wotr_wat_tyler_rebel } } }
+			create_story = story_wotr_wat_tyler_rebel
 		}
 		if = {
 			limit = { NOT = { has_trait = peasant_leader } }
@@ -338,6 +350,10 @@ wotr.0102 = {
 				scope:wat_tyler_char = { is_alive = yes }
 			}
 			scope:wat_tyler_char = {
+				every_owned_story = {
+					limit = { type = story_wotr_wat_tyler_rebel }
+					end_story = yes
+				}
 				if = {
 					limit = {
 						exists = primary_title
@@ -390,6 +406,7 @@ wotr.0103 = {
 	trigger = {
 		this = title:k_england.holder
 		NOT = { has_global_variable = wotr_wat_tyler_resolved }
+		any_owned_story = { type = story_wotr_wat_tyler_crown }
 	}
 
 	immediate = {
@@ -482,7 +499,7 @@ wotr.0103 = {
 		ai_chance = { base = 35 }
 	}
 
-	# C：颁发特许状，妥协减税
+	# C：颁发特许状，妥协减税（若面对玩家泰勒则跳过外交挑战直接发邀约 0108；若发起方为玩家且对方为 AI 则跑外交挑战，失败起义照常开战）
 	option = {
 		name = wotr.0103.c
 		if = {
@@ -496,20 +513,63 @@ wotr.0103 = {
 					limit = { has_variable = wotr_parley_is_trap }
 					remove_variable = wotr_parley_is_trap
 				}
+				if = {
+					limit = { has_variable = wotr_parley_after_london }
+					remove_variable = wotr_parley_after_london
+				}
 				trigger_event = {
 					id = wotr.0108
 					days = 1
 				}
 			}
 		}
+		else_if = {
+			limit = {
+				is_ai = no
+				exists = scope:wat_tyler_holder
+			}
+			duel = {
+				skill = diplomacy
+				target = scope:wat_tyler_holder
+				50 = {
+					desc = wotr.0103.c.success
+					compare_modifier = {
+						value = scope:duel_value
+						multiplier = 3.5
+						min = -49
+					}
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = wotr.0103.c.success
+						left_icon = scope:wat_tyler_holder
+					}
+					wotr_grant_concession_rewards_effect = { AFTER_LONDON = no }
+				}
+				50 = {
+					desc = wotr.0103.c.failure
+					compare_modifier = {
+						value = scope:duel_value
+						multiplier = -3.5
+						min = -49
+					}
+					send_interface_toast = {
+						type = event_toast_effect_bad
+						title = wotr.0103.c.failure
+						left_icon = scope:wat_tyler_holder
+					}
+					random_targeting_faction = {
+						limit = {
+							faction_type = wotr_wat_tyler_faction
+							faction_is_at_war = no
+						}
+						faction_start_war = { title = scope:target_title }
+					}
+				}
+			}
+		}
 		else = {
 			custom_tooltip = wotr.0103.c.tt
-			add_character_modifier = {
-				modifier = wotr_wat_tyler_tax_concessions_modifier
-				years = 10
-			}
-			add_prestige = -150
-			wotr_finish_wat_tyler_effect = { UNPUNISHED = yes TREACHEROUS = no }
+			wotr_grant_concession_rewards_effect = { AFTER_LONDON = no }
 		}
 
 		ai_chance = { base = 20 }
@@ -585,6 +645,17 @@ wotr.0105 = {
 		animation = worry
 	}
 
+	immediate = {
+		if = {
+			limit = { exists = global_var:wotr_last_tyler_leader }
+			global_var:wotr_last_tyler_leader = { save_scope_as = wat_tyler_holder }
+		}
+		else_if = {
+			limit = { exists = global_var:wotr_wat_tyler_camp.holder }
+			global_var:wotr_wat_tyler_camp.holder = { save_scope_as = wat_tyler_holder }
+		}
+	}
+
 	option = {
 		name = wotr.0105.a
 		custom_tooltip = wotr.0105.a.tt
@@ -606,6 +677,17 @@ wotr.0106 = {
 	right_portrait = {
 		character = title:k_england.holder
 		animation = personality_honorable
+	}
+
+	immediate = {
+		if = {
+			limit = { exists = global_var:wotr_last_tyler_leader }
+			global_var:wotr_last_tyler_leader = { save_scope_as = wat_tyler_holder }
+		}
+		else_if = {
+			limit = { exists = global_var:wotr_wat_tyler_camp.holder }
+			global_var:wotr_wat_tyler_camp.holder = { save_scope_as = wat_tyler_holder }
+		}
 	}
 
 	option = {
@@ -634,6 +716,11 @@ wotr.0107 = {
 		is_alive = yes
 		NOT = { has_global_variable = wotr_wat_tyler_resolved }
 		exists = scope:wotr_england_king
+		any_owned_story = { type = story_wotr_wat_tyler_rebel }
+	}
+
+	immediate = {
+		save_scope_as = wat_tyler_holder
 	}
 
 	# A：密谋脱身（困难）
@@ -650,9 +737,18 @@ wotr.0107 = {
 					min = -25
 				}
 				add_prestige = 150
+				save_scope_as = wotr_escaped_tyler
 				scope:wotr_england_king = {
+					send_interface_toast = {
+						type = event_toast_effect_bad
+						title = wotr.0107.king_escaped.t
+						left_icon = scope:wotr_escaped_tyler
+					}
 					random_targeting_faction = {
-						limit = { faction_type = wotr_wat_tyler_faction }
+						limit = {
+							faction_type = wotr_wat_tyler_faction
+							faction_is_at_war = no
+						}
 						faction_start_war = { title = scope:target_title }
 					}
 				}
@@ -665,6 +761,10 @@ wotr.0107 = {
 					min = -40
 				}
 				save_scope_as = wotr_slain_tyler
+				set_global_variable = {
+					name = wotr_last_tyler_leader
+					value = this
+				}
 				scope:wotr_england_king = {
 					scope:wotr_slain_tyler = {
 						death = {
@@ -692,9 +792,18 @@ wotr.0107 = {
 					min = -25
 				}
 				add_prestige = 150
+				save_scope_as = wotr_escaped_tyler
 				scope:wotr_england_king = {
+					send_interface_toast = {
+						type = event_toast_effect_bad
+						title = wotr.0107.king_escaped.t
+						left_icon = scope:wotr_escaped_tyler
+					}
 					random_targeting_faction = {
-						limit = { faction_type = wotr_wat_tyler_faction }
+						limit = {
+							faction_type = wotr_wat_tyler_faction
+							faction_is_at_war = no
+						}
 						faction_start_war = { title = scope:target_title }
 					}
 				}
@@ -707,6 +816,10 @@ wotr.0107 = {
 					min = -40
 				}
 				save_scope_as = wotr_slain_tyler
+				set_global_variable = {
+					name = wotr_last_tyler_leader
+					value = this
+				}
 				scope:wotr_england_king = {
 					scope:wotr_slain_tyler = {
 						death = {
@@ -742,9 +855,14 @@ wotr.0108 = {
 		is_alive = yes
 		NOT = { has_global_variable = wotr_wat_tyler_resolved }
 		exists = scope:wotr_england_king
+		any_owned_story = { type = story_wotr_wat_tyler_rebel }
 	}
 
-	# A：接受条件，赴约会面（隐藏分支：若是诱杀则立刻跳转 0107；若是真妥协则兑现减税并结束派系）
+	immediate = {
+		save_scope_as = wat_tyler_holder
+	}
+
+	# A：接受条件，赴约会面（隐藏分支：若是诱杀则立刻跳转 0107；若是真妥协则兑现减税与重赏并结束派系）
 	option = {
 		name = wotr.0108.a
 		custom_tooltip = wotr.0108.a.tt
@@ -752,29 +870,50 @@ wotr.0108 = {
 			if = {
 				limit = { has_variable = wotr_parley_is_trap }
 				remove_variable = wotr_parley_is_trap
+				if = {
+					limit = { has_variable = wotr_parley_after_london }
+					remove_variable = wotr_parley_after_london
+				}
 				trigger_event = {
 					id = wotr.0107
 				}
 			}
-			else = {
-				add_prestige = 150
-				scope:wotr_england_king = {
-					add_character_modifier = {
-						modifier = wotr_wat_tyler_tax_concessions_modifier
-						years = 10
-					}
-					add_prestige = -150
-				}
+			else_if = {
+				limit = { has_variable = wotr_parley_after_london }
+				remove_variable = wotr_parley_after_london
+				wotr_grant_concession_rewards_effect = { AFTER_LONDON = yes }
 				send_interface_toast = {
+					type = event_toast_effect_good
 					title = wotr.0108.a.honored_toast
 					left_icon = scope:wotr_england_king
 				}
-				wotr_finish_wat_tyler_effect = { UNPUNISHED = yes TREACHEROUS = no }
+				scope:wotr_england_king = {
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = wotr.0108.a.king_honored_toast
+						left_icon = scope:wat_tyler_holder
+					}
+				}
+			}
+			else = {
+				wotr_grant_concession_rewards_effect = { AFTER_LONDON = no }
+				send_interface_toast = {
+					type = event_toast_effect_good
+					title = wotr.0108.a.honored_toast
+					left_icon = scope:wotr_england_king
+				}
+				scope:wotr_england_king = {
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = wotr.0108.a.king_honored_toast
+						left_icon = scope:wat_tyler_holder
+					}
+				}
 			}
 		}
 	}
 
-	# B：拒不妥协，起兵争独立
+	# B：拒不妥协，起兵争独立（若已在交战则战事继续）
 	option = {
 		name = wotr.0108.b
 		custom_tooltip = wotr.0108.b.tt
@@ -783,10 +922,22 @@ wotr.0108 = {
 				limit = { has_variable = wotr_parley_is_trap }
 				remove_variable = wotr_parley_is_trap
 			}
+			if = {
+				limit = { has_variable = wotr_parley_after_london }
+				remove_variable = wotr_parley_after_london
+			}
 		}
 		scope:wotr_england_king = {
+			send_interface_toast = {
+				type = event_toast_effect_bad
+				title = wotr.0108.b.refused_toast
+				left_icon = scope:wat_tyler_holder
+			}
 			random_targeting_faction = {
-				limit = { faction_type = wotr_wat_tyler_faction }
+				limit = {
+					faction_type = wotr_wat_tyler_faction
+					faction_is_at_war = no
+				}
 				faction_start_war = { title = scope:target_title }
 			}
 		}
@@ -889,6 +1040,477 @@ wotr.0201 = {
 		}
 
 		ai_chance = { base = 40 }
+	}
+}
+
+# 0110 — 约翰·鲍尔加入营地（若罗拉德派未启用则同步启用）
+wotr.0110 = {
+	type = character_event
+	title = wotr.0110.t
+	desc = wotr.0110.desc
+	theme = faith
+	override_background = { reference = army_camp }
+
+	left_portrait = {
+		character = root
+		animation = pondering
+	}
+	right_portrait = {
+		character = scope:john_ball_char
+		animation = personality_zealous
+	}
+
+	trigger = {
+		is_alive = yes
+		has_global_variable = wotr_wat_tyler_active
+		NOT = { has_global_variable = wotr_wat_tyler_resolved }
+		NOT = { has_global_variable = wotr_john_ball_spawned }
+		any_owned_story = { type = story_wotr_wat_tyler_rebel }
+	}
+
+	immediate = {
+		set_global_variable = { name = wotr_john_ball_spawned value = yes }
+		wotr_spawn_john_ball_effect = yes
+	}
+
+	# A：接纳他留在营地（不改信，解锁两个决议）
+	option = {
+		name = wotr.0110.a
+		custom_tooltip = wotr.0110.unlock_decisions.tt
+		set_variable = { name = wotr_lollard_decisions_unlocked value = yes }
+		set_global_variable = { name = wotr_lollard_decisions_unlocked_global value = yes }
+		scope:john_ball_char ?= {
+			add_opinion = {
+				target = root
+				modifier = grateful_opinion
+				opinion = 35
+			}
+		}
+		ai_chance = { base = 55 }
+	}
+
+	# B：接纳他并一同改信罗拉德派（解锁两个决议）
+	option = {
+		name = wotr.0110.b
+		custom_tooltip = wotr.0110.unlock_decisions.tt
+		set_variable = { name = wotr_lollard_decisions_unlocked value = yes }
+		set_global_variable = { name = wotr_lollard_decisions_unlocked_global value = yes }
+		set_character_faith = faith:lollard
+		add_piety = 250
+		scope:john_ball_char ?= {
+			add_opinion = {
+				target = root
+				modifier = grateful_opinion
+				opinion = 60
+			}
+		}
+		ai_chance = { base = 25 }
+	}
+
+	# C：拒绝接纳，将他逐出营地
+	option = {
+		name = wotr.0110.c
+		add_piety = 50
+		scope:john_ball_char ?= {
+			add_opinion = {
+				target = root
+				modifier = angry_opinion
+				opinion = -30
+			}
+			remove_from_court = yes
+		}
+		ai_chance = { base = 20 }
+	}
+}
+
+# 0111 — 攻克伦敦（英王视角：处决掌玺大臣与财政总管、建筑降级、控制力清零，并开启第二次谈判）
+wotr.0111 = {
+	type = character_event
+	title = wotr.0111.t
+	desc = wotr.0111.desc
+	theme = war
+	override_background = { reference = burning_building }
+
+	left_portrait = {
+		character = root
+		animation = shock
+	}
+	right_portrait = {
+		character = scope:wat_tyler_holder
+		animation = anger
+	}
+
+	trigger = {
+		is_alive = yes
+		this = title:k_england.holder
+		NOT = { has_global_variable = wotr_wat_tyler_resolved }
+		any_owned_story = { type = story_wotr_wat_tyler_crown }
+	}
+
+	immediate = {
+		save_scope_as = wotr_england_king
+		if = {
+			limit = { exists = global_var:wotr_wat_tyler_camp.holder }
+			global_var:wotr_wat_tyler_camp.holder = { save_scope_as = wat_tyler_holder }
+		}
+		if = {
+			limit = {
+				exists = cp:councillor_chancellor
+				cp:councillor_chancellor = {
+					is_alive = yes
+					NOT = { this = root }
+				}
+			}
+			cp:councillor_chancellor = {
+				save_scope_as = executed_chancellor
+				death = {
+					death_reason = death_execution
+					killer = scope:wat_tyler_holder
+				}
+			}
+		}
+		if = {
+			limit = {
+				exists = cp:councillor_steward
+				cp:councillor_steward = {
+					is_alive = yes
+					NOT = { this = root }
+				}
+			}
+			cp:councillor_steward = {
+				save_scope_as = executed_steward
+				death = {
+					death_reason = death_execution
+					killer = scope:wat_tyler_holder
+				}
+			}
+		}
+		title:c_middlesex = {
+			change_county_control = -100
+		}
+		if = {
+			limit = { exists = title:b_london.title_province }
+			title:b_london.title_province = {
+				destroy_random_building_variable_effect = yes
+				destroy_random_building_effect = yes
+			}
+		}
+		else = {
+			title:c_middlesex.title_province = {
+				destroy_random_building_variable_effect = yes
+				destroy_random_building_effect = yes
+			}
+		}
+	}
+
+	# A：再次假意和谈，设伏除掉起义首领
+	option = {
+		name = wotr.0111.a
+		if = {
+			limit = {
+				exists = scope:wat_tyler_holder
+				scope:wat_tyler_holder = { is_ai = no }
+			}
+			custom_tooltip = wotr.0103.a.player.tt
+			scope:wat_tyler_holder = {
+				set_variable = {
+					name = wotr_parley_is_trap
+					value = yes
+				}
+				set_variable = {
+					name = wotr_parley_after_london
+					value = yes
+				}
+				trigger_event = {
+					id = wotr.0108
+					days = 1
+				}
+			}
+		}
+		else_if = {
+			limit = { exists = scope:wat_tyler_holder }
+			duel = {
+				skill = intrigue
+				target = scope:wat_tyler_holder
+				55 = {
+					desc = wotr.0103.a.success
+					compare_modifier = {
+						value = scope:duel_value
+						multiplier = 3
+						min = -35
+					}
+					add_prestige = -100
+					scope:wat_tyler_holder = {
+						death = {
+							death_reason = death_murder
+							killer = root
+						}
+					}
+					wotr_finish_wat_tyler_effect = { UNPUNISHED = no TREACHEROUS = yes }
+				}
+				45 = {
+					desc = wotr.0103.a.failure
+					compare_modifier = {
+						value = scope:duel_value
+						multiplier = -3
+						min = -35
+					}
+					add_prestige = -150
+				}
+			}
+		}
+		ai_chance = { base = 45 }
+	}
+
+	# B：继续作战，誓死夺回伦敦
+	option = {
+		name = wotr.0111.b
+		add_prestige = -100
+		ai_chance = { base = 25 }
+	}
+
+	# C：在更大代价下再次提出妥协
+	option = {
+		name = wotr.0111.c
+		if = {
+			limit = {
+				exists = scope:wat_tyler_holder
+				scope:wat_tyler_holder = { is_ai = no }
+			}
+			custom_tooltip = wotr.0103.c.player.tt
+			scope:wat_tyler_holder = {
+				if = {
+					limit = { has_variable = wotr_parley_is_trap }
+					remove_variable = wotr_parley_is_trap
+				}
+				set_variable = {
+					name = wotr_parley_after_london
+					value = yes
+				}
+				trigger_event = {
+					id = wotr.0108
+					days = 1
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				is_ai = no
+				exists = scope:wat_tyler_holder
+			}
+			duel = {
+				skill = diplomacy
+				target = scope:wat_tyler_holder
+				50 = {
+					desc = wotr.0111.c.success
+					compare_modifier = {
+						value = scope:duel_value
+						multiplier = 3.5
+						min = -49
+					}
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = wotr.0111.c.success
+						left_icon = scope:wat_tyler_holder
+					}
+					wotr_grant_concession_rewards_effect = { AFTER_LONDON = yes }
+				}
+				50 = {
+					desc = wotr.0111.c.failure
+					compare_modifier = {
+						value = scope:duel_value
+						multiplier = -3.5
+						min = -49
+					}
+					send_interface_toast = {
+						type = event_toast_effect_bad
+						title = wotr.0111.c.failure
+						left_icon = scope:wat_tyler_holder
+					}
+				}
+			}
+		}
+		else = {
+			custom_tooltip = wotr.0111.c.tt
+			wotr_grant_concession_rewards_effect = { AFTER_LONDON = yes }
+		}
+		ai_chance = { base = 30 }
+	}
+}
+
+# 0112 — 攻克伦敦（起义领袖视角：获金钱与威望）
+wotr.0112 = {
+	type = character_event
+	title = wotr.0112.t
+	desc = wotr.0112.desc
+	theme = war
+	override_background = { reference = burning_building }
+
+	left_portrait = {
+		character = root
+		animation = personality_bold
+	}
+	right_portrait = {
+		character = scope:wotr_england_king
+		animation = worry
+	}
+
+	trigger = {
+		is_alive = yes
+		NOT = { has_global_variable = wotr_wat_tyler_resolved }
+		any_owned_story = { type = story_wotr_wat_tyler_rebel }
+	}
+
+	option = {
+		name = wotr.0112.a
+		add_gold = 250
+		add_prestige = 300
+	}
+}
+
+# 0115 — 隐藏转递：把约翰·鲍尔加入事件发给当前实际营地领袖（兼容 0102 玩家接管）
+wotr.0115 = {
+	hidden = yes
+
+	trigger = {
+		has_global_variable = wotr_wat_tyler_active
+		NOT = { has_global_variable = wotr_wat_tyler_resolved }
+		NOT = { has_global_variable = wotr_john_ball_spawned }
+		exists = global_var:wotr_wat_tyler_camp.holder
+	}
+
+	immediate = {
+		global_var:wotr_wat_tyler_camp.holder = {
+			trigger_event = {
+				id = wotr.0110
+			}
+		}
+	}
+}
+
+# 0120 — 罗拉德决议：传播信仰（参照 hasan_sabbah.1010）
+wotr.0120 = {
+	type = character_event
+	title = wotr.0120.t
+	desc = wotr.0120.desc
+	theme = faith
+	override_background = { reference = market }
+
+	left_portrait = {
+		character = root
+		animation = personality_zealous
+	}
+
+	trigger = {
+		any_owned_story = { type = story_wotr_wat_tyler_rebel }
+	}
+
+	option = {
+		name = wotr.0120.a
+		duel = {
+			skills = { learning diplomacy }
+			value = medium_skill_rating
+			50 = {
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = 3.5
+					min = -49
+				}
+				send_interface_toast = {
+					type = event_toast_effect_good
+					title = wotr.0120.a.win
+					left_icon = root
+					add_piety = 75
+					scope:location = {
+						set_county_faith = faith:lollard
+					}
+				}
+			}
+			50 = {
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = -3.5
+					min = -49
+				}
+				send_interface_toast = {
+					type = event_toast_effect_bad
+					title = wotr.0120.a.lose
+					left_icon = root
+					scope:location = {
+						add_county_modifier = {
+							modifier = tougher_to_convert
+							years = 5
+						}
+					}
+				}
+			}
+		}
+		ai_chance = { base = 100 }
+	}
+}
+
+# 0121 — 罗拉德决议：煽动当地民众（参照 hasan_sabbah.1040）
+wotr.0121 = {
+	type = character_event
+	title = wotr.0121.t
+	desc = wotr.0121.desc
+	theme = intrigue
+	override_background = { reference = market }
+
+	left_portrait = {
+		character = root
+		animation = schadenfreude
+	}
+
+	trigger = {
+		any_owned_story = { type = story_wotr_wat_tyler_rebel }
+	}
+
+	option = {
+		name = wotr.0121.a
+		duel = {
+			skills = { intrigue learning }
+			value = high_skill_rating
+			50 = {
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = 3.5
+					min = -49
+				}
+				send_interface_toast = {
+					type = event_toast_effect_good
+					title = wotr.0121.a.win
+					left_icon = root
+					add_prestige = 100
+					scope:location = {
+						add_county_modifier = {
+							modifier = wotr_lollard_populace_agitated_modifier
+							years = 10
+						}
+						change_county_control = -25
+					}
+				}
+			}
+			50 = {
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = -3.5
+					min = -49
+				}
+				send_interface_toast = {
+					type = event_toast_effect_bad
+					title = wotr.0121.a.lose
+					left_icon = root
+					scope:location = {
+						add_county_modifier = {
+							modifier = tougher_to_convert
+							years = 5
+						}
+					}
+				}
+			}
+		}
+		ai_chance = { base = 100 }
 	}
 }
 

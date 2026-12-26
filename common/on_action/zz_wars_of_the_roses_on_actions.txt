@@ -1,9 +1,15 @@
-﻿ 玫瑰战争与瓦特·泰勒起义触发钩子
+﻿# 玫瑰战争与瓦特·泰勒起义触发钩子
 
 on_title_gain = {
 	on_actions = {
 		wotr_on_york_created
 		wotr_on_wat_tyler_camp_inherited
+	}
+}
+
+on_siege_completion = {
+	on_actions = {
+		wotr_on_london_occupied
 	}
 }
 
@@ -51,9 +57,24 @@ wotr_on_wat_tyler_camp_inherited = {
 		exists = title:k_england.holder
 	}
 	effect = {
+		set_global_variable = {
+			name = wotr_last_tyler_leader
+			value = root
+		}
+		if = {
+			limit = { has_global_variable = wotr_lollard_decisions_unlocked_global }
+			set_variable = {
+				name = wotr_lollard_decisions_unlocked
+				value = yes
+			}
+		}
 		if = {
 			limit = { NOT = { has_trait = peasant_leader } }
 			add_trait = peasant_leader
+		}
+		if = {
+			limit = { NOT = { any_owned_story = { type = story_wotr_wat_tyler_rebel } } }
+			create_story = story_wotr_wat_tyler_rebel
 		}
 		title:k_england.holder = {
 			random_targeting_faction = {
@@ -65,6 +86,51 @@ wotr_on_wat_tyler_camp_inherited = {
 						join_faction_skip_check = scope:wotr_tyler_faction
 					}
 				}
+			}
+		}
+	}
+}
+
+# 起义军攻占伦敦（c_middlesex / b_london）：处决掌玺大臣与财政总管、降级伦敦随机建筑、清零控制力、提升兰开斯特倾向并开启第二次谈判
+wotr_on_london_occupied = {
+	trigger = {
+		has_global_variable = wotr_wat_tyler_active
+		NOT = { has_global_variable = wotr_wat_tyler_resolved }
+		NOT = { has_global_variable = wotr_london_sacked }
+		OR = {
+			scope:county ?= title:c_middlesex
+			scope:barony ?= title:b_london
+		}
+		exists = title:k_england.holder
+		exists = global_var:wotr_wat_tyler_camp.holder
+		OR = {
+			this = global_var:wotr_wat_tyler_camp.holder
+			scope:war ?= {
+				using_cb = wotr_wat_tyler_war
+				is_attacker = root
+			}
+		}
+	}
+	effect = {
+		set_global_variable = { name = wotr_london_sacked value = yes }
+		global_var:wotr_wat_tyler_camp.holder = {
+			save_scope_as = wat_tyler_holder
+			set_global_variable = {
+				name = wotr_last_tyler_leader
+				value = this
+			}
+		}
+		title:k_england.holder = {
+			save_scope_as = wotr_england_king
+			trigger_event = {
+				id = wotr.0111
+				days = 1
+			}
+		}
+		scope:wat_tyler_holder = {
+			trigger_event = {
+				id = wotr.0112
+				days = 1
 			}
 		}
 	}

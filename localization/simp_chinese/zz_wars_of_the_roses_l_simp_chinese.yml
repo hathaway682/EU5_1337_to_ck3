@@ -2,6 +2,12 @@
  # 支系名
  house_york_name: "约克"
 
+ # 故事周期
+ story_wotr_wat_tyler_rebel: "英格兰农民起义"
+ story_wotr_wat_tyler_rebel_desc: "不堪重税与苛役的乡民已经集结在我的营地周围。这场起义将一路走向伦敦，直至王室作出回应。"
+ story_wotr_wat_tyler_crown: "肯特与埃塞克斯叛乱"
+ story_wotr_wat_tyler_crown_desc: "东南各郡的农夫揭竿而起，正向伦敦逼近。我必须尽快决定如何应对这场威胁王座的风暴。"
+
  # 游戏规则
  rule_wotr_lancaster_usurpation_rule: "瓦特·泰勒起义与兰开斯特篡位"
  setting_wotr_lancaster_usurpation_always: "总是触发"
@@ -23,6 +29,8 @@
  wotr_wat_tyler_unrest_modifier: "农民起义骚动"
  wotr_wat_tyler_aftermath_modifier: "王权受辱"
  wotr_wat_tyler_tax_concessions_modifier: "减税妥协"
+ wotr_wat_tyler_tax_concessions_severe_modifier: "城下减税妥协"
+ wotr_lollard_populace_agitated_modifier: "民众受到煽动"
  wotr_disgraced_after_france_modifier: "失地失能"
 
  # 军队与 CB
@@ -46,7 +54,8 @@
  wotr_lancaster_claimant_faction_name: "兰开斯特宣称派系"
  wotr_lancaster_claimant_faction_desc: "围绕兰开斯特一方的王位宣称者集结起来的英格兰贵族派系，准备在王室虚弱之时推举新君。"
  FACTION_REASON_WOTR_TYLER_UNCRUSHED: "未能镇压瓦特·泰勒起义"
- FACTION_REASON_WOTR_TYLER_TREACHEROUS: "王室诱杀瓦特·泰勒失信于众"
+ FACTION_REASON_WOTR_TYLER_TREACHEROUS: "王室诱杀起义首领失信于众"
+ FACTION_REASON_WOTR_LONDON_SACKED: "起义军曾攻克伦敦"
  FACTION_REASON_WOTR_KING_AT_WAR: "英王正陷于战事"
 
  wotr_york_claimant_faction_name: "约克宣称派系"
@@ -94,7 +103,9 @@
  wotr.0103.b.tt: "立即对瓦特·泰勒起义派系开战。"
  wotr.0103.c: "我可以做些小小的让步……"
  wotr.0103.c.player.tt: "等待[wat_tyler_holder.GetFirstName]决定是否接受王室特许状。"
- wotr.0103.c.tt: "起义军暂告平息，但王室将承受减税妥协与威望受损的代价。"
+ wotr.0103.c.success: "说服成功，双方达成妥协"
+ wotr.0103.c.failure: "谈判破裂，起义随即爆发"
+ wotr.0103.c.tt: "起义军暂告平息，王室承受减税与赔款代价，起义首领获得重赏。"
 
  # 0104 兰开斯特解锁
  wotr.0104.t: "关于继承权的议论"
@@ -105,11 +116,11 @@
  # 0105 / 0106
  wotr.0105.t: "伦敦的流言"
  wotr.0105.desc.unpunished: "肯特的农夫虽然散去了，但伦敦城里没人认为国王占了上风。几位贵族私下都在谈论那份被迫让步的特许状——在他们眼里，连一群平民都能迫使王室退让，国王的权威已经远不如从前。"
- wotr.0105.desc.treacherous: "瓦特·泰勒死在了和谈现场，他的追随者也随之溃散。但国王此前曾当众许诺特赦，如今却违背誓言动刀，这件事让许多原本摇摆的贵族也心生提防。既然连国王的誓言都可以反悔，谁还愿意轻易交出手里的兵权？"
+ wotr.0105.desc.treacherous: "[wat_tyler_holder.GetFirstName]死在了和谈现场，他的追随者也随之溃散。但国王此前曾当众许诺特赦，如今却违背誓言动刀，这件事让许多原本摇摆的贵族也心生提防。既然连国王的誓言都可以反悔，谁还愿意轻易交出手里的兵权？"
  wotr.0105.a: "人们的心思正在改变。"
  wotr.0105.a.tt: "此后的兰开斯特宣称派系将更容易吸引贵族加入。"
  wotr.0106.t: "叛乱平息"
- wotr.0106.desc: "王室军队已经在肯特和埃塞克斯击溃了瓦特·泰勒的营地。通往伦敦的道路重新恢复畅通，几位先前观望的领主也派人送来了示好的信件。\n\n至少这一次，国王守住了他的权威。"
+ wotr.0106.desc: "王室军队已经在肯特和埃塞克斯击溃了[wat_tyler_holder.GetFirstName]的营地。通往伦敦的道路重新恢复畅通，几位先前观望的领主也派人送来了示好的信件。\n\n至少这一次，国王守住了他的权威。"
  wotr.0106.a: "总算恢复了秩序。"
 
  # 0107 玩家瓦特·泰勒反应：诱杀陷阱
@@ -121,15 +132,62 @@
  wotr.0107.b: "先发制人，杀出去！"
  wotr.0107.b.success: "杀穿合围，重返起义军！"
  wotr.0107.b.failure: "寡不敌众，死在会谈现场。"
+ wotr.0107.king_escaped.t: "[wotr_escaped_tyler.GetFirstName]从伏击中逃脱了"
 
- # 0108 玩家瓦特·泰勒反应：减税妥协
+ # 0108 玩家瓦特·泰勒反应：减税妥协（诱杀与妥协共用，同意后才揭晓）
  wotr.0108.t: "国王的让步"
  wotr.0108.desc: "王室使者带出一份盖着印章的特许状，承诺免除部分苛税并赦免参与者，条件是我们立刻解散营地。\n\n营地里的农夫们意见不一。有人觉得见好就收，趁着收割前回家才是正事；也有人不信国王的承诺，认为一旦放下武器就会遭到清算。"
  wotr.0108.a: "接受条件，亲自赴约。"
  wotr.0108.a.tt: "前往与国王会面，了结这场起义。"
  wotr.0108.a.honored_toast: "国王履行了特许状的承诺"
+ wotr.0108.a.king_honored_toast: "[wat_tyler_holder.GetFirstName]接受了特许状"
  wotr.0108.b: "撕毁这份空文。"
  wotr.0108.b.tt: "拒绝妥协，立即与英格兰国王爆发起义战争。"
+ wotr.0108.b.refused_toast: "[wat_tyler_holder.GetFirstName]拒绝了王室特许状"
+
+ # 0110 约翰·鲍尔加入营地
+ wotr.0110.t: "布道者约翰·鲍尔"
+ wotr.0110.desc: "一名衣衫简朴的教士来到我的营地。他自称约翰·鲍尔，在肯特和埃塞克斯的集市上传道多年，刚刚摆脱教会的监禁。\n\n“当亚当耕地、夏娃纺线时，谁是贵族？”他在人群面前高声问道，“我们都是生而平等的兄弟。”周围的农夫纷纷围拢过去，目光灼热。"
+ wotr.0110.a: "留下他，让他在营地里布道。"
+ wotr.0110.b: "你说得对——我也信奉罗拉德派！"
+ wotr.0110.c: "这里不需要异端传教士，滚出去。"
+ wotr.0110.unlock_decisions.tt: "解锁决议「传播罗拉德信仰」与「煽动当地民众」。"
+
+ # 0111 攻克伦敦（英王视角 / 第二次谈判）
+ wotr.0111.t: "伦敦陷落"
+ wotr.0111.desc: "起义军攻入了伦敦。\n\n他们冲进伦敦塔，当众处决了掌玺大臣与财政总管，城中数处建筑遭到劫掠焚毁，王室对首都的控制彻底崩溃。[wat_tyler_holder.GetFirstName]再次派人送来条件——这一次，对方开出的价码比黑石荒原时苛刻得多。"
+ wotr.0111.a: "假意答应和谈，设下陷阱除掉他。"
+ wotr.0111.b: "继续作战，夺回伦敦。"
+ wotr.0111.c: "答应更苛刻的条件，保住王座。"
+ wotr.0111.c.success: "说服成功，国王被迫付出惨重代价换取和平"
+ wotr.0111.c.failure: "谈判破裂，战事继续"
+ wotr.0111.c.tt: "起义军就此罢兵，但王室将付出更沉重的减税与赔款代价。"
+
+ # 0112 攻克伦敦（起义领袖视角）
+ wotr.0112.t: "伦敦易手"
+ wotr.0112.desc: "我们攻入了伦敦。城中的税吏与贵族四散奔逃，掌玺大臣与财政总管已在众人面前伏法，金库和仓库也被起义军接管。\n\n现在主动权在我们手里——[wotr_england_king.GetTitledFirstName]再也没法无视我们的声音了。"
+ wotr.0112.a: "让伦敦记住这一天。"
+
+ # 0120 / 0121 罗拉德决议事件
+ wotr_spread_lollard_faith_decision: "传播罗拉德信仰"
+ wotr_spread_lollard_faith_decision_desc: "约翰·鲍尔与随行修士正在沿途市集宣讲圣经与平等之道。若是时机合适，或许能劝说当地的百姓改奉罗拉德派。"
+ wotr_spread_lollard_faith_decision_tooltip: "在营地所在或相邻伯爵领传播罗拉德派。"
+ wotr_incite_populace_decision: "煽动当地民众"
+ wotr_incite_populace_decision_desc: "乡民本就对领主的重税和徭役怨声载道。只要添上一把火，便能让他们起来抗拒王室的统治。"
+ wotr_incite_populace_decision_tooltip: "在营地所在或相邻伯爵领煽动百姓反抗王室。"
+ wotr_or_neighboring_county_tt: "或是相邻的同国伯爵领"
+
+ wotr.0120.t: "集市上的布道"
+ wotr.0120.desc: "我在[location.GetName]的集市上聚起了人群，开始宣讲圣经才是信仰的唯一依据，而腐败的神职人员早已背弃了主的教导。"
+ wotr.0120.a: "开始布道。"
+ wotr.0120.a.win: "当地百姓信服了罗拉德派的教义"
+ wotr.0120.a.lose: "布道未能打动人心"
+
+ wotr.0121.t: "煽动不满"
+ wotr.0121.desc: "我在[location.GetName]的村镇间走动，向农夫们提起人头税、苛役和贵族的贪婪。人群中的低语很快变成了愤怒的呼喊。"
+ wotr.0121.a: "点燃怒火。"
+ wotr.0121.a.win: "当地民众开始公开抗拒王室"
+ wotr.0121.a.lose: "人群很快散去了"
 
  # 0109
  wotr.0109.t: "兰开斯特的来信"

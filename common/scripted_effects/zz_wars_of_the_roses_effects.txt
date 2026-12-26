@@ -1,4 +1,4 @@
-﻿ 玫瑰战争与瓦特·泰勒起义辅助脚本效果
+﻿# 玫瑰战争与瓦特·泰勒起义辅助脚本效果
 
 # 解析兰开斯特派系候选人：
 # 1) house_lancaster 的 d_lancaster 公爵；
@@ -219,13 +219,27 @@ wotr_start_wat_tyler_faction_effect = {
 		set_global_variable = { name = wotr_wat_tyler_active value = yes }
 		global_var:wotr_wat_tyler_camp.holder = {
 			save_scope_as = wat_tyler_holder
+			set_global_variable = {
+				name = wotr_last_tyler_leader
+				value = this
+			}
 			if = {
 				limit = { NOT = { has_trait = peasant_leader } }
 				add_trait = peasant_leader
 			}
+			if = {
+				limit = { NOT = { any_owned_story = { type = story_wotr_wat_tyler_rebel } } }
+				create_story = story_wotr_wat_tyler_rebel
+			}
 			create_faction = {
 				type = wotr_wat_tyler_faction
 				target = title:k_england.holder
+			}
+		}
+		title:k_england.holder = {
+			if = {
+				limit = { NOT = { any_owned_story = { type = story_wotr_wat_tyler_crown } } }
+				create_story = story_wotr_wat_tyler_crown
 			}
 		}
 		title:k_england.holder = {
@@ -283,10 +297,139 @@ wotr_spawn_wat_tyler_revolt_troops_effect = {
 	}
 }
 
+# 启用罗拉德派（移除 game_start 设置的改信封印）
+wotr_enable_lollard_effect = {
+	faith:lollard = {
+		if = {
+			limit = { has_variable = block_conversion_till_decision_taken }
+			remove_variable = block_conversion_till_decision_taken
+		}
+	}
+}
+
+# 生成激进教士约翰·鲍尔并加入当前起义营地（若罗拉德派未启用则同步启用）
+wotr_spawn_john_ball_effect = {
+	wotr_enable_lollard_effect = yes
+	if = {
+		limit = {
+			exists = location
+		}
+		location = { save_scope_as = john_ball_origin }
+	}
+	else = {
+		title:c_kent.title_province = { save_scope_as = john_ball_origin }
+	}
+	create_character = {
+		name = "John"
+		age = 42
+		gender = male
+		random_traits = no
+		location = scope:john_ball_origin
+		culture = culture:english
+		faith = faith:lollard
+		trait = education_learning_4
+		trait = zealous
+		trait = brave
+		trait = stubborn
+		trait = theologian
+		trait = devoted
+		diplomacy = { 12 15 }
+		martial = { 5 8 }
+		stewardship = { 6 9 }
+		intrigue = { 10 13 }
+		learning = { 14 18 }
+		prowess = { 6 9 }
+		save_scope_as = john_ball_char
+	}
+	scope:john_ball_char ?= {
+		add_character_flag = wotr_is_john_ball
+		add_character_modifier = { modifier = vow_of_poverty_modifier }
+	}
+	if = {
+		limit = { exists = scope:john_ball_char }
+		add_courtier = scope:john_ball_char
+	}
+}
+
+# 发放王室妥协奖励与代价（AFTER_LONDON = yes 时罚重赏厚）
+wotr_grant_concession_rewards_effect = {
+	title:k_england.holder ?= {
+		save_scope_as = wotr_england_king
+	}
+	if = {
+		limit = { exists = global_var:wotr_wat_tyler_camp.holder }
+		global_var:wotr_wat_tyler_camp.holder = { save_scope_as = wat_tyler_holder }
+	}
+	else_if = {
+		limit = { exists = global_var:wotr_last_tyler_leader }
+		global_var:wotr_last_tyler_leader = { save_scope_as = wat_tyler_holder }
+	}
+
+	if = {
+		limit = { always = $AFTER_LONDON$ }
+		scope:wotr_england_king ?= {
+			add_character_modifier = {
+				modifier = wotr_wat_tyler_tax_concessions_severe_modifier
+				years = 15
+			}
+			add_prestige = -300
+			remove_short_term_gold = 250
+		}
+		scope:wat_tyler_holder ?= {
+			add_prestige = 600
+			add_gold = 400
+			dynasty ?= { add_dynasty_prestige = 200 }
+		}
+	}
+	else = {
+		scope:wotr_england_king ?= {
+			add_character_modifier = {
+				modifier = wotr_wat_tyler_tax_concessions_modifier
+				years = 10
+			}
+			add_prestige = -150
+			remove_short_term_gold = 100
+		}
+		scope:wat_tyler_holder ?= {
+			add_prestige = 300
+			add_gold = 150
+			dynasty ?= { add_dynasty_prestige = 100 }
+		}
+	}
+
+	wotr_finish_wat_tyler_effect = { UNPUNISHED = yes TREACHEROUS = no }
+}
+
 # 结束瓦特·泰勒起义事件链（此后不再发生），并在一段时间后安排兰开斯特篡位解锁
 wotr_finish_wat_tyler_effect = {
+	if = {
+		limit = { exists = global_var:wotr_wat_tyler_camp.holder }
+		set_global_variable = {
+			name = wotr_last_tyler_leader
+			value = global_var:wotr_wat_tyler_camp.holder
+		}
+	}
 	set_global_variable = { name = wotr_wat_tyler_resolved value = yes }
 	remove_global_variable = wotr_wat_tyler_active
+
+	global_var:wotr_wat_tyler_camp.holder ?= {
+		every_owned_story = {
+			limit = { type = story_wotr_wat_tyler_rebel }
+			end_story = yes
+		}
+	}
+	global_var:wotr_last_tyler_leader ?= {
+		every_owned_story = {
+			limit = { type = story_wotr_wat_tyler_rebel }
+			end_story = yes
+		}
+	}
+	title:k_england.holder ?= {
+		every_owned_story = {
+			limit = { type = story_wotr_wat_tyler_crown }
+			end_story = yes
+		}
+	}
 
 	if = {
 		limit = { always = $UNPUNISHED$ }

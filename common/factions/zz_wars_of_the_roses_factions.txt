@@ -1,4 +1,4 @@
-﻿ 玫瑰战争相关新派系：
+﻿# 玫瑰战争相关新派系：
 # 1) wotr_wat_tyler_faction（套用愈演愈烈的农民起义派系，绑定瓦特·泰勒营地头衔为固定领袖，事件链结束后不再发生）
 # 2) wotr_lancaster_claimant_faction（套用原版宣称者派系，叠加瓦特·泰勒未镇压/诱杀与英王交战中倾向）
 # 3) wotr_york_claimant_faction（套用原版宣称者派系，叠加百年战争法兰西胜利与战败失能修正倾向）
@@ -366,6 +366,11 @@ wotr_lancaster_claimant_faction = {
 			has_global_variable = wotr_wat_tyler_treacherous_end
 		}
 		modifier = {
+			desc = "FACTION_REASON_WOTR_LONDON_SACKED"
+			add = 35
+			has_global_variable = wotr_london_sacked
+		}
+		modifier = {
 			desc = "FACTION_REASON_WOTR_KING_AT_WAR"
 			add = 65
 			scope:target = { is_at_war = yes }
@@ -405,6 +410,12 @@ wotr_lancaster_claimant_faction = {
 			desc = "FACTION_REASON_WOTR_TYLER_TREACHEROUS"
 			add = 40
 			has_global_variable = wotr_wat_tyler_treacherous_end
+		}
+		# 起义军曾攻克伦敦
+		modifier = {
+			desc = "FACTION_REASON_WOTR_LONDON_SACKED"
+			add = 35
+			has_global_variable = wotr_london_sacked
 		}
 		# 国王正处于战争中（对应历史上趁远征爱尔兰篡位）
 		modifier = {

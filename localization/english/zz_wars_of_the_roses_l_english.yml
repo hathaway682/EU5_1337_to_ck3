@@ -2,6 +2,12 @@
  # Cadet house name
  house_york_name: "York"
 
+ # Story cycles
+ story_wotr_wat_tyler_rebel: "The English Peasant Revolt"
+ story_wotr_wat_tyler_rebel_desc: "Peasants exhausted by crushing taxes and labor dues have rallied around my camp. Our march leads toward London, where the crown must finally answer."
+ story_wotr_wat_tyler_crown: "The Revolt of Kent and Essex"
+ story_wotr_wat_tyler_crown_desc: "Rebels from the southeastern shires have risen against royal rule and are marching on London. I must decide how to face this threat to the throne."
+
  # Game rules
  rule_wotr_lancaster_usurpation_rule: "Wat Tyler's Revolt & Lancaster Usurpation"
  setting_wotr_lancaster_usurpation_always: "Always"
@@ -23,6 +29,8 @@
  wotr_wat_tyler_unrest_modifier: "Peasant Revolt Unrest"
  wotr_wat_tyler_aftermath_modifier: "Humiliated Crown"
  wotr_wat_tyler_tax_concessions_modifier: "Tax Concessions"
+ wotr_wat_tyler_tax_concessions_severe_modifier: "Humiliating Charter of London"
+ wotr_lollard_populace_agitated_modifier: "Agitated Populace"
  wotr_disgraced_after_france_modifier: "Disgraced in France"
 
  # Armies & CBs
@@ -46,7 +54,8 @@
  wotr_lancaster_claimant_faction_name: "Lancastrian Claimant Faction"
  wotr_lancaster_claimant_faction_desc: "English magnates gathering around the Lancastrian claimant, waiting for a moment of royal weakness to strike."
  FACTION_REASON_WOTR_TYLER_UNCRUSHED: "Failed to Crush Wat Tyler's Revolt"
- FACTION_REASON_WOTR_TYLER_TREACHEROUS: "Treachery Against Wat Tyler"
+ FACTION_REASON_WOTR_TYLER_TREACHEROUS: "Treachery Against the Revolt Leader"
+ FACTION_REASON_WOTR_LONDON_SACKED: "London Sacked by Rebels"
  FACTION_REASON_WOTR_KING_AT_WAR: "King of England at War"
 
  wotr_york_claimant_faction_name: "Yorkist Claimant Faction"
@@ -94,7 +103,9 @@
  wotr.0103.b.tt: "Immediately launches war against Wat Tyler's Peasant Revolt faction."
  wotr.0103.c: "Issue a charter and lower taxes to calm the realm."
  wotr.0103.c.player.tt: "Awaits [wat_tyler_holder.GetFirstName]'s response to the royal charter."
- wotr.0103.c.tt: "Ends the revolt at the cost of royal taxes and prestige."
+ wotr.0103.c.success: "Negotiation succeeds; both sides reach terms"
+ wotr.0103.c.failure: "Talks collapse; the revolt breaks out"
+ wotr.0103.c.tt: "Ends the revolt at the cost of royal taxes, coin, and prestige."
 
  # 0104
  wotr.0104.t: "Whispers Over Dinner"
@@ -104,12 +115,12 @@
 
  # 0105 / 0106
  wotr.0105.t: "Whispers Beyond London"
- wotr.0105.desc.unpunished: "My steward pulled the study door shut before unpacking his saddlebags. Wat Tyler's men have gone home, yet nobody in London thinks the crown came out ahead—merchants joke openly about the royal charter, and visiting barons speak with noticeably less deference.\n\n'If field hands can make the court give ground,' he murmured, 'the lords wonder why they should obey at all.'"
- wotr.0105.desc.treacherous: "My steward pulled the study door shut before unpacking his saddlebags. Wat Tyler died at the parley table and his followers scattered, yet news of the broken promise of pardon left even loyal lords uneasy.\n\n'If a sealed pledge counts for nothing,' my steward said softly, 'no baron will hand over his troops lightly.'"
+ wotr.0105.desc.unpunished: "My steward pulled the study door shut before unpacking his saddlebags. The rebels have gone home, yet nobody in London thinks the crown came out ahead—merchants joke openly about the royal charter, and visiting barons speak with noticeably less deference.\n\n'If field hands can make the court give ground,' he murmured, 'the lords wonder why they should obey at all.'"
+ wotr.0105.desc.treacherous: "My steward pulled the study door shut before unpacking his saddlebags. [wat_tyler_holder.GetFirstName] died at the parley table and his followers scattered, yet news of the broken promise of pardon left even loyal lords uneasy.\n\n'If a sealed pledge counts for nothing,' my steward said softly, 'no baron will hand over his troops lightly.'"
  wotr.0105.a: "Troubling times lie ahead."
  wotr.0105.a.tt: "The Lancastrian claimant faction will find far more willing supporters."
  wotr.0106.t: "The Roads to London Reopen"
- wotr.0106.desc: "Patrol riders brought welcome word: royal troops have broken Wat Tyler's camps across Kent and Essex, and guards once more man the river crossings. Wagons that spent weeks detouring through back lanes are back on the high road, and wary neighbors have started sending polite letters again.\n\nFor the first time in months, my hall breathes easier."
+ wotr.0106.desc: "Patrol riders brought welcome word: royal troops have broken [wat_tyler_holder.GetFirstName]'s camps across Kent and Essex, and guards once more man the river crossings. Wagons that spent weeks detouring through back lanes are back on the high road, and wary neighbors have started sending polite letters again.\n\nFor the first time in months, my hall breathes easier."
  wotr.0106.a: "Order holds for now."
 
  # 0107
@@ -121,6 +132,7 @@
  wotr.0107.b: "Draw my blade and fight back to camp!"
  wotr.0107.b.success: "Fought clear back to the rebels!"
  wotr.0107.b.failure: "Overwhelmed at the parley."
+ wotr.0107.king_escaped.t: "[wotr_escaped_tyler.GetFirstName] escaped the ambush"
 
  # 0108
  wotr.0108.t: "The Royal Charter"
@@ -128,8 +140,54 @@
  wotr.0108.a: "Accept the terms and attend the meeting."
  wotr.0108.a.tt: "Meet the king to settle the revolt."
  wotr.0108.a.honored_toast: "The King Honored the Charter"
+ wotr.0108.a.king_honored_toast: "[wat_tyler_holder.GetFirstName] accepted the royal charter"
  wotr.0108.b: "Tear up the parchment and fight for independence!"
  wotr.0108.b.tt: "Refuses the charter and immediately sparks war against the English crown."
+ wotr.0108.b.refused_toast: "[wat_tyler_holder.GetFirstName] refused the royal charter"
+
+ # 0110 John Ball joins the camp
+ wotr.0110.t: "John Ball the Preacher"
+ wotr.0110.desc: "A plain-clad priest arrives at my camp, calling himself John Ball. Released from church custody after years of preaching across Kent and Essex, he speaks boldly to the gathered peasants.\n\n'When Adam delved and Eve span, who was then the gentleman?' His words ignite fierce applause around the fires."
+ wotr.0110.a: "Welcome him and let him preach in the camp."
+ wotr.0110.b: "He speaks the truth—I embrace Lollardy myself!"
+ wotr.0110.c: "No room for heretics here. Send him away."
+ wotr.0110.unlock_decisions.tt: "Unlocks the 'Spread Lollard Faith' and 'Incite the Populace' decisions."
+
+ # 0111 London Sacked (King perspective / second negotiation)
+ wotr.0111.t: "The Fall of London"
+ wotr.0111.desc: "Rebels have taken London.\n\nThey stormed the Tower, executed the chancellor and the steward before cheering crowds, and looted the city. Royal control over the capital has collapsed. [wat_tyler_holder.GetFirstName] now sends new demands—far steeper than at Blackheath."
+ wotr.0111.a: "Promise a parley and spring a trap."
+ wotr.0111.b: "Fight on and retake London."
+ wotr.0111.c: "Yield to harsher terms to save the throne."
+ wotr.0111.c.success: "Negotiation succeeds; harsh terms secure peace"
+ wotr.0111.c.failure: "Talks fail; the war continues"
+ wotr.0111.c.tt: "Ends the revolt at a far heavier cost in taxes, coin, and prestige."
+
+ # 0112 London Sacked (Rebel leader perspective)
+ wotr.0112.t: "London Is Ours"
+ wotr.0112.desc: "London has fallen to our camp. Royal officials have fled, the chancellor and the steward have answered before the crowd, and the treasury lies open.\n\n[wotr_england_king.GetTitledFirstName] can no longer ignore us."
+ wotr.0112.a: "Let London remember this day."
+
+ # 0120 / 0121 Lollard decisions
+ wotr_spread_lollard_faith_decision: "Spread Lollard Faith"
+ wotr_spread_lollard_faith_decision_desc: "John Ball and his followers preach Scripture and equality across nearby towns. With the right words, the locals may turn to Lollardy."
+ wotr_spread_lollard_faith_decision_tooltip: "Spread Lollardy in your camp's county or a neighboring county."
+ wotr_incite_populace_decision: "Incite the Populace"
+ wotr_incite_populace_decision_desc: "The common folk already resent crushing taxes and forced service. One sharp spark is enough to turn them openly against the crown."
+ wotr_incite_populace_decision_tooltip: "Agitate the locals against the crown in your camp's county or a neighboring county."
+ wotr_or_neighboring_county_tt: "Or a neighboring county in the same realm"
+
+ wotr.0120.t: "Preaching in the Market"
+ wotr.0120.desc: "I gather a crowd in [location.GetName] and preach that Scripture alone binds the faithful, and that corrupt prelates have betrayed the Lord."
+ wotr.0120.a: "Begin the sermon."
+ wotr.0120.a.win: "The locals embrace Lollardy"
+ wotr.0120.a.lose: "The sermon falls on deaf ears"
+
+ wotr.0121.t: "Stoking the Anger"
+ wotr.0121.desc: "I move among the villages of [location.GetName], reminding peasants of the poll tax, labor dues, and greedy lords. Quiet muttering soon turns to angry shouts."
+ wotr.0121.a: "Light the fuse."
+ wotr.0121.a.win: "The locals turn openly against the crown"
+ wotr.0121.a.lose: "The crowd disperses"
 
  # 0109
  wotr.0109.t: "A Letter from Lancaster"
