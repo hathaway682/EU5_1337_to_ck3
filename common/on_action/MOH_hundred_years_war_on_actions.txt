@@ -245,39 +245,6 @@ MOH_on_title_gain_usurpation = {
 	}
 }
 
-on_explicit_claim_gain = {
-	on_actions = { MOH_on_explicit_claim_gain }
-}
-
-MOH_on_explicit_claim_gain = {
-	effect = {
-		# 英法百年战争局势
-		if = {
-			limit = {
-				exists = situation:moh_hundred_years_war
-				NOT = { scope:transfer_type ?= flag:inheritance }
-				scope:title = {
-					tier = tier_county
-					title_province = { geographical_region = MOH_Hundred_Years_War_struggle_region }
-					exists = holder
-				}
-			}
-			scope:title.holder = { save_scope_as = moh_hyw_claimed_holder }
-			moh_hyw_triggered_catalyst_effect = {
-				ACTOR = root
-				RECIPIENT = scope:moh_hyw_claimed_holder
-				CATALYST = catalyst_moh_hyw_claim_gained
-			}
-			moh_hyw_sided_catalyst_effect = {
-				ACTOR = root
-				RECIPIENT = scope:moh_hyw_claimed_holder
-				EN_CATALYST = catalyst_moh_hyw_english_claim_gained
-				FR_CATALYST = catalyst_moh_hyw_french_claim_gained
-			}
-		}
-	}
-}
-
 on_war_started = {
     on_actions = { MOH_on_war_started }
 }
