@@ -112,7 +112,6 @@ armagnac_burgundian.0002 = {
 
 	option = {
 		name = armagnac_burgundian.0002.a
-		custom_tooltip = armagnac_burgundian.0002.a.tt
 		trigger_event = {
 			id = armagnac_burgundian.0003
 			days = { 30 60 }
@@ -151,7 +150,6 @@ armagnac_burgundian.0003 = {
 	# A：维持现任摄政（偏向阿马尼亚克/奥尔良派）
 	option = {
 		name = armagnac_burgundian.0003.a
-		custom_tooltip = armagnac_burgundian.0003.a.tt
 
 		if = {
 			limit = { exists = scope:armagnac_leader }
@@ -236,7 +234,6 @@ armagnac_burgundian.0003 = {
 	# B：改换勃艮第派执掌摄政
 	option = {
 		name = armagnac_burgundian.0003.b
-		custom_tooltip = armagnac_burgundian.0003.b.tt
 
 		if = {
 			limit = { exists = scope:burgundian_leader }
@@ -740,7 +737,7 @@ armagnac_burgundian.0006 = {
 	}
 
 	# A（历史线）：桥上伏兵刺杀勃艮第领袖 → 新公爵直接独立并倒向英格兰阵营！
-	# 若勃艮第领袖为玩家，则触发反应事件允许其以困难的密谋/勇武挑战脱身
+	# 若勃艮第领袖为玩家，则先发送与和解完全相同的赴约邀请 0018，同意赴约后才触发伏击 0017
 	option = {
 		name = armagnac_burgundian.0006.a
 		if = {
@@ -750,8 +747,12 @@ armagnac_burgundian.0006 = {
 			custom_tooltip = armagnac_burgundian.0006.a.player.tt
 			save_scope_as = ab_bridge_attacker
 			scope:burgundian_leader = {
+				set_variable = {
+					name = ab_montereau_is_trap
+					value = yes
+				}
 				trigger_event = {
-					id = armagnac_burgundian.0017
+					id = armagnac_burgundian.0018
 					days = 1
 				}
 			}
@@ -771,28 +772,175 @@ armagnac_burgundian.0006 = {
 	}
 
 	# B：诚意和解，平息内争
+	# 若勃艮第领袖为玩家，直接发邀约 0018（不进行外交挑战，只看对方是否赴约）
+	# 若发起方为玩家且对方为 AI，则需外交挑战达成和解；失败不和解，但也不会导致勃艮第跳反
 	option = {
 		name = armagnac_burgundian.0006.b
-		custom_tooltip = armagnac_burgundian.0006.b.tt
-
-		add_piety = 100
-		scope:burgundian_leader = {
+		if = {
+			limit = {
+				scope:burgundian_leader = { is_ai = no }
+			}
+			custom_tooltip = armagnac_burgundian.0006.b.player.tt
+			save_scope_as = ab_bridge_attacker
+			scope:burgundian_leader = {
+				if = {
+					limit = { has_variable = ab_montereau_is_trap }
+					remove_variable = ab_montereau_is_trap
+				}
+				trigger_event = {
+					id = armagnac_burgundian.0018
+					days = 1
+				}
+			}
+		}
+		else_if = {
+			limit = { is_ai = no }
+			duel = {
+				skill = diplomacy
+				target = scope:burgundian_leader
+				50 = {
+					desc = armagnac_burgundian.0006.b.success
+					compare_modifier = {
+						value = scope:duel_value
+						multiplier = 3.5
+						min = -49
+					}
+					add_piety = 100
+					add_prestige = 200
+					dynasty ?= { add_dynasty_prestige = 100 }
+					if = {
+						limit = { has_relation_nemesis = scope:burgundian_leader }
+						remove_relation_nemesis = scope:burgundian_leader
+					}
+					else_if = {
+						limit = { has_relation_rival = scope:burgundian_leader }
+						remove_relation_rival = scope:burgundian_leader
+					}
+					add_opinion = {
+						target = scope:burgundian_leader
+						modifier = grateful_opinion
+						opinion = 35
+					}
+					scope:burgundian_leader = {
+						add_prestige = 200
+						if = {
+							limit = {
+								exists = dynasty
+								NOT = { dynasty = root.dynasty }
+							}
+							dynasty = { add_dynasty_prestige = 100 }
+						}
+						add_opinion = {
+							target = root
+							modifier = grateful_opinion
+							opinion = 35
+						}
+					}
+					if = {
+						limit = {
+							exists = house
+							exists = scope:burgundian_leader.house
+							house != scope:burgundian_leader.house
+						}
+						house = {
+							set_house_relation = {
+								target = scope:burgundian_leader.house
+								level = friendly
+								description = ab_house_reconciled_desc
+							}
+						}
+					}
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = armagnac_burgundian.0006.b.success
+						left_icon = scope:burgundian_leader
+					}
+					title:k_france.holder ?= {
+						every_vassal_or_below = {
+							limit = {
+								is_ai = no
+								NOT = { this = root }
+								NOT = { this = scope:burgundian_leader }
+							}
+							trigger_event = {
+								id = armagnac_burgundian.0015
+								days = { 3 8 }
+							}
+						}
+					}
+				}
+				50 = {
+					desc = armagnac_burgundian.0006.b.failure
+					compare_modifier = {
+						value = scope:duel_value
+						multiplier = -3.5
+						min = -49
+					}
+					send_interface_toast = {
+						type = event_toast_effect_bad
+						title = armagnac_burgundian.0006.b.failure
+						left_icon = scope:burgundian_leader
+					}
+				}
+			}
+		}
+		else = {
+			add_piety = 100
+			add_prestige = 200
+			dynasty ?= { add_dynasty_prestige = 100 }
+			if = {
+				limit = { has_relation_nemesis = scope:burgundian_leader }
+				remove_relation_nemesis = scope:burgundian_leader
+			}
+			else_if = {
+				limit = { has_relation_rival = scope:burgundian_leader }
+				remove_relation_rival = scope:burgundian_leader
+			}
 			add_opinion = {
-				target = root
+				target = scope:burgundian_leader
 				modifier = grateful_opinion
 				opinion = 35
 			}
-		}
-		title:k_france.holder ?= {
-			every_vassal_or_below = {
-				limit = {
-					is_ai = no
-					NOT = { this = root }
-					NOT = { this = scope:burgundian_leader }
+			scope:burgundian_leader = {
+				add_prestige = 200
+				if = {
+					limit = {
+						exists = dynasty
+						NOT = { dynasty = root.dynasty }
+					}
+					dynasty = { add_dynasty_prestige = 100 }
 				}
-				trigger_event = {
-					id = armagnac_burgundian.0015
-					days = { 3 8 }
+				add_opinion = {
+					target = root
+					modifier = grateful_opinion
+					opinion = 35
+				}
+			}
+			if = {
+				limit = {
+					exists = house
+					exists = scope:burgundian_leader.house
+					house != scope:burgundian_leader.house
+				}
+				house = {
+					set_house_relation = {
+						target = scope:burgundian_leader.house
+						level = friendly
+						description = ab_house_reconciled_desc
+					}
+				}
+			}
+			title:k_france.holder ?= {
+				every_vassal_or_below = {
+					limit = {
+						is_ai = no
+						NOT = { this = root }
+						NOT = { this = scope:burgundian_leader }
+					}
+					trigger_event = {
+						id = armagnac_burgundian.0015
+						days = { 3 8 }
+					}
 				}
 			}
 		}
@@ -828,7 +976,6 @@ armagnac_burgundian.0007 = {
 	# A：资助勃艮第派并趁机发动入侵（停息阶段直接切入 moh_hyw_invasion）
 	option = {
 		name = armagnac_burgundian.0007.a
-		custom_tooltip = armagnac_burgundian.0007.a.tt
 
 		remove_short_term_gold = 150
 		scope:burgundian_leader ?= {
@@ -876,7 +1023,6 @@ armagnac_burgundian.0008 = {
 
 	option = {
 		name = armagnac_burgundian.0008.a
-		custom_tooltip = armagnac_burgundian.0008.a.tt
 	}
 }
 
@@ -991,7 +1137,6 @@ armagnac_burgundian.0011 = {
 
 	option = {
 		name = armagnac_burgundian.0011.a
-		custom_tooltip = armagnac_burgundian.0011.a.tt
 	}
 }
 
@@ -1293,6 +1438,129 @@ armagnac_burgundian.0017 = {
 						}
 					}
 					ab_burgundy_defects_to_england_effect = yes
+				}
+			}
+		}
+	}
+}
+
+# 0018 — 勃艮第方玩家领袖：蒙特罗桥会谈邀请（伏击与诚意和解共用此事件，同意赴约后才揭晓）
+armagnac_burgundian.0018 = {
+	type = character_event
+	title = armagnac_burgundian.0018.t
+	desc = armagnac_burgundian.0018.desc
+	theme = diplomacy
+	override_background = { reference = courtyard }
+
+	left_portrait = {
+		character = root
+		animation = pondering
+	}
+	right_portrait = {
+		character = scope:ab_bridge_attacker
+		animation = personality_honorable
+	}
+
+	trigger = {
+		is_alive = yes
+		NOT = { has_global_variable = ab_burgundy_defected }
+		exists = scope:ab_bridge_attacker
+	}
+
+	# A：赴约会谈（隐藏分支：若是伏击则立刻跳转 0017；若是真和解则达成和解并广播 0015）
+	option = {
+		name = armagnac_burgundian.0018.a
+		custom_tooltip = armagnac_burgundian.0018.a.tt
+		hidden_effect = {
+			if = {
+				limit = { has_variable = ab_montereau_is_trap }
+				remove_variable = ab_montereau_is_trap
+				trigger_event = {
+					id = armagnac_burgundian.0017
+				}
+			}
+			else = {
+				scope:ab_bridge_attacker = {
+					add_piety = 100
+					add_prestige = 200
+					dynasty ?= { add_dynasty_prestige = 100 }
+					if = {
+						limit = { has_relation_nemesis = root }
+						remove_relation_nemesis = root
+					}
+					else_if = {
+						limit = { has_relation_rival = root }
+						remove_relation_rival = root
+					}
+					add_opinion = {
+						target = root
+						modifier = grateful_opinion
+						opinion = 35
+					}
+				}
+				add_prestige = 200
+				if = {
+					limit = {
+						exists = dynasty
+						NOT = { dynasty = scope:ab_bridge_attacker.dynasty }
+					}
+					dynasty = { add_dynasty_prestige = 100 }
+				}
+				add_opinion = {
+					target = scope:ab_bridge_attacker
+					modifier = grateful_opinion
+					opinion = 35
+				}
+				if = {
+					limit = {
+						exists = scope:ab_bridge_attacker.house
+						exists = house
+						scope:ab_bridge_attacker.house != house
+					}
+					scope:ab_bridge_attacker.house = {
+						set_house_relation = {
+							target = house
+							level = friendly
+							description = ab_house_reconciled_desc
+						}
+					}
+				}
+				send_interface_toast = {
+					type = event_toast_effect_good
+					title = armagnac_burgundian.0018.a.honored_toast
+					left_icon = scope:ab_bridge_attacker
+				}
+				title:k_france.holder ?= {
+					every_vassal_or_below = {
+						limit = {
+							is_ai = no
+							NOT = { this = scope:ab_bridge_attacker }
+							NOT = { this = root }
+						}
+						trigger_event = {
+							id = armagnac_burgundian.0015
+							days = { 3 8 }
+						}
+					}
+				}
+			}
+		}
+	}
+
+	# B：拒绝赴约
+	option = {
+		name = armagnac_burgundian.0018.b
+		custom_tooltip = armagnac_burgundian.0018.b.tt
+		hidden_effect = {
+			if = {
+				limit = { has_variable = ab_montereau_is_trap }
+				remove_variable = ab_montereau_is_trap
+			}
+			scope:ab_bridge_attacker = {
+				send_interface_toast = {
+					type = event_toast_effect_bad
+					title = armagnac_burgundian.0018.b.refused_toast
+					left_icon = root
 				}
 			}
 		}

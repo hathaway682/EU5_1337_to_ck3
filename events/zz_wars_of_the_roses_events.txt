@@ -128,7 +128,6 @@ wotr.0001 = {
 	# A：册封约克公爵并创立约克支系
 	option = {
 		name = wotr.0001.a
-		custom_tooltip = wotr.0001.a.tt
 
 		create_title_and_vassal_change = {
 			type = granted
@@ -411,8 +410,12 @@ wotr.0103 = {
 			}
 			custom_tooltip = wotr.0103.a.player.tt
 			scope:wat_tyler_holder = {
+				set_variable = {
+					name = wotr_parley_is_trap
+					value = yes
+				}
 				trigger_event = {
-					id = wotr.0107
+					id = wotr.0108
 					days = 1
 				}
 			}
@@ -489,6 +492,10 @@ wotr.0103 = {
 			}
 			custom_tooltip = wotr.0103.c.player.tt
 			scope:wat_tyler_holder = {
+				if = {
+					limit = { has_variable = wotr_parley_is_trap }
+					remove_variable = wotr_parley_is_trap
+				}
 				trigger_event = {
 					id = wotr.0108
 					days = 1
@@ -714,7 +721,7 @@ wotr.0107 = {
 	}
 }
 
-# 0108 — 玩家瓦特·泰勒反应：王室提出减税特许状
+# 0108 — 玩家瓦特·泰勒反应：王室发出特许状与会面邀约（诱杀与妥协共用此事件，同意后才揭晓）
 wotr.0108 = {
 	type = character_event
 	title = wotr.0108.t
@@ -728,7 +735,7 @@ wotr.0108 = {
 	}
 	right_portrait = {
 		character = scope:wotr_england_king
-		animation = beg
+		animation = personality_honorable
 	}
 
 	trigger = {
@@ -737,25 +744,46 @@ wotr.0108 = {
 		exists = scope:wotr_england_king
 	}
 
-	# A：接受特许状，散众归乡
+	# A：接受条件，赴约会面（隐藏分支：若是诱杀则立刻跳转 0107；若是真妥协则兑现减税并结束派系）
 	option = {
 		name = wotr.0108.a
 		custom_tooltip = wotr.0108.a.tt
-		add_prestige = 150
-		scope:wotr_england_king = {
-			add_character_modifier = {
-				modifier = wotr_wat_tyler_tax_concessions_modifier
-				years = 10
+		hidden_effect = {
+			if = {
+				limit = { has_variable = wotr_parley_is_trap }
+				remove_variable = wotr_parley_is_trap
+				trigger_event = {
+					id = wotr.0107
+				}
 			}
-			add_prestige = -150
+			else = {
+				add_prestige = 150
+				scope:wotr_england_king = {
+					add_character_modifier = {
+						modifier = wotr_wat_tyler_tax_concessions_modifier
+						years = 10
+					}
+					add_prestige = -150
+				}
+				send_interface_toast = {
+					title = wotr.0108.a.honored_toast
+					left_icon = scope:wotr_england_king
+				}
+				wotr_finish_wat_tyler_effect = { UNPUNISHED = yes TREACHEROUS = no }
+			}
 		}
-		wotr_finish_wat_tyler_effect = { UNPUNISHED = yes TREACHEROUS = no }
 	}
 
 	# B：拒不妥协，起兵争独立
 	option = {
 		name = wotr.0108.b
 		custom_tooltip = wotr.0108.b.tt
+		hidden_effect = {
+			if = {
+				limit = { has_variable = wotr_parley_is_trap }
+				remove_variable = wotr_parley_is_trap
+			}
+		}
 		scope:wotr_england_king = {
 			random_targeting_faction = {
 				limit = { faction_type = wotr_wat_tyler_faction }
@@ -828,7 +856,6 @@ wotr.0201 = {
 	# A：接受约克摄政
 	option = {
 		name = wotr.0201.a
-		custom_tooltip = wotr.0201.a.tt
 		if = {
 			limit = {
 				exists = scope:york_leader
