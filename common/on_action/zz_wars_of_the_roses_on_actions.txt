@@ -1,0 +1,161 @@
+﻿ 玫瑰战争与瓦特·泰勒起义触发钩子
+
+on_title_gain = {
+	on_actions = {
+		wotr_on_york_created
+		wotr_on_wat_tyler_camp_inherited
+	}
+}
+
+# 1) 英王亲自创建/获得约克公国时触发册封约克支系事件（优先无地儿子，否则退选可用金雀花成员）
+wotr_on_york_created = {
+	trigger = {
+		NOT = { has_global_variable = wotr_york_founded }
+		scope:title ?= title:d_york
+		this = title:k_england.holder
+		is_landed = yes
+		OR = {
+			any_child = {
+				is_alive = yes
+				is_male = yes
+				is_landed = no
+				is_imprisoned = no
+			}
+			house:house_plantagenet ?= {
+				any_house_member = {
+					is_alive = yes
+					is_male = yes
+					is_landed = no
+					is_imprisoned = no
+					NOT = { this = root }
+				}
+			}
+		}
+	}
+	effect = {
+		set_global_variable = { name = wotr_york_founded value = yes }
+		trigger_event = {
+			id = wotr.0001
+			days = { 5 15 }
+		}
+	}
+}
+
+# 绑定营地头衔：瓦特·泰勒本人身亡后，营地继任者自动接管派系领袖
+wotr_on_wat_tyler_camp_inherited = {
+	trigger = {
+		has_global_variable = wotr_wat_tyler_active
+		NOT = { has_global_variable = wotr_wat_tyler_resolved }
+		exists = global_var:wotr_wat_tyler_camp
+		scope:title ?= global_var:wotr_wat_tyler_camp
+		exists = title:k_england.holder
+	}
+	effect = {
+		if = {
+			limit = { NOT = { has_trait = peasant_leader } }
+			add_trait = peasant_leader
+		}
+		title:k_england.holder = {
+			random_targeting_faction = {
+				limit = { faction_type = wotr_wat_tyler_faction }
+				save_scope_as = wotr_tyler_faction
+				root = {
+					if = {
+						limit = { NOT = { joined_faction ?= scope:wotr_tyler_faction } }
+						join_faction_skip_check = scope:wotr_tyler_faction
+					}
+				}
+			}
+		}
+	}
+}
+
+on_yearly_playable = {
+	on_actions = {
+		wotr_york_1380_check
+		wotr_wat_tyler_check
+		wotr_french_victory_roses_check
+	}
+}
+
+# 1380 年后约克公国无人持有且英王有无地的儿子
+wotr_york_1380_check = {
+	trigger = {
+		current_year >= 1380
+		NOT = { has_global_variable = wotr_york_founded }
+		this = title:k_england.holder
+		is_landed = yes
+		NOT = { exists = title:d_york.holder }
+		any_child = {
+			is_alive = yes
+			is_male = yes
+			is_landed = no
+			is_imprisoned = no
+		}
+	}
+	effect = {
+		set_global_variable = { name = wotr_york_founded value = yes }
+		trigger_event = {
+			id = wotr.0001
+			days = { 10 45 }
+		}
+	}
+}
+
+# 1350 年后停息期触发瓦特·泰勒起义（受 wotr_lancaster_usurpation_rule 控制）
+wotr_wat_tyler_check = {
+	trigger = {
+		NOT = { has_game_rule = wotr_lancaster_usurpation_disabled }
+		OR = {
+			has_game_rule = wotr_lancaster_usurpation_always
+			is_ai = yes
+		}
+		current_year >= 1350
+		NOT = { has_global_variable = wotr_wat_tyler_started }
+		exists = situation:moh_hundred_years_war
+		situation:moh_hundred_years_war ?= {
+			situation_current_phase = moh_hyw_truce
+		}
+		this = title:k_england.holder
+		is_landed = yes
+		exists = title:c_kent.title_province
+	}
+	effect = {
+		random = {
+			chance = 35
+			set_global_variable = { name = wotr_wat_tyler_started value = yes }
+			trigger_event = {
+				id = wotr.0101
+				days = { 15 90 }
+			}
+		}
+	}
+}
+
+# 百年战争以法兰西胜利告终后触发玫瑰战争（受 wars_of_the_roses_rule 控制）
+wotr_french_victory_roses_check = {
+	trigger = {
+		NOT = { has_game_rule = wars_of_the_roses_disabled }
+		OR = {
+			has_game_rule = wars_of_the_roses_always
+			is_ai = yes
+		}
+		has_global_variable = moh_hyw_french_victory
+		NOT = { has_global_variable = wotr_york_roses_triggered }
+		this = title:k_england.holder
+		is_landed = yes
+		any_vassal = {
+			count >= 2
+			is_alive = yes
+			is_landed = yes
+			NOT = { government_has_flag = government_is_theocracy }
+		}
+	}
+	effect = {
+		set_global_variable = { name = wotr_york_roses_triggered value = yes }
+		trigger_event = {
+			id = wotr.0201
+			days = { 30 90 }
+		}
+	}
+}

@@ -1,0 +1,404 @@
+﻿ 玫瑰战争与瓦特·泰勒起义辅助脚本效果
+
+# 解析兰开斯特派系候选人：
+# 1) house_lancaster 的 d_lancaster 公爵；
+# 2) house_lancaster 军力最高成员；
+# 3) anjou_jerusalem_dynasty 宗族支系军力最高封臣；
+# 4) 任意军力最高英格兰有地世俗封臣。
+wotr_resolve_lancaster_leader_effect = {
+	title:k_england.holder ?= {
+		save_scope_as = wotr_england_king
+
+		if = {
+			limit = {
+				title:d_lancaster.holder ?= {
+					is_alive = yes
+					is_landed = yes
+					NOT = { this = scope:wotr_england_king }
+					house ?= house:house_lancaster
+					any_liege_or_above = { this = scope:wotr_england_king }
+				}
+			}
+			title:d_lancaster.holder = { save_scope_as = lancaster_leader }
+		}
+		else_if = {
+			limit = {
+				any_vassal_or_below = {
+					is_alive = yes
+					is_landed = yes
+					NOT = { government_has_flag = government_is_theocracy }
+					house ?= house:house_lancaster
+				}
+			}
+			ordered_vassal_or_below = {
+				limit = {
+					is_alive = yes
+					is_landed = yes
+					NOT = { government_has_flag = government_is_theocracy }
+					house ?= house:house_lancaster
+				}
+				order_by = max_military_strength
+				save_scope_as = lancaster_leader
+			}
+		}
+		else_if = {
+			limit = {
+				any_vassal_or_below = {
+					is_alive = yes
+					is_landed = yes
+					NOT = { government_has_flag = government_is_theocracy }
+					dynasty ?= dynasty:anjou_jerusalem_dynasty
+				}
+			}
+			ordered_vassal_or_below = {
+				limit = {
+					is_alive = yes
+					is_landed = yes
+					NOT = { government_has_flag = government_is_theocracy }
+					dynasty ?= dynasty:anjou_jerusalem_dynasty
+				}
+				order_by = max_military_strength
+				save_scope_as = lancaster_leader
+			}
+		}
+		else = {
+			ordered_vassal = {
+				limit = {
+					is_alive = yes
+					is_landed = yes
+					NOT = { government_has_flag = government_is_theocracy }
+				}
+				order_by = max_military_strength
+				save_scope_as = lancaster_leader
+			}
+		}
+	}
+}
+
+# 解析约克派系候选人：
+# 1) house_york 的 d_york 公爵；
+# 2) house_york 军力最高成员；
+# 3) anjou_jerusalem_dynasty 宗族支系军力最高封臣；
+# 4) 任意军力最高英格兰有地世俗封臣。
+wotr_resolve_york_leader_effect = {
+	title:k_england.holder ?= {
+		save_scope_as = wotr_england_king
+
+		if = {
+			limit = {
+				title:d_york.holder ?= {
+					is_alive = yes
+					is_landed = yes
+					NOT = { this = scope:wotr_england_king }
+					house ?= house:house_york
+					any_liege_or_above = { this = scope:wotr_england_king }
+				}
+			}
+			title:d_york.holder = { save_scope_as = york_leader }
+		}
+		else_if = {
+			limit = {
+				any_vassal_or_below = {
+					is_alive = yes
+					is_landed = yes
+					NOT = { government_has_flag = government_is_theocracy }
+					house ?= house:house_york
+				}
+			}
+			ordered_vassal_or_below = {
+				limit = {
+					is_alive = yes
+					is_landed = yes
+					NOT = { government_has_flag = government_is_theocracy }
+					house ?= house:house_york
+				}
+				order_by = max_military_strength
+				save_scope_as = york_leader
+			}
+		}
+		else_if = {
+			limit = {
+				any_vassal_or_below = {
+					is_alive = yes
+					is_landed = yes
+					NOT = { government_has_flag = government_is_theocracy }
+					dynasty ?= dynasty:anjou_jerusalem_dynasty
+				}
+			}
+			ordered_vassal_or_below = {
+				limit = {
+					is_alive = yes
+					is_landed = yes
+					NOT = { government_has_flag = government_is_theocracy }
+					dynasty ?= dynasty:anjou_jerusalem_dynasty
+				}
+				order_by = max_military_strength
+				save_scope_as = york_leader
+			}
+		}
+		else = {
+			ordered_vassal = {
+				limit = {
+					is_alive = yes
+					is_landed = yes
+					NOT = { government_has_flag = government_is_theocracy }
+				}
+				order_by = max_military_strength
+				save_scope_as = york_leader
+			}
+		}
+	}
+}
+
+# 生成瓦特·泰勒作为无地冒险者，并绑定其营地头衔至 global_var:wotr_wat_tyler_camp
+wotr_spawn_wat_tyler_effect = {
+	title:c_kent.title_province = {
+		save_scope_as = wat_tyler_origin
+		create_character = {
+			name = "Wat"
+			age = 36
+			gender = male
+			random_traits = no
+			location = scope:wat_tyler_origin
+			culture = culture:english
+			faith = scope:wat_tyler_origin.faith
+			rite = scope:wat_tyler_origin.rite
+			trait = peasant_leader
+			trait = brave
+			trait = stubborn
+			trait = wrathful
+			trait = education_martial_3
+			martial = { 13 16 }
+			diplomacy = { 10 13 }
+			stewardship = { 6 9 }
+			intrigue = { 8 11 }
+			learning = { 5 8 }
+			prowess = { 12 15 }
+			save_scope_as = wat_tyler_char
+		}
+	}
+
+	scope:wat_tyler_char ?= {
+		add_character_flag = wotr_is_wat_tyler
+		add_gold = 150
+		create_landless_adventurer_title_effect = {
+			REASON = flag:voluntary
+			FLAVOR_CHAR = title:k_england.holder
+		}
+		if = {
+			limit = { exists = primary_title }
+			set_global_variable = {
+				name = wotr_wat_tyler_camp
+				value = primary_title
+			}
+		}
+	}
+
+	title:c_kent = {
+		add_county_modifier = {
+			modifier = wotr_wat_tyler_unrest_modifier
+			years = 5
+		}
+	}
+	title:c_essex = {
+		add_county_modifier = {
+			modifier = wotr_wat_tyler_unrest_modifier
+			years = 5
+		}
+	}
+}
+
+# 创建并启动瓦特·泰勒起义派系，绑定营地持有者为固定领袖
+wotr_start_wat_tyler_faction_effect = {
+	if = {
+		limit = {
+			exists = title:k_england.holder
+			exists = global_var:wotr_wat_tyler_camp.holder
+			NOT = { has_global_variable = wotr_wat_tyler_resolved }
+		}
+		set_global_variable = { name = wotr_wat_tyler_active value = yes }
+		global_var:wotr_wat_tyler_camp.holder = {
+			save_scope_as = wat_tyler_holder
+			if = {
+				limit = { NOT = { has_trait = peasant_leader } }
+				add_trait = peasant_leader
+			}
+			create_faction = {
+				type = wotr_wat_tyler_faction
+				target = title:k_england.holder
+			}
+		}
+		title:k_england.holder = {
+			random_targeting_faction = {
+				limit = { faction_type = wotr_wat_tyler_faction }
+				save_scope_as = wotr_tyler_faction
+				title:c_kent = {
+					if = {
+						limit = { NOT = { any_title_joined_faction = { this = scope:wotr_tyler_faction } } }
+						title_join_faction = scope:wotr_tyler_faction
+					}
+				}
+				title:c_essex = {
+					if = {
+						limit = { NOT = { any_title_joined_faction = { this = scope:wotr_tyler_faction } } }
+						title_join_faction = scope:wotr_tyler_faction
+					}
+				}
+			}
+		}
+	}
+}
+
+# 瓦特·泰勒起义兵力生成
+wotr_spawn_wat_tyler_revolt_troops_effect = {
+	if = {
+		limit = {
+			exists = root.faction_leader
+			exists = root.faction_war
+		}
+		root.faction_leader = {
+			add_gold = 100
+			spawn_army = {
+				name = wotr_wat_tyler_army_name
+				levies = 2200
+				men_at_arms = {
+					type = pikemen_militia
+					stacks = 5
+				}
+				men_at_arms = {
+					type = torch_bearers
+					stacks = 4
+				}
+				men_at_arms = {
+					type = bowmen
+					stacks = 3
+				}
+				war = root.faction_war
+				location = title:c_kent.title_province
+				origin = title:c_kent.title_province
+				inheritable = no
+				war_keep_on_attacker_victory = yes
+			}
+		}
+	}
+}
+
+# 结束瓦特·泰勒起义事件链（此后不再发生），并在一段时间后安排兰开斯特篡位解锁
+wotr_finish_wat_tyler_effect = {
+	set_global_variable = { name = wotr_wat_tyler_resolved value = yes }
+	remove_global_variable = wotr_wat_tyler_active
+
+	if = {
+		limit = { always = $UNPUNISHED$ }
+		set_global_variable = { name = wotr_wat_tyler_unpunished value = yes }
+	}
+	if = {
+		limit = { always = $TREACHEROUS$ }
+		set_global_variable = { name = wotr_wat_tyler_treacherous_end value = yes }
+	}
+
+	title:k_england.holder ?= {
+		random_targeting_faction = {
+			limit = { faction_type = wotr_wat_tyler_faction }
+			destroy_faction = yes
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = wotr_lancaster_chain_scheduled }
+				NOT = { has_global_variable = wotr_lancaster_faction_unlocked }
+			}
+			set_global_variable = { name = wotr_lancaster_chain_scheduled value = yes }
+			trigger_event = {
+				id = wotr.0104
+				days = { 365 1095 }
+			}
+		}
+		every_vassal_or_below = {
+			limit = { is_ai = no }
+			if = {
+				limit = {
+					OR = {
+						always = $UNPUNISHED$
+						always = $TREACHEROUS$
+					}
+				}
+				trigger_event = { id = wotr.0105 days = { 3 8 } }
+			}
+			else = {
+				trigger_event = { id = wotr.0106 days = { 3 8 } }
+			}
+		}
+	}
+}
+
+# 解锁兰开斯特宣称者派系并赋予候选人强宣称
+wotr_unlock_lancaster_faction_effect = {
+	wotr_resolve_lancaster_leader_effect = yes
+	set_global_variable = { name = wotr_lancaster_faction_unlocked value = yes }
+	if = {
+		limit = {
+			exists = scope:lancaster_leader
+			exists = scope:wotr_england_king
+		}
+		scope:lancaster_leader = {
+			if = {
+				limit = { NOT = { has_claim_on = title:k_england } }
+				add_pressed_claim = title:k_england
+			}
+			if = {
+				limit = {
+					is_ai = yes
+					is_imprisoned = no
+					NOT = { exists = joined_faction }
+				}
+				create_faction = {
+					type = wotr_lancaster_claimant_faction
+					target = scope:wotr_england_king
+				}
+				joined_faction ?= {
+					set_special_character = scope:lancaster_leader
+					set_special_title = title:k_england
+				}
+			}
+		}
+	}
+}
+
+# 解锁约克宣称者派系并赋予强宣称（是否交出摄政由 wotr.0201 选项决定）
+wotr_unlock_york_faction_effect = {
+	wotr_resolve_york_leader_effect = yes
+	set_global_variable = { name = wotr_york_faction_unlocked value = yes }
+	title:k_england.holder ?= {
+		add_character_modifier = {
+			modifier = wotr_disgraced_after_france_modifier
+			years = 15
+		}
+	}
+	if = {
+		limit = {
+			exists = scope:york_leader
+			exists = scope:wotr_england_king
+		}
+		scope:york_leader = {
+			if = {
+				limit = { NOT = { has_claim_on = title:k_england } }
+				add_pressed_claim = title:k_england
+			}
+			if = {
+				limit = {
+					is_ai = yes
+					is_imprisoned = no
+					NOT = { exists = joined_faction }
+				}
+				create_faction = {
+					type = wotr_york_claimant_faction
+					target = scope:wotr_england_king
+				}
+				joined_faction ?= {
+					set_special_character = scope:york_leader
+					set_special_title = title:k_england
+				}
+			}
+		}
+	}
+}

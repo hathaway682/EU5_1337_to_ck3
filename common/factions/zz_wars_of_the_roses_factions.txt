@@ -1,0 +1,644 @@
+﻿ 玫瑰战争相关新派系：
+# 1) wotr_wat_tyler_faction（套用愈演愈烈的农民起义派系，绑定瓦特·泰勒营地头衔为固定领袖，事件链结束后不再发生）
+# 2) wotr_lancaster_claimant_faction（套用原版宣称者派系，叠加瓦特·泰勒未镇压/诱杀与英王交战中倾向）
+# 3) wotr_york_claimant_faction（套用原版宣称者派系，叠加百年战争法兰西胜利与战败失能修正倾向）
+
+wotr_wat_tyler_faction = {
+	casus_belli = wotr_wat_tyler_war
+
+	leaders_allowed_to_leave = no
+	player_can_join = yes
+
+	sort_order = 3
+	name = wotr_wat_tyler_faction_name
+	desc = wotr_wat_tyler_faction_desc
+	short_effect_desc = wotr_wat_tyler_faction_short_effect_desc
+
+	is_shown = {
+		has_global_variable = wotr_wat_tyler_active
+		NOT = { has_global_variable = wotr_wat_tyler_resolved }
+		exists = title:k_england.holder
+		top_liege = title:k_england.holder
+	}
+
+	discontent_progress = {
+		base = 8
+		modifier = {
+			faction_target = { is_at_war = yes }
+			add = 4
+			desc = wotr_wat_tyler_discontent_at_war
+		}
+	}
+
+	power_threshold = 0
+
+	requires_county = yes
+	requires_character = yes
+
+	# 绑定营地头衔，即使瓦特·泰勒本人身亡，只要营地仍存在且事件链未结束，派系就继续存在
+	is_valid = {
+		has_global_variable = wotr_wat_tyler_active
+		NOT = { has_global_variable = wotr_wat_tyler_resolved }
+		exists = global_var:wotr_wat_tyler_camp
+		exists = global_var:wotr_wat_tyler_camp.holder
+		exists = title:k_england.holder
+		faction_target = title:k_england.holder
+	}
+
+	is_character_valid = {
+		exists = global_var:wotr_wat_tyler_camp
+		has_title = global_var:wotr_wat_tyler_camp
+	}
+
+	is_county_valid = {
+		exists = title:k_england.holder
+		scope:faction.faction_target = holder.top_liege
+		title_province = {
+			NOR = {
+				has_holding_type = nomad_holding
+				has_holding_type = herder_holding
+				has_holding_type = wilderness_holding
+			}
+		}
+	}
+
+	can_character_join = {
+		exists = global_var:wotr_wat_tyler_camp
+		has_title = global_var:wotr_wat_tyler_camp
+	}
+
+	can_county_join = {
+		holder.top_liege = scope:faction.faction_target
+		OR = {
+			target_is_de_jure_liege_or_above = title:k_england
+			this = title:c_kent
+			this = title:c_essex
+		}
+		county_recently_pacified_trigger = no
+	}
+
+	can_character_create = {
+		exists = global_var:wotr_wat_tyler_camp
+		has_title = global_var:wotr_wat_tyler_camp
+	}
+
+	can_character_become_leader = {
+		exists = global_var:wotr_wat_tyler_camp
+		has_title = global_var:wotr_wat_tyler_camp
+	}
+
+	county_join_score = {
+		base = 20
+		compare_modifier = {
+			desc = "FACTION_REASON_POPULAR_OPINION"
+			value = popular_opinion
+			multiplier = -1.5
+		}
+		modifier = {
+			desc = "FACTION_REASON_WOTR_TYLER_HEARTLAND"
+			add = 80
+			OR = {
+				this = title:c_kent
+				this = title:c_essex
+				this = title:c_surrey
+				this = title:c_sussex
+			}
+		}
+		modifier = {
+			desc = "FACTION_REASON_AT_WAR_WITH_TARGET"
+			add = 1000
+			scope:faction = { faction_is_at_war = yes }
+		}
+	}
+
+	county_power = county_levies_to_raise
+
+	ai_create_score = {
+		base = -10000 # 由事件 wotr.0101 统一创建
+	}
+
+	ai_join_score = {
+		base = 1000
+	}
+
+	can_county_create = {
+		always = no
+	}
+
+	on_creation = {
+		set_special_title = title:c_kent
+	}
+
+	demand = {
+		save_scope_as = faction
+		get_popular_revolt_target_effect = { FACTION = this }
+		if = {
+			limit = {
+				exists = global_var:wotr_wat_tyler_camp.holder
+			}
+			global_var:wotr_wat_tyler_camp.holder = {
+				save_scope_as = wat_tyler_holder
+			}
+		}
+		else_if = {
+			limit = { exists = faction_leader }
+			faction_leader = {
+				save_scope_as = wat_tyler_holder
+			}
+		}
+		if = {
+			limit = { exists = special_title }
+			special_title = { save_scope_as = target_title }
+		}
+		else = {
+			title:c_kent = { save_scope_as = target_title }
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = wotr_wat_tyler_demand_sent }
+				exists = scope:faction.faction_target
+			}
+			set_global_variable = { name = wotr_wat_tyler_demand_sent value = yes }
+			scope:faction.faction_target = {
+				trigger_event = {
+					id = wotr.0103
+					days = 1
+				}
+			}
+		}
+	}
+
+	ai_demand_chance = {
+		base = 100
+		modifier = {
+			add = -1000
+			has_global_variable = wotr_wat_tyler_demand_sent
+		}
+	}
+
+	on_war_start = {
+		wotr_spawn_wat_tyler_revolt_troops_effect = yes
+	}
+
+	# 领袖本人死亡不解散派系或判负，等待营地继任者通过 on_title_gain 接管
+	leader_leaves = {
+		if = {
+			limit = {
+				has_global_variable = wotr_wat_tyler_resolved
+				exists = faction_war
+			}
+			faction_war = {
+				end_war = defender
+			}
+		}
+	}
+
+	character_allow_create = no
+	special_character_title = "FACTIONS_WINDOW_LEADER"
+	inherit_membership = no
+	multiple_targeting = no
+	county_can_switch_to_other_faction = no
+}
+
+wotr_lancaster_claimant_faction = {
+	casus_belli = wotr_claimant_faction_war
+	short_effect_desc = claimant_faction_short_effect_desc
+	sort_order = 1
+	show_special_title = yes
+	name = wotr_lancaster_claimant_faction_name
+	desc = wotr_lancaster_claimant_faction_desc
+	claimant = yes
+	character_interaction = create_claimant_faction_against_interaction
+
+	is_shown = {
+		has_global_variable = wotr_lancaster_faction_unlocked
+		NOT = { has_global_variable = wotr_lancaster_faction_done }
+		exists = title:k_england.holder
+		top_liege = title:k_england.holder
+	}
+
+	discontent_progress = {
+		base = 0
+		common_discontent_progress_modifier = yes
+		modifier = {
+			faction_target = { is_at_war = yes }
+			add = 4
+			desc = FACTION_REASON_WOTR_KING_AT_WAR
+		}
+	}
+
+	power_threshold = {
+		base = 80
+		modifier = {
+			add = 20
+			faction_target = { has_perk = hard_rule_perk }
+			desc = "FACTION_POWER_HARD_RULE"
+		}
+		dynamic_power_threshold_scripted_modifier = {
+			FACTION_TYPE1 = liberty_faction
+			FACTION_TYPE2 = independence_faction
+			FACTION_TYPE3 = populist_faction
+		}
+	}
+
+	is_valid = {
+		NOT = { has_global_variable = wotr_lancaster_faction_done }
+		trigger_if = {
+			limit = {
+				OR = {
+					exists = special_character
+					exists = faction_war
+				}
+			}
+			special_title.holder ?= faction_target
+			OR = {
+				special_character ?= {
+					is_alive = yes
+					NOR = {
+						has_trait = incapable
+						this = root.faction_target
+					}
+				}
+				exists = faction_war
+			}
+		}
+	}
+
+	demand = {
+		save_scope_as = faction
+		faction_leader = { save_scope_as = faction_leader }
+		faction_target = { save_scope_as = faction_target }
+		special_character = { save_scope_as = faction_claimant }
+		special_title = { save_scope_as = faction_targeted_title }
+		every_faction_member = {
+			limit = {
+				is_ai = no
+				this != scope:faction.faction_leader
+			}
+			trigger_event = faction_demand.2005
+		}
+		faction_target = {
+			trigger_event = {
+				id = faction_demand.2001
+				days = 5
+			}
+		}
+	}
+
+	ai_demand_chance = {
+		base = 0
+		modifier = {
+			add = -500
+			faction_target = {
+				any_prisoner = { this = root.special_character }
+			}
+		}
+		compare_modifier = {
+			value = faction_power
+			multiplier = 0.5
+		}
+		compare_modifier = {
+			trigger = { faction_power > 110 }
+			value = faction_power
+			multiplier = 1
+		}
+		modifier = {
+			add = 40
+			faction_target = { is_at_war = yes }
+		}
+	}
+
+	is_character_valid = {
+		common_character_validity_trigger = {
+			FACTION_TARGET = scope:faction.faction_target
+		}
+		has_valid_faction_members_trigger = yes
+	}
+
+	can_character_create = {
+		common_can_character_create_trigger = {
+			FACTION_TARGET = scope:target
+		}
+		has_global_variable = wotr_lancaster_faction_unlocked
+		NOT = { has_global_variable = wotr_lancaster_faction_done }
+	}
+
+	can_character_join = {
+		common_can_character_join_trigger = {
+			FACTION_TARGET = scope:faction.faction_target
+		}
+	}
+
+	can_character_become_leader = {
+		can_become_leader_of_faction_trigger = yes
+	}
+
+	ai_create_score = {
+		base = -25
+		common_create_faction_blockers = {
+			FACTION_TARGET = scope:target
+			FLAG = none
+		}
+		claimant_faction_blockers = {
+			FACTION_TARGET = scope:target
+			FACTION_CLAIMANT = scope:claimant
+		}
+		common_faction_modifiers = {
+			FACTION_TARGET = scope:target
+			OPINION_MULTIPLIER = -1.5
+			MAX_OPINION = 150
+			POWER = 0
+			THRESHOLD = 80
+		}
+		claimant_faction_modifiers = {
+			FACTION_TARGET = scope:target
+			FACTION_CLAIMANT = scope:claimant
+			FACTION_TITLE = scope:title
+		}
+		modifier = {
+			desc = "FACTION_REASON_WOTR_TYLER_UNCRUSHED"
+			add = 50
+			has_global_variable = wotr_wat_tyler_unpunished
+		}
+		modifier = {
+			desc = "FACTION_REASON_WOTR_TYLER_TREACHEROUS"
+			add = 40
+			has_global_variable = wotr_wat_tyler_treacherous_end
+		}
+		modifier = {
+			desc = "FACTION_REASON_WOTR_KING_AT_WAR"
+			add = 65
+			scope:target = { is_at_war = yes }
+		}
+	}
+
+	ai_join_score = {
+		base = -25
+		common_join_faction_blockers = {
+			FACTION_TARGET = scope:faction.faction_target
+		}
+		claimant_faction_blockers = {
+			FACTION_TARGET = scope:faction.faction_target
+			FACTION_CLAIMANT = scope:faction.special_character
+		}
+		common_faction_modifiers = {
+			FACTION_TARGET = scope:faction.faction_target
+			OPINION_MULTIPLIER = -1
+			MAX_OPINION = 100
+			POWER = scope:faction.faction_power
+			THRESHOLD = scope:faction.faction_power_threshold
+		}
+		claimant_faction_modifiers = {
+			FACTION_TARGET = scope:faction.faction_target
+			FACTION_CLAIMANT = scope:faction.special_character
+			FACTION_TITLE = scope:faction.special_title
+		}
+		join_faction_stacking_modifiers = yes
+		# 瓦特·泰勒起义未能镇压
+		modifier = {
+			desc = "FACTION_REASON_WOTR_TYLER_UNCRUSHED"
+			add = 50
+			has_global_variable = wotr_wat_tyler_unpunished
+		}
+		# 以诱杀手段结束瓦特·泰勒起义
+		modifier = {
+			desc = "FACTION_REASON_WOTR_TYLER_TREACHEROUS"
+			add = 40
+			has_global_variable = wotr_wat_tyler_treacherous_end
+		}
+		# 国王正处于战争中（对应历史上趁远征爱尔兰篡位）
+		modifier = {
+			desc = "FACTION_REASON_WOTR_KING_AT_WAR"
+			add = 65
+			scope:faction.faction_target = { is_at_war = yes }
+		}
+	}
+
+	county_allow_join = no
+	county_allow_create = no
+	character_allow_create = yes
+	character_allow_join = yes
+	multiple_targeting = yes
+	special_character_title = "FACTIONS_WINDOW_CLAIMANT"
+	ignore_soft_block = yes
+}
+
+wotr_york_claimant_faction = {
+	casus_belli = wotr_claimant_faction_war
+	short_effect_desc = claimant_faction_short_effect_desc
+	sort_order = 1
+	show_special_title = yes
+	name = wotr_york_claimant_faction_name
+	desc = wotr_york_claimant_faction_desc
+	claimant = yes
+	character_interaction = create_claimant_faction_against_interaction
+
+	is_shown = {
+		has_global_variable = wotr_york_faction_unlocked
+		NOT = { has_global_variable = wotr_york_faction_done }
+		exists = title:k_england.holder
+		top_liege = title:k_england.holder
+	}
+
+	discontent_progress = {
+		base = 0
+		common_discontent_progress_modifier = yes
+		modifier = {
+			faction_target = { has_character_modifier = wotr_disgraced_after_france_modifier }
+			add = 4
+			desc = FACTION_REASON_WOTR_DISGRACED_KING
+		}
+	}
+
+	power_threshold = {
+		base = 80
+		modifier = {
+			add = 20
+			faction_target = { has_perk = hard_rule_perk }
+			desc = "FACTION_POWER_HARD_RULE"
+		}
+		dynamic_power_threshold_scripted_modifier = {
+			FACTION_TYPE1 = liberty_faction
+			FACTION_TYPE2 = independence_faction
+			FACTION_TYPE3 = populist_faction
+		}
+	}
+
+	is_valid = {
+		NOT = { has_global_variable = wotr_york_faction_done }
+		trigger_if = {
+			limit = {
+				OR = {
+					exists = special_character
+					exists = faction_war
+				}
+			}
+			special_title.holder ?= faction_target
+			OR = {
+				special_character ?= {
+					is_alive = yes
+					NOR = {
+						has_trait = incapable
+						this = root.faction_target
+					}
+				}
+				exists = faction_war
+			}
+		}
+	}
+
+	demand = {
+		save_scope_as = faction
+		faction_leader = { save_scope_as = faction_leader }
+		faction_target = { save_scope_as = faction_target }
+		special_character = { save_scope_as = faction_claimant }
+		special_title = { save_scope_as = faction_targeted_title }
+		every_faction_member = {
+			limit = {
+				is_ai = no
+				this != scope:faction.faction_leader
+			}
+			trigger_event = faction_demand.2005
+		}
+		faction_target = {
+			trigger_event = {
+				id = faction_demand.2001
+				days = 5
+			}
+		}
+	}
+
+	ai_demand_chance = {
+		base = 0
+		modifier = {
+			add = -500
+			faction_target = {
+				any_prisoner = { this = root.special_character }
+			}
+		}
+		compare_modifier = {
+			value = faction_power
+			multiplier = 0.5
+		}
+		compare_modifier = {
+			trigger = { faction_power > 110 }
+			value = faction_power
+			multiplier = 1
+		}
+		modifier = {
+			add = 30
+			faction_target = { is_at_war = yes }
+		}
+	}
+
+	is_character_valid = {
+		common_character_validity_trigger = {
+			FACTION_TARGET = scope:faction.faction_target
+		}
+		has_valid_faction_members_trigger = yes
+	}
+
+	can_character_create = {
+		common_can_character_create_trigger = {
+			FACTION_TARGET = scope:target
+		}
+		has_global_variable = wotr_york_faction_unlocked
+		NOT = { has_global_variable = wotr_york_faction_done }
+	}
+
+	can_character_join = {
+		common_can_character_join_trigger = {
+			FACTION_TARGET = scope:faction.faction_target
+		}
+	}
+
+	can_character_become_leader = {
+		can_become_leader_of_faction_trigger = yes
+	}
+
+	ai_create_score = {
+		base = -25
+		common_create_faction_blockers = {
+			FACTION_TARGET = scope:target
+			FLAG = none
+		}
+		claimant_faction_blockers = {
+			FACTION_TARGET = scope:target
+			FACTION_CLAIMANT = scope:claimant
+		}
+		common_faction_modifiers = {
+			FACTION_TARGET = scope:target
+			OPINION_MULTIPLIER = -1.5
+			MAX_OPINION = 150
+			POWER = 0
+			THRESHOLD = 80
+		}
+		claimant_faction_modifiers = {
+			FACTION_TARGET = scope:target
+			FACTION_CLAIMANT = scope:claimant
+			FACTION_TITLE = scope:title
+		}
+		modifier = {
+			desc = "FACTION_REASON_WOTR_LOST_HYW"
+			add = 45
+			has_global_variable = moh_hyw_french_victory
+		}
+		modifier = {
+			desc = "FACTION_REASON_WOTR_REFUSED_REGENCY"
+			add = 50
+			has_global_variable = wotr_york_refused_regency
+		}
+		modifier = {
+			desc = "FACTION_REASON_WOTR_KING_AT_WAR"
+			add = 30
+			scope:target = { is_at_war = yes }
+		}
+	}
+
+	ai_join_score = {
+		base = -25
+		common_join_faction_blockers = {
+			FACTION_TARGET = scope:faction.faction_target
+		}
+		claimant_faction_blockers = {
+			FACTION_TARGET = scope:faction.faction_target
+			FACTION_CLAIMANT = scope:faction.special_character
+		}
+		common_faction_modifiers = {
+			FACTION_TARGET = scope:faction.faction_target
+			OPINION_MULTIPLIER = -1
+			MAX_OPINION = 100
+			POWER = scope:faction.faction_power
+			THRESHOLD = scope:faction.faction_power_threshold
+		}
+		claimant_faction_modifiers = {
+			FACTION_TARGET = scope:faction.faction_target
+			FACTION_CLAIMANT = scope:faction.special_character
+			FACTION_TITLE = scope:faction.special_title
+		}
+		join_faction_stacking_modifiers = yes
+		modifier = {
+			desc = "FACTION_REASON_WOTR_LOST_HYW"
+			add = 45
+			has_global_variable = moh_hyw_french_victory
+		}
+		modifier = {
+			desc = "FACTION_REASON_WOTR_REFUSED_REGENCY"
+			add = 50
+			has_global_variable = wotr_york_refused_regency
+		}
+		modifier = {
+			desc = "FACTION_REASON_WOTR_KING_AT_WAR"
+			add = 30
+			scope:faction.faction_target = { is_at_war = yes }
+		}
+	}
+
+	county_allow_join = no
+	county_allow_create = no
+	character_allow_create = yes
+	character_allow_join = yes
+	multiple_targeting = yes
+	special_character_title = "FACTIONS_WINDOW_CLAIMANT"
+	ignore_soft_block = yes
+}

@@ -1,0 +1,152 @@
+﻿_english:
+ # Cadet house name
+ house_york_name: "York"
+
+ # Game rules
+ rule_wotr_lancaster_usurpation_rule: "Wat Tyler's Revolt & Lancaster Usurpation"
+ setting_wotr_lancaster_usurpation_always: "Always"
+ setting_wotr_lancaster_usurpation_always_desc: "Whether England is ruled by a player or the AI, Wat Tyler's Revolt may trigger after 1350 during a HYW truce and later unlock the Lancastrian claimant faction."
+ setting_wotr_lancaster_usurpation_ai_only: "AI Only"
+ setting_wotr_lancaster_usurpation_ai_only_desc: "Only triggers Wat Tyler's Revolt and the Lancastrian usurpation chain when the King of England is AI-controlled."
+ setting_wotr_lancaster_usurpation_disabled: "Disabled"
+ setting_wotr_lancaster_usurpation_disabled_desc: "Disables Wat Tyler's Revolt and the Lancastrian usurpation chain."
+
+ rule_wars_of_the_roses_rule: "Wars of the Roses"
+ setting_wars_of_the_roses_always: "Always"
+ setting_wars_of_the_roses_always_desc: "Whether England is ruled by a player or the AI, a French victory in the Hundred Years' War triggers noble discontent, a Yorkist regency, and the Yorkist claimant faction."
+ setting_wars_of_the_roses_ai_only: "AI Only"
+ setting_wars_of_the_roses_ai_only_desc: "Only triggers the post-HYW Wars of the Roses chain when the King of England is AI-controlled."
+ setting_wars_of_the_roses_disabled: "Disabled"
+ setting_wars_of_the_roses_disabled_desc: "Disables the post-HYW Wars of the Roses chain."
+
+ # Modifiers
+ wotr_wat_tyler_unrest_modifier: "Peasant Revolt Unrest"
+ wotr_wat_tyler_aftermath_modifier: "Humiliated Crown"
+ wotr_wat_tyler_tax_concessions_modifier: "Tax Concessions"
+ wotr_disgraced_after_france_modifier: "Disgraced in France"
+
+ # Armies & CBs
+ wotr_wat_tyler_army_name: "Kent & Essex Rebels"
+ wotr_wat_tyler_war: "Wat Tyler's Revolt"
+ wotr_wat_tyler_war_victory_desc: "[attacker.GetShortUIName] forces the English crown to yield, granting independence to the rebellious lands under populist revolt rules."
+ wotr_wat_tyler_war_white_peace_desc: "The crown fails to crush the revolt outright, leaving unrest simmering."
+ wotr_wat_tyler_war_defeat_desc: "[defender.GetShortUIName] crushes the rebels and restores order."
+ wotr_claimant_faction_war: "War for the English Throne"
+ wotr_claimant_faction_war_victory_desc: "[attacker.GetShortUIName] installs the claimant upon the English throne."
+ wotr_claimant_faction_war_white_peace_desc: "Both sides lower their banners for now, leaving the claim unsettled."
+ wotr_claimant_faction_war_defeat_desc: "[defender.GetShortUIName] holds the throne and drives the faction back."
+
+ # Factions
+ wotr_wat_tyler_faction_name: "Wat Tyler's Peasant Revolt"
+ wotr_wat_tyler_faction_desc: "English peasants driven by crushing taxes rally around Wat Tyler's camp, demanding relief and liberty from the crown."
+ wotr_wat_tyler_faction_short_effect_desc: "If the crown refuses to yield, the rebels rise in open war for independence."
+ wotr_wat_tyler_discontent_at_war: "King at War"
+ FACTION_REASON_WOTR_TYLER_HEARTLAND: "Revolt Heartland"
+
+ wotr_lancaster_claimant_faction_name: "Lancastrian Claimant Faction"
+ wotr_lancaster_claimant_faction_desc: "English magnates gathering around the Lancastrian claimant, waiting for a moment of royal weakness to strike."
+ FACTION_REASON_WOTR_TYLER_UNCRUSHED: "Failed to Crush Wat Tyler's Revolt"
+ FACTION_REASON_WOTR_TYLER_TREACHEROUS: "Treachery Against Wat Tyler"
+ FACTION_REASON_WOTR_KING_AT_WAR: "King of England at War"
+
+ wotr_york_claimant_faction_name: "Yorkist Claimant Faction"
+ wotr_york_claimant_faction_desc: "English lords rallying behind House York after defeat in France, challenging the king's competence and right to rule."
+ FACTION_REASON_WOTR_LOST_HYW: "Lost the Hundred Years' War"
+ FACTION_REASON_WOTR_DISGRACED_KING: "Disgraced After Defeat"
+ FACTION_REASON_WOTR_REFUSED_REGENCY: "Refused Yorkist Regency"
+
+ # 0001
+ wotr.0001.t: "A New Lord for York"
+ wotr.0001.desc: "Deeds for the northern realm lie spread across the council table. My son [wotr_york_son.GetFirstName] stands below the dais, old enough now to hold a great duchy in the crown's name. My councillors murmur that granting him York—and letting him establish a new cadet house—would anchor the north."
+ wotr.0001.desc.kinsman: "Deeds for the northern realm lie spread across the council table. With no unlanded son ready to take the seat, my councillors point toward [wotr_york_son.GetFirstName], a capable kinsman of House Plantagenet standing below the dais. Granting him York—and letting him found a new cadet house—would anchor the north."
+ wotr.0001.a: "Grant [wotr_york_son.GetFirstName] York and found House York."
+ wotr.0001.a.tt: "[wotr_york_son.GetFirstName] receives the Duchy of York and founds House York."
+ wotr.0001.b: "Hold it back for now."
+
+ # 0002
+ wotr.0002.t: "Founding of House York"
+ wotr.0002.desc: "A royal charter announces that the king has granted the Duchy of York to [wotr_york_son.GetFirstName], establishing House York as a new branch of the dynasty."
+ wotr.0002.a: "Noted."
+
+ # 0101
+ wotr.0101.t: "Fire in Kent"
+ wotr.0101.desc: "Before the tax collectors could even flee back to London, alarming news hit the palace: across Kent and Essex, a man named Wat Tyler has raised a camp banner, gathering angry peasants armed with pitchforks and bows to burn the tax rolls."
+ wotr.0101.a: "Keep a close watch on these rebels!"
+ wotr.0101.a.tt: "Wat Tyler spawns as a landless adventurer in Kent and forms the Wat Tyler Peasant Revolt faction tied to his camp."
+
+ # 0102 Wat Tyler revolt response (observer switch / outlaw adventurer takeover)
+ wotr.0102.t: "Banner of Revolt"
+ wotr.0102.desc: "Bonfires glow across Kent as Wat Tyler's camp swells with angry commoners, while whispers of revolt reach London itself.\n\nA commoner daring to defy the crown is no ordinary sight—one cannot help wondering where his road leads."
+ wotr.0102.desc.laamp: "Bonfires glow across Kent as Wat Tyler brings his furious band straight to my camp, asking whether I will raise the banner and lead them against the crown.\n\nAfter years of taxmen, warrants, and noble scorn, perhaps this is the moment to settle the score."
+ wotr.0102.a.laamp: "I will lead this cause myself!"
+ wotr.0102.a.laamp.tt: "Rebinds Wat Tyler's Peasant Revolt faction to your camp as its fixed leader, and Wat Tyler joins your camp."
+ wotr.0102.a: "I wonder what becomes of him..."
+ wotr.0102.a.tt: "Follow Wat Tyler's story instead."
+ wotr.0102.b: "This is no concern of mine."
+
+ # 0103
+ wotr.0103.t: "Standoff at Blackheath"
+ wotr.0103.desc: "The rebel host presses right outside the city walls. [wat_tyler_holder.GetFirstName] sends a stark ultimatum: repeal the harsh taxes and end old burdens, or the camp marches straight into London.\n\nCouncillors shout conflicting advice—lure and kill him under a false truce, crush them outright, or grant a royal charter to buy peace."
+ wotr.0103.a: "Promise pardon and strike down [wat_tyler_holder.GetFirstName] at the parley!"
+ wotr.0103.a.player.tt: "[wat_tyler_holder.GetFirstName] gets a chance to escape through intrigue or prowess."
+ wotr.0103.a.success: "The trap succeeds; the rebel leader falls"
+ wotr.0103.a.failure: "The plot fails and the revolt explodes!"
+ wotr.0103.b: "Refuse to bow to rebels—ride out and crush them!"
+ wotr.0103.b.tt: "Immediately launches war against Wat Tyler's Peasant Revolt faction."
+ wotr.0103.c: "Issue a charter and lower taxes to calm the realm."
+ wotr.0103.c.player.tt: "Awaits [wat_tyler_holder.GetFirstName]'s response to the royal charter."
+ wotr.0103.c.tt: "Ends the revolt at the cost of royal taxes and prestige."
+
+ # 0104
+ wotr.0104.t: "Shadows Turn to Lancaster"
+ wotr.0104.desc: "Though the revolt in the south has faded, cold glances linger in court. More and more magnates quietly visit [lancaster_leader.GetTitledFirstName], dusting off old pedigrees to praise his bloodline.\n\nEveryone knows what he wants—if the crown falters, he will raise his claim."
+ wotr.0104.a: "Watch [lancaster_leader.GetFirstName] closely."
+ wotr.0104.a.tt: "[lancaster_leader.GetFirstName] gains a pressed claim on England and unlocks the Lancastrian claimant faction."
+
+ # 0105 / 0106
+ wotr.0105.t: "Whispers Beyond London"
+ wotr.0105.desc.unpunished: "Wat Tyler's revolt has disbanded, yet few believe the crown truly prevailed. Taverns across the land mutter that the king bent before peasants, and nobles speak with noticeably less deference."
+ wotr.0105.desc.treacherous: "Wat Tyler died at the parley table. Though his followers scattered, word of the broken promise of pardon spread everywhere, shaking the lords' trust in the crown."
+ wotr.0105.a: "Troubling times lie ahead."
+ wotr.0105.a.tt: "The Lancastrian claimant faction will find far more willing supporters."
+ wotr.0106.t: "Order Restored in the Southeast"
+ wotr.0106.desc: "Royal forces broke Wat Tyler's levy swiftly, restoring calm across the southeastern shires."
+ wotr.0106.a: "Order holds for now."
+
+ # 0107
+ wotr.0107.t: "Steel at the Parley"
+ wotr.0107.desc: "Hardly have I reined in before [wotr_england_king.GetTitledFirstName] when royal guards quietly close in around me. Hands slip toward sword hilts and my way back is barred.\n\nThe promise of pardon was a trap. I have seconds to get out alive!"
+ wotr.0107.a: "Slip away in the confusion."
+ wotr.0107.a.success: "Escaped the trap alive!"
+ wotr.0107.a.failure: "Cut down at the parley."
+ wotr.0107.b: "Draw my blade and fight back to camp!"
+ wotr.0107.b.success: "Fought clear back to the rebels!"
+ wotr.0107.b.failure: "Overwhelmed at the parley."
+
+ # 0108
+ wotr.0108.t: "The Royal Charter"
+ wotr.0108.desc: "An envoy marches out bearing a sealed parchment promising tax relief and pardon if the camp disperses. My followers murmur—some want to go home with what they won, while others refuse to trust a lord's ink."
+ wotr.0108.a: "Accept the charter and send everyone home."
+ wotr.0108.a.tt: "Ends the revolt faction while imposing tax concessions on the crown."
+ wotr.0108.b: "Tear up the parchment and fight for independence!"
+ wotr.0108.b.tt: "Refuses the charter and immediately sparks war against the English crown."
+
+ # 0109
+ wotr.0109.t: "The Lancastrian Banner"
+ wotr.0109.desc: "Whispers of the succession are no longer hidden in court. [lancaster_leader.GetTitledFirstName] has pressed a claim to the English throne, drawing dissatisfied lords to his cause."
+ wotr.0109.a: "Storm clouds gather over England."
+ wotr.0109.a.tt: "The Lancastrian claimant faction is now active."
+
+ # 0201
+ wotr.0201.t: "Reckoning After France"
+ wotr.0201.desc: "News of final defeat across the Channel hangs heavy over the throne room. Great lords slam dispatches onto the table, calling the war a disgrace and insisting I can no longer govern alone.\n\nAt their front stands [york_leader.GetTitledFirstName], demanding the regency—and behind him rise murmurs of a new king."
+ wotr.0201.a: "Yield for now and grant [york_leader.GetFirstName] the regency."
+ wotr.0201.a.tt: "England enters a regency under [york_leader.GetFirstName], who keeps his claim and the Yorkist claimant faction."
+ wotr.0201.b: "Refuse to yield—reject his demand for regency!"
+ wotr.0201.b.tt: "Refusing regency outrages the lords and greatly boosts their willingness to join the Yorkist claimant faction."
+
+ # 0202
+ wotr.0202.t: "Calls for the White Rose"
+ wotr.0202.desc: "With France victorious in the Hundred Years' War, English discontent has boiled over. [york_leader.GetTitledFirstName] steps forward to press a claim on the throne, forcing every lord to weigh where his loyalty lies."
+ wotr.0202.a: "Civil war may be inevitable."
+ wotr.0202.a.tt: "The Yorkist claimant faction is now active."

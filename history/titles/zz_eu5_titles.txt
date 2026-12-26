@@ -4044,8 +4044,8 @@ d_finland = {
 }
 
 d_gwynedd = {
-	1337.1.1 = { liege = k_england }
-	1337.4.1 = { holder = eng_edward_the_black_prince government = feudal_government }
+	# [WA01 A14 A15] 黑太子至 1343 年才受封威尔士亲王，撤销用于模拟该身份的名义公爵头衔（保留康沃尔与切斯特）。
+	1337.4.1 = { holder = 0 }
 }
 
 d_iceland = {
@@ -12867,12 +12867,13 @@ c_bearn_bigorre = {
 }
 
 c_beaujolais = {
+	# [FR03 A05 A06] 博热领主爱德华一世（替换错挂的欧塞尔伯爵）。
 	1337.1.1 = { liege = k_france }
 	1337.4.1 = {
 		change_prosperity_level = 22
 	}
 	1337.4.1 = {
-		holder = mb_fra_jean_ii_auxerre
+		holder = uk1337_edouard_i_beaujeu
 		government = feudal_government
 	}
 }
@@ -13203,7 +13204,7 @@ c_bergisches_land = {
 }
 
 c_berkshire = {
-	1337.1.1 = { liege = k_england }
+	# [EN04] 保留爱德华三世直辖，移除冗余 liege = k_england。
 	1337.4.1 = {
 		change_prosperity_level = 24
 	}
@@ -18112,6 +18113,7 @@ c_derajat = {
 }
 
 c_derbyshire = {
+	# [EN01 A12] 1337 年 3 月格罗斯蒙特的亨利获封德比伯爵。
 	1337.1.1 = { liege = k_england }
 	1337.1.1 = {
 	}
@@ -18119,7 +18121,7 @@ c_derbyshire = {
 		change_prosperity_level = 22
 	}
 	1337.4.1 = {
-		holder = mb_eng_reginald_cobham
+		holder = eng_henry_grosmont
 		government = feudal_government
 	}
 }
@@ -20921,6 +20923,7 @@ c_glogow = {
 }
 
 c_gloucestershire = {
+	# [EN03 A12 A13] 1337 年 3 月休·奥德利获封格洛斯特伯爵。
 	1337.1.1 = { liege = k_england }
 	1337.1.1 = {
 	}
@@ -20928,7 +20931,7 @@ c_gloucestershire = {
 		change_prosperity_level = 28
 	}
 	1337.4.1 = {
-		holder = mb_eng_thomas_berkeley
+		holder = uk1337_hugh_audley_gloucester
 		government = feudal_government
 	}
 }
@@ -21932,7 +21935,8 @@ c_gwiriko = {
 }
 
 c_gwynedd = {
-	1337.1.1 = { liege = d_gwynedd }
+	# 模拟切斯特在北威尔士的权益，将蒙塔古的圭内斯挂为黑太子康沃尔公国附庸。
+	1337.1.1 = { liege = d_cornwall }
 	1337.1.1 = {
 	}
 	1337.4.1 = {
@@ -22297,7 +22301,7 @@ c_hamid = {
 }
 
 c_hampshire = {
-	1337.1.1 = { liege = k_england }
+	# [EN05] 保留爱德华三世直辖，移除冗余 liege = k_england。
 	1337.4.1 = {
 		change_prosperity_level = 28
 	}
@@ -29336,12 +29340,13 @@ c_limerick = {
 }
 
 c_limousin = {
+	# [FR04 A07 A24] 让娜自 1331 年持有利摩日子爵位。
 	1337.1.1 = { liege = k_france }
 	1337.4.1 = {
 		change_prosperity_level = 20
 	}
 	1337.4.1 = {
-		holder = mb_fra_jean_i_rochechouart
+		holder = bri_janed_penthievre
 		government = feudal_government
 	}
 }
@@ -52459,12 +52464,13 @@ c_willimapu = {
 }
 
 c_wiltshire = {
-	1337.1.1 = { liege = k_england }
+	# [EN02 A12 A16] 1337 年 3 月蒙塔古获封索尔兹伯里伯爵（爱丽丝仍持林肯郡）；与 c_gwynedd 统一挂在 d_cornwall 下。
+	1337.1.1 = { liege = d_cornwall }
 	1337.4.1 = {
 		change_prosperity_level = 22
 	}
 	1337.4.1 = {
-		holder = mb_eng_alice_de_lacy
+		holder = eng_william_montague
 		government = feudal_government
 	}
 }

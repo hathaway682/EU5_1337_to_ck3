@@ -1,0 +1,275 @@
+﻿ 玫瑰战争与瓦特·泰勒起义专用 CB
+
+# 瓦特·泰勒起义战争：胜利复用原版民粹派系独立效果（successful_popular_revolt_outcome_effect）
+wotr_wat_tyler_war = {
+	icon = peasant_war
+	group = civil_war
+	ai_only_against_liege = yes
+	target_titles = claim
+	allow_hostages = no
+	target_de_jure_regions_above = yes
+	target_top_liege_if_outside_realm = no
+
+	allowed_for_character = {
+		scope:attacker = {
+			OR = {
+				is_leading_faction_type = wotr_wat_tyler_faction
+				AND = {
+					exists = global_var:wotr_wat_tyler_camp
+					has_title = global_var:wotr_wat_tyler_camp
+				}
+			}
+		}
+	}
+
+	allowed_against_character = {
+		exists = title:k_england.holder
+		scope:defender = title:k_england.holder
+	}
+
+	valid_to_start = {}
+
+	should_invalidate = {
+		has_global_variable = wotr_wat_tyler_resolved
+	}
+
+	on_invalidated_desc = msg_invalidate_war_title
+
+	on_victory_desc = {
+		desc = wotr_wat_tyler_war_victory_desc
+	}
+
+	on_victory = {
+		if = {
+			limit = { exists = scope:attacker.joined_faction }
+			on_victory_faction_war_effect = yes
+		}
+
+		scope:defender = {
+			add_prestige_level = -1
+			add_character_modifier = {
+				modifier = wotr_wat_tyler_aftermath_modifier
+				years = 10
+			}
+		}
+
+		if = {
+			limit = {
+				any_in_list = {
+					list = target_titles
+					count >= 1
+				}
+			}
+			random_in_list = {
+				list = target_titles
+				limit = { tier > tier_duchy }
+				alternative_limit = { tier = tier_duchy }
+				alternative_limit = { always = yes }
+				save_scope_as = target_title
+			}
+		}
+		else_if = {
+			limit = {
+				scope:attacker.joined_faction ?= { exists = special_title }
+			}
+			scope:attacker.joined_faction.special_title = { save_scope_as = target_title }
+		}
+		else = {
+			title:c_kent = { save_scope_as = target_title }
+		}
+
+		scope:attacker = {
+			remove_variable = rebel_leader_peasants
+			joined_faction ?= {
+				every_faction_member = {
+					add_truce_both_ways = {
+						character = scope:defender
+						days = 1825
+						war = root.war
+						result = victory
+					}
+				}
+			}
+		}
+
+		successful_popular_revolt_outcome_effect = {
+			FACTION_LEADER = scope:attacker
+			TARGET_TITLE = scope:target_title
+			SOURCE_GOVERNMENT = scope:defender
+		}
+
+		wotr_finish_wat_tyler_effect = { UNPUNISHED = yes TREACHEROUS = no }
+	}
+
+	on_white_peace_desc = {
+		desc = wotr_wat_tyler_war_white_peace_desc
+	}
+
+	on_white_peace = {
+		scope:defender = {
+			add_character_modifier = {
+				modifier = wotr_wat_tyler_aftermath_modifier
+				years = 5
+			}
+		}
+		wotr_finish_wat_tyler_effect = { UNPUNISHED = yes TREACHEROUS = no }
+	}
+
+	on_defeat_desc = {
+		desc = wotr_wat_tyler_war_defeat_desc
+	}
+
+	on_defeat = {
+		scope:defender = {
+			add_prestige = 250
+		}
+		wotr_finish_wat_tyler_effect = { UNPUNISHED = no TREACHEROUS = no }
+	}
+
+	on_invalidated = {
+		if = {
+			limit = { NOT = { has_global_variable = wotr_wat_tyler_resolved } }
+			wotr_finish_wat_tyler_effect = { UNPUNISHED = no TREACHEROUS = no }
+		}
+	}
+
+	should_show_war_goal_subview = no
+}
+
+# 兰开斯特与约克宣称者派系共享 CB
+wotr_claimant_faction_war = {
+	icon = claim_cb
+	group = civil_war
+	ai_only_against_liege = no
+	target_titles = claim
+	allow_hostages = no
+	target_top_liege_if_outside_realm = no
+
+	allowed_for_character = {
+		scope:attacker = {
+			OR = {
+				is_leading_faction_type = wotr_lancaster_claimant_faction
+				is_leading_faction_type = wotr_york_claimant_faction
+			}
+		}
+	}
+
+	allowed_against_character = {
+		exists = scope:attacker.joined_faction
+		scope:attacker.joined_faction = {
+			special_title.holder = scope:defender
+		}
+	}
+
+	target_de_jure_regions_above = yes
+	valid_to_start = {}
+
+	should_invalidate = {
+		OR = {
+			NOT = { exists = scope:attacker.joined_faction }
+			NOT = {
+				scope:attacker.joined_faction = {
+					exists = special_character
+					special_character = { is_alive = yes }
+					has_special_title = yes
+				}
+			}
+			scope:attacker.joined_faction.special_character = scope:attacker.joined_faction.special_title.holder
+		}
+	}
+
+	on_invalidated_desc = msg_invalidate_war_title
+
+	on_victory_desc = {
+		desc = wotr_claimant_faction_war_victory_desc
+	}
+
+	on_victory = {
+		on_victory_faction_war_effect = yes
+		scope:attacker = { accolade_attacker_war_end_glory_gain_med_effect = yes }
+
+		if = {
+			limit = {
+				scope:attacker.joined_faction ?= {
+					faction_type = wotr_lancaster_claimant_faction
+				}
+			}
+			set_global_variable = { name = wotr_lancaster_faction_done value = yes }
+			remove_global_variable = wotr_lancaster_faction_unlocked
+		}
+		else_if = {
+			limit = {
+				scope:attacker.joined_faction ?= {
+					faction_type = wotr_york_claimant_faction
+				}
+			}
+			set_global_variable = { name = wotr_york_faction_done value = yes }
+			remove_global_variable = wotr_york_faction_unlocked
+		}
+
+		scope:defender = {
+			remove_character_modifier = wotr_disgraced_after_france_modifier
+		}
+
+		hidden_effect = {
+			scope:attacker = {
+				add_truce_both_ways = {
+					character = scope:defender
+					days = 1825
+					war = root.war
+					result = victory
+				}
+			}
+		}
+	}
+
+	on_white_peace_desc = {
+		desc = wotr_claimant_faction_war_white_peace_desc
+	}
+
+	on_white_peace = {
+		on_white_peace_faction_war_effect = yes
+		hidden_effect = {
+			scope:attacker = {
+				add_truce_both_ways = {
+					character = scope:defender
+					days = 1825
+					war = root.war
+					result = white_peace
+				}
+			}
+		}
+	}
+
+	on_defeat_desc = {
+		desc = wotr_claimant_faction_war_defeat_desc
+	}
+
+	on_defeat = {
+		on_defeat_faction_war_effect = yes
+		if = {
+			limit = {
+				scope:attacker.joined_faction ?= {
+					faction_type = wotr_lancaster_claimant_faction
+				}
+			}
+			set_global_variable = { name = wotr_lancaster_faction_done value = yes }
+			remove_global_variable = wotr_lancaster_faction_unlocked
+		}
+		else_if = {
+			limit = {
+				scope:attacker.joined_faction ?= {
+					faction_type = wotr_york_claimant_faction
+				}
+			}
+			set_global_variable = { name = wotr_york_faction_done value = yes }
+			remove_global_variable = wotr_york_faction_unlocked
+		}
+		scope:defender = {
+			add_prestige = 200
+			remove_character_modifier = wotr_disgraced_after_france_modifier
+		}
+	}
+
+	should_show_war_goal_subview = no
+}

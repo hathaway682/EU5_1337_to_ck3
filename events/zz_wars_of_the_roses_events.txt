@@ -1,0 +1,889 @@
+﻿amespace = wotr
+
+### 玫瑰战争与瓦特·泰勒起义事件链 ############################################
+# 0001  英王：册封约克公爵并建立约克支系（house_york）
+# 0002  英格兰封臣通知：约克支系立宗
+# 0101  英王：瓦特·泰勒起义爆发（冒险者刷出、营地绑定起义派系、玩家切换入口）
+# 0102  英格兰境内玩家：选择是否切换扮演瓦特·泰勒
+# 0103  英王：瓦特·泰勒最后通牒（诱杀 / 强硬镇压 / 妥协减税）
+# 0104  英王：瓦特·泰勒事件链结束后一段时间，兰开斯特获得强宣称并解锁派系
+# 0105  英格兰封臣通知：起义未能镇压 / 以诱杀收场
+# 0106  英格兰封臣通知：起义被彻底镇压
+# 0107  玩家瓦特·泰勒反应：王室诱杀陷阱（困难密谋/勇武脱身）
+# 0108  玩家瓦特·泰勒反应：王室提出减税特许状
+# 0109  英格兰封臣通知：兰开斯特派系成形
+# 0201  英王：法兰西赢得百年战争，贵族质疑无能并解锁约克派系与摄政
+# 0202  英格兰封臣通知：约克派系与玫瑰战争开启
+###############################################################################
+
+# 0001 — 英王：册封约克公爵并建立约克支系（要么册封立宗，要么不管）
+wotr.0001 = {
+	type = character_event
+	title = wotr.0001.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					scope:wotr_york_son = { is_child_of = root }
+				}
+				desc = wotr.0001.desc
+			}
+			desc = wotr.0001.desc.kinsman
+		}
+	}
+	theme = realm
+	override_background = { reference = throne_room }
+
+	left_portrait = {
+		character = root
+		animation = pondering
+	}
+	right_portrait = {
+		character = scope:wotr_york_son
+		animation = personality_honorable
+	}
+
+	trigger = {
+		this = title:k_england.holder
+		is_landed = yes
+		OR = {
+			any_child = {
+				is_alive = yes
+				is_male = yes
+				is_landed = no
+				is_imprisoned = no
+			}
+			house:house_plantagenet ?= {
+				any_house_member = {
+					is_alive = yes
+					is_male = yes
+					is_landed = no
+					is_imprisoned = no
+					NOT = { this = root }
+				}
+			}
+		}
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				any_child = {
+					is_alive = yes
+					is_male = yes
+					is_landed = no
+					is_imprisoned = no
+				}
+			}
+			ordered_child = {
+				limit = {
+					is_alive = yes
+					is_male = yes
+					is_landed = no
+					is_imprisoned = no
+					NOT = { is_primary_heir_of = root }
+				}
+				alternative_limit = {
+					is_alive = yes
+					is_male = yes
+					is_landed = no
+					is_imprisoned = no
+				}
+				order_by = age
+				save_scope_as = wotr_york_son
+			}
+		}
+		else_if = {
+			limit = { exists = house:house_plantagenet }
+			house:house_plantagenet = {
+				ordered_house_member = {
+					limit = {
+						is_alive = yes
+						is_male = yes
+						is_landed = no
+						is_imprisoned = no
+						NOT = { this = root }
+						NOT = { is_primary_heir_of = root }
+					}
+					alternative_limit = {
+						is_alive = yes
+						is_male = yes
+						is_landed = no
+						is_imprisoned = no
+						NOT = { this = root }
+					}
+					order_by = {
+						value = diplomacy
+						add = martial
+						add = stewardship
+						add = intrigue
+						add = learning
+					}
+					save_scope_as = wotr_york_son
+				}
+			}
+		}
+	}
+
+	# A：册封约克公爵并创立约克支系
+	option = {
+		name = wotr.0001.a
+		custom_tooltip = wotr.0001.a.tt
+
+		create_title_and_vassal_change = {
+			type = granted
+			save_scope_as = wotr_york_grant
+			add_claim_on_loss = no
+		}
+		title:d_york = {
+			change_title_holder = {
+				holder = scope:wotr_york_son
+				change = scope:wotr_york_grant
+			}
+		}
+		resolve_title_and_vassal_change = scope:wotr_york_grant
+
+		scope:wotr_york_son = {
+			set_house = house:house_york
+			add_gold = 150
+			add_opinion = {
+				target = root
+				modifier = grateful_opinion
+				opinion = 40
+			}
+		}
+		every_vassal_or_below = {
+			limit = {
+				is_ai = no
+				NOT = { this = scope:wotr_york_son }
+			}
+			trigger_event = {
+				id = wotr.0002
+				days = { 3 8 }
+			}
+		}
+
+		ai_chance = { base = 85 }
+	}
+
+	# B：暂不分封，放着不管
+	option = {
+		name = wotr.0001.b
+		add_prestige = -25
+
+		ai_chance = { base = 15 }
+	}
+}
+
+# 0002 — 英格兰封臣通知：约克支系立宗
+wotr.0002 = {
+	type = character_event
+	title = wotr.0002.t
+	desc = wotr.0002.desc
+	theme = realm
+	override_background = { reference = throne_room }
+
+	left_portrait = {
+		character = root
+		animation = pondering
+	}
+	right_portrait = {
+		character = scope:wotr_york_son
+		animation = personality_content
+	}
+
+	option = {
+		name = wotr.0002.a
+	}
+}
+
+# 0101 — 英王：瓦特·泰勒起义爆发
+wotr.0101 = {
+	type = character_event
+	title = wotr.0101.t
+	desc = wotr.0101.desc
+	theme = war
+	override_background = { reference = army_camp }
+
+	left_portrait = {
+		character = root
+		animation = shock
+	}
+	right_portrait = {
+		character = scope:wat_tyler_char
+		animation = anger
+	}
+
+	trigger = {
+		this = title:k_england.holder
+		NOT = { has_global_variable = wotr_wat_tyler_resolved }
+	}
+
+	immediate = {
+		save_scope_as = wotr_england_king
+		wotr_spawn_wat_tyler_effect = yes
+		wotr_start_wat_tyler_faction_effect = yes
+		if = {
+			limit = { is_ai = no }
+			trigger_event = {
+				id = wotr.0102
+				days = 1
+			}
+		}
+		every_vassal_or_below = {
+			limit = { is_ai = no }
+			trigger_event = {
+				id = wotr.0102
+				days = 1
+			}
+		}
+		# 通知身处英格兰境内且拥有不法之徒特质的无地冒险者玩家（可由其亲自领导起义）
+		every_player = {
+			limit = {
+				is_landless_adventurer = yes
+				has_trait = gallowsbait
+				NOT = { this = root }
+				NOT = { any_liege_or_above = { this = root } }
+				OR = {
+					domicile.domicile_location.county ?= {
+						target_is_de_jure_liege_or_above = title:k_england
+					}
+					location.county ?= {
+						holder.top_liege = root
+					}
+				}
+			}
+			trigger_event = {
+				id = wotr.0102
+				days = 1
+			}
+		}
+	}
+
+	option = {
+		name = wotr.0101.a
+		custom_tooltip = wotr.0101.a.tt
+	}
+}
+
+# 0102 — 英格兰境内玩家：切换视角体验瓦特·泰勒；若是英格兰无地冒险者且带不法之徒，则由玩家亲自领导并绑定玩家营地
+wotr.0102 = {
+	type = character_event
+	title = wotr.0102.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					is_landless_adventurer = yes
+					has_trait = gallowsbait
+				}
+				desc = wotr.0102.desc.laamp
+			}
+			desc = wotr.0102.desc
+		}
+	}
+	theme = war
+	override_background = { reference = army_camp }
+
+	left_portrait = {
+		character = root
+		animation = pondering
+	}
+	right_portrait = {
+		character = scope:wat_tyler_char
+		animation = personality_bold
+	}
+
+	trigger = {
+		is_ai = no
+		exists = scope:wat_tyler_char
+		scope:wat_tyler_char = { is_alive = yes }
+		NOT = { has_global_variable = wotr_wat_tyler_resolved }
+	}
+
+	# A1：英格兰无地冒险者且拥有不法之徒特质——由玩家营地亲自领导起义
+	option = {
+		name = wotr.0102.a.laamp
+		custom_tooltip = wotr.0102.a.laamp.tt
+		trigger = {
+			is_landless_adventurer = yes
+			has_trait = gallowsbait
+		}
+		if = {
+			limit = { exists = primary_title }
+			set_global_variable = {
+				name = wotr_wat_tyler_camp
+				value = primary_title
+			}
+		}
+		if = {
+			limit = { NOT = { has_trait = peasant_leader } }
+			add_trait = peasant_leader
+		}
+		title:k_england.holder ?= {
+			random_targeting_faction = {
+				limit = { faction_type = wotr_wat_tyler_faction }
+				save_scope_as = wotr_tyler_faction
+				root = {
+					if = {
+						limit = { NOT = { joined_faction ?= scope:wotr_tyler_faction } }
+						join_faction_skip_check = scope:wotr_tyler_faction
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				exists = scope:wat_tyler_char
+				NOT = { scope:wat_tyler_char = root }
+				scope:wat_tyler_char = { is_alive = yes }
+			}
+			scope:wat_tyler_char = {
+				if = {
+					limit = {
+						exists = primary_title
+						NOT = { primary_title = root.primary_title }
+					}
+					primary_title = { save_scope_as = wotr_old_tyler_camp }
+					destroy_title = scope:wotr_old_tyler_camp
+				}
+			}
+			add_courtier = scope:wat_tyler_char
+		}
+	}
+
+	# A2：其他玩家——沿用原版风格切换至瓦特·泰勒
+	option = {
+		name = wotr.0102.a
+		custom_tooltip = wotr.0102.a.tt
+		trigger = {
+			NAND = {
+				is_landless_adventurer = yes
+				has_trait = gallowsbait
+			}
+		}
+		set_player_character = scope:wat_tyler_char
+	}
+
+	# B：不介入
+	option = {
+		name = wotr.0102.b
+	}
+}
+
+# 0103 — 英王：瓦特·泰勒起义派系发出最后通牒
+wotr.0103 = {
+	type = character_event
+	title = wotr.0103.t
+	desc = wotr.0103.desc
+	theme = war
+	override_background = { reference = courtyard }
+
+	left_portrait = {
+		character = root
+		animation = stern
+	}
+	right_portrait = {
+		character = scope:wat_tyler_holder
+		animation = anger
+	}
+
+	trigger = {
+		this = title:k_england.holder
+		NOT = { has_global_variable = wotr_wat_tyler_resolved }
+	}
+
+	immediate = {
+		save_scope_as = wotr_england_king
+		if = {
+			limit = { exists = global_var:wotr_wat_tyler_camp.holder }
+			global_var:wotr_wat_tyler_camp.holder = { save_scope_as = wat_tyler_holder }
+		}
+	}
+
+	# A：假意特赦，诱杀起义首领
+	option = {
+		name = wotr.0103.a
+		if = {
+			limit = {
+				exists = scope:wat_tyler_holder
+				scope:wat_tyler_holder = { is_ai = no }
+			}
+			custom_tooltip = wotr.0103.a.player.tt
+			scope:wat_tyler_holder = {
+				trigger_event = {
+					id = wotr.0107
+					days = 1
+				}
+			}
+		}
+		else_if = {
+			limit = { exists = scope:wat_tyler_holder }
+			duel = {
+				skill = intrigue
+				target = scope:wat_tyler_holder
+				55 = {
+					desc = wotr.0103.a.success
+					compare_modifier = {
+						value = scope:duel_value
+						multiplier = 3
+						min = -35
+					}
+					add_prestige = -100
+					scope:wat_tyler_holder = {
+						death = {
+							death_reason = death_murder
+							killer = root
+						}
+					}
+					wotr_finish_wat_tyler_effect = { UNPUNISHED = no TREACHEROUS = yes }
+				}
+				45 = {
+					desc = wotr.0103.a.failure
+					compare_modifier = {
+						value = scope:duel_value
+						multiplier = -3
+						min = -35
+					}
+					add_prestige = -150
+					random_targeting_faction = {
+						limit = { faction_type = wotr_wat_tyler_faction }
+						faction_start_war = { title = scope:target_title }
+					}
+				}
+			}
+		}
+		else = {
+			wotr_finish_wat_tyler_effect = { UNPUNISHED = no TREACHEROUS = yes }
+		}
+
+		ai_chance = { base = 45 }
+	}
+
+	# B：强硬拒绝，举兵镇压
+	option = {
+		name = wotr.0103.b
+		custom_tooltip = wotr.0103.b.tt
+		if = {
+			limit = {
+				any_targeting_faction = {
+					faction_type = wotr_wat_tyler_faction
+				}
+			}
+			random_targeting_faction = {
+				limit = { faction_type = wotr_wat_tyler_faction }
+				faction_start_war = { title = scope:target_title }
+			}
+		}
+
+		ai_chance = { base = 35 }
+	}
+
+	# C：颁发特许状，妥协减税
+	option = {
+		name = wotr.0103.c
+		if = {
+			limit = {
+				exists = scope:wat_tyler_holder
+				scope:wat_tyler_holder = { is_ai = no }
+			}
+			custom_tooltip = wotr.0103.c.player.tt
+			scope:wat_tyler_holder = {
+				trigger_event = {
+					id = wotr.0108
+					days = 1
+				}
+			}
+		}
+		else = {
+			custom_tooltip = wotr.0103.c.tt
+			add_character_modifier = {
+				modifier = wotr_wat_tyler_tax_concessions_modifier
+				years = 10
+			}
+			add_prestige = -150
+			wotr_finish_wat_tyler_effect = { UNPUNISHED = yes TREACHEROUS = no }
+		}
+
+		ai_chance = { base = 20 }
+	}
+}
+
+# 0104 — 英王：瓦特·泰勒起义结束后一段时间，兰开斯特获得强宣称并解锁派系
+wotr.0104 = {
+	type = character_event
+	title = wotr.0104.t
+	desc = wotr.0104.desc
+	theme = realm
+	override_background = { reference = council_chamber }
+
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	right_portrait = {
+		character = scope:lancaster_leader
+		animation = personality_bold
+	}
+
+	trigger = {
+		this = title:k_england.holder
+		has_global_variable = wotr_wat_tyler_resolved
+		NOT = { has_global_variable = wotr_lancaster_faction_unlocked }
+		NOT = { has_global_variable = wotr_lancaster_faction_done }
+	}
+
+	immediate = {
+		wotr_unlock_lancaster_faction_effect = yes
+		every_vassal_or_below = {
+			limit = {
+				is_ai = no
+				NOT = { this = scope:lancaster_leader }
+			}
+			trigger_event = {
+				id = wotr.0109
+				days = { 3 8 }
+			}
+		}
+	}
+
+	option = {
+		name = wotr.0104.a
+		custom_tooltip = wotr.0104.a.tt
+	}
+}
+
+# 0105 — 英格兰封臣通知：起义未能镇压 / 以诱杀收场
+wotr.0105 = {
+	type = character_event
+	title = wotr.0105.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { has_global_variable = wotr_wat_tyler_treacherous_end }
+				desc = wotr.0105.desc.treacherous
+			}
+			desc = wotr.0105.desc.unpunished
+		}
+	}
+	theme = realm
+	override_background = { reference = courtyard }
+
+	left_portrait = {
+		character = root
+		animation = pondering
+	}
+	right_portrait = {
+		character = title:k_england.holder
+		animation = worry
+	}
+
+	option = {
+		name = wotr.0105.a
+		custom_tooltip = wotr.0105.a.tt
+	}
+}
+
+# 0106 — 英格兰封臣通知：起义被镇压
+wotr.0106 = {
+	type = character_event
+	title = wotr.0106.t
+	desc = wotr.0106.desc
+	theme = realm
+	override_background = { reference = courtyard }
+
+	left_portrait = {
+		character = root
+		animation = personality_content
+	}
+	right_portrait = {
+		character = title:k_england.holder
+		animation = personality_honorable
+	}
+
+	option = {
+		name = wotr.0106.a
+	}
+}
+
+# 0107 — 玩家瓦特·泰勒反应：王室诱杀陷阱
+wotr.0107 = {
+	type = character_event
+	title = wotr.0107.t
+	desc = wotr.0107.desc
+	theme = intrigue
+	override_background = { reference = courtyard }
+
+	left_portrait = {
+		character = root
+		animation = shock
+	}
+	right_portrait = {
+		character = scope:wotr_england_king
+		animation = scheme
+	}
+
+	trigger = {
+		is_alive = yes
+		NOT = { has_global_variable = wotr_wat_tyler_resolved }
+		exists = scope:wotr_england_king
+	}
+
+	# A：密谋脱身（困难）
+	option = {
+		name = wotr.0107.a
+		duel = {
+			skill = intrigue
+			target = scope:wotr_england_king
+			30 = {
+				desc = wotr.0107.a.success
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = 2.5
+					min = -25
+				}
+				add_prestige = 150
+				scope:wotr_england_king = {
+					random_targeting_faction = {
+						limit = { faction_type = wotr_wat_tyler_faction }
+						faction_start_war = { title = scope:target_title }
+					}
+				}
+			}
+			70 = {
+				desc = wotr.0107.a.failure
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = -2.5
+					min = -40
+				}
+				save_scope_as = wotr_slain_tyler
+				scope:wotr_england_king = {
+					scope:wotr_slain_tyler = {
+						death = {
+							death_reason = death_murder
+							killer = scope:wotr_england_king
+						}
+					}
+					wotr_finish_wat_tyler_effect = { UNPUNISHED = no TREACHEROUS = yes }
+				}
+			}
+		}
+	}
+
+	# B：勇武突围（困难）
+	option = {
+		name = wotr.0107.b
+		duel = {
+			skill = prowess
+			target = scope:wotr_england_king
+			30 = {
+				desc = wotr.0107.b.success
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = 2.5
+					min = -25
+				}
+				add_prestige = 150
+				scope:wotr_england_king = {
+					random_targeting_faction = {
+						limit = { faction_type = wotr_wat_tyler_faction }
+						faction_start_war = { title = scope:target_title }
+					}
+				}
+			}
+			70 = {
+				desc = wotr.0107.b.failure
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = -2.5
+					min = -40
+				}
+				save_scope_as = wotr_slain_tyler
+				scope:wotr_england_king = {
+					scope:wotr_slain_tyler = {
+						death = {
+							death_reason = death_murder
+							killer = scope:wotr_england_king
+						}
+					}
+					wotr_finish_wat_tyler_effect = { UNPUNISHED = no TREACHEROUS = yes }
+				}
+			}
+		}
+	}
+}
+
+# 0108 — 玩家瓦特·泰勒反应：王室提出减税特许状
+wotr.0108 = {
+	type = character_event
+	title = wotr.0108.t
+	desc = wotr.0108.desc
+	theme = diplomacy
+	override_background = { reference = courtyard }
+
+	left_portrait = {
+		character = root
+		animation = pondering
+	}
+	right_portrait = {
+		character = scope:wotr_england_king
+		animation = beg
+	}
+
+	trigger = {
+		is_alive = yes
+		NOT = { has_global_variable = wotr_wat_tyler_resolved }
+		exists = scope:wotr_england_king
+	}
+
+	# A：接受特许状，散众归乡
+	option = {
+		name = wotr.0108.a
+		custom_tooltip = wotr.0108.a.tt
+		add_prestige = 150
+		scope:wotr_england_king = {
+			add_character_modifier = {
+				modifier = wotr_wat_tyler_tax_concessions_modifier
+				years = 10
+			}
+			add_prestige = -150
+		}
+		wotr_finish_wat_tyler_effect = { UNPUNISHED = yes TREACHEROUS = no }
+	}
+
+	# B：拒不妥协，起兵争独立
+	option = {
+		name = wotr.0108.b
+		custom_tooltip = wotr.0108.b.tt
+		scope:wotr_england_king = {
+			random_targeting_faction = {
+				limit = { faction_type = wotr_wat_tyler_faction }
+				faction_start_war = { title = scope:target_title }
+			}
+		}
+	}
+}
+
+# 0109 — 英格兰封臣通知：兰开斯特派系成形
+wotr.0109 = {
+	type = character_event
+	title = wotr.0109.t
+	desc = wotr.0109.desc
+	theme = realm
+	override_background = { reference = council_chamber }
+
+	left_portrait = {
+		character = root
+		animation = pondering
+	}
+	right_portrait = {
+		character = scope:lancaster_leader
+		animation = personality_bold
+	}
+
+	option = {
+		name = wotr.0109.a
+		custom_tooltip = wotr.0109.a.tt
+	}
+}
+
+# 0201 — 英王：百年战争法兰西胜利，贵族质疑无能并开启玫瑰战争
+wotr.0201 = {
+	type = character_event
+	title = wotr.0201.t
+	desc = wotr.0201.desc
+	theme = realm
+	override_background = { reference = throne_room }
+
+	left_portrait = {
+		character = root
+		animation = grief
+	}
+	right_portrait = {
+		character = scope:york_leader
+		animation = stern
+	}
+
+	trigger = {
+		this = title:k_england.holder
+		has_global_variable = moh_hyw_french_victory
+		NOT = { has_global_variable = wotr_york_faction_unlocked }
+	}
+
+	immediate = {
+		wotr_unlock_york_faction_effect = yes
+		every_vassal_or_below = {
+			limit = {
+				is_ai = no
+				NOT = { this = scope:york_leader }
+			}
+			trigger_event = {
+				id = wotr.0202
+				days = { 3 8 }
+			}
+		}
+	}
+
+	# A：接受约克摄政
+	option = {
+		name = wotr.0201.a
+		custom_tooltip = wotr.0201.a.tt
+		if = {
+			limit = {
+				exists = scope:york_leader
+				NOT = { has_diarchy_type = regency }
+			}
+			try_start_diarchy = regency
+		}
+		if = {
+			limit = {
+				exists = scope:york_leader
+				has_diarchy_type = regency
+			}
+			set_diarch = scope:york_leader
+			set_diarchy_swing = 55
+		}
+
+		ai_chance = { base = 60 }
+	}
+
+	# B：拒绝摄政（大幅提高贵族加入约克派系的倾向）
+	option = {
+		name = wotr.0201.b
+		custom_tooltip = wotr.0201.b.tt
+		set_global_variable = { name = wotr_york_refused_regency value = yes }
+		scope:york_leader ?= {
+			add_opinion = {
+				target = root
+				modifier = hate_opinion
+				opinion = -40
+			}
+		}
+
+		ai_chance = { base = 40 }
+	}
+}
+
+# 0202 — 英格兰封臣通知：玫瑰战争开启
+wotr.0202 = {
+	type = character_event
+	title = wotr.0202.t
+	desc = wotr.0202.desc
+	theme = realm
+	override_background = { reference = council_chamber }
+
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	right_portrait = {
+		character = scope:york_leader
+		animation = personality_bold
+	}
+
+	option = {
+		name = wotr.0202.a
+		custom_tooltip = wotr.0202.a.tt
+	}
+}
