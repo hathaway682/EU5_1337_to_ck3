@@ -76,10 +76,14 @@ breton_succession.0001 = {
 				change = scope:breton_title_change
 			}
 		}
-		title:c_nantais = {
-			change_title_holder = {
-				holder = scope:breton_charles
-				change = scope:breton_title_change
+		# 在同一次裁定中将南特留给败方。
+		if = {
+			limit = { NOT = { title:c_nantais.holder = scope:breton_montfort } }
+			title:c_nantais = {
+				change_title_holder = {
+					holder = scope:breton_montfort
+					change = scope:breton_title_change
+				}
 			}
 		}
 		resolve_title_and_vassal_change = scope:breton_title_change
@@ -106,8 +110,9 @@ breton_succession.0001 = {
 			every_vassal = {
 				limit = {
 					is_landed = yes
-					highest_held_title_tier < tier_duchy
+					highest_held_title_tier = tier_county
 					NOT = { this = scope:breton_charles }
+					NOT = { this = scope:breton_montfort }
 					primary_title ?= { target_is_de_jure_liege_or_above = title:d_brittany }
 				}
 				change_liege = {
@@ -130,8 +135,9 @@ breton_succession.0001 = {
 				every_vassal = {
 					limit = {
 						is_landed = yes
-						highest_held_title_tier < tier_duchy
+						highest_held_title_tier = tier_county
 						NOT = { this = scope:breton_charles }
+						NOT = { this = scope:breton_montfort }
 						primary_title ?= { target_is_de_jure_liege_or_above = title:d_brittany }
 					}
 					change_liege = {
@@ -139,6 +145,12 @@ breton_succession.0001 = {
 						change = scope:breton_vassal_change
 					}
 				}
+			}
+		}
+		scope:breton_montfort = {
+			change_liege = {
+				liege = scope:breton_charles
+				change = scope:breton_vassal_change
 			}
 		}
 		resolve_title_and_vassal_change = scope:breton_vassal_change
@@ -166,12 +178,8 @@ breton_succession.0001 = {
 			}
 		}
 
-		scope:breton_england_king = {
-			trigger_event = {
-				id = breton_succession.0002
-				days = 14
-			}
-		}
+		scope:breton_charles = { trigger_event = { id = breton_succession.0015 days = 1 } }
+		scope:breton_montfort = { trigger_event = { id = breton_succession.0013 days = 1 } }
 
 		ai_chance = {
 			base = 90
@@ -200,10 +208,14 @@ breton_succession.0001 = {
 				change = scope:breton_title_change
 			}
 		}
-		title:c_nantais = {
-			change_title_holder = {
-				holder = scope:breton_montfort
-				change = scope:breton_title_change
+		# 在同一次裁定中将南特留给败方。
+		if = {
+			limit = { NOT = { title:c_nantais.holder = scope:breton_charles } }
+			title:c_nantais = {
+				change_title_holder = {
+					holder = scope:breton_charles
+					change = scope:breton_title_change
+				}
 			}
 		}
 		resolve_title_and_vassal_change = scope:breton_title_change
@@ -230,8 +242,9 @@ breton_succession.0001 = {
 			every_vassal = {
 				limit = {
 					is_landed = yes
-					highest_held_title_tier < tier_duchy
+					highest_held_title_tier = tier_county
 					NOT = { this = scope:breton_montfort }
+					NOT = { this = scope:breton_charles }
 					primary_title ?= { target_is_de_jure_liege_or_above = title:d_brittany }
 				}
 				change_liege = {
@@ -254,8 +267,9 @@ breton_succession.0001 = {
 				every_vassal = {
 					limit = {
 						is_landed = yes
-						highest_held_title_tier < tier_duchy
+						highest_held_title_tier = tier_county
 						NOT = { this = scope:breton_montfort }
+						NOT = { this = scope:breton_charles }
 						primary_title ?= { target_is_de_jure_liege_or_above = title:d_brittany }
 					}
 					change_liege = {
@@ -263,6 +277,12 @@ breton_succession.0001 = {
 						change = scope:breton_vassal_change
 					}
 				}
+			}
+		}
+		scope:breton_charles = {
+			change_liege = {
+				liege = scope:breton_montfort
+				change = scope:breton_vassal_change
 			}
 		}
 		resolve_title_and_vassal_change = scope:breton_vassal_change
@@ -293,12 +313,8 @@ breton_succession.0001 = {
 			}
 		}
 
-		scope:breton_england_king = {
-			trigger_event = {
-				id = breton_succession.0004
-				days = 14
-			}
-		}
+		scope:breton_montfort = { trigger_event = { id = breton_succession.0016 days = 1 } }
+		scope:breton_charles = { trigger_event = { id = breton_succession.0014 days = 1 } }
 
 		ai_chance = {
 			base = 10
@@ -335,32 +351,7 @@ breton_succession.0002 = {
 		name = breton_succession.0002.a
 		custom_tooltip = breton_succession.0002.a.tt
 
-		# 蒙福尔抢先控制南特，作为布列塔尼公国封臣举兵反叛
-		create_title_and_vassal_change = {
-			type = usurped
-			save_scope_as = breton_nantes_change
-			add_claim_on_loss = no
-		}
-		title:c_nantais = {
-			change_title_holder = {
-				holder = scope:breton_montfort
-				change = scope:breton_nantes_change
-			}
-		}
-		resolve_title_and_vassal_change = scope:breton_nantes_change
-
-		create_title_and_vassal_change = {
-			type = swear_fealty
-			save_scope_as = breton_vassal_rebel_change
-			add_claim_on_loss = no
-		}
-		scope:breton_montfort = {
-			change_liege = {
-				liege = scope:breton_charles
-				change = scope:breton_vassal_rebel_change
-			}
-		}
-		resolve_title_and_vassal_change = scope:breton_vassal_rebel_change
+		# 南特与封臣关系已在法王裁定时设置。
 
 		scope:breton_montfort = {
 			add_pressed_claim = title:d_brittany
@@ -405,6 +396,8 @@ breton_succession.0002 = {
 					}
 					add_attacker = root
 					add_defender = scope:breton_france_king
+					scope:breton_montfort = { trigger_event = { id = breton_succession.0017 days = 1 } }
+					scope:breton_charles = { trigger_event = { id = breton_succession.0019 days = 1 } }
 				}
 			}
 			if = {
@@ -467,6 +460,7 @@ breton_succession.0002 = {
 				opinion = -25
 			}
 		}
+		scope:breton_montfort = { trigger_event = { id = breton_succession.0018 days = 1 } }
 
 		ai_chance = {
 			base = 10
@@ -570,31 +564,7 @@ breton_succession.0004 = {
 		name = breton_succession.0004.a
 		custom_tooltip = breton_succession.0004.a.tt
 
-		create_title_and_vassal_change = {
-			type = usurped
-			save_scope_as = breton_nantes_change
-			add_claim_on_loss = no
-		}
-		title:c_nantais = {
-			change_title_holder = {
-				holder = scope:breton_charles
-				change = scope:breton_nantes_change
-			}
-		}
-		resolve_title_and_vassal_change = scope:breton_nantes_change
-
-		create_title_and_vassal_change = {
-			type = swear_fealty
-			save_scope_as = breton_vassal_rebel_change
-			add_claim_on_loss = no
-		}
-		scope:breton_charles = {
-			change_liege = {
-				liege = scope:breton_montfort
-				change = scope:breton_vassal_rebel_change
-			}
-		}
-		resolve_title_and_vassal_change = scope:breton_vassal_rebel_change
+		# 南特与封臣关系已在法王裁定时设置。
 
 		scope:breton_charles = {
 			add_pressed_claim = title:d_brittany
@@ -638,6 +608,8 @@ breton_succession.0004 = {
 					}
 					add_attacker = root
 					add_defender = scope:breton_france_king
+					scope:breton_charles = { trigger_event = { id = breton_succession.0017 days = 1 } }
+					scope:breton_montfort = { trigger_event = { id = breton_succession.0019 days = 1 } }
 				}
 			}
 			if = {
@@ -700,6 +672,7 @@ breton_succession.0004 = {
 				opinion = -25
 			}
 		}
+		scope:breton_charles = { trigger_event = { id = breton_succession.0018 days = 1 } }
 
 		ai_chance = {
 			base = 50
@@ -1098,4 +1071,98 @@ breton_succession.0008 = {
 			}
 		}
 	}
+}
+
+# 0013 — 败方收到裁决，决定是否求援
+breton_succession.0013 = {
+	type = character_event
+	title = breton_succession.0013.t
+	desc = breton_succession.0013.desc
+	theme = diplomacy
+	override_background = { reference = council_chamber }
+	left_portrait = { character = root animation = anger }
+	right_portrait = { character = scope:breton_rival animation = personality_bold }
+	immediate = { character:bri_charles_chatillon = { save_scope_as = breton_rival } }
+	option = {
+		name = breton_succession.0013.a
+		trigger = { exists = title:k_england.holder }
+		title:k_england.holder = { trigger_event = { id = breton_succession.0002 days = 14 } }
+		ai_chance = { base = 100 }
+	}
+	option = {
+		name = breton_succession.0013.b
+		ai_chance = { base = 0 }
+	}
+}
+
+# 0014 — 败方收到裁决，决定是否求援
+breton_succession.0014 = {
+	type = character_event
+	title = breton_succession.0014.t
+	desc = breton_succession.0014.desc
+	theme = diplomacy
+	override_background = { reference = council_chamber }
+	left_portrait = { character = root animation = anger }
+	right_portrait = { character = scope:breton_rival animation = personality_bold }
+	immediate = { character:mon_jean_montfort = { save_scope_as = breton_rival } }
+	option = {
+		name = breton_succession.0014.a
+		trigger = { exists = title:k_england.holder }
+		title:k_england.holder = { trigger_event = { id = breton_succession.0004 days = 14 } }
+		ai_chance = { base = 100 }
+	}
+	option = {
+		name = breton_succession.0014.b
+		ai_chance = { base = 0 }
+	}
+}
+
+breton_succession.0015 = {
+	type = character_event
+	title = breton_succession.0015.t
+	desc = breton_succession.0015.desc
+	theme = realm
+	override_background = { reference = council_chamber }
+	left_portrait = { character = root animation = personality_bold }
+	option = { name = breton_succession.0015.a }
+}
+
+breton_succession.0016 = {
+	type = character_event
+	title = breton_succession.0016.t
+	desc = breton_succession.0016.desc
+	theme = realm
+	override_background = { reference = council_chamber }
+	left_portrait = { character = root animation = personality_bold }
+	option = { name = breton_succession.0016.a }
+}
+
+breton_succession.0017 = {
+	type = character_event
+	title = breton_succession.0017.t
+	desc = breton_succession.0017.desc
+	theme = war
+	override_background = { reference = council_chamber }
+	left_portrait = { character = root animation = personality_bold }
+	option = { name = breton_succession.0017.a }
+}
+
+breton_succession.0018 = {
+	type = character_event
+	title = breton_succession.0018.t
+	desc = breton_succession.0018.desc
+	theme = diplomacy
+	override_background = { reference = council_chamber }
+	left_portrait = { character = root animation = anger }
+	option = { name = breton_succession.0018.a }
+}
+
+breton_succession.0019 = {
+	type = character_event
+	title = breton_succession.0019.t
+	desc = breton_succession.0019.desc
+	theme = war
+	override_background = { reference = council_chamber }
+	left_portrait = { character = root animation = marshal }
+	option = { name = breton_succession.0019.a }
 }

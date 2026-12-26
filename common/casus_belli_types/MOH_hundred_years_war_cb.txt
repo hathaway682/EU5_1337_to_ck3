@@ -308,6 +308,23 @@ moh_hundred_years_war_english_invasion_cb = {
 				RELIGIOUS_WAR = no
 			}
 		}
+		every_in_list = {
+			list = vassals_taken
+			change_liege = {
+				liege = scope:attacker
+				change = scope:change
+			}
+		}
+
+		every_in_list = {
+			list = titles_taken
+			change_title_holder = {
+				holder = scope:attacker
+				change = scope:change
+				take_baronies = yes
+			}
+		}
+
 		resolve_title_and_vassal_change = scope:change
 
 		scope:attacker = {
