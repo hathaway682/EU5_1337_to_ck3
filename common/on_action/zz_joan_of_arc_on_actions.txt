@@ -1,5 +1,5 @@
 # 圣女贞德事件链触发钩子（完整复刻 CK2 SoA.5350–5398 + SoA.5450）
-# 启动条件保留用户设定：1400 年后、百年战争局势存在且分数对法国不利
+# 1400 年后检查百年战争局势；默认不限制法国局势分数，历史选项仅法国落后时触发。
 
 on_yearly_playable = {
 	on_actions = { zz_joan_of_arc_yearly_check }
@@ -15,7 +15,10 @@ zz_joan_of_arc_yearly_check = {
 		NOT = { exists = global_var:hchar_joan_of_arc }
 		NOT = { has_global_variable = joan_of_arc_chain_started }
 		this = title:k_france.holder
-		moh_hyw_french_score < moh_hyw_english_score
+		OR = {
+			has_game_rule = joan_of_arc_appearance_always
+			moh_hyw_french_score < moh_hyw_english_score
+		}
 		is_landed = yes
 		is_adult = yes
 		is_imprisoned = no
