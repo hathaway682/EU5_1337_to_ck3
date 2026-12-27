@@ -63,9 +63,16 @@ struggle_france_england_ending_france_decision = {
 
 	cost = { gold = { value = 200 } }
 
-	ai_check_interval = 120
+	ai_check_interval = 1
 
-	ai_potential = { always = yes }
+	ai_potential = {
+		exists = situation:moh_hundred_years_war
+		NOT = { has_global_variable = moh_hyw_ending_resolved }
+		is_independent_ruler = yes
+		has_title = title:k_france
+		NOT = { has_title = title:k_england }
+		moh_hyw_is_french_trigger = yes
+	}
 
 	ai_will_do = { base = 100 }
 
@@ -147,9 +154,18 @@ struggle_france_england_ending_england_decision = {
 
 	cost = { gold = { value = 200 } }
 
-	ai_check_interval = 120
+	ai_check_interval = 1
 
-	ai_potential = { always = yes }
+	ai_potential = {
+		exists = situation:moh_hundred_years_war
+		NOT = { has_global_variable = moh_hyw_ending_resolved }
+		is_independent_ruler = yes
+		OR = {
+			has_primary_title = title:k_england
+			highest_held_title_tier >= tier_empire
+		}
+		moh_hyw_is_english_trigger = yes
+	}
 
 	ai_will_do = { base = 100 }
 
@@ -222,9 +238,16 @@ struggle_france_england_ending_union_decision = {
 
 	cost = { gold = { value = 200 } }
 
-	ai_check_interval = 120
+	ai_check_interval = 1
 
-	ai_potential = { always = yes }
+	ai_potential = {
+		exists = situation:moh_hundred_years_war
+		NOT = { has_global_variable = moh_hyw_ending_resolved }
+		is_independent_ruler = yes
+		has_title = title:k_england
+		has_title = title:k_france
+		moh_hyw_is_partisan_trigger = yes
+	}
 
 	ai_will_do = { base = 100 }
 
@@ -343,9 +366,14 @@ struggle_england_france_ending_outsider_decision = {
 
 	cost = {}
 
-	ai_check_interval = 120
+	ai_check_interval = 1
 	
-	ai_potential = {}
+	ai_potential = {
+		exists = situation:moh_hundred_years_war
+		NOT = { has_global_variable = moh_hyw_ending_resolved }
+		highest_held_title_tier = tier_empire
+		moh_hyw_is_partisan_trigger = no
+	}
 
 	ai_will_do = {
 		base = 100

@@ -1,0 +1,42 @@
+﻿eu5_county_plan_colonial_enterprise = {
+	scope = character
+	saved_scopes = { eu5_selected_province }
+
+	is_shown = {
+		is_landed = yes
+		highest_held_title_tier >= tier_kingdom
+		NOT = { government_has_flag = government_is_wilderness }
+		scope:eu5_selected_province.county ?= { is_wilderness_county_trigger = yes }
+	}
+}
+
+# Same target and cost as uk_colonize_adjacent_county_decision; use the clicked county directly.
+uk_county_colonize_adjacent = {
+	scope = character
+	saved_scopes = { eu5_selected_province }
+
+	is_shown = {
+		is_landed = yes
+		NOT = { government_has_flag = government_is_uninteractable }
+		scope:eu5_selected_province.county ?= {
+			uk_adjacent_colonization_target_trigger = { RULER = root }
+		}
+	}
+	is_valid = {
+		is_landed = yes
+		NOT = { government_has_flag = government_is_uninteractable }
+		treasury_or_gold >= colonize_cost
+		trigger_if = {
+			limit = { government_has_flag = government_is_tribal }
+			prestige >= colonize_prestige_cost
+		}
+		scope:eu5_selected_province.county ?= {
+			uk_adjacent_colonization_target_trigger = { RULER = root }
+		}
+	}
+	effect = {
+		remove_treasury_or_gold = colonize_cost
+		add_prestige_no_experience = { value = colonize_prestige_cost multiply = -1 }
+		uk_colonize_adjacent_county_effect = { COUNTY = scope:eu5_selected_province.county }
+	}
+}

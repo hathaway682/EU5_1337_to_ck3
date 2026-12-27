@@ -100,15 +100,15 @@
  wotr.0102.b: "这事与我无关。"
 
  # 0103 最后通牒
- wotr.0103.t: "黑石荒原的要求"
- wotr.0103.desc: "[wat_tyler_holder.GetFirstName]的叛军已经推进到黑石荒原，扎营在伦敦城外。他送来一份要求，语气毫不妥协：废除人头税、免除旧役，否则他们就自己进城。\n\n内阁里意见不一。侍卫队长暗示可以在和谈时将他除去；主战的贵族要求立刻出兵镇压；掌玺大臣则劝我先作出一点让步，以免事态进一步失控。"
- wotr.0103.a: "假意答应和谈，设下陷阱除掉他。"
+ wotr.0103.t: "平民的要求"
+ wotr.0103.desc: "[wat_tyler_holder.Custom2('AppropriateGreetingNegative', ROOT.Char)]\n\n你的人头税和农奴的苦役已经让我们忍无可忍。我们要求废除人头税，任何人都不应再被迫为领主服役。接受我们的要求，否则我们就向伦敦进军！"
+ wotr.0103.a: "许诺赦免，再设下圈套。"
  wotr.0103.a.player.tt: "若[wat_tyler_holder.GetFirstName]同意赴约，伏击将在会面时发动；对方若拒约则会直接开战。"
  wotr.0103.a.success: "诱杀成功，起义首领身亡"
  wotr.0103.a.failure: "阴谋败露，起义军全面暴动！"
- wotr.0103.b: "泰晤士河将流满叛徒的血。"
+ wotr.0103.b: "我绝不向叛军屈服！"
  wotr.0103.b.tt: "立即对瓦特·泰勒起义派系开战。"
- wotr.0103.c: "我可以做些小小的让步……"
+ wotr.0103.c: "给他们一份特许状吧。"
  wotr.0103.c.player.tt: "等待[wat_tyler_holder.GetFirstName]决定是否接受王室特许状。"
  wotr.0103.c.success: "说服成功，双方达成妥协"
  wotr.0103.c.failure: "谈判破裂，起义随即爆发"
@@ -142,13 +142,13 @@
  wotr.0107.king_escaped.t: "[wotr_escaped_tyler.GetFirstName]从伏击中逃脱了"
 
  # 0108 玩家瓦特·泰勒反应：减税妥协（诱杀与妥协共用，同意后才揭晓）
- wotr.0108.t: "国王的让步"
- wotr.0108.desc: "王室使者带出一份盖着印章的特许状，承诺免除部分苛税并赦免参与者，条件是我们立刻解散营地。\n\n营地里的农夫们意见不一。有人觉得见好就收，趁着收割前回家才是正事；也有人不信国王的承诺，认为一旦放下武器就会遭到清算。"
+ wotr.0108.t: "王室提出的条件"
+ wotr.0108.desc: "[wotr_england_king.Custom2('AppropriateGreeting', ROOT.Char)]\n\n只要你的追随者放下武器，各自回家，我愿意减免税赋，并赦免参与叛乱的人。来与我会面吧，我们可以当面商定这些条件。"
  wotr.0108.a: "接受条件，亲自赴约。"
  wotr.0108.a.tt: "前往与国王会面，了结这场起义。"
  wotr.0108.a.honored_toast: "国王履行了特许状的承诺"
  wotr.0108.a.king_honored_toast: "[wat_tyler_holder.GetFirstName]接受了特许状"
- wotr.0108.b: "撕毁这份空文。"
+ wotr.0108.b: "我绝不接受这样的条件！"
  wotr.0108.b.tt: "拒绝妥协，立即与英格兰国王爆发起义战争。"
  wotr.0108.b.refused_toast: "[wat_tyler_holder.GetFirstName]拒绝了王室特许状"
 
@@ -197,11 +197,11 @@
  wotr.0121.a.lose: "人群很快散去了"
 
  # 0130–0133 追诉派贵族、无情议会、秋后算账与兰开斯特遗产处置
- wotr.0130.t: "追诉派贵族"
- wotr.0130.desc: "几位英格兰大贵族联名上书，指责我的近臣贪腐专权、对法兰西过分软弱。在[appellant_lead.GetTitledFirstName]的带领下，年轻的[lancaster_heir.GetTitledFirstName]也站到了他们一边。他们集结兵马逼近伦敦，要求我成立贵族委员会，交出近臣受审。"
- wotr.0130.a: "屈服，成立贵族委员会。"
+ wotr.0130.t: "追诉派贵族的要求"
+ wotr.0130.desc: "[appellant_lead.Custom2('AppropriateGreetingNegative', ROOT.Char)]\n\n你的近臣滥用职权，让英格兰蒙羞。我们要求将国事交给贵族委员会，并让这些近臣在议会上就受到的指控作出答辩。如果你拒绝，我们就拿起武器！"
+ wotr.0130.a: "我只能接受成立委员会。"
  wotr.0130.a.tt: "贵族委员会将在不久后召开议会，审判你的近臣。"
- wotr.0130.b: "绝不低头，举兵讨伐他们。"
+ wotr.0130.b: "那就在战场上见吧！"
 
  wotr.0131.t: "无情议会"
  wotr.0131.desc: "贵族委员会掌控了伦敦。他们在议会里以叛国罪指控我的近臣，[appellant_lead.GetTitledFirstName]与[lancaster_heir.GetTitledFirstName]等人寸步不让，逼我签署处决令。\n\n眼下只有三条路：顺从他们的裁决、重金拉拢各郡贵族解散委员会，或是以一人之命换取双方退步。"
@@ -257,8 +257,8 @@
  wotr.0113.a: "时机到了。"
 
  # 0114 当事人：王室拒绝妥协
- wotr.0114.t: "谈判破裂"
- wotr.0114.desc: "[wotr_england_king.GetTitledFirstName]断然拒绝了我们的要求，并集结兵马准备强行镇压。既然王室不肯退让，那就只好在战场上见分晓。"
+ wotr.0114.t: "要求被拒绝"
+ wotr.0114.desc: "[wotr_england_king.Custom2('AppropriateGreetingNegative', ROOT.Char)]\n\n你把我的耐心当成了软弱。我绝不会接受你的要求，执意继续叛乱的人就等着面对我的军队吧！"
  wotr.0114.a: "准备迎战！"
 
  # 0134 当事人：追诉派集结
