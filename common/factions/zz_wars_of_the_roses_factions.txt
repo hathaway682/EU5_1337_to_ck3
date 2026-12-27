@@ -193,7 +193,7 @@ wotr_wat_tyler_faction = {
 		}
 	}
 
-	character_allow_create = no
+	character_allow_create = yes
 	special_character_title = "FACTIONS_WINDOW_LEADER"
 	inherit_membership = no
 	multiple_targeting = no
@@ -745,75 +745,49 @@ wotr_lords_appellant_faction = {
 		save_scope_as = faction
 		faction_target = {
 			save_scope_as = wotr_england_king
-			if = {
-				limit = {
-					NOT = { has_global_variable = wotr_mp_started }
-					NOT = { has_global_variable = wotr_merciless_parliament_done }
+		}
+		if = {
+			limit = { exists = faction_leader }
+			faction_leader = {
+				save_scope_as = appellant_lead
+				set_global_variable = {
+					name = wotr_appellant_lead
+					value = this
 				}
-				set_global_variable = { name = wotr_mp_started value = yes }
-				if = {
-					limit = {
-						exists = global_var:wotr_appellant_lead
-						global_var:wotr_appellant_lead = {
-							is_alive = yes
-							NOT = { this = scope:wotr_england_king }
-						}
-					}
-					global_var:wotr_appellant_lead = {
-						save_scope_as = appellant_lead
-						if = {
-							limit = { is_ai = no }
-							trigger_event = {
-								id = wotr.0140
-								days = 3
-							}
-						}
-						else = {
-							trigger_event = {
-								id = wotr.0143
-								days = 3
-							}
-						}
-					}
+			}
+		}
+		else_if = {
+			limit = {
+				exists = global_var:wotr_appellant_lead
+				global_var:wotr_appellant_lead = {
+					is_alive = yes
+					NOT = { this = scope:wotr_england_king }
 				}
-				else_if = {
-					limit = {
-						exists = global_var:wotr_lancaster_heir
-						global_var:wotr_lancaster_heir = {
-							is_alive = yes
-							NOT = { this = scope:wotr_england_king }
-						}
-					}
-					global_var:wotr_lancaster_heir = {
-						save_scope_as = appellant_lead
-						if = {
-							limit = { is_ai = no }
-							trigger_event = {
-								id = wotr.0140
-								days = 3
-							}
-						}
-						else = {
-							trigger_event = {
-								id = wotr.0143
-								days = 3
-							}
-						}
-					}
+			}
+			global_var:wotr_appellant_lead = { save_scope_as = appellant_lead }
+		}
+		else_if = {
+			limit = {
+				exists = global_var:wotr_lancaster_heir
+				global_var:wotr_lancaster_heir = {
+					is_alive = yes
+					NOT = { this = scope:wotr_england_king }
 				}
-				else = {
-					set_global_variable = { name = wotr_merciless_parliament_done value = yes }
-					remove_global_variable = wotr_appellant_faction_active
-					set_global_variable = { name = wotr_appellant_resolved value = yes }
-					set_global_variable = { name = wotr_reckoning_scheduled value = yes }
-					random_targeting_faction = {
-						limit = { faction_type = wotr_lords_appellant_faction }
-						destroy_faction = yes
-					}
-					trigger_event = {
-						id = wotr.0142
-						days = 3
-					}
+			}
+			global_var:wotr_lancaster_heir = { save_scope_as = appellant_lead }
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = wotr_appellant_demand_sent }
+				NOT = { has_global_variable = wotr_merciless_parliament_done }
+				exists = scope:appellant_lead
+				exists = scope:faction.faction_target
+			}
+			set_global_variable = { name = wotr_appellant_demand_sent value = yes }
+			scope:faction.faction_target = {
+				trigger_event = {
+					id = wotr.0130
+					days = 3
 				}
 			}
 		}
@@ -821,6 +795,10 @@ wotr_lords_appellant_faction = {
 
 	ai_demand_chance = {
 		base = 20
+		modifier = {
+			add = -1000
+			has_global_variable = wotr_appellant_demand_sent
+		}
 		compare_modifier = {
 			value = faction_power
 			multiplier = 0.5
@@ -841,7 +819,9 @@ wotr_lords_appellant_faction = {
 	}
 
 	can_character_create = {
-		always = no # 由事件 wotr.0130 统一创建
+		has_global_variable = wotr_appellant_faction_active
+		NOT = { has_global_variable = wotr_appellant_resolved }
+		has_character_flag = wotr_is_appellant_lord
 	}
 
 	can_character_join = {
@@ -902,7 +882,7 @@ wotr_lords_appellant_faction = {
 
 	county_allow_join = no
 	county_allow_create = no
-	character_allow_create = no
+	character_allow_create = yes
 	character_allow_join = yes
 	multiple_targeting = no
 	ignore_soft_block = yes

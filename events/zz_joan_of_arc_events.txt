@@ -1,4 +1,4 @@
-namespace = joan_of_arc
+﻿namespace = joan_of_arc
 
 ### 圣女贞德事件链 — 完整复刻 CK2 SoA.5350–5398 + SoA.5450 ###
 # 人物出身地与基础形象参考模组现有历史回响贞德（b_chaumont / Jehanne / nick_the_maid）
@@ -60,12 +60,7 @@ joan_of_arc.5350 = {
 	}
 
 	immediate = {
-		set_global_variable = { name = hchar_joan_of_arc value = yes }
 		save_scope_as = joan_liege
-		if = {
-			limit = { NOT = { any_owned_story = { type = story_joan_of_arc } } }
-			create_story = story_joan_of_arc
-		}
 
 		# 出身地与基础人设参考模组历史回响贞德（b_chaumont = 栋雷米附近）
 		# 初始为平民出身，若触发 5373 并选择册封则正式纳入 d'Arc 家族（呼应 CK2 5373.C 与史实 1429 赐爵）
@@ -74,6 +69,7 @@ joan_of_arc.5350 = {
 			create_character = {
 				age = 17
 				name = "Jehanne"
+				dynasty = none
 				gender_female_chance = 100
 				random_traits = no
 				location = scope:birth_location.title_province
@@ -114,9 +110,21 @@ joan_of_arc.5350 = {
 			}
 			set_knight_status = force
 		}
-		add_courtier = scope:joan_of_arc_char
-		scope:joan_of_arc_char = {
-			trigger_event = { id = joan_of_arc.5351 }
+		if = {
+			limit = { exists = scope:joan_of_arc_char }
+			set_global_variable = { name = hchar_joan_of_arc value = yes }
+			set_global_variable = { name = joan_of_arc_story_character value = scope:joan_of_arc_char }
+			if = {
+				limit = { NOT = { any_owned_story = { type = story_joan_of_arc } } }
+				create_story = story_joan_of_arc
+			}
+			add_courtier = scope:joan_of_arc_char
+			scope:joan_of_arc_char = {
+				trigger_event = { id = joan_of_arc.5351 }
+			}
+		}
+		else = {
+			remove_global_variable = joan_of_arc_chain_started
 		}
 	}
 }
@@ -173,7 +181,12 @@ joan_of_arc.5353 = {
 	}
 
 	trigger = {
+		joan_of_arc_story_character_available_trigger = yes
 		any_owned_story = { type = story_joan_of_arc }
+	}
+
+	immediate = {
+		joan_of_arc_restore_scopes_effect = yes
 	}
 
 	option = {
@@ -183,7 +196,7 @@ joan_of_arc.5353 = {
 		scope:joan_of_arc_char = {
 			trigger_event = {
 				id = joan_of_arc.5354
-				days = { 90 150 }
+				days = { 180 360 }
 			}
 		}
 	}
@@ -215,6 +228,7 @@ joan_of_arc.5355 = {
 	desc = joan_of_arc.5355.desc
 	theme = realm
 	trigger = {
+		joan_of_arc_story_character_available_trigger = yes
 		any_owned_story = { type = story_joan_of_arc }
 	}
 	override_background = { reference = council_chamber }
@@ -229,6 +243,10 @@ joan_of_arc.5355 = {
 	}
 
 	# A：不理会贵族抱怨
+	immediate = {
+		joan_of_arc_restore_scopes_effect = yes
+	}
+
 	option = {
 		name = joan_of_arc.5355.a
 		custom_tooltip = joan_of_arc.most_lords_angry_tt
@@ -252,7 +270,7 @@ joan_of_arc.5355 = {
 		scope:joan_of_arc_char = {
 			trigger_event = {
 				id = joan_of_arc.5356
-				days = { 90 150 }
+				days = { 180 360 }
 			}
 		}
 
@@ -269,7 +287,7 @@ joan_of_arc.5355 = {
 		scope:joan_of_arc_char = {
 			trigger_event = {
 				id = joan_of_arc.5356
-				days = { 90 150 }
+				days = { 180 360 }
 			}
 		}
 
@@ -328,6 +346,7 @@ joan_of_arc.5357 = {
 	desc = joan_of_arc.5357.desc
 	theme = faith
 	trigger = {
+		joan_of_arc_story_character_available_trigger = yes
 		any_owned_story = { type = story_joan_of_arc }
 	}
 	override_background = { reference = bedchamber }
@@ -342,6 +361,10 @@ joan_of_arc.5357 = {
 	}
 
 	# A：感谢她的造访
+	immediate = {
+		joan_of_arc_restore_scopes_effect = yes
+	}
+
 	option = {
 		name = joan_of_arc.5357.a
 		trigger_event = { id = joan_of_arc.5358 }
@@ -371,23 +394,29 @@ joan_of_arc.5357 = {
 		ai_chance = { base = 15 }
 	}
 
-	# D：试图引诱她（纵欲 + 愤世嫉俗 + 谋略 >= 10 + 成年男性 + 非阉人）
+	# D：试图引诱她（纵欲 + 愤世嫉俗 + 谋略挑战 + 成年男性 + 非阉人）
 	option = {
 		name = joan_of_arc.5357.d
-		custom_tooltip = joan_of_arc.5357.d.tt
 		trigger = {
 			has_trait = lustful
 			has_trait = cynical
-			intrigue >= 10
 			is_male = yes
 			is_adult = yes
+			age >= 18
 			is_eunuch_trigger = no
 			NOT = { has_relation_lover = scope:joan_of_arc_char }
 		}
-		skill = intrigue
+		trait = lustful
 
-		random_list = {
+		duel = {
+			skill = intrigue
+			value = 10
 			20 = {
+				min = 5
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = 3.5
+				}
 				set_relation_lover = {
 					reason = lover_magnificently_seduced
 					target = scope:joan_of_arc_char
@@ -404,6 +433,11 @@ joan_of_arc.5357 = {
 				trigger_event = { id = joan_of_arc.5361 }
 			}
 			80 = {
+				min = 5
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = -3.5
+				}
 				trigger_event = { id = joan_of_arc.5362 }
 			}
 		}
@@ -415,6 +449,7 @@ joan_of_arc.5357 = {
 # 5358 — 使命（对应 CK2 SoA.5358）
 joan_of_arc.5358 = {
 	type = character_event
+	trigger = { joan_of_arc_story_character_available_trigger = yes }
 	title = joan_of_arc.5358.t
 	desc = joan_of_arc.5358.desc
 	theme = faith
@@ -429,12 +464,16 @@ joan_of_arc.5358 = {
 		animation = personality_honorable
 	}
 
+	immediate = {
+		joan_of_arc_restore_scopes_effect = yes
+	}
+
 	option = {
 		name = joan_of_arc.5358.a
 		scope:joan_of_arc_char = {
 			trigger_event = {
 				id = joan_of_arc.5363
-				days = { 90 150 }
+				days = { 180 360 }
 			}
 		}
 	}
@@ -443,6 +482,7 @@ joan_of_arc.5358 = {
 # 5359 — 热忱（对应 CK2 SoA.5359）
 joan_of_arc.5359 = {
 	type = character_event
+	trigger = { joan_of_arc_story_character_available_trigger = yes }
 	title = joan_of_arc.5359.t
 	desc = joan_of_arc.5359.desc
 	theme = faith
@@ -457,12 +497,16 @@ joan_of_arc.5359 = {
 		animation = personality_zealous
 	}
 
+	immediate = {
+		joan_of_arc_restore_scopes_effect = yes
+	}
+
 	option = {
 		name = joan_of_arc.5359.a
 		scope:joan_of_arc_char = {
 			trigger_event = {
 				id = joan_of_arc.5363
-				days = { 90 150 }
+				days = { 180 360 }
 			}
 		}
 	}
@@ -471,6 +515,7 @@ joan_of_arc.5359 = {
 # 5360 — 疑忌（对应 CK2 SoA.5360）
 joan_of_arc.5360 = {
 	type = character_event
+	trigger = { joan_of_arc_story_character_available_trigger = yes }
 	title = joan_of_arc.5360.t
 	desc = joan_of_arc.5360.desc
 	theme = faith
@@ -485,12 +530,16 @@ joan_of_arc.5360 = {
 		animation = grief
 	}
 
+	immediate = {
+		joan_of_arc_restore_scopes_effect = yes
+	}
+
 	option = {
 		name = joan_of_arc.5360.a
 		scope:joan_of_arc_char = {
 			trigger_event = {
 				id = joan_of_arc.5363
-				days = { 90 150 }
+				days = { 180 360 }
 			}
 		}
 	}
@@ -499,6 +548,7 @@ joan_of_arc.5360 = {
 # 5361 — 恋人（对应 CK2 SoA.5361）
 joan_of_arc.5361 = {
 	type = character_event
+	trigger = { joan_of_arc_story_character_available_trigger = yes }
 	title = joan_of_arc.5361.t
 	desc = joan_of_arc.5361.desc
 	theme = love
@@ -513,12 +563,16 @@ joan_of_arc.5361 = {
 		animation = love
 	}
 
+	immediate = {
+		joan_of_arc_restore_scopes_effect = yes
+	}
+
 	option = {
 		name = joan_of_arc.5361.a
 		scope:joan_of_arc_char = {
 			trigger_event = {
 				id = joan_of_arc.5363
-				days = { 90 150 }
+				days = { 180 360 }
 			}
 		}
 	}
@@ -527,6 +581,7 @@ joan_of_arc.5361 = {
 # 5362 — 贞洁的拒斥（对应 CK2 SoA.5362）
 joan_of_arc.5362 = {
 	type = character_event
+	trigger = { joan_of_arc_story_character_available_trigger = yes }
 	title = joan_of_arc.5362.t
 	desc = joan_of_arc.5362.desc
 	theme = faith
@@ -541,12 +596,16 @@ joan_of_arc.5362 = {
 		animation = disapproval
 	}
 
+	immediate = {
+		joan_of_arc_restore_scopes_effect = yes
+	}
+
 	option = {
 		name = joan_of_arc.5362.a
 		scope:joan_of_arc_char = {
 			trigger_event = {
 				id = joan_of_arc.5363
-				days = { 90 150 }
+				days = { 180 360 }
 			}
 		}
 	}
@@ -578,6 +637,7 @@ joan_of_arc.5364 = {
 	desc = joan_of_arc.5364.desc
 	theme = faith
 	trigger = {
+		joan_of_arc_story_character_available_trigger = yes
 		any_owned_story = { type = story_joan_of_arc }
 	}
 	override_background = { reference = temple }
@@ -591,6 +651,10 @@ joan_of_arc.5364 = {
 		animation = personality_zealous
 	}
 
+	immediate = {
+		joan_of_arc_restore_scopes_effect = yes
+	}
+
 	option = {
 		name = joan_of_arc.5364.a
 		add_character_modifier = {
@@ -600,7 +664,7 @@ joan_of_arc.5364 = {
 		scope:joan_of_arc_char = {
 			trigger_event = {
 				id = joan_of_arc.5365
-				days = { 90 150 }
+				days = { 180 360 }
 			}
 		}
 	}
@@ -632,6 +696,7 @@ joan_of_arc.5366 = {
 	desc = joan_of_arc.5366.desc
 	theme = war
 	trigger = {
+		joan_of_arc_story_character_available_trigger = yes
 		any_owned_story = { type = story_joan_of_arc }
 	}
 	override_background = { reference = throne_room }
@@ -646,6 +711,10 @@ joan_of_arc.5366 = {
 	}
 
 	# A：采纳她的军事建言
+	immediate = {
+		joan_of_arc_restore_scopes_effect = yes
+	}
+
 	option = {
 		name = joan_of_arc.5366.a
 		custom_tooltip = joan_of_arc.most_lords_angry_tt
@@ -671,7 +740,7 @@ joan_of_arc.5366 = {
 		scope:joan_of_arc_char = {
 			trigger_event = {
 				id = joan_of_arc.5367
-				days = { 90 150 }
+				days = { 180 360 }
 			}
 		}
 
@@ -686,7 +755,7 @@ joan_of_arc.5366 = {
 			add_prestige = -60
 			trigger_event = {
 				id = joan_of_arc.5367
-				days = { 90 150 }
+				days = { 180 360 }
 			}
 		}
 
@@ -745,6 +814,7 @@ joan_of_arc.5368 = {
 	desc = joan_of_arc.5368.desc
 	theme = faith
 	trigger = {
+		joan_of_arc_story_character_available_trigger = yes
 		any_owned_story = { type = story_joan_of_arc }
 	}
 	override_background = { reference = council_chamber }
@@ -758,7 +828,10 @@ joan_of_arc.5368 = {
 		animation = disapproval
 	}
 
+	lower_right_portrait = scope:joan_of_arc_char
+
 	immediate = {
+		joan_of_arc_restore_scopes_effect = yes
 		if = {
 			limit = { exists = cp:councillor_court_chaplain }
 			cp:councillor_court_chaplain = {
@@ -812,7 +885,7 @@ joan_of_arc.5368 = {
 		scope:joan_of_arc_char = {
 			trigger_event = {
 				id = joan_of_arc.5369
-				days = { 90 150 }
+				days = { 180 360 }
 			}
 		}
 
@@ -829,7 +902,7 @@ joan_of_arc.5368 = {
 		scope:joan_of_arc_char = {
 			trigger_event = {
 				id = joan_of_arc.5369
-				days = { 90 150 }
+				days = { 180 360 }
 			}
 		}
 
@@ -888,6 +961,7 @@ joan_of_arc.5370 = {
 	desc = joan_of_arc.5370.desc
 	theme = faith
 	trigger = {
+		joan_of_arc_story_character_available_trigger = yes
 		any_owned_story = { type = story_joan_of_arc }
 	}
 	override_background = { reference = temple }
@@ -902,6 +976,10 @@ joan_of_arc.5370 = {
 	}
 
 	# A：我们都该向她学习
+	immediate = {
+		joan_of_arc_restore_scopes_effect = yes
+	}
+
 	option = {
 		name = joan_of_arc.5370.a
 		add_piety = 60
@@ -915,7 +993,7 @@ joan_of_arc.5370 = {
 		scope:joan_of_arc_char = {
 			trigger_event = {
 				id = joan_of_arc.5371
-				days = { 90 150 }
+				days = { 180 360 }
 			}
 		}
 
@@ -935,7 +1013,7 @@ joan_of_arc.5370 = {
 		scope:joan_of_arc_char = {
 			trigger_event = {
 				id = joan_of_arc.5371
-				days = { 90 150 }
+				days = { 180 360 }
 			}
 		}
 
@@ -990,6 +1068,7 @@ joan_of_arc.5373 = {
 	desc = joan_of_arc.5373.desc
 	theme = realm
 	trigger = {
+		joan_of_arc_story_character_available_trigger = yes
 		any_owned_story = { type = story_joan_of_arc }
 	}
 	override_background = { reference = council_chamber }
@@ -1003,7 +1082,10 @@ joan_of_arc.5373 = {
 		animation = worry
 	}
 
+	lower_right_portrait = scope:joan_of_arc_char
+
 	immediate = {
+		joan_of_arc_restore_scopes_effect = yes
 		if = {
 			limit = { exists = cp:councillor_chancellor }
 			cp:councillor_chancellor = {
@@ -1069,14 +1151,12 @@ joan_of_arc.5373 = {
 
 		scope:joan_of_arc_char = {
 			add_prestige = 300
+			# A lowborn character needs an instantiated dynasty, not just a dormant historical house.
 			if = {
-				limit = {
-					culture = { has_cultural_pillar = heritage_frankish }
-				}
-				set_house = house:house_d_arc
-			}
-			else = {
+				limit = { is_lowborn = yes }
 				create_dynasty = {
+					prefix = "dynnp_d_"
+					name = "dynn_Arc"
 					spread_to_descendants = yes
 				}
 			}
@@ -1148,6 +1228,7 @@ joan_of_arc.5382 = {
 	desc = joan_of_arc.5382.desc
 	theme = marriage
 	trigger = {
+		joan_of_arc_story_character_available_trigger = yes
 		any_owned_story = { type = story_joan_of_arc }
 	}
 	override_background = { reference = courtyard }
@@ -1159,6 +1240,10 @@ joan_of_arc.5382 = {
 	right_portrait = {
 		character = scope:joan_of_arc_char
 		animation = admiration
+	}
+
+	immediate = {
+		joan_of_arc_restore_scopes_effect = yes
 	}
 
 	option = {
@@ -1209,6 +1294,7 @@ joan_of_arc.5385 = {
 	desc = joan_of_arc.5385.desc
 	theme = family
 	trigger = {
+		joan_of_arc_story_character_available_trigger = yes
 		any_owned_story = { type = story_joan_of_arc }
 	}
 	override_background = { reference = bedchamber }
@@ -1220,6 +1306,10 @@ joan_of_arc.5385 = {
 	right_portrait = {
 		character = scope:joan_of_arc_char
 		animation = personality_bold
+	}
+
+	immediate = {
+		joan_of_arc_restore_scopes_effect = yes
 	}
 
 	option = {
@@ -1259,6 +1349,7 @@ joan_of_arc.5391 = {
 	desc = joan_of_arc.5391.desc
 	theme = faith
 	trigger = {
+		joan_of_arc_story_character_available_trigger = yes
 		any_owned_story = { type = story_joan_of_arc }
 	}
 	override_background = { reference = temple }
@@ -1270,6 +1361,10 @@ joan_of_arc.5391 = {
 	right_portrait = {
 		character = scope:joan_of_arc_char
 		animation = worry
+	}
+
+	immediate = {
+		joan_of_arc_restore_scopes_effect = yes
 	}
 
 	option = {
@@ -1307,6 +1402,7 @@ joan_of_arc.5392 = {
 	desc = joan_of_arc.5392.desc
 	theme = faith
 	trigger = {
+		joan_of_arc_story_character_available_trigger = yes
 		any_owned_story = { type = story_joan_of_arc }
 	}
 	override_background = { reference = dungeon }
@@ -1321,6 +1417,10 @@ joan_of_arc.5392 = {
 	}
 
 	# A：判她有罪
+	immediate = {
+		joan_of_arc_restore_scopes_effect = yes
+	}
+
 	option = {
 		name = joan_of_arc.5392.a
 		custom_tooltip = joan_of_arc.5392.a.tt
@@ -1376,6 +1476,7 @@ joan_of_arc.5393 = {
 # 5394 — 火刑架上的处决（对应 CK2 SoA.5394）
 joan_of_arc.5394 = {
 	type = character_event
+	trigger = { joan_of_arc_story_character_available_trigger = yes }
 	title = joan_of_arc.5394.t
 	desc = joan_of_arc.5394.desc
 	theme = death
@@ -1390,16 +1491,20 @@ joan_of_arc.5394 = {
 		animation = crying
 	}
 
+	immediate = {
+		joan_of_arc_restore_scopes_effect = yes
+	}
+
 	option = {
 		name = joan_of_arc.5394.a
 		set_global_variable = { name = joan_of_arc_chain_ended value = yes }
 		every_owned_story = {
-			limit = { type = story_joan_of_arc }
+			limit = { story_type = story_joan_of_arc }
 			end_story = yes
 		}
 		title:k_france.holder ?= {
 			every_owned_story = {
-				limit = { type = story_joan_of_arc }
+				limit = { story_type = story_joan_of_arc }
 				end_story = yes
 			}
 		}
@@ -1452,6 +1557,7 @@ joan_of_arc.5394 = {
 # 5395 — 无罪释放与修女生活（对应 CK2 SoA.5395）
 joan_of_arc.5395 = {
 	type = character_event
+	trigger = { joan_of_arc_story_character_available_trigger = yes }
 	title = joan_of_arc.5395.t
 	desc = joan_of_arc.5395.desc
 	theme = faith
@@ -1464,6 +1570,10 @@ joan_of_arc.5395 = {
 	right_portrait = {
 		character = scope:joan_of_arc_char
 		animation = personality_content
+	}
+
+	immediate = {
+		joan_of_arc_restore_scopes_effect = yes
 	}
 
 	option = {
@@ -1538,19 +1648,24 @@ joan_of_arc.5398 = {
 	}
 
 	trigger = {
+		joan_of_arc_story_character_available_trigger = yes
 		any_owned_story = { type = story_joan_of_arc }
+	}
+
+	immediate = {
+		joan_of_arc_restore_scopes_effect = yes
 	}
 
 	option = {
 		name = joan_of_arc.5398.a
 		set_global_variable = { name = joan_of_arc_chain_ended value = yes }
 		every_owned_story = {
-			limit = { type = story_joan_of_arc }
+			limit = { story_type = story_joan_of_arc }
 			end_story = yes
 		}
 		title:k_france.holder ?= {
 			every_owned_story = {
-				limit = { type = story_joan_of_arc }
+				limit = { story_type = story_joan_of_arc }
 				end_story = yes
 			}
 		}
@@ -1613,6 +1728,7 @@ joan_of_arc.5400 = {
 	}
 
 	trigger = {
+		joan_of_arc_story_character_available_trigger = yes
 		exists = scope:joan_of_arc_char
 		scope:joan_of_arc_char = {
 			is_alive = yes
@@ -1621,6 +1737,10 @@ joan_of_arc.5400 = {
 	}
 
 	# A：移交给英格兰国王处置并领取赏金
+	immediate = {
+		joan_of_arc_restore_scopes_effect = yes
+	}
+
 	option = {
 		name = joan_of_arc.5400.a
 		custom_tooltip = joan_of_arc.5400.a.tt
@@ -1688,6 +1808,7 @@ joan_of_arc.5401 = {
 	}
 
 	trigger = {
+		joan_of_arc_story_character_available_trigger = yes
 		exists = scope:joan_of_arc_char
 		scope:joan_of_arc_char = {
 			is_alive = yes
@@ -1696,6 +1817,10 @@ joan_of_arc.5401 = {
 	}
 
 	# A：召集教会法庭，以异端与巫术罪名审讯她
+	immediate = {
+		joan_of_arc_restore_scopes_effect = yes
+	}
+
 	option = {
 		name = joan_of_arc.5401.a
 		custom_tooltip = joan_of_arc.trial_begins_tt
@@ -1743,6 +1868,7 @@ joan_of_arc.5402 = {
 # 5403 — 英方异端审判：裁决（通向 5394 火刑 / 5395 无罪释放）
 joan_of_arc.5403 = {
 	type = character_event
+	trigger = { joan_of_arc_story_character_available_trigger = yes }
 	title = joan_of_arc.5403.t
 	desc = joan_of_arc.5403.desc
 	theme = faith
@@ -1758,6 +1884,10 @@ joan_of_arc.5403 = {
 	}
 
 	# A：判她有罪，送上火刑架
+	immediate = {
+		joan_of_arc_restore_scopes_effect = yes
+	}
+
 	option = {
 		name = joan_of_arc.5403.a
 		custom_tooltip = joan_of_arc.5392.a.tt

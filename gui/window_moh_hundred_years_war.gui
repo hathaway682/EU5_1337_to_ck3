@@ -544,13 +544,12 @@ window = {
 												align = center
 											}
 
-											text_multi = {
+											text_single = {
 												layoutpolicy_horizontal = expanding
 												text = "[SituationWindow.GetSelectedSubRegion.GetCurrentPhase.GetType.GetName]"
-												max_width = 140
+												max_width = 170
 												using = Font_Size_Medium
 												default_format = "#high"
-												autoresize = yes
 												align = center
 												margin = { 0 6  }
 											}
@@ -985,213 +984,106 @@ window = {
 					blockoverride "scrollbox_content"
 					{
 						vbox = {
-							layoutpolicy_vertical = expanding
 							layoutpolicy_horizontal = expanding
-							visible = "[Not(GetVariableSystem.Exists( 'situation_endings' ))]"
-
-							vbox = { # Potential Phases
-								datacontext = "[SituationSubRegion.GetCurrentPhase]"
-								datacontext = "[GetPlayer]"
-								layoutpolicy_horizontal = expanding
+							vbox = {
 								layoutpolicy_vertical = expanding
-								margin = { 0 8 }
+								layoutpolicy_horizontal = expanding
+								visible = "[Not(GetVariableSystem.Exists( 'situation_endings' ))]"
 
-								background = {
-									using = Background_Area_Solid
-									alpha = 0.4
-								}
-
-								text_label_center = {
+								vbox = { # Potential Phases
+									datacontext = "[SituationSubRegion.GetCurrentPhase]"
+									datacontext = "[GetPlayer]"
 									layoutpolicy_horizontal = expanding
-									text = "POTENTIAL_PHASES_HEADER"
-								}
+									layoutpolicy_vertical = expanding
+									margin = { 0 8 }
 
-								vbox = { #Contention catalyst info
-									datacontext = "[SituationWindow.GetSelectedSubRegion.GetCurrentPhase]"
-
-									widget = {
-										size = { 560 40 }
-										datamodel = "[SituationWindow.GetCatalystsForSelectedPhase]"
-
-										progressbar_standard = {
-											size = { 420 24 }
-											parentanchor = center
-
-											value = "[SituationSubRegion.GetCurrentPhase.GetPhaseRelativeProgressPercent]"
-											visible = "[Not(ObjectsEqual( SituationWindow.GetSelectedSubRegion.GetCurrentPhase.GetType, GetSituationType('moh_hundred_years_war').GetPhaseType('moh_hyw_union') ))]"
-											blockoverride "progress_textures"
-											{
-												progresstexture = "gfx/interface/progressbars/progress_grandeur_decrease.dds"
-												noprogresstexture = "gfx/interface/progressbars/progress_gray_bg.dds"
-											}
-
-											text_single = {
-												datacontext = "[SituationWindow.GetSelectedSubRegion.GetCurrentPhase.GetFuturePhaseByType( GetSituationType('moh_hundred_years_war').GetPhaseType('moh_hyw_contention') )]"
-												visible = "[And( Not(ObjectsEqual( SituationWindow.GetSelectedSubRegion.GetCurrentPhase.GetType, GetSituationType('moh_hundred_years_war').GetPhaseType('moh_hyw_contention') )), FutureSituationPhase.HasPointsTakeoverType )]"
-												text = "moh_hyw_progressbar_catalyst_count"
-												parentanchor = center
-												align = nobaseline
-											}
-
-											text_single = {
-												datacontext = "[SituationWindow.GetSelectedSubRegion.GetCurrentPhase.GetFuturePhaseByType( GetSituationType('moh_hundred_years_war').GetPhaseType('moh_hyw_invasion') )]"
-												visible = "[And( ObjectsEqual( SituationWindow.GetSelectedSubRegion.GetCurrentPhase.GetType, GetSituationType('moh_hundred_years_war').GetPhaseType('moh_hyw_contention') ), FutureSituationPhase.HasPointsTakeoverType )]"
-												text = "moh_hyw_progressbar_catalyst_count"
-												parentanchor = center
-												align = nobaseline
-											}
-										}
-
-										progressbar_standard = {
-											size = { 420 24 }
-											parentanchor = center
-
-											value = 100
-											visible = "[ObjectsEqual( SituationWindow.GetSelectedSubRegion.GetCurrentPhase.GetType, GetSituationType('moh_hundred_years_war').GetPhaseType('moh_hyw_union') )]"
-											enabled = no
-
-											tooltip = "moh_hyw_tt_contention_progressbar_disabled"
-											blockoverride "progress_textures"
-											{
-												progresstexture = "gfx/interface/progressbars/progress_grandeur_increase.dds"
-												noprogresstexture = "gfx/interface/progressbars/progress_grandeur_decrease.dds"
-											}
-										}
-
-										widget = {
-											size = { 42 42 }
-											position = { 36 0 }
-											datacontext = "[GetSituationType('moh_hundred_years_war').GetPhaseType('moh_hyw_truce')]"
-											tooltipwidget = {
-												using = situation_phase_type_tooltip
-											}
-
-											background = {
-												texture = "gfx/interface/window_regency/regency_level_bg.dds"
-												margin = { 5 5 }
-											}
-
-											icon = {
-												size = { 30 30 }
-												parentanchor = center
-												texture = "gfx/interface/icons/struggle_types/struggle_england_france_phase_interlude.dds"
-											}
-										}
-
-										widget = {
-											size = { 42 42 }
-											parentanchor = right
-											position = { -36 0 }
-											datacontext = "[GetSituationType('moh_hundred_years_war').GetPhaseType('moh_hyw_contention')]"
-											tooltipwidget = {
-												using = situation_phase_type_tooltip
-											}
-
-											background = {
-												texture = "gfx/interface/window_regency/regency_level_bg.dds"
-												margin = { 5 5 }
-											}
-
-											icon = {
-												size = { 38 38 }
-												parentanchor = center
-												texture = "gfx/interface/icons/struggle_types/struggle_england_france_phase_contention.dds"
-											}
-										}
-
+									background = {
+										using = Background_Area_Solid
+										alpha = 0.4
 									}
 
-									hbox = {
-										margin_top = 8
-										spacing = -5
-
-										icon = {
-											texture = "gfx/interface/icons/flat_icons/arrow.dds"
-											size = { 26 36 }
-											mirror = horizontal
-										}
-
-										button_decision_entry = {
-											datacontext = "[GetDecisionWithKey('moh_hyw_change_phase_decision')]"
-											#Visible to English king in any hostile phase, and French king in Contention
-											visible = "[And( Not( ObjectsEqual( SituationWindow.GetSelectedSubRegion.GetCurrentPhase.GetType, GetSituationType('moh_hundred_years_war').GetPhaseType('moh_hyw_truce') ) ), Or( ObjectsEqual( SituationWindow.GetSelectedSubRegion.GetCharacterParticipantGroup( GetPlayer ).Self, GetSituation('moh_hundred_years_war').GetTopParticipantGroupByKey('english_leader').Self ), And( ObjectsEqual( SituationWindow.GetSelectedSubRegion.GetCharacterParticipantGroup( GetPlayer ).Self, GetSituation('moh_hundred_years_war').GetTopParticipantGroupByKey('french_leader').Self ), ObjectsEqual( SituationWindow.GetSelectedSubRegion.GetCurrentPhase.GetType, GetSituationType('moh_hundred_years_war').GetPhaseType('moh_hyw_contention') ) ) ) )]"
-											onclick = "[OpenGameViewData( 'decision_detail', Decision.Self)]"
-
-											size = { 180 30 }
-											using = tooltip_se
-
-											blockoverride "size_illustration" {}
-
-											blockoverride "text" {
-												text = "[Decision.GetTitleForPlayer]"
-											}
-										}
-
-										button_standard = {
-											datacontext = "[GetDecisionWithKey('moh_hyw_change_phase_decision')]"
-											#Otherwise shown disabled
-											visible = "[Not( And( Not( ObjectsEqual( SituationWindow.GetSelectedSubRegion.GetCurrentPhase.GetType, GetSituationType('moh_hundred_years_war').GetPhaseType('moh_hyw_truce') ) ), Or( ObjectsEqual( SituationWindow.GetSelectedSubRegion.GetCharacterParticipantGroup( GetPlayer ).Self, GetSituation('moh_hundred_years_war').GetTopParticipantGroupByKey('english_leader').Self ), And( ObjectsEqual( SituationWindow.GetSelectedSubRegion.GetCharacterParticipantGroup( GetPlayer ).Self, GetSituation('moh_hundred_years_war').GetTopParticipantGroupByKey('french_leader').Self ), ObjectsEqual( SituationWindow.GetSelectedSubRegion.GetCurrentPhase.GetType, GetSituationType('moh_hundred_years_war').GetPhaseType('moh_hyw_contention') ) ) ) ) )]"
-											onclick = "[OpenGameViewData( 'decision_detail', Decision.Self)]"
-
-											enabled = no
-											size = { 180 30 }
-											text = "moh_hyw_peace_decision"
-											default_format = disabled
-
-											tooltip = "moh_hyw_tt_peace_privilege_disabled"
-											using = tooltip_se
-										}
-
-										spacer = {
-											size = { 28 1 }
-										}
-
-										button_standard = {
-											size = { 180 30 }
-											text = "moh_hyw_contention_catalysts_button"
-											visible = "[And( Not( ObjectsEqual( SituationWindow.GetSelectedSubRegion.GetCurrentPhase.GetType, GetSituationType( 'moh_hundred_years_war' ).GetPhaseType( 'moh_hyw_union' ) ) ), Not( GetVariableSystem.Exists( 'moh_hyw_catalyst_window' ) ) )]"
-											onclick = "[GetVariableSystem.Set( 'moh_hyw_catalyst_window', 'true' )]"
-										}
-
-										button_standard = {
-											size = { 180 30 }
-											text = "moh_hyw_contention_catalysts_button"
-											visible = "[And( Not( ObjectsEqual( SituationWindow.GetSelectedSubRegion.GetCurrentPhase.GetType, GetSituationType( 'moh_hundred_years_war' ).GetPhaseType( 'moh_hyw_union' ) ) ), GetVariableSystem.Exists( 'moh_hyw_catalyst_window' ) )]"
-											onclick = "[GetVariableSystem.Clear( 'moh_hyw_catalyst_window' )]"
-										}
-
-										button_standard = {
-											size = { 180 30 }
-											text = "moh_hyw_contention_catalysts_button"
-											visible = "[ObjectsEqual( SituationWindow.GetSelectedSubRegion.GetCurrentPhase.GetType, GetSituationType( 'moh_hundred_years_war' ).GetPhaseType( 'moh_hyw_union' ) )]"
-											enabled = no
-											tooltip = "moh_hyw_tt_catalysts_disabled"
-											default_format = disabled
-										}
-
-										icon = {
-											texture = "gfx/interface/icons/flat_icons/arrow.dds"
-											size = { 26 36 }
-										}
+									text_label_center = {
+										layoutpolicy_horizontal = expanding
+										text = "POTENTIAL_PHASES_HEADER"
 									}
 
-									hbox = {
-										spacing = 32
-										margin_top = 12
+									vbox = { #Contention catalyst info
+										datacontext = "[SituationWindow.GetSelectedSubRegion.GetCurrentPhase]"
 
-										text_multi = {
-											text = "moh_hyw_dominance_transition"
-											autoresize = yes
-											max_width = 320
-											align = right
-										}
+										widget = {
+											size = { 560 40 }
+											datamodel = "[SituationWindow.GetCatalystsForSelectedPhase]"
 
-										vbox = {
-											spacing = 8
+											progressbar_standard = {
+												size = { 420 24 }
+												parentanchor = center
+
+												value = "[SituationSubRegion.GetCurrentPhase.GetPhaseRelativeProgressPercent]"
+												visible = "[Not(ObjectsEqual( SituationWindow.GetSelectedSubRegion.GetCurrentPhase.GetType, GetSituationType('moh_hundred_years_war').GetPhaseType('moh_hyw_union') ))]"
+												blockoverride "progress_textures"
+												{
+													progresstexture = "gfx/interface/progressbars/progress_grandeur_decrease.dds"
+													noprogresstexture = "gfx/interface/progressbars/progress_gray_bg.dds"
+												}
+
+												text_single = {
+													datacontext = "[SituationWindow.GetSelectedSubRegion.GetCurrentPhase.GetFuturePhaseByType( GetSituationType('moh_hundred_years_war').GetPhaseType('moh_hyw_contention') )]"
+													visible = "[And( Not(ObjectsEqual( SituationWindow.GetSelectedSubRegion.GetCurrentPhase.GetType, GetSituationType('moh_hundred_years_war').GetPhaseType('moh_hyw_contention') )), FutureSituationPhase.HasPointsTakeoverType )]"
+													text = "moh_hyw_progressbar_catalyst_count"
+													parentanchor = center
+													align = nobaseline
+												}
+
+												text_single = {
+													datacontext = "[SituationWindow.GetSelectedSubRegion.GetCurrentPhase.GetFuturePhaseByType( GetSituationType('moh_hundred_years_war').GetPhaseType('moh_hyw_invasion') )]"
+													visible = "[And( ObjectsEqual( SituationWindow.GetSelectedSubRegion.GetCurrentPhase.GetType, GetSituationType('moh_hundred_years_war').GetPhaseType('moh_hyw_contention') ), FutureSituationPhase.HasPointsTakeoverType )]"
+													text = "moh_hyw_progressbar_catalyst_count"
+													parentanchor = center
+													align = nobaseline
+												}
+											}
+
+											progressbar_standard = {
+												size = { 420 24 }
+												parentanchor = center
+
+												value = 100
+												visible = "[ObjectsEqual( SituationWindow.GetSelectedSubRegion.GetCurrentPhase.GetType, GetSituationType('moh_hundred_years_war').GetPhaseType('moh_hyw_union') )]"
+												enabled = no
+
+												tooltip = "moh_hyw_tt_contention_progressbar_disabled"
+												blockoverride "progress_textures"
+												{
+													progresstexture = "gfx/interface/progressbars/progress_grandeur_increase.dds"
+													noprogresstexture = "gfx/interface/progressbars/progress_grandeur_decrease.dds"
+												}
+											}
 
 											widget = {
 												size = { 42 42 }
-												datacontext = "[GetSituationType('moh_hundred_years_war').GetPhaseType('moh_hyw_invasion')]"
+												position = { 36 0 }
+												datacontext = "[GetSituationType('moh_hundred_years_war').GetPhaseType('moh_hyw_truce')]"
+												tooltipwidget = {
+													using = situation_phase_type_tooltip
+												}
+
+												background = {
+													texture = "gfx/interface/window_regency/regency_level_bg.dds"
+													margin = { 5 5 }
+												}
+
+												icon = {
+													size = { 30 30 }
+													parentanchor = center
+													texture = "gfx/interface/icons/struggle_types/struggle_england_france_phase_interlude.dds"
+												}
+											}
+
+											widget = {
+												size = { 42 42 }
+												parentanchor = right
+												position = { -36 0 }
+												datacontext = "[GetSituationType('moh_hundred_years_war').GetPhaseType('moh_hyw_contention')]"
 												tooltipwidget = {
 													using = situation_phase_type_tooltip
 												}
@@ -1204,425 +1096,191 @@ window = {
 												icon = {
 													size = { 38 38 }
 													parentanchor = center
-
-													texture = "[SituationPhaseType.GetIcon]"
+													texture = "gfx/interface/icons/struggle_types/struggle_england_france_phase_contention.dds"
 												}
 											}
 
-											widget = {
-												size = { 42 42 }
-												datacontext = "[GetSituationType('moh_hundred_years_war').GetPhaseType('moh_hyw_union')]"
-												tooltipwidget = {
-													using = situation_phase_type_tooltip
+										}
+
+										hbox = {
+											margin_top = 8
+											spacing = -5
+
+											icon = {
+												texture = "gfx/interface/icons/flat_icons/arrow.dds"
+												size = { 26 36 }
+												mirror = horizontal
+											}
+
+											button_decision_entry = {
+												datacontext = "[GetDecisionWithKey('moh_hyw_change_phase_decision')]"
+												#Visible to English king in any hostile phase, and French king in Contention
+												visible = "[And( Not( ObjectsEqual( SituationWindow.GetSelectedSubRegion.GetCurrentPhase.GetType, GetSituationType('moh_hundred_years_war').GetPhaseType('moh_hyw_truce') ) ), Or( ObjectsEqual( SituationWindow.GetSelectedSubRegion.GetCharacterParticipantGroup( GetPlayer ).Self, GetSituation('moh_hundred_years_war').GetTopParticipantGroupByKey('english_leader').Self ), And( ObjectsEqual( SituationWindow.GetSelectedSubRegion.GetCharacterParticipantGroup( GetPlayer ).Self, GetSituation('moh_hundred_years_war').GetTopParticipantGroupByKey('french_leader').Self ), ObjectsEqual( SituationWindow.GetSelectedSubRegion.GetCurrentPhase.GetType, GetSituationType('moh_hundred_years_war').GetPhaseType('moh_hyw_contention') ) ) ) )]"
+												onclick = "[OpenGameViewData( 'decision_detail', Decision.Self)]"
+
+												size = { 180 30 }
+												using = tooltip_se
+
+												blockoverride "size_illustration" {}
+
+												blockoverride "text" {
+													text = "[Decision.GetTitleForPlayer]"
+												}
+											}
+
+											button_standard = {
+												datacontext = "[GetDecisionWithKey('moh_hyw_change_phase_decision')]"
+												#Otherwise shown disabled
+												visible = "[Not( And( Not( ObjectsEqual( SituationWindow.GetSelectedSubRegion.GetCurrentPhase.GetType, GetSituationType('moh_hundred_years_war').GetPhaseType('moh_hyw_truce') ) ), Or( ObjectsEqual( SituationWindow.GetSelectedSubRegion.GetCharacterParticipantGroup( GetPlayer ).Self, GetSituation('moh_hundred_years_war').GetTopParticipantGroupByKey('english_leader').Self ), And( ObjectsEqual( SituationWindow.GetSelectedSubRegion.GetCharacterParticipantGroup( GetPlayer ).Self, GetSituation('moh_hundred_years_war').GetTopParticipantGroupByKey('french_leader').Self ), ObjectsEqual( SituationWindow.GetSelectedSubRegion.GetCurrentPhase.GetType, GetSituationType('moh_hundred_years_war').GetPhaseType('moh_hyw_contention') ) ) ) ) )]"
+												onclick = "[OpenGameViewData( 'decision_detail', Decision.Self)]"
+
+												enabled = no
+												size = { 180 30 }
+												text = "moh_hyw_peace_decision"
+												default_format = disabled
+
+												tooltip = "moh_hyw_tt_peace_privilege_disabled"
+												using = tooltip_se
+											}
+
+											spacer = {
+												size = { 28 1 }
+											}
+
+											button_standard = {
+												size = { 180 30 }
+												text = "moh_hyw_contention_catalysts_button"
+												visible = "[And( Not( ObjectsEqual( SituationWindow.GetSelectedSubRegion.GetCurrentPhase.GetType, GetSituationType( 'moh_hundred_years_war' ).GetPhaseType( 'moh_hyw_union' ) ) ), Not( GetVariableSystem.Exists( 'moh_hyw_catalyst_window' ) ) )]"
+												onclick = "[GetVariableSystem.Set( 'moh_hyw_catalyst_window', 'true' )]"
+											}
+
+											button_standard = {
+												size = { 180 30 }
+												text = "moh_hyw_contention_catalysts_button"
+												visible = "[And( Not( ObjectsEqual( SituationWindow.GetSelectedSubRegion.GetCurrentPhase.GetType, GetSituationType( 'moh_hundred_years_war' ).GetPhaseType( 'moh_hyw_union' ) ) ), GetVariableSystem.Exists( 'moh_hyw_catalyst_window' ) )]"
+												onclick = "[GetVariableSystem.Clear( 'moh_hyw_catalyst_window' )]"
+											}
+
+											button_standard = {
+												size = { 180 30 }
+												text = "moh_hyw_contention_catalysts_button"
+												visible = "[ObjectsEqual( SituationWindow.GetSelectedSubRegion.GetCurrentPhase.GetType, GetSituationType( 'moh_hundred_years_war' ).GetPhaseType( 'moh_hyw_union' ) )]"
+												enabled = no
+												tooltip = "moh_hyw_tt_catalysts_disabled"
+												default_format = disabled
+											}
+
+											icon = {
+												texture = "gfx/interface/icons/flat_icons/arrow.dds"
+												size = { 26 36 }
+											}
+										}
+
+										hbox = {
+											spacing = 32
+											margin_top = 12
+
+											text_multi = {
+												text = "moh_hyw_dominance_transition"
+												autoresize = yes
+												max_width = 320
+												align = right
+											}
+
+											vbox = {
+												spacing = 8
+
+												widget = {
+													size = { 42 42 }
+													datacontext = "[GetSituationType('moh_hundred_years_war').GetPhaseType('moh_hyw_invasion')]"
+													tooltipwidget = {
+														using = situation_phase_type_tooltip
+													}
+
+													background = {
+														texture = "gfx/interface/window_regency/regency_level_bg.dds"
+														margin = { 5 5 }
+													}
+
+													icon = {
+														size = { 38 38 }
+														parentanchor = center
+
+														texture = "[SituationPhaseType.GetIcon]"
+													}
 												}
 
-												background = {
-													texture = "gfx/interface/window_regency/regency_level_bg.dds"
-													margin = { 5 5 }
-												}
+												widget = {
+													size = { 42 42 }
+													datacontext = "[GetSituationType('moh_hundred_years_war').GetPhaseType('moh_hyw_union')]"
+													tooltipwidget = {
+														using = situation_phase_type_tooltip
+													}
 
-												icon = {
-													size = { 38 38 }
-													parentanchor = center
-													texture = "[SituationPhaseType.GetIcon]"
+													background = {
+														texture = "gfx/interface/window_regency/regency_level_bg.dds"
+														margin = { 5 5 }
+													}
+
+													icon = {
+														size = { 38 38 }
+														parentanchor = center
+														texture = "[SituationPhaseType.GetIcon]"
+													}
 												}
 											}
 										}
 									}
+
+
 								}
 
-
-							}
-
-							vbox = { # Actions
-								layoutpolicy_horizontal = expanding
-								layoutpolicy_vertical = expanding
-
-								name = "actions_area"
-								widgetid = "moh_hyw_groups_tab_contents"
-								datacontext = "[SituationWindow.GetSelectedOrLeadingFuturePhaseType]"
-
-								text_label_center = {
+								vbox = { # Actions
 									layoutpolicy_horizontal = expanding
-									using = Background_Area_Dark
-									text = "RELATED_ACTIONS_SITUATION"
-									using = Font_Size_Medium
-								}
+									layoutpolicy_vertical = expanding
 
-								### GG ACTIONS
-								vbox_moh_hyw_actions_area = {
-									datacontext = "[SituationWindow.AccessParticipantCharacterList]"
-									datacontext = "[SituationParticipantCharacterList.GetSelectedParticipantGroup]"
-									datacontext = "[Character]"
+									name = "actions_area"
+									widgetid = "moh_hyw_groups_tab_contents"
+									datacontext = "[SituationWindow.GetSelectedOrLeadingFuturePhaseType]"
+
+									text_label_center = {
+										layoutpolicy_horizontal = expanding
+										using = Background_Area_Dark
+										text = "RELATED_ACTIONS_SITUATION"
+										using = Font_Size_Medium
+									}
+
+									### GG ACTIONS
+									vbox_moh_hyw_actions_area = {
+										datacontext = "[SituationWindow.AccessParticipantCharacterList]"
+										datacontext = "[SituationParticipantCharacterList.GetSelectedParticipantGroup]"
+										datacontext = "[Character]"
+									}
 								}
 							}
-						}
-
-					hbox = {
-						visible = "[GetVariableSystem.Exists( 'situation_endings' )]"
-						margin = { 0 12 }
-
-						fixedgridbox = {
-							name = "situation_ending_decisions"
-							datamodel = "[SituationWindow.GetEndingDecisions]"
-							addcolumn = 190
-							addrow = 300
-							maxhorizontalslots = 3
-							flipdirection = yes
-
-							item = {
-								moh_hyw_ending_picture = {}
-							}
-						}
-
-						#Peace treaty offered by the English crown
-						vbox = {
-							visible = "[ObjectsEqual( SituationWindow.GetSelectedSubRegion.GetCharacterParticipantGroup( GetPlayer ).Self, GetSituation( 'moh_hundred_years_war' ).GetTopParticipantGroupByKey( 'english_leader' ).Self )]"
 
 							vbox = {
-								datacontext = "[GetSituation('moh_hundred_years_war').GetTopParticipantGroupByKey('french_leader')]"
-								visible = "[SituationParticipantGroup.IsValid]"
-	
-								#Enabled
-								button_standard_clean = {
-									size = { 180 300 }
-									visible = "[Character.IsPlayerInteractionValid( 'moh_hyw_peace_treaty_interaction' )]"
-									
-									datacontext_from_model = {
-										datamodel = "[SituationParticipantGroup.GetCharacters]"
-										index = 0
-									}
-		
-									onclick = "[Character.OpenPlayerInteraction( 'moh_hyw_peace_treaty_interaction' )]"
-		
-									tooltip = "[Character.GetPlayerInteractionTooltip( 'moh_hyw_peace_treaty_interaction' )]"
-		
-									vbox = {
-										layoutpolicy_horizontal = expanding
-										layoutpolicy_vertical = expanding
-		
-										background = {
-											name = "decision_background"
-											texture = "gfx/interface/moh_hyw/peace_treaty_button.dds"	
-											using = Mask_Rough_Edges
-											fittype = centercrop
-											alpha = 1
-											mirror = horizontal
-		
-											margin = { -1 -1 }
-		
-											modify_texture = {
-												texture = "gfx/interface/component_masks/mask_fade_vertical.dds"
-												blend_mode = alphamultiply
-												translate_uv = { 0 -0.1 }
-											}
-										}
-		
-										expand = {}
-		
-										hbox = {
-											layoutpolicy_horizontal = growing
-		
-											background =  {
-												using = Background_Area_Dark
-		
-												modify_texture = {
-													texture = "gfx/interface/component_masks/mask_fade_vertical.dds"
-													blend_mode = alphamultiply
-													mirror = vertical
-												}
-											}
-		
-											background = {
-												texture ="gfx/interface/skinned/mask_pattern.dds"
-												texture_density = 3
-												spriteType = Corneredtiled
-												color = { 0.6 0.7 0.65 0.2 }
-												alpha = 0.7
-		
-												modify_texture = {
-													texture = "gfx/interface/component_masks/mask_fade_vertical_up.dds"
-													blend_mode = alphamultiply
-												}
-											}
-		
-											text_single = {
-												max_width = 170
-												margin = { 0 15 }
-		
-												text = "moh_hyw_peace_treaty_interaction"
-												default_format = "#clickable"
-												align = center
-											}
-										}
-									}
-								}
+								visible = "[GetVariableSystem.Exists( 'situation_endings' )]"
+								layoutpolicy_horizontal = expanding
+								margin = { 0 6 }
+								spacing = 6
 
-								#Disabled
-								button_standard_clean = {
-									size = { 180 300 }
-									visible = "[Not( Character.IsPlayerInteractionValid( 'moh_hyw_peace_treaty_interaction' ) )]"
-									
-									datacontext_from_model = {
-										datamodel = "[SituationParticipantGroup.GetCharacters]"
-										index = 0
-									}
-		
-									tooltip = "[Character.GetPlayerInteractionTooltip( 'moh_hyw_peace_treaty_interaction' )]"
-		
-									vbox = {
-										layoutpolicy_horizontal = expanding
-										layoutpolicy_vertical = expanding
-		
-										background = {
-											name = "decision_background"
-											texture = "gfx/interface/moh_hyw/peace_treaty_button.dds"	
-											using = Mask_Rough_Edges
-											fittype = centercrop
-											alpha = 0.4
-											mirror = horizontal
-		
-											margin = { -1 -1 }
-		
-											modify_texture = {
-												texture = "gfx/interface/component_masks/mask_fade_vertical.dds"
-												blend_mode = alphamultiply
-												translate_uv = { 0 -0.1 }
-											}
-										}
+								fixedgridbox = {
+									name = "situation_ending_decisions"
+									datamodel = "[SituationWindow.GetEndingDecisions]"
+									addcolumn = 190
+									addrow = 300
+									maxhorizontalslots = 3
+									flipdirection = yes
 
-										hbox = {
-											layoutpolicy_horizontal = expanding
 
-											margin = { 0 5 }
-
-											warning_icon = {
-												size = { 30 30 }
-												name = "not_possible"
-											}
-
-											background = {
-												using = Background_Area_Dark
-											}
-										}
-		
-										expand = {}
-		
-										hbox = {
-											layoutpolicy_horizontal = growing
-		
-											background =  {
-												using = Background_Area_Dark
-		
-												modify_texture = {
-													texture = "gfx/interface/component_masks/mask_fade_vertical.dds"
-													blend_mode = alphamultiply
-													mirror = vertical
-												}
-											}
-		
-											background = {
-												texture ="gfx/interface/skinned/mask_pattern.dds"
-												texture_density = 3
-												spriteType = Corneredtiled
-												color = { 0.6 0.7 0.65 0.2 }
-												alpha = 0.7
-		
-												modify_texture = {
-													texture = "gfx/interface/component_masks/mask_fade_vertical_up.dds"
-													blend_mode = alphamultiply
-												}
-											}
-
-											text_single = {
-												max_width = 170
-												margin = { 0 15 }
-
-												text = "moh_hyw_peace_treaty_interaction"
-												default_format = "#low"
-												align = center
-											}
-										}
+									item = {
+										moh_hyw_ending_picture = {}
 									}
 								}
 							}
 						}
 
-						#Peace treaty offered by the French crown
-						vbox = {
-							visible = "[ObjectsEqual( SituationWindow.GetSelectedSubRegion.GetCharacterParticipantGroup( GetPlayer ).Self, GetSituation( 'moh_hundred_years_war' ).GetTopParticipantGroupByKey( 'french_leader' ).Self )]"
-
-							vbox = {
-								datacontext = "[GetSituation('moh_hundred_years_war').GetTopParticipantGroupByKey('english_leader')]"
-								visible = "[SituationParticipantGroup.IsValid]"
-	
-								#Enabled
-								button_standard_clean = {
-									size = { 180 300 }
-									visible = "[Character.IsPlayerInteractionValid( 'moh_hyw_peace_treaty_interaction' )]"
-									
-									datacontext_from_model = {
-										datamodel = "[SituationParticipantGroup.GetCharacters]"
-										index = 0
-									}
-		
-									onclick = "[Character.OpenPlayerInteraction( 'moh_hyw_peace_treaty_interaction' )]"
-		
-									tooltip = "[Character.GetPlayerInteractionTooltip( 'moh_hyw_peace_treaty_interaction' )]"
-		
-									vbox = {
-										layoutpolicy_horizontal = expanding
-										layoutpolicy_vertical = expanding
-		
-										background = {
-											name = "decision_background"
-											texture = "gfx/interface/moh_hyw/peace_treaty_button.dds"	
-											using = Mask_Rough_Edges
-											fittype = centercrop
-											alpha = 1
-											mirror = horizontal
-		
-											margin = { -1 -1 }
-		
-											modify_texture = {
-												texture = "gfx/interface/component_masks/mask_fade_vertical.dds"
-												blend_mode = alphamultiply
-												translate_uv = { 0 -0.1 }
-											}
-										}
-		
-										expand = {}
-		
-										hbox = {
-											layoutpolicy_horizontal = growing
-		
-											background =  {
-												using = Background_Area_Dark
-		
-												modify_texture = {
-													texture = "gfx/interface/component_masks/mask_fade_vertical.dds"
-													blend_mode = alphamultiply
-													mirror = vertical
-												}
-											}
-		
-											background = {
-												texture ="gfx/interface/skinned/mask_pattern.dds"
-												texture_density = 3
-												spriteType = Corneredtiled
-												color = { 0.6 0.7 0.65 0.2 }
-												alpha = 0.7
-		
-												modify_texture = {
-													texture = "gfx/interface/component_masks/mask_fade_vertical_up.dds"
-													blend_mode = alphamultiply
-												}
-											}
-		
-											text_single = {
-												max_width = 170
-												margin = { 0 15 }
-		
-												text = "moh_hyw_peace_treaty_interaction"
-												default_format = "#clickable"
-												align = center
-											}
-										}
-									}
-								}
-
-								#Disabled
-								button_standard_clean = {
-									size = { 180 300 }
-									visible = "[Not( Character.IsPlayerInteractionValid( 'moh_hyw_peace_treaty_interaction' ) )]"
-									
-									datacontext_from_model = {
-										datamodel = "[SituationParticipantGroup.GetCharacters]"
-										index = 0
-									}
-		
-									tooltip = "[Character.GetPlayerInteractionTooltip( 'moh_hyw_peace_treaty_interaction' )]"
-		
-									vbox = {
-										layoutpolicy_horizontal = expanding
-										layoutpolicy_vertical = expanding
-		
-										background = {
-											name = "decision_background"
-											texture = "gfx/interface/moh_hyw/peace_treaty_button.dds"	
-											using = Mask_Rough_Edges
-											fittype = centercrop
-											alpha = 0.4
-											mirror = horizontal
-		
-											margin = { -1 -1 }
-		
-											modify_texture = {
-												texture = "gfx/interface/component_masks/mask_fade_vertical.dds"
-												blend_mode = alphamultiply
-												translate_uv = { 0 -0.1 }
-											}
-										}
-
-										hbox = {
-											layoutpolicy_horizontal = expanding
-
-											margin = { 0 5 }
-
-											warning_icon = {
-												size = { 30 30 }
-												name = "not_possible"
-											}
-
-											background = {
-												using = Background_Area_Dark
-											}
-										}
-		
-										expand = {}
-		
-										hbox = {
-											layoutpolicy_horizontal = growing
-		
-											background =  {
-												using = Background_Area_Dark
-		
-												modify_texture = {
-													texture = "gfx/interface/component_masks/mask_fade_vertical.dds"
-													blend_mode = alphamultiply
-													mirror = vertical
-												}
-											}
-		
-											background = {
-												texture ="gfx/interface/skinned/mask_pattern.dds"
-												texture_density = 3
-												spriteType = Corneredtiled
-												color = { 0.6 0.7 0.65 0.2 }
-												alpha = 0.7
-		
-												modify_texture = {
-													texture = "gfx/interface/component_masks/mask_fade_vertical_up.dds"
-													blend_mode = alphamultiply
-												}
-											}
-
-											text_single = {
-												max_width = 170
-												margin = { 0 15 }
-
-												text = "moh_hyw_peace_treaty_interaction"
-												default_format = "#low"
-												align = center
-											}
-										}
-									}
-								}
-							}
-						}
-					}
-
-					expand = {}
 				}
 			}
 		}

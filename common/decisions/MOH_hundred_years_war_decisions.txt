@@ -23,7 +23,6 @@ struggle_france_england_ending_france_decision = {
 	sort_order = 80
 
 	is_valid = {
-		NOT = { has_global_variable = moh_hyw_ending_resolved }
 		is_independent_ruler = yes
 
 		custom_tooltip = {
@@ -45,6 +44,10 @@ struggle_france_england_ending_france_decision = {
 			NOT = { is_at_war_with = root }
 		}
 
+	}
+
+	is_valid_showing_failures_only = {
+		NOT = { has_global_variable = moh_hyw_ending_resolved }
 	}
 
 	effect = {
@@ -96,7 +99,6 @@ struggle_france_england_ending_england_decision = {
 	sort_order = 80
 
 	is_valid = {
-		NOT = { has_global_variable = moh_hyw_ending_resolved }
 		is_independent_ruler = yes
 
 		custom_tooltip = {
@@ -132,6 +134,10 @@ struggle_france_england_ending_england_decision = {
 				}
 			}
 		}
+	}
+
+	is_valid_showing_failures_only = {
+		NOT = { has_global_variable = moh_hyw_ending_resolved }
 	}
 
 	effect = {
@@ -174,84 +180,6 @@ struggle_france_england_ending_england_decision = {
 
 
 
-# 英法共治
-struggle_france_england_ending_union_decision = {
-	picture = {
-		reference = "gfx/interface/illustrations/decisions/struggle_france_england_ending_union_decision.dds"
-	}
-	extra_picture = "gfx/interface/illustrations/struggle_decision_buttons/struggle_france_england_ending_union_decision.dds"
-	decision_group_type = major
-
-	title = struggle_france_england_ending_union_decision
-	desc = struggle_france_england_ending_union_decision_desc
-	selection_tooltip = struggle_france_england_ending_union_decision_tooltip
-	confirm_click_sound = "event:/DLC/FP2/SFX/UI/fp2_struggle_ending_decision_confirm"
-	is_invisible = yes
-
-	sort_order = 80
-
-	is_valid = {
-		NOT = { has_global_variable = moh_hyw_ending_resolved }
-		is_independent_ruler = yes
-
-		custom_tooltip = {
-			text = MOH_hyw_struggle_correct_involvement_tt
-			moh_hyw_is_partisan_trigger = yes
-		}
-
-		prestige_level >= 4
-		completely_controls = title:k_england
-		completely_controls = title:k_france
-		title:k_france = { 
-			save_temporary_scope_as = temp_scope
-			custom_tooltip = {
-				text = france_england_union_held_france_years
-				title_held_years >= 10
-				holder = root
-			}
-		}
-		title:k_england = { 
-			save_temporary_scope_as = temp_scope
-			custom_tooltip = {
-				text = france_england_union_held_england_years
-				title_held_years >= 10
-				holder = root
-			}
-		}
-	}
-
-	effect = {
-		if = {
-			limit = { has_ach_dlc_trigger = yes }
-			add_character_flag = ach_ended_struggle
-		}
-		##### Major Effects #####
-		show_as_tooltip = {
-			dynasty = { add_dynasty_prestige = 20000 }
-			give_nickname = nick_the_great
-		}
-		custom_tooltip = struggle_england_france_ending_total_victory_conversion_tt
-		custom_tooltip = france_england_union_tt
-		custom_tooltip = struggle_england_france_modifier_list_tt
-		trigger_event = Hundred_Years_War_struggle.1004
-	}
-
-	cost = { gold = { value = 200 } }
-
-	ai_check_interval = 1
-
-	ai_potential = {
-		exists = situation:moh_hundred_years_war
-		NOT = { has_global_variable = moh_hyw_ending_resolved }
-		is_independent_ruler = yes
-		has_title = title:k_england
-		has_title = title:k_france
-		moh_hyw_is_partisan_trigger = yes
-	}
-
-	ai_will_do = { base = 100 }
-
-}
 
 
 # 局外人
@@ -259,64 +187,32 @@ struggle_england_france_ending_outsider_decision = {
 	picture = {
 		reference = "gfx/interface/illustrations/decisions/decision_legitimacy.dds"
 	}
-	decision_group_type = struggle
+	extra_picture = "gfx/interface/illustrations/decisions/decision_legitimacy.dds"
+	decision_group_type = major
 
 	title = struggle_england_france_ending_outsider_decision
 	desc = struggle_england_france_ending_outsider_decision_desc
 	selection_tooltip = struggle_england_france_ending_outsider_decision_tooltip
+	is_invisible = yes
 	sort_order = 80
 
 	is_shown = {
-		is_landless_adventurer = no
 		exists = situation:moh_hundred_years_war
-		custom_tooltip = {
-			text = struggle_england_france_uninvolved_or_external_tt
-			moh_hyw_is_partisan_trigger = no
-		}
-		# Hold land near the struggle region
-		any_realm_county = {
-			title_province = { geographical_region = MOH_Hundred_Years_War_struggle_region }
-		}
-		NOR = {
-			has_title = title:k_england
-			has_title = title:k_france
-			has_title = title:e_britannia
-			has_title = title:e_france
-		}
+		exists = top_participant_group:moh_hundred_years_war
 	}
 
 	is_valid = {
-		NOT = { has_global_variable = moh_hyw_ending_resolved }
-		##### General triggers #####
-
-		# Need lots of likes
-		#TODO prestige_level >= high_prestige_level
-		# Struggle phase must be right
-		custom_tooltip = {
-			text = struggle_england_france_uninvolved_or_external_tt
-			NOT = {
-				capital_province = { geographical_region = MOH_Hundred_Years_War_struggle_region }
-			}
-		}
+		exists = situation:moh_hundred_years_war
+		is_independent_ruler = yes
 		custom_tooltip = {
 			text = struggle_england_france_empire_tt
-			AND = {
-				NOT = {
-					has_title = title:k_england
-				}
-				NOT = {
-					has_title = title:k_france
-				}
-				NOT = {
-					has_title = title:e_britannia
-				}
-				NOT = {
-					has_title = title:e_france
-				}
+			NOR = {
+				has_title = title:k_england
+				has_title = title:k_france
+				has_title = title:e_britannia
+				has_title = title:e_france
 			}
 		}
-
-		highest_held_title_tier = tier_empire
 
 		# Control at least 75% of the struggle region
 		custom_tooltip = {
@@ -329,6 +225,10 @@ struggle_england_france_ending_outsider_decision = {
 			completely_controls = title:k_france
 		}
 
+	}
+
+	is_valid_showing_failures_only = {
+		NOT = { has_global_variable = moh_hyw_ending_resolved }
 	}
 
 
@@ -354,7 +254,10 @@ struggle_england_france_ending_outsider_decision = {
 				}
 				destroy_title = title:k_france
 			}
-			custom_tooltip = struggle_england_france_outsider_victory_tt
+			if = {
+				limit = { highest_held_title_tier = tier_empire }
+				custom_tooltip = struggle_england_france_outsider_victory_tt
+			}
 		}
 
 		trigger_event = {
@@ -371,8 +274,14 @@ struggle_england_france_ending_outsider_decision = {
 	ai_potential = {
 		exists = situation:moh_hundred_years_war
 		NOT = { has_global_variable = moh_hyw_ending_resolved }
-		highest_held_title_tier = tier_empire
-		moh_hyw_is_partisan_trigger = no
+		is_independent_ruler = yes
+		exists = top_participant_group:moh_hundred_years_war
+		NOR = {
+			has_title = title:k_england
+			has_title = title:k_france
+			has_title = title:e_britannia
+			has_title = title:e_france
+		}
 	}
 
 	ai_will_do = {
@@ -1155,6 +1064,10 @@ moh_hyw_drive_english_out_decision = {
 
 	is_valid = {
 		custom_tooltip = {
+			text = moh_hyw_truce_bans_war_tt
+			moh_hyw_phase_is_truce_trigger = no
+		}
+		custom_tooltip = {
 			text = moh_hyw_french_over_70_tt
 			situation:moh_hundred_years_war ?= {
 				moh_hyw_french_score_percentage > 70
@@ -1212,6 +1125,7 @@ moh_hyw_drive_english_out_decision = {
 
 	ai_check_interval = 12
 	ai_potential = {
+		moh_hyw_phase_is_truce_trigger = no
 		exists = situation:moh_hundred_years_war
 		moh_hyw_is_french_leader_trigger = yes
 		exists = title:k_england.holder

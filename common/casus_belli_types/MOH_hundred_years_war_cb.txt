@@ -521,22 +521,35 @@ moh_hundred_years_war_french_reconquest_cb = {
 			save_scope_as = change
 			add_claim_on_loss = yes
 		}
+		# The native de jure effect accepts one target at a time.
+		# Accumulate all selected duchies and their prestige factors.
+		save_scope_value_as = {
+			name = moh_hyw_reconquest_prestige_factor
+			value = 0
+		}
 		every_in_list = {
 			list = target_titles
 			save_temporary_scope_as = target
-		}
-		setup_de_jure_cb = {
-			attacker = scope:attacker
-			defender = scope:defender
-			change = scope:change
-			title = scope:target
+			setup_de_jure_cb = {
+				attacker = scope:attacker
+				defender = scope:defender
+				change = scope:change
+				title = scope:target
+			}
+			save_scope_value_as = {
+				name = moh_hyw_reconquest_prestige_factor
+				value = {
+					value = scope:moh_hyw_reconquest_prestige_factor
+					add = scope:cb_prestige_factor
+				}
+			}
 		}
 		resolve_title_and_vassal_change = scope:change
 
 		modify_all_participants_fame_values = {
 			WINNER = scope:attacker
 			LOSER = scope:defender
-			FAME_BASE = scope:cb_prestige_factor
+			FAME_BASE = scope:moh_hyw_reconquest_prestige_factor
 			IS_RELIGIOUS_WAR = no
 			WINNER_FAME_SCALE = 10
 			LOSER_FAME_SCALE = -10
@@ -558,25 +571,38 @@ moh_hundred_years_war_french_reconquest_cb = {
 	on_white_peace = {
 		on_white_peace_effect = yes
 		scope:defender = { accolade_defender_war_end_glory_gain_low_effect = yes }
+		# The native de jure effect accepts one target at a time.
+		# Accumulate all selected duchies and their prestige factors.
+		save_scope_value_as = {
+			name = moh_hyw_reconquest_prestige_factor
+			value = 0
+		}
 		every_in_list = {
 			list = target_titles
 			save_temporary_scope_as = target
-		}
-		setup_de_jure_cb = {
-			attacker = scope:attacker
-			defender = scope:defender
-			victory = no
-			title = scope:target
+			setup_de_jure_cb = {
+				attacker = scope:attacker
+				defender = scope:defender
+				victory = no
+				title = scope:target
+			}
+			save_scope_value_as = {
+				name = moh_hyw_reconquest_prestige_factor
+				value = {
+					value = scope:moh_hyw_reconquest_prestige_factor
+					add = scope:cb_prestige_factor
+				}
+			}
 		}
 		scope:attacker = {
 			add_prestige = {
-				value = scope:cb_prestige_factor
+				value = scope:moh_hyw_reconquest_prestige_factor
 				multiply = -5.0
 			}
 		}
 		modify_allies_of_participants_fame_values = {
 			WINNER = scope:attacker
-			FAME_BASE = scope:cb_prestige_factor
+			FAME_BASE = scope:moh_hyw_reconquest_prestige_factor
 			IS_RELIGIOUS_WAR = no
 			WINNER_ALLY_FAME_SCALE = 100
 			LOSER_ALLY_FAME_SCALE = 100
@@ -603,20 +629,33 @@ moh_hundred_years_war_french_reconquest_cb = {
 		scope:attacker = {
 			pay_short_term_gold_reparations_effect = { GOLD_VALUE = 3 }
 		}
+		# The native de jure effect accepts one target at a time.
+		# Accumulate all selected duchies and their prestige factors.
+		save_scope_value_as = {
+			name = moh_hyw_reconquest_prestige_factor
+			value = 0
+		}
 		every_in_list = {
 			list = target_titles
 			save_temporary_scope_as = target
-		}
-		setup_de_jure_cb = {
-			attacker = scope:attacker
-			defender = scope:defender
-			victory = no
-			title = scope:target
+			setup_de_jure_cb = {
+				attacker = scope:attacker
+				defender = scope:defender
+				victory = no
+				title = scope:target
+			}
+			save_scope_value_as = {
+				name = moh_hyw_reconquest_prestige_factor
+				value = {
+					value = scope:moh_hyw_reconquest_prestige_factor
+					add = scope:cb_prestige_factor
+				}
+			}
 		}
 		modify_all_participants_fame_values = {
 			WINNER = scope:defender
 			LOSER = scope:attacker
-			FAME_BASE = scope:cb_prestige_factor
+			FAME_BASE = scope:moh_hyw_reconquest_prestige_factor
 			IS_RELIGIOUS_WAR = no
 			WINNER_FAME_SCALE = scale_10_war_defender_win
 			LOSER_FAME_SCALE = -10

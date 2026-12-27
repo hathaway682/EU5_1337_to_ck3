@@ -165,7 +165,8 @@ wotr_spawn_wat_tyler_effect = {
 	title:c_kent.title_province = {
 		save_scope_as = wat_tyler_origin
 		create_character = {
-			name = "Wat"
+			name = Wat_Tyler
+			dynasty = none
 			age = 36
 			gender = male
 			random_traits = no
@@ -254,8 +255,9 @@ wotr_start_wat_tyler_faction_effect = {
 		}
 		title:k_england.holder = {
 			random_targeting_faction = {
-				limit = { faction_type = wotr_wat_tyler_faction }
+				faction_type = wotr_wat_tyler_faction
 				save_scope_as = wotr_tyler_faction
+				set_special_character = scope:wat_tyler_holder
 				title:c_kent = {
 					if = {
 						limit = { NOT = { any_title_joined_faction = { this = scope:wotr_tyler_faction } } }
@@ -424,13 +426,13 @@ wotr_finish_wat_tyler_effect = {
 
 	global_var:wotr_wat_tyler_camp.holder ?= {
 		every_owned_story = {
-			limit = { type = story_wotr_wat_tyler_rebel }
+			limit = { story_type = story_wotr_wat_tyler_rebel }
 			end_story = yes
 		}
 	}
 	global_var:wotr_last_tyler_leader ?= {
 		every_owned_story = {
-			limit = { type = story_wotr_wat_tyler_rebel }
+			limit = { story_type = story_wotr_wat_tyler_rebel }
 			end_story = yes
 		}
 	}
@@ -446,7 +448,7 @@ wotr_finish_wat_tyler_effect = {
 
 	title:k_england.holder ?= {
 		random_targeting_faction = {
-			limit = { faction_type = wotr_wat_tyler_faction }
+			faction_type = wotr_wat_tyler_faction
 			destroy_faction = yes
 		}
 		if = {

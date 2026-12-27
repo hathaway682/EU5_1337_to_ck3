@@ -1,0 +1,11 @@
+﻿# A visible event requires an actual Joan, not just the historical-character marker.
+joan_of_arc_story_character_available_trigger = {
+	OR = {
+		exists = scope:joan_of_arc_char
+		exists = global_var:joan_of_arc_story_character
+		AND = {
+			has_global_variable = hchar_joan_of_arc
+			any_living_character = { has_character_flag = is_jeanne_darc }
+		}
+	}
+}

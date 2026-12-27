@@ -343,7 +343,7 @@ wotr.0102 = {
 		}
 		title:k_england.holder ?= {
 			random_targeting_faction = {
-				limit = { faction_type = wotr_wat_tyler_faction }
+				faction_type = wotr_wat_tyler_faction
 				save_scope_as = wotr_tyler_faction
 				root = {
 					if = {
@@ -361,7 +361,7 @@ wotr.0102 = {
 			}
 			scope:wat_tyler_char = {
 				every_owned_story = {
-					limit = { type = story_wotr_wat_tyler_rebel }
+					limit = { story_type = story_wotr_wat_tyler_rebel }
 					end_story = yes
 				}
 				if = {
@@ -392,7 +392,12 @@ wotr.0102 = {
 
 	# B：不介入
 	option = {
+		name = wotr.0102.b.king
+		trigger = { this = title:k_england.holder }
+	}
+	option = {
 		name = wotr.0102.b
+		trigger = { NOT = { this = title:k_england.holder } }
 	}
 }
 
@@ -469,7 +474,7 @@ wotr.0103 = {
 					}
 					add_prestige = -150
 					random_targeting_faction = {
-						limit = { faction_type = wotr_wat_tyler_faction }
+						faction_type = wotr_wat_tyler_faction
 						faction_start_war = { title = scope:target_title }
 					}
 				}
@@ -493,7 +498,7 @@ wotr.0103 = {
 				}
 			}
 			random_targeting_faction = {
-				limit = { faction_type = wotr_wat_tyler_faction }
+				faction_type = wotr_wat_tyler_faction
 				faction_start_war = { title = scope:target_title }
 			}
 		}
@@ -575,8 +580,8 @@ wotr.0103 = {
 						left_icon = scope:wat_tyler_holder
 					}
 					random_targeting_faction = {
+						faction_type = wotr_wat_tyler_faction
 						limit = {
-							faction_type = wotr_wat_tyler_faction
 							faction_is_at_war = no
 						}
 						faction_start_war = { title = scope:target_title }
@@ -779,8 +784,8 @@ wotr.0107 = {
 						left_icon = scope:wotr_escaped_tyler
 					}
 					random_targeting_faction = {
+						faction_type = wotr_wat_tyler_faction
 						limit = {
-							faction_type = wotr_wat_tyler_faction
 							faction_is_at_war = no
 						}
 						faction_start_war = { title = scope:target_title }
@@ -834,8 +839,8 @@ wotr.0107 = {
 						left_icon = scope:wotr_escaped_tyler
 					}
 					random_targeting_faction = {
+						faction_type = wotr_wat_tyler_faction
 						limit = {
-							faction_type = wotr_wat_tyler_faction
 							faction_is_at_war = no
 						}
 						faction_start_war = { title = scope:target_title }
@@ -960,8 +965,8 @@ wotr.0108 = {
 				left_icon = scope:wat_tyler_holder
 			}
 			random_targeting_faction = {
+				faction_type = wotr_wat_tyler_faction
 				limit = {
-					faction_type = wotr_wat_tyler_faction
 					faction_is_at_war = no
 				}
 				faction_start_war = { title = scope:target_title }
@@ -1607,169 +1612,30 @@ wotr.0130 = {
 	immediate = {
 		save_scope_as = wotr_england_king
 		if = {
-			limit = { NOT = { any_owned_story = { type = story_wotr_plantagenet_crisis } } }
+			limit = { NOT = { owns_story_of_type = story_wotr_plantagenet_crisis } }
 			create_story = story_wotr_plantagenet_crisis
 		}
+		global_var:wotr_lancaster_elder ?= { save_scope_as = lancaster_elder }
+		global_var:wotr_lancaster_heir ?= { save_scope_as = lancaster_heir }
 		if = {
-			limit = { has_global_variable = wotr_appellant_faction_active }
-			global_var:wotr_lancaster_elder ?= { save_scope_as = lancaster_elder }
-			global_var:wotr_lancaster_heir ?= { save_scope_as = lancaster_heir }
-			global_var:wotr_appellant_lead ?= { save_scope_as = appellant_lead }
-		}
-		else = {
-			wotr_resolve_lancaster_heir_effect = yes
-			set_global_variable = { name = wotr_appellant_faction_active value = yes }
-
-			scope:lancaster_heir ?= {
-				add_character_flag = wotr_is_appellant_lord
-			}
-			ordered_vassal = {
-				limit = {
+			limit = {
+				exists = global_var:wotr_appellant_lead
+				global_var:wotr_appellant_lead = {
 					is_alive = yes
-					is_landed = yes
-					NOT = { government_has_flag = government_is_theocracy }
-					NOT = { this = scope:lancaster_elder }
-					NOT = { this = scope:lancaster_heir }
-				}
-				order_by = max_military_strength
-				max = 2
-				add_character_flag = wotr_is_appellant_lord
-			}
-
-			ordered_vassal = {
-				limit = {
-					is_alive = yes
-					is_landed = yes
-					NOT = { government_has_flag = government_is_theocracy }
-					NOT = { this = scope:lancaster_elder }
-					NOT = { this = scope:lancaster_heir }
-					has_character_flag = wotr_is_appellant_lord
-				}
-				order_by = max_military_strength
-				save_scope_as = appellant_lead
-				set_global_variable = {
-					name = wotr_appellant_lead
-					value = this
-				}
-			}
-			if = {
-				limit = { NOT = { exists = scope:appellant_lead } }
-				scope:lancaster_heir ?= {
-					save_scope_as = appellant_lead
-					set_global_variable = {
-						name = wotr_appellant_lead
-						value = this
-					}
-				}
-			}
-
-			if = {
-				limit = {
-					any_vassal = {
-						is_alive = yes
-						is_landed = yes
-						has_character_flag = wotr_is_appellant_lord
-					}
-				}
-				random_vassal = {
-					limit = {
-						is_alive = yes
-						is_landed = yes
-						this = scope:appellant_lead
-					}
-					create_faction = {
-						type = wotr_lords_appellant_faction
-						target = root
-					}
-				}
-				if = {
-					limit = {
-						NOT = {
-							any_targeting_faction = {
-								faction_type = wotr_lords_appellant_faction
-							}
-						}
-					}
-					random_vassal = {
-						limit = {
-							is_alive = yes
-							is_landed = yes
-							has_character_flag = wotr_is_appellant_lord
-						}
-						create_faction = {
-							type = wotr_lords_appellant_faction
-							target = root
-						}
-					}
-				}
-				random_targeting_faction = {
-					limit = { faction_type = wotr_lords_appellant_faction }
-					save_scope_as = appellant_faction
-				}
-				every_vassal = {
-					limit = {
-						is_alive = yes
-						is_landed = yes
-						has_character_flag = wotr_is_appellant_lord
-						NOT = { joined_faction ?= scope:appellant_faction }
-					}
-					join_faction_skip_check = scope:appellant_faction
-				}
-				scope:lancaster_heir ?= {
-					if = {
-						limit = {
-							is_alive = yes
-							is_landed = yes
-							NOT = { joined_faction ?= scope:appellant_faction }
-						}
-						join_faction_skip_check = scope:appellant_faction
-					}
-				}
-			}
-			if = {
-				limit = {
-					exists = scope:appellant_lead
-					scope:appellant_lead = {
-						is_alive = yes
-						NOT = { this = root }
-					}
-				}
-				scope:appellant_lead = {
-					trigger_event = {
-						id = wotr.0134
-						days = 1
-					}
-				}
-			}
-			if = {
-				limit = {
-					exists = scope:lancaster_heir
-					NOT = { scope:lancaster_heir = scope:appellant_lead }
-					scope:lancaster_heir = {
-						is_alive = yes
-						NOT = { this = root }
-					}
-				}
-				scope:lancaster_heir = {
-					trigger_event = {
-						id = wotr.0134
-						days = 1
-					}
-				}
-			}
-			every_vassal = {
-				limit = {
-					is_alive = yes
-					has_character_flag = wotr_is_appellant_lord
 					NOT = { this = root }
-					NOT = { this = scope:appellant_lead }
-					NOT = { this = scope:lancaster_heir }
-				}
-				trigger_event = {
-					id = wotr.0134
-					days = 1
 				}
 			}
+			global_var:wotr_appellant_lead = { save_scope_as = appellant_lead }
+		}
+		else_if = {
+			limit = {
+				exists = scope:lancaster_heir
+				scope:lancaster_heir = {
+					is_alive = yes
+					NOT = { this = root }
+				}
+			}
+			scope:lancaster_heir = { save_scope_as = appellant_lead }
 		}
 	}
 
@@ -2666,7 +2532,7 @@ wotr.0203 = {
 	}
 }
 
-# 0138 — (隐藏) 追诉派分流：若追诉派首领为玩家，由其主动决定是否发起逼宫；否则直接触发英王 0130
+# 0138 — (隐藏) 追诉派分流：若追诉派首领为玩家，由其主动决定是否建派逼宫；否则直接建派系并通知英王 wotr.0145
 wotr.0138 = {
 	hidden = yes
 
@@ -2744,8 +2610,116 @@ wotr.0138 = {
 			}
 		}
 		else = {
+			set_global_variable = { name = wotr_appellant_faction_active value = yes }
+			if = {
+				limit = {
+					any_vassal = {
+						is_alive = yes
+						is_landed = yes
+						has_character_flag = wotr_is_appellant_lord
+					}
+				}
+				random_vassal = {
+					limit = {
+						is_alive = yes
+						is_landed = yes
+						this = scope:appellant_lead
+					}
+					create_faction = {
+						type = wotr_lords_appellant_faction
+						target = root
+					}
+				}
+				if = {
+					limit = {
+						NOT = {
+							any_targeting_faction = {
+								faction_is_type = wotr_lords_appellant_faction
+							}
+						}
+					}
+					random_vassal = {
+						limit = {
+							is_alive = yes
+							is_landed = yes
+							has_character_flag = wotr_is_appellant_lord
+						}
+						create_faction = {
+							type = wotr_lords_appellant_faction
+							target = root
+						}
+					}
+				}
+				random_targeting_faction = {
+					limit = { faction_is_type = wotr_lords_appellant_faction }
+					save_scope_as = appellant_faction
+				}
+				every_vassal = {
+					limit = {
+						is_alive = yes
+						is_landed = yes
+						has_character_flag = wotr_is_appellant_lord
+						NOT = { joined_faction ?= scope:appellant_faction }
+					}
+					join_faction_skip_check = scope:appellant_faction
+				}
+				scope:lancaster_heir ?= {
+					if = {
+						limit = {
+							is_alive = yes
+							is_landed = yes
+							NOT = { joined_faction ?= scope:appellant_faction }
+						}
+						join_faction_skip_check = scope:appellant_faction
+					}
+				}
+			}
+			if = {
+				limit = {
+					exists = scope:appellant_lead
+					scope:appellant_lead = {
+						is_alive = yes
+						NOT = { this = root }
+					}
+				}
+				scope:appellant_lead = {
+					trigger_event = {
+						id = wotr.0134
+						days = 1
+					}
+				}
+			}
+			if = {
+				limit = {
+					exists = scope:lancaster_heir
+					NOT = { scope:lancaster_heir = scope:appellant_lead }
+					scope:lancaster_heir = {
+						is_alive = yes
+						NOT = { this = root }
+					}
+				}
+				scope:lancaster_heir = {
+					trigger_event = {
+						id = wotr.0134
+						days = 1
+					}
+				}
+			}
+			every_vassal = {
+				limit = {
+					is_alive = yes
+					has_character_flag = wotr_is_appellant_lord
+					NOT = { this = root }
+					NOT = { this = scope:appellant_lead }
+					NOT = { this = scope:lancaster_heir }
+				}
+				trigger_event = {
+					id = wotr.0134
+					days = 1
+				}
+			}
 			trigger_event = {
-				id = wotr.0130
+				id = wotr.0145
 				days = 1
 			}
 		}
@@ -2769,7 +2743,7 @@ wotr.0139 = {
 		animation = worry
 	}
 
-	# A：发起追诉，建立派系并逼宫英王
+	# A：发起追诉，建立派系并召集同盟
 	option = {
 		name = wotr.0139.a
 		custom_tooltip = wotr.0139.a.tt
@@ -2780,7 +2754,7 @@ wotr.0139 = {
 		}
 		scope:wotr_england_king = {
 			random_targeting_faction = {
-				limit = { faction_type = wotr_lords_appellant_faction }
+				limit = { faction_is_type = wotr_lords_appellant_faction }
 				save_scope_as = appellant_faction
 			}
 			every_vassal = {
@@ -2820,8 +2794,8 @@ wotr.0139 = {
 				}
 			}
 			trigger_event = {
-				id = wotr.0130
-				days = 2
+				id = wotr.0145
+				days = 1
 			}
 		}
 	}
@@ -3241,5 +3215,49 @@ wotr.0144 = {
 			add_pressed_claim = title:k_england
 		}
 		set_global_variable = { name = wotr_lancaster_faction_unlocked value = yes }
+	}
+}
+
+# 0145 — 英王视角：追诉派贵族结成派系（建派系启动事件，与后续发出要求的信件 wotr.0130 分离）
+wotr.0145 = {
+	type = character_event
+	title = wotr.0145.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { exists = global_var:wotr_lancaster_heir }
+				desc = wotr.0145.desc
+			}
+			desc = wotr.0145.desc.fallback
+		}
+	}
+	theme = realm
+	override_background = { reference = council_chamber }
+
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	right_portrait = {
+		character = scope:appellant_lead
+		animation = disapproval
+	}
+
+	trigger = {
+		is_alive = yes
+		this = title:k_england.holder
+		has_global_variable = wotr_appellant_faction_active
+		NOT = { has_global_variable = wotr_appellant_resolved }
+	}
+
+	immediate = {
+		save_scope_as = wotr_england_king
+		global_var:wotr_lancaster_elder ?= { save_scope_as = lancaster_elder }
+		global_var:wotr_lancaster_heir ?= { save_scope_as = lancaster_heir }
+		global_var:wotr_appellant_lead ?= { save_scope_as = appellant_lead }
+	}
+
+	option = {
+		name = wotr.0145.a
 	}
 }

@@ -1,4 +1,5 @@
 ﻿l_english:
+ Wat_Tyler: "Wat Tyler"
  # Cadet house name
  house_york_name: "York"
 
@@ -46,30 +47,34 @@
 
  # Factions
  wotr_wat_tyler_faction_name: "Wat Tyler's Peasant Revolt"
+ wotr_wat_tyler_faction: "$wotr_wat_tyler_faction_name$"
  wotr_wat_tyler_faction_desc: "English peasants driven by crushing taxes rally around Wat Tyler's camp, demanding relief and liberty from the crown."
  wotr_wat_tyler_faction_short_effect_desc: "If the crown refuses to yield, the rebels rise in open war for independence."
- wotr_wat_tyler_discontent_at_war: "King at War"
- FACTION_REASON_WOTR_TYLER_HEARTLAND: "Revolt Heartland"
+ wotr_wat_tyler_discontent_at_war: "King at War: $VALUE|0+=$"
+ FACTION_REASON_WOTR_TYLER_HEARTLAND: "Revolt Heartland: $VALUE|0+=$"
 
  wotr_lancaster_claimant_faction_name: "Lancastrian Claimant Faction"
+ wotr_lancaster_claimant_faction: "$wotr_lancaster_claimant_faction_name$"
  wotr_lancaster_claimant_faction_desc: "English magnates gathering around the Lancastrian claimant, waiting for a moment of royal weakness to strike."
- FACTION_REASON_WOTR_TYLER_UNCRUSHED: "Failed to Crush Wat Tyler's Revolt"
- FACTION_REASON_WOTR_TYLER_TREACHEROUS: "Treachery Against the Revolt Leader"
- FACTION_REASON_WOTR_LONDON_SACKED: "London Sacked by Rebels"
- FACTION_REASON_WOTR_LANCASTER_CONFISCATED: "Crown Confiscated Lancaster Estates"
- FACTION_REASON_WOTR_DESIGNATED_CLAIMANT: "Designated Lancastrian Claimant"
- FACTION_REASON_WOTR_KING_AT_WAR: "King of England at War"
+ FACTION_REASON_WOTR_TYLER_UNCRUSHED: "Failed to Crush Wat Tyler's Revolt: $VALUE|0+=$"
+ FACTION_REASON_WOTR_TYLER_TREACHEROUS: "Treachery Against the Revolt Leader: $VALUE|0+=$"
+ FACTION_REASON_WOTR_LONDON_SACKED: "London Sacked by Rebels: $VALUE|0+=$"
+ FACTION_REASON_WOTR_LANCASTER_CONFISCATED: "Crown Confiscated Lancaster Estates: $VALUE|0+=$"
+ FACTION_REASON_WOTR_DESIGNATED_CLAIMANT: "Designated Lancastrian Claimant: $VALUE|0+=$"
+ FACTION_REASON_WOTR_KING_AT_WAR: "King of England at War: $VALUE|0+=$"
 
  wotr_lords_appellant_faction_name: "Lords Appellant"
+ wotr_lords_appellant_faction: "$wotr_lords_appellant_faction_name$"
  wotr_lords_appellant_faction_desc: "A coalition of aggrieved English magnates demanding curbs on royal authority and a purge of the council."
- FACTION_REASON_WOTR_LORDS_APPELLANT: "Core Appellant Lord"
- FACTION_REASON_WOTR_IS_ROYAL_COUNCILLOR: "Serving on the Royal Council"
+ FACTION_REASON_WOTR_LORDS_APPELLANT: "Core Appellant Lord: $VALUE|0+=$"
+ FACTION_REASON_WOTR_IS_ROYAL_COUNCILLOR: "Serving on the Royal Council: $VALUE|0+=$"
 
  wotr_york_claimant_faction_name: "Yorkist Claimant Faction"
+ wotr_york_claimant_faction: "$wotr_york_claimant_faction_name$"
  wotr_york_claimant_faction_desc: "English lords rallying behind House York after defeat in France, challenging the king's competence and right to rule."
- FACTION_REASON_WOTR_LOST_HYW: "Lost the Hundred Years' War"
- FACTION_REASON_WOTR_DISGRACED_KING: "Disgraced After Defeat"
- FACTION_REASON_WOTR_REFUSED_REGENCY: "Refused Yorkist Regency"
+ FACTION_REASON_WOTR_LOST_HYW: "Lost the Hundred Years' War: $VALUE|0+=$"
+ FACTION_REASON_WOTR_DISGRACED_KING: "Disgraced After Defeat: $VALUE|0+=$"
+ FACTION_REASON_WOTR_REFUSED_REGENCY: "Refused Yorkist Regency: $VALUE|0+=$"
 
  # 0001
  wotr.0001.t: "A New Lord for York"
@@ -98,6 +103,7 @@
  wotr.0102.a: "I wonder what becomes of him..."
  wotr.0102.a.tt: "Follow Wat Tyler's story instead."
  wotr.0102.b: "This is no concern of mine."
+ wotr.0102.b.king: "I must deal with this revolt myself."
 
  # 0103
  wotr.0103.t: "Demands of the Commons"
@@ -179,9 +185,11 @@
  wotr_spread_lollard_faith_decision: "Spread Lollard Faith"
  wotr_spread_lollard_faith_decision_desc: "John Ball and his followers preach Scripture and equality across nearby towns. With the right words, the locals may turn to Lollardy."
  wotr_spread_lollard_faith_decision_tooltip: "Spread Lollardy in your camp's county or a neighboring county."
+ wotr_spread_lollard_faith_decision_confirm: "Spread the faith"
  wotr_incite_populace_decision: "Incite the Populace"
  wotr_incite_populace_decision_desc: "The common folk already resent crushing taxes and forced service. One sharp spark is enough to turn them openly against the crown."
  wotr_incite_populace_decision_tooltip: "Agitate the locals against the crown in your camp's county or a neighboring county."
+ wotr_incite_populace_decision_confirm: "Rally the people"
  wotr_or_neighboring_county_tt: "Or a neighboring county in the same realm"
 
  wotr.0120.t: "Preaching in the Market"
@@ -297,7 +305,7 @@
  wotr.0139.t: "Calling the Council to Account"
  wotr.0139.desc: "The favorites of [wotr_england_king.GetTitledFirstName] have held the council too long, and the great lords are growing restless. Several magnates—including the young [lancaster_heir.GetTitledFirstName]—now look to me to lead the way.\n\nShould I unite them, march on London, and force a noble commission, or hold back for now?"
  wotr.0139.a: "Lead the Lords Appellant and demand accountability!"
- wotr.0139.a.tt: "Forms the Lords Appellant faction, rallies the coalition, and confronts the English king."
+ wotr.0139.a.tt: "Forms the Lords Appellant faction and rallies the coalition."
  wotr.0139.b: "Hold back and wait."
 
  # 0204 Player York leader initiates
@@ -337,3 +345,9 @@
  wotr.0144.a.tt: "Grants a pressed claim on England and activates the Lancastrian claimant faction; if you are landless or exiled, the direct vassal with the lowest opinion of the king starts it for you."
  wotr.0144.b: "Hold back for now."
  wotr.0144.b.tt: "Delays an immediate challenge while still granting your pressed claim and unlocking the Lancastrian claimant faction."
+
+ # 0145 English king: Lords Appellant faction forms
+ wotr.0145.t: "The Lords Appellant"
+ wotr.0145.desc: "[appellant_lead.GetTitledFirstName] and several great lords have banded together, with even the young [lancaster_heir.GetTitledFirstName] siding with them. Accusing my councillors of misrule, they are already gathering support across the shires.\n\nNow organized as a faction, it is only a matter of time before they send their demands."
+ wotr.0145.desc.fallback: "[appellant_lead.GetTitledFirstName] and several great lords have banded together, accusing my councillors of misrule and gathering support across the shires.\n\nNow organized as a faction, it is only a matter of time before they send their demands."
+ wotr.0145.a: "I will keep a close eye on them."

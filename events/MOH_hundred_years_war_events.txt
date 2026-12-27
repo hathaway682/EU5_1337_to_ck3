@@ -575,9 +575,12 @@ Hundred_Years_War_struggle.1006 = {
 		dynasty = { add_dynasty_prestige = 5000 }
 
 		save_scope_as = struggle_ender
-		custom_tooltip = struggle_england_france_outsider_victory_tt
-		hidden_effect = {
-			MOH_Hundred_Years_War_struggle_de_jure_change_regional_effect = yes			
+		if = {
+			limit = { highest_held_title_tier = tier_empire }
+			custom_tooltip = struggle_england_france_outsider_victory_tt
+			hidden_effect = {
+				MOH_Hundred_Years_War_struggle_de_jure_change_regional_effect = yes
+			}
 		}
 	}
 
@@ -610,7 +613,10 @@ Hundred_Years_War_struggle.1007 = { # Fullscreen Intro Event
 	override_sound = { reference = "event:/DLC/FP2/SFX/UI/fp2_struggle_ui_intro_animate" }
 
 	immediate = {
-		custom_tooltip = struggle_england_france_outsier_victory_notification_tt
+		if = {
+			limit = { scope:struggle_ender ?= { highest_held_title_tier = tier_empire } }
+			custom_tooltip = struggle_england_france_outsier_victory_notification_tt
+		}
 	}
 	option = {
 		name = Hundred_Years_War_struggle.1007.a
