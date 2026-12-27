@@ -1,0 +1,449 @@
+# 按 EU5 1337 开局继承法设置对应领地：
+# - salic_law / semi_salic_law -> 仅男性 + 长子继承制（male_only_law + single_heir_succession_law）
+# - partition_inheritance -> 仅男性 + 高等分割继承制（male_only_law + high_partition_succession_law）
+on_game_start = {
+	on_actions = { zz_eu5_salic_laws_setup zz_eu5_partition_inheritance_setup }
+}
+
+zz_eu5_salic_laws_setup = {
+	effect = {
+		# FRA 法兰西（k_france）— salic_law
+		character:fra_philip_vi_valois ?= {
+			if = {
+				limit = { is_alive = yes is_landed = yes highest_held_title_tier >= tier_county }
+				if = { limit = { NOT = { has_realm_law = male_only_law } } add_realm_law_skip_effects = male_only_law }
+				if = { limit = { NOT = { has_realm_law = single_heir_succession_law } } add_realm_law_skip_effects = single_heir_succession_law }
+			}
+		}
+		# NAP 那不勒斯（k_naples）— salic_law
+		character:nap_robert_i_anjou ?= {
+			if = {
+				limit = { is_alive = yes is_landed = yes highest_held_title_tier >= tier_county }
+				if = { limit = { NOT = { has_realm_law = male_only_law } } add_realm_law_skip_effects = male_only_law }
+				if = { limit = { NOT = { has_realm_law = single_heir_succession_law } } add_realm_law_skip_effects = single_heir_succession_law }
+			}
+		}
+		# BOS 波斯尼亚（d_bosnia）— semi_salic_law
+		character:bos_stephen_kotromanic ?= {
+			if = {
+				limit = { is_alive = yes is_landed = yes highest_held_title_tier >= tier_county }
+				if = { limit = { NOT = { has_realm_law = male_only_law } } add_realm_law_skip_effects = male_only_law }
+				if = { limit = { NOT = { has_realm_law = single_heir_succession_law } } add_realm_law_skip_effects = single_heir_succession_law }
+			}
+		}
+		# COM 科曼日（c_comminges）— semi_salic_law
+		character:com_jean_comminges ?= {
+			if = {
+				limit = { is_alive = yes is_landed = yes highest_held_title_tier >= tier_county }
+				if = { limit = { NOT = { has_realm_law = male_only_law } } add_realm_law_skip_effects = male_only_law }
+				if = { limit = { NOT = { has_realm_law = single_heir_succession_law } } add_realm_law_skip_effects = single_heir_succession_law }
+			}
+		}
+		# POL 波兰（k_poland）— semi_salic_law
+		character:pol_casimir_iii_piast ?= {
+			if = {
+				limit = { is_alive = yes is_landed = yes highest_held_title_tier >= tier_county }
+				if = { limit = { NOT = { has_realm_law = male_only_law } } add_realm_law_skip_effects = male_only_law }
+				if = { limit = { NOT = { has_realm_law = single_heir_succession_law } } add_realm_law_skip_effects = single_heir_succession_law }
+			}
+		}
+		# SDZ 谢拉兹（c_sieradz）— semi_salic_law
+		character:sdz_przemysl_i_piast ?= {
+			if = {
+				limit = { is_alive = yes is_landed = yes highest_held_title_tier >= tier_county }
+				if = { limit = { NOT = { has_realm_law = male_only_law } } add_realm_law_skip_effects = male_only_law }
+				if = { limit = { NOT = { has_realm_law = single_heir_succession_law } } add_realm_law_skip_effects = single_heir_succession_law }
+			}
+		}
+		# LCZ 文奇察（c_leczyca）— semi_salic_law
+		character:lcz_wladyslaw_i_piast ?= {
+			if = {
+				limit = { is_alive = yes is_landed = yes highest_held_title_tier >= tier_county }
+				if = { limit = { NOT = { has_realm_law = male_only_law } } add_realm_law_skip_effects = male_only_law }
+				if = { limit = { NOT = { has_realm_law = single_heir_succession_law } } add_realm_law_skip_effects = single_heir_succession_law }
+			}
+		}
+		# PLK 普沃茨克（c_plock）— semi_salic_law
+		character:plk_boleslaw_iii_piast ?= {
+			if = {
+				limit = { is_alive = yes is_landed = yes highest_held_title_tier >= tier_county }
+				if = { limit = { NOT = { has_realm_law = male_only_law } } add_realm_law_skip_effects = male_only_law }
+				if = { limit = { NOT = { has_realm_law = single_heir_succession_law } } add_realm_law_skip_effects = single_heir_succession_law }
+			}
+		}
+		# CZK 切尔斯克（d_eu5_czk）— semi_salic_law
+		character:czk_trojden_i_piast ?= {
+			if = {
+				limit = { is_alive = yes is_landed = yes highest_held_title_tier >= tier_county }
+				if = { limit = { NOT = { has_realm_law = male_only_law } } add_realm_law_skip_effects = male_only_law }
+				if = { limit = { NOT = { has_realm_law = single_heir_succession_law } } add_realm_law_skip_effects = single_heir_succession_law }
+			}
+		}
+		# CHA 占婆（k_champa）— matrilineal_salic_law
+		character:cha_jaya_ananda ?= {
+			if = {
+				limit = { is_alive = yes is_landed = yes highest_held_title_tier >= tier_county }
+				if = { limit = { NOT = { has_realm_law = male_only_law } } add_realm_law_skip_effects = male_only_law }
+				if = { limit = { NOT = { has_realm_law = single_heir_succession_law } } add_realm_law_skip_effects = single_heir_succession_law }
+			}
+		}
+	}
+}
+
+# EU5 1337 partition_inheritance（仅伯爵领及以上；已排除覆写为 cognatic_primogeniture 的 NSA/GOR/OGK/LAU、未登场的 STY/CRH/NSD、已卒的 wtg_werner_iii_wittgenstein 及 75 位男爵领角色）
+zz_eu5_partition_inheritance_setup = {
+	effect = {
+		# ANS
+		character:ans_johann_ii_von_nurnberg ?= {
+			if = {
+				limit = { is_alive = yes is_landed = yes highest_held_title_tier >= tier_county }
+				if = { limit = { NOT = { has_realm_law = male_only_law } } add_realm_law_skip_effects = male_only_law }
+				if = { limit = { NOT = { has_realm_law = high_partition_succession_law } } add_realm_law_skip_effects = high_partition_succession_law }
+			}
+		}
+		# BDE
+		character:bde_hermann_ix_baden ?= {
+			if = {
+				limit = { is_alive = yes is_landed = yes highest_held_title_tier >= tier_county }
+				if = { limit = { NOT = { has_realm_law = male_only_law } } add_realm_law_skip_effects = male_only_law }
+				if = { limit = { NOT = { has_realm_law = high_partition_succession_law } } add_realm_law_skip_effects = high_partition_succession_law }
+			}
+		}
+		# LUX
+		character:boh_john_luxembourg ?= {
+			if = {
+				limit = { is_alive = yes is_landed = yes highest_held_title_tier >= tier_county }
+				if = { limit = { NOT = { has_realm_law = male_only_law } } add_realm_law_skip_effects = male_only_law }
+				if = { limit = { NOT = { has_realm_law = high_partition_succession_law } } add_realm_law_skip_effects = high_partition_succession_law }
+			}
+		}
+		# ALL/BRA/SOR
+		character:bra_ludwig_v_wittelsbach ?= {
+			if = {
+				limit = { is_alive = yes is_landed = yes highest_held_title_tier >= tier_county }
+				if = { limit = { NOT = { has_realm_law = male_only_law } } add_realm_law_skip_effects = male_only_law }
+				if = { limit = { NOT = { has_realm_law = high_partition_succession_law } } add_realm_law_skip_effects = high_partition_succession_law }
+			}
+		}
+		# BRB/LIM
+		character:brb_jan_iii_van_brabant ?= {
+			if = {
+				limit = { is_alive = yes is_landed = yes highest_held_title_tier >= tier_county }
+				if = { limit = { NOT = { has_realm_law = male_only_law } } add_realm_law_skip_effects = male_only_law }
+				if = { limit = { NOT = { has_realm_law = high_partition_succession_law } } add_realm_law_skip_effects = high_partition_succession_law }
+			}
+		}
+		# BRG
+		character:brg_adolf_ix_berg ?= {
+			if = {
+				limit = { is_alive = yes is_landed = yes highest_held_title_tier >= tier_county }
+				if = { limit = { NOT = { has_realm_law = male_only_law } } add_realm_law_skip_effects = male_only_law }
+				if = { limit = { NOT = { has_realm_law = high_partition_succession_law } } add_realm_law_skip_effects = high_partition_succession_law }
+			}
+		}
+		# BRU
+		character:bru_otto_i_braunschweig_gottingen ?= {
+			if = {
+				limit = { is_alive = yes is_landed = yes highest_held_title_tier >= tier_county }
+				if = { limit = { NOT = { has_realm_law = male_only_law } } add_realm_law_skip_effects = male_only_law }
+				if = { limit = { NOT = { has_realm_law = high_partition_succession_law } } add_realm_law_skip_effects = high_partition_succession_law }
+			}
+		}
+		# CLI
+		character:cli_friderik ?= {
+			if = {
+				limit = { is_alive = yes is_landed = yes highest_held_title_tier >= tier_county }
+				if = { limit = { NOT = { has_realm_law = male_only_law } } add_realm_law_skip_effects = male_only_law }
+				if = { limit = { NOT = { has_realm_law = high_partition_succession_law } } add_realm_law_skip_effects = high_partition_succession_law }
+			}
+		}
+		# FLK
+		character:flk_phillip_vi_falkenstein ?= {
+			if = {
+				limit = { is_alive = yes is_landed = yes highest_held_title_tier >= tier_county }
+				if = { limit = { NOT = { has_realm_law = male_only_law } } add_realm_law_skip_effects = male_only_law }
+				if = { limit = { NOT = { has_realm_law = high_partition_succession_law } } add_realm_law_skip_effects = high_partition_succession_law }
+			}
+		}
+		# GEL/ZUT
+		character:gel_reinoud_ii_van_gelre ?= {
+			if = {
+				limit = { is_alive = yes is_landed = yes highest_held_title_tier >= tier_county }
+				if = { limit = { NOT = { has_realm_law = male_only_law } } add_realm_law_skip_effects = male_only_law }
+				if = { limit = { NOT = { has_realm_law = high_partition_succession_law } } add_realm_law_skip_effects = high_partition_succession_law }
+			}
+		}
+		# GLA
+		character:gla_friedrich_vii_schonberg ?= {
+			if = {
+				limit = { is_alive = yes is_landed = yes highest_held_title_tier >= tier_county }
+				if = { limit = { NOT = { has_realm_law = male_only_law } } add_realm_law_skip_effects = male_only_law }
+				if = { limit = { NOT = { has_realm_law = high_partition_succession_law } } add_realm_law_skip_effects = high_partition_succession_law }
+			}
+		}
+		# GMK
+		character:gmk_adolf_ii_von_der_mark ?= {
+			if = {
+				limit = { is_alive = yes is_landed = yes highest_held_title_tier >= tier_county }
+				if = { limit = { NOT = { has_realm_law = male_only_law } } add_realm_law_skip_effects = male_only_law }
+				if = { limit = { NOT = { has_realm_law = high_partition_succession_law } } add_realm_law_skip_effects = high_partition_succession_law }
+			}
+		}
+		# GSW/WRN
+		character:gsw_johann_ii_the_bald ?= {
+			if = {
+				limit = { is_alive = yes is_landed = yes highest_held_title_tier >= tier_county }
+				if = { limit = { NOT = { has_realm_law = male_only_law } } add_realm_law_skip_effects = male_only_law }
+				if = { limit = { NOT = { has_realm_law = high_partition_succession_law } } add_realm_law_skip_effects = high_partition_succession_law }
+			}
+		}
+		# HAB
+		character:hab_albrecht_ii_habsburg ?= {
+			if = {
+				limit = { is_alive = yes is_landed = yes highest_held_title_tier >= tier_county }
+				if = { limit = { NOT = { has_realm_law = male_only_law } } add_realm_law_skip_effects = male_only_law }
+				if = { limit = { NOT = { has_realm_law = high_partition_succession_law } } add_realm_law_skip_effects = high_partition_succession_law }
+			}
+		}
+		# HAI/HOL/ZEE
+		character:hai_guillaume_de_hainault ?= {
+			if = {
+				limit = { is_alive = yes is_landed = yes highest_held_title_tier >= tier_county }
+				if = { limit = { NOT = { has_realm_law = male_only_law } } add_realm_law_skip_effects = male_only_law }
+				if = { limit = { NOT = { has_realm_law = high_partition_succession_law } } add_realm_law_skip_effects = high_partition_succession_law }
+			}
+		}
+		# HES
+		character:hes_heinrich_ii_hesse ?= {
+			if = {
+				limit = { is_alive = yes is_landed = yes highest_held_title_tier >= tier_county }
+				if = { limit = { NOT = { has_realm_law = male_only_law } } add_realm_law_skip_effects = male_only_law }
+				if = { limit = { NOT = { has_realm_law = high_partition_succession_law } } add_realm_law_skip_effects = high_partition_succession_law }
+			}
+		}
+		# HHB
+		character:hhb_rudolf_iii_hohenberg_rotenburg ?= {
+			if = {
+				limit = { is_alive = yes is_landed = yes highest_held_title_tier >= tier_county }
+				if = { limit = { NOT = { has_realm_law = male_only_law } } add_realm_law_skip_effects = male_only_law }
+				if = { limit = { NOT = { has_realm_law = high_partition_succession_law } } add_realm_law_skip_effects = high_partition_succession_law }
+			}
+		}
+		# HNB
+		character:hnb_berthold_iv_henneberg_schleusingen ?= {
+			if = {
+				limit = { is_alive = yes is_landed = yes highest_held_title_tier >= tier_county }
+				if = { limit = { NOT = { has_realm_law = male_only_law } } add_realm_law_skip_effects = male_only_law }
+				if = { limit = { NOT = { has_realm_law = high_partition_succession_law } } add_realm_law_skip_effects = high_partition_succession_law }
+			}
+		}
+		# JUL
+		character:jul_wilhelm_i_julich ?= {
+			if = {
+				limit = { is_alive = yes is_landed = yes highest_held_title_tier >= tier_county }
+				if = { limit = { NOT = { has_realm_law = male_only_law } } add_realm_law_skip_effects = male_only_law }
+				if = { limit = { NOT = { has_realm_law = high_partition_succession_law } } add_realm_law_skip_effects = high_partition_succession_law }
+			}
+		}
+		# LBV
+		character:lbv_heinrich_xiv_wittelsbach ?= {
+			if = {
+				limit = { is_alive = yes is_landed = yes highest_held_title_tier >= tier_county }
+				if = { limit = { NOT = { has_realm_law = male_only_law } } add_realm_law_skip_effects = male_only_law }
+				if = { limit = { NOT = { has_realm_law = high_partition_succession_law } } add_realm_law_skip_effects = high_partition_succession_law }
+			}
+		}
+		# LDB
+		character:ldb_sophie_von_brandenburg ?= {
+			if = {
+				limit = { is_alive = yes is_landed = yes highest_held_title_tier >= tier_county }
+				if = { limit = { NOT = { has_realm_law = male_only_law } } add_realm_law_skip_effects = male_only_law }
+				if = { limit = { NOT = { has_realm_law = high_partition_succession_law } } add_realm_law_skip_effects = high_partition_succession_law }
+			}
+		}
+		# CHN/HBG/LOO/VBG
+		character:loo_dietrich_iv_von_heinsberg ?= {
+			if = {
+				limit = { is_alive = yes is_landed = yes highest_held_title_tier >= tier_county }
+				if = { limit = { NOT = { has_realm_law = male_only_law } } add_realm_law_skip_effects = male_only_law }
+				if = { limit = { NOT = { has_realm_law = high_partition_succession_law } } add_realm_law_skip_effects = high_partition_succession_law }
+			}
+		}
+		# LPP
+		character:lpp_simon_i_lippe ?= {
+			if = {
+				limit = { is_alive = yes is_landed = yes highest_held_title_tier >= tier_county }
+				if = { limit = { NOT = { has_realm_law = male_only_law } } add_realm_law_skip_effects = male_only_law }
+				if = { limit = { NOT = { has_realm_law = high_partition_succession_law } } add_realm_law_skip_effects = high_partition_succession_law }
+			}
+		}
+		# LUN
+		character:lun_otto_iii_luneburg ?= {
+			if = {
+				limit = { is_alive = yes is_landed = yes highest_held_title_tier >= tier_county }
+				if = { limit = { NOT = { has_realm_law = male_only_law } } add_realm_law_skip_effects = male_only_law }
+				if = { limit = { NOT = { has_realm_law = high_partition_succession_law } } add_realm_law_skip_effects = high_partition_succession_law }
+			}
+		}
+		# MBZ
+		character:mbz_hugo_montfort ?= {
+			if = {
+				limit = { is_alive = yes is_landed = yes highest_held_title_tier >= tier_county }
+				if = { limit = { NOT = { has_realm_law = male_only_law } } add_realm_law_skip_effects = male_only_law }
+				if = { limit = { NOT = { has_realm_law = high_partition_succession_law } } add_realm_law_skip_effects = high_partition_succession_law }
+			}
+		}
+		# MEI/THU
+		character:mei_friedrich_ii_meissen ?= {
+			if = {
+				limit = { is_alive = yes is_landed = yes highest_held_title_tier >= tier_county }
+				if = { limit = { NOT = { has_realm_law = male_only_law } } add_realm_law_skip_effects = male_only_law }
+				if = { limit = { NOT = { has_realm_law = high_partition_succession_law } } add_realm_law_skip_effects = high_partition_succession_law }
+			}
+		}
+		# NAM
+		character:nam_philippe_iii_dampierre ?= {
+			if = {
+				limit = { is_alive = yes is_landed = yes highest_held_title_tier >= tier_county }
+				if = { limit = { NOT = { has_realm_law = male_only_law } } add_realm_law_skip_effects = male_only_law }
+				if = { limit = { NOT = { has_realm_law = high_partition_succession_law } } add_realm_law_skip_effects = high_partition_succession_law }
+			}
+		}
+		# NIE
+		character:nie_johann_ii_hoya ?= {
+			if = {
+				limit = { is_alive = yes is_landed = yes highest_held_title_tier >= tier_county }
+				if = { limit = { NOT = { has_realm_law = male_only_law } } add_realm_law_skip_effects = male_only_law }
+				if = { limit = { NOT = { has_realm_law = high_partition_succession_law } } add_realm_law_skip_effects = high_partition_succession_law }
+			}
+		}
+		# NSS
+		character:nss_henry_i_nassau ?= {
+			if = {
+				limit = { is_alive = yes is_landed = yes highest_held_title_tier >= tier_county }
+				if = { limit = { NOT = { has_realm_law = male_only_law } } add_realm_law_skip_effects = male_only_law }
+				if = { limit = { NOT = { has_realm_law = high_partition_succession_law } } add_realm_law_skip_effects = high_partition_succession_law }
+			}
+		}
+		# OET
+		character:oet_ludwig_vi_von_oettingen ?= {
+			if = {
+				limit = { is_alive = yes is_landed = yes highest_held_title_tier >= tier_county }
+				if = { limit = { NOT = { has_realm_law = male_only_law } } add_realm_law_skip_effects = male_only_law }
+				if = { limit = { NOT = { has_realm_law = high_partition_succession_law } } add_realm_law_skip_effects = high_partition_succession_law }
+			}
+		}
+		# OLD
+		character:old_johann_iii_oldenburg ?= {
+			if = {
+				limit = { is_alive = yes is_landed = yes highest_held_title_tier >= tier_county }
+				if = { limit = { NOT = { has_realm_law = male_only_law } } add_realm_law_skip_effects = male_only_law }
+				if = { limit = { NOT = { has_realm_law = high_partition_succession_law } } add_realm_law_skip_effects = high_partition_succession_law }
+			}
+		}
+		# PAL
+		character:pal_rudolf_ii_wittelsbach ?= {
+			if = {
+				limit = { is_alive = yes is_landed = yes highest_held_title_tier >= tier_county }
+				if = { limit = { NOT = { has_realm_law = male_only_law } } add_realm_law_skip_effects = male_only_law }
+				if = { limit = { NOT = { has_realm_law = high_partition_succession_law } } add_realm_law_skip_effects = high_partition_succession_law }
+			}
+		}
+		# PLN
+		character:pln_heinrich_iii_plauen ?= {
+			if = {
+				limit = { is_alive = yes is_landed = yes highest_held_title_tier >= tier_county }
+				if = { limit = { NOT = { has_realm_law = male_only_law } } add_realm_law_skip_effects = male_only_law }
+				if = { limit = { NOT = { has_realm_law = high_partition_succession_law } } add_realm_law_skip_effects = high_partition_succession_law }
+			}
+		}
+		# HTR
+		character:shl_gerhard_iii_holstein_rendsburg ?= {
+			if = {
+				limit = { is_alive = yes is_landed = yes highest_held_title_tier >= tier_county }
+				if = { limit = { NOT = { has_realm_law = male_only_law } } add_realm_law_skip_effects = male_only_law }
+				if = { limit = { NOT = { has_realm_law = high_partition_succession_law } } add_realm_law_skip_effects = high_partition_succession_law }
+			}
+		}
+		# HPL
+		character:shl_johann_iii_holstein_kiel ?= {
+			if = {
+				limit = { is_alive = yes is_landed = yes highest_held_title_tier >= tier_county }
+				if = { limit = { NOT = { has_realm_law = male_only_law } } add_realm_law_skip_effects = male_only_law }
+				if = { limit = { NOT = { has_realm_law = high_partition_succession_law } } add_realm_law_skip_effects = high_partition_succession_law }
+			}
+		}
+		# STE
+		character:ste_otto_i_stettin ?= {
+			if = {
+				limit = { is_alive = yes is_landed = yes highest_held_title_tier >= tier_county }
+				if = { limit = { NOT = { has_realm_law = male_only_law } } add_realm_law_skip_effects = male_only_law }
+				if = { limit = { NOT = { has_realm_law = high_partition_succession_law } } add_realm_law_skip_effects = high_partition_succession_law }
+			}
+		}
+		# SWB
+		character:swb_rudolf_askanier ?= {
+			if = {
+				limit = { is_alive = yes is_landed = yes highest_held_title_tier >= tier_county }
+				if = { limit = { NOT = { has_realm_law = male_only_law } } add_realm_law_skip_effects = male_only_law }
+				if = { limit = { NOT = { has_realm_law = high_partition_succession_law } } add_realm_law_skip_effects = high_partition_succession_law }
+			}
+		}
+		# SWR
+		character:swr_heinrich_iii ?= {
+			if = {
+				limit = { is_alive = yes is_landed = yes highest_held_title_tier >= tier_county }
+				if = { limit = { NOT = { has_realm_law = male_only_law } } add_realm_law_skip_effects = male_only_law }
+				if = { limit = { NOT = { has_realm_law = high_partition_succession_law } } add_realm_law_skip_effects = high_partition_succession_law }
+			}
+		}
+		# TCK
+		character:tck_nikolaus_i_tecklenburg ?= {
+			if = {
+				limit = { is_alive = yes is_landed = yes highest_held_title_tier >= tier_county }
+				if = { limit = { NOT = { has_realm_law = male_only_law } } add_realm_law_skip_effects = male_only_law }
+				if = { limit = { NOT = { has_realm_law = high_partition_succession_law } } add_realm_law_skip_effects = high_partition_succession_law }
+			}
+		}
+		# TIR
+		character:tir_margarete_von_tirol ?= {
+			if = {
+				limit = { is_alive = yes is_landed = yes highest_held_title_tier >= tier_county }
+				if = { limit = { NOT = { has_realm_law = male_only_law } } add_realm_law_skip_effects = male_only_law }
+				if = { limit = { NOT = { has_realm_law = high_partition_succession_law } } add_realm_law_skip_effects = high_partition_succession_law }
+			}
+		}
+		# UBV
+		character:ubv_ludwig_iv_wittelsbach ?= {
+			if = {
+				limit = { is_alive = yes is_landed = yes highest_held_title_tier >= tier_county }
+				if = { limit = { NOT = { has_realm_law = male_only_law } } add_realm_law_skip_effects = male_only_law }
+				if = { limit = { NOT = { has_realm_law = high_partition_succession_law } } add_realm_law_skip_effects = high_partition_succession_law }
+			}
+		}
+		# UFF
+		character:uff_ludwig_von_hohenlohe ?= {
+			if = {
+				limit = { is_alive = yes is_landed = yes highest_held_title_tier >= tier_county }
+				if = { limit = { NOT = { has_realm_law = male_only_law } } add_realm_law_skip_effects = male_only_law }
+				if = { limit = { NOT = { has_realm_law = high_partition_succession_law } } add_realm_law_skip_effects = high_partition_succession_law }
+			}
+		}
+		# WOL
+		character:wol_bogislaw_v_wolgast ?= {
+			if = {
+				limit = { is_alive = yes is_landed = yes highest_held_title_tier >= tier_county }
+				if = { limit = { NOT = { has_realm_law = male_only_law } } add_realm_law_skip_effects = male_only_law }
+				if = { limit = { NOT = { has_realm_law = high_partition_succession_law } } add_realm_law_skip_effects = high_partition_succession_law }
+			}
+		}
+		# WUR
+		character:wur_ulrich_iii_wurttemberg ?= {
+			if = {
+				limit = { is_alive = yes is_landed = yes highest_held_title_tier >= tier_county }
+				if = { limit = { NOT = { has_realm_law = male_only_law } } add_realm_law_skip_effects = male_only_law }
+				if = { limit = { NOT = { has_realm_law = high_partition_succession_law } } add_realm_law_skip_effects = high_partition_succession_law }
+			}
+		}
+	}
+}

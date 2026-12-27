@@ -1,0 +1,79 @@
+﻿# 圣女贞德事件链（法国国王专属故事周期）
+
+story_joan_of_arc = {
+	visible = yes
+	icon = {
+		trigger = { always = yes }
+		reference = "gfx/interface/icons/story_cycles/story_icon_palace_politics.dds"
+	}
+	background = {
+		reference = "gfx/interface/illustrations/event_scenes/councilchamber.dds"
+	}
+
+	visualization = {
+		character = {
+			variable_name = joan_story_hero
+			label = joan_story_hero_label
+		}
+	}
+
+	on_setup = {
+		if = {
+			limit = { exists = global_var:joan_of_arc_story_character }
+			set_variable = { name = joan_story_hero value = global_var:joan_of_arc_story_character }
+		}
+	}
+
+	# Backward compatibility: populate the portrait on already-existing story instances.
+	effect_group = {
+		days = 15
+		trigger = {
+			exists = global_var:joan_of_arc_story_character
+			NOT = { exists = var:joan_story_hero }
+		}
+		triggered_effect = {
+			trigger = { always = yes }
+			effect = {
+				set_variable = { name = joan_story_hero value = global_var:joan_of_arc_story_character }
+			}
+		}
+	}
+
+	on_end = {}
+
+	on_owner_death = {
+		if = {
+			limit = {
+				NOT = { has_global_variable = joan_of_arc_chain_ended }
+				exists = title:k_france.holder
+				title:k_france.holder = {
+					is_alive = yes
+					NOT = { this = root.story_owner }
+				}
+			}
+			make_story_owner = title:k_france.holder
+		}
+		else = {
+			end_story = yes
+		}
+	}
+
+	effect_group = {
+		days = 15
+		trigger = {
+			OR = {
+				has_global_variable = joan_of_arc_chain_ended
+				AND = {
+					exists = global_var:joan_of_arc_story_character
+					global_var:joan_of_arc_story_character = { is_alive = no }
+				}
+			}
+		}
+		triggered_effect = {
+			trigger = { always = yes }
+			effect = {
+				end_story = yes
+			}
+		}
+	}
+}

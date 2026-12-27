@@ -1,0 +1,68 @@
+# 按封臣五等契约、封建/封建集权领主直辖、其他政体为全图男爵领上色（参考 POD POD_mapmode_effects.txt）
+eu5_refresh_centralization_barony_colors_effect = {
+	every_barony = {
+		limit = { exists = county.holder }
+		if = {
+			limit = {
+				county.holder = {
+					OR = {
+						government_has_flag = government_is_feudal
+						government_has_flag = FLAG_Government_is_Feudal
+						government_has_flag = FLAG_Government_is_Feudal_admin
+					}
+				}
+			}
+			if = {
+				limit = {
+					county.holder = {
+						is_independent_ruler = no
+						subject_contract_has_flag = FLAG_Succession_rights_GOVERNOR_APPOINTMENT
+					}
+				}
+				set_color_from_title = title:e_eu5_color_cent_governor
+			}
+			else_if = {
+				limit = {
+					county.holder = {
+						is_independent_ruler = no
+						subject_contract_has_flag = FLAG_Succession_rights_COURT_SUPERVISION
+					}
+				}
+				set_color_from_title = title:e_eu5_color_cent_supervision
+			}
+			else_if = {
+				limit = {
+					county.holder = {
+						is_independent_ruler = no
+						subject_contract_has_flag = FLAG_Succession_rights_GRANT_RECOGNITION
+					}
+				}
+				set_color_from_title = title:e_eu5_color_cent_recognition
+			}
+			else_if = {
+				limit = {
+					county.holder = {
+						is_independent_ruler = no
+						subject_contract_has_flag = FLAG_Succession_rights_FORCED_PARTITION
+					}
+				}
+				set_color_from_title = title:e_eu5_color_cent_partition
+			}
+			else_if = {
+				limit = {
+					county.holder = {
+						is_independent_ruler = no
+						subject_contract_has_flag = FLAG_Succession_rights_HEREDITARY
+					}
+				}
+				set_color_from_title = title:e_eu5_color_cent_hereditary
+			}
+			else = {
+				set_color_from_title = title:e_eu5_color_cent_feudal_domain
+			}
+		}
+		else = {
+			set_color_from_title = title:e_eu5_color_cent_other
+		}
+	}
+}

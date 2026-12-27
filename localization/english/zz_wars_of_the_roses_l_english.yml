@@ -1,0 +1,353 @@
+﻿l_english:
+ Wat_Tyler: "Wat Tyler"
+ # Cadet house name
+ house_york_name: "York"
+
+ # Story cycles
+ story_wotr_wat_tyler_rebel: "The English Peasant Revolt"
+ story_wotr_wat_tyler_rebel_desc: "Peasants exhausted by crushing taxes and labor dues have rallied around my camp. Our march leads toward London, where the crown must finally answer."
+ story_wotr_plantagenet_crisis: "The Plantagenet Crisis"
+ story_wotr_plantagenet_crisis_desc: "The peasants of Kent and Essex have grievances against my officials. The great lords of England have grievances of their own, and they mean to decide who may sit on my council."
+
+ # Game rules
+ rule_wotr_lancaster_usurpation_rule: "Wat Tyler's Revolt & Lancaster Usurpation"
+ setting_wotr_lancaster_usurpation_always: "Always"
+ setting_wotr_lancaster_usurpation_always_desc: "Whether England is ruled by a player or the AI, Wat Tyler's Revolt may trigger after 1350 during a HYW truce and later unlock the Lancastrian claimant faction."
+ setting_wotr_lancaster_usurpation_ai_only: "AI Only"
+ setting_wotr_lancaster_usurpation_ai_only_desc: "Only triggers Wat Tyler's Revolt and the Lancastrian usurpation chain when the King of England is AI-controlled."
+ setting_wotr_lancaster_usurpation_disabled: "Disabled"
+ setting_wotr_lancaster_usurpation_disabled_desc: "Disables Wat Tyler's Revolt and the Lancastrian usurpation chain."
+
+ rule_wars_of_the_roses_rule: "Wars of the Roses"
+ setting_wars_of_the_roses_always: "Always"
+ setting_wars_of_the_roses_always_desc: "Whether England is ruled by a player or the AI, a French victory in the Hundred Years' War triggers noble discontent, a Yorkist regency, and the Yorkist claimant faction."
+ setting_wars_of_the_roses_ai_only: "AI Only"
+ setting_wars_of_the_roses_ai_only_desc: "Only triggers the post-HYW Wars of the Roses chain when the King of England is AI-controlled."
+ setting_wars_of_the_roses_disabled: "Disabled"
+ setting_wars_of_the_roses_disabled_desc: "Disables the post-HYW Wars of the Roses chain."
+
+ # Modifiers
+ wotr_wat_tyler_unrest_modifier: "Peasant Revolt Unrest"
+ wotr_wat_tyler_aftermath_modifier: "Humiliated Crown"
+ wotr_wat_tyler_tax_concessions_modifier: "Tax Concessions"
+ wotr_wat_tyler_tax_concessions_severe_modifier: "Humiliating Charter of London"
+ wotr_lollard_populace_agitated_modifier: "Agitated Populace"
+ wotr_disgraced_after_france_modifier: "Disgraced in France"
+
+ # Armies & CBs
+ wotr_wat_tyler_army_name: "Kent & Essex Rebels"
+ wotr_wat_tyler_war: "Wat Tyler's Revolt"
+ wotr_wat_tyler_war_victory_desc: "[attacker.GetShortUIName] forces the English crown to yield, granting independence to the rebellious lands under populist revolt rules."
+ wotr_wat_tyler_war_white_peace_desc: "The crown fails to crush the revolt outright, leaving unrest simmering."
+ wotr_wat_tyler_war_defeat_desc: "[defender.GetShortUIName] crushes the rebels and restores order."
+ wotr_claimant_faction_war: "War for the English Throne"
+ wotr_claimant_faction_war_victory_desc: "[attacker.GetShortUIName] installs the claimant upon the English throne."
+ wotr_claimant_faction_war_white_peace_desc: "Both sides lower their banners for now, leaving the claim unsettled."
+ wotr_claimant_faction_war_defeat_desc: "[defender.GetShortUIName] holds the throne and drives the faction back."
+
+ # Factions
+ wotr_wat_tyler_faction_name: "Wat Tyler's Peasant Revolt"
+ wotr_wat_tyler_faction: "$wotr_wat_tyler_faction_name$"
+ wotr_wat_tyler_faction_desc: "English peasants driven by crushing taxes rally around Wat Tyler's camp, demanding relief and liberty from the crown."
+ wotr_wat_tyler_faction_short_effect_desc: "If the crown refuses to yield, the rebels rise in open war for independence."
+ wotr_wat_tyler_discontent_at_war: "King at War: $VALUE|0+=$"
+ FACTION_REASON_WOTR_TYLER_HEARTLAND: "Revolt Heartland: $VALUE|0+=$"
+
+ wotr_lancaster_claimant_faction_name: "Lancastrian Claimant Faction"
+ wotr_lancaster_claimant_faction: "$wotr_lancaster_claimant_faction_name$"
+ wotr_lancaster_claimant_faction_desc: "English magnates gathering around the Lancastrian claimant, waiting for a moment of royal weakness to strike."
+ FACTION_REASON_WOTR_TYLER_UNCRUSHED: "Failed to Crush Wat Tyler's Revolt: $VALUE|0+=$"
+ FACTION_REASON_WOTR_TYLER_TREACHEROUS: "Treachery Against the Revolt Leader: $VALUE|0+=$"
+ FACTION_REASON_WOTR_LONDON_SACKED: "London Sacked by Rebels: $VALUE|0+=$"
+ FACTION_REASON_WOTR_LANCASTER_CONFISCATED: "Crown Confiscated Lancaster Estates: $VALUE|0+=$"
+ FACTION_REASON_WOTR_DESIGNATED_CLAIMANT: "Designated Lancastrian Claimant: $VALUE|0+=$"
+ FACTION_REASON_WOTR_KING_AT_WAR: "King of England at War: $VALUE|0+=$"
+
+ wotr_lords_appellant_faction_name: "Lords Appellant"
+ wotr_lords_appellant_faction: "$wotr_lords_appellant_faction_name$"
+ wotr_lords_appellant_faction_desc: "A coalition of aggrieved English magnates demanding curbs on royal authority and a purge of the council."
+ FACTION_REASON_WOTR_LORDS_APPELLANT: "Core Appellant Lord: $VALUE|0+=$"
+ FACTION_REASON_WOTR_IS_ROYAL_COUNCILLOR: "Serving on the Royal Council: $VALUE|0+=$"
+
+ wotr_york_claimant_faction_name: "Yorkist Claimant Faction"
+ wotr_york_claimant_faction: "$wotr_york_claimant_faction_name$"
+ wotr_york_claimant_faction_desc: "English lords rallying behind House York after defeat in France, challenging the king's competence and right to rule."
+ FACTION_REASON_WOTR_LOST_HYW: "Lost the Hundred Years' War: $VALUE|0+=$"
+ FACTION_REASON_WOTR_DISGRACED_KING: "Disgraced After Defeat: $VALUE|0+=$"
+ FACTION_REASON_WOTR_REFUSED_REGENCY: "Refused Yorkist Regency: $VALUE|0+=$"
+
+ # 0001
+ wotr.0001.t: "A New Lord for York"
+ wotr.0001.desc: "Yellowed deeds for the northern shires lie spread across the council table, a freshly drafted grant weighted down beneath a brass seal. My son [wotr_york_son.GetFirstName] stands quietly below the dais, no longer the boy who chased hounds through the courtyard.\n\nMy chancellor leans close and murmurs that the northern lords grow prickly whenever London leaves them unattended. Putting York in [wotr_york_son.GetFirstName]'s hands would give the crown a trusted voice up north."
+ wotr.0001.desc.kinsman: "Yellowed deeds for the northern shires lie spread across the council table, a freshly drafted grant weighted down beneath a brass seal. I have no unlanded son ready to take the seat, yet my capable kinsman [wotr_york_son.GetFirstName] waits below the dais.\n\nMy chancellor leans close and murmurs that the northern lords grow prickly whenever London leaves them unattended. Putting York in [wotr_york_son.GetFirstName]'s hands would give the crown a steady hand up north."
+ wotr.0001.a: "Grant York to [wotr_york_son.GetFirstName]."
+ wotr.0001.b: "Hold off for now."
+
+ # 0002
+ wotr.0002.t: "A New Duke in York"
+ wotr.0002.desc: "A royal herald unrolled the sealed patent in my hall today and read it aloud to the last line. The king has formally granted the Duchy of York to [wotr_york_son.GetFirstName], entrusting the north to his care.\n\nAcross the dinner table, my retainers kept silent and traded wary glances over their cups. The north has been quiet for years, yet this new lord of York will clearly carry weight in London."
+ wotr.0002.a: "We will keep that in mind."
+
+ # 0101
+ wotr.0101.t: "Anger in Kent"
+ wotr.0101.desc: "A mud-spattered bailiff from Kent stumbled into my council chamber clutching half a torn tax roll, its edge smudged with hearth ash. Between breaths, he reported that villagers around Maidstone and Essex have refused the poll tax and dragged the manorial records out to burn in the square.\n\nA veteran named Wat Tyler has taken charge of them, gathering men with pitchforks and longbows along the roads and vowing to confront the king's taxmen and judges. Several lords whose ferries cross the Thames fell dead silent."
+ wotr.0101.a: "Keep a close watch on these rebels!"
+ wotr.0101.a.tt: "Wat Tyler spawns as a landless adventurer in Kent and forms the Wat Tyler Peasant Revolt faction tied to his camp."
+
+ # 0102 Wat Tyler revolt response (observer switch / outlaw adventurer takeover)
+ wotr.0102.t: "Banner of Revolt"
+ wotr.0102.desc: "Fewer carts have arrived from the southeast this week, and every driver who stops at the gate lowers his voice to speak of Kent. A man named Wat Tyler has gathered peasants unable to pay the poll tax, burned several manorial rolls, and started marching along the road toward London.\n\nOld soldiers in the taverns lay bets on how long he lasts—a commoner carrying complaints straight to the king's door is rare enough to make one wonder where his road ends."
+ wotr.0102.desc.laamp: "At dusk, a group of mud-caked men stopped outside my camp fence, led by a broad-shouldered veteran calling himself Wat Tyler. He slapped a crumpled tax writ onto my wooden table and asked plainly whether I would lead them toward London.\n\n'The men have bows and bills,' he said, meeting my eyes. 'What we need is someone who can hold them together.' With warrants pinned at every crossroads and lords treating us like dirt, perhaps it is time to make them answer."
+ wotr.0102.a.laamp: "I will lead this cause myself!"
+ wotr.0102.a.laamp.tt: "Rebinds Wat Tyler's Peasant Revolt faction to your camp as its fixed leader, and Wat Tyler joins your camp."
+ wotr.0102.a: "I wonder what becomes of him..."
+ wotr.0102.a.tt: "Follow Wat Tyler's story instead."
+ wotr.0102.b: "This is no concern of mine."
+ wotr.0102.b.king: "I must deal with this revolt myself."
+
+ # 0103
+ wotr.0103.t: "Demands of the Commons"
+ wotr.0103.desc: "[wat_tyler_holder.Custom2('AppropriateGreetingNegative', ROOT.Char)]\n\nWe have borne your poll tax and the burdens of servitude for too long. We demand that the tax be abolished and that no man be bound to serve a lord against his will. Grant us our demands, or we shall march on London!"
+ wotr.0103.a: "Offer a pardon, then set a trap."
+ wotr.0103.a.player.tt: "If [wat_tyler_holder.GetFirstName] agrees to meet, the ambush triggers at the parley; if refused, war breaks out immediately."
+ wotr.0103.a.success: "The trap succeeds; the rebel leader falls"
+ wotr.0103.a.failure: "The plot fails and the revolt explodes!"
+ wotr.0103.b: "I will not yield to rebels!"
+ wotr.0103.b.tt: "Immediately launches war against Wat Tyler's Peasant Revolt faction."
+ wotr.0103.c: "Offer them a charter."
+ wotr.0103.c.player.tt: "Awaits [wat_tyler_holder.GetFirstName]'s response to the royal charter."
+ wotr.0103.c.success: "Negotiation succeeds; both sides reach terms"
+ wotr.0103.c.failure: "Talks collapse; the revolt breaks out"
+ wotr.0103.c.tt: "Ends the revolt at the cost of royal taxes, coin, and prestige."
+
+ # 0104
+ wotr.0104.t: "Whispers Over Dinner"
+ wotr.0104.desc: "The roads from the southeast have reopened, yet the council chamber only grows stiffer by the week. A servant slipped me a guest list this morning: over the past two months, several great earls have quietly visited [lancaster_leader.GetTitledFirstName]'s London townhouse, drinking late and speaking fondly of his royal bloodline.\n\nNothing treasonous is spoken aloud, yet whenever I mention taxes or levies, half the eyes around my table drift first toward [lancaster_leader.GetFirstName]."
+ wotr.0104.a: "Watch [lancaster_leader.GetFirstName] closely."
+ wotr.0104.a.tt: "[lancaster_leader.GetFirstName] gains a pressed claim on England and unlocks the Lancastrian claimant faction."
+
+ # 0105 / 0106
+ wotr.0105.t: "Whispers Beyond London"
+ wotr.0105.desc.unpunished: "My steward pulled the study door shut before unpacking his saddlebags. The rebels have gone home, yet nobody in London thinks the crown came out ahead—merchants joke openly about the royal charter, and visiting barons speak with noticeably less deference.\n\n'If field hands can make the court give ground,' he murmured, 'the lords wonder why they should obey at all.'"
+ wotr.0105.desc.treacherous: "My steward pulled the study door shut before unpacking his saddlebags. [wat_tyler_holder.GetFirstName] died at the parley table and his followers scattered, yet news of the broken promise of pardon left even loyal lords uneasy.\n\n'If a sealed pledge counts for nothing,' my steward said softly, 'no baron will hand over his troops lightly.'"
+ wotr.0105.a: "Troubling times lie ahead."
+ wotr.0105.a.tt: "The Lancastrian claimant faction will find far more willing supporters."
+ wotr.0106.t: "The Roads to London Reopen"
+ wotr.0106.desc: "Patrol riders brought welcome word: royal troops have broken [wat_tyler_holder.GetFirstName]'s camps across Kent and Essex, and guards once more man the river crossings. Wagons that spent weeks detouring through back lanes are back on the high road, and wary neighbors have started sending polite letters again.\n\nFor the first time in months, my hall breathes easier."
+ wotr.0106.a: "Order holds for now."
+
+ # 0107
+ wotr.0107.t: "Steel at the Parley"
+ wotr.0107.desc: "Hardly have I reined in before [wotr_england_king.GetTitledFirstName] when royal guards quietly close in around me. Hands slip toward sword hilts and my way back is barred.\n\nThe promise of pardon was a trap. I have seconds to get out alive!"
+ wotr.0107.a: "Slip away in the confusion."
+ wotr.0107.a.success: "Escaped the trap alive!"
+ wotr.0107.a.failure: "Cut down at the parley."
+ wotr.0107.b: "Draw my blade and fight back to camp!"
+ wotr.0107.b.success: "Fought clear back to the rebels!"
+ wotr.0107.b.failure: "Overwhelmed at the parley."
+ wotr.0107.king_escaped.t: "[wotr_escaped_tyler.GetFirstName] escaped the ambush"
+
+ # 0108
+ wotr.0108.t: "An Offer from the Crown"
+ wotr.0108.desc: "[wotr_england_king.Custom2('AppropriateGreeting', ROOT.Char)]\n\nI am willing to grant relief from taxation and pardon those who have risen against me, provided that your followers lay down their arms and return home. Come and meet with me so that we may settle these terms in person."
+ wotr.0108.a: "Accept the terms and attend the meeting."
+ wotr.0108.a.tt: "Meet the king to settle the revolt."
+ wotr.0108.a.honored_toast: "The King Honored the Charter"
+ wotr.0108.a.king_honored_toast: "[wat_tyler_holder.GetFirstName] accepted the royal charter"
+ wotr.0108.b: "I will accept no such terms!"
+ wotr.0108.b.tt: "Refuses the charter and immediately sparks war against the English crown."
+ wotr.0108.b.refused_toast: "[wat_tyler_holder.GetFirstName] refused the royal charter"
+
+ # 0110 John Ball joins the camp
+ wotr.0110.t: "John Ball the Preacher"
+ wotr.0110.desc: "A plain-clad priest arrives at my camp, calling himself John Ball. Released from church custody after years of preaching across Kent and Essex, he speaks boldly to the gathered peasants.\n\n'When Adam delved and Eve span, who was then the gentleman?' His words ignite fierce applause around the fires."
+ wotr.0110.a: "Welcome him and let him preach in the camp."
+ wotr.0110.b: "He speaks the truth—I embrace Lollardy myself!"
+ wotr.0110.c: "No room for heretics here. Send him away."
+ wotr.0110.unlock_decisions.tt: "Unlocks the 'Spread Lollard Faith' and 'Incite the Populace' decisions."
+
+ # 0111 London Sacked (King perspective / second negotiation)
+ wotr.0111.t: "The Fall of London"
+ wotr.0111.desc: "Rebels have taken London.\n\nThey stormed the Tower, executed the chancellor and the steward before cheering crowds, and looted the city. Royal control over the capital has collapsed. [wat_tyler_holder.GetFirstName] now sends new demands—far steeper than at Blackheath."
+ wotr.0111.a: "Promise a parley and spring a trap."
+ wotr.0111.b: "Fight on and retake London."
+ wotr.0111.c: "Yield to harsher terms to save the throne."
+ wotr.0111.c.success: "Negotiation succeeds; harsh terms secure peace"
+ wotr.0111.c.failure: "Talks fail; the war continues"
+ wotr.0111.c.tt: "Ends the revolt at a far heavier cost in taxes, coin, and prestige."
+
+ # 0112 London Sacked (Rebel leader perspective)
+ wotr.0112.t: "London Is Ours"
+ wotr.0112.desc: "London has fallen to our camp. Royal officials have fled, the chancellor and the steward have answered before the crowd, and the treasury lies open.\n\n[wotr_england_king.GetTitledFirstName] can no longer ignore us."
+ wotr.0112.a: "Let London remember this day."
+
+ # 0120 / 0121 Lollard decisions
+ wotr_spread_lollard_faith_decision: "Spread Lollard Faith"
+ wotr_spread_lollard_faith_decision_desc: "John Ball and his followers preach Scripture and equality across nearby towns. With the right words, the locals may turn to Lollardy."
+ wotr_spread_lollard_faith_decision_tooltip: "Spread Lollardy in your camp's county or a neighboring county."
+ wotr_spread_lollard_faith_decision_confirm: "Spread the faith"
+ wotr_incite_populace_decision: "Incite the Populace"
+ wotr_incite_populace_decision_desc: "The common folk already resent crushing taxes and forced service. One sharp spark is enough to turn them openly against the crown."
+ wotr_incite_populace_decision_tooltip: "Agitate the locals against the crown in your camp's county or a neighboring county."
+ wotr_incite_populace_decision_confirm: "Rally the people"
+ wotr_or_neighboring_county_tt: "Or a neighboring county in the same realm"
+
+ wotr.0120.t: "Preaching in the Market"
+ wotr.0120.desc: "I gather a crowd in [location.GetName] and preach that Scripture alone binds the faithful, and that corrupt prelates have betrayed the Lord."
+ wotr.0120.a: "Begin the sermon."
+ wotr.0120.a.win: "The locals embrace Lollardy"
+ wotr.0120.a.lose: "The sermon falls on deaf ears"
+
+ wotr.0121.t: "Stoking the Anger"
+ wotr.0121.desc: "I move among the villages of [location.GetName], reminding peasants of the poll tax, labor dues, and greedy lords. Quiet muttering soon turns to angry shouts."
+ wotr.0121.a: "Light the fuse."
+ wotr.0121.a.win: "The locals turn openly against the crown"
+ wotr.0121.a.lose: "The crowd disperses"
+
+ # 0130-0133 Lords Appellant, Merciless Parliament, Reckoning & Lancaster estates
+ wotr.0130.t: "Demands of the Lords Appellant"
+ wotr.0130.desc: "[appellant_lead.Custom2('AppropriateGreetingNegative', ROOT.Char)]\n\nYour favorites have abused their offices and brought dishonor upon England. We demand that the affairs of the realm be entrusted to a commission of lords and that your offending councillors answer their charges before Parliament. If you refuse us, we are ready to take up arms."
+ wotr.0130.a: "I must accept the commission."
+ wotr.0130.a.tt: "The noble commission will soon summon Parliament to put your councillors on trial."
+ wotr.0130.b: "Let them face me in battle!"
+
+ wotr.0131.t: "The Merciless Parliament"
+ wotr.0131.desc: "The noble commission controls London. Before Parliament, they charge my closest councillors with treason, and [appellant_lead.GetTitledFirstName] and [lancaster_heir.GetTitledFirstName] refuse to give ground.\n\nOnly three choices remain: submit to their verdict, buy off enough peers to dissolve the commission, or sacrifice a single councillor to calm the storm."
+ wotr.0131.a: "Accept the verdict and execute the accused councillors."
+ wotr.0131.b: "Bribe the peers to dissolve the commission."
+ wotr.0131.c: "Strike a compromise and surrender only one councillor."
+
+ wotr.0132.t: "The Reckoning"
+ wotr.0132.desc: "I have not forgotten the humiliation of the Lords Appellant. The tide has turned in London: the senior lords who once forced me to kneel have lost their grip, and [lancaster_heir.GetTitledFirstName]—who joined their coalition against my councillors—has now become embroiled in bitter court feuds of his own.\n\nI can banish him from England while I hold the upper hand, or spare him to preserve an uneasy peace."
+ wotr.0132.a: "Settle the score and banish [lancaster_heir.GetFirstName]."
+ wotr.0132.b: "Spare him and let him remain in England."
+ wotr.0132.b.tt: "The Lancastrian claimant faction remains locked until you next go to war."
+
+ wotr.0133.t: "The Lancaster Inheritance"
+ wotr.0133.desc: "[lancaster_elder.GetTitledFirstName] is dead, leaving the vast estates and wealth of Lancaster without a clear hand.\n\nBy custom, they belong to [lancaster_heir.GetTitledFirstName]—a man who once stood with the Lords Appellant against me. Should I permit his inheritance, or seize those lands for the crown?"
+ wotr.0133.a: "Let [lancaster_heir.GetFirstName] inherit as custom demands."
+ wotr.0133.a.tt: "The Lancastrian claimant faction remains locked until you next go to war."
+ wotr.0133.b: "Confiscate the estates of Lancaster!"
+ wotr.0133.b.tt: "Immediately unlocks the Lancastrian claimant faction and greatly boosts noble support for it."
+
+ wotr_lancaster_heir_health_modifier: "Resilient Constitution"
+
+ # 0109
+ wotr.0109.t: "A Letter from Lancaster"
+ wotr.0109.desc: "The courier barely had time to warm his hands at the gatehouse before my steward handed me a tightly sealed letter. It came from [lancaster_leader.GetTitledFirstName], polite on the surface yet pointedly asking what I think of the court in London—word has it he has begun openly pressing his right to the crown.\n\nWhat used to be tavern gossip is now sitting on my table in wax and ink."
+ wotr.0109.a: "Trouble is coming to England."
+ wotr.0109.a.tt: "The Lancastrian claimant faction is now active."
+
+ # 0201
+ wotr.0201.t: "Reckoning After France"
+ wotr.0201.desc: "The final dispatches from across the Channel lie torn open on the oak table. Great lords slam lists of the dead onto the wood, calling years of war and taxation a disgrace and insisting I can no longer steer the realm alone.\n\nAt their head stands [york_leader.GetTitledFirstName], steady as stone. He demands the regency seal—and behind him, grim-faced barons mutter quietly about a different king."
+ wotr.0201.a: "Yield for now and grant [york_leader.GetFirstName] the regency."
+ wotr.0201.b: "Refuse to yield—reject his demand for regency!"
+ wotr.0201.b.tt: "Refusing regency outrages the lords and greatly boosts their willingness to join the Yorkist claimant faction."
+
+ # 0202
+ wotr.0202.t: "A Letter Sealed in White"
+ wotr.0202.desc: "The fighting in France is over, yet the riders bring no victory banners—only withdrawal orders no proud earl wants to read aloud. Days later, a messenger from [york_leader.GetTitledFirstName] knocked at my gate carrying a private plea to 'set the realm in order and settle the succession.'\n\nOver supper nobody spoke of Norman estates; every eye drifted toward the letter sealed with white wax beside my plate."
+ wotr.0202.a: "Civil war may be inevitable."
+ wotr.0202.a.tt: "The Yorkist claimant faction is now active."
+
+
+ # 0003 Recipient: Granted the Duchy of York
+ wotr.0003.t: "The Duchy of York"
+ wotr.0003.desc: "The king has formally granted me the Duchy of York, entrusting the north to my care. It is both a great honor and a heavy burden."
+ wotr.0003.a: "I will serve faithfully."
+
+ # 0113 Claimant: Lancastrian claim pressed
+ wotr.0113.t: "My Rightful Claim"
+ wotr.0113.desc: "The mood in England has turned. Several aggrieved lords have written urging me to press my claim to the crown. At last I have the backing to challenge the throne."
+ wotr.0113.desc.confiscated: "[wotr_england_king.GetTitledFirstName] has seized the lands of Lancaster, trampling openly upon my rightful inheritance. Outraged lords across England now turn to me to answer this injustice."
+ wotr.0113.desc.at_war: "[wotr_england_king.GetTitledFirstName] is tied down in war abroad, leaving England poorly defended. Discontented lords have reached out quietly, urging me to seize this opening and press my claim."
+ wotr.0113.a: "The time has come."
+
+ # 0114 Rebel leader: Crown refused talks
+ wotr.0114.t: "Demands Refused"
+ wotr.0114.desc: "[wotr_england_king.Custom2('AppropriateGreetingNegative', ROOT.Char)]\n\nYou have mistaken my patience for weakness. I will not grant your demands, and those who persist in rebellion shall answer to my armies."
+ wotr.0114.a: "Prepare for battle!"
+
+ # 0134 Appellant member: Coalition gathers
+ wotr.0134.t: "The Appellants Assemble"
+ wotr.0134.desc.lead: "Together with several great lords, I have accused [wotr_england_king.GetTitledFirstName]'s favorites of corruption and misrule. Our armies now approach London to force a noble commission."
+ wotr.0134.desc.member: "At the call of senior lords led by [appellant_lead.GetTitledFirstName], I have joined the Lords Appellant. Our forces march toward London to bring the king's councillors to trial."
+ wotr.0134.a: "Time to answer for the council."
+
+ # 0135 Appellant participant: Merciless Parliament outcome
+ wotr.0135.t: "The Merciless Parliament Closes"
+ wotr.0135.desc.accepted: "[wotr_england_king.GetTitledFirstName] yielded and signed the warrants against his councillors. We won the day, though the hatred in the king's eyes will not fade quickly."
+ wotr.0135.desc.bribed: "[wotr_england_king.GetTitledFirstName] spent heavily to win over enough peers, saving his councillors and dissolving the commission."
+ wotr.0135.desc.compromised: "After tense bargaining, [wotr_england_king.GetTitledFirstName] surrendered a single councillor to calm the storm and end the commission."
+ wotr.0135.a: "This is not over."
+
+ # 0136 Lancaster heir: Reckoning outcome
+ wotr.0136.t: "The King's Judgment"
+ wotr.0136.desc.exiled: "[wotr_england_king.GetTitledFirstName] has not forgotten the Lords Appellant. Citing my part against his council, he has ordered me banished from England."
+ wotr.0136.desc.spared: "I feared [wotr_england_king.GetTitledFirstName] would strike back for the Appellants, yet he chose to spare me and let me remain in England."
+ wotr.0136.a: "I will remember this."
+
+ # 0137 Lancaster heir: Inheritance outcome
+ wotr.0137.t: "The Lancaster Estates"
+ wotr.0137.desc.confiscated: "No sooner was [lancaster_elder.GetTitledFirstName] in the grave than [wotr_england_king.GetTitledFirstName] seized the lands of Lancaster for the crown. He leaves me nothing—only the throne itself can repay this wrong."
+ wotr.0137.desc.inherited: "Following the death of [lancaster_elder.GetTitledFirstName], [wotr_england_king.GetTitledFirstName] allowed me to inherit the lands of Lancaster as custom demands."
+ wotr.0137.a: "So be it."
+
+ # 0203 York leader: Regency decision
+ wotr.0203.t: "The Question of Regency"
+ wotr.0203.desc.regent: "Humbled by defeat in France, [wotr_england_king.GetTitledFirstName] has finally yielded and placed the regency in my hands."
+ wotr.0203.desc.refused: "[wotr_england_king.GetTitledFirstName] flatly refused my demand for the regency. He thinks he can keep the crown alone, yet the lords are already speaking of another king."
+ wotr.0203.a: "We shall see."
+
+
+ # 0139 Player Appellant leader initiates
+ wotr.0139.t: "Calling the Council to Account"
+ wotr.0139.desc: "The favorites of [wotr_england_king.GetTitledFirstName] have held the council too long, and the great lords are growing restless. Several magnates—including the young [lancaster_heir.GetTitledFirstName]—now look to me to lead the way.\n\nShould I unite them, march on London, and force a noble commission, or hold back for now?"
+ wotr.0139.a: "Lead the Lords Appellant and demand accountability!"
+ wotr.0139.a.tt: "Forms the Lords Appellant faction and rallies the coalition."
+ wotr.0139.b: "Hold back and wait."
+
+ # 0204 Player York leader initiates
+ wotr.0204.t: "After the Defeat in France"
+ wotr.0204.desc: "The war in France has ended in disaster. Several English lords have come to me quietly, insisting [wotr_england_king.GetTitledFirstName] can no longer govern alone and urging me to demand the regency.\n\nThe moment is mine. Do I step forward and challenge the king, or remain restrained?"
+ wotr.0204.a: "Demand the regency!"
+ wotr.0204.a.tt: "Formally demands the regency from the King of England and opens the Wars of the Roses."
+ wotr.0204.b: "Show restraint and stand down."
+ wotr.0204.b.tt: "Holds off on demanding the regency, though the Yorkist claimant faction is still unlocked."
+
+
+ # 0140 Player Appellant leader initiates the Merciless Parliament
+ wotr.0140.t: "Opening the Merciless Parliament"
+ wotr.0140.desc: "The noble commission controls London, and Parliament awaits our lead. The favorites of [wotr_england_king.GetTitledFirstName] still hold high office, while our allies press me to bring forward the articles of treason.\n\nDo I press the charges and force the king to answer, or step back now and spare his councillors?"
+ wotr.0140.a: "Put each royal councillor on trial!"
+ wotr.0140.a.tt: "Tries each eligible councillor of the English king in turn: execute, imprison, or release."
+ wotr.0140.b: "Step back and spare his councillors."
+
+ # 0141 Per-councillor trial
+ wotr.0141.t: "Trial of [mp_accused_councillor.GetFirstNameNoTooltip]"
+ wotr.0141.desc: "Guards bring [mp_accused_councillor.GetTitledFirstName] into the middle of Parliament. As a councillor to [wotr_england_king.GetTitledFirstName], his name stands on the noble commission's list of charges.\n\nThe chamber waits for my verdict."
+ wotr.0141.a: "Sentence him to death."
+ wotr.0141.b: "Throw him into the dungeon."
+ wotr.0141.c: "Release him."
+
+ # 0142 King receives Merciless Parliament conclusion
+ wotr.0142.t: "The Merciless Parliament Closes"
+ wotr.0142.desc: "[appellant_lead.GetTitledFirstName] and his allies tried my councillors one by one before Parliament—some sent to the block, some locked in chains, others spared.\n\nThe commission has finally disbanded, yet I will not forget this humiliation."
+ wotr.0142.a: "I will remember this day."
+
+ # 0144 Player Lancastrian protagonist initiates (rights violated / king at war)
+ wotr.0144.t.confiscated: "Lancaster Taken from Me"
+ wotr.0144.t.at_war: "An Unguarded Realm"
+ wotr.0144.desc.confiscated: "[wotr_england_king.GetTitledFirstName] has seized the estates of Lancaster, openly violating my rightful inheritance. Many English lords fear the crown could do the same to them and urge me to stand forward.\n\nDo I press my claim to the throne and reclaim what is mine, or hold back for a better hour?"
+ wotr.0144.desc.at_war: "[wotr_england_king.GetTitledFirstName] is occupied with war abroad, leaving England exposed at home. Several aggrieved magnates have contacted me in secret, insisting there will never be a better chance to strike.\n\nDo I press my claim to the throne while the king is distracted, or hold my hand for now?"
+ wotr.0144.a: "Reclaim my rights and press my claim!"
+ wotr.0144.a.tt: "Grants a pressed claim on England and activates the Lancastrian claimant faction; if you are landless or exiled, the direct vassal with the lowest opinion of the king starts it for you."
+ wotr.0144.b: "Hold back for now."
+ wotr.0144.b.tt: "Delays an immediate challenge while still granting your pressed claim and unlocking the Lancastrian claimant faction."
+
+ # 0145 English king: Lords Appellant faction forms
+ wotr.0145.t: "The Lords Appellant"
+ wotr.0145.desc: "[appellant_lead.GetTitledFirstName] and several great lords have banded together, with even the young [lancaster_heir.GetTitledFirstName] siding with them. Accusing my councillors of misrule, they are already gathering support across the shires.\n\nNow organized as a faction, it is only a matter of time before they send their demands."
+ wotr.0145.desc.fallback: "[appellant_lead.GetTitledFirstName] and several great lords have banded together, accusing my councillors of misrule and gathering support across the shires.\n\nNow organized as a faction, it is only a matter of time before they send their demands."
+ wotr.0145.a: "I will keep a close eye on them."

@@ -1,0 +1,353 @@
+﻿l_simp_chinese:
+ Wat_Tyler: "瓦特·泰勒"
+ # 支系名
+ house_york_name: "约克"
+
+ # 故事周期
+ story_wotr_wat_tyler_rebel: "英格兰农民起义"
+ story_wotr_wat_tyler_rebel_desc: "不堪重税与苛役的乡民已经集结在我的营地周围。这场起义将一路走向伦敦，直至王室作出回应。"
+ story_wotr_plantagenet_crisis: "金雀花王朝的危机"
+ story_wotr_plantagenet_crisis_desc: "肯特和埃塞克斯的农民对我的官员怨声载道。英格兰的大贵族们也有自己的不满，他们甚至想替我决定谁能坐进我的内阁。"
+
+ # 游戏规则
+ rule_wotr_lancaster_usurpation_rule: "瓦特·泰勒起义与兰开斯特篡位"
+ setting_wotr_lancaster_usurpation_always: "总是触发"
+ setting_wotr_lancaster_usurpation_always_desc: "无论英格兰国王由玩家还是 AI 扮演，1350 年后处于百年战争停息期时都可能触发瓦特·泰勒起义，并在结束后解锁兰开斯特宣称者派系。"
+ setting_wotr_lancaster_usurpation_ai_only: "仅 AI 触发"
+ setting_wotr_lancaster_usurpation_ai_only_desc: "仅在英格兰国王由 AI 扮演时触发瓦特·泰勒起义与兰开斯特篡位事件链。"
+ setting_wotr_lancaster_usurpation_disabled: "不触发"
+ setting_wotr_lancaster_usurpation_disabled_desc: "关闭瓦特·泰勒起义与兰开斯特篡位事件链。"
+
+ rule_wars_of_the_roses_rule: "玫瑰战争事件链"
+ setting_wars_of_the_roses_always: "总是触发"
+ setting_wars_of_the_roses_always_desc: "无论英格兰国王由玩家还是 AI 扮演，一旦百年战争以法兰西胜利告终，便会触发贵族质疑无能、约克摄政与玫瑰战争派系。"
+ setting_wars_of_the_roses_ai_only: "仅 AI 触发"
+ setting_wars_of_the_roses_ai_only_desc: "仅在英格兰国王由 AI 扮演时触发百年战争战败后的玫瑰战争事件链。"
+ setting_wars_of_the_roses_disabled: "不触发"
+ setting_wars_of_the_roses_disabled_desc: "关闭百年战争战败后的玫瑰战争事件链。"
+
+ # 修正
+ wotr_wat_tyler_unrest_modifier: "农民起义骚动"
+ wotr_wat_tyler_aftermath_modifier: "王权受辱"
+ wotr_wat_tyler_tax_concessions_modifier: "减税妥协"
+ wotr_wat_tyler_tax_concessions_severe_modifier: "城下减税妥协"
+ wotr_lollard_populace_agitated_modifier: "民众受到煽动"
+ wotr_disgraced_after_france_modifier: "失地失能"
+
+ # 军队与 CB
+ wotr_wat_tyler_army_name: "肯特与埃塞克斯起义军"
+ wotr_wat_tyler_war: "瓦特·泰勒起义战争"
+ wotr_wat_tyler_war_victory_desc: "[attacker.GetShortUIName]迫使英格兰王室退让，起义地区按民粹派系规则脱离独立。"
+ wotr_wat_tyler_war_white_peace_desc: "王室未能彻底剿灭起义，地方秩序长期动荡。"
+ wotr_wat_tyler_war_defeat_desc: "[defender.GetShortUIName]镇压了起义军，稳住了英格兰局势。"
+ wotr_claimant_faction_war: "英格兰王位宣称派系之战"
+ wotr_claimant_faction_war_victory_desc: "[attacker.GetShortUIName]拥立宣称者夺取了英格兰王位。"
+ wotr_claimant_faction_war_white_peace_desc: "双方暂歇兵戈，王位争端并未彻底了结。"
+ wotr_claimant_faction_war_defeat_desc: "[defender.GetShortUIName]守住了王位并压制住了反对派系。"
+
+ # 派系
+ wotr_wat_tyler_faction_name: "瓦特·泰勒农民起义"
+ wotr_wat_tyler_faction: "$wotr_wat_tyler_faction_name$"
+ wotr_wat_tyler_faction_desc: "不堪重税与战乱的英格兰农夫在瓦特·泰勒营地的旗帜下集结，要求王室废除苛捐并还以自由。"
+ wotr_wat_tyler_faction_short_effect_desc: "若王室拒绝妥协，起义军将揭竿而起并谋求脱离独立。"
+ wotr_wat_tyler_discontent_at_war: "英王陷于战事：$VALUE|0+=$"
+ FACTION_REASON_WOTR_TYLER_HEARTLAND: "起义核心郡县：$VALUE|0+=$"
+
+ wotr_lancaster_claimant_faction_name: "兰开斯特宣称派系"
+ wotr_lancaster_claimant_faction: "$wotr_lancaster_claimant_faction_name$"
+ wotr_lancaster_claimant_faction_desc: "围绕兰开斯特一方的王位宣称者集结起来的英格兰贵族派系，准备在王室虚弱之时推举新君。"
+ FACTION_REASON_WOTR_TYLER_UNCRUSHED: "未能镇压瓦特·泰勒起义：$VALUE|0+=$"
+ FACTION_REASON_WOTR_TYLER_TREACHEROUS: "王室诱杀起义首领失信于众：$VALUE|0+=$"
+ FACTION_REASON_WOTR_LONDON_SACKED: "起义军曾攻克伦敦：$VALUE|0+=$"
+ FACTION_REASON_WOTR_LANCASTER_CONFISCATED: "王室没收兰开斯特领地：$VALUE|0+=$"
+ FACTION_REASON_WOTR_DESIGNATED_CLAIMANT: "兰开斯特指定宣称者：$VALUE|0+=$"
+ FACTION_REASON_WOTR_KING_AT_WAR: "英王正陷于战事：$VALUE|0+=$"
+
+ wotr_lords_appellant_faction_name: "追诉派贵族"
+ wotr_lords_appellant_faction: "$wotr_lords_appellant_faction_name$"
+ wotr_lords_appellant_faction_desc: "不满王室独断的大贵族联合起来，要求限制王权并整顿内阁。"
+ FACTION_REASON_WOTR_LORDS_APPELLANT: "追诉派核心贵族：$VALUE|0+=$"
+ FACTION_REASON_WOTR_IS_ROYAL_COUNCILLOR: "已在王室内阁任职：$VALUE|0+=$"
+
+ wotr_york_claimant_faction_name: "约克宣称派系"
+ wotr_york_claimant_faction: "$wotr_york_claimant_faction_name$"
+ wotr_york_claimant_faction_desc: "在百年战争惨败后围绕约克一方集结的英格兰贵族派系，质疑现任君主的能力并谋求改朝换代。"
+ FACTION_REASON_WOTR_LOST_HYW: "百年战争惨败于法兰西：$VALUE|0+=$"
+ FACTION_REASON_WOTR_DISGRACED_KING: "国王被指失地无能：$VALUE|0+=$"
+ FACTION_REASON_WOTR_REFUSED_REGENCY: "国王拒绝约克摄政：$VALUE|0+=$"
+
+ # 0001 册封约克公爵
+ wotr.0001.t: "约克的公爵"
+ wotr.0001.desc: "我的儿子[wotr_york_son.GetFirstName]已经成年，北方的领主们近来又屡次抱怨伦敦忽视了约克郡。掌玺大臣劝我将约克正式交到他手中——由一位我信任的亲属坐镇北方，总比任由当地贵族各自为政要稳妥得多。"
+ wotr.0001.desc.kinsman: "我眼下没有合适的未分封儿子，但我的同族[wotr_york_son.GetFirstName]向来办事可靠。北方的领主们近来屡次抱怨伦敦忽视了约克郡，掌玺大臣劝我将约克正式交到他手中，由王室信任的人前去坐镇。"
+ wotr.0001.a: "将约克授予[wotr_york_son.GetFirstName]。"
+ wotr.0001.b: "暂时不必。"
+
+ # 0002
+ wotr.0002.t: "新的约克公爵"
+ wotr.0002.desc: "国王已正式将约克公国授予[wotr_york_son.GetFirstName]，委托他镇守北方。\n\n消息传开后，几位北方领主在私下里沉默了许久。从今往后，约克郡的这位新公爵在伦敦无疑会越来越有分量。"
+ wotr.0002.a: "我们且看他如何行事。"
+
+ # 0101 瓦特·泰勒起义爆发
+ wotr.0101.t: "肯特的骚乱"
+ wotr.0101.desc: "肯特和埃塞克斯一带爆发了公开暴动。\n\n一个名叫瓦特·泰勒的退伍兵聚起了大批不满人头税的农夫。他们烧毁了数座庄园的税册，在通往伦敦的大道旁扎起营地，声称要向王室税吏和法官讨个公道。几个受影响的领主已经急匆匆地来找我求助——这无疑是对我权威的挑战。"
+ wotr.0101.a: "派人盯紧他。"
+ wotr.0101.a.tt: "瓦特·泰勒作为无地冒险者在肯特出现，并以其营地头衔为核心建立瓦特·泰勒农民起义派系。"
+
+ # 0102 瓦特·泰勒起义响应（普通视角 / 不法之徒冒险者接管）
+ wotr.0102.t: "肯特的起义军"
+ wotr.0102.desc: "一个名叫瓦特·泰勒的男人正在肯特聚众反抗人头税。他和追随者烧毁了多处庄园的税册，正沿着大路逼近伦敦。\n\n许多人都觉得他不过是个狂妄的农夫，很快就会被王室卫队踩在脚下——但一个毫无爵位的平民敢于直接挑战国王，倒让我忍不住想看看他的结局。"
+ wotr.0102.desc.laamp: "傍晚时分，瓦特·泰勒带着几名农夫来到我的营地外，直截了当地提出邀约。\n\n“我们受够了税吏和苛役，”他说，“人们手里有弓也有斧，缺的只是一个敢领头的人。你愿意和我们一起去伦敦讨个说法吗？”"
+ wotr.0102.a.laamp: "这场事业由我来领导。"
+ wotr.0102.a.laamp.tt: "起义派系将改绑至你的营地头衔，由你担任固定领袖，瓦特·泰勒转入你的营地。"
+ wotr.0102.a: "我想知道他的命运会如何……"
+ wotr.0102.a.tt: "转而追随瓦特·泰勒的命运。"
+ wotr.0102.b: "这事与我无关。"
+ wotr.0102.b.king: "这场叛乱须由我亲自处置。"
+
+ # 0103 最后通牒
+ wotr.0103.t: "平民的要求"
+ wotr.0103.desc: "[wat_tyler_holder.Custom2('AppropriateGreetingNegative', ROOT.Char)]\n\n你的人头税和农奴的苦役已经让我们忍无可忍。我们要求废除人头税，任何人都不应再被迫为领主服役。接受我们的要求，否则我们就向伦敦进军！"
+ wotr.0103.a: "许诺赦免，再设下圈套。"
+ wotr.0103.a.player.tt: "若[wat_tyler_holder.GetFirstName]同意赴约，伏击将在会面时发动；对方若拒约则会直接开战。"
+ wotr.0103.a.success: "诱杀成功，起义首领身亡"
+ wotr.0103.a.failure: "阴谋败露，起义军全面暴动！"
+ wotr.0103.b: "我绝不向叛军屈服！"
+ wotr.0103.b.tt: "立即对瓦特·泰勒起义派系开战。"
+ wotr.0103.c: "给他们一份特许状吧。"
+ wotr.0103.c.player.tt: "等待[wat_tyler_holder.GetFirstName]决定是否接受王室特许状。"
+ wotr.0103.c.success: "说服成功，双方达成妥协"
+ wotr.0103.c.failure: "谈判破裂，起义随即爆发"
+ wotr.0103.c.tt: "起义军暂告平息，王室承受减税与赔款代价，起义首领获得重赏。"
+
+ # 0104 兰开斯特解锁
+ wotr.0104.t: "关于继承权的议论"
+ wotr.0104.desc: "东南的叛乱刚平息，伦敦便流传起另一种令人不安的消息。过去两个月里，几位大贵族频繁出入[lancaster_leader.GetTitledFirstName]的府邸，私下里不止一次提起他身上的王室血统。\n\n没有人公开提出挑战，但每当内阁讨论征税或军务，席间总有目光先望向[lancaster_leader.GetFirstName]。"
+ wotr.0104.a: "我得盯紧[lancaster_leader.GetFirstName]。"
+ wotr.0104.a.tt: "[lancaster_leader.GetFirstName]获得英格兰王国强宣称，并解锁兰开斯特宣称派系。"
+
+ # 0105 / 0106
+ wotr.0105.t: "伦敦的流言"
+ wotr.0105.desc.unpunished: "肯特的农夫虽然散去了，但伦敦城里没人认为国王占了上风。几位贵族私下都在谈论那份被迫让步的特许状——在他们眼里，连一群平民都能迫使王室退让，国王的权威已经远不如从前。"
+ wotr.0105.desc.treacherous: "[wat_tyler_holder.GetFirstName]死在了和谈现场，他的追随者也随之溃散。但国王此前曾当众许诺特赦，如今却违背誓言动刀，这件事让许多原本摇摆的贵族也心生提防。既然连国王的誓言都可以反悔，谁还愿意轻易交出手里的兵权？"
+ wotr.0105.a: "人们的心思正在改变。"
+ wotr.0105.a.tt: "此后的兰开斯特宣称派系将更容易吸引贵族加入。"
+ wotr.0106.t: "叛乱平息"
+ wotr.0106.desc: "王室军队已经在肯特和埃塞克斯击溃了[wat_tyler_holder.GetFirstName]的营地。通往伦敦的道路重新恢复畅通，几位先前观望的领主也派人送来了示好的信件。\n\n至少这一次，国王守住了他的权威。"
+ wotr.0106.a: "总算恢复了秩序。"
+
+ # 0107 玩家瓦特·泰勒反应：诱杀陷阱
+ wotr.0107.t: "陷阱"
+ wotr.0107.desc: "我刚在[wotr_england_king.GetTitledFirstName]面前勒住马缰，便察觉四周的卫兵已经悄悄合围过来。身旁的骑士把手按上了剑柄，来路也被几名骑兵截断。\n\n所谓的特赦从头到尾都是个圈套。"
+ wotr.0107.a: "趁乱脱身。"
+ wotr.0107.a.success: "看破圈套，全身而退！"
+ wotr.0107.a.failure: "没能逃过伏击，倒在了马下。"
+ wotr.0107.b: "先发制人，杀出去！"
+ wotr.0107.b.success: "杀穿合围，重返起义军！"
+ wotr.0107.b.failure: "寡不敌众，死在会谈现场。"
+ wotr.0107.king_escaped.t: "[wotr_escaped_tyler.GetFirstName]从伏击中逃脱了"
+
+ # 0108 玩家瓦特·泰勒反应：减税妥协（诱杀与妥协共用，同意后才揭晓）
+ wotr.0108.t: "王室提出的条件"
+ wotr.0108.desc: "[wotr_england_king.Custom2('AppropriateGreeting', ROOT.Char)]\n\n只要你的追随者放下武器，各自回家，我愿意减免税赋，并赦免参与叛乱的人。来与我会面吧，我们可以当面商定这些条件。"
+ wotr.0108.a: "接受条件，亲自赴约。"
+ wotr.0108.a.tt: "前往与国王会面，了结这场起义。"
+ wotr.0108.a.honored_toast: "国王履行了特许状的承诺"
+ wotr.0108.a.king_honored_toast: "[wat_tyler_holder.GetFirstName]接受了特许状"
+ wotr.0108.b: "我绝不接受这样的条件！"
+ wotr.0108.b.tt: "拒绝妥协，立即与英格兰国王爆发起义战争。"
+ wotr.0108.b.refused_toast: "[wat_tyler_holder.GetFirstName]拒绝了王室特许状"
+
+ # 0110 约翰·鲍尔加入营地
+ wotr.0110.t: "布道者约翰·鲍尔"
+ wotr.0110.desc: "一名衣衫简朴的教士来到我的营地。他自称约翰·鲍尔，在肯特和埃塞克斯的集市上传道多年，刚刚摆脱教会的监禁。\n\n“当亚当耕地、夏娃纺线时，谁是贵族？”他在人群面前高声问道，“我们都是生而平等的兄弟。”周围的农夫纷纷围拢过去，目光灼热。"
+ wotr.0110.a: "留下他，让他在营地里布道。"
+ wotr.0110.b: "你说得对——我也信奉罗拉德派！"
+ wotr.0110.c: "这里不需要异端传教士，滚出去。"
+ wotr.0110.unlock_decisions.tt: "解锁决议「传播罗拉德信仰」与「煽动当地民众」。"
+
+ # 0111 攻克伦敦（英王视角 / 第二次谈判）
+ wotr.0111.t: "伦敦陷落"
+ wotr.0111.desc: "起义军攻入了伦敦。\n\n他们冲进伦敦塔，当众处决了掌玺大臣与财政总管，城中数处建筑遭到劫掠焚毁，王室对首都的控制彻底崩溃。[wat_tyler_holder.GetFirstName]再次派人送来条件——这一次，对方开出的价码比黑石荒原时苛刻得多。"
+ wotr.0111.a: "假意答应和谈，设下陷阱除掉他。"
+ wotr.0111.b: "继续作战，夺回伦敦。"
+ wotr.0111.c: "答应更苛刻的条件，保住王座。"
+ wotr.0111.c.success: "说服成功，国王被迫付出惨重代价换取和平"
+ wotr.0111.c.failure: "谈判破裂，战事继续"
+ wotr.0111.c.tt: "起义军就此罢兵，但王室将付出更沉重的减税与赔款代价。"
+
+ # 0112 攻克伦敦（起义领袖视角）
+ wotr.0112.t: "伦敦易手"
+ wotr.0112.desc: "我们攻入了伦敦。城中的税吏与贵族四散奔逃，掌玺大臣与财政总管已在众人面前伏法，金库和仓库也被起义军接管。\n\n现在主动权在我们手里——[wotr_england_king.GetTitledFirstName]再也没法无视我们的声音了。"
+ wotr.0112.a: "让伦敦记住这一天。"
+
+ # 0120 / 0121 罗拉德决议事件
+ wotr_spread_lollard_faith_decision: "传播罗拉德信仰"
+ wotr_spread_lollard_faith_decision_desc: "约翰·鲍尔与随行修士正在沿途市集宣讲圣经与平等之道。若是时机合适，或许能劝说当地的百姓改奉罗拉德派。"
+ wotr_spread_lollard_faith_decision_tooltip: "在营地所在或相邻伯爵领传播罗拉德派。"
+ wotr_spread_lollard_faith_decision_confirm: "传播信仰"
+ wotr_incite_populace_decision: "煽动当地民众"
+ wotr_incite_populace_decision_desc: "乡民本就对领主的重税和徭役怨声载道。只要添上一把火，便能让他们起来抗拒王室的统治。"
+ wotr_incite_populace_decision_tooltip: "在营地所在或相邻伯爵领煽动百姓反抗王室。"
+ wotr_incite_populace_decision_confirm: "号召民众"
+ wotr_or_neighboring_county_tt: "或是相邻的同国伯爵领"
+
+ wotr.0120.t: "集市上的布道"
+ wotr.0120.desc: "我在[location.GetName]的集市上聚起了人群，开始宣讲圣经才是信仰的唯一依据，而腐败的神职人员早已背弃了主的教导。"
+ wotr.0120.a: "开始布道。"
+ wotr.0120.a.win: "当地百姓信服了罗拉德派的教义"
+ wotr.0120.a.lose: "布道未能打动人心"
+
+ wotr.0121.t: "煽动不满"
+ wotr.0121.desc: "我在[location.GetName]的村镇间走动，向农夫们提起人头税、苛役和贵族的贪婪。人群中的低语很快变成了愤怒的呼喊。"
+ wotr.0121.a: "点燃怒火。"
+ wotr.0121.a.win: "当地民众开始公开抗拒王室"
+ wotr.0121.a.lose: "人群很快散去了"
+
+ # 0130–0133 追诉派贵族、无情议会、秋后算账与兰开斯特遗产处置
+ wotr.0130.t: "追诉派贵族的要求"
+ wotr.0130.desc: "[appellant_lead.Custom2('AppropriateGreetingNegative', ROOT.Char)]\n\n你的近臣滥用职权，让英格兰蒙羞。我们要求将国事交给贵族委员会，并让这些近臣在议会上就受到的指控作出答辩。如果你拒绝，我们就拿起武器！"
+ wotr.0130.a: "我只能接受成立委员会。"
+ wotr.0130.a.tt: "贵族委员会将在不久后召开议会，审判你的近臣。"
+ wotr.0130.b: "那就在战场上见吧！"
+
+ wotr.0131.t: "无情议会"
+ wotr.0131.desc: "贵族委员会掌控了伦敦。他们在议会里以叛国罪指控我的近臣，[appellant_lead.GetTitledFirstName]与[lancaster_heir.GetTitledFirstName]等人寸步不让，逼我签署处决令。\n\n眼下只有三条路：顺从他们的裁决、重金拉拢各郡贵族解散委员会，或是以一人之命换取双方退步。"
+ wotr.0131.a: "接受裁决，处决他们指认的近臣。"
+ wotr.0131.b: "重金贿买贵族，解散委员会。"
+ wotr.0131.c: "周旋妥协，只交出一人平息众怒。"
+
+ wotr.0132.t: "秋后算账"
+ wotr.0132.desc: "当年追诉派逼我低头的屈辱，我一天也没有忘记。如今局势已然扭转，几位为首的老派贵族各自退让失势，当年跟随他们弹劾我近臣的[lancaster_heir.GetTitledFirstName]也成了众矢之的，近来又与宫廷内的权贵结下怨隙。\n\n我完全可以趁此时机将他逐出英格兰，也可以暂且宽赦，换取眼前的安稳。"
+ wotr.0132.a: "清算旧账，流放[lancaster_heir.GetFirstName]。"
+ wotr.0132.b: "暂且宽赦，让他留在国内。"
+ wotr.0132.b.tt: "兰开斯特宣称派系暂不解锁，直至你下次陷入战争。"
+
+ wotr.0133.t: "兰开斯特的遗产"
+ wotr.0133.desc: "[lancaster_elder.GetTitledFirstName]去世了。兰开斯特家族庞大的封地与财富一时悬而未决。\n\n按惯例，这些领地应当传给[lancaster_heir.GetTitledFirstName]——可他当年曾站在追诉派一边与我作对。是依礼放行，还是趁机将这些领地收归王室？"
+ wotr.0133.a: "按惯例让[lancaster_heir.GetFirstName]继承。"
+ wotr.0133.a.tt: "兰开斯特宣称派系暂不解锁，直至你下次陷入战争。"
+ wotr.0133.b: "没收兰开斯特的领地！"
+ wotr.0133.b.tt: "立即解锁兰开斯特宣称派系，并大幅提升贵族加入该派系的倾向。"
+
+ wotr_lancaster_heir_health_modifier: "坚韧之体"
+
+ # 0109
+ wotr.0109.t: "兰开斯特的来信"
+ wotr.0109.desc: "一封来自[lancaster_leader.GetTitledFirstName]的信送到了我手中。措辞礼貌而克制，却字字都在打听我对伦敦局势的看法。听说他最近已经开始公开重申自己对王位的权利。\n\n各郡的贵族都在暗中权衡——英格兰或许很快就会迎来新的动荡。"
+ wotr.0109.a: "看来英格兰又要不安宁了。"
+ wotr.0109.a.tt: "兰开斯特宣称派系已经解锁，可从派系界面查看或响应。"
+
+ # 0201 法兰西胜利 → 玫瑰战争
+ wotr.0201.t: "战败之后"
+ wotr.0201.desc: "从海峡对岸送来的最后一份战报确认了我们的惨败。几位大贵族当面指责多年的征战与重税换来了一场羞辱，直言我已无力独自统治英格兰。\n\n[york_leader.GetTitledFirstName]站在他们最前面，公开要求由他接掌摄政之权。而在他身后，已经有人低声谈起了另一个名字。"
+ wotr.0201.a: "让[york_leader.GetFirstName]担任摄政。"
+ wotr.0201.b: "我绝不向他低头。"
+ wotr.0201.b.tt: "拒绝摄政将彻底激怒贵族，大幅提升其加入约克宣称派系的倾向。"
+
+ # 0202
+ wotr.0202.t: "白玫瑰的来信"
+ wotr.0202.desc: "法兰西的战事以彻底的失败告终。没过几天，[york_leader.GetTitledFirstName]的信使便送来了一封私信，直言伦敦的内阁软弱无能，是时候重新决定谁来带领英格兰了。\n\n各处的领主都在沉默中彼此观望。一场争夺王位的战争，恐怕已经不远了。"
+ wotr.0202.a: "看来我们躲不过这一战。"
+ wotr.0202.a.tt: "约克宣称派系已经解锁，英格兰进入玫瑰战争前夜。"
+
+
+ # 0003 当事人：受封约克公爵
+ wotr.0003.t: "受封约克公爵"
+ wotr.0003.desc: "国王已正式将约克公国授予我，委托我代表王室坐镇北方。这是莫大的恩典，也是沉甸甸的责任。"
+ wotr.0003.a: "我将忠实履行职责。"
+
+ # 0113 当事人：兰开斯特宣称确立
+ wotr.0113.t: "我的合法权利"
+ wotr.0113.desc: "英格兰的局势已经动摇。多位不满伦敦的大贵族向我递来书信，催促我站出来主张自己对王位的权利。我终于有了与王室正面抗衡的机会。"
+ wotr.0113.desc.confiscated: "[wotr_england_king.GetTitledFirstName]强行没收了兰开斯特的领地，公然践踏了我合法的继承权利。多位看不惯王室专横的大贵族已经转向我，催促我出面讨回公道。"
+ wotr.0113.desc.at_war: "[wotr_england_king.GetTitledFirstName]正忙于对外征战，英格兰国内防务空虚。几位不满伦敦的大贵族暗中联络我，直言此刻正是我出面讨回公道、主张王位权利的时机。"
+ wotr.0113.a: "时机到了。"
+
+ # 0114 当事人：王室拒绝妥协
+ wotr.0114.t: "要求被拒绝"
+ wotr.0114.desc: "[wotr_england_king.Custom2('AppropriateGreetingNegative', ROOT.Char)]\n\n你把我的耐心当成了软弱。我绝不会接受你的要求，执意继续叛乱的人就等着面对我的军队吧！"
+ wotr.0114.a: "准备迎战！"
+
+ # 0134 当事人：追诉派集结
+ wotr.0134.t: "追诉派集结"
+ wotr.0134.desc.lead: "我与几位大贵族正式联合起来，联名指责[wotr_england_king.GetTitledFirstName]的近臣贪腐误国。我们的大军正在逼近伦敦，迫使王室成立贵族委员会。"
+ wotr.0134.desc.member: "在[appellant_lead.GetTitledFirstName]等资深大贵族的号召下，我也站在了追诉派一边。眼下大军直指伦敦，王室必须交出近臣受审。"
+ wotr.0134.a: "是时候清查内阁了。"
+
+ # 0135 当事人：无情议会的结局
+ wotr.0135.t: "无情议会落幕"
+ wotr.0135.desc.accepted: "[wotr_england_king.GetTitledFirstName]最终屈服，签署了处决近臣的命令。这场风波以追诉派的胜利告终，只是国王眼里的恨意恐怕不会轻易消散。"
+ wotr.0135.desc.bribed: "[wotr_england_king.GetTitledFirstName]拿出了大批金币拉拢各郡贵族，硬是保住了近臣并解散了委员会。这次交手暂告一段落。"
+ wotr.0135.desc.compromised: "经过一番周旋，[wotr_england_king.GetTitledFirstName]只交出了一名近臣受死，换取双方各自退让。"
+ wotr.0135.a: "这件事还没完。"
+
+ # 0136 当事人：秋后算账（流放/宽赦）
+ wotr.0136.t: "国王的裁决"
+ wotr.0136.desc.exiled: "[wotr_england_king.GetTitledFirstName]终究还是翻起了旧账。他借着当年我参与追诉派之事，下令将我逐出英格兰。"
+ wotr.0136.desc.spared: "原本我以为[wotr_england_king.GetTitledFirstName]会趁机清算旧账，但他最终还是选择暂且宽赦，准许我留在英格兰。"
+ wotr.0136.a: "我会记住这一天。"
+
+ # 0137 当事人：兰开斯特遗产处置
+ wotr.0137.t: "家族的遗产"
+ wotr.0137.desc.confiscated: "[lancaster_elder.GetTitledFirstName]刚一去世，[wotr_england_king.GetTitledFirstName]便迫不及待地将兰开斯特的领地收归王室。他连我最后一点容身之所也不肯留——这笔血债只能用王位来偿还。"
+ wotr.0137.desc.inherited: "[lancaster_elder.GetTitledFirstName]去世后，[wotr_england_king.GetTitledFirstName]没有阻拦，准许我按惯例继承了兰开斯特的领地。"
+ wotr.0137.a: "知道了。"
+
+ # 0203 当事人：约克摄政或遭拒
+ wotr.0203.t: "摄政之争"
+ wotr.0203.desc.regent: "面对法兰西的惨败，[wotr_england_king.GetTitledFirstName]终究还是低下了头，将摄政之权交到了我手中。"
+ wotr.0203.desc.refused: "[wotr_england_king.GetTitledFirstName]断然拒绝了我出任摄政的要求。他以为这样就能保住王座，可各郡的贵族已经在暗中议论新的君主了。"
+ wotr.0203.a: "走着瞧。"
+
+
+ # 0139 玩家追诉派首领主动发起
+ wotr.0139.t: "整顿王室"
+ wotr.0139.desc: "[wotr_england_king.GetTitledFirstName]的近臣把持内阁日久，各地大贵族早已怨声载道。包括年轻的[lancaster_heir.GetTitledFirstName]在内的几位领主纷纷向我靠拢，只等我登高一呼。\n\n我是联合众人逼近伦敦、迫使国王成立贵族委员会，还是暂且按下此事？"
+ wotr.0139.a: "发起追诉，逼国王交出近臣！"
+ wotr.0139.a.tt: "建立追诉派贵族派系并召集同盟。"
+ wotr.0139.b: "暂不发难，再观望一阵。"
+
+ # 0204 玩家约克领袖主动发起
+ wotr.0204.t: "失地之后"
+ wotr.0204.desc: "法兰西的战事已经以惨败告终。多位英格兰大贵族私下找到我，直言[wotr_england_king.GetTitledFirstName]已无力独自统治王国，希望由我出面要求摄政。\n\n眼下正是发难的时机。我是顺势逼宫要求摄政，还是保持克制、忠于王室？"
+ wotr.0204.a: "出面要求摄政！"
+ wotr.0204.a.tt: "向英格兰国王正式提出摄政要求，并开启玫瑰战争局势。"
+ wotr.0204.b: "保持克制，暂不发难。"
+ wotr.0204.b.tt: "暂缓要求摄政，但约克宣称派系仍会解锁。"
+
+
+ # 0140 玩家追诉派首领主动发起无情议会
+ wotr.0140.t: "召开无情议会"
+ wotr.0140.desc: "贵族委员会已经掌控了伦敦，议会里到处都是等待我们发落的大贵族。[wotr_england_king.GetTitledFirstName]的近臣仍坐在宫廷高位上，而追诉派同盟正催我拿出指控名单。\n\n我是坚持以叛国罪弹劾这些近臣、迫使国王低头，还是就此收手、留一条后路？"
+ wotr.0140.a: "逐一审判国王的内阁！"
+ wotr.0140.a.tt: "依次审讯英格兰国王的每位内阁成员，决定处决、逮捕或释放。"
+ wotr.0140.b: "就此收手，不再追杀近臣。"
+
+ # 0141 逐个审判内阁成员
+ wotr.0141.t: "议会审判：[mp_accused_councillor.GetFirstNameNoTooltip]"
+ wotr.0141.desc: "卫兵将[mp_accused_councillor.GetTitledFirstName]押到了议会厅中央。作为[wotr_england_king.GetTitledFirstName]的内阁近臣，他在贵族委员会的指控名单上赫然在列。\n\n整个议会都在等我宣读对他的裁决。"
+ wotr.0141.a: "判处死刑，立刻行刑。"
+ wotr.0141.b: "收押入狱，严加看管。"
+ wotr.0141.c: "罪责尚轻，当庭释放。"
+
+ # 0142 英王收到无情议会审判结果
+ wotr.0142.t: "无情议会闭幕"
+ wotr.0142.desc: "[appellant_lead.GetTitledFirstName]和他的同盟在议会里逐一审讯了我的内阁成员，有人被送上断头台，有人被押入大牢，也有人侥幸获释。\n\n委员会总算散去了，但这笔屈辱我绝不会忘。"
+ wotr.0142.a: "我会记住这一天。"
+
+ # 0144 玩家兰开斯特当事人主动发起（侵犯合法权利 / 对外作战国内空虚）
+ wotr.0144.t.confiscated: "被夺走的兰开斯特"
+ wotr.0144.t.at_war: "空虚的英格兰"
+ wotr.0144.desc.confiscated: "[wotr_england_king.GetTitledFirstName]竟公然没收了兰开斯特的封地，侵犯我合法的继承权利。不少英格兰贵族同样担忧王室会如此对待自己，纷纷来信劝我站出来讨个公道。\n\n我是立刻主张王位权利、重夺失去的一切，还是暂缓发难、另寻时机？"
+ wotr.0144.desc.at_war: "[wotr_england_king.GetTitledFirstName]此刻正率军对外作战，英格兰国内防务空虚。几位对王室心怀不满的大贵族暗中联络我，催我趁国王抽不开身时出面发难。\n\n我是立刻主张王位权利、趁虚夺权，还是暂且按兵不动？"
+ wotr.0144.a: "讨回公道，主张我的王位权利！"
+ wotr.0144.a.tt: "立即获得英格兰王位强宣称并开启兰开斯特宣称派系；若你无地或已离国，将由对英王好感最低的直属封臣代为发起。"
+ wotr.0144.b: "暂缓发难，先稳住局面。"
+ wotr.0144.b.tt: "暂不立刻挑起派系发难，但仍保留你的英格兰王位强宣称并解锁兰开斯特宣称派系。"
+
+ # 0145 英王视角：追诉派贵族结成派系
+ wotr.0145.t: "追诉派结成"
+ wotr.0145.desc: "[appellant_lead.GetTitledFirstName]与几位大贵族暗中串联，连年轻的[lancaster_heir.GetTitledFirstName]也站在了他们一边。他们指责我的近臣贪腐误国，正在各郡招揽支持者。\n\n如今他们已经结成派系，恐怕很快就会向我发难。"
+ wotr.0145.desc.fallback: "[appellant_lead.GetTitledFirstName]与几位大贵族暗中串联，指责我的近臣贪腐误国，正在各郡招揽支持者。\n\n如今他们已经结成派系，恐怕很快就会向我发难。"
+ wotr.0145.a: "我会盯紧他们。"

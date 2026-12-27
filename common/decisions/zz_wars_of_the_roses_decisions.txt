@@ -1,0 +1,171 @@
+﻿# 约翰·鲍尔加入营地后解锁的罗拉德派决议（参照原版哈桑决议设计）
+
+wotr_spread_lollard_faith_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/fp3/fp3_decision_secret_faith.dds"
+	}
+	sort_order = 500
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 12
+		kingdom = 0
+		empire = 0
+		hegemony = 0
+	}
+
+	desc = wotr_spread_lollard_faith_decision_desc
+	selection_tooltip = wotr_spread_lollard_faith_decision_tooltip
+
+	cooldown = { months = 2 }
+
+	is_shown = {
+		is_landed = no
+		has_variable = wotr_lollard_decisions_unlocked
+		any_owned_story = {
+			type = story_wotr_wat_tyler_rebel
+		}
+	}
+
+	is_valid = {
+		domicile.domicile_location.county ?= {
+			OR = {
+				faith != faith:lollard
+				custom_tooltip = {
+					text = wotr_or_neighboring_county_tt
+					save_temporary_scope_as = county_check
+					any_neighboring_county = {
+						faith != faith:lollard
+						holder.top_liege = scope:county_check.holder.top_liege
+					}
+				}
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+	}
+
+	cost = { piety = 150 }
+
+	effect = {
+		domicile.domicile_location.county ?= {
+			if = {
+				limit = { faith != faith:lollard }
+				save_scope_as = location
+			}
+			else = {
+				save_temporary_scope_as = county_check
+				random_neighboring_county = {
+					limit = {
+						faith != faith:lollard
+						holder.top_liege = scope:county_check.holder.top_liege
+					}
+					save_scope_as = location
+				}
+			}
+		}
+		trigger_event = wotr.0120
+	}
+
+	ai_potential = {
+		has_variable = wotr_lollard_decisions_unlocked
+	}
+
+	ai_will_do = {
+		base = 80
+	}
+}
+
+wotr_incite_populace_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/fp3/antagonistic.dds"
+	}
+	sort_order = 500
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 12
+		kingdom = 0
+		empire = 0
+		hegemony = 0
+	}
+
+	desc = wotr_incite_populace_decision_desc
+	selection_tooltip = wotr_incite_populace_decision_tooltip
+
+	cooldown = { months = 2 }
+
+	is_shown = {
+		is_landed = no
+		has_variable = wotr_lollard_decisions_unlocked
+		any_owned_story = {
+			type = story_wotr_wat_tyler_rebel
+		}
+	}
+
+	is_valid = {
+		domicile.domicile_location.county ?= {
+			OR = {
+				NOR = {
+					has_county_modifier = wotr_lollard_populace_agitated_modifier
+					has_county_modifier = tougher_to_convert
+				}
+				custom_tooltip = {
+					text = wotr_or_neighboring_county_tt
+					save_temporary_scope_as = county_check
+					any_neighboring_county = {
+						NOR = {
+							has_county_modifier = wotr_lollard_populace_agitated_modifier
+							has_county_modifier = tougher_to_convert
+						}
+						holder.top_liege = scope:county_check.holder.top_liege
+					}
+				}
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+	}
+
+	cost = { prestige = 150 }
+
+	effect = {
+		domicile.domicile_location.county ?= {
+			if = {
+				limit = {
+					NOR = {
+						has_county_modifier = wotr_lollard_populace_agitated_modifier
+						has_county_modifier = tougher_to_convert
+					}
+				}
+				save_scope_as = location
+			}
+			else = {
+				save_temporary_scope_as = county_check
+				random_neighboring_county = {
+					limit = {
+						NOR = {
+							has_county_modifier = wotr_lollard_populace_agitated_modifier
+							has_county_modifier = tougher_to_convert
+						}
+						holder.top_liege = scope:county_check.holder.top_liege
+					}
+					save_scope_as = location
+				}
+			}
+		}
+		trigger_event = wotr.0121
+	}
+
+	ai_potential = {
+		has_variable = wotr_lollard_decisions_unlocked
+	}
+
+	ai_will_do = {
+		base = 80
+	}
+}

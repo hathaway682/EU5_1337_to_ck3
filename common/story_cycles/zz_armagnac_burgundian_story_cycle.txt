@@ -1,0 +1,181 @@
+﻿story_armagnac_burgundian = {
+	visible = yes
+	icon = {
+		reference = "gfx/interface/icons/story_cycles/story_icon_palace_politics.dds"
+	}
+	background = {
+		reference = "gfx/interface/illustrations/event_scenes/councilchamber.dds"
+	}
+	visualization = {
+		character = {
+			variable_name = ab_story_burgundian_leader
+			label = ab_story_burgundian_leader_label
+		}
+		character = {
+			variable_name = ab_story_armagnac_leader
+			label = ab_story_armagnac_leader_label
+		}
+	}
+	on_setup = {
+		if = {
+			limit = { exists = global_var:ab_burgundian_leader }
+			set_variable = { name = ab_story_burgundian_leader value = global_var:ab_burgundian_leader }
+		}
+		if = {
+			limit = { exists = global_var:ab_armagnac_leader }
+			set_variable = { name = ab_story_armagnac_leader value = global_var:ab_armagnac_leader }
+		}
+	}
+	on_end = {}
+	on_owner_death = {
+		if = {
+			limit = {
+				title:k_france.holder ?= {
+					is_alive = yes
+					NOT = { this = root.story_owner }
+				}
+			}
+			make_story_owner = title:k_france.holder
+		}
+		else_if = {
+			limit = { exists = title:k_france.current_heir }
+			make_story_owner = title:k_france.current_heir
+		}
+		else = { end_story = yes }
+	}
+
+	effect_group = {
+		days = 15
+		triggered_effect = {
+			trigger = { always = yes }
+			effect = {
+				if = {
+					limit = { exists = global_var:ab_burgundian_leader }
+					set_variable = { name = ab_story_burgundian_leader value = global_var:ab_burgundian_leader }
+				}
+				if = {
+					limit = { exists = global_var:ab_armagnac_leader }
+					set_variable = { name = ab_story_armagnac_leader value = global_var:ab_armagnac_leader }
+				}
+			}
+		}
+	}
+
+	# 争夺摄政权
+	effect_group = {
+		days = { 15 45 }
+		trigger = {
+			has_global_variable = ab_story_regency_pending
+			story_owner = {
+				this = title:k_france.holder
+				has_diarchy_type = regency
+			}
+		}
+		triggered_effect = {
+			trigger = { always = yes }
+			effect = {
+				remove_global_variable = ab_story_regency_pending
+				story_owner = { trigger_event = armagnac_burgundian.0003 }
+			}
+		}
+	}
+
+	# 在野领袖定期尝试发动真实谋杀密谋。
+	effect_group = {
+		days = 30
+		trigger = {
+			has_global_variable = ab_story_regency_decided
+			NOR = {
+				has_global_variable = ab_mediation_succeeded
+				has_global_variable = ab_assassination_event_fired
+				has_global_variable = ab_civil_war_active
+				has_global_variable = ab_montreau_bridge_triggered
+			}
+			global_var:ab_burgundian_leader ?= { is_alive = yes }
+			global_var:ab_armagnac_leader ?= { is_alive = yes }
+		}
+		triggered_effect = {
+			trigger = { always = yes }
+			effect = {
+				ab_story_resolve_murder_pair_effect = yes
+				# 两边均为 AI 时，保留原有延迟死亡，避免剧情停滞。
+				if = {
+					limit = {
+						scope:ab_story_regent ?= { is_ai = yes }
+						scope:ab_story_outsider ?= { is_ai = yes is_imprisoned = no }
+						OR = {
+							NOT = { var:ab_story_fallback_outsider ?= scope:ab_story_outsider }
+							NOT = { var:ab_story_fallback_regent ?= scope:ab_story_regent }
+						}
+					}
+					set_variable = { name = ab_story_fallback_outsider value = scope:ab_story_outsider }
+					set_variable = { name = ab_story_fallback_regent value = scope:ab_story_regent }
+					scope:ab_story_outsider = { save_scope_as = ab_fallback_assassin }
+					scope:ab_story_regent = {
+						trigger_event = {
+							id = armagnac_burgundian.0016
+							days = { 360 720 }
+						}
+					}
+				}
+				if = {
+					limit = {
+						exists = scope:ab_story_regent
+						scope:ab_story_outsider ?= {
+							is_imprisoned = no
+							can_start_scheme = { type = murder target_character = scope:ab_story_regent }
+						}
+					}
+					if = {
+						limit = { scope:ab_story_outsider = { is_ai = yes } }
+						scope:ab_story_outsider = {
+							ab_story_start_murder_scheme_effect = yes
+						}
+					}
+					else_if = {
+						limit = {
+							OR = {
+								NOT = { var:ab_story_prompted_outsider ?= scope:ab_story_outsider }
+								NOT = { var:ab_story_prompted_regent ?= scope:ab_story_regent }
+							}
+						}
+						set_variable = { name = ab_story_prompted_outsider value = scope:ab_story_outsider }
+						set_variable = { name = ab_story_prompted_regent value = scope:ab_story_regent }
+						scope:ab_story_outsider = { trigger_event = armagnac_burgundian.0030 }
+					}
+				}
+			}
+		}
+	}
+
+	# 内战结算后进入蒙特罗会谈。
+	effect_group = {
+		days = { 15 45 }
+		trigger = { has_global_variable = ab_story_bridge_pending }
+		triggered_effect = {
+			trigger = { always = yes }
+			effect = {
+				remove_global_variable = ab_story_bridge_pending
+				story_owner = {
+					ab_resolve_faction_leaders_effect = yes
+					trigger_event = armagnac_burgundian.0006
+				}
+			}
+		}
+	}
+
+	effect_group = {
+		days = 15
+		trigger = {
+			OR = {
+				NOT = { exists = situation:moh_hundred_years_war }
+				has_global_variable = ab_burgundy_defected
+				has_global_variable = ab_story_bridge_concluded
+			}
+		}
+		triggered_effect = {
+			trigger = { always = yes }
+			effect = { end_story = yes }
+		}
+	}
+}

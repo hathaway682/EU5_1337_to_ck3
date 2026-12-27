@@ -1,0 +1,124 @@
+# 按 EU5 1337 开局继承法补充四类特殊继承法（均跳过男爵领）：
+# - youngest_son_of_ruler -> 仅男性 + 幼子继承制（male_only_law + single_heir_succession_law_youngest）
+# - tanistry_elective -> 凯尔特选贤继承制头衔法（gaelic_elective_succession_law，仅公国及以上）
+# - tribal_matrilineal -> 仅女性（female_only_law）
+# - matrilineal_non_exclusive -> 女性优先（female_preference_law）
+on_game_start = {
+	on_actions = { zz_eu5_special_succession_laws_setup }
+}
+
+zz_eu5_special_succession_laws_setup = {
+	effect = {
+		# ===== 幼子继承制（youngest_son_of_ruler）=====
+		# RAW 拉瓦（d_eu5_raw）
+		character:raw_siemowit_ii_piast ?= {
+			if = {
+				limit = { is_alive = yes is_landed = yes highest_held_title_tier >= tier_county }
+				if = { limit = { NOT = { has_realm_law = male_only_law } } add_realm_law_skip_effects = male_only_law }
+				if = { limit = { NOT = { has_realm_law = single_heir_succession_law_youngest } } add_realm_law_skip_effects = single_heir_succession_law_youngest }
+			}
+		}
+
+		# ===== 凯尔特选贤继承制（tanistry_elective，仅公国及以上；排除伯爵领/男爵领与未登场的 GLY/MTH/AMH）=====
+		# CNN 康诺特
+		title:d_connaught ?= {
+			if = {
+				limit = {
+					exists = holder
+					NOT = { has_title_law = gaelic_elective_succession_law }
+				}
+				add_title_law = gaelic_elective_succession_law
+			}
+		}
+		# LEI 伦斯特
+		title:d_eu5_lei ?= {
+			if = {
+				limit = {
+					exists = holder
+					NOT = { has_title_law = gaelic_elective_succession_law }
+				}
+				add_title_law = gaelic_elective_succession_law
+			}
+		}
+		# MCM 芒斯特
+		title:d_munster ?= {
+			if = {
+				limit = {
+					exists = holder
+					NOT = { has_title_law = gaelic_elective_succession_law }
+				}
+				add_title_law = gaelic_elective_succession_law
+			}
+		}
+		# TYR 蒂龙
+		title:d_eu5_tyr ?= {
+			if = {
+				limit = {
+					exists = holder
+					NOT = { has_title_law = gaelic_elective_succession_law }
+				}
+				add_title_law = gaelic_elective_succession_law
+			}
+		}
+
+		# ===== 仅女性（tribal_matrilineal）=====
+		# HRL 哈尔拉（c_adal）
+		character:eu5_regent_hrl ?= {
+			if = {
+				limit = { is_alive = yes is_landed = yes highest_held_title_tier >= tier_county }
+				if = { limit = { NOT = { has_realm_law = female_only_law } } add_realm_law_skip_effects = female_only_law }
+			}
+		}
+		# GYO（c_gayogohono）
+		character:eu5_regent_gyo ?= {
+			if = {
+				limit = { is_alive = yes is_landed = yes highest_held_title_tier >= tier_county }
+				if = { limit = { NOT = { has_realm_law = female_only_law } } add_realm_law_skip_effects = female_only_law }
+			}
+		}
+		# KKA（c_adirondacks / c_kanienkehaka 等）
+		character:eu5_regent_kka ?= {
+			if = {
+				limit = { is_alive = yes is_landed = yes highest_held_title_tier >= tier_county }
+				if = { limit = { NOT = { has_realm_law = female_only_law } } add_realm_law_skip_effects = female_only_law }
+			}
+		}
+		# ONN（c_onondowaga）
+		character:eu5_regent_onn ?= {
+			if = {
+				limit = { is_alive = yes is_landed = yes highest_held_title_tier >= tier_county }
+				if = { limit = { NOT = { has_realm_law = female_only_law } } add_realm_law_skip_effects = female_only_law }
+			}
+		}
+		# ONO（c_onondagega）
+		character:eu5_regent_ono ?= {
+			if = {
+				limit = { is_alive = yes is_landed = yes highest_held_title_tier >= tier_county }
+				if = { limit = { NOT = { has_realm_law = female_only_law } } add_realm_law_skip_effects = female_only_law }
+			}
+		}
+		# ONY（c_onyotaaka / c_oswegatchie）
+		character:eu5_regent_ony ?= {
+			if = {
+				limit = { is_alive = yes is_landed = yes highest_held_title_tier >= tier_county }
+				if = { limit = { NOT = { has_realm_law = female_only_law } } add_realm_law_skip_effects = female_only_law }
+			}
+		}
+
+		# ===== 女性优先（matrilineal_non_exclusive；排除男爵领 MLK / b_moloka_i）=====
+		# ALO 阿洛迪亚（k_eu5_alo）
+		character:eu5_regent_alo ?= {
+			if = {
+				limit = { is_alive = yes is_landed = yes highest_held_title_tier >= tier_county }
+				if = { limit = { NOT = { has_realm_law = female_preference_law } } add_realm_law_skip_effects = female_preference_law }
+			}
+		}
+		# MAK 马库里亚（k_eu5_mak）
+		character:mak_al_amir_abi ?= {
+			if = {
+				limit = { is_alive = yes is_landed = yes highest_held_title_tier >= tier_county }
+				if = { limit = { NOT = { has_realm_law = female_preference_law } } add_realm_law_skip_effects = female_preference_law }
+			}
+		}
+	}
+}

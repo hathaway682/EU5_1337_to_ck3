@@ -4044,8 +4044,8 @@ d_finland = {
 }
 
 d_gwynedd = {
-	1337.1.1 = { liege = k_england }
-	1337.4.1 = { holder = eng_edward_the_black_prince government = feudal_government }
+	# [WA01 A14 A15] 黑太子至 1343 年才受封威尔士亲王，撤销用于模拟该身份的名义公爵头衔（保留康沃尔与切斯特）。
+	1337.4.1 = { holder = 0 }
 }
 
 d_iceland = {
@@ -4799,6 +4799,7 @@ d_brittany = {
 	}
 	1337.4.1 = {
 		government = feudal_government
+		succession_laws = { male_only_law }
 	}
 }
 
@@ -4945,13 +4946,6 @@ d_champa = {
 	1337.4.1 = {
 		holder = cha_jaya_ananda
 		government = mandala_government
-	}
-}
-
-d_champagne = {
-	1337.4.1 = {
-		holder = fra_philip_vi_valois
-		government = feudal_government
 	}
 }
 
@@ -5266,6 +5260,42 @@ d_guyenne = {
 	}
 }
 
+d_gascony = {
+	1137.7.25 = {
+		holder = fra_louis_vii_capet
+	}
+	1152.3.21 = {
+		holder = eng_henry_ii_curtmantle
+	}
+	1189.9.3 = {
+		holder = eng_richard_i_lionheart
+	}
+	1196.1.1 = {
+		holder = ogk_otto_iv_welf
+	}
+	1198.6.9 = {
+		holder = eng_richard_i_lionheart
+	}
+	1199.5.27 = {
+		holder = eng_john_lackland
+	}
+	1216.10.28 = {
+		holder = eng_henry_iii
+	}
+	1272.11.20 = {
+		holder = eng_edward_i
+	}
+	1306.4.7 = {
+		holder = eng_edward_ii
+	}
+	1325.9.10 = {
+		holder = eng_edward_iii
+	}
+	1337.4.1 = {
+		holder = 0
+	}
+}
+
 d_et_aquileia = {
 	1273.12.21 = {
 		holder = aqu_raimondo_della_torre
@@ -5332,7 +5362,7 @@ d_eu5_bij = {
 	}
 }
 
-d_eu5_bou = {
+d_bourbon = {
 	1228.7.18 = {
 		holder = bou_archambaud_viii_bourbon
 	}
@@ -5494,6 +5524,14 @@ d_connaught = {
 	}
 	1337.4.1 = {
 		government = tribal_government
+	}
+}
+
+d_cornwall = {
+	1337.1.1 = { liege = k_england }
+	1337.4.1 = {
+		holder = eng_edward_the_black_prince
+		government = feudal_government
 	}
 }
 
@@ -6633,7 +6671,7 @@ d_west_kongo = {
 	}
 }
 
-k_wales = {
+d_wales = {
 	1337.1.1 = {
 		holder = eng_edward_iii
 	}
@@ -7180,6 +7218,14 @@ d_kursk = {
 	}
 }
 
+d_lancaster = {
+	1337.1.1 = { liege = k_england }
+	1337.4.1 = {
+		holder = eng_henry_lancaster
+		government = feudal_government
+	}
+}
+
 d_languedoc = {
 	1337.4.1 = {
 		holder = fra_philip_vi_valois
@@ -7218,7 +7264,7 @@ d_leinster = {
 		holder = eng_edward_iii
 	}
 	1337.4.1 = {
-		government = feudal_government
+		holder = 0
 	}
 }
 
@@ -7487,8 +7533,7 @@ d_middle_amur = {
 
 d_midlands = {
 	1337.4.1 = {
-		holder = eng_edward_iii
-		government = feudal_government
+		holder = 0
 	}
 }
 
@@ -7667,8 +7712,7 @@ d_north_portugal = {
 
 d_northumbria = {
 	1337.4.1 = {
-		holder = eng_edward_iii
-		government = feudal_government
+		holder = 0
 	}
 }
 
@@ -7717,8 +7761,7 @@ d_podolia = {
 
 d_poitou = {
 	1337.4.1 = {
-		holder = fra_philip_vi_valois
-		government = feudal_government
+		holder = 0
 	}
 }
 
@@ -8838,10 +8881,8 @@ d_wallachia = {
 }
 
 d_west_country = {
-	1337.1.1 = { liege = k_england }
 	1337.4.1 = {
-		holder = eng_edward_the_black_prince
-		government = feudal_government
+		holder = 0
 	}
 }
 
@@ -9323,12 +9364,13 @@ c_agder = {
 }
 
 c_agenais = {
+	1337.1.1 = { liege = k_france }
 	1337.4.1 = {
 		change_prosperity_level = 24
 	}
 	1337.4.1 = {
-		holder = fra_philip_vi_valois
-		government = feudal_government
+		holder = mb_fra_amanieu_farges
+		government = ecclesiastical_government
 	}
 }
 
@@ -10135,11 +10177,12 @@ c_amhara = {
 }
 
 c_amienois = {
+	1337.1.1 = { liege = k_france }
 	1337.4.1 = {
 		change_prosperity_level = 25
 	}
 	1337.4.1 = {
-		holder = fra_philip_vi_valois
+		holder = mb_fra_eudes_amiens
 		government = feudal_government
 	}
 }
@@ -10540,7 +10583,7 @@ c_antrim = {
 		holder = uls_william_donn_de_burgh_3rd_earl_ulster
 	}
 	1337.1.1 = {
-		liege = d_leinster
+		liege = d_ireland_lordship
 	}
 	1337.4.1 = {
 		change_prosperity_level = 18
@@ -12751,11 +12794,12 @@ c_bayuda = {
 }
 
 c_bazadais = {
+	1337.1.1 = { liege = d_guyenne }
 	1337.4.1 = {
 		change_prosperity_level = 22
 	}
 	1337.4.1 = {
-		holder = fra_philip_vi_valois
+		holder = aqn_bernard_ezi_v_albret
 		government = feudal_government
 	}
 }
@@ -12817,11 +12861,13 @@ c_bearn_bigorre = {
 }
 
 c_beaujolais = {
+	# [FR03 A05 A06] 博热领主爱德华一世（替换错挂的欧塞尔伯爵）。
+	1337.1.1 = { liege = k_france }
 	1337.4.1 = {
 		change_prosperity_level = 22
 	}
 	1337.4.1 = {
-		holder = fra_philip_vi_valois
+		holder = uk1337_edouard_i_beaujeu
 		government = feudal_government
 	}
 }
@@ -13152,12 +13198,12 @@ c_bergisches_land = {
 }
 
 c_berkshire = {
-	1337.1.1 = { liege = k_england }
+	# [EN04] 保留爱德华三世直辖，移除冗余 liege = k_england。
 	1337.4.1 = {
 		change_prosperity_level = 24
 	}
 	1337.4.1 = {
-		holder = eng_laurence_hastings_1st_earl_of_pembroke
+		holder = eng_edward_iii
 		government = feudal_government
 	}
 }
@@ -14209,7 +14255,7 @@ c_brecon = {
 		holder = eng_roger_mortimer_1st_earl_of_march
 	}
 	1337.1.1 = {
-		liege = k_wales
+		liege = d_wales
 	}
 	1337.4.1 = {
 		change_prosperity_level = 13
@@ -14280,11 +14326,12 @@ c_bresta = {
 }
 
 c_brie_champenois = {
+	1337.1.1 = { liege = k_france }
 	1337.4.1 = {
 		change_prosperity_level = 24
 	}
 	1337.4.1 = {
-		holder = fra_philip_vi_valois
+		holder = mb_fra_ansel_joinville
 		government = feudal_government
 	}
 }
@@ -15432,11 +15479,12 @@ c_chamdo = {
 }
 
 c_champagne = {
+	1337.1.1 = { liege = k_france }
 	1337.4.1 = {
 		change_prosperity_level = 26
 	}
 	1337.4.1 = {
-		holder = fra_philip_vi_valois
+		holder = mb_fra_ansel_joinville
 		government = feudal_government
 	}
 }
@@ -16810,11 +16858,12 @@ c_columbia_plateau = {
 }
 
 c_combraille = {
+	1337.1.1 = { liege = k_france }
 	1337.4.1 = {
 		change_prosperity_level = 21
 	}
 	1337.4.1 = {
-		holder = fra_philip_vi_valois
+		holder = auv_jeanne_auvergne
 		government = feudal_government
 	}
 }
@@ -17048,19 +17097,19 @@ c_cork = {
 
 c_cornouaille = {
 	1337.1.1 = {
-		liege = k_france
+		liege = d_brittany
 	}
 	1337.4.1 = {
 		change_prosperity_level = 26
 	}
 	1337.4.1 = {
-		holder = bri_yann_iii_dreux
+		holder = mb_bri_jean_cornouaille
 		government = feudal_government
 	}
 }
 
 c_cornwall = {
-	1337.1.1 = { liege = d_west_country }
+	1337.1.1 = { liege = d_cornwall }
 	1337.4.1 = {
 		change_prosperity_level = 26
 	}
@@ -17918,7 +17967,7 @@ c_deheubarth = {
 		holder = eng_james_audley_2nd_baron_audley
 	}
 	1337.1.1 = {
-		liege = k_wales
+		liege = d_wales
 	}
 	1337.4.1 = {
 		change_prosperity_level = 21
@@ -18059,6 +18108,7 @@ c_derajat = {
 }
 
 c_derbyshire = {
+	# [EN01 A12] 1337 年 3 月格罗斯蒙特的亨利获封德比伯爵。
 	1337.1.1 = { liege = k_england }
 	1337.1.1 = {
 	}
@@ -18066,7 +18116,7 @@ c_derbyshire = {
 		change_prosperity_level = 22
 	}
 	1337.4.1 = {
-		holder = mb_eng_reginald_cobham
+		holder = eng_henry_grosmont
 		government = feudal_government
 	}
 }
@@ -18644,7 +18694,7 @@ c_dosso = {
 
 c_down = {
 	1337.1.1 = {
-		liege = d_leinster
+		liege = d_ireland_lordship
 	}
 	1337.4.1 = {
 		change_prosperity_level = 13
@@ -20729,11 +20779,12 @@ c_gelderland = {
 }
 
 c_gevaudan = {
+	1337.1.1 = { liege = k_france }
 	1337.4.1 = {
 		change_prosperity_level = 18
 	}
 	1337.4.1 = {
-		holder = fra_philip_vi_valois
+		holder = mb_fra_bertrand_gevaudan
 		government = feudal_government
 	}
 }
@@ -20840,7 +20891,7 @@ c_girona = {
 
 c_glamorgan = {
 	1337.1.1 = {
-		liege = k_wales
+		liege = d_wales
 	}
 	1337.4.1 = {
 		change_prosperity_level = 17
@@ -20867,6 +20918,7 @@ c_glogow = {
 }
 
 c_gloucestershire = {
+	# [EN03 A12 A13] 1337 年 3 月休·奥德利获封格洛斯特伯爵。
 	1337.1.1 = { liege = k_england }
 	1337.1.1 = {
 	}
@@ -20874,7 +20926,7 @@ c_gloucestershire = {
 		change_prosperity_level = 28
 	}
 	1337.4.1 = {
-		holder = mb_eng_thomas_berkeley
+		holder = uk1337_hugh_audley_gloucester
 		government = feudal_government
 	}
 }
@@ -21878,14 +21930,15 @@ c_gwiriko = {
 }
 
 c_gwynedd = {
-	1337.1.1 = { liege = d_gwynedd }
+	# 模拟切斯特在北威尔士的权益，由黑太子直接持有并挂在 d_cornwall 下。
+	1337.1.1 = { liege = d_cornwall }
 	1337.1.1 = {
 	}
 	1337.4.1 = {
 		change_prosperity_level = 18
 	}
 	1337.4.1 = {
-		holder = eng_william_montague
+		holder = eng_edward_the_black_prince
 		government = feudal_government
 	}
 }
@@ -22243,13 +22296,14 @@ c_hamid = {
 }
 
 c_hampshire = {
+	# 1333-1345 年温彻斯特主教亚当·奥尔顿（MB+ 129081，神权制），缓解英王直辖。
 	1337.1.1 = { liege = k_england }
 	1337.4.1 = {
 		change_prosperity_level = 28
 	}
 	1337.4.1 = {
-		holder = eng_hugh_le_despenser
-		government = feudal_government
+		holder = mb_eng_adam_orleton
+		government = ecclesiastical_government
 	}
 }
 
@@ -29282,11 +29336,13 @@ c_limerick = {
 }
 
 c_limousin = {
+	# [FR04 A07 A24] 让娜自 1331 年持有利摩日子爵位。
+	1337.1.1 = { liege = k_france }
 	1337.4.1 = {
 		change_prosperity_level = 20
 	}
 	1337.4.1 = {
-		holder = fra_philip_vi_valois
+		holder = bri_janed_penthievre
 		government = feudal_government
 	}
 }
@@ -29685,11 +29741,12 @@ c_lower_auvergne = {
 }
 
 c_lower_berry = {
+	1337.1.1 = { liege = k_france }
 	1337.4.1 = {
 		change_prosperity_level = 21
 	}
 	1337.4.1 = {
-		holder = fra_philip_vi_valois
+		holder = mb_fra_humbert_thoire
 		government = feudal_government
 	}
 }
@@ -30027,11 +30084,12 @@ c_lower_pangani = {
 }
 
 c_lower_poitou = {
+	1337.1.1 = { liege = k_france }
 	1337.4.1 = {
 		change_prosperity_level = 21
 	}
 	1337.4.1 = {
-		holder = fra_philip_vi_valois
+		holder = fra_louis_i_thouars
 		government = feudal_government
 	}
 }
@@ -35297,11 +35355,12 @@ c_nimiipuu = {
 }
 
 c_nimois = {
+	1337.1.1 = { liege = k_france }
 	1337.4.1 = {
 		change_prosperity_level = 27
 	}
 	1337.4.1 = {
-		holder = fra_philip_vi_valois
+		holder = mb_fra_robert_uzes
 		government = feudal_government
 	}
 }
@@ -35689,8 +35748,8 @@ c_north_dalmatia = {
 		change_prosperity_level = 17
 	}
 	1337.4.1 = {
-		holder = hun_karoly_robert
-		government = feudal_government
+		holder = ven_francesco_dandolo
+		government = republic_government
 	}
 }
 
@@ -38801,11 +38860,12 @@ c_perm = {
 }
 
 c_perthois = {
+	1337.1.1 = { liege = k_france }
 	1337.4.1 = {
 		change_prosperity_level = 22
 	}
 	1337.4.1 = {
-		holder = fra_philip_vi_valois
+		holder = fra_jean_chatillon
 		government = feudal_government
 	}
 }
@@ -39305,13 +39365,13 @@ c_plock = {
 
 c_ploermel = {
 	1337.1.1 = {
-		liege = k_france
+		liege = d_brittany
 	}
 	1337.4.1 = {
 		change_prosperity_level = 23
 	}
 	1337.4.1 = {
-		holder = bri_yann_iii_dreux
+		holder = mb_bri_guillaume_rieux
 		government = feudal_government
 	}
 }
@@ -39615,7 +39675,7 @@ c_powys = {
 		holder = eng_john_de_charlton_1st_baron_charlton
 	}
 	1337.1.1 = {
-		liege = k_wales
+		liege = d_wales
 	}
 	1337.4.1 = {
 		change_prosperity_level = 13
@@ -40335,11 +40395,12 @@ c_quanzhou_guangxi = {
 }
 
 c_quercy = {
+	1337.1.1 = { liege = k_france }
 	1337.4.1 = {
 		change_prosperity_level = 22
 	}
 	1337.4.1 = {
-		holder = fra_philip_vi_valois
+		holder = mb_fra_rossolin_quercy
 		government = feudal_government
 	}
 }
@@ -40838,12 +40899,13 @@ c_rekohu = {
 }
 
 c_remois = {
+	1337.1.1 = { liege = k_france }
 	1337.4.1 = {
 		change_prosperity_level = 24
 	}
 	1337.4.1 = {
-		holder = fra_philip_vi_valois
-		government = feudal_government
+		holder = mbplus_clergy_91186
+		government = ecclesiastical_government
 	}
 }
 
@@ -41188,11 +41250,12 @@ c_romagna = {
 }
 
 c_roman_flanders = {
+	1337.1.1 = { liege = d_flanders }
 	1337.4.1 = {
 		change_prosperity_level = 30
 	}
 	1337.4.1 = {
-		holder = fra_philip_vi_valois
+		holder = fla_louis_i_dampierre
 		government = feudal_government
 	}
 }
@@ -47053,11 +47116,12 @@ c_thien_truong = {
 }
 
 c_thierache = {
+	1337.1.1 = { liege = k_france }
 	1337.4.1 = {
 		change_prosperity_level = 22
 	}
 	1337.4.1 = {
-		holder = fra_philip_vi_valois
+		holder = fra_guillaume_ii_coucy
 		government = feudal_government
 	}
 }
@@ -47893,11 +47957,12 @@ c_toulousain = {
 }
 
 c_touraine = {
+	1337.1.1 = { liege = d_anjou }
 	1337.4.1 = {
 		change_prosperity_level = 28
 	}
 	1337.4.1 = {
-		holder = fra_philip_vi_valois
+		holder = mb_fra_eschivard_preuilly
 		government = feudal_government
 	}
 }
@@ -47971,13 +48036,13 @@ c_trebizond = {
 
 c_tregor = {
 	1337.1.1 = {
-		liege = k_france
+		liege = d_brittany
 	}
 	1337.4.1 = {
 		change_prosperity_level = 26
 	}
 	1337.4.1 = {
-		holder = bri_yann_iii_dreux
+		holder = mb_bri_marguerite_penthievre
 		government = feudal_government
 	}
 }
@@ -49764,11 +49829,12 @@ c_upper_pangani = {
 }
 
 c_upper_poitou = {
+	1337.1.1 = { liege = k_france }
 	1337.4.1 = {
 		change_prosperity_level = 24
 	}
 	1337.4.1 = {
-		holder = fra_philip_vi_valois
+		holder = bou_louis_i_bourbon
 		government = feudal_government
 	}
 }
@@ -50440,13 +50506,13 @@ c_vangash = {
 
 c_vannetais = {
 	1337.1.1 = {
-		liege = k_france
+		liege = d_brittany
 	}
 	1337.4.1 = {
 		change_prosperity_level = 25
 	}
 	1337.4.1 = {
-		holder = bri_yann_iii_dreux
+		holder = mb_bri_olivier_rohan
 		government = feudal_government
 	}
 }
@@ -50701,11 +50767,12 @@ c_verkh_chebula = {
 }
 
 c_vermandois = {
+	1337.1.1 = { liege = k_france }
 	1337.4.1 = {
 		change_prosperity_level = 23
 	}
 	1337.4.1 = {
-		holder = fra_philip_vi_valois
+		holder = fra_enguerrand_vi_coucy
 		government = feudal_government
 	}
 }
@@ -52393,12 +52460,13 @@ c_willimapu = {
 }
 
 c_wiltshire = {
+	# [EN02 A12 A16] 1337 年 3 月蒙塔古获封索尔兹伯里伯爵（爱丽丝仍持林肯郡）；直属英王并纳入宫廷监察。
 	1337.1.1 = { liege = k_england }
 	1337.4.1 = {
 		change_prosperity_level = 22
 	}
 	1337.4.1 = {
-		holder = mb_eng_alice_de_lacy
+		holder = eng_william_montague
 		government = feudal_government
 	}
 }

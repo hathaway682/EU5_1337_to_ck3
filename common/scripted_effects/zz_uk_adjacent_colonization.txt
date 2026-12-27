@@ -1,0 +1,69 @@
+﻿# Character scope; settle one county immediately, without creating a project or duchy title.
+uk_colonize_adjacent_county_effect = {
+	save_scope_as = uk_adjacent_colonizer
+	government_type ?= { save_scope_as = uk_adjacent_original_government }
+	create_title_and_vassal_change = {
+		type = returned
+		save_scope_as = uk_adjacent_title_change
+	}
+	$COUNTY$ = {
+		change_title_holder = {
+			holder = scope:uk_adjacent_colonizer
+			change = scope:uk_adjacent_title_change
+			government_base = scope:uk_adjacent_colonizer
+			take_baronies = yes
+		}
+		set_county_culture = scope:uk_adjacent_colonizer.culture
+		set_county_faith = scope:uk_adjacent_colonizer.faith
+		generate_coa = yes
+
+		# Match Colonial Enterprise: convert before resolving title gain,
+		# or wilderness_on_title_gain will return the county to wilderness.
+		every_county_province = {
+			if = {
+				limit = { has_holding_type = wilderness_holding is_county_capital = yes }
+				holding_district ?= { if = { limit = { has_building = killing_cold } remove_building = killing_cold } }
+				every_built_regular_district = { if = { limit = { has_building = killing_cold } remove_building = killing_cold } }
+				holding_district ?= { if = { limit = { has_building = flooded_lands } remove_building = flooded_lands } }
+				every_built_regular_district = { if = { limit = { has_building = flooded_lands } remove_building = flooded_lands } }
+				holding_district ?= { if = { limit = { has_building = bandit_camps } remove_building = bandit_camps } }
+				every_built_regular_district = { if = { limit = { has_building = bandit_camps } remove_building = bandit_camps } }
+				holding_district ?= { if = { limit = { has_building = beast_dens } remove_building = beast_dens } }
+				every_built_regular_district = { if = { limit = { has_building = beast_dens } remove_building = beast_dens } }
+				holding_district ?= { if = { limit = { has_building = dense_growth } remove_building = dense_growth } }
+				every_built_regular_district = { if = { limit = { has_building = dense_growth } remove_building = dense_growth } }
+				holding_district ?= { if = { limit = { has_building = scree_slopes } remove_building = scree_slopes } }
+				every_built_regular_district = { if = { limit = { has_building = scree_slopes } remove_building = scree_slopes } }
+				if = {
+					limit = { scope:uk_adjacent_colonizer.capital_province ?= { has_holding_type = tribal_holding } }
+					set_holding_type = tribal_holding
+				}
+				else_if = {
+					limit = { scope:uk_adjacent_colonizer.capital_province ?= { has_holding_type = nomad_holding } }
+					set_holding_type = nomad_holding
+				}
+				else_if = {
+					limit = { scope:uk_adjacent_colonizer.capital_province ?= { has_holding_type = city_holding } }
+					set_holding_type = city_holding
+				}
+				else_if = {
+					limit = { scope:uk_adjacent_colonizer.capital_province ?= { has_holding_type = temple_holding } }
+					set_holding_type = temple_holding
+				}
+				else = { set_holding_type = castle_holding }
+			}
+			else_if = {
+				limit = { has_holding_type = wilderness_holding is_county_capital = no }
+				remove_holding = yes
+			}
+		}
+	}
+	resolve_title_and_vassal_change = scope:uk_adjacent_title_change
+	if = {
+		limit = {
+			exists = scope:uk_adjacent_original_government
+			NOT = { government_type ?= scope:uk_adjacent_original_government }
+		}
+		change_government = scope:uk_adjacent_original_government
+	}
+}

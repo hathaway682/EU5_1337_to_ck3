@@ -1,0 +1,91 @@
+# 开局授予神圣罗马帝国伯爵及以上直属自由市封臣「自由市权利」（republic_government_free_city_granted）
+# 名单依据 EU5 1337 15_international_organizations.txt 的 free_city 成员（仅限模组内伯爵及以上且直属 e_hre 的共和国封臣）
+on_game_start = {
+	on_actions = { zz_eu5_hre_free_cities_setup }
+}
+
+zz_eu5_hre_free_cities_setup = {
+	effect = {
+		if = {
+			limit = {
+				exists = title:e_hre.holder
+				title:e_hre.holder = {
+					gdp_can_have_free_cities_trigger = yes
+				}
+			}
+			title:e_hre.holder = {
+				save_scope_as = hre_emperor
+			}
+			# LUB 吕贝克
+			title:c_lubeck.holder ?= {
+				if = {
+					limit = {
+						is_alive = yes
+						liege ?= scope:hre_emperor
+						government_has_flag = government_is_republic
+						highest_held_title_tier >= tier_county
+						highest_held_title_tier < tier_kingdom
+						NOT = { vassal_contract_has_flag = free_city_obligation }
+					}
+					vassal_contract_set_obligation_level = { type = republic_government_free_city level = republic_government_free_city_granted }
+				}
+			}
+			# KNZ 康斯坦茨
+			title:c_hegau.holder ?= {
+				if = {
+					limit = {
+						is_alive = yes
+						liege ?= scope:hre_emperor
+						government_has_flag = government_is_republic
+						highest_held_title_tier >= tier_county
+						highest_held_title_tier < tier_kingdom
+						NOT = { vassal_contract_has_flag = free_city_obligation }
+					}
+					vassal_contract_set_obligation_level = { type = republic_government_free_city level = republic_government_free_city_granted }
+				}
+			}
+			# BRN 伯尔尼
+			title:c_bern.holder ?= {
+				if = {
+					limit = {
+						is_alive = yes
+						liege ?= scope:hre_emperor
+						government_has_flag = government_is_republic
+						highest_held_title_tier >= tier_county
+						highest_held_title_tier < tier_kingdom
+						NOT = { vassal_contract_has_flag = free_city_obligation }
+					}
+					vassal_contract_set_obligation_level = { type = republic_government_free_city level = republic_government_free_city_granted }
+				}
+			}
+			# ZUR 苏黎世
+			title:c_thurgau.holder ?= {
+				if = {
+					limit = {
+						is_alive = yes
+						liege ?= scope:hre_emperor
+						government_has_flag = government_is_republic
+						highest_held_title_tier >= tier_county
+						highest_held_title_tier < tier_kingdom
+						NOT = { vassal_contract_has_flag = free_city_obligation }
+					}
+					vassal_contract_set_obligation_level = { type = republic_government_free_city level = republic_government_free_city_granted }
+				}
+			}
+			# CFC 科尔马
+			title:c_upper_alsace.holder ?= {
+				if = {
+					limit = {
+						is_alive = yes
+						liege ?= scope:hre_emperor
+						government_has_flag = government_is_republic
+						highest_held_title_tier >= tier_county
+						highest_held_title_tier < tier_kingdom
+						NOT = { vassal_contract_has_flag = free_city_obligation }
+					}
+					vassal_contract_set_obligation_level = { type = republic_government_free_city level = republic_government_free_city_granted }
+				}
+			}
+		}
+	}
+}
