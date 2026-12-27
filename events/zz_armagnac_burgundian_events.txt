@@ -188,10 +188,7 @@ armagnac_burgundian.0002 = {
 
 	option = {
 		name = armagnac_burgundian.0002.a
-		trigger_event = {
-			id = armagnac_burgundian.0003
-			days = { 30 60 }
-		}
+		ab_start_regency_story_effect = yes
 	}
 }
 
@@ -259,36 +256,6 @@ armagnac_burgundian.0003 = {
 						target = scope:armagnac_leader.house
 						level = feud
 						description = ab_house_feud_desc
-					}
-				}
-			}
-			hidden_effect = {
-				if = {
-					limit = {
-						scope:burgundian_leader = {
-							is_ai = yes
-							is_alive = yes
-							is_imprisoned = no
-							can_start_scheme = { type = murder target_character = scope:armagnac_leader }
-						}
-					}
-					scope:burgundian_leader = {
-						start_scheme = { type = murder target_character = scope:armagnac_leader }
-					}
-				}
-				if = {
-					limit = {
-						scope:armagnac_leader = {
-							is_ai = yes
-							is_alive = yes
-						}
-					}
-					scope:burgundian_leader = { save_scope_as = ab_fallback_assassin }
-					scope:armagnac_leader = {
-						trigger_event = {
-							id = armagnac_burgundian.0016
-							days = { 360 720 }
-						}
 					}
 				}
 			}
@@ -371,36 +338,6 @@ armagnac_burgundian.0003 = {
 						target = scope:burgundian_leader.house
 						level = feud
 						description = ab_house_feud_desc
-					}
-				}
-			}
-			hidden_effect = {
-				if = {
-					limit = {
-						scope:armagnac_leader = {
-							is_ai = yes
-							is_alive = yes
-							is_imprisoned = no
-							can_start_scheme = { type = murder target_character = scope:burgundian_leader }
-						}
-					}
-					scope:armagnac_leader = {
-						start_scheme = { type = murder target_character = scope:burgundian_leader }
-					}
-				}
-				if = {
-					limit = {
-						scope:burgundian_leader = {
-							is_ai = yes
-							is_alive = yes
-						}
-					}
-					scope:armagnac_leader = { save_scope_as = ab_fallback_assassin }
-					scope:burgundian_leader = {
-						trigger_event = {
-							id = armagnac_burgundian.0016
-							days = { 360 720 }
-						}
 					}
 				}
 			}
@@ -564,36 +501,6 @@ armagnac_burgundian.0003 = {
 									}
 								}
 							}
-							hidden_effect = {
-								if = {
-									limit = {
-										scope:armagnac_leader = {
-											is_ai = yes
-											is_alive = yes
-											is_imprisoned = no
-											can_start_scheme = { type = murder target_character = scope:burgundian_leader }
-										}
-									}
-									scope:armagnac_leader = {
-										start_scheme = { type = murder target_character = scope:burgundian_leader }
-									}
-								}
-								if = {
-									limit = {
-										scope:burgundian_leader = {
-											is_ai = yes
-											is_alive = yes
-										}
-									}
-									scope:armagnac_leader = { save_scope_as = ab_fallback_assassin }
-									scope:burgundian_leader = {
-										trigger_event = {
-											id = armagnac_burgundian.0016
-											days = { 360 720 }
-										}
-									}
-								}
-							}
 						}
 						else = {
 							scope:burgundian_leader = {
@@ -616,36 +523,6 @@ armagnac_burgundian.0003 = {
 										target = scope:armagnac_leader.house
 										level = feud
 										description = ab_house_feud_desc
-									}
-								}
-							}
-							hidden_effect = {
-								if = {
-									limit = {
-										scope:burgundian_leader = {
-											is_ai = yes
-											is_alive = yes
-											is_imprisoned = no
-											can_start_scheme = { type = murder target_character = scope:armagnac_leader }
-										}
-									}
-									scope:burgundian_leader = {
-										start_scheme = { type = murder target_character = scope:armagnac_leader }
-									}
-								}
-								if = {
-									limit = {
-										scope:armagnac_leader = {
-											is_ai = yes
-											is_alive = yes
-										}
-									}
-									scope:burgundian_leader = { save_scope_as = ab_fallback_assassin }
-									scope:armagnac_leader = {
-										trigger_event = {
-											id = armagnac_burgundian.0016
-											days = { 360 720 }
-										}
 									}
 								}
 							}
@@ -731,6 +608,9 @@ armagnac_burgundian.0003 = {
 		}
 
 		ai_chance = { base = 10 }
+	}
+	after = {
+		set_global_variable = { name = ab_story_regency_decided value = yes }
 	}
 }
 
@@ -1225,6 +1105,9 @@ armagnac_burgundian.0006 = {
 
 		ai_chance = { base = 30 }
 	}
+	after = {
+		set_global_variable = { name = ab_story_bridge_concluded value = yes }
+	}
 }
 
 # 0007 — 英王视角：法兰西两派内讧（乘虚而入）
@@ -1560,7 +1443,27 @@ armagnac_burgundian.0016 = {
 		has_global_variable = ab_civil_war_started
 		NOT = { has_global_variable = ab_assassination_event_fired }
 		NOT = { has_global_variable = ab_civil_war_active }
-		title:k_france.holder ?= { is_alive = yes }
+		title:k_france.holder ?= {
+			is_alive = yes
+			has_diarchy_type = regency
+			diarch = root
+		}
+		NOT = { has_global_variable = ab_mediation_succeeded }
+		scope:ab_fallback_assassin ?= {
+			is_alive = yes
+			is_ai = yes
+			is_imprisoned = no
+			OR = {
+				AND = {
+					this = global_var:ab_burgundian_leader
+					root = global_var:ab_armagnac_leader
+				}
+				AND = {
+					this = global_var:ab_armagnac_leader
+					root = global_var:ab_burgundian_leader
+				}
+			}
+		}
 	}
 
 	immediate = {
@@ -2184,5 +2087,42 @@ armagnac_burgundian.0029 = {
 		custom_tooltip = armagnac_burgundian.0029.b.tt
 		add_prestige = -50
 		set_global_variable = { name = ab_regency_cb_unlocked value = yes }
+	}
+}
+
+
+# 0030 — 在野领袖决定是否发动谋杀密谋
+armagnac_burgundian.0030 = {
+	type = character_event
+	title = armagnac_burgundian.0030.t
+	desc = armagnac_burgundian.0030.desc
+	theme = intrigue
+	override_background = { reference = council_chamber }
+	left_portrait = {
+		character = root
+		animation = pondering
+	}
+	right_portrait = {
+		character = scope:ab_story_regent
+		animation = disapproval
+	}
+	trigger = {
+		is_alive = yes
+		is_imprisoned = no
+		is_ai = no
+		NOT = { has_global_variable = ab_mediation_succeeded }
+		NOT = { has_global_variable = ab_assassination_event_fired }
+		title:k_france.holder ?= {
+			has_diarchy_type = regency
+			diarch = scope:ab_story_regent
+		}
+		can_start_scheme = { type = murder target_character = scope:ab_story_regent }
+	}
+	option = {
+		name = armagnac_burgundian.0030.a
+		ab_story_start_murder_scheme_effect = yes
+	}
+	option = {
+		name = armagnac_burgundian.0030.b
 	}
 }

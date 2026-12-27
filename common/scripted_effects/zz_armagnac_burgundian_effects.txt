@@ -98,30 +98,13 @@ ab_trigger_montreau_bridge_effect = {
 		}
 		set_global_variable = { name = ab_montreau_bridge_triggered value = yes }
 		ab_resolve_faction_leaders_effect = yes
-		if = {
-			limit = {
-				exists = title:k_france.holder
-				title:k_france.holder = { is_alive = yes }
-			}
-			title:k_france.holder = {
-				trigger_event = {
-					id = armagnac_burgundian.0006
-					days = { 15 45 }
-				}
+		title:k_france.holder ?= {
+			if = {
+				limit = { NOT = { any_owned_story = { type = story_armagnac_burgundian } } }
+				create_story = story_armagnac_burgundian
 			}
 		}
-		else_if = {
-			limit = {
-				exists = scope:armagnac_leader
-				scope:armagnac_leader = { is_alive = yes }
-			}
-			scope:armagnac_leader = {
-				trigger_event = {
-					id = armagnac_burgundian.0006
-					days = { 15 45 }
-				}
-			}
-		}
+		set_global_variable = { name = ab_story_bridge_pending value = yes }
 	}
 }
 
@@ -186,5 +169,55 @@ ab_burgundy_defects_to_england_effect = {
 				}
 			}
 		}
+	}
+}
+
+
+# 法王进入摄政争夺阶段，由故事周期发出 0003。
+ab_start_regency_story_effect = {
+	ab_resolve_faction_leaders_effect = yes
+	remove_global_variable = ab_story_regency_decided
+	set_global_variable = { name = ab_story_regency_pending value = yes }
+	if = {
+		limit = { NOT = { any_owned_story = { type = story_armagnac_burgundian } } }
+		create_story = story_armagnac_burgundian
+	}
+}
+
+# 从实际摄政确定在野领袖，不依赖可能过时的派系标志。
+ab_story_resolve_murder_pair_effect = {
+	if = {
+		limit = {
+			title:k_france.holder ?= {
+				has_diarchy_type = regency
+				diarch = global_var:ab_burgundian_leader
+			}
+		}
+		global_var:ab_burgundian_leader = { save_scope_as = ab_story_regent }
+		global_var:ab_armagnac_leader = { save_scope_as = ab_story_outsider }
+		set_global_variable = { name = ab_regent_side value = flag:burgundian }
+	}
+	else_if = {
+		limit = {
+			title:k_france.holder ?= {
+				has_diarchy_type = regency
+				diarch = global_var:ab_armagnac_leader
+			}
+		}
+		global_var:ab_armagnac_leader = { save_scope_as = ab_story_regent }
+		global_var:ab_burgundian_leader = { save_scope_as = ab_story_outsider }
+		set_global_variable = { name = ab_regent_side value = flag:armagnac }
+	}
+}
+
+# 只给由故事创建的这一个谋杀密谋添加初始修正。
+ab_story_start_murder_scheme_effect = {
+	start_scheme = {
+		type = murder
+		target_character = scope:ab_story_regent
+		save_scope_as = ab_story_murder_scheme
+	}
+	scope:ab_story_murder_scheme = {
+		add_scheme_modifier = { type = ab_regency_murder_scheme_modifier }
 	}
 }

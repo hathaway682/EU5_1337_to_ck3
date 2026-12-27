@@ -332,11 +332,12 @@ window = {
 						}
 
 						hbox = {
-							# Universalis Kings: use the selected holding to find its county.
+							# Universalis Kings: hide both colonization actions outside wilderness counties.
+							visible = "[And( GetPlayer.IsValid, HoldingView.GetCountyTitle.GetHolder.GetGovernment.HasGovernmentFlag( 'government_is_wilderness' ) )]"
 							button_standard = {
 								name = "eu5_plan_colonial_enterprise"
 								text = "eu5_county_plan_colonial_enterprise_label"
-								visible = "[GetScriptedGui( 'eu5_county_plan_colonial_enterprise' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'eu5_selected_province', HoldingView.GetProvince.MakeScope ).End )]"
+								visible = "[GetScriptedGui( 'eu5_county_plan_colonial_enterprise' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'uk_selected_county', HoldingView.GetCountyTitle.MakeScope ).End )]"
 								onclick = "[GetVariableSystem.Set( 'eu5_county_colonial_popup', 'pending' )]"
 								onclick = "[OpenGameView( 'decisions' )]"
 								tooltip = "eu5_county_plan_colonial_enterprise_label_tooltip"
@@ -344,11 +345,11 @@ window = {
 							button_standard = {
 								name = "uk_colonize_adjacent_county"
 								text = "uk_county_colonize_adjacent_label"
-								visible = "[GetScriptedGui( 'uk_county_colonize_adjacent' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'eu5_selected_province', HoldingView.GetProvince.MakeScope ).End )]"
-								enabled = "[GetScriptedGui( 'uk_county_colonize_adjacent' ).IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'eu5_selected_province', HoldingView.GetProvince.MakeScope ).End )]"
-								onclick = "[GetScriptedGui( 'uk_county_colonize_adjacent' ).Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'eu5_selected_province', HoldingView.GetProvince.MakeScope ).End )]"
+								visible = "[GetScriptedGui( 'uk_county_colonize_adjacent' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'uk_selected_county', HoldingView.GetCountyTitle.MakeScope ).End )]"
+								enabled = "[GetScriptedGui( 'uk_county_colonize_adjacent' ).IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'uk_selected_county', HoldingView.GetCountyTitle.MakeScope ).End )]"
+								onclick = "[GetScriptedGui( 'uk_county_colonize_adjacent' ).Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'uk_selected_county', HoldingView.GetCountyTitle.MakeScope ).End )]"
 								tooltip = "uk_county_colonize_adjacent_label_tooltip"
-								tooltip_when_disabled = "uk_county_colonize_adjacent_label_tooltip_disabled"
+								tooltip_when_disabled = "[SelectLocalization( GetScriptedGui( 'uk_county_colonize_adjacent_target_valid' ).IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'uk_selected_county', HoldingView.GetCountyTitle.MakeScope ).End ), 'uk_county_colonize_adjacent_label_tooltip_disabled', 'uk_county_colonize_adjacent_label_tooltip_invalid_target' )]"
 							}
 						}
 

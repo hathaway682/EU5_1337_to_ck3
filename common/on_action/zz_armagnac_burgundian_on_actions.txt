@@ -71,10 +71,7 @@ zz_armagnac_burgundian_regency_start_check = {
 		random = {
 			chance = 80
 			set_global_variable = { name = ab_civil_war_started value = yes }
-			trigger_event = {
-				id = armagnac_burgundian.0003
-				days = { 15 60 }
-			}
+			ab_start_regency_story_effect = yes
 		}
 	}
 }
@@ -197,9 +194,6 @@ zz_ab_on_post_mediation_regency_reopen = {
 		remove_global_variable = ab_mediation_succeeded
 		remove_global_variable = ab_mediated_king
 		remove_global_variable = ab_mediated_regent
-		trigger_event = {
-			id = armagnac_burgundian.0003
-			days = { 15 45 }
-		}
+		ab_start_regency_story_effect = yes
 	}
 }
