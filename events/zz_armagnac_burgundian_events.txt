@@ -436,14 +436,14 @@ armagnac_burgundian.0003 = {
 						scope:burgundian_leader ?= {
 							add_opinion = {
 								target = root
-								modifier = respected_opinion
+								modifier = respect_opinion
 								opinion = 20
 							}
 						}
 						scope:armagnac_leader ?= {
 							add_opinion = {
 								target = root
-								modifier = respected_opinion
+								modifier = respect_opinion
 								opinion = 20
 							}
 						}
@@ -668,18 +668,22 @@ armagnac_burgundian.0004 = {
 	desc = {
 		first_valid = {
 			triggered_desc = {
-				trigger = { has_global_variable = ab_assassination_succeeded }
+				trigger = { has_global_variable = ab_assassination_succeeded exists = scope:ab_rival_leader }
 				desc = armagnac_burgundian.0004.desc.killed
 			}
 			triggered_desc = {
-				trigger = { has_global_variable = ab_leader_died_other }
+				trigger = { has_global_variable = ab_leader_died_other exists = scope:ab_rival_leader }
 				desc = armagnac_burgundian.0004.desc.died
 			}
 			triggered_desc = {
-				trigger = { exists = scope:informant }
+				trigger = { exists = scope:informant exists = scope:ab_assassin_actor exists = scope:ab_rival_leader }
 				desc = armagnac_burgundian.0004.desc.exposed
 			}
-			desc = armagnac_burgundian.0004.desc.exposed_fallback
+			triggered_desc = {
+				trigger = { exists = scope:ab_rival_leader }
+				desc = armagnac_burgundian.0004.desc.exposed_fallback
+			}
+			desc = armagnac_burgundian.0004.desc.unknown
 		}
 	}
 	theme = intrigue
@@ -701,7 +705,7 @@ armagnac_burgundian.0004 = {
 			NOT = { has_global_variable = ab_leader_died_other }
 		}
 	}
-	lower_right_portrait = scope:ab_rival_leader
+	lower_right_portrait = { character = scope:ab_rival_leader trigger = { exists = scope:ab_rival_leader } }
 
 	trigger = {
 		is_alive = yes
@@ -710,12 +714,21 @@ armagnac_burgundian.0004 = {
 
 	immediate = {
 		if = {
+			limit = { NOT = { exists = scope:ab_assassin_actor } }
+			global_var:ab_incident_assassin ?= { save_scope_as = ab_assassin_actor }
+		}
+		if = {
+			limit = { NOT = { exists = scope:ab_rival_leader } }
+			global_var:ab_incident_victim ?= { save_scope_as = ab_rival_leader }
+		}
+		set_global_variable = { name = ab_assassination_event_fired value = yes }
+		if = {
 			limit = {
 				cp:councillor_spymaster ?= {
 					is_alive = yes
 					NOT = { this = root }
-					NOT = { this = scope:ab_assassin_actor }
-					NOT = { this = scope:ab_rival_leader }
+					OR = { NOT = { exists = scope:ab_assassin_actor } NOT = { this = scope:ab_assassin_actor } }
+					OR = { NOT = { exists = scope:ab_rival_leader } NOT = { this = scope:ab_rival_leader } }
 				}
 			}
 			cp:councillor_spymaster = {
@@ -758,8 +771,8 @@ armagnac_burgundian.0004 = {
 		every_vassal_or_below = {
 			limit = {
 				is_ai = no
-				NOT = { this = scope:ab_assassin_actor }
-				NOT = { this = scope:ab_rival_leader }
+				OR = { NOT = { exists = scope:ab_assassin_actor } NOT = { this = scope:ab_assassin_actor } }
+				OR = { NOT = { exists = scope:ab_rival_leader } NOT = { this = scope:ab_rival_leader } }
 			}
 			trigger_event = {
 				id = armagnac_burgundian.0013
@@ -775,7 +788,6 @@ armagnac_burgundian.0004 = {
 
 		trigger_event = {
 			id = armagnac_burgundian.0005
-			days = { 5 10 }
 		}
 	}
 }
@@ -798,8 +810,23 @@ armagnac_burgundian.0005 = {
 				scope:burgundian_leader = { is_alive = yes }
 				scope:armagnac_leader = { is_alive = yes }
 				NOT = { scope:burgundian_leader = scope:armagnac_leader }
+				NOT = {
+					scope:burgundian_leader = { any_character_war = { using_cb = armagnac_burgundian_regency_cb } }
+				}
+				NOT = {
+					scope:armagnac_leader = { any_character_war = { using_cb = armagnac_burgundian_regency_cb } }
+				}
 			}
+			remove_global_variable = ab_civil_war_active
 			# 由在野方对掌权方发起摄政内战
+			if = {
+				limit = { title:k_france.holder ?= { diarch = scope:burgundian_leader } }
+				set_global_variable = { name = ab_regent_side value = flag:burgundian }
+			}
+			else_if = {
+				limit = { title:k_france.holder ?= { diarch = scope:armagnac_leader } }
+				set_global_variable = { name = ab_regent_side value = flag:armagnac }
+			}
 			if = {
 				limit = {
 					global_var:ab_regent_side ?= flag:burgundian
@@ -830,77 +857,6 @@ armagnac_burgundian.0005 = {
 						cb = armagnac_burgundian_regency_cb
 						target = scope:ab_war_defender
 					}
-					random_character_war = {
-						limit = { using_cb = armagnac_burgundian_regency_cb }
-						save_scope_as = ab_civil_war
-					}
-				}
-				set_global_variable = { name = ab_civil_war_active value = yes }
-				remove_global_variable = ab_regency_cb_unlocked
-
-				# 法王直属有地封臣站队（不搞临时独立，直接 add_attacker / add_defender）
-				if = {
-					limit = { exists = scope:ab_civil_war }
-					scope:ab_war_attacker = {
-						trigger_event = {
-							id = armagnac_burgundian.0026
-							days = 1
-						}
-					}
-					scope:ab_war_defender = {
-						trigger_event = {
-							id = armagnac_burgundian.0027
-							days = 1
-						}
-					}
-					title:k_france.holder = {
-						every_vassal = {
-							limit = {
-								is_alive = yes
-								is_landed = yes
-								NOT = { government_has_flag = government_is_theocracy }
-								NOT = { this = scope:ab_war_attacker }
-								NOT = { this = scope:ab_war_defender }
-							}
-							trigger_event = {
-								id = armagnac_burgundian.0009
-								days = { 3 10 }
-							}
-						}
-						every_vassal_or_below = {
-							limit = {
-								is_ai = no
-								NOT = { this = scope:ab_war_attacker }
-								NOT = { this = scope:ab_war_defender }
-								OR = {
-									NOT = { liege = title:k_france.holder }
-									government_has_flag = government_is_theocracy
-								}
-							}
-							trigger_event = {
-								id = armagnac_burgundian.0014
-								days = { 3 10 }
-							}
-						}
-					}
-				}
-
-				# 通知英格兰国王：乘虚而入（仅停息期触发）
-				if = {
-					limit = {
-						exists = title:k_england.holder
-						title:k_england.holder = { is_alive = yes }
-						exists = situation:moh_hundred_years_war
-						situation:moh_hundred_years_war ?= {
-							situation_current_phase = moh_hyw_truce
-						}
-					}
-					title:k_england.holder = {
-						trigger_event = {
-							id = armagnac_burgundian.0007
-							days = { 10 20 }
-						}
-					}
 				}
 			}
 		}
@@ -925,6 +881,10 @@ armagnac_burgundian.0006 = {
 	}
 
 	trigger = {
+		is_alive = yes
+		exists = global_var:ab_armagnac_leader
+		this = global_var:ab_armagnac_leader
+		NOT = { this = title:k_france.holder }
 		NOT = { has_global_variable = ab_burgundy_defected }
 		exists = scope:burgundian_leader
 		scope:burgundian_leader = { is_alive = yes }
@@ -1002,14 +962,7 @@ armagnac_burgundian.0006 = {
 					add_piety = 100
 					add_prestige = 200
 					dynasty ?= { add_dynasty_prestige = 100 }
-					if = {
-						limit = { has_relation_nemesis = scope:burgundian_leader }
-						remove_relation_nemesis = scope:burgundian_leader
-					}
-					else_if = {
-						limit = { has_relation_rival = scope:burgundian_leader }
-						remove_relation_rival = scope:burgundian_leader
-					}
+					ab_reconcile_montereau_relations_effect = { PARTNER = scope:burgundian_leader }
 					add_opinion = {
 						target = scope:burgundian_leader
 						modifier = grateful_opinion
@@ -1028,20 +981,6 @@ armagnac_burgundian.0006 = {
 							target = root
 							modifier = grateful_opinion
 							opinion = 35
-						}
-					}
-					if = {
-						limit = {
-							exists = house
-							exists = scope:burgundian_leader.house
-							house != scope:burgundian_leader.house
-						}
-						house = {
-							set_house_relation = {
-								target = scope:burgundian_leader.house
-								level = friendly
-								description = ab_house_reconciled_desc
-							}
 						}
 					}
 					send_interface_toast = {
@@ -1082,14 +1021,7 @@ armagnac_burgundian.0006 = {
 			add_piety = 100
 			add_prestige = 200
 			dynasty ?= { add_dynasty_prestige = 100 }
-			if = {
-				limit = { has_relation_nemesis = scope:burgundian_leader }
-				remove_relation_nemesis = scope:burgundian_leader
-			}
-			else_if = {
-				limit = { has_relation_rival = scope:burgundian_leader }
-				remove_relation_rival = scope:burgundian_leader
-			}
+			ab_reconcile_montereau_relations_effect = { PARTNER = scope:burgundian_leader }
 			add_opinion = {
 				target = scope:burgundian_leader
 				modifier = grateful_opinion
@@ -1108,20 +1040,6 @@ armagnac_burgundian.0006 = {
 					target = root
 					modifier = grateful_opinion
 					opinion = 35
-				}
-			}
-			if = {
-				limit = {
-					exists = house
-					exists = scope:burgundian_leader.house
-					house != scope:burgundian_leader.house
-				}
-				house = {
-					set_house_relation = {
-						target = scope:burgundian_leader.house
-						level = friendly
-						description = ab_house_reconciled_desc
-					}
 				}
 			}
 			title:k_france.holder ?= {
@@ -1505,12 +1423,13 @@ armagnac_burgundian.0016 = {
 		set_global_variable = { name = ab_assassination_event_fired value = yes }
 		set_global_variable = { name = ab_assassination_succeeded value = yes }
 		save_scope_as = ab_rival_leader
+		set_global_variable = { name = ab_incident_victim value = root }
 		if = {
 			limit = {
 				exists = scope:ab_fallback_assassin
 				scope:ab_fallback_assassin = { is_alive = yes }
 			}
-			scope:ab_fallback_assassin = { save_scope_as = ab_assassin_actor }
+			scope:ab_fallback_assassin = { save_scope_as = ab_assassin_actor set_global_variable = { name = ab_incident_assassin value = this } }
 		}
 		title:k_france.holder = {
 			trigger_event = {
@@ -1691,6 +1610,11 @@ armagnac_burgundian.0018 = {
 		is_alive = yes
 		NOT = { has_global_variable = ab_burgundy_defected }
 		exists = scope:ab_bridge_attacker
+		scope:ab_bridge_attacker = {
+			is_alive = yes
+			NOT = { this = title:k_france.holder }
+			this = global_var:ab_armagnac_leader
+		}
 	}
 
 	# A：赴约会谈（隐藏分支：若是伏击则立刻跳转 0017；若是真和解则达成和解并广播 0015）
@@ -1710,14 +1634,6 @@ armagnac_burgundian.0018 = {
 					add_piety = 100
 					add_prestige = 200
 					dynasty ?= { add_dynasty_prestige = 100 }
-					if = {
-						limit = { has_relation_nemesis = root }
-						remove_relation_nemesis = root
-					}
-					else_if = {
-						limit = { has_relation_rival = root }
-						remove_relation_rival = root
-					}
 					add_opinion = {
 						target = root
 						modifier = grateful_opinion
@@ -1737,20 +1653,7 @@ armagnac_burgundian.0018 = {
 					modifier = grateful_opinion
 					opinion = 35
 				}
-				if = {
-					limit = {
-						exists = scope:ab_bridge_attacker.house
-						exists = house
-						scope:ab_bridge_attacker.house != house
-					}
-					scope:ab_bridge_attacker.house = {
-						set_house_relation = {
-							target = house
-							level = friendly
-							description = ab_house_reconciled_desc
-						}
-					}
-				}
+				ab_reconcile_montereau_relations_effect = { PARTNER = scope:ab_bridge_attacker }
 				send_interface_toast = {
 					type = event_toast_effect_good
 					title = armagnac_burgundian.0018.a.honored_toast
@@ -2054,67 +1957,6 @@ armagnac_burgundian.0029 = {
 			cb = armagnac_burgundian_regency_cb
 			target = scope:ab_war_defender
 		}
-		set_global_variable = { name = ab_civil_war_active value = yes }
-		remove_global_variable = ab_regency_cb_unlocked
-		random_character_war = {
-			limit = { using_cb = armagnac_burgundian_regency_cb }
-			save_scope_as = ab_civil_war
-		}
-		if = {
-			limit = { exists = scope:ab_civil_war }
-			scope:ab_war_defender = {
-				trigger_event = {
-					id = armagnac_burgundian.0027
-					days = 1
-				}
-			}
-			title:k_france.holder ?= {
-				every_vassal = {
-					limit = {
-						is_alive = yes
-						is_landed = yes
-						NOT = { government_has_flag = government_is_theocracy }
-						NOT = { this = root }
-						NOT = { this = scope:ab_war_defender }
-					}
-					trigger_event = {
-						id = armagnac_burgundian.0009
-						days = { 3 10 }
-					}
-				}
-				every_vassal_or_below = {
-					limit = {
-						is_ai = no
-						NOT = { this = root }
-						NOT = { this = scope:ab_war_defender }
-						OR = {
-							NOT = { liege = title:k_france.holder }
-							government_has_flag = government_is_theocracy
-						}
-					}
-					trigger_event = {
-						id = armagnac_burgundian.0014
-						days = { 3 10 }
-					}
-				}
-			}
-		}
-		if = {
-			limit = {
-				exists = title:k_england.holder
-				title:k_england.holder = { is_alive = yes }
-				exists = situation:moh_hundred_years_war
-				situation:moh_hundred_years_war ?= {
-					situation_current_phase = moh_hyw_truce
-				}
-			}
-			title:k_england.holder = {
-				trigger_event = {
-					id = armagnac_burgundian.0007
-					days = { 10 20 }
-				}
-			}
-		}
 	}
 
 	# B：暂缓动兵（仍解锁摄政内战宣战理由）
@@ -2160,5 +2002,62 @@ armagnac_burgundian.0030 = {
 	}
 	option = {
 		name = armagnac_burgundian.0030.b
+	}
+}
+
+# 0031 — 实际摄政内战成立后，从战争对象取得双方并发出站队事件。
+armagnac_burgundian.0031 = {
+	hidden = yes
+	trigger = {
+		any_character_war = { using_cb = armagnac_burgundian_regency_cb primary_attacker = root }
+	}
+	immediate = {
+		random_character_war = {
+			limit = { using_cb = armagnac_burgundian_regency_cb primary_attacker = root }
+			save_scope_as = ab_civil_war
+			primary_attacker = { save_scope_as = ab_war_attacker }
+			primary_defender = { save_scope_as = ab_war_defender }
+		}
+		if = {
+			limit = { exists = scope:ab_civil_war }
+			scope:ab_war_attacker = {
+				if = { limit = { is_ai = yes } trigger_event = { id = armagnac_burgundian.0026 days = 1 } }
+			}
+			scope:ab_war_defender = { trigger_event = { id = armagnac_burgundian.0027 days = 1 } }
+			title:k_france.holder ?= {
+				every_vassal = {
+					limit = {
+						is_alive = yes
+						is_landed = yes
+						highest_held_title_tier >= tier_county
+						NOT = { government_has_flag = government_is_theocracy }
+						NOT = { this = scope:ab_war_attacker }
+						NOT = { this = scope:ab_war_defender }
+					}
+					trigger_event = { id = armagnac_burgundian.0009 days = { 3 10 } }
+				}
+				every_vassal_or_below = {
+					limit = {
+						is_ai = no
+						NOT = { this = scope:ab_war_attacker }
+						NOT = { this = scope:ab_war_defender }
+						OR = {
+							NOT = { liege = title:k_france.holder }
+							government_has_flag = government_is_theocracy
+							highest_held_title_tier < tier_county
+						}
+					}
+					trigger_event = { id = armagnac_burgundian.0014 days = { 3 10 } }
+				}
+			}
+			if = {
+				limit = {
+					title:k_england.holder ?= { is_alive = yes }
+					exists = situation:moh_hundred_years_war
+					situation:moh_hundred_years_war ?= { situation_current_phase = moh_hyw_truce }
+				}
+				title:k_england.holder ?= { trigger_event = { id = armagnac_burgundian.0007 days = { 10 20 } } }
+			}
+		}
 	}
 }

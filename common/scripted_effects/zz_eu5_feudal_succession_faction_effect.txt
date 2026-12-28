@@ -2,6 +2,18 @@
 	$LIEGE$ = { save_scope_as = effect_target_liege }
 	if = {
 		limit = {
+			exists = joined_faction
+			NOT = {
+				joined_faction = {
+					faction_is_type = FACTION_Restore_succession_rights
+					faction_target = scope:effect_target_liege
+				}
+			}
+		}
+		leave_faction = joined_faction
+	}
+	if = {
+		limit = {
 			scope:effect_target_liege = { any_targeting_faction = { faction_type = FACTION_Restore_succession_rights } }
 		}
 		scope:effect_target_liege = {

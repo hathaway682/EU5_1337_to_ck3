@@ -1,0 +1,42 @@
+uk_start_selected_wilderness_effect = {
+	character:gen_wilderness_holder = {
+		save_scope_as = uk_start_wilderness_holder
+		every_independent_ruler = {
+			every_sub_realm_county = {
+				limit = {
+					OR = {
+					AND = { has_game_rule = uk_wilderness_north_america_on title_province = { geographical_region = eu5_subcontinent_north_america } }
+					AND = { has_game_rule = uk_wilderness_south_america_on title_province = { geographical_region = eu5_subcontinent_south_america } }
+					AND = { has_game_rule = uk_wilderness_east_asia_on title_province = { geographical_region = eu5_subcontinent_east_asia } }
+					AND = { has_game_rule = uk_wilderness_south_east_asia_on title_province = { geographical_region = eu5_subcontinent_south_east_asia } }
+					AND = { has_game_rule = uk_wilderness_australasia_on title_province = { geographical_region = eu5_subcontinent_australasia } }
+					AND = { has_game_rule = uk_wilderness_pacific_islands_on title_province = { geographical_region = eu5_subcontinent_pacific_islands } }
+					AND = { has_game_rule = uk_wilderness_central_africa_on title_province = { geographical_region = eu5_subcontinent_central_africa } }
+					AND = { has_game_rule = uk_wilderness_east_africa_on title_province = { geographical_region = eu5_subcontinent_east_africa } }
+					AND = { has_game_rule = uk_wilderness_north_africa_on title_province = { geographical_region = eu5_subcontinent_north_africa } }
+					AND = { has_game_rule = uk_wilderness_southern_africa_on title_province = { geographical_region = eu5_subcontinent_southern_africa } }
+					AND = { has_game_rule = uk_wilderness_north_asia_on title_province = { geographical_region = eu5_subcontinent_north_asia } }
+					AND = { has_game_rule = uk_wilderness_eastern_europe_on title_province = { geographical_region = eu5_subcontinent_eastern_europe } }
+					AND = { has_game_rule = uk_wilderness_western_europe_on title_province = { geographical_region = eu5_subcontinent_western_europe } }
+					AND = { has_game_rule = uk_wilderness_middle_east_on title_province = { geographical_region = eu5_subcontinent_middle_east } }
+					AND = { has_game_rule = uk_wilderness_south_asia_on title_province = { geographical_region = eu5_subcontinent_south_asia } }
+					AND = { has_game_rule = uk_wilderness_west_africa_on title_province = { geographical_region = eu5_subcontinent_west_africa } }
+					AND = { has_game_rule = uk_wilderness_central_asia_on title_province = { geographical_region = eu5_subcontinent_central_asia } }
+					}
+				}
+				add_to_list = uk_start_wilderness_counties
+				save_scope_as = uk_start_wilderness_found
+			}
+		}
+		if = {
+			limit = { exists = scope:uk_start_wilderness_found }
+		create_title_and_vassal_change = { type = revoked add_claim_on_loss = no save_scope_as = uk_start_wilderness_change }
+		every_in_list = {
+			list = uk_start_wilderness_counties
+			wilderness_make_county_effect = { COUNTY = this }
+			change_title_holder = { holder = scope:uk_start_wilderness_holder change = scope:uk_start_wilderness_change take_baronies = yes }
+		}
+		resolve_title_and_vassal_change = scope:uk_start_wilderness_change
+		}
+	}
+}

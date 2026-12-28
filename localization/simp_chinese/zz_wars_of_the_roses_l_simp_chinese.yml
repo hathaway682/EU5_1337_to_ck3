@@ -15,7 +15,7 @@
  # 游戏规则
  rule_wotr_lancaster_usurpation_rule: "瓦特·泰勒起义与兰开斯特篡位"
  setting_wotr_lancaster_usurpation_always: "总是触发"
- setting_wotr_lancaster_usurpation_always_desc: "无论英格兰国王由玩家还是 AI 扮演，黑死病波及英格兰且结束后便会开启金雀花王朝的危机，10至30年后爆发瓦特·泰勒起义，并在后续事件中解锁兰开斯特宣称者派系。"
+ setting_wotr_lancaster_usurpation_always_desc: "无论英格兰国王由玩家还是 AI 扮演，黑死病波及英格兰且结束后便会开启金雀花王朝的危机，1至10年后爆发瓦特·泰勒起义，并在后续事件中解锁兰开斯特宣称者派系。"
  setting_wotr_lancaster_usurpation_ai_only: "仅 AI 触发"
  setting_wotr_lancaster_usurpation_ai_only_desc: "仅在英格兰国王由 AI 扮演时触发瓦特·泰勒起义与兰开斯特篡位事件链。"
  setting_wotr_lancaster_usurpation_disabled: "不触发"
@@ -127,8 +127,12 @@
  wotr.0103.c.tt: "起义军暂告平息，王室承受减税与赔款代价，起义首领获得重赏。"
 
  # 0104 兰开斯特解锁
- wotr.0104.t: "关于继承权的议论"
- wotr.0104.desc: "东南的叛乱刚平息，伦敦便流传起另一种令人不安的消息。过去两个月里，几位大贵族频繁出入[lancaster_leader.GetTitledFirstName]的府邸，私下里不止一次提起他身上的王室血统。\n\n没有人公开提出挑战，但每当内阁讨论征税或军务，席间总有目光先望向[lancaster_leader.GetFirstName]。"
+ wotr.0104.t: "兰开斯特的反击"
+ wotr.0104.t.confiscated: "兰开斯特的反击"
+ wotr.0147.t: "王位受到挑战"
+ wotr.0104.desc: "我没收了兰开斯特的领地，如今几位大贵族却联名为[lancaster_leader.GetTitledFirstName]鸣不平。他们担心自己的领地有朝一日也会被王室夺走，甚至开始拥护他对英格兰王位的宣称。\n\n一场继承纠纷竟演变成了对我王位的挑战。"
+ wotr.0104.desc.confiscated: "我没收了兰开斯特的领地，如今几位大贵族却联名为[lancaster_leader.GetTitledFirstName]鸣不平。他们担心自己的领地有朝一日也会被王室夺走，甚至开始拥护他对英格兰王位的宣称。\n\n一场继承纠纷竟演变成了对我王位的挑战。"
+ wotr.0147.desc: "战事牵制着我的军队，间谍总管却给我带来了另一条坏消息：几位不满王室的贵族正在与[lancaster_leader.GetTitledFirstName]联络，劝他趁此机会主张自己对英格兰王位的权利。\n\n看来追诉派的风波还没有真正结束。"
  wotr.0104.a: "我得盯紧[lancaster_leader.GetFirstName]。"
  wotr.0104.a.tt: "[lancaster_leader.GetFirstName]获得英格兰王国强宣称，并解锁兰开斯特宣称派系。"
 
@@ -222,6 +226,8 @@
  wotr.0131.a: "接受裁决，处决他们指认的近臣。"
  wotr.0131.b: "重金贿买贵族，解散委员会。"
  wotr.0131.c: "周旋妥协，只交出一人平息众怒。"
+ wotr.0131.c.success: "贵族接受妥协"
+ wotr.0131.c.failure: "贵族拒绝退让"
 
  wotr.0132.t: "秋后算账"
  wotr.0132.desc: "当年追诉派逼我低头的屈辱，我一天也没有忘记。如今局势已然扭转，几位为首的老派贵族各自退让失势，当年跟随他们弹劾我近臣的[lancaster_heir.GetTitledFirstName]也成了众矢之的，近来又与宫廷内的权贵结下怨隙。\n\n我完全可以趁此时机将他逐出英格兰，也可以暂且宽赦，换取眼前的安稳。"
@@ -267,7 +273,7 @@
  wotr.0113.t: "我的合法权利"
  wotr.0113.desc: "英格兰的局势已经动摇。多位不满伦敦的大贵族向我递来书信，催促我站出来主张自己对王位的权利。我终于有了与王室正面抗衡的机会。"
  wotr.0113.desc.confiscated: "[wotr_england_king.GetTitledFirstName]强行没收了兰开斯特的领地，公然践踏了我合法的继承权利。多位看不惯王室专横的大贵族已经转向我，催促我出面讨回公道。"
- wotr.0113.desc.at_war: "[wotr_england_king.GetTitledFirstName]正忙于对外征战，英格兰国内防务空虚。几位不满伦敦的大贵族暗中联络我，直言此刻正是我出面讨回公道、主张王位权利的时机。"
+ wotr.0113.desc.at_war: "[wotr_england_king.GetTitledFirstName]正忙于应付战事。几位不满王室的大贵族暗中联络我，劝我趁此机会主张自己对王位的权利。"
  wotr.0113.a: "时机到了。"
 
  # 0114 当事人：王室拒绝妥协
@@ -346,9 +352,9 @@
 
  # 0144 玩家兰开斯特当事人主动发起（侵犯合法权利 / 对外作战国内空虚）
  wotr.0144.t.confiscated: "被夺走的兰开斯特"
- wotr.0144.t.at_war: "空虚的英格兰"
+ wotr.0144.t.at_war: "国王无暇他顾"
  wotr.0144.desc.confiscated: "[wotr_england_king.GetTitledFirstName]竟公然没收了兰开斯特的封地，侵犯我合法的继承权利。不少英格兰贵族同样担忧王室会如此对待自己，纷纷来信劝我站出来讨个公道。\n\n我是立刻主张王位权利、重夺失去的一切，还是暂缓发难、另寻时机？"
- wotr.0144.desc.at_war: "[wotr_england_king.GetTitledFirstName]此刻正率军对外作战，英格兰国内防务空虚。几位对王室心怀不满的大贵族暗中联络我，催我趁国王抽不开身时出面发难。\n\n我是立刻主张王位权利、趁虚夺权，还是暂且按兵不动？"
+ wotr.0144.desc.at_war: "[wotr_england_king.GetTitledFirstName]正忙于应付战事。几位对王室心怀不满的大贵族暗中联络我，催我趁国王抽不开身时出面发难。\n\n我是立刻主张王位权利，还是暂且按兵不动？"
  wotr.0144.a: "讨回公道，主张我的王位权利！"
  wotr.0144.a.tt: "立即获得英格兰王位强宣称并开启兰开斯特宣称派系；若你无地或已离国，将由对英王好感最低的直属封臣代为发起。"
  wotr.0144.b: "暂缓发难，先稳住局面。"

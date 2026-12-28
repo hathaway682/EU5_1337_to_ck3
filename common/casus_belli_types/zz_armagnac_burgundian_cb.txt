@@ -2,6 +2,8 @@
 armagnac_burgundian_regency_cb = {
 	icon = dissolution_war
 	group = civil_war
+	ai_only_against_liege = no
+	target_titles = none
 	interface_priority = 80
 	war_name = "armagnac_burgundian_regency_cb_war_name"
 
@@ -33,8 +35,8 @@ armagnac_burgundian_regency_cb = {
 		exists = global_var:ab_burgundian_leader
 		exists = global_var:ab_armagnac_leader
 		OR = {
-			this = global_var:ab_burgundian_leader
-			this = global_var:ab_armagnac_leader
+			scope:attacker = global_var:ab_burgundian_leader
+			scope:attacker = global_var:ab_armagnac_leader
 		}
 	}
 
@@ -44,11 +46,11 @@ armagnac_burgundian_regency_cb = {
 		OR = {
 			AND = {
 				scope:attacker = global_var:ab_burgundian_leader
-				this = global_var:ab_armagnac_leader
+				scope:defender = global_var:ab_armagnac_leader
 			}
 			AND = {
 				scope:attacker = global_var:ab_armagnac_leader
-				this = global_var:ab_burgundian_leader
+				scope:defender = global_var:ab_burgundian_leader
 			}
 		}
 	}
@@ -56,6 +58,7 @@ armagnac_burgundian_regency_cb = {
 	on_declaration = {
 		set_global_variable = { name = ab_civil_war_active value = yes }
 		remove_global_variable = ab_regency_cb_unlocked
+		scope:attacker = { trigger_event = { id = armagnac_burgundian.0031 days = 1 } }
 	}
 
 	should_invalidate = {

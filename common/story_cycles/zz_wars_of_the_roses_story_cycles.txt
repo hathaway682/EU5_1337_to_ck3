@@ -92,9 +92,9 @@ story_wotr_plantagenet_crisis = {
 		}
 	}
 
-	# 由王朝危机启动事件创建故事后，随机等待 10 至 30 年。
+	# 由王朝危机启动事件创建故事后，随机等待 1 至 10 年。
 	effect_group = {
-		years = { 10 30 }
+		years = { 1 10 }
 		trigger = {
 			has_global_variable = wotr_plantagenet_crisis_started
 			NOT = { has_global_variable = wotr_wat_tyler_started }
@@ -117,6 +117,7 @@ story_wotr_plantagenet_crisis = {
 		days = 15
 		trigger = {
 			has_global_variable = wotr_appellant_war_started
+			NOT = { has_global_variable = wotr_mp_started }
 			NOT = { has_global_variable = wotr_merciless_parliament_done }
 			NOT = { has_global_variable = wotr_reckoning_scheduled }
 			NOT = { has_global_variable = wotr_reckoning_done }
@@ -124,7 +125,7 @@ story_wotr_plantagenet_crisis = {
 				this = title:k_england.holder
 				NOT = {
 					any_targeting_faction = {
-						faction_type = wotr_lords_appellant_faction
+						faction_is_type = wotr_lords_appellant_faction
 					}
 				}
 			}
@@ -138,7 +139,7 @@ story_wotr_plantagenet_crisis = {
 				story_owner = {
 					trigger_event = {
 						id = wotr.0132
-						days = { 180 365 }
+						days = { 90 180 }
 					}
 				}
 			}
@@ -177,14 +178,14 @@ story_wotr_plantagenet_crisis = {
 						set_global_variable = { name = wotr_lancaster_player_prompted value = yes }
 						scope:lancaster_leader = {
 							trigger_event = {
-								id = wotr.0144
+								id = wotr.0148
 								days = 1
 							}
 						}
 					}
 					else = {
 						trigger_event = {
-							id = wotr.0104
+							id = wotr.0147
 							days = 1
 						}
 					}

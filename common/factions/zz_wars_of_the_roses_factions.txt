@@ -810,6 +810,7 @@ wotr_lords_appellant_faction = {
 	}
 
 	is_character_valid = {
+		highest_held_title_tier >= tier_county
 		OR = {
 			has_character_flag = wotr_is_appellant_lord
 			common_character_validity_trigger = {
@@ -819,12 +820,14 @@ wotr_lords_appellant_faction = {
 	}
 
 	can_character_create = {
+		highest_held_title_tier >= tier_county
 		has_global_variable = wotr_appellant_faction_active
 		NOT = { has_global_variable = wotr_appellant_resolved }
 		has_character_flag = wotr_is_appellant_lord
 	}
 
 	can_character_join = {
+		highest_held_title_tier >= tier_county
 		has_global_variable = wotr_appellant_faction_active
 		NOT = { has_global_variable = wotr_appellant_resolved }
 		OR = {
@@ -836,6 +839,7 @@ wotr_lords_appellant_faction = {
 	}
 
 	can_character_become_leader = {
+		highest_held_title_tier >= tier_county
 		OR = {
 			has_character_flag = wotr_is_appellant_lord
 			can_become_leader_of_faction_trigger = yes

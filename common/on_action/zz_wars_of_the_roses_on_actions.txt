@@ -107,12 +107,19 @@ wotr_on_wat_tyler_camp_inherited = {
 		}
 		title:k_england.holder = {
 			random_targeting_faction = {
-				faction_type = wotr_wat_tyler_faction
+				limit = { faction_is_type = wotr_wat_tyler_faction }
 				save_scope_as = wotr_tyler_faction
 				root = {
 					if = {
 						limit = { NOT = { joined_faction ?= scope:wotr_tyler_faction } }
-						join_faction_skip_check = scope:wotr_tyler_faction
+						if = {
+							limit = { exists = scope:wotr_tyler_faction }
+							if = {
+								limit = { exists = joined_faction }
+								leave_faction = joined_faction
+							}
+							join_faction_skip_check = scope:wotr_tyler_faction
+						}
 					}
 				}
 			}
@@ -283,7 +290,7 @@ wotr_plantagenet_crisis_start_check = {
 	}
 }
 
-# 王朝危机故事在 10 至 30 年后置位；不依赖百年战争或停息阶段。
+# 王朝危机故事在 1 至 10 年后置位；不依赖百年战争或停息阶段。
 wotr_wat_tyler_check = {
 	trigger = {
 		NOT = { has_game_rule = wotr_lancaster_usurpation_disabled }

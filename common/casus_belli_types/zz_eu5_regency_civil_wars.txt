@@ -5,7 +5,10 @@
 	allow_hostages = no
 	allowed_for_character = {
 		scope:attacker = {
-			is_leading_faction_type = liberty_faction
+			OR = {
+				is_leading_faction_type = liberty_faction
+				is_leading_faction_type = wotr_lords_appellant_faction
+			}
 		}
 	}
 
@@ -67,6 +70,34 @@
 	}
 
 	on_victory = {
+		# 追诉派胜利迫使英王交出政务，必须在原版自由权结算清除派系前保存领袖与成员。
+		hidden_effect = {
+			if = {
+				limit = {
+					scope:defender = title:k_england.holder
+					scope:attacker.joined_faction ?= {
+						faction_is_type = wotr_lords_appellant_faction
+						faction_target = scope:defender
+					}
+					NOT = { has_global_variable = wotr_mp_started }
+					NOT = { has_global_variable = wotr_merciless_parliament_done }
+				}
+				set_global_variable = { name = wotr_mp_started value = yes }
+				set_global_variable = { name = wotr_appellant_commission_established value = yes }
+				scope:attacker = {
+					save_scope_as = appellant_lead
+					set_global_variable = { name = wotr_appellant_lead value = this }
+					joined_faction = {
+						every_faction_member = { add_character_flag = wotr_is_appellant_lord }
+					}
+				}
+				scope:defender = {
+					save_scope_as = wotr_england_king
+					wotr_repair_lancaster_pair_effect = yes
+					save_scope_value_as = { name = wotr_mp_after_liberty_win value = yes }
+				}
+			}
+		}
 		on_victory_faction_war_effect = yes
 
 		#EP2 Accolade glory gain from winning against higher ranked enemy
@@ -185,6 +216,19 @@
 				}
 				# The faction should have already been destroyed due to all members leaving above, but in case it hasn't, destroy it now.
 				scope:saved_faction ?= { destroy_faction = yes }
+			}
+		}
+		# 原自由权战争结算结束后立即弹出议会，避免事件先行解散该派系。
+		hidden_effect = {
+			if = {
+				limit = { exists = scope:wotr_mp_after_liberty_win }
+				if = {
+					limit = { scope:attacker = { is_ai = no is_alive = yes } }
+					scope:attacker = { trigger_event = wotr.0140 }
+				}
+				else = {
+					scope:defender = { trigger_event = wotr.0131 }
+				}
 			}
 		}
 	}

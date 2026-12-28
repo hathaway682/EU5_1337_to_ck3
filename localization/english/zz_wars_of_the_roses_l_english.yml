@@ -15,7 +15,7 @@
  # Game rules
  rule_wotr_lancaster_usurpation_rule: "Wat Tyler's Revolt & Lancaster Usurpation"
  setting_wotr_lancaster_usurpation_always: "Always"
- setting_wotr_lancaster_usurpation_always_desc: "Whether England is ruled by a player or the AI, the Plantagenet crisis begins after the Black Death has reached England and ended. Wat Tyler's Revolt follows 10–30 years later, eventually allowing the Lancastrian claimant faction to form."
+ setting_wotr_lancaster_usurpation_always_desc: "Whether England is ruled by a player or the AI, the Plantagenet crisis begins after the Black Death has reached England and ended. Wat Tyler's Revolt follows 1–10 years later, eventually allowing the Lancastrian claimant faction to form."
  setting_wotr_lancaster_usurpation_ai_only: "AI Only"
  setting_wotr_lancaster_usurpation_ai_only_desc: "Only triggers Wat Tyler's Revolt and the Lancastrian usurpation chain when the King of England is AI-controlled."
  setting_wotr_lancaster_usurpation_disabled: "Disabled"
@@ -127,8 +127,12 @@
  wotr.0103.c.tt: "Ends the revolt at the cost of royal taxes, coin, and prestige."
 
  # 0104
- wotr.0104.t: "Whispers Over Dinner"
- wotr.0104.desc: "The roads from the southeast have reopened, yet the council chamber only grows stiffer by the week. A servant slipped me a guest list this morning: over the past two months, several great earls have quietly visited [lancaster_leader.GetTitledFirstName]'s London townhouse, drinking late and speaking fondly of his royal bloodline.\n\nNothing treasonous is spoken aloud, yet whenever I mention taxes or levies, half the eyes around my table drift first toward [lancaster_leader.GetFirstName]."
+ wotr.0104.t: "Lancaster Strikes Back"
+ wotr.0104.t.confiscated: "Lancaster Strikes Back"
+ wotr.0147.t: "A Challenge to the Crown"
+ wotr.0104.desc: "Since I confiscated the estates of Lancaster, several great lords have rallied to the cause of [lancaster_leader.GetTitledFirstName]. Fearing that their own lands may one day be seized by the crown, they have begun to champion his claim to the English throne.\n\nA dispute over inheritance has become a challenge to my crown."
+ wotr.0104.desc.confiscated: "Since I confiscated the estates of Lancaster, several great lords have rallied to the cause of [lancaster_leader.GetTitledFirstName]. Fearing that their own lands may one day be seized by the crown, they have begun to champion his claim to the English throne.\n\nA dispute over inheritance has become a challenge to my crown."
+ wotr.0147.desc: "My armies are occupied with war when my spymaster brings unwelcome news: several disgruntled lords have contacted [lancaster_leader.GetTitledFirstName], urging him to press his claim to the English crown while I am distracted.\n\nIt seems the troubles of the Lords Appellant are not truly over."
  wotr.0104.a: "Watch [lancaster_leader.GetFirstName] closely."
  wotr.0104.a.tt: "[lancaster_leader.GetFirstName] gains a pressed claim on England and unlocks the Lancastrian claimant faction."
 
@@ -222,6 +226,8 @@
  wotr.0131.a: "Accept the verdict and execute the accused councillors."
  wotr.0131.b: "Bribe the peers to dissolve the commission."
  wotr.0131.c: "Strike a compromise and surrender only one councillor."
+ wotr.0131.c.success: "The nobles accept the compromise"
+ wotr.0131.c.failure: "The nobles insist on their demands"
 
  wotr.0132.t: "The Reckoning"
  wotr.0132.desc: "I have not forgotten the humiliation of the Lords Appellant. The tide has turned in London: the senior lords who once forced me to kneel have lost their grip, and [lancaster_heir.GetTitledFirstName]—who joined their coalition against my councillors—has now become embroiled in bitter court feuds of his own.\n\nI can banish him from England while I hold the upper hand, or spare him to preserve an uneasy peace."
@@ -267,7 +273,7 @@
  wotr.0113.t: "My Rightful Claim"
  wotr.0113.desc: "The mood in England has turned. Several aggrieved lords have written urging me to press my claim to the crown. At last I have the backing to challenge the throne."
  wotr.0113.desc.confiscated: "[wotr_england_king.GetTitledFirstName] has seized the lands of Lancaster, trampling openly upon my rightful inheritance. Outraged lords across England now turn to me to answer this injustice."
- wotr.0113.desc.at_war: "[wotr_england_king.GetTitledFirstName] is tied down in war abroad, leaving England poorly defended. Discontented lords have reached out quietly, urging me to seize this opening and press my claim."
+ wotr.0113.desc.at_war: "[wotr_england_king.GetTitledFirstName] is occupied with war. Discontented lords have reached out quietly, urging me to seize this opening and press my claim."
  wotr.0113.a: "The time has come."
 
  # 0114 Rebel leader: Crown refused talks
@@ -346,9 +352,9 @@
 
  # 0144 Player Lancastrian protagonist initiates (rights violated / king at war)
  wotr.0144.t.confiscated: "Lancaster Taken from Me"
- wotr.0144.t.at_war: "An Unguarded Realm"
+ wotr.0144.t.at_war: "A Distracted King"
  wotr.0144.desc.confiscated: "[wotr_england_king.GetTitledFirstName] has seized the estates of Lancaster, openly violating my rightful inheritance. Many English lords fear the crown could do the same to them and urge me to stand forward.\n\nDo I press my claim to the throne and reclaim what is mine, or hold back for a better hour?"
- wotr.0144.desc.at_war: "[wotr_england_king.GetTitledFirstName] is occupied with war abroad, leaving England exposed at home. Several aggrieved magnates have contacted me in secret, insisting there will never be a better chance to strike.\n\nDo I press my claim to the throne while the king is distracted, or hold my hand for now?"
+ wotr.0144.desc.at_war: "[wotr_england_king.GetTitledFirstName] is occupied with war. Several aggrieved magnates have contacted me in secret, urging me to act while the king is distracted.\n\nDo I press my claim to the throne, or hold my hand for now?"
  wotr.0144.a: "Reclaim my rights and press my claim!"
  wotr.0144.a.tt: "Grants a pressed claim on England and activates the Lancastrian claimant faction; if you are landless or exiled, the direct vassal with the lowest opinion of the king starts it for you."
  wotr.0144.b: "Hold back for now."

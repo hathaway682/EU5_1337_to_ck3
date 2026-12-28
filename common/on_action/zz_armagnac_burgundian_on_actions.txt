@@ -138,8 +138,8 @@ zz_ab_on_murder_scheme_discovered = {
 	}
 	effect = {
 		set_global_variable = { name = ab_assassination_event_fired value = yes }
-		scheme_owner = { save_scope_as = ab_assassin_actor }
-		scheme_target_character = { save_scope_as = ab_rival_leader }
+		scheme_owner = { save_scope_as = ab_assassin_actor set_global_variable = { name = ab_incident_assassin value = this } }
+		scheme_target_character = { save_scope_as = ab_rival_leader set_global_variable = { name = ab_incident_victim value = this } }
 		title:k_france.holder = {
 			trigger_event = {
 				id = armagnac_burgundian.0004
@@ -175,7 +175,8 @@ zz_ab_on_faction_leader_death = {
 			set_global_variable = { name = ab_leader_died_other value = yes }
 		}
 		save_scope_as = ab_rival_leader
-		scope:killer ?= { save_scope_as = ab_assassin_actor }
+		set_global_variable = { name = ab_incident_victim value = root }
+		scope:killer ?= { save_scope_as = ab_assassin_actor set_global_variable = { name = ab_incident_assassin value = this } }
 		title:k_france.holder = {
 			trigger_event = {
 				id = armagnac_burgundian.0004
@@ -239,5 +240,24 @@ zz_ab_on_post_mediation_regency_reopen = {
 		remove_global_variable = ab_mediated_king
 		remove_global_variable = ab_mediated_regent
 		ab_start_regency_story_effect = yes
+	}
+}
+
+# Update faction leadership after the deceased leader's title passes to a successor.
+on_title_gain = {
+	on_actions = { zz_ab_on_faction_leader_inheritance }
+}
+
+zz_ab_on_faction_leader_inheritance = {
+	trigger = {
+		has_global_variable = ab_civil_war_started
+		scope:transfer_type = flag:inheritance
+		OR = {
+			scope:previous_holder ?= global_var:ab_burgundian_leader
+			scope:previous_holder ?= global_var:ab_armagnac_leader
+		}
+	}
+	effect = {
+		title:k_france.holder ?= { ab_resolve_faction_leaders_effect = yes }
 	}
 }
