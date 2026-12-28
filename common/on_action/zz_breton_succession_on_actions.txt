@@ -1,13 +1,19 @@
-# 布列塔尼继承战争：让三世无嗣去世后触发事件链
-on_death = {
-	on_actions = { zz_breton_succession_on_death }
+# 布列塔尼继承战争：让三世去世，且公国并未由其直系后裔继承时触发。
+on_title_gain = {
+	on_actions = { zz_breton_succession_on_inheritance }
 }
 
-zz_breton_succession_on_death = {
+zz_breton_succession_on_inheritance = {
 	trigger = {
 		NOT = { has_global_variable = breton_succession_triggered }
-		this = character:bri_yann_iii_dreux
-		NOT = { any_child = { is_alive = yes } }
+		scope:title ?= title:d_brittany
+		scope:transfer_type = flag:inheritance
+		scope:previous_holder ?= character:bri_yann_iii_dreux
+		NOR = {
+			is_child_of = character:bri_yann_iii_dreux
+			is_grandchild_of = character:bri_yann_iii_dreux
+			is_great_grandchild_of = character:bri_yann_iii_dreux
+		}
 		exists = character:bri_janed_penthievre
 		character:bri_janed_penthievre = { is_alive = yes }
 		exists = character:bri_charles_chatillon

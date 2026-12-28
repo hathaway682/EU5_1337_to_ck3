@@ -2,11 +2,11 @@
  # Game rule: French king madness event
  rule_ab_french_king_madness_rule: "French King Madness Event"
  setting_ab_french_king_madness_always: "Always"
- setting_ab_french_king_madness_always_desc: "Whether controlled by a player or the AI, the King of France has a high chance after 1392 to suffer the forest madness and Burning Ball events during Truce or Contention."
+ setting_ab_french_king_madness_always_desc: "Whether controlled by a player or the AI, the King of France has a high chance after 1392 to suffer the forest madness and Burning Ball events during Truce. If the king already has the Lunatic or Possessed trait, the Burning Ball can occur directly, regardless of the year or situation phase."
  setting_ab_french_king_madness_ai_only: "AI Only"
- setting_ab_french_king_madness_ai_only_desc: "Only an AI King of France will trigger the forced madness and Burning Ball events; player kings are unaffected."
+ setting_ab_french_king_madness_ai_only_desc: "Only an AI King of France can trigger the scripted madness or Burning Ball events, including the direct route for already afflicted kings."
  setting_ab_french_king_madness_disabled: "Disabled"
- setting_ab_french_king_madness_disabled_desc: "Disables the scripted madness event (a natural regency may still spark the Armagnac-Burgundian civil war)."
+ setting_ab_french_king_madness_disabled_desc: "Disables the scripted madness and Burning Ball events (a natural regency may still spark the Armagnac-Burgundian civil war)."
 
  # CB localization
  armagnac_burgundian_regency_cb_war_name: "War for the French Regency"
@@ -28,7 +28,7 @@
  # 0003
  armagnac_burgundian.0003.t: "Struggle for the Regency"
  armagnac_burgundian.0003.desc: "Shouting fills the council chamber. [burgundian_leader.GetTitledFirstName] and [armagnac_leader.GetTitledFirstName] glare across the table flanked by loyal retainers, trading bitter charges over ruined finances and dangerous ambition.\n\nEvery gaze turns to me to decide who shall hold the regency."
- armagnac_burgundian.0003.a: "Keep [armagnac_leader.GetFirstName] as regent."
+ armagnac_burgundian.0003.a: "Entrust the regency to [armagnac_leader.GetFirstName]."
  armagnac_burgundian.0003.b: "Entrust the regency to [burgundian_leader.GetFirstName]."
  armagnac_burgundian.0003.c: "Step back, both of you—the realm cannot endure this feud."
  armagnac_burgundian.0003.c.success: "Mediation succeeds; both sides hold their tempers"
@@ -149,7 +149,7 @@
 
  # 0021 Confirmed regent
  armagnac_burgundian.0021.t: "The Regency Confirmed"
- armagnac_burgundian.0021.desc: "The regency remains in my hands. [ab_sidelined_rival.GetTitledFirstName] stormed out of the council chamber, and there is no mending what broke between our houses today.\n\nFrom now on, I must watch every shadow at court."
+ armagnac_burgundian.0021.desc: "The regency is now in my hands. [ab_sidelined_rival.GetTitledFirstName] stormed out of the council chamber, and there is no mending what broke between our houses today.\n\nFrom now on, I must watch every shadow at court."
  armagnac_burgundian.0021.a: "Let them try me."
 
  # 0022 Sidelined rival in feud

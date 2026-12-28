@@ -48,10 +48,20 @@ armagnac_burgundian.0001 = {
 	trigger = {
 		is_alive = yes
 		this = title:k_france.holder
+		NOT = { has_global_variable = ab_civil_war_started }
+		NOT = { has_global_variable = ab_burning_ball_fired }
+		NOR = {
+			has_trait = lunatic_1
+			has_trait = lunatic_genetic
+			has_trait = possessed_1
+			has_trait = possessed_genetic
+		}
 	}
 
 	immediate = {
 		save_scope_as = ab_french_king
+		add_character_flag = ab_forest_madness_fired
+		set_global_variable = { name = ab_madness_triggered value = yes }
 		add_trait = lunatic_1
 		set_global_variable = { name = ab_french_king_mad value = yes }
 		every_vassal_or_below = {
@@ -88,12 +98,23 @@ armagnac_burgundian.0002 = {
 	trigger = {
 		is_alive = yes
 		this = title:k_france.holder
-		has_global_variable = ab_french_king_mad
+		OR = {
+			has_global_variable = ab_french_king_mad
+			has_trait = lunatic_1
+			has_trait = lunatic_genetic
+			has_trait = possessed_1
+			has_trait = possessed_genetic
+		}
+		NOT = { has_global_variable = ab_civil_war_started }
+		NOT = { has_global_variable = ab_burning_ball_fired }
 	}
 
 	immediate = {
+		set_global_variable = { name = ab_burning_ball_fired value = yes }
+		set_global_variable = { name = ab_madness_triggered value = yes }
 		save_scope_as = ab_french_king
 		ab_resolve_faction_leaders_effect = yes
+		add_trait = incapable
 		if = {
 			limit = { NOT = { has_diarchy_type = regency } }
 			try_start_diarchy = regency
@@ -112,7 +133,6 @@ armagnac_burgundian.0002 = {
 			}
 			set_diarchy_swing = 60
 		}
-		set_global_variable = { name = ab_civil_war_started value = yes }
 		if = {
 			limit = {
 				global_var:ab_regent_side ?= flag:armagnac
@@ -188,7 +208,7 @@ armagnac_burgundian.0002 = {
 
 	option = {
 		name = armagnac_burgundian.0002.a
-		ab_start_regency_story_effect = yes
+		trigger_event = { on_action = zz_armagnac_burgundian_regency_start_check }
 	}
 }
 
@@ -214,6 +234,10 @@ armagnac_burgundian.0003 = {
 		is_alive = yes
 		this = title:k_france.holder
 		has_diarchy_type = regency
+		OR = {
+			is_adult = no
+			is_incapable = yes
+		}
 	}
 
 	immediate = {
@@ -475,6 +499,17 @@ armagnac_burgundian.0003 = {
 						limit = {
 							exists = scope:burgundian_leader
 							exists = scope:armagnac_leader
+						}
+						if = {
+							limit = { diarch = scope:burgundian_leader }
+							set_global_variable = { name = ab_regent_side value = flag:burgundian }
+						}
+						else = {
+							if = {
+								limit = { NOT = { diarch = scope:armagnac_leader } }
+								set_diarch = scope:armagnac_leader
+							}
+							set_global_variable = { name = ab_regent_side value = flag:armagnac }
 						}
 						if = {
 							limit = { global_var:ab_regent_side ?= flag:burgundian }
@@ -855,6 +890,7 @@ armagnac_burgundian.0005 = {
 					limit = {
 						exists = title:k_england.holder
 						title:k_england.holder = { is_alive = yes }
+						exists = situation:moh_hundred_years_war
 						situation:moh_hundred_years_war ?= {
 							situation_current_phase = moh_hyw_truce
 						}
@@ -1439,7 +1475,6 @@ armagnac_burgundian.0016 = {
 	trigger = {
 		is_alive = yes
 		is_ai = yes
-		exists = situation:moh_hundred_years_war
 		has_global_variable = ab_civil_war_started
 		NOT = { has_global_variable = ab_assassination_event_fired }
 		NOT = { has_global_variable = ab_civil_war_active }
@@ -2068,6 +2103,7 @@ armagnac_burgundian.0029 = {
 			limit = {
 				exists = title:k_england.holder
 				title:k_england.holder = { is_alive = yes }
+				exists = situation:moh_hundred_years_war
 				situation:moh_hundred_years_war ?= {
 					situation_current_phase = moh_hyw_truce
 				}

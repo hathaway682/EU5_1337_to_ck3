@@ -63,12 +63,16 @@
 
 	# 争夺摄政权
 	effect_group = {
-		days = { 15 45 }
+		days = 1
 		trigger = {
 			has_global_variable = ab_story_regency_pending
 			story_owner = {
 				this = title:k_france.holder
 				has_diarchy_type = regency
+				OR = {
+					is_adult = no
+					is_incapable = yes
+				}
 			}
 		}
 		triggered_effect = {
@@ -168,7 +172,6 @@
 		days = 15
 		trigger = {
 			OR = {
-				NOT = { exists = situation:moh_hundred_years_war }
 				has_global_variable = ab_burgundy_defected
 				has_global_variable = ab_story_bridge_concluded
 			}

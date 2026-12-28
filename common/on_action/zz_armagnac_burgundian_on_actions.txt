@@ -1,8 +1,9 @@
 ﻿# 勃艮第派与阿马尼亚克派内战触发钩子
 # 1) 根据游戏规则 ab_french_king_madness_rule（总是触发 / 仅 AI / 不触发），1392 年起按高概率触发「突发精神错乱」→「燃烧舞会」强制进入摄政；
-# 2) 无论法王为玩家或 AI，只要处于原生 regency 摄政状态，即触发摄政权之争与内战事件链。
+# 2) 已有疯狂或附身特质的法王可以直接进入燃烧舞会，不受年份和局势阶段限制。
+# 3) 无论法王为玩家或 AI，因未成年或失能进入摄政即启动内战故事；年度检查回补已经存在的摄政。
 
-on_yearly_playable = {
+yearly_playable_pulse = {
 	on_actions = {
 		zz_armagnac_burgundian_ai_madness_check
 		zz_armagnac_burgundian_regency_start_check
@@ -27,6 +28,8 @@ zz_armagnac_burgundian_ai_madness_check = {
 		NOR = {
 			has_trait = lunatic_1
 			has_trait = lunatic_genetic
+			has_trait = possessed_1
+			has_trait = possessed_genetic
 			has_trait = incapable
 			has_diarchy_type = regency
 		}
@@ -46,33 +49,67 @@ zz_armagnac_burgundian_ai_madness_check = {
 	}
 }
 
+# 原版获得特质与头衔钩子；季度检查回补已拥有疾病的法王。
+on_trait_gained = {
+	on_actions = { zz_ab_existing_madness_burning_ball_check }
+}
+
+on_title_gain = {
+	on_actions = { zz_ab_existing_madness_burning_ball_check }
+}
+
+quarterly_playable_pulse = {
+	on_actions = { zz_ab_existing_madness_burning_ball_check }
+}
+
+zz_ab_existing_madness_burning_ball_check = {
+	trigger = {
+		NOT = { has_game_rule = ab_french_king_madness_disabled }
+		OR = {
+			has_game_rule = ab_french_king_madness_always
+			is_ai = yes
+		}
+		this = title:k_france.holder
+		is_landed = yes
+		is_adult = yes
+		is_imprisoned = no
+		is_incapable = no
+		NOT = { has_global_variable = ab_civil_war_started }
+		NOT = { has_global_variable = ab_burning_ball_fired }
+		NOT = { has_character_flag = ab_forest_madness_fired }
+		OR = {
+			has_trait = lunatic_1
+			has_trait = lunatic_genetic
+			has_trait = possessed_1
+			has_trait = possessed_genetic
+		}
+	}
+	effect = {
+		set_global_variable = { name = ab_madness_triggered value = yes }
+		trigger_event = armagnac_burgundian.0002
+	}
+}
+
 zz_armagnac_burgundian_regency_start_check = {
 	trigger = {
-		current_year >= 1395
-		exists = situation:moh_hundred_years_war
 		this = title:k_france.holder
 		is_landed = yes
 		NOT = { has_global_variable = ab_civil_war_started }
 		has_diarchy_type = regency
+		OR = {
+			is_adult = no
+			is_incapable = yes
+		}
 		any_vassal = {
 			count >= 2
 			is_alive = yes
 			is_landed = yes
 			NOT = { government_has_flag = government_is_theocracy }
 		}
-		situation:moh_hundred_years_war ?= {
-			OR = {
-				situation_current_phase = moh_hyw_truce
-				situation_current_phase = moh_hyw_contention
-			}
-		}
 	}
 	effect = {
-		random = {
-			chance = 80
-			set_global_variable = { name = ab_civil_war_started value = yes }
-			ab_start_regency_story_effect = yes
-		}
+		set_global_variable = { name = ab_civil_war_started value = yes }
+		ab_start_regency_story_effect = yes
 	}
 }
 
@@ -83,7 +120,6 @@ on_scheme_discovered = {
 
 zz_ab_on_murder_scheme_discovered = {
 	trigger = {
-		exists = situation:moh_hundred_years_war
 		has_global_variable = ab_civil_war_started
 		NOT = { has_global_variable = ab_assassination_event_fired }
 		NOT = { has_global_variable = ab_civil_war_active }
@@ -120,7 +156,6 @@ on_death = {
 
 zz_ab_on_faction_leader_death = {
 	trigger = {
-		exists = situation:moh_hundred_years_war
 		has_global_variable = ab_civil_war_started
 		NOT = { has_global_variable = ab_assassination_event_fired }
 		NOT = { has_global_variable = ab_civil_war_active }
@@ -152,19 +187,28 @@ zz_ab_on_faction_leader_death = {
 
 # 调解成功后，若摄政换人或法王身故后进入新摄政，重新触发 armagnac_burgundian.0003
 on_diarch_change = {
-	on_actions = { zz_ab_on_post_mediation_regency_reopen }
+	on_actions = {
+		zz_armagnac_burgundian_regency_start_check
+		zz_ab_on_post_mediation_regency_reopen
+	}
 }
 
 on_entered_diarchy = {
-	on_actions = { zz_ab_on_post_mediation_regency_reopen }
+	on_actions = {
+		zz_armagnac_burgundian_regency_start_check
+		zz_ab_on_post_mediation_regency_reopen
+	}
 }
 
 zz_ab_on_post_mediation_regency_reopen = {
 	trigger = {
-		exists = situation:moh_hundred_years_war
 		this = title:k_france.holder
 		is_landed = yes
 		has_diarchy_type = regency
+		OR = {
+			is_adult = no
+			is_incapable = yes
+		}
 		has_global_variable = ab_mediation_succeeded
 		NOT = { has_global_variable = ab_assassination_event_fired }
 		NOT = { has_global_variable = ab_civil_war_active }

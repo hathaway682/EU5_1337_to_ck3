@@ -15,6 +15,7 @@ zz_eu5_england_sheriffs_init = {
 	}
 	effect = {
 		title:k_england.holder = {
+			add_realm_law_skip_effects = crown_authority_2
 			if = {
 				limit = { NOT = { has_realm_law = LAW_Feudal_Vassal_succession_rights_policy_COURT_SUPERVISION } }
 				add_realm_law = LAW_Feudal_Vassal_succession_rights_policy_COURT_SUPERVISION
@@ -54,6 +55,8 @@ zz_eu5_england_sheriffs_init = {
 					type = SCONTRACT_Feudal_succession_rights
 					level = OBLIGATION_Feudal_Vassal_succession_rights_COURT_SUPERVISION
 				}
+				vassal_contract_increase_obligation_level = feudal_government_taxes
+				vassal_contract_increase_obligation_level = feudal_government_levies
 				EFFECT_Establish_feudal_subject_supervisor = {
 					TARGET_SUBJECT = this
 				}
@@ -72,6 +75,8 @@ zz_eu5_england_sheriffs_init = {
 					type = SCONTRACT_Feudal_succession_rights
 					level = OBLIGATION_Feudal_Vassal_succession_rights_GRANT_RECOGNITION
 				}
+				vassal_contract_increase_obligation_level = feudal_government_taxes
+				vassal_contract_increase_obligation_level = feudal_government_levies
 			}
 			# 爱尔兰领主领（d_ireland_lordship）专门设为「总督委任」
 			title:d_ireland_lordship.holder ?= {

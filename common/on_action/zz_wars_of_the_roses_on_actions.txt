@@ -4,6 +4,7 @@ on_title_gain = {
 	on_actions = {
 		wotr_on_york_created
 		wotr_on_wat_tyler_camp_inherited
+		wotr_on_plantagenet_crisis_inherited
 	}
 }
 
@@ -49,6 +50,28 @@ wotr_on_york_created = {
 		trigger_event = {
 			id = wotr.0001
 			days = { 5 15 }
+		}
+	}
+}
+
+# 王位转手时转移王室故事本身，保留已经开始的等待周期。
+wotr_on_plantagenet_crisis_inherited = {
+	trigger = {
+		scope:title ?= title:k_england
+		has_global_variable = wotr_plantagenet_crisis_started
+		NOT = { has_global_variable = wotr_lancaster_faction_unlocked }
+		NOT = { has_global_variable = wotr_lancaster_faction_done }
+		scope:previous_holder ?= {
+			any_owned_story = { type = story_wotr_plantagenet_crisis }
+		}
+		NOT = { any_owned_story = { type = story_wotr_plantagenet_crisis } }
+	}
+	effect = {
+		scope:previous_holder = {
+			every_owned_story = {
+				limit = { story_type = story_wotr_plantagenet_crisis }
+				make_story_owner = root
+			}
 		}
 	}
 }
@@ -174,8 +197,42 @@ wotr_on_lancaster_elder_death = {
 on_yearly_playable = {
 	on_actions = {
 		wotr_york_1380_check
-		wotr_wat_tyler_check
 		wotr_french_victory_roses_check
+	}
+}
+
+# 原版疫病月度脉冲记录实际在英格兰本土蔓延的黑死病。
+epidemic_ongoing_events = {
+	on_actions = { wotr_record_england_black_death }
+}
+
+# 原版每季度可玩角色脉冲：回补疫情记录，检测黑死病结束及已到期的起义。
+quarterly_playable_pulse = {
+	on_actions = {
+		wotr_record_england_black_death
+		wotr_plantagenet_crisis_start_check
+		wotr_wat_tyler_check
+	}
+}
+
+wotr_record_england_black_death = {
+	trigger = {
+		has_global_variable = black_death
+		NOT = { has_global_variable = wotr_black_death_reached_england }
+		OR = {
+			this = title:k_england.holder
+			any_liege_or_above = { this = title:k_england.holder }
+		}
+		any_realm_province = {
+			county ?= { target_is_de_jure_liege_or_above = title:k_england }
+			any_province_epidemic = {
+				intensity = apocalyptic
+				epidemic_type.epidemic_trait = trait:bubonic_plague
+			}
+		}
+	}
+	effect = {
+		set_global_variable = { name = wotr_black_death_reached_england value = yes }
 	}
 }
 
@@ -203,7 +260,30 @@ wotr_york_1380_check = {
 	}
 }
 
-# 1350 年后停息期触发瓦特·泰勒起义（受 wotr_lancaster_usurpation_rule 控制）
+# 黑死病已波及英格兰且完全结束，启动王室危机故事。
+wotr_plantagenet_crisis_start_check = {
+	trigger = {
+		NOT = { has_game_rule = wotr_lancaster_usurpation_disabled }
+		OR = {
+			has_game_rule = wotr_lancaster_usurpation_always
+			is_ai = yes
+		}
+		has_global_variable = wotr_black_death_reached_england
+		has_global_variable = black_death_happened
+		NOT = { has_global_variable = black_death }
+		NOT = { has_global_variable = wotr_plantagenet_crisis_started }
+		NOT = { has_global_variable = wotr_wat_tyler_started }
+		NOT = { has_global_variable = wotr_wat_tyler_resolved }
+		this = title:k_england.holder
+		is_landed = yes
+		exists = title:c_kent.title_province
+	}
+	effect = {
+		trigger_event = wotr.0100
+	}
+}
+
+# 王朝危机故事在 10 至 30 年后置位；不依赖百年战争或停息阶段。
 wotr_wat_tyler_check = {
 	trigger = {
 		NOT = { has_game_rule = wotr_lancaster_usurpation_disabled }
@@ -211,25 +291,18 @@ wotr_wat_tyler_check = {
 			has_game_rule = wotr_lancaster_usurpation_always
 			is_ai = yes
 		}
-		current_year >= 1350
+		has_global_variable = wotr_plantagenet_crisis_started
+		has_global_variable = wotr_wat_tyler_due
 		NOT = { has_global_variable = wotr_wat_tyler_started }
-		exists = situation:moh_hundred_years_war
-		situation:moh_hundred_years_war ?= {
-			situation_current_phase = moh_hyw_truce
-		}
+		NOT = { has_global_variable = wotr_wat_tyler_resolved }
 		this = title:k_england.holder
 		is_landed = yes
 		exists = title:c_kent.title_province
 	}
 	effect = {
-		random = {
-			chance = 35
-			set_global_variable = { name = wotr_wat_tyler_started value = yes }
-			trigger_event = {
-				id = wotr.0101
-				days = { 15 90 }
-			}
-		}
+		set_global_variable = { name = wotr_wat_tyler_started value = yes }
+		remove_global_variable = wotr_wat_tyler_due
+		trigger_event = wotr.0101
 	}
 }
 

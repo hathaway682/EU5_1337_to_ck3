@@ -79,8 +79,36 @@ story_wotr_plantagenet_crisis = {
 			}
 			make_story_owner = title:k_england.holder
 		}
+		else_if = {
+			limit = {
+				NOT = { has_global_variable = wotr_lancaster_faction_unlocked }
+				NOT = { has_global_variable = wotr_lancaster_faction_done }
+				exists = title:k_england.current_heir
+			}
+			make_story_owner = title:k_england.current_heir
+		}
 		else = {
 			end_story = yes
+		}
+	}
+
+	# 由王朝危机启动事件创建故事后，随机等待 10 至 30 年。
+	effect_group = {
+		years = { 10 30 }
+		trigger = {
+			has_global_variable = wotr_plantagenet_crisis_started
+			NOT = { has_global_variable = wotr_wat_tyler_started }
+			NOT = { has_global_variable = wotr_wat_tyler_resolved }
+			NOT = { has_global_variable = wotr_wat_tyler_due }
+		}
+		triggered_effect = {
+			trigger = { always = yes }
+			effect = {
+				set_global_variable = { name = wotr_wat_tyler_due value = yes }
+				title:k_england.holder ?= {
+					trigger_event = { on_action = wotr_wat_tyler_check }
+				}
+			}
 		}
 	}
 

@@ -1,5 +1,8 @@
 ﻿l_simp_chinese:
  Wat_Tyler: "瓦特·泰勒"
+ wotr_wat_given_name: "瓦特"
+ dynn_wotr_tyler: "泰勒"
+ dynn_wotr_ball: "鲍尔"
  # 支系名
  house_york_name: "约克"
 
@@ -7,12 +10,12 @@
  story_wotr_wat_tyler_rebel: "英格兰农民起义"
  story_wotr_wat_tyler_rebel_desc: "不堪重税与苛役的乡民已经集结在我的营地周围。这场起义将一路走向伦敦，直至王室作出回应。"
  story_wotr_plantagenet_crisis: "金雀花王朝的危机"
- story_wotr_plantagenet_crisis_desc: "肯特和埃塞克斯的农民对我的官员怨声载道。英格兰的大贵族们也有自己的不满，他们甚至想替我决定谁能坐进我的内阁。"
+ story_wotr_plantagenet_crisis_desc: "瘟疫改变了英格兰的乡村。王国在艰难复苏的同时，王室、大贵族与乡民之间的矛盾也在日渐加深。"
 
  # 游戏规则
  rule_wotr_lancaster_usurpation_rule: "瓦特·泰勒起义与兰开斯特篡位"
  setting_wotr_lancaster_usurpation_always: "总是触发"
- setting_wotr_lancaster_usurpation_always_desc: "无论英格兰国王由玩家还是 AI 扮演，1350 年后处于百年战争停息期时都可能触发瓦特·泰勒起义，并在结束后解锁兰开斯特宣称者派系。"
+ setting_wotr_lancaster_usurpation_always_desc: "无论英格兰国王由玩家还是 AI 扮演，黑死病波及英格兰且结束后便会开启金雀花王朝的危机，10至30年后爆发瓦特·泰勒起义，并在后续事件中解锁兰开斯特宣称者派系。"
  setting_wotr_lancaster_usurpation_ai_only: "仅 AI 触发"
  setting_wotr_lancaster_usurpation_ai_only_desc: "仅在英格兰国王由 AI 扮演时触发瓦特·泰勒起义与兰开斯特篡位事件链。"
  setting_wotr_lancaster_usurpation_disabled: "不触发"
@@ -89,6 +92,9 @@
  wotr.0002.a: "我们且看他如何行事。"
 
  # 0101 瓦特·泰勒起义爆发
+ wotr.0100.t: "黑死病之后"
+ wotr.0100.desc: "我的官员报告说，瘟疫已经消退，但许多村庄依旧空无一人，大片田地无人耕种。幸存的农民开始索要更高的工钱，或是前往待遇更好的庄园谋生。\n\n大领主们纷纷请求我限制工钱，约束劳工离开原先的庄园。乡村已经变了，他们却还想恢复从前的秩序。"
+ wotr.0100.a: "王国必须恢复元气。"
  wotr.0101.t: "肯特的骚乱"
  wotr.0101.desc: "肯特和埃塞克斯一带爆发了公开暴动。\n\n一个名叫瓦特·泰勒的退伍兵聚起了大批不满人头税的农夫。他们烧毁了数座庄园的税册，在通往伦敦的大道旁扎起营地，声称要向王室税吏和法官讨个公道。几个受影响的领主已经急匆匆地来找我求助——这无疑是对我权威的挑战。"
  wotr.0101.a: "派人盯紧他。"
@@ -131,7 +137,7 @@
  wotr.0105.desc.unpunished: "肯特的农夫虽然散去了，但伦敦城里没人认为国王占了上风。几位贵族私下都在谈论那份被迫让步的特许状——在他们眼里，连一群平民都能迫使王室退让，国王的权威已经远不如从前。"
  wotr.0105.desc.treacherous: "[wat_tyler_holder.GetFirstName]死在了和谈现场，他的追随者也随之溃散。但国王此前曾当众许诺特赦，如今却违背誓言动刀，这件事让许多原本摇摆的贵族也心生提防。既然连国王的誓言都可以反悔，谁还愿意轻易交出手里的兵权？"
  wotr.0105.a: "人们的心思正在改变。"
- wotr.0105.a.tt: "此后的兰开斯特宣称派系将更容易吸引贵族加入。"
+ wotr.0105.a.tt: "此后的派系将更容易吸引贵族加入。"
  wotr.0106.t: "叛乱平息"
  wotr.0106.desc: "王室军队已经在肯特和埃塞克斯击溃了[wat_tyler_holder.GetFirstName]的营地。通往伦敦的道路重新恢复畅通，几位先前观望的领主也派人送来了示好的信件。\n\n至少这一次，国王守住了他的权威。"
  wotr.0106.a: "总算恢复了秩序。"
@@ -333,8 +339,10 @@
 
  # 0142 英王收到无情议会审判结果
  wotr.0142.t: "无情议会闭幕"
- wotr.0142.desc: "[appellant_lead.GetTitledFirstName]和他的同盟在议会里逐一审讯了我的内阁成员，有人被送上断头台，有人被押入大牢，也有人侥幸获释。\n\n委员会总算散去了，但这笔屈辱我绝不会忘。"
+ wotr.0142.desc: "贵族委员会对我的内阁成员作出了裁决，议会也已闭幕。\n\n委员会终于散去了，但我绝不会忘记这场羞辱。"
  wotr.0142.a: "我会记住这一天。"
+ wotr.0142.executed.tt: "[THIS.Char.GetUIName|U]已被处决"
+ wotr.0142.imprisoned.tt: "[THIS.Char.GetUIName|U]已被监禁"
 
  # 0144 玩家兰开斯特当事人主动发起（侵犯合法权利 / 对外作战国内空虚）
  wotr.0144.t.confiscated: "被夺走的兰开斯特"

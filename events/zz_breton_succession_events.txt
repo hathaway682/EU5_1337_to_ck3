@@ -28,6 +28,18 @@ breton_succession.0001 = {
 	lower_left_portrait = scope:breton_jeanne
 	lower_right_portrait = scope:breton_montfort
 
+	trigger = {
+		NOT = {
+			title:d_brittany.holder ?= {
+				OR = {
+					is_child_of = character:bri_yann_iii_dreux
+					is_grandchild_of = character:bri_yann_iii_dreux
+					is_great_grandchild_of = character:bri_yann_iii_dreux
+				}
+			}
+		}
+	}
+
 	immediate = {
 		character:bri_charles_chatillon = { save_scope_as = breton_charles }
 		character:bri_janed_penthievre = { save_scope_as = breton_jeanne }

@@ -3,6 +3,7 @@
 ### 玫瑰战争与瓦特·泰勒起义事件链 ############################################
 # 0001  英王：册封约克公爵并建立约克支系（house_york）
 # 0002  英格兰封臣通知：约克支系立宗
+# 0100  英王：黑死病后的王朝危机启动
 # 0101  英王：瓦特·泰勒起义爆发（冒险者刷出、营地绑定起义派系、玩家切换入口）
 # 0102  英格兰境内玩家：选择是否切换扮演瓦特·泰勒
 # 0103  英王：瓦特·泰勒最后通牒（诱杀 / 强硬镇压 / 妥协减税）
@@ -203,6 +204,49 @@ wotr.0002 = {
 
 	option = {
 		name = wotr.0002.a
+	}
+}
+
+# 0100 — 黑死病结束，英格兰王室面临劳动力短缺与领主的压力
+wotr.0100 = {
+	type = character_event
+	title = wotr.0100.t
+	desc = wotr.0100.desc
+	theme = realm
+	override_background = { reference = council_chamber }
+
+	left_portrait = {
+		character = root
+		animation = pondering
+	}
+
+	trigger = {
+		NOT = { has_game_rule = wotr_lancaster_usurpation_disabled }
+		OR = {
+			has_game_rule = wotr_lancaster_usurpation_always
+			is_ai = yes
+		}
+		has_global_variable = wotr_black_death_reached_england
+		has_global_variable = black_death_happened
+		NOT = { has_global_variable = black_death }
+		NOT = { has_global_variable = wotr_plantagenet_crisis_started }
+		NOT = { has_global_variable = wotr_wat_tyler_started }
+		NOT = { has_global_variable = wotr_wat_tyler_resolved }
+		this = title:k_england.holder
+		is_landed = yes
+		exists = title:c_kent.title_province
+	}
+
+	immediate = {
+		set_global_variable = { name = wotr_plantagenet_crisis_started value = yes }
+		if = {
+			limit = { NOT = { any_owned_story = { type = story_wotr_plantagenet_crisis } } }
+			create_story = story_wotr_plantagenet_crisis
+		}
+	}
+
+	option = {
+		name = wotr.0100.a
 	}
 }
 
@@ -3064,6 +3108,15 @@ wotr.0141 = {
 				killer = root
 			}
 		}
+		hidden_effect = {
+			if = {
+				limit = { scope:mp_accused_councillor ?= { is_alive = no } }
+				add_to_global_variable_list = {
+					name = wotr_mp_executed
+					target = scope:mp_accused_councillor
+				}
+			}
+		}
 		scope:wotr_england_king = {
 			add_opinion = {
 				target = root
@@ -3083,6 +3136,20 @@ wotr.0141 = {
 		imprison = {
 			target = scope:mp_accused_councillor
 			type = dungeon
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					scope:mp_accused_councillor ?= {
+						is_imprisoned = yes
+						imprisoner = root
+					}
+				}
+				add_to_global_variable_list = {
+					name = wotr_mp_imprisoned
+					target = scope:mp_accused_councillor
+				}
+			}
 		}
 		scope:wotr_england_king = {
 			add_opinion = {
@@ -3140,11 +3207,24 @@ wotr.0142 = {
 
 	option = {
 		name = wotr.0142.a
+		every_in_global_list = {
+			variable = wotr_mp_executed
+			custom_tooltip = wotr.0142.executed.tt
+		}
+		every_in_global_list = {
+			variable = wotr_mp_imprisoned
+			custom_tooltip = wotr.0142.imprisoned.tt
+		}
 		add_prestige = -200
 		trigger_event = {
 			id = wotr.0132
 			days = { 540 1095 }
 		}
+	}
+
+	after = {
+		clear_global_variable_list = wotr_mp_executed
+		clear_global_variable_list = wotr_mp_imprisoned
 	}
 }
 

@@ -918,6 +918,90 @@ moh_hyw_yearly_crown_bonuses_effect = {
 	}
 }
 
+# Character scope: keep the selected primary duchy, then choose up to two other valid goals.
+# The normal CB legality check is used for the complete proposed combination.
+moh_hyw_start_ai_duchy_war_effect = {
+	save_scope_as = moh_hyw_multi_attacker
+	$DEFENDER$ = { save_scope_as = moh_hyw_multi_defender }
+	$PRIMARY$ = { save_scope_as = moh_hyw_multi_primary }
+
+	title:k_france = {
+		random_in_de_jure_hierarchy = {
+			limit = {
+				tier = tier_duchy
+				this != scope:moh_hyw_multi_primary
+				is_landless_type_title = no
+				save_temporary_scope_as = moh_hyw_multi_candidate
+				scope:moh_hyw_multi_attacker = {
+					can_declare_war = {
+						defender = scope:moh_hyw_multi_defender
+						casus_belli = $CB$
+						target_titles = { scope:moh_hyw_multi_primary scope:moh_hyw_multi_candidate }
+					}
+				}
+			}
+			save_scope_as = moh_hyw_multi_second
+		}
+		if = {
+			limit = {
+				exists = scope:moh_hyw_multi_second
+				scope:moh_hyw_multi_attacker = {
+					current_military_strength >= {
+						value = scope:moh_hyw_multi_defender.current_military_strength
+						multiply = 1.25
+					}
+				}
+			}
+			random_in_de_jure_hierarchy = {
+				limit = {
+					tier = tier_duchy
+					NOR = {
+						this = scope:moh_hyw_multi_primary
+						this = scope:moh_hyw_multi_second
+					}
+					is_landless_type_title = no
+					save_temporary_scope_as = moh_hyw_multi_candidate
+					scope:moh_hyw_multi_attacker = {
+						can_declare_war = {
+							defender = scope:moh_hyw_multi_defender
+							casus_belli = $CB$
+							target_titles = { scope:moh_hyw_multi_primary scope:moh_hyw_multi_second scope:moh_hyw_multi_candidate }
+						}
+					}
+				}
+				save_scope_as = moh_hyw_multi_third
+			}
+		}
+	}
+
+	if = {
+		limit = { exists = scope:moh_hyw_multi_second exists = scope:moh_hyw_multi_third }
+		start_war = {
+			casus_belli = $CB$
+			target = scope:moh_hyw_multi_defender
+			target_title = scope:moh_hyw_multi_primary
+			target_title = scope:moh_hyw_multi_second
+			target_title = scope:moh_hyw_multi_third
+		}
+	}
+	else_if = {
+		limit = { exists = scope:moh_hyw_multi_second }
+		start_war = {
+			casus_belli = $CB$
+			target = scope:moh_hyw_multi_defender
+			target_title = scope:moh_hyw_multi_primary
+			target_title = scope:moh_hyw_multi_second
+		}
+	}
+	else = {
+		start_war = {
+			casus_belli = $CB$
+			target = scope:moh_hyw_multi_defender
+			target_title = scope:moh_hyw_multi_primary
+		}
+	}
+}
+
 # Situation scope, yearly. Nudges the favored AI crown to attack its rival during Invasion/Contention
 # when idle, solvent, without a truce, and not heavily outmatched.
 moh_hyw_ai_phase_war_push_effect = {
@@ -991,10 +1075,10 @@ moh_hyw_ai_phase_war_push_effect = {
 							years = 3
 						}
 						scope:moh_hyw_push_attacker = {
-							start_war = {
-								casus_belli = moh_hundred_years_war_english_invasion_cb
-								target = scope:moh_hyw_push_defender
-								target_title = scope:moh_hyw_push_duchy
+							moh_hyw_start_ai_duchy_war_effect = {
+								CB = moh_hundred_years_war_english_invasion_cb
+								DEFENDER = scope:moh_hyw_push_defender
+								PRIMARY = scope:moh_hyw_push_duchy
 							}
 						}
 					}
@@ -1065,10 +1149,10 @@ moh_hyw_ai_phase_war_push_effect = {
 							years = 3
 						}
 						scope:moh_hyw_push_attacker = {
-							start_war = {
-								casus_belli = moh_hundred_years_war_french_reconquest_cb
-								target = scope:moh_hyw_push_defender
-								target_title = scope:moh_hyw_push_duchy
+							moh_hyw_start_ai_duchy_war_effect = {
+								CB = moh_hundred_years_war_french_reconquest_cb
+								DEFENDER = scope:moh_hyw_push_defender
+								PRIMARY = scope:moh_hyw_push_duchy
 							}
 						}
 					}
@@ -1175,10 +1259,10 @@ moh_hyw_start_french_campaign_effect = {
 			modifier = moh_hyw_french_reconquest_modifier
 			years = 5
 		}
-		start_war = {
-			casus_belli = moh_hundred_years_war_french_reconquest_cb
-			target = scope:moh_hyw_england
-			target_title = $DUCHY$
+		moh_hyw_start_ai_duchy_war_effect = {
+			CB = moh_hundred_years_war_french_reconquest_cb
+			DEFENDER = scope:moh_hyw_england
+			PRIMARY = $DUCHY$
 		}
 	}
 }

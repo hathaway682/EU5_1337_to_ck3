@@ -3,8 +3,9 @@
 # - tanistry_elective -> 凯尔特选贤继承制头衔法（gaelic_elective_succession_law，仅公国及以上）
 # - tribal_matrilineal -> 仅女性（female_only_law）
 # - matrilineal_non_exclusive -> 女性优先（female_preference_law）
+# - unigeniture -> 仅男性 + 长子继承制（male_only_law + single_heir_succession_law）
 on_game_start = {
-	on_actions = { zz_eu5_special_succession_laws_setup }
+	on_actions = { zz_eu5_special_succession_laws_setup zz_eu5_unigeniture_setup }
 }
 
 zz_eu5_special_succession_laws_setup = {
@@ -118,6 +119,140 @@ zz_eu5_special_succession_laws_setup = {
 			if = {
 				limit = { is_alive = yes is_landed = yes highest_held_title_tier >= tier_county }
 				if = { limit = { NOT = { has_realm_law = female_preference_law } } add_realm_law_skip_effects = female_preference_law }
+			}
+		}
+	}
+}
+
+# ===== 单一继承（unigeniture，均跳过男爵领及无头衔的 TVS）=====
+zz_eu5_unigeniture_setup = {
+	effect = {
+		# ALY 阿拉耶
+		character:aly_yusuf ?= {
+			if = {
+				limit = { is_alive = yes is_landed = yes highest_held_title_tier >= tier_county }
+				if = { limit = { NOT = { has_realm_law = male_only_law } } add_realm_law_skip_effects = male_only_law }
+				if = { limit = { NOT = { has_realm_law = single_heir_succession_law } } add_realm_law_skip_effects = single_heir_succession_law }
+			}
+		}
+		# ATQ 阿尔图格
+		character:atq_mahmud ?= {
+			if = {
+				limit = { is_alive = yes is_landed = yes highest_held_title_tier >= tier_county }
+				if = { limit = { NOT = { has_realm_law = male_only_law } } add_realm_law_skip_effects = male_only_law }
+				if = { limit = { NOT = { has_realm_law = single_heir_succession_law } } add_realm_law_skip_effects = single_heir_succession_law }
+			}
+		}
+		# AYD 艾登
+		character:ayd_umur ?= {
+			if = {
+				limit = { is_alive = yes is_landed = yes highest_held_title_tier >= tier_county }
+				if = { limit = { NOT = { has_realm_law = male_only_law } } add_realm_law_skip_effects = male_only_law }
+				if = { limit = { NOT = { has_realm_law = single_heir_succession_law } } add_realm_law_skip_effects = single_heir_succession_law }
+			}
+		}
+		# CND 詹达尔
+		character:cnd_suleyman ?= {
+			if = {
+				limit = { is_alive = yes is_landed = yes highest_held_title_tier >= tier_county }
+				if = { limit = { NOT = { has_realm_law = male_only_law } } add_realm_law_skip_effects = male_only_law }
+				if = { limit = { NOT = { has_realm_law = single_heir_succession_law } } add_realm_law_skip_effects = single_heir_succession_law }
+			}
+		}
+		# DUL 杜尔卡迪尔（模组内文化为 turkish）
+		character:dul_karaca ?= {
+			if = {
+				limit = { is_alive = yes is_landed = yes highest_held_title_tier >= tier_county }
+				if = { limit = { NOT = { has_realm_law = male_only_law } } add_realm_law_skip_effects = male_only_law }
+				if = { limit = { NOT = { has_realm_law = single_heir_succession_law } } add_realm_law_skip_effects = single_heir_succession_law }
+			}
+		}
+		# ERE 埃雷特纳（模组内文化为 uyghur）
+		character:ere_eretna ?= {
+			if = {
+				limit = { is_alive = yes is_landed = yes highest_held_title_tier >= tier_county }
+				if = { limit = { NOT = { has_realm_law = male_only_law } } add_realm_law_skip_effects = male_only_law }
+				if = { limit = { NOT = { has_realm_law = single_heir_succession_law } } add_realm_law_skip_effects = single_heir_succession_law }
+			}
+		}
+		# GRM 盖尔米扬
+		character:grm_yakub_i ?= {
+			if = {
+				limit = { is_alive = yes is_landed = yes highest_held_title_tier >= tier_county }
+				if = { limit = { NOT = { has_realm_law = male_only_law } } add_realm_law_skip_effects = male_only_law }
+				if = { limit = { NOT = { has_realm_law = single_heir_succession_law } } add_realm_law_skip_effects = single_heir_succession_law }
+			}
+		}
+		# HMD 哈米德
+		character:ham_kizhir ?= {
+			if = {
+				limit = { is_alive = yes is_landed = yes highest_held_title_tier >= tier_county }
+				if = { limit = { NOT = { has_realm_law = male_only_law } } add_realm_law_skip_effects = male_only_law }
+				if = { limit = { NOT = { has_realm_law = single_heir_succession_law } } add_realm_law_skip_effects = single_heir_succession_law }
+			}
+		}
+		# KAR 卡拉曼
+		character:kar_alaeddin_halil_mirza ?= {
+			if = {
+				limit = { is_alive = yes is_landed = yes highest_held_title_tier >= tier_county }
+				if = { limit = { NOT = { has_realm_law = male_only_law } } add_realm_law_skip_effects = male_only_law }
+				if = { limit = { NOT = { has_realm_law = single_heir_succession_law } } add_realm_law_skip_effects = single_heir_succession_law }
+			}
+		}
+		# KRD 卡拉斯
+		character:krd_yakhshi ?= {
+			if = {
+				limit = { is_alive = yes is_landed = yes highest_held_title_tier >= tier_county }
+				if = { limit = { NOT = { has_realm_law = male_only_law } } add_realm_law_skip_effects = male_only_law }
+				if = { limit = { NOT = { has_realm_law = single_heir_succession_law } } add_realm_law_skip_effects = single_heir_succession_law }
+			}
+		}
+		# MEN 门泰谢
+		character:men_orkhan ?= {
+			if = {
+				limit = { is_alive = yes is_landed = yes highest_held_title_tier >= tier_county }
+				if = { limit = { NOT = { has_realm_law = male_only_law } } add_realm_law_skip_effects = male_only_law }
+				if = { limit = { NOT = { has_realm_law = single_heir_succession_law } } add_realm_law_skip_effects = single_heir_succession_law }
+			}
+		}
+		# SHP 萨希布‑阿塔
+		character:shp_nusreddin_ahmed ?= {
+			if = {
+				limit = { is_alive = yes is_landed = yes highest_held_title_tier >= tier_county }
+				if = { limit = { NOT = { has_realm_law = male_only_law } } add_realm_law_skip_effects = male_only_law }
+				if = { limit = { NOT = { has_realm_law = single_heir_succession_law } } add_realm_law_skip_effects = single_heir_succession_law }
+			}
+		}
+		# SRU 萨鲁汗
+		character:sru_saruhan ?= {
+			if = {
+				limit = { is_alive = yes is_landed = yes highest_held_title_tier >= tier_county }
+				if = { limit = { NOT = { has_realm_law = male_only_law } } add_realm_law_skip_effects = male_only_law }
+				if = { limit = { NOT = { has_realm_law = single_heir_succession_law } } add_realm_law_skip_effects = single_heir_succession_law }
+			}
+		}
+		# TDJ 塔杰迪尼
+		character:tdj_tajeddin ?= {
+			if = {
+				limit = { is_alive = yes is_landed = yes highest_held_title_tier >= tier_county }
+				if = { limit = { NOT = { has_realm_law = male_only_law } } add_realm_law_skip_effects = male_only_law }
+				if = { limit = { NOT = { has_realm_law = single_heir_succession_law } } add_realm_law_skip_effects = single_heir_succession_law }
+			}
+		}
+		# TEK 泰凯
+		character:tek_sinanuddin_hizir ?= {
+			if = {
+				limit = { is_alive = yes is_landed = yes highest_held_title_tier >= tier_county }
+				if = { limit = { NOT = { has_realm_law = male_only_law } } add_realm_law_skip_effects = male_only_law }
+				if = { limit = { NOT = { has_realm_law = single_heir_succession_law } } add_realm_law_skip_effects = single_heir_succession_law }
+			}
+		}
+		# TUR 奥斯曼
+		character:tur_orhan ?= {
+			if = {
+				limit = { is_alive = yes is_landed = yes highest_held_title_tier >= tier_county }
+				if = { limit = { NOT = { has_realm_law = male_only_law } } add_realm_law_skip_effects = male_only_law }
+				if = { limit = { NOT = { has_realm_law = single_heir_succession_law } } add_realm_law_skip_effects = single_heir_succession_law }
 			}
 		}
 	}
