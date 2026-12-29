@@ -39,6 +39,48 @@ story_joan_of_arc = {
 		}
 	}
 
+	# Apply the military gender exemption to Joan in existing saves as well.
+	effect_group = {
+		days = 15
+		trigger = {
+			global_var:joan_of_arc_story_character ?= {
+				is_alive = yes
+				has_character_flag = is_jeanne_darc
+				has_character_flag = special_marshal
+				NOT = { has_character_modifier = ignores_gender_army_rules }
+			}
+		}
+		triggered_effect = {
+			trigger = { always = yes }
+			effect = {
+				global_var:joan_of_arc_story_character = {
+					add_character_modifier = { modifier = ignores_gender_army_rules }
+				}
+			}
+		}
+	}
+
+	# Existing saves may have the old exemption on a character who was already dismissed.
+	effect_group = {
+		days = 15
+		trigger = {
+			global_var:joan_of_arc_story_character ?= {
+				is_alive = yes
+				has_character_flag = is_jeanne_darc
+				NOT = { has_character_flag = special_marshal }
+				has_character_modifier = ignores_gender_army_rules
+			}
+		}
+		triggered_effect = {
+			trigger = { always = yes }
+			effect = {
+				global_var:joan_of_arc_story_character = {
+					joan_of_arc_stop_military_service_effect = yes
+				}
+			}
+		}
+	}
+
 	on_end = {}
 
 	on_owner_death = {

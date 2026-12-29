@@ -808,16 +808,18 @@ moh_hyw_ordonnance_decision = {
 
 	effect = {
 		set_global_variable = moh_hyw_ordonnance_established
+		custom_tooltip = moh_hyw_ordonnance_effect_tt
 		moh_hyw_ordonnance_sync_laws_effect = { LEVEL = 1 }
 		custom_tooltip = moh_hyw_ordonnance_revolt_tt
-		moh_hyw_ordonnance_trigger_revolt_effect = yes
+		hidden_effect = {
+			moh_hyw_ordonnance_trigger_revolt_effect = yes
+		}
 		culture = {
 			if = {
 				limit = { NOT = { has_innovation = innovation_valets } }
 				add_innovation = innovation_valets
 			}
 		}
-		custom_tooltip = moh_hyw_ordonnance_effect_tt
 		add_prestige = medium_prestige_gain
 	}
 

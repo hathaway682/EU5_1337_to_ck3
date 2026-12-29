@@ -2,6 +2,10 @@
 # Root is the potential commander
 # scope:army_owner is who owns the army to command
 can_command_troops = {
+	trigger_if = {
+		limit = { has_character_flag = is_jeanne_darc }
+		has_character_flag = special_marshal
+	}
 	can_be_commander_basic_trigger = { ARMY_OWNER = scope:army_owner }
 }
 
@@ -9,6 +13,10 @@ can_command_troops = {
 # Root is the potential commander
 # scope:army_owner is who owns the army to command
 can_command_troops_now = {
+	trigger_if = {
+		limit = { has_character_flag = is_jeanne_darc }
+		has_character_flag = special_marshal
+	}
 	can_be_commander_now_trigger = { ARMY_OWNER = scope:army_owner }
 }
 
@@ -160,6 +168,10 @@ should_mother_give_house_to_bastard = {
 # Determines if a character may be appointed as a knight. Checked during automatic knight assignment
 # Root is the potential knight
 can_be_knight = {
+	trigger_if = {
+		limit = { has_character_flag = is_jeanne_darc }
+		has_character_flag = special_marshal
+	}
 	trigger_if = {
 		limit = {
 			exists = liege

@@ -29,3 +29,17 @@ joan_of_arc_restore_scopes_effect = {
 		}
 	}
 }
+
+# Character scope: suspend military service without changing her traits or house.
+joan_of_arc_stop_military_service_effect = {
+	remove_character_flag = special_marshal
+	if = {
+		limit = { has_character_modifier = ignores_gender_army_rules }
+		remove_character_modifier = ignores_gender_army_rules
+	}
+	set_knight_status = forbid
+	if = {
+		limit = { exists = liege is_councillor_of = liege }
+		liege = { fire_councillor = prev }
+	}
+}

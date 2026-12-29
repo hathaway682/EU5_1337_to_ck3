@@ -100,6 +100,8 @@ joan_of_arc.5350 = {
 			set_variable = joan_of_arc
 			add_character_flag = is_jeanne_darc
 			add_character_flag = special_marshal
+			# Vanilla event-based exception for both commander and knight gender restrictions.
+			add_character_modifier = { modifier = ignores_gender_army_rules }
 			add_character_flag = ai_will_not_convert
 			give_nickname = nick_the_maid
 			add_character_modifier = {
@@ -109,7 +111,6 @@ joan_of_arc.5350 = {
 				target = scope:joan_liege
 				modifier = loyal_servant
 			}
-			set_knight_status = force
 		}
 		if = {
 			limit = { exists = scope:joan_of_arc_char }
@@ -121,6 +122,7 @@ joan_of_arc.5350 = {
 			}
 			add_courtier = scope:joan_of_arc_char
 			scope:joan_of_arc_char = {
+				set_knight_status = force
 				trigger_event = { id = joan_of_arc.5351 }
 			}
 		}
@@ -305,12 +307,8 @@ joan_of_arc.5355 = {
 			type = dungeon
 		}
 		scope:joan_of_arc_char = {
-			remove_character_flag = special_marshal
-			set_knight_status = allow
-			if = {
-				limit = { is_councillor_of = root }
-				root = { fire_councillor = scope:joan_of_arc_char }
-			}
+			add_character_flag = joan_military_retired
+			joan_of_arc_stop_military_service_effect = yes
 			trigger_event = {
 				id = joan_of_arc.5390
 				days = 5
@@ -773,12 +771,8 @@ joan_of_arc.5366 = {
 			type = dungeon
 		}
 		scope:joan_of_arc_char = {
-			remove_character_flag = special_marshal
-			set_knight_status = allow
-			if = {
-				limit = { is_councillor_of = root }
-				root = { fire_councillor = scope:joan_of_arc_char }
-			}
+			add_character_flag = joan_military_retired
+			joan_of_arc_stop_military_service_effect = yes
 			trigger_event = {
 				id = joan_of_arc.5390
 				days = 5
@@ -920,12 +914,8 @@ joan_of_arc.5368 = {
 			type = dungeon
 		}
 		scope:joan_of_arc_char = {
-			remove_character_flag = special_marshal
-			set_knight_status = allow
-			if = {
-				limit = { is_councillor_of = root }
-				root = { fire_councillor = scope:joan_of_arc_char }
-			}
+			add_character_flag = joan_military_retired
+			joan_of_arc_stop_military_service_effect = yes
 			trigger_event = {
 				id = joan_of_arc.5390
 				days = 5
@@ -1184,12 +1174,8 @@ joan_of_arc.5373 = {
 			type = dungeon
 		}
 		scope:joan_of_arc_char = {
-			remove_character_flag = special_marshal
-			set_knight_status = allow
-			if = {
-				limit = { is_councillor_of = root }
-				root = { fire_councillor = scope:joan_of_arc_char }
-			}
+			add_character_flag = joan_military_retired
+			joan_of_arc_stop_military_service_effect = yes
 			trigger_event = {
 				id = joan_of_arc.5390
 				days = 5
@@ -1252,12 +1238,7 @@ joan_of_arc.5382 = {
 		custom_tooltip = joan_of_arc.5382.a.tt
 
 		scope:joan_of_arc_char = {
-			remove_character_flag = special_marshal
-			set_knight_status = allow
-			if = {
-				limit = { is_councillor_of = root }
-				root = { fire_councillor = scope:joan_of_arc_char }
-			}
+			joan_of_arc_stop_military_service_effect = yes
 			if = {
 				limit = { has_nickname = nick_the_maid }
 				give_nickname = nick_the_bold
@@ -1318,6 +1299,23 @@ joan_of_arc.5385 = {
 		custom_tooltip = joan_of_arc.5385.a.tt
 
 		scope:joan_of_arc_char = {
+			if = {
+				limit = {
+					is_imprisoned = no
+					NOR = {
+						has_character_flag = joan_military_retired
+						has_character_flag = jeanne_guilty
+						has_character_flag = jeanne_innocent
+					}
+				}
+				custom_tooltip = joan_of_arc.military_service_resumed_tt
+				add_character_flag = special_marshal
+				if = {
+					limit = { NOT = { has_character_modifier = ignores_gender_army_rules } }
+					add_character_modifier = { modifier = ignores_gender_army_rules }
+				}
+				set_knight_status = force
+			}
 			if = {
 				limit = { has_nickname = nick_the_maid }
 				give_nickname = nick_the_bold
@@ -1581,6 +1579,9 @@ joan_of_arc.5395 = {
 		name = joan_of_arc.5395.a
 		scope:joan_of_arc_char = {
 			release_from_prison = yes
+			add_character_flag = joan_military_retired
+			custom_tooltip = joan_of_arc.military_service_retired_tt
+			joan_of_arc_stop_military_service_effect = yes
 			if = {
 				limit = { NOT = { has_trait = devoted } }
 				add_trait = devoted
@@ -1827,8 +1828,8 @@ joan_of_arc.5401 = {
 		custom_tooltip = joan_of_arc.trial_begins_tt
 
 		scope:joan_of_arc_char = {
-			remove_character_flag = special_marshal
-			set_knight_status = allow
+			add_character_flag = joan_military_retired
+			joan_of_arc_stop_military_service_effect = yes
 			trigger_event = {
 				id = joan_of_arc.5402
 				days = { 30 60 }

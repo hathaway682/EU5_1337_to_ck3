@@ -25,6 +25,13 @@ moh_hundred_years_war = {
 	# On Actions
 	##################################################
 	on_start = {
+		if = {
+			limit = { NOT = { has_variable = moh_hyw_phase_years } }
+			set_variable = {
+				name = moh_hyw_phase_years
+				value = 0
+			}
+		}
 		every_situation_participant = {
 			limit = { NOT = { has_variable = moh_hyw_involvement } }
 			set_variable = {
@@ -84,6 +91,18 @@ moh_hundred_years_war = {
 				situation_top_sub_region = { phase_takeover_points:moh_hyw_contention > 0 }
 			}
 			trigger_situation_catalyst = catalyst_moh_hyw_hostility_decay
+		}
+		if = {
+			limit = { NOT = { has_variable = moh_hyw_phase_years } }
+			
+		}
+		else = {
+			situation:moh_hundred_years_war = {
+				set_variable = {
+					name = moh_hyw_phase_years
+					value = 4
+				}
+			}
 		}
 		if = {
 			limit = { situation_current_phase = moh_hyw_contention }
@@ -172,6 +191,7 @@ moh_hundred_years_war = {
 		english_member = {
 			icon = "gfx/interface/moh_hyw/group_english_member.dds"
 			require_realm_in_sub_region = yes
+			require_capital_in_sub_region = yes
 			require_domicile_in_sub_region = yes
 			map_color = { 0.90 0.45 0.40 }
 
@@ -188,6 +208,7 @@ moh_hundred_years_war = {
 		french_member = {
 			icon = "gfx/interface/moh_hyw/group_french_member.dds"
 			require_realm_in_sub_region = yes
+			require_capital_in_sub_region = yes
 			require_domicile_in_sub_region = yes
 			map_color = { 0.40 0.60 0.95 }
 
@@ -205,6 +226,7 @@ moh_hundred_years_war = {
 		undecided = {
 			icon = "gfx/interface/icons/flat_icons/election_preference_over_my_candidate.dds"
 			require_realm_in_sub_region = yes
+			require_capital_in_sub_region = yes
 			require_domicile_in_sub_region = yes
 			map_color = { 0.85 0.75 0.45 }
 			is_character_valid = {
@@ -647,6 +669,7 @@ moh_hundred_years_war = {
 		moh_hyw_ordonnance_decision
 		moh_hyw_lift_wool_embargo_france_decision
 		moh_hyw_lift_wool_embargo_england_decision
+		moh_hyw_request_papal_mediation_decision
 	}
 
 	##################################################
