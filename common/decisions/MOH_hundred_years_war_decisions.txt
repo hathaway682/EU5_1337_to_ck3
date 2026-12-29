@@ -782,10 +782,9 @@ moh_hyw_ordonnance_decision = {
 
 	effect = {
 		set_global_variable = moh_hyw_ordonnance_established
-		add_character_modifier = {
-			modifier = moh_hyw_compagnies_dordonnance_modifier
-			years = 1
-		}
+		moh_hyw_ordonnance_sync_laws_effect = { LEVEL = 1 }
+		custom_tooltip = moh_hyw_ordonnance_revolt_tt
+		moh_hyw_ordonnance_trigger_revolt_effect = yes
 		culture = {
 			if = {
 				limit = { NOT = { has_innovation = innovation_valets } }

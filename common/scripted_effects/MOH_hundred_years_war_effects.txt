@@ -887,16 +887,304 @@ MOH_Hundred_Years_War_struggle_de_jure_change_regional_effect = {
 ##################################################
 # 百年战争特色
 ##################################################
+# 敕令军法律组领主与封臣同步（LEVEL = 0 关闭 / 1 开启 / 2 独占常备军）
+moh_hyw_ordonnance_sync_laws_effect = {
+	if = {
+		limit = { $LEVEL$ = 2 }
+		set_global_variable = moh_hyw_ordonnance_active
+		set_global_variable = { name = moh_hyw_ordonnance_level value = 2 }
+		if = {
+			limit = { NOT = { has_realm_law = moh_hyw_ordonnance_liege_law_full } }
+			add_realm_law_skip_effects = moh_hyw_ordonnance_liege_law_full
+		}
+		hidden_effect = {
+			every_vassal_or_below = {
+				limit = {
+					highest_held_title_tier >= tier_county
+					NOT = { has_realm_law = moh_hyw_ordonnance_vassal_law_full }
+				}
+				add_realm_law_skip_effects = moh_hyw_ordonnance_vassal_law_full
+			}
+		}
+	}
+	else_if = {
+		limit = { $LEVEL$ = 1 }
+		set_global_variable = moh_hyw_ordonnance_active
+		set_global_variable = { name = moh_hyw_ordonnance_level value = 1 }
+		if = {
+			limit = { NOT = { has_realm_law = moh_hyw_ordonnance_liege_law_on } }
+			add_realm_law_skip_effects = moh_hyw_ordonnance_liege_law_on
+		}
+		hidden_effect = {
+			every_vassal_or_below = {
+				limit = {
+					highest_held_title_tier >= tier_county
+					NOT = { has_realm_law = moh_hyw_ordonnance_vassal_law_on }
+				}
+				add_realm_law_skip_effects = moh_hyw_ordonnance_vassal_law_on
+			}
+		}
+	}
+	else = {
+		remove_global_variable = moh_hyw_ordonnance_active
+		set_global_variable = { name = moh_hyw_ordonnance_level value = 0 }
+		if = {
+			limit = { NOT = { has_realm_law = moh_hyw_ordonnance_liege_law_off } }
+			add_realm_law_skip_effects = moh_hyw_ordonnance_liege_law_off
+		}
+		hidden_effect = {
+			every_vassal_or_below = {
+				limit = {
+					highest_held_title_tier >= tier_county
+					NOT = { has_realm_law = moh_hyw_ordonnance_vassal_law_off }
+				}
+				add_realm_law_skip_effects = moh_hyw_ordonnance_vassal_law_off
+			}
+		}
+	}
+}
+
+# 颁布敕令军决议后，心怀不满的封臣结成自由权派系并起兵（自由权CB；判定标准对齐高师直起兵 nanbokucho_start_moronao_rebellion_effect）
+moh_hyw_ordonnance_trigger_revolt_effect = {
+	save_temporary_scope_as = liege_temp
+	clear_saved_scope = ordonnance_liberty_faction
+	if = {
+		limit = {
+			any_vassal = {
+				is_alive = yes
+				is_adult = yes
+				is_landed = yes
+				highest_held_title_tier >= tier_county
+				NOT = { government_has_flag = government_is_theocracy }
+				is_incapable = no
+				is_imprisoned = no
+				NOT = { is_allied_to = scope:liege_temp }
+				NOT = { is_at_war_with = scope:liege_temp }
+				NOT = {
+					dread_modified_ai_boldness = {
+						dreaded_character = scope:liege_temp
+						value <= -50
+					}
+				}
+				OR = {
+					opinion = {
+						target = scope:liege_temp
+						value <= -50
+					}
+					AND = {
+						has_game_rule = hard_difficulty
+						scope:liege_temp = { is_ai = no }
+						opinion = {
+							target = scope:liege_temp
+							value <= -25
+						}
+					}
+					AND = {
+						has_game_rule = very_hard_difficulty
+						scope:liege_temp = { is_ai = no }
+						opinion = {
+							target = scope:liege_temp
+							value <= 0
+						}
+					}
+				}
+			}
+		}
+		ordered_vassal = {
+			limit = {
+				is_alive = yes
+				is_adult = yes
+				is_landed = yes
+				highest_held_title_tier >= tier_county
+				NOT = { government_has_flag = government_is_theocracy }
+				is_incapable = no
+				is_imprisoned = no
+				NOT = { is_allied_to = scope:liege_temp }
+				NOT = { is_at_war_with = scope:liege_temp }
+				NOT = {
+					dread_modified_ai_boldness = {
+						dreaded_character = scope:liege_temp
+						value <= -50
+					}
+				}
+				OR = {
+					opinion = {
+						target = scope:liege_temp
+						value <= -50
+					}
+					AND = {
+						has_game_rule = hard_difficulty
+						scope:liege_temp = { is_ai = no }
+						opinion = {
+							target = scope:liege_temp
+							value <= -25
+						}
+					}
+					AND = {
+						has_game_rule = very_hard_difficulty
+						scope:liege_temp = { is_ai = no }
+						opinion = {
+							target = scope:liege_temp
+							value <= 0
+						}
+					}
+				}
+			}
+			order_by = max_military_strength
+			save_temporary_scope_as = rebel_temp
+		}
+		if = {
+			limit = {
+				any_targeting_faction = {
+					faction_is_type = liberty_faction
+					faction_is_at_war = no
+				}
+			}
+			random_targeting_faction = {
+				limit = {
+					faction_is_type = liberty_faction
+					faction_is_at_war = no
+				}
+				save_scope_as = ordonnance_liberty_faction
+			}
+		}
+		else_if = {
+			limit = { exists = scope:rebel_temp }
+			scope:rebel_temp = {
+				if = {
+					limit = {
+						exists = joined_faction
+						joined_faction = { faction_is_at_war = no }
+					}
+					joined_faction = { save_scope_as = ordonnance_old_faction }
+					leave_faction = scope:ordonnance_old_faction
+				}
+				create_faction = {
+					type = liberty_faction
+					target = scope:liege_temp
+				}
+			}
+			random_targeting_faction = {
+				limit = {
+					faction_is_type = liberty_faction
+					faction_is_at_war = no
+				}
+				save_scope_as = ordonnance_liberty_faction
+			}
+		}
+		if = {
+			limit = {
+				exists = scope:ordonnance_liberty_faction
+				exists = scope:rebel_temp
+			}
+			scope:rebel_temp = {
+				if = {
+					limit = { NOT = { joined_faction ?= scope:ordonnance_liberty_faction } }
+					if = {
+						limit = {
+							exists = joined_faction
+							joined_faction = { faction_is_at_war = no }
+						}
+						joined_faction = { save_scope_as = ordonnance_old_faction }
+						leave_faction = scope:ordonnance_old_faction
+					}
+					join_faction_skip_check = scope:ordonnance_liberty_faction
+				}
+			}
+			every_vassal = {
+				limit = {
+					vassal_would_join_rebel_faction_base_trigger = yes
+					this != scope:liege_temp
+					NOT = { government_has_flag = government_is_theocracy }
+					NOT = { is_allied_to = scope:liege_temp }
+					NOT = { has_relation_nemesis = scope:rebel_temp }
+					NOT = { has_relation_rival = scope:rebel_temp }
+					NOT = { joined_faction ?= scope:ordonnance_liberty_faction }
+					OR = {
+						vassal_would_join_rebel_faction_relation_trigger = yes
+						vassal_would_join_rebel_faction_tyranny_trigger = yes
+						AND = {
+							opinion = {
+								target = scope:rebel_temp
+								value >= -25
+							}
+							OR = {
+								opinion = {
+									target = scope:liege_temp
+									value <= -50
+								}
+								AND = {
+									has_game_rule = hard_difficulty
+									scope:liege_temp = { is_ai = no }
+									opinion = {
+										target = scope:liege_temp
+										value <= -25
+									}
+								}
+								AND = {
+									has_game_rule = very_hard_difficulty
+									scope:liege_temp = { is_ai = no }
+									opinion = {
+										target = scope:liege_temp
+										value <= 0
+									}
+								}
+							}
+						}
+					}
+				}
+				if = {
+					limit = {
+						exists = joined_faction
+						joined_faction = { faction_is_at_war = no }
+					}
+					joined_faction = { save_scope_as = ordonnance_old_faction }
+					leave_faction = scope:ordonnance_old_faction
+				}
+				join_faction_skip_check = scope:ordonnance_liberty_faction
+			}
+			scope:ordonnance_liberty_faction = {
+				if = {
+					limit = { faction_is_at_war = no }
+					faction_start_war = {}
+				}
+				faction_war ?= {
+					set_variable = {
+						name = moh_hyw_ordonnance_liberty_war
+						value = yes
+					}
+				}
+			}
+		}
+	}
+}
+
 # Situation scope, yearly. Standing bonuses that follow the crowns rather than the person.
 moh_hyw_yearly_crown_bonuses_effect = {
-	# 敕令军
+	# 敕令军隐藏法律组同步
 	if = {
 		limit = { has_global_variable = moh_hyw_ordonnance_established }
 		every_situation_participant = {
 			limit = { moh_hyw_is_french_leader_trigger = yes }
-			add_character_modifier = {
-				modifier = moh_hyw_compagnies_dordonnance_modifier
-				years = 1
+			if = {
+				limit = {
+					global_var:moh_hyw_ordonnance_level ?= 2
+					has_realm_law_flag = vassal_internal_wars_banned
+				}
+				moh_hyw_ordonnance_sync_laws_effect = { LEVEL = 2 }
+			}
+			else_if = {
+				limit = {
+					OR = {
+						global_var:moh_hyw_ordonnance_level ?= 2
+						global_var:moh_hyw_ordonnance_level ?= 1
+						has_global_variable = moh_hyw_ordonnance_active
+					}
+				}
+				moh_hyw_ordonnance_sync_laws_effect = { LEVEL = 1 }
+			}
+			else = {
+				moh_hyw_ordonnance_sync_laws_effect = { LEVEL = 0 }
 			}
 		}
 	}
