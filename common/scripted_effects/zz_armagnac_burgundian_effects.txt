@@ -175,6 +175,26 @@ ab_trigger_montreau_bridge_effect = {
 			}
 		}
 		set_global_variable = { name = ab_story_bridge_pending value = yes }
+		title:k_france.holder ?= { ab_fire_pending_montreau_bridge_effect = yes }
+	}
+}
+
+# Resolve the living faction leaders and immediately open the meeting.
+ab_fire_pending_montreau_bridge_effect = {
+	if = {
+		limit = { has_global_variable = ab_story_bridge_pending }
+		ab_resolve_faction_leaders_effect = yes
+		if = {
+			limit = {
+				scope:armagnac_leader ?= { is_alive = yes NOT = { this = title:k_france.holder } }
+				scope:burgundian_leader ?= { is_alive = yes NOT = { this = title:k_france.holder } }
+				exists = scope:armagnac_leader
+				exists = scope:burgundian_leader
+				scope:armagnac_leader != scope:burgundian_leader
+			}
+			remove_global_variable = ab_story_bridge_pending
+			scope:armagnac_leader = { trigger_event = armagnac_burgundian.0006 }
+		}
 	}
 }
 

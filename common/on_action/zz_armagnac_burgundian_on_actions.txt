@@ -149,6 +149,51 @@ zz_ab_on_murder_scheme_discovered = {
 	}
 }
 
+# The execution roll can reveal the assassin without firing on_scheme_discovered.
+# Also cover successful rolls intercepted before the victim is killed.
+murder_failure_pre_filter_on_action = {
+	on_actions = { zz_ab_on_exposed_murder_failure }
+}
+pick_unique_murder_intercept_on_action = {
+	on_actions = { zz_ab_on_exposed_murder_failure }
+}
+pick_repeatable_murder_intercept_on_action = {
+	on_actions = { zz_ab_on_exposed_murder_failure }
+}
+
+zz_ab_on_exposed_murder_failure = {
+	trigger = {
+		exists = scope:scheme_discovered
+		has_global_variable = ab_civil_war_started
+		NOT = { has_global_variable = ab_assassination_event_fired }
+		NOT = { has_global_variable = ab_civil_war_active }
+		scope:owner ?= { is_alive = yes }
+		scope:target ?= { is_alive = yes }
+		OR = {
+			AND = {
+				scope:owner ?= { has_character_flag = ab_is_burgundian_leader }
+				scope:target ?= { has_character_flag = ab_is_armagnac_leader }
+			}
+			AND = {
+				scope:owner ?= { has_character_flag = ab_is_armagnac_leader }
+				scope:target ?= { has_character_flag = ab_is_burgundian_leader }
+			}
+		}
+		title:k_france.holder ?= { is_alive = yes }
+	}
+	effect = {
+		set_global_variable = { name = ab_assassination_event_fired value = yes }
+		scope:owner = { save_scope_as = ab_assassin_actor set_global_variable = { name = ab_incident_assassin value = this } }
+		scope:target = { save_scope_as = ab_rival_leader set_global_variable = { name = ab_incident_victim value = this } }
+		title:k_france.holder = {
+			trigger_event = {
+				id = armagnac_burgundian.0004
+				days = 1
+			}
+		}
+	}
+}
+
 # 参考高师直与足利直义：对应派系领袖被暗杀身亡时触发事件
 on_death = {
 	on_actions = { zz_ab_on_faction_leader_death }

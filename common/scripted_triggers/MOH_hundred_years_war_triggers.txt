@@ -116,6 +116,13 @@ moh_hyw_is_direct_vassal_of_opposing_crown_trigger = {
 	}
 }
 
+# Target scope. A defection must concern a coastal or bordering sub-realm.
+moh_hyw_defection_geography_trigger = {
+	any_sub_realm_county = {
+		coastal_or_neighboring_county_trigger = { CHARACTER = $ACTOR$ }
+	}
+}
+
 # Target scope. Checks whether this character is any vassal (direct or indirect) under the rival crown.
 moh_hyw_is_vassal_of_opposing_crown_trigger = {
 	OR = {

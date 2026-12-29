@@ -112,11 +112,57 @@ story_wotr_plantagenet_crisis = {
 		}
 	}
 
+	# Close the crisis after any form of Appellant dissolution if no genuine Lancaster claimant remains.
+	effect_group = {
+		days = 1
+		trigger = {
+			OR = {
+				has_global_variable = wotr_appellant_faction_active
+				has_global_variable = wotr_appellant_resolved
+				has_global_variable = wotr_merciless_parliament_done
+			}
+			NOT = { has_global_variable = wotr_lancaster_faction_unlocked }
+			NOT = { has_global_variable = wotr_lancaster_faction_done }
+			# A victorious Appellant faction may dissolve before the Parliament has been concluded.
+			OR = {
+				NOT = { has_global_variable = wotr_mp_started }
+				has_global_variable = wotr_merciless_parliament_done
+			}
+			story_owner = {
+				this = title:k_england.holder
+				NOT = { any_targeting_faction = { faction_is_type = wotr_lords_appellant_faction } }
+			}
+			# Do not count an unrelated noble selected by the fallback as a Lancaster claimant.
+			NOT = {
+				house:house_lancaster ?= {
+					any_house_member = {
+						is_alive = yes
+						is_incapable = no
+						this != title:k_england.holder
+					}
+				}
+			}
+		}
+		triggered_effect = {
+			trigger = { always = yes }
+			effect = {
+				remove_global_variable = wotr_appellant_faction_active
+				set_global_variable = { name = wotr_appellant_resolved value = yes }
+				remove_global_variable = wotr_appellant_settled_awaiting_war
+				remove_global_variable = wotr_reckoning_scheduled
+				set_global_variable = { name = wotr_reckoning_done value = yes }
+				set_global_variable = { name = wotr_lancaster_faction_done value = yes }
+				end_story = yes
+			}
+		}
+	}
+
 	# 若英王在 0130 选择拒绝并击败追诉派派系（未经过无情议会），仍将在局势稳定后触发秋后算账 0132
 	effect_group = {
 		days = 15
 		trigger = {
 			has_global_variable = wotr_appellant_war_started
+			NOT = { has_global_variable = wotr_lancaster_faction_done }
 			NOT = { has_global_variable = wotr_mp_started }
 			NOT = { has_global_variable = wotr_merciless_parliament_done }
 			NOT = { has_global_variable = wotr_reckoning_scheduled }

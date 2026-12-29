@@ -1992,13 +1992,30 @@ armagnac_burgundian.0030 = {
 		NOT = { has_global_variable = ab_assassination_event_fired }
 		title:k_france.holder ?= {
 			has_diarchy_type = regency
-			diarch = scope:ab_story_regent
+			diarch ?= {
+				is_alive = yes
+				this != root
+			}
 		}
-		can_start_scheme = { type = murder target_character = scope:ab_story_regent }
+		can_start_scheme = { type = murder target_character = title:k_france.holder.diarch }
+	}
+	immediate = {
+		# Resolve the current regent locally, including console-triggered events.
+		if = { limit = { exists = scope:ab_story_regent } clear_saved_scope = ab_story_regent }
+		title:k_france.holder ?= {
+			diarch ?= {
+				save_scope_as = ab_story_regent
+			}
+		}
 	}
 	option = {
 		name = armagnac_burgundian.0030.a
+		trigger = {
+			scope:ab_story_regent ?= { is_alive = yes this != root }
+			can_start_scheme = { type = murder target_character = scope:ab_story_regent }
+		}
 		ab_story_start_murder_scheme_effect = yes
+		custom_tooltip = diplomacy_family.2250.b.tt
 	}
 	option = {
 		name = armagnac_burgundian.0030.b

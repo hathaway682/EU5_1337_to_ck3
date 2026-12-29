@@ -164,27 +164,14 @@
 		}
 	}
 
-	# 内战结算后进入蒙特罗会谈。
+	# 战后即时触发；待处理标记仅用于旧存档或两派领袖暂时无法确定。
 	effect_group = {
-		days = { 15 45 }
+		days = 1
 		trigger = { has_global_variable = ab_story_bridge_pending }
 		triggered_effect = {
 			trigger = { always = yes }
 			effect = {
-				story_owner = {
-					ab_resolve_faction_leaders_effect = yes
-					if = {
-						limit = {
-							scope:armagnac_leader ?= { is_alive = yes NOT = { this = title:k_france.holder } }
-							scope:burgundian_leader ?= { is_alive = yes NOT = { this = title:k_france.holder } }
-							exists = scope:armagnac_leader
-							exists = scope:burgundian_leader
-							scope:armagnac_leader != scope:burgundian_leader
-						}
-						remove_global_variable = ab_story_bridge_pending
-						scope:armagnac_leader = { trigger_event = armagnac_burgundian.0006 }
-					}
-				}
+				story_owner = { ab_fire_pending_montreau_bridge_effect = yes }
 			}
 		}
 	}
