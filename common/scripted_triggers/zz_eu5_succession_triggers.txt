@@ -6,3 +6,44 @@ historical_succession_access_single_heir_succession_law_youngest_trigger = {
 		#Add any subsequent exceptions here.
 	}
 }
+
+# Hungary: historical primogeniture title exception; preserve all vanilla exceptions.
+historical_succession_access_single_heir_succession_law_trigger = {
+	trigger_if = {
+		limit = { government_has_mechanic = administrative }
+		OR = {
+			tgp_japan_single_heir_succession_override_trigger = yes
+			tgp_korea_single_heir_succession_override_trigger = yes
+			has_title = title:e_hindustan
+			has_title = title:h_china
+			AND = {
+				is_independent_ruler = yes
+				government_has_flag = government_is_steppe_admin
+			}
+		}
+	}
+	trigger_else = {
+		OR = {
+			has_title = title:k_austria
+			has_title = title:k_hungary
+			is_roman_emperor_trigger = yes
+			AND = {
+				OR = {
+					has_title = title:h_carolingian
+					has_title = title:e_france
+				}
+				is_target_in_global_variable_list = {
+					name = unavailable_unique_decisions
+					target = flag:flag_reformed_carolingian_empire
+				}
+			}
+			has_title = title:e_hindustan
+			has_title = title:h_china
+			AND = {
+				government_has_flag = government_is_japan_feudal
+				is_independent_ruler = yes
+			}
+			#Add any subsequent exceptions here.
+		}
+	}
+}

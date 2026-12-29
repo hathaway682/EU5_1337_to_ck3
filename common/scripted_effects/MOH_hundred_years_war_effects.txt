@@ -918,7 +918,7 @@ moh_hyw_yearly_crown_bonuses_effect = {
 	}
 }
 
-# Character scope: keep the selected primary duchy, then choose up to two other valid goals.
+# Character scope: keep the selected primary duchy, then extend into up to two adjacent valid goals.
 # The normal CB legality check is used for the complete proposed combination.
 moh_hyw_start_ai_duchy_war_effect = {
 	save_scope_as = moh_hyw_multi_attacker
@@ -931,6 +931,18 @@ moh_hyw_start_ai_duchy_war_effect = {
 				tier = tier_duchy
 				this != scope:moh_hyw_multi_primary
 				is_landless_type_title = no
+				any_de_jure_county = {
+					holder.top_liege ?= scope:moh_hyw_multi_defender
+					any_neighboring_county = {
+						OR = {
+							holder.top_liege ?= scope:moh_hyw_multi_attacker
+							AND = {
+								holder.top_liege ?= scope:moh_hyw_multi_defender
+								duchy = scope:moh_hyw_multi_primary
+							}
+						}
+					}
+				}
 				save_temporary_scope_as = moh_hyw_multi_candidate
 				scope:moh_hyw_multi_attacker = {
 					can_declare_war = {
@@ -960,6 +972,21 @@ moh_hyw_start_ai_duchy_war_effect = {
 						this = scope:moh_hyw_multi_second
 					}
 					is_landless_type_title = no
+					any_de_jure_county = {
+						holder.top_liege ?= scope:moh_hyw_multi_defender
+						any_neighboring_county = {
+							OR = {
+								holder.top_liege ?= scope:moh_hyw_multi_attacker
+								AND = {
+									holder.top_liege ?= scope:moh_hyw_multi_defender
+									OR = {
+										duchy = scope:moh_hyw_multi_primary
+										duchy = scope:moh_hyw_multi_second
+									}
+								}
+							}
+						}
+					}
 					save_temporary_scope_as = moh_hyw_multi_candidate
 					scope:moh_hyw_multi_attacker = {
 						can_declare_war = {
@@ -1054,17 +1081,6 @@ moh_hyw_ai_phase_war_push_effect = {
 									}
 								}
 							}
-							alternative_limit = {
-								tier = tier_duchy
-								is_landless_type_title = no
-								any_de_jure_county = {
-									title_province = {
-										geographical_region = MOH_Hundred_Years_War_struggle_region
-										NOT = { geographical_region = world_europe_west_britannia }
-									}
-									holder.top_liege ?= scope:moh_hyw_push_defender
-								}
-							}
 							save_scope_as = moh_hyw_push_duchy
 						}
 					}
@@ -1126,17 +1142,6 @@ moh_hyw_ai_phase_war_push_effect = {
 									any_neighboring_county = {
 										holder.top_liege ?= scope:moh_hyw_push_attacker
 									}
-								}
-							}
-							alternative_limit = {
-								tier = tier_duchy
-								is_landless_type_title = no
-								any_de_jure_county = {
-									title_province = {
-										geographical_region = MOH_Hundred_Years_War_struggle_region
-										NOT = { geographical_region = world_europe_west_britannia }
-									}
-									holder.top_liege ?= scope:moh_hyw_push_defender
 								}
 							}
 							save_scope_as = moh_hyw_push_duchy
