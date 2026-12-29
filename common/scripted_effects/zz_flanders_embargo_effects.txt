@@ -1,0 +1,766 @@
+﻿# 佛兰德羊毛禁运与根特市民起义辅助脚本效果
+
+# 在英王决定备战渡海或声索法王位后不久（15–30 天）触发佛兰德拉拢事件链
+moh_hyw_schedule_flanders_demand_effect = {
+	if = {
+		limit = {
+			NOT = { has_global_variable = moh_hyw_flanders_demand_sent }
+			NOT = { has_global_variable = moh_hyw_wool_embargo_active }
+			exists = situation:moh_hundred_years_war
+			moh_hyw_is_english_leader_trigger = yes
+			exists = title:d_flanders.holder
+			exists = title:k_france.holder
+			title:d_flanders.holder = { top_liege = title:k_france.holder }
+		}
+		set_global_variable = { name = moh_hyw_flanders_demand_sent value = yes }
+		title:d_flanders.holder = { save_scope_as = flanders_lord }
+		save_scope_as = england_king
+		title:k_france.holder = { save_scope_as = france_king }
+		trigger_event = {
+			id = flanders_embargo.0001
+			days = { 15 30 }
+		}
+	}
+}
+
+# 解析佛兰德领主：优先 d_flanders 持有者，否则退回 c_east_flanders 持有者
+moh_hyw_flanders_resolve_lord_effect = {
+	if = {
+		limit = { exists = scope:flanders_lord }
+		clear_saved_scope = flanders_lord
+	}
+	if = {
+		limit = {
+			exists = title:d_flanders.holder
+			title:d_flanders.holder = { is_alive = yes }
+		}
+		title:d_flanders.holder = { save_scope_as = flanders_lord }
+	}
+	else_if = {
+		limit = {
+			exists = title:c_east_flanders.holder
+			title:c_east_flanders.holder = { is_alive = yes }
+		}
+		title:c_east_flanders.holder = { save_scope_as = flanders_lord }
+	}
+}
+
+# 解析起义商人领袖：
+# 0) 已绑定的起义商社持有者（存活且未被监禁）
+# 1) fla_jacob_van_artevelde（存活、未被监禁、无地商人或未受封）
+# 2) 其他荷兰文化无地商人（优先位于佛兰德公国或以佛兰德领主为宗主者）
+# 3) 在东佛兰德新生成荷兰天主教商人并授予商社头衔
+moh_hyw_flanders_spawn_rebel_leader_effect = {
+	if = {
+		limit = {
+			exists = global_var:moh_hyw_flanders_rebel_title
+			exists = global_var:moh_hyw_flanders_rebel_title.holder
+			global_var:moh_hyw_flanders_rebel_title.holder = {
+				is_alive = yes
+				is_imprisoned = no
+			}
+		}
+		global_var:moh_hyw_flanders_rebel_title.holder = { save_scope_as = flanders_rebel_leader }
+	}
+	else = {
+		if = {
+			limit = { exists = scope:flanders_rebel_leader }
+			clear_saved_scope = flanders_rebel_leader
+		}
+		# 1) 雅各布·范阿尔特费尔德
+		if = {
+			limit = {
+				exists = character:fla_jacob_van_artevelde
+				character:fla_jacob_van_artevelde = {
+					is_alive = yes
+					is_imprisoned = no
+					OR = {
+						is_landless_merchant = yes
+						is_landed = no
+					}
+				}
+			}
+			character:fla_jacob_van_artevelde = { save_scope_as = flanders_rebel_leader }
+		}
+		# 2a) 优先佛兰德本地的荷兰文化无地商人
+		else_if = {
+			limit = {
+				any_ruler = {
+					is_alive = yes
+					is_imprisoned = no
+					is_landless_merchant = yes
+					culture = culture:dutch
+					OR = {
+						AND = {
+							exists = scope:flanders_lord
+							suzerain ?= scope:flanders_lord
+						}
+						domicile.domicile_location.county.de_jure_liege ?= title:d_flanders
+						location.county.de_jure_liege ?= title:d_flanders
+					}
+				}
+			}
+			random_ruler = {
+				limit = {
+					is_alive = yes
+					is_imprisoned = no
+					is_landless_merchant = yes
+					culture = culture:dutch
+					OR = {
+						AND = {
+							exists = scope:flanders_lord
+							suzerain ?= scope:flanders_lord
+						}
+						domicile.domicile_location.county.de_jure_liege ?= title:d_flanders
+						location.county.de_jure_liege ?= title:d_flanders
+					}
+				}
+				save_scope_as = flanders_rebel_leader
+			}
+		}
+		# 2b) 退而选任意荷兰文化无地商人
+		else_if = {
+			limit = {
+				any_ruler = {
+					is_alive = yes
+					is_imprisoned = no
+					is_landless_merchant = yes
+					culture = culture:dutch
+				}
+			}
+			random_ruler = {
+				limit = {
+					is_alive = yes
+					is_imprisoned = no
+					is_landless_merchant = yes
+					culture = culture:dutch
+				}
+				save_scope_as = flanders_rebel_leader
+			}
+		}
+		# 3) 兜底：在根特新生成一名荷兰天主教商人
+		else = {
+			title:c_east_flanders.title_province = {
+				save_scope_as = flanders_rebel_origin
+				create_character = {
+					age = 42
+					culture = culture:dutch
+					faith = faith:catholic
+					gender = male
+					dynasty = generate
+					random_traits = yes
+					martial = 10
+					stewardship = 14
+					diplomacy = 14
+					trait = lifestyle_merchant
+					location = scope:flanders_rebel_origin
+					save_scope_as = flanders_rebel_leader
+				}
+			}
+		}
+		# 若选中的人物尚未持有商社头衔，则授予 c_merchant_fla_artevelde（若已被占则建动态商社头衔）
+		scope:flanders_rebel_leader ?= {
+			if = {
+				limit = { NOT = { has_trait = lifestyle_merchant } }
+				add_trait = lifestyle_merchant
+			}
+			if = {
+				limit = { is_landless_merchant = no }
+				if = {
+					limit = { NOT = { exists = title:c_merchant_fla_artevelde.holder } }
+					create_title_and_vassal_change = {
+						type = created
+						save_scope_as = flanders_merchant_title_change
+					}
+					title:c_merchant_fla_artevelde = {
+						change_title_holder = {
+							holder = scope:flanders_rebel_leader
+							change = scope:flanders_merchant_title_change
+						}
+					}
+					resolve_title_and_vassal_change = scope:flanders_merchant_title_change
+				}
+				else = {
+					create_dynamic_title = {
+						name = moh_hyw_flanders_burgher_faction_name
+						tier = county
+						type = title_type_merchant_family
+						holder = scope:flanders_rebel_leader
+						save_scope_as = flanders_dynamic_merchant_title
+					}
+				}
+				change_government = merchant_government
+				if = {
+					limit = { NOT = { has_realm_law = company_size_medium } }
+					add_realm_law_skip_effects = company_size_medium
+				}
+			}
+			if = {
+				limit = { exists = primary_title }
+				set_global_variable = {
+					name = moh_hyw_flanders_rebel_title
+					value = primary_title
+				}
+			}
+		}
+	}
+}
+
+# 创建或绑定针对佛兰德领主的市民起义派系
+moh_hyw_flanders_start_burgher_faction_effect = {
+	if = {
+		limit = { has_global_variable = moh_hyw_wool_embargo_active }
+		moh_hyw_flanders_resolve_lord_effect = yes
+		if = {
+			limit = { exists = scope:flanders_lord }
+			moh_hyw_flanders_spawn_rebel_leader_effect = yes
+			if = {
+				limit = {
+					NOT = {
+						scope:flanders_lord = {
+							any_targeting_faction = { faction_is_type = moh_hyw_flanders_burgher_faction }
+						}
+					}
+				}
+				scope:flanders_rebel_leader ?= {
+					create_faction = {
+						type = moh_hyw_flanders_burgher_faction
+						target = scope:flanders_lord
+					}
+				}
+			}
+			if = {
+				limit = {
+					scope:flanders_lord = {
+						any_targeting_faction = { faction_is_type = moh_hyw_flanders_burgher_faction }
+					}
+				}
+				scope:flanders_lord = {
+					random_targeting_faction = {
+						limit = { faction_is_type = moh_hyw_flanders_burgher_faction }
+						save_scope_as = flanders_faction
+					}
+				}
+			}
+			scope:flanders_faction ?= {
+				if = {
+					limit = { exists = scope:flanders_rebel_leader }
+					set_special_character = scope:flanders_rebel_leader
+				}
+				set_special_title = title:d_flanders
+			}
+			if = {
+				limit = {
+					exists = scope:flanders_faction
+					exists = title:c_east_flanders.holder
+					title:c_east_flanders.holder = {
+						OR = {
+							this = scope:flanders_lord
+							any_liege_or_above = { this = scope:flanders_lord }
+						}
+					}
+				}
+				title:c_east_flanders = {
+					if = {
+						limit = { NOT = { any_title_joined_faction = { this = scope:flanders_faction } } }
+						title_join_faction = scope:flanders_faction
+					}
+				}
+			}
+		}
+	}
+}
+
+# 起义军事件兵力：在根特（东佛兰德）生成与佛兰德军力动态挂钩的市民军（以古登达格、矛兵与弩手为主力），并为其他入派伯爵领刷出地方民兵
+moh_hyw_flanders_spawn_burgher_troops_effect = {
+	if = {
+		limit = {
+			exists = root.faction_leader
+			exists = root.faction_war
+		}
+		if = {
+			limit = { exists = root.faction_target }
+			root.faction_target = { save_temporary_scope_as = flanders_troop_target }
+		}
+		else_if = {
+			limit = { exists = title:d_flanders.holder }
+			title:d_flanders.holder = { save_temporary_scope_as = flanders_troop_target }
+		}
+		root.faction_leader = {
+			add_gold = 300
+			spawn_army = {
+				name = moh_hyw_flanders_burgher_faction_name
+				levies = {
+					if = {
+						limit = { exists = scope:flanders_troop_target }
+						value = scope:flanders_troop_target.max_military_strength
+						multiply = 0.85
+						round = yes
+						min = 3500
+						max = 15000
+					}
+					else = {
+						value = 3500
+					}
+				}
+				men_at_arms = {
+					type = goedendag
+					stacks = 18
+				}
+				men_at_arms = {
+					type = pikemen_unit
+					stacks = 10
+				}
+				men_at_arms = {
+					type = crossbowmen
+					stacks = 6
+				}
+				men_at_arms = {
+					type = trebuchet
+					stacks = 4
+				}
+				location = title:c_east_flanders.title_province
+				origin = title:c_east_flanders.title_province
+				inheritable = no
+				uses_supply = no
+				war = root.faction_war
+			}
+		}
+		every_faction_county_member = {
+			limit = { this != title:c_east_flanders }
+			title_province = { save_temporary_scope_as = flanders_mustering_loc }
+			root.faction_leader = {
+				spawn_army = {
+					name = moh_hyw_flanders_burgher_faction_name
+					levies = 1200
+					men_at_arms = {
+						type = goedendag
+						stacks = 6
+					}
+					men_at_arms = {
+						type = trebuchet
+						stacks = 1
+					}
+					location = scope:flanders_mustering_loc
+					origin = scope:flanders_mustering_loc
+					inheritable = no
+					uses_supply = no
+					war = root.faction_war
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = { exists = global_var:moh_hyw_flanders_rebel_title.holder }
+		global_var:moh_hyw_flanders_rebel_title.holder = {
+			add_gold = 300
+			spawn_army = {
+				name = moh_hyw_flanders_burgher_faction_name
+				levies = 4000
+				men_at_arms = {
+					type = goedendag
+					stacks = 18
+				}
+				men_at_arms = {
+					type = pikemen_unit
+					stacks = 10
+				}
+				men_at_arms = {
+					type = crossbowmen
+					stacks = 6
+				}
+				men_at_arms = {
+					type = trebuchet
+					stacks = 4
+				}
+				location = title:c_east_flanders.title_province
+				origin = title:c_east_flanders.title_province
+				inheritable = no
+				uses_supply = no
+			}
+		}
+	}
+}
+
+# 使佛兰德脱离法兰西（如为法国封臣）
+moh_hyw_flanders_break_free_effect = {
+	moh_hyw_flanders_resolve_lord_effect = yes
+	title:k_england.holder ?= { save_scope_as = england_king }
+	title:k_france.holder ?= { save_scope_as = france_king }
+	scope:flanders_lord ?= {
+		if = {
+			limit = {
+				exists = scope:france_king
+				NOT = { is_independent_ruler = yes }
+				top_liege ?= scope:france_king
+			}
+			create_title_and_vassal_change = {
+				type = independency
+				save_scope_as = flanders_independence_change
+				add_claim_on_loss = no
+			}
+			becomes_independent = {
+				change = scope:flanders_independence_change
+			}
+			resolve_title_and_vassal_change = scope:flanders_independence_change
+		}
+	}
+}
+
+# 脱离法国并保持中立
+moh_hyw_flanders_become_neutral_effect = {
+	moh_hyw_flanders_break_free_effect = yes
+	scope:flanders_lord ?= {
+		situation:moh_hundred_years_war ?= {
+			save_temporary_scope_as = flanders_situation
+		}
+		set_variable = {
+			name = moh_hyw_side
+			value = flag:neutral
+		}
+		if = {
+			limit = { exists = scope:flanders_situation }
+			recalculate_participant_group = scope:flanders_situation
+		}
+		every_vassal_or_below = {
+			limit = { moh_hyw_is_leader_trigger = no }
+			set_variable = {
+				name = moh_hyw_side
+				value = flag:neutral
+			}
+			if = {
+				limit = { exists = scope:flanders_situation }
+				recalculate_participant_group = scope:flanders_situation
+			}
+		}
+	}
+}
+
+# 兼容事件调用名
+moh_hyw_flanders_break_free_neutral_effect = {
+	moh_hyw_flanders_become_neutral_effect = yes
+}
+
+# 脱离法国并加入英格兰阵营
+moh_hyw_flanders_join_english_side_effect = {
+	moh_hyw_flanders_break_free_effect = yes
+	scope:flanders_lord ?= {
+		moh_hyw_set_side_effect = { SIDE = english }
+	}
+}
+
+# 脱离法国、加入英格兰阵营并向英王效忠
+moh_hyw_flanders_join_english_and_swear_fealty_effect = {
+	moh_hyw_flanders_join_english_side_effect = yes
+	scope:flanders_lord ?= {
+		if = {
+			limit = {
+				exists = scope:england_king
+				scope:england_king = { is_alive = yes }
+				this != scope:england_king
+				primary_title.tier < scope:england_king.primary_title.tier
+				NOT = { liege ?= scope:england_king }
+			}
+			create_title_and_vassal_change = {
+				type = swear_fealty
+				save_scope_as = flanders_england_fealty_change
+			}
+			change_liege = {
+				liege = scope:england_king
+				change = scope:flanders_england_fealty_change
+			}
+			resolve_title_and_vassal_change = scope:flanders_england_fealty_change
+		}
+		moh_hyw_set_side_effect = { SIDE = english }
+	}
+}
+
+# 市民起义胜利结算：
+# 1) 解除羊毛禁运（REASON = revolt_won，不重复弹 0008）
+# 2) 起义商人获授根特伯爵领（东佛兰德）并转为共和制，效忠佛兰德领主
+# 3) 佛兰德脱离法国并先保持中立
+# 4) 起义商人成为佛兰德权力 100 的固化摄政
+# 5) 一年后（days = 365）若仍为摄政，再加入英格兰阵营并效忠英王
+moh_hyw_flanders_revolt_victory_effect = {
+	if = {
+		limit = { exists = scope:attacker.joined_faction }
+		on_victory_faction_war_effect = yes
+	}
+	moh_hyw_flanders_resolve_lord_effect = yes
+	title:k_england.holder ?= { save_scope_as = england_king }
+	title:k_france.holder ?= { save_scope_as = france_king }
+	if = {
+		limit = { exists = scope:attacker }
+		scope:attacker = { save_scope_as = flanders_rebel_leader }
+	}
+	else_if = {
+		limit = { exists = global_var:moh_hyw_flanders_rebel_title.holder }
+		global_var:moh_hyw_flanders_rebel_title.holder = { save_scope_as = flanders_rebel_leader }
+	}
+
+	moh_hyw_lift_wool_embargo_effect = { REASON = revolt_won }
+
+	# 授予东佛兰德（根特），改为共和制并效忠佛兰德领主
+	if = {
+		limit = {
+			exists = scope:flanders_rebel_leader
+			scope:flanders_rebel_leader = { is_alive = yes }
+			exists = scope:flanders_lord
+			scope:flanders_rebel_leader != scope:flanders_lord
+		}
+		scope:flanders_rebel_leader = {
+			if = {
+				limit = { is_tributary = yes }
+				end_tributary = yes
+			}
+			create_title_and_vassal_change = {
+				type = granted
+				save_scope_as = flanders_ghent_grant_change
+			}
+			title:c_east_flanders = {
+				change_title_holder = {
+					holder = scope:flanders_rebel_leader
+					change = scope:flanders_ghent_grant_change
+					take_baronies = yes
+				}
+			}
+			resolve_title_and_vassal_change = scope:flanders_ghent_grant_change
+			set_realm_capital = title:c_east_flanders
+			change_government = republic_government
+			gdp_republic_restore_family_succession_law_effect = yes
+			domicile ?= { move_domicile = title:c_east_flanders.title_province }
+			if = {
+				limit = {
+					primary_title.tier < scope:flanders_lord.primary_title.tier
+					NOT = { liege ?= scope:flanders_lord }
+				}
+				create_title_and_vassal_change = {
+					type = swear_fealty
+					save_scope_as = flanders_ghent_vassal_change
+				}
+				change_liege = {
+					liege = scope:flanders_lord
+					change = scope:flanders_ghent_vassal_change
+				}
+				resolve_title_and_vassal_change = scope:flanders_ghent_vassal_change
+			}
+		}
+	}
+
+	# 先脱离法国保持中立
+	moh_hyw_flanders_become_neutral_effect = yes
+
+	# 战争完全结束后次日再确立权力 100 的固化摄政（避免 on_victory 期间仍判定 is_at_war_with = liege 导致摄政立刻失效回退给配偶）
+	if = {
+		limit = {
+			exists = scope:flanders_lord
+			exists = scope:flanders_rebel_leader
+			scope:flanders_rebel_leader = { is_alive = yes }
+			scope:flanders_rebel_leader != scope:flanders_lord
+		}
+		set_global_variable = {
+			name = moh_hyw_flanders_regent
+			value = scope:flanders_rebel_leader
+		}
+		set_global_variable = {
+			name = moh_hyw_flanders_realignment_pending
+			value = yes
+		}
+		scope:flanders_lord = {
+			trigger_event = {
+				id = flanders_embargo.0013
+				days = 1
+			}
+		}
+		scope:flanders_rebel_leader = {
+			trigger_event = {
+				id = flanders_embargo.0010
+				days = 365
+			}
+		}
+	}
+
+	# 向各相关方发送胜利通知
+	if = {
+		limit = {
+			exists = scope:england_king
+			scope:england_king = { is_alive = yes }
+		}
+		scope:england_king = {
+			trigger_event = {
+				id = flanders_embargo.0009
+				days = 1
+			}
+		}
+	}
+	if = {
+		limit = {
+			exists = scope:france_king
+			scope:france_king = { is_alive = yes }
+			OR = {
+				NOT = { exists = scope:england_king }
+				scope:france_king != scope:england_king
+			}
+		}
+		scope:france_king = {
+			trigger_event = {
+				id = flanders_embargo.0009
+				days = 1
+			}
+		}
+	}
+	if = {
+		limit = {
+			exists = scope:flanders_lord
+			scope:flanders_lord = { is_alive = yes }
+			OR = {
+				NOT = { exists = scope:england_king }
+				scope:flanders_lord != scope:england_king
+			}
+			OR = {
+				NOT = { exists = scope:france_king }
+				scope:flanders_lord != scope:france_king
+			}
+		}
+		scope:flanders_lord = {
+			trigger_event = {
+				id = flanders_embargo.0009
+				days = 1
+			}
+		}
+	}
+	if = {
+		limit = {
+			exists = scope:flanders_rebel_leader
+			scope:flanders_rebel_leader = { is_alive = yes }
+			OR = {
+				NOT = { exists = scope:england_king }
+				scope:flanders_rebel_leader != scope:england_king
+			}
+			OR = {
+				NOT = { exists = scope:france_king }
+				scope:flanders_rebel_leader != scope:france_king
+			}
+			OR = {
+				NOT = { exists = scope:flanders_lord }
+				scope:flanders_rebel_leader != scope:flanders_lord
+			}
+		}
+		scope:flanders_rebel_leader = {
+			trigger_event = {
+				id = flanders_embargo.0009
+				days = 1
+			}
+		}
+	}
+}
+
+# 对佛兰德全境实施羊毛禁运并启动市民起义派系
+moh_hyw_apply_wool_embargo_effect = {
+	set_global_variable = { name = moh_hyw_wool_embargo_active value = yes }
+	remove_global_variable = moh_hyw_embargo_lifted_reason
+	title:d_flanders = {
+		every_de_jure_county = {
+			if = {
+				limit = { NOT = { has_county_modifier = moh_hyw_wool_embargo_county_modifier } }
+				add_county_modifier = { modifier = moh_hyw_wool_embargo_county_modifier }
+			}
+		}
+	}
+	moh_hyw_flanders_start_burgher_faction_effect = yes
+	moh_hyw_flanders_resolve_lord_effect = yes
+	title:k_england.holder ?= { save_scope_as = england_king }
+	title:k_france.holder ?= { save_scope_as = france_king }
+	scope:flanders_lord ?= {
+		trigger_event = {
+			id = flanders_embargo.0006
+			days = 1
+		}
+	}
+	if = {
+		limit = {
+			exists = scope:france_king
+			OR = {
+				NOT = { exists = scope:flanders_lord }
+				scope:france_king != scope:flanders_lord
+			}
+		}
+		scope:france_king = {
+			trigger_event = {
+				id = flanders_embargo.0007
+				days = 1
+			}
+		}
+	}
+}
+
+# 解除羊毛禁运（$REASON$ = france / england / aligned / revolt_won）
+moh_hyw_lift_wool_embargo_effect = {
+	if = {
+		limit = { has_global_variable = moh_hyw_wool_embargo_active }
+		remove_global_variable = moh_hyw_wool_embargo_active
+		set_global_variable = {
+			name = moh_hyw_embargo_lifted_reason
+			value = flag:$REASON$
+		}
+		title:d_flanders = {
+			every_de_jure_county = {
+				if = {
+					limit = { has_county_modifier = moh_hyw_wool_embargo_county_modifier }
+					remove_county_modifier = moh_hyw_wool_embargo_county_modifier
+				}
+			}
+		}
+		every_ruler = {
+			every_targeting_faction = {
+				limit = {
+					faction_is_type = moh_hyw_flanders_burgher_faction
+					faction_is_at_war = no
+				}
+				destroy_faction = yes
+			}
+		}
+		if = {
+			limit = { NOT = { global_var:moh_hyw_embargo_lifted_reason ?= flag:revolt_won } }
+			if = {
+				limit = {
+					exists = title:k_england.holder
+					title:k_england.holder = { is_alive = yes }
+				}
+				title:k_england.holder = {
+					trigger_event = {
+						id = flanders_embargo.0008
+						days = 1
+					}
+				}
+			}
+			if = {
+				limit = {
+					exists = title:k_france.holder
+					title:k_france.holder = { is_alive = yes }
+					NOT = { title:k_france.holder = title:k_england.holder }
+				}
+				title:k_france.holder = {
+					trigger_event = {
+						id = flanders_embargo.0008
+						days = 1
+					}
+				}
+			}
+			if = {
+				limit = {
+					exists = title:d_flanders.holder
+					title:d_flanders.holder = { is_alive = yes }
+					NOT = { title:d_flanders.holder = title:k_england.holder }
+					NOT = { title:d_flanders.holder = title:k_france.holder }
+				}
+				title:d_flanders.holder = {
+					trigger_event = {
+						id = flanders_embargo.0008
+						days = 1
+					}
+				}
+			}
+		}
+	}
+}

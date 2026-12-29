@@ -531,6 +531,11 @@ moh_hyw_change_side_decision = {
 
 	is_valid_showing_failures_only = {
 		is_adult = yes
+		custom_tooltip = {
+			text = moh_hyw_change_side_has_involvement_tt
+			has_variable = moh_hyw_involvement
+			var:moh_hyw_involvement >= moh_hyw_involvement_change_side_cost
+		}
 		trigger_if = {
 			limit = { moh_hyw_is_french_trigger = yes }
 			custom_tooltip = {
@@ -555,6 +560,10 @@ moh_hyw_change_side_decision = {
 	}
 
 	effect = {
+		custom_tooltip = {
+			text = moh_hyw_change_side_involvement_cost_tt
+			moh_hyw_add_involvement_effect = { AMOUNT = moh_hyw_involvement_change_side_spend }
+		}
 		if = {
 			limit = { moh_hyw_is_french_trigger = yes }
 			title:k_france.holder ?= { save_scope_as = moh_hyw_old_leader }
@@ -669,7 +678,6 @@ moh_hyw_change_side_decision = {
 			limit = { moh_hyw_is_french_trigger = yes }
 			moh_hyw_untargeted_catalyst_effect = { CATALYST = catalyst_moh_hyw_side_changed_to_french }
 		}
-		moh_hyw_add_involvement_effect = { AMOUNT = moh_hyw_involvement_interaction_value }
 		save_scope_as = moh_hyw_partisan
 		hidden_effect = {
 			scope:moh_hyw_old_leader ?= {
@@ -702,6 +710,24 @@ moh_hyw_change_side_decision = {
 		}
 		trigger_else = {
 			liege ?= title:k_england.holder
+		}
+		# AI can switch to a rival crown only with a coastal/bordering realm, or if defection grants independence.
+		OR = {
+			AND = {
+				highest_held_title_tier >= tier_duchy
+				OR = {
+					is_powerful_vassal = yes
+					has_trait = ambitious
+				}
+			}
+			AND = {
+				moh_hyw_is_french_trigger = yes
+				moh_hyw_defection_geography_trigger = { ACTOR = title:k_england.holder }
+			}
+			AND = {
+				moh_hyw_is_english_trigger = yes
+				moh_hyw_defection_geography_trigger = { ACTOR = title:k_france.holder }
+			}
 		}
 	}
 
@@ -850,6 +876,9 @@ moh_hyw_claim_french_throne_decision = {
 			}
 		}
 		moh_hyw_add_involvement_effect = { AMOUNT = moh_hyw_involvement_interaction_value }
+		hidden_effect = {
+			moh_hyw_schedule_flanders_demand_effect = yes
+		}
 	}
 
 	ai_check_interval = 36

@@ -1,0 +1,40 @@
+﻿# 覆盖原版 FactionCountyMemberNoun，使佛兰德市民起义派系内的伯爵领显示为市民/贵人/显贵而非农民
+FactionCountyMemberNoun = {
+	type = landed_title
+
+	text = {
+		trigger = {
+			OR = {
+				burgher_county_in_autonomy_faction_trigger = yes
+				any_title_joined_faction = { faction_is_type = moh_hyw_flanders_burgher_faction }
+			}
+			burgher_heritage_germanic_trigger = yes
+		}
+		localization_key = gdp_burgher_noun_burghers
+	}
+
+	text = {
+		trigger = {
+			OR = {
+				burgher_county_in_autonomy_faction_trigger = yes
+				any_title_joined_faction = { faction_is_type = moh_hyw_flanders_burgher_faction }
+			}
+			burgher_heritage_latin_trigger = yes
+		}
+		localization_key = gdp_burgher_noun_patricians
+	}
+
+	text = {
+		trigger = {
+			OR = {
+				burgher_county_in_autonomy_faction_trigger = yes
+				any_title_joined_faction = { faction_is_type = moh_hyw_flanders_burgher_faction }
+			}
+		}
+		localization_key = gdp_burgher_noun_notables
+	}
+
+	text = {
+		localization_key = gdp_faction_county_member_peasants
+	}
+}

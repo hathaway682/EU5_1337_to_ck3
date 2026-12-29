@@ -34226,9 +34226,23 @@ fla_jacob_van_artevelde = {
 	diplomacy = 18
 	stewardship = 14
 	name = "eu5_cultural_name_james.dutch_dialect"
+	dynasty = artevelde_dynasty
 	culture = dutch
 	religion = catholic
+	trait = lifestyle_merchant
 	1290.6.1 = { birth = yes }
+	1337.4.1 = {
+		effect = {
+			add_character_flag = {
+				flag = gdp_starting_company_size_fixed
+				days = 1
+			}
+			if = {
+				limit = { NOT = { has_realm_law = company_size_medium } }
+				add_realm_law_skip_effects = company_size_medium
+			}
+		}
+	}
 }
 
 fla_janed_dreux = {

@@ -253,6 +253,14 @@ moh_hyw_set_side_effect = {
 			recalculate_participant_group = scope:moh_hyw_situation
 		}
 	}
+	if = {
+		limit = {
+			has_global_variable = moh_hyw_wool_embargo_active
+			has_title = title:d_flanders
+			moh_hyw_aligned_english_trigger = yes
+		}
+		moh_hyw_lift_wool_embargo_effect = { REASON = aligned }
+	}
 }
 
 # War hooks. Expects scope:attacker and scope:defender.

@@ -1,0 +1,718 @@
+﻿namespace = flanders_embargo
+
+# 0001 — 英格兰国王：致信要求佛兰德脱离法国并保持中立
+flanders_embargo.0001 = {
+	type = character_event
+	title = flanders_embargo.0001.t
+	desc = flanders_embargo.0001.desc
+	theme = diplomacy
+
+	left_portrait = {
+		character = root
+		animation = pondering
+	}
+	right_portrait = {
+		character = scope:flanders_lord
+		trigger = { exists = scope:flanders_lord }
+		animation = stern
+	}
+	lower_right_portrait = {
+		character = scope:france_king
+		trigger = { exists = scope:france_king }
+	}
+
+	immediate = {
+		save_scope_as = england_king
+		title:d_flanders.holder ?= { save_scope_as = flanders_lord }
+		title:k_france.holder ?= { save_scope_as = france_king }
+	}
+
+	option = {
+		name = flanders_embargo.0001.a
+		custom_tooltip = flanders_embargo.0001.a.tt
+		scope:flanders_lord ?= {
+			trigger_event = {
+				id = flanders_embargo.0002
+				days = 1
+			}
+		}
+		ai_chance = { base = 90 }
+	}
+
+	option = {
+		name = flanders_embargo.0001.b
+		ai_chance = { base = 10 }
+	}
+}
+
+# 0002 — 佛兰德伯爵收到英格兰要求信
+flanders_embargo.0002 = {
+	type = letter_event
+	sender = scope:england_king
+	opening = { desc = flanders_embargo.0002.t }
+	desc = flanders_embargo.0002.desc
+
+	immediate = {
+		save_scope_as = flanders_lord
+		title:k_england.holder ?= { save_scope_as = england_king }
+		title:k_france.holder ?= { save_scope_as = france_king }
+	}
+
+	option = {
+		name = flanders_embargo.0002.a
+		custom_tooltip = flanders_embargo.0002.a.tt
+		moh_hyw_flanders_break_free_neutral_effect = yes
+		scope:england_king ?= {
+			trigger_event = {
+				id = flanders_embargo.0003
+				days = 1
+			}
+		}
+		scope:france_king ?= {
+			trigger_event = {
+				id = flanders_embargo.0005
+				days = 1
+			}
+		}
+		ai_chance = { base = 30 }
+	}
+
+	option = {
+		name = flanders_embargo.0002.b
+		custom_tooltip = flanders_embargo.0002.b.tt
+		scope:england_king ?= {
+			trigger_event = {
+				id = flanders_embargo.0004
+				days = 1
+			}
+		}
+		ai_chance = { base = 70 }
+	}
+}
+
+# 0003 — 英王收到佛兰德接受中立的回信
+flanders_embargo.0003 = {
+	type = letter_event
+	sender = scope:flanders_lord
+	opening = { desc = flanders_embargo.0003.t }
+	desc = flanders_embargo.0003.desc
+
+	immediate = {
+		save_scope_as = england_king
+		title:d_flanders.holder ?= { save_scope_as = flanders_lord }
+	}
+
+	option = {
+		name = flanders_embargo.0003.a
+	}
+}
+
+# 0004 — 英王收到佛兰德拒绝的回信
+flanders_embargo.0004 = {
+	type = letter_event
+	sender = scope:flanders_lord
+	opening = { desc = flanders_embargo.0004.t }
+	desc = flanders_embargo.0004.desc
+
+	immediate = {
+		save_scope_as = england_king
+		title:d_flanders.holder ?= { save_scope_as = flanders_lord }
+	}
+
+	option = {
+		name = flanders_embargo.0004.a
+		custom_tooltip = flanders_embargo.0004.a.tt
+		moh_hyw_apply_wool_embargo_effect = yes
+		ai_chance = { base = 95 }
+	}
+
+	option = {
+		name = flanders_embargo.0004.b
+		ai_chance = { base = 5 }
+	}
+}
+
+# 0005 — 法王通知：佛兰德脱离法国转向中立
+flanders_embargo.0005 = {
+	type = character_event
+	title = flanders_embargo.0005.t
+	desc = flanders_embargo.0005.desc
+	theme = diplomacy
+
+	left_portrait = {
+		character = root
+		animation = anger
+	}
+	right_portrait = {
+		character = scope:flanders_lord
+		trigger = { exists = scope:flanders_lord }
+		animation = dismissal
+	}
+
+	immediate = {
+		save_scope_as = france_king
+		title:d_flanders.holder ?= { save_scope_as = flanders_lord }
+	}
+
+	option = {
+		name = flanders_embargo.0005.a
+	}
+}
+
+# 0006 — 佛兰德伯爵通知：羊毛禁运实施
+flanders_embargo.0006 = {
+	type = character_event
+	title = flanders_embargo.0006.t
+	desc = flanders_embargo.0006.desc
+	theme = stewardship
+
+	left_portrait = {
+		character = root
+		animation = disappointed
+	}
+	right_portrait = {
+		character = scope:england_king
+		trigger = { exists = scope:england_king }
+		animation = stern
+	}
+
+	immediate = {
+		save_scope_as = flanders_lord
+		title:k_england.holder ?= { save_scope_as = england_king }
+	}
+
+	option = {
+		name = flanders_embargo.0006.a
+	}
+}
+
+# 0007 — 法王通知：英格兰对佛兰德实施禁运
+flanders_embargo.0007 = {
+	type = character_event
+	title = flanders_embargo.0007.t
+	desc = flanders_embargo.0007.desc
+	theme = stewardship
+
+	left_portrait = {
+		character = root
+		animation = pondering
+	}
+	right_portrait = {
+		character = scope:flanders_lord
+		trigger = { exists = scope:flanders_lord }
+		animation = disappointed
+	}
+	lower_right_portrait = {
+		character = scope:england_king
+		trigger = { exists = scope:england_king }
+	}
+
+	immediate = {
+		save_scope_as = france_king
+		title:d_flanders.holder ?= { save_scope_as = flanders_lord }
+		title:k_england.holder ?= { save_scope_as = england_king }
+	}
+
+	option = {
+		name = flanders_embargo.0007.a
+	}
+}
+
+# 0008 — 三方共享通知：羊毛禁运解除
+flanders_embargo.0008 = {
+	type = character_event
+	title = flanders_embargo.0008.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { global_var:moh_hyw_embargo_lifted_reason ?= flag:france }
+				desc = flanders_embargo.0008.desc.france
+			}
+			triggered_desc = {
+				trigger = { global_var:moh_hyw_embargo_lifted_reason ?= flag:england }
+				desc = flanders_embargo.0008.desc.england
+			}
+			triggered_desc = {
+				trigger = { global_var:moh_hyw_embargo_lifted_reason ?= flag:aligned }
+				desc = flanders_embargo.0008.desc.aligned
+			}
+			desc = flanders_embargo.0008.desc.fallback
+		}
+	}
+	theme = stewardship
+
+	left_portrait = {
+		character = root
+	}
+	right_portrait = {
+		character = scope:flanders_lord
+		trigger = {
+			exists = scope:flanders_lord
+			scope:flanders_lord != root
+		}
+	}
+	lower_right_portrait = {
+		character = scope:england_king
+		trigger = {
+			exists = scope:england_king
+			scope:england_king != root
+		}
+	}
+
+	immediate = {
+		title:k_england.holder ?= { save_scope_as = england_king }
+		title:k_france.holder ?= { save_scope_as = france_king }
+		title:d_flanders.holder ?= { save_scope_as = flanders_lord }
+	}
+
+	option = {
+		name = flanders_embargo.0008.a
+	}
+}
+
+# 0009 — 各方视角通知：根特市民起义胜利
+flanders_embargo.0009 = {
+	type = character_event
+	title = flanders_embargo.0009.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					exists = scope:flanders_rebel_leader
+					this = scope:flanders_rebel_leader
+				}
+				desc = flanders_embargo.0009.desc.rebel
+			}
+			triggered_desc = {
+				trigger = {
+					exists = scope:flanders_lord
+					this = scope:flanders_lord
+				}
+				desc = flanders_embargo.0009.desc.lord
+			}
+			triggered_desc = {
+				trigger = {
+					exists = scope:england_king
+					this = scope:england_king
+				}
+				desc = flanders_embargo.0009.desc.england
+			}
+			triggered_desc = {
+				trigger = {
+					exists = scope:france_king
+					this = scope:france_king
+				}
+				desc = flanders_embargo.0009.desc.france
+			}
+			desc = flanders_embargo.0009.desc.fallback
+		}
+	}
+	theme = war
+
+	left_portrait = {
+		character = root
+	}
+	right_portrait = {
+		character = scope:flanders_rebel_leader
+		trigger = {
+			exists = scope:flanders_rebel_leader
+			scope:flanders_rebel_leader != root
+		}
+	}
+	lower_right_portrait = {
+		character = scope:flanders_lord
+		trigger = {
+			exists = scope:flanders_lord
+			scope:flanders_lord != root
+		}
+	}
+
+	immediate = {
+		title:k_england.holder ?= { save_scope_as = england_king }
+		title:k_france.holder ?= { save_scope_as = france_king }
+		title:d_flanders.holder ?= { save_scope_as = flanders_lord }
+		global_var:moh_hyw_flanders_regent ?= { save_scope_as = flanders_rebel_leader }
+	}
+
+	option = {
+		name = {
+			trigger = {
+				exists = scope:flanders_rebel_leader
+				this = scope:flanders_rebel_leader
+			}
+			text = flanders_embargo.0009.a.rebel
+		}
+		name = {
+			trigger = {
+				exists = scope:flanders_lord
+				this = scope:flanders_lord
+			}
+			text = flanders_embargo.0009.a.lord
+		}
+		name = {
+			trigger = {
+				exists = scope:england_king
+				this = scope:england_king
+			}
+			text = flanders_embargo.0009.a.england
+		}
+		name = {
+			trigger = {
+				exists = scope:france_king
+				this = scope:france_king
+			}
+			text = flanders_embargo.0009.a.france
+		}
+		name = {
+			trigger = {
+				OR = {
+					NOT = { exists = scope:flanders_rebel_leader }
+					this != scope:flanders_rebel_leader
+				}
+				OR = {
+					NOT = { exists = scope:flanders_lord }
+					this != scope:flanders_lord
+				}
+				OR = {
+					NOT = { exists = scope:england_king }
+					this != scope:england_king
+				}
+				OR = {
+					NOT = { exists = scope:france_king }
+					this != scope:france_king
+				}
+			}
+			text = flanders_embargo.0009.a.fallback
+		}
+	}
+}
+
+# 0010 — 隐藏事件：起义胜利一年后，若该商人仍为佛兰德摄政，则令佛兰德倒向并效忠英王
+flanders_embargo.0010 = {
+	hidden = yes
+	type = character_event
+
+	immediate = {
+		if = {
+			limit = { has_global_variable = moh_hyw_flanders_realignment_pending }
+			remove_global_variable = moh_hyw_flanders_realignment_pending
+			if = {
+				limit = {
+					is_alive = yes
+					exists = title:d_flanders.holder
+					title:d_flanders.holder = {
+						is_alive = yes
+						has_diarchy_type = regency
+						diarch ?= root
+					}
+					exists = title:k_england.holder
+					title:k_england.holder = { is_alive = yes }
+				}
+				save_scope_as = flanders_rebel_leader
+				moh_hyw_flanders_join_english_and_swear_fealty_effect = yes
+				if = {
+					limit = {
+						exists = scope:england_king
+						scope:england_king = { is_alive = yes }
+					}
+					scope:england_king = {
+						trigger_event = {
+							id = flanders_embargo.0011
+							days = 1
+						}
+					}
+				}
+				if = {
+					limit = {
+						exists = scope:france_king
+						scope:france_king = { is_alive = yes }
+						OR = {
+							NOT = { exists = scope:england_king }
+							scope:france_king != scope:england_king
+						}
+					}
+					scope:france_king = {
+						trigger_event = {
+							id = flanders_embargo.0011
+							days = 1
+						}
+					}
+				}
+				if = {
+					limit = {
+						exists = scope:flanders_lord
+						scope:flanders_lord = { is_alive = yes }
+						OR = {
+							NOT = { exists = scope:england_king }
+							scope:flanders_lord != scope:england_king
+						}
+						OR = {
+							NOT = { exists = scope:france_king }
+							scope:flanders_lord != scope:france_king
+						}
+					}
+					scope:flanders_lord = {
+						trigger_event = {
+							id = flanders_embargo.0011
+							days = 1
+						}
+					}
+				}
+				if = {
+					limit = {
+						is_alive = yes
+						OR = {
+							NOT = { exists = scope:england_king }
+							root != scope:england_king
+						}
+						OR = {
+							NOT = { exists = scope:france_king }
+							root != scope:france_king
+						}
+						OR = {
+							NOT = { exists = scope:flanders_lord }
+							root != scope:flanders_lord
+						}
+					}
+					trigger_event = {
+						id = flanders_embargo.0011
+						days = 1
+					}
+				}
+			}
+		}
+	}
+}
+
+# 0011 — 各方视角通知：根特摄政掌权满一年，佛兰德加入英格兰并效忠英王
+flanders_embargo.0011 = {
+	type = character_event
+	title = flanders_embargo.0011.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					exists = scope:flanders_rebel_leader
+					this = scope:flanders_rebel_leader
+				}
+				desc = flanders_embargo.0011.desc.rebel
+			}
+			triggered_desc = {
+				trigger = {
+					exists = scope:flanders_lord
+					this = scope:flanders_lord
+				}
+				desc = flanders_embargo.0011.desc.lord
+			}
+			triggered_desc = {
+				trigger = {
+					exists = scope:england_king
+					this = scope:england_king
+				}
+				desc = flanders_embargo.0011.desc.england
+			}
+			triggered_desc = {
+				trigger = {
+					exists = scope:france_king
+					this = scope:france_king
+				}
+				desc = flanders_embargo.0011.desc.france
+			}
+			desc = flanders_embargo.0011.desc.fallback
+		}
+	}
+	theme = diplomacy
+
+	left_portrait = {
+		character = root
+	}
+	right_portrait = {
+		character = scope:flanders_rebel_leader
+		trigger = {
+			exists = scope:flanders_rebel_leader
+			scope:flanders_rebel_leader != root
+		}
+	}
+	lower_right_portrait = {
+		character = scope:england_king
+		trigger = {
+			exists = scope:england_king
+			scope:england_king != root
+		}
+	}
+
+	immediate = {
+		title:k_england.holder ?= { save_scope_as = england_king }
+		title:k_france.holder ?= { save_scope_as = france_king }
+		title:d_flanders.holder ?= { save_scope_as = flanders_lord }
+		global_var:moh_hyw_flanders_regent ?= { save_scope_as = flanders_rebel_leader }
+	}
+
+	option = {
+		name = {
+			trigger = {
+				exists = scope:flanders_rebel_leader
+				this = scope:flanders_rebel_leader
+			}
+			text = flanders_embargo.0011.a.rebel
+		}
+		name = {
+			trigger = {
+				exists = scope:flanders_lord
+				this = scope:flanders_lord
+			}
+			text = flanders_embargo.0011.a.lord
+		}
+		name = {
+			trigger = {
+				exists = scope:england_king
+				this = scope:england_king
+			}
+			text = flanders_embargo.0011.a.england
+		}
+		name = {
+			trigger = {
+				exists = scope:france_king
+				this = scope:france_king
+			}
+			text = flanders_embargo.0011.a.france
+		}
+		name = {
+			trigger = {
+				OR = {
+					NOT = { exists = scope:flanders_rebel_leader }
+					this != scope:flanders_rebel_leader
+				}
+				OR = {
+					NOT = { exists = scope:flanders_lord }
+					this != scope:flanders_lord
+				}
+				OR = {
+					NOT = { exists = scope:england_king }
+					this != scope:england_king
+				}
+				OR = {
+					NOT = { exists = scope:france_king }
+					this != scope:france_king
+				}
+			}
+			text = flanders_embargo.0011.a.fallback
+		}
+	}
+}
+
+# 0012 — 佛兰德领主收到根特市民派系的最后通牒信件
+flanders_embargo.0012 = {
+	type = letter_event
+	sender = scope:flanders_rebel_leader
+	opening = { desc = flanders_embargo.0012.t }
+	desc = flanders_embargo.0012.desc
+
+	immediate = {
+		save_scope_as = flanders_lord
+		if = {
+			limit = { NOT = { exists = scope:flanders_faction } }
+			random_targeting_faction = {
+				limit = { faction_is_type = moh_hyw_flanders_burgher_faction }
+				save_scope_as = flanders_faction
+			}
+		}
+		if = {
+			limit = {
+				NOT = { exists = scope:flanders_rebel_leader }
+				exists = scope:flanders_faction.faction_leader
+			}
+			scope:flanders_faction.faction_leader = { save_scope_as = flanders_rebel_leader }
+		}
+		else_if = {
+			limit = {
+				NOT = { exists = scope:flanders_rebel_leader }
+				exists = global_var:moh_hyw_flanders_rebel_title.holder
+			}
+			global_var:moh_hyw_flanders_rebel_title.holder = { save_scope_as = flanders_rebel_leader }
+		}
+	}
+
+	# 接受要求：效果与起义战败相同
+	option = {
+		name = flanders_embargo.0012.a
+		custom_tooltip = flanders_embargo.0012.a.tt
+		moh_hyw_flanders_revolt_victory_effect = yes
+		ai_chance = { base = 10 }
+	}
+
+	# 拒绝要求：派系立即宣战
+	option = {
+		name = flanders_embargo.0012.b
+		custom_tooltip = flanders_embargo.0012.b.tt
+		if = {
+			limit = { exists = scope:flanders_faction }
+			scope:flanders_faction = {
+				faction_start_war = {}
+			}
+		}
+		else_if = {
+			limit = {
+				any_targeting_faction = { faction_is_type = moh_hyw_flanders_burgher_faction }
+			}
+			random_targeting_faction = {
+				limit = { faction_is_type = moh_hyw_flanders_burgher_faction }
+				faction_start_war = {}
+			}
+		}
+		ai_chance = { base = 90 }
+	}
+}
+
+# 0013 — 隐藏事件：起义结算次日确立根特共和国领袖为佛兰德权力 100 的固化摄政（确保已脱离交战状态）
+flanders_embargo.0013 = {
+	hidden = yes
+	type = character_event
+
+	immediate = {
+		save_scope_as = flanders_lord
+		global_var:moh_hyw_flanders_regent ?= {
+			save_scope_as = flanders_rebel_leader
+		}
+		if = {
+			limit = {
+				exists = scope:flanders_rebel_leader
+				scope:flanders_rebel_leader = {
+					is_alive = yes
+					is_imprisoned = no
+				}
+				scope:flanders_rebel_leader != scope:flanders_lord
+			}
+			scope:flanders_rebel_leader = {
+				if = {
+					limit = {
+						primary_title.tier < scope:flanders_lord.primary_title.tier
+						NOT = { liege ?= scope:flanders_lord }
+					}
+					create_title_and_vassal_change = {
+						type = swear_fealty
+						save_scope_as = flanders_ghent_vassal_change_post
+					}
+					change_liege = {
+						liege = scope:flanders_lord
+						change = scope:flanders_ghent_vassal_change_post
+					}
+					resolve_title_and_vassal_change = scope:flanders_ghent_vassal_change_post
+				}
+			}
+			if = {
+				limit = { NOT = { has_diarchy_type = regency } }
+				if = {
+					limit = { has_active_diarchy = yes }
+					end_diarchy = yes
+				}
+				try_start_diarchy = regency
+			}
+			if = {
+				limit = { has_diarchy_type = regency }
+				set_diarch = scope:flanders_rebel_leader
+				set_diarchy_swing = 100
+			}
+		}
+	}
+}
