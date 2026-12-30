@@ -37,7 +37,7 @@ hyw_papal.0001 = {
 				days = 3
 			}
 		}
-		ai_chance = { base = 180 }
+		ai_chance = { base = 70 }
 	}
 
 	# 拒绝介入
@@ -50,7 +50,7 @@ hyw_papal.0001 = {
 				days = 3
 			}
 		}
-		ai_chance = { base = 20 }
+		ai_chance = { base = 30 }
 	}
 }
 
@@ -116,7 +116,39 @@ hyw_papal.0002 = {
 				days = 1
 			}
 		}
-		ai_chance = { base = 0 }
+		ai_chance = {
+			base = 10
+			modifier = {
+				add = 200
+				scope:papal_war ?= {
+					OR = {
+						AND = {
+							primary_attacker = root
+							attacker_war_score >= 25
+						}
+						AND = {
+							primary_defender = root
+							defender_war_score >= 25
+						}
+					}
+				}
+			}
+			modifier = {
+				add = 200
+				scope:papal_war ?= {
+					OR = {
+						AND = {
+							primary_attacker = root
+							attacker_war_score >= 50
+						}
+						AND = {
+							primary_defender = root
+							defender_war_score >= 50
+						}
+					}
+				}
+			}
+		}
 	}
 }
 

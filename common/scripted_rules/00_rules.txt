@@ -1439,14 +1439,9 @@ ai_wants_to_migrate = {
 #		nomad that considers razing a holding
 #
 can_raze = {
+	is_ai = no
 	government_has_flag = can_raze_holdings
 	highest_held_title_tier >= tier_county
-	trigger_if = {
-		limit = {
-			is_ai = yes
-		}
-		top_liege = { government_has_flag = can_raze_holdings }
-	}
 }
 
 # Used when checking if a character can raze a holding in a province they own
@@ -1458,6 +1453,7 @@ can_raze = {
 #		the province with the holding that is considered for razing
 #
 can_raze_own_holding = {
+	is_ai = no
 	completely_controls = scope:province.barony
 	scope:province = {
 		trigger_if = {
@@ -1470,50 +1466,6 @@ can_raze_own_holding = {
 					holding_is_feudalized = yes
 				}
 				NOT = { this = county.title_province }
-			}
-		}
-	}
-	trigger_if = {
-		limit = {
-			is_ai = yes
-		}
-		trigger_if = { # The AI only razes holdings that border a nomad holding
-			limit = { government_has_flag = government_is_nomadic }
-			scope:province.county = {
-				any_neighboring_county = {
-					title_province = {
-						OR = {
-							has_holding_type = nomad_holding
-							has_holding_type = herder_holding
-						}
-					}
-				}
-			}
-			# AI Nomads don't raze their own holy sites
-			NOT = {
-				scope:province.barony = { is_holy_site_of = prev.faith }
-			}
-		}
-		trigger_if = { # The AI only razes holdings that border a castle holding
-			limit = { government_has_flag = government_is_steppe_admin }
-			top_liege = {
-				any_held_title = {
-					has_variable = newly_reformed_steppe_admin
-				}
-			}
-			scope:province.county = {
-				culture = {
-					this != ROOT.culture
-					cultural_acceptance = {
-						target = ROOT.culture
-						value <= 20
-					}
-				}
-				any_neighboring_county = {
-					title_province = {
-						has_holding_type = castle_holding
-					}
-				}
 			}
 		}
 	}
