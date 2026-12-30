@@ -1,0 +1,387 @@
+﻿# 敕令军法律组：颁布「设立敕令军」决议后永久可见，分关闭 / 开启 / 独占常备军三档；封臣组自动同步法王档位
+moh_hyw_ordonnance_liege_law_off = {
+	law_group_type = moh_hyw_ordonnance_liege_law_group
+	index = 0
+	shown_in_encyclopedia = no
+
+	potential = {
+		has_global_variable = moh_hyw_ordonnance_established
+		OR = {
+			has_title = title:k_france
+			moh_hyw_is_french_leader_trigger = yes
+		}
+	}
+
+	should_start_with = {
+		has_global_variable = moh_hyw_ordonnance_established
+		NOT = { has_global_variable = moh_hyw_ordonnance_active }
+		NOT = { global_var:moh_hyw_ordonnance_level ?= 2 }
+		OR = {
+			has_title = title:k_france
+			moh_hyw_is_french_leader_trigger = yes
+		}
+	}
+
+	can_have = {
+		has_global_variable = moh_hyw_ordonnance_established
+		OR = {
+			has_title = title:k_france
+			moh_hyw_is_french_leader_trigger = yes
+		}
+	}
+
+	can_keep = {
+		has_global_variable = moh_hyw_ordonnance_established
+		OR = {
+			has_title = title:k_france
+			moh_hyw_is_french_leader_trigger = yes
+		}
+	}
+
+	requires_approve = {
+		always = no
+	}
+
+	on_pass = {
+		moh_hyw_ordonnance_sync_laws_effect = { LEVEL = 0 }
+	}
+
+	ai_will_do = {
+		value = 0
+	}
+}
+
+moh_hyw_ordonnance_liege_law_on = {
+	law_group_type = moh_hyw_ordonnance_liege_law_group
+	index = 1
+	shown_in_encyclopedia = no
+
+	modifier = {
+		men_at_arms_cap = 2
+		men_at_arms_maintenance = -0.1
+		knight_effectiveness_mult = 0.1
+	}
+
+	potential = {
+		has_global_variable = moh_hyw_ordonnance_established
+		OR = {
+			has_title = title:k_france
+			moh_hyw_is_french_leader_trigger = yes
+		}
+	}
+
+	should_start_with = {
+		has_global_variable = moh_hyw_ordonnance_established
+		OR = {
+			global_var:moh_hyw_ordonnance_level ?= 1
+			AND = {
+				has_global_variable = moh_hyw_ordonnance_active
+				NOT = { global_var:moh_hyw_ordonnance_level ?= 2 }
+			}
+		}
+		OR = {
+			has_title = title:k_france
+			moh_hyw_is_french_leader_trigger = yes
+		}
+	}
+
+	can_have = {
+		has_global_variable = moh_hyw_ordonnance_established
+		OR = {
+			has_title = title:k_france
+			moh_hyw_is_french_leader_trigger = yes
+		}
+	}
+
+	can_keep = {
+		has_global_variable = moh_hyw_ordonnance_established
+		OR = {
+			has_title = title:k_france
+			moh_hyw_is_french_leader_trigger = yes
+		}
+	}
+
+	requires_approve = {
+		always = no
+	}
+
+	on_pass = {
+		moh_hyw_ordonnance_sync_laws_effect = { LEVEL = 1 }
+	}
+
+	ai_will_do = {
+		value = 0
+	}
+}
+
+moh_hyw_ordonnance_liege_law_full = {
+	law_group_type = moh_hyw_ordonnance_liege_law_group
+	index = 2
+	shown_in_encyclopedia = no
+
+	modifier = {
+		men_at_arms_cap = 3
+		men_at_arms_maintenance = -0.2
+		knight_effectiveness_mult = 0.2
+	}
+
+	potential = {
+		has_global_variable = moh_hyw_ordonnance_established
+		OR = {
+			has_title = title:k_france
+			moh_hyw_is_french_leader_trigger = yes
+		}
+	}
+
+	should_start_with = {
+		has_global_variable = moh_hyw_ordonnance_established
+		global_var:moh_hyw_ordonnance_level ?= 2
+		has_realm_law_flag = vassal_internal_wars_banned
+		OR = {
+			has_title = title:k_france
+			moh_hyw_is_french_leader_trigger = yes
+		}
+	}
+
+	can_have = {
+		has_global_variable = moh_hyw_ordonnance_established
+		OR = {
+			has_title = title:k_france
+			moh_hyw_is_french_leader_trigger = yes
+		}
+	}
+
+	can_pass = {
+		custom_tooltip = {
+			text = moh_hyw_ordonnance_requires_no_internal_wars_tt
+			has_realm_law_flag = vassal_internal_wars_banned
+		}
+	}
+
+	can_keep = {
+		has_global_variable = moh_hyw_ordonnance_established
+		has_realm_law_flag = vassal_internal_wars_banned
+		OR = {
+			has_title = title:k_france
+			moh_hyw_is_french_leader_trigger = yes
+		}
+	}
+
+	requires_approve = {
+		always = no
+	}
+
+	on_pass = {
+		moh_hyw_ordonnance_sync_laws_effect = { LEVEL = 2 }
+	}
+
+	ai_will_do = {
+		value = 0
+	}
+}
+
+moh_hyw_ordonnance_vassal_law_off = {
+	law_group_type = moh_hyw_ordonnance_vassal_law_group
+	index = 0
+	shown_in_encyclopedia = no
+
+	potential = {
+		has_global_variable = moh_hyw_ordonnance_established
+		is_independent_ruler = no
+		highest_held_title_tier >= tier_county
+		top_liege = {
+			OR = {
+				has_title = title:k_france
+				moh_hyw_is_french_leader_trigger = yes
+			}
+		}
+	}
+
+	should_start_with = {
+		has_global_variable = moh_hyw_ordonnance_established
+		NOT = { has_global_variable = moh_hyw_ordonnance_active }
+		NOT = { global_var:moh_hyw_ordonnance_level ?= 2 }
+		is_independent_ruler = no
+		highest_held_title_tier >= tier_county
+		top_liege = {
+			OR = {
+				has_title = title:k_france
+				moh_hyw_is_french_leader_trigger = yes
+			}
+		}
+	}
+
+	can_have = {
+		has_global_variable = moh_hyw_ordonnance_established
+		is_independent_ruler = no
+		highest_held_title_tier >= tier_county
+		top_liege = {
+			OR = {
+				has_title = title:k_france
+				moh_hyw_is_french_leader_trigger = yes
+			}
+		}
+	}
+
+	can_keep = {
+		has_global_variable = moh_hyw_ordonnance_established
+		is_independent_ruler = no
+		highest_held_title_tier >= tier_county
+		top_liege = {
+			OR = {
+				has_title = title:k_france
+				moh_hyw_is_french_leader_trigger = yes
+			}
+		}
+	}
+
+	can_pass = {
+		always = no
+	}
+
+	requires_approve = {
+		always = no
+	}
+}
+
+moh_hyw_ordonnance_vassal_law_on = {
+	law_group_type = moh_hyw_ordonnance_vassal_law_group
+	index = 1
+	shown_in_encyclopedia = no
+
+	modifier = {
+		men_at_arms_cap = -3
+	}
+
+	potential = {
+		has_global_variable = moh_hyw_ordonnance_established
+		is_independent_ruler = no
+		highest_held_title_tier >= tier_county
+		top_liege = {
+			OR = {
+				has_title = title:k_france
+				moh_hyw_is_french_leader_trigger = yes
+			}
+		}
+	}
+
+	should_start_with = {
+		has_global_variable = moh_hyw_ordonnance_established
+		OR = {
+			global_var:moh_hyw_ordonnance_level ?= 1
+			AND = {
+				has_global_variable = moh_hyw_ordonnance_active
+				NOT = { global_var:moh_hyw_ordonnance_level ?= 2 }
+			}
+		}
+		is_independent_ruler = no
+		highest_held_title_tier >= tier_county
+		top_liege = {
+			OR = {
+				has_title = title:k_france
+				moh_hyw_is_french_leader_trigger = yes
+			}
+		}
+	}
+
+	can_have = {
+		has_global_variable = moh_hyw_ordonnance_established
+		is_independent_ruler = no
+		highest_held_title_tier >= tier_county
+		top_liege = {
+			OR = {
+				has_title = title:k_france
+				moh_hyw_is_french_leader_trigger = yes
+			}
+		}
+	}
+
+	can_keep = {
+		has_global_variable = moh_hyw_ordonnance_established
+		is_independent_ruler = no
+		highest_held_title_tier >= tier_county
+		top_liege = {
+			OR = {
+				has_title = title:k_france
+				moh_hyw_is_french_leader_trigger = yes
+			}
+		}
+	}
+
+	can_pass = {
+		always = no
+	}
+
+	requires_approve = {
+		always = no
+	}
+}
+
+moh_hyw_ordonnance_vassal_law_full = {
+	law_group_type = moh_hyw_ordonnance_vassal_law_group
+	index = 2
+	shown_in_encyclopedia = no
+
+	modifier = {
+		men_at_arms_cap = -20
+	}
+
+	potential = {
+		has_global_variable = moh_hyw_ordonnance_established
+		is_independent_ruler = no
+		highest_held_title_tier >= tier_county
+		top_liege = {
+			OR = {
+				has_title = title:k_france
+				moh_hyw_is_french_leader_trigger = yes
+			}
+		}
+	}
+
+	should_start_with = {
+		has_global_variable = moh_hyw_ordonnance_established
+		global_var:moh_hyw_ordonnance_level ?= 2
+		is_independent_ruler = no
+		highest_held_title_tier >= tier_county
+		top_liege = {
+			has_realm_law_flag = vassal_internal_wars_banned
+			OR = {
+				has_title = title:k_france
+				moh_hyw_is_french_leader_trigger = yes
+			}
+		}
+	}
+
+	can_have = {
+		has_global_variable = moh_hyw_ordonnance_established
+		is_independent_ruler = no
+		highest_held_title_tier >= tier_county
+		top_liege = {
+			OR = {
+				has_title = title:k_france
+				moh_hyw_is_french_leader_trigger = yes
+			}
+		}
+	}
+
+	can_keep = {
+		has_global_variable = moh_hyw_ordonnance_established
+		is_independent_ruler = no
+		highest_held_title_tier >= tier_county
+		top_liege = {
+			has_realm_law_flag = vassal_internal_wars_banned
+			OR = {
+				has_title = title:k_france
+				moh_hyw_is_french_leader_trigger = yes
+			}
+		}
+	}
+
+	can_pass = {
+		always = no
+	}
+
+	requires_approve = {
+		always = no
+	}
+}

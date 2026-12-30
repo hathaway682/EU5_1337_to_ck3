@@ -45,6 +45,12 @@ create_cadet_branch_decision = {
 	is_valid = {
 		is_adult = yes
 		government_allows = create_cadet_branches
+		custom_tooltip = {
+			text = uk_create_cadet_branch_military_strength
+			house.house_head = {
+				max_military_strength < root.max_military_strength
+			}
+		}
 		# Must have living children of same house
 		custom_tooltip = {
 			text = create_cadet_branch_decision_living_children
@@ -71,7 +77,10 @@ create_cadet_branch_decision = {
 		}
 		# If you are Administrative, we let the player create a new House much easier, as to have easy access to their own Family Title and Estate.
 		trigger_else_if = {
-			limit = { government_allows = noble_families }
+			limit = {
+				government_allows = noble_families
+				NOT = { has_government = feudal_government }
+			}
 			trigger_if = {
 				limit = {
 					is_ai = yes # We don't want the AI to create cadet branches willy nilly, so they have additional restrictions.
@@ -210,6 +219,7 @@ create_cadet_branch_decision = {
 				# always allow branch if in different realm, they need the estate.
 				NAND = {
 					government_allows = noble_families
+					NOT = { has_government = feudal_government }
 					trigger_if = {
 						limit = { exists = house.house_head.liege }
 						house.house_head.liege != root
@@ -345,6 +355,7 @@ create_cadet_branch_decision = {
 		modifier = {
 			add = 1000
 			government_allows = noble_families
+			NOT = { has_government = feudal_government }
 			top_liege = this
 			this != house.house_head.top_liege
 		}

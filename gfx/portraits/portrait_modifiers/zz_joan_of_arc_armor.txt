@@ -1,0 +1,71 @@
+﻿# Joan retains her own DNA and wears armour without a helmet.
+joan_of_arc_armor = {
+	usage = game
+	selection_behavior = max
+	priority = 7
+
+	joan_of_arc_late_medieval_armor = {
+		ignore_outfit_tags = yes
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = ep2_western_era4_war_nobility_clothes
+				accessory = f_clothes_sec_ep2_western_era4_war_nob_02_lo
+				type = female
+			}
+			accessory = {
+				mode = add
+				gene = headgear
+				template = no_headgear
+				value = 0
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 1000
+				exists = this
+				has_character_flag = is_jeanne_darc
+				has_character_flag = special_marshal
+				is_female = yes
+				is_imprisoned = no
+				should_be_naked_trigger = no
+				has_ep2_dlc_trigger = yes
+			}
+		}
+	}
+
+	joan_of_arc_base_game_armor = {
+		ignore_outfit_tags = yes
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = western_war_nobility_clothes
+				accessory = f_clothes_sec_western_war_nob_01_lo
+				type = female
+			}
+			accessory = {
+				mode = add
+				gene = headgear
+				template = no_headgear
+				value = 0
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 1000
+				exists = this
+				has_character_flag = is_jeanne_darc
+				has_character_flag = special_marshal
+				is_female = yes
+				is_imprisoned = no
+				should_be_naked_trigger = no
+				has_ep2_dlc_trigger = no
+			}
+		}
+	}
+
+}

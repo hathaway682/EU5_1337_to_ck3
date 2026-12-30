@@ -1,0 +1,118 @@
+﻿l_english:
+ # Dynasty & Company
+ dynn_van_Artevelde:0 "van Artevelde"
+ c_merchant_fla_artevelde:0 "Van Artevelde Company"
+
+ # Modifiers
+ moh_hyw_wool_embargo_county_modifier:0 "Wool Embargo"
+ moh_hyw_wool_embargo_county_modifier_desc:0 "English raw wool no longer reaches Flanders. Looms stand idle and workshops are closing across the towns."
+
+ # Faction & CB
+ moh_hyw_flanders_burgher_faction:0 "Flemish Burgher Revolt"
+ moh_hyw_flanders_burgher_faction_name:0 "Ghent Burgher Revolt Faction"
+ moh_hyw_flanders_burgher_faction_desc:0 "Because of the wool embargo, the burghers and guilds of Ghent and neighboring towns have banded together to break from France and turn toward England."
+ moh_hyw_flanders_burgher_faction_short_effect_desc:0 "Forces Flanders to break from France and end the wool embargo, putting the rebel leader in charge"
+ moh_hyw_flanders_burgher_war:0 "Flemish Burgher Revolt"
+ moh_hyw_flanders_burgher_war_victory_desc:0 "Flanders breaks from France into neutrality, the wool embargo ends, and the rebel leader takes charge in Ghent and Flanders."
+ moh_hyw_flanders_burgher_war_white_peace_desc:0 "The revolt pauses for now, while the wool embargo remains in force."
+ moh_hyw_flanders_burgher_war_defeat_desc:0 "The revolt is crushed, while the wool embargo remains in force."
+ FACTION_REASON_FLANDERS_EAST_FLANDERS:0 "Heartland of Ghent: $VALUE|0+=$"
+ FACTION_REASON_FLANDERS_EMBARGO:0 "Ongoing Wool Embargo: $VALUE|0+=$"
+
+ # Decisions
+ moh_hyw_lift_wool_embargo_france_decision:0 "Break the Wool Embargo"
+ moh_hyw_lift_wool_embargo_france_decision_desc:0 "With Ponthieu in our hands, England's Channel trade lies exposed to our pressure. It is time to force London to reopen the wool trade to Flanders."
+ moh_hyw_lift_wool_embargo_france_decision_tooltip:0 "Use control of Ponthieu to lift the wool embargo on Flanders"
+ moh_hyw_lift_wool_embargo_france_decision_confirm:0 "Reopen Trade"
+ moh_hyw_lift_wool_embargo_france_needs_ponthieu_tt:0 "You or a vassal must hold or control [GetTitleByKey('c_ponthieu').GetName]"
+ moh_hyw_lift_wool_embargo_england_decision:0 "Lift the Flemish Wool Embargo"
+ moh_hyw_lift_wool_embargo_england_decision_desc:0 "The embargo has pushed the Flemish towns to the brink. We can step back now and let raw wool cross the Channel once more."
+ moh_hyw_lift_wool_embargo_england_decision_tooltip:0 "Voluntarily end the wool embargo on Flanders"
+ moh_hyw_lift_wool_embargo_england_decision_confirm:0 "Lift Embargo"
+ moh_hyw_lift_wool_embargo_lift_tt:0 "Lifts the wool embargo across all counties of [GetTitleByKey('d_flanders').GetName] and disbands the burgher revolt faction if it is not at war"
+
+ # Event tooltips
+ flanders_embargo.0001.a.tt:0 "Sends a letter to [flanders_lord.GetTitledFirstName] demanding that Flanders leave France and stay neutral."
+ flanders_embargo.0002.a.tt:0 "Flanders becomes independent from France and shifts to neutral in the Hundred Years' War."
+ flanders_embargo.0002.b.tt:0 "Refuses England's demand; they may respond with a wool embargo."
+ flanders_embargo.0004.a.tt:0 "Imposes the wool embargo across Flanders and activates the burgher revolt faction centered on East Flanders (Ghent)."
+
+ # 0001 English king initiates
+ flanders_embargo.0001.t:0 "Where Flanders Stands"
+ flanders_embargo.0001.desc:0 "The weavers of Flanders depend on our raw wool, yet [flanders_lord.GetTitledFirstName] still swears fealty to the French crown.\n\nA pointed letter now might force him to break with Paris and stay neutral."
+ flanders_embargo.0001.a:0 "Demand that he stay neutral."
+ flanders_embargo.0001.b:0 "Leave it alone for now."
+
+ # 0002 Count of Flanders receives demand letter
+ flanders_embargo.0002.t:0 "A Demand from England"
+ flanders_embargo.0002.desc:0 "[england_king.Custom2('AppropriateGreeting', ROOT.Char)]\n\nThe trade of Flanders depends on English wool, and I bear your towns no quarrel. Renounce your fealty to the French crown and remain neutral in my dispute with Paris, and our ships will keep crossing the Channel."
+ flanders_embargo.0002.a:0 "Accept his demand."
+ flanders_embargo.0002.b:0 "Refuse. My oath stays with France."
+
+ # 0003 King of England receives acceptance letter
+ flanders_embargo.0003.t:0 "Flanders Accepts Neutrality"
+ flanders_embargo.0003.desc:0 "[flanders_lord.Custom2('AppropriateGreeting', ROOT.Char)]\n\nFor the sake of our towns' trade, I am leaving the French crown and will stay out of your dispute with Paris. May our merchant ships cross the Channel safely."
+ flanders_embargo.0003.a:0 "Even better."
+
+ # 0004 King of England receives refusal letter
+ flanders_embargo.0004.t:0 "Flanders Refuses"
+ flanders_embargo.0004.desc:0 "[flanders_lord.Custom2('AppropriateGreetingNegative', ROOT.Char)]\n\nMy oath to the French crown is not for sale. Flanders will not abandon its liege for a few shiploads of wool. I refuse."
+ flanders_embargo.0004.a:0 "Then cut off their wool!"
+ flanders_embargo.0004.b:0 "Drop it for now."
+
+ # 0005 French king notice: Flanders turns neutral
+ flanders_embargo.0005.t:0 "Flanders Breaks Away"
+ flanders_embargo.0005.desc:0 "[flanders_lord.GetTitledFirstName] has abandoned his oath to me.\n\nAfter receiving English envoys in Bruges, he publicly renounced the French crown and declared neutrality."
+ flanders_embargo.0005.a:0 "How dare he!"
+
+ # 0006 Count of Flanders notice: Wool embargo imposed
+ flanders_embargo.0006.t:0 "The Wool Embargo"
+ flanders_embargo.0006.desc:0 "[england_king.GetTitledFirstName] has halted all shipments of English wool to Flanders.\n\nThe moment the news reached Ghent, guild delegates entered my hall demanding an answer."
+ flanders_embargo.0006.a:0 "They are pressing me hard."
+
+ # 0007 French king notice: Embargo imposed
+ flanders_embargo.0007.t:0 "Embargo on Flanders"
+ flanders_embargo.0007.desc:0 "[flanders_lord.GetTitledFirstName] refused to yield to England, and [england_king.GetTitledFirstName] has cut off all wool bound for Flanders.\n\nThe guilds in Ghent are furious and already rallying together."
+ flanders_embargo.0007.a:0 "Keep a close watch on them."
+
+ # 0008 Notice: Embargo lifted
+ flanders_embargo.0008.t:0 "Wool Embargo Lifted"
+ flanders_embargo.0008.desc.france:0 "With Ponthieu in French hands, England can no longer sustain its blockade of Flanders. Wool ships are docking in Ghent and Bruges once more."
+ flanders_embargo.0008.desc.england:0 "[england_king.GetTitledFirstName] has voluntarily ended the wool embargo on Flanders. Merchant ships bound for Ghent and Bruges are sailing again."
+ flanders_embargo.0008.desc.aligned:0 "With Flanders aligned with England, blocking wool exports no longer serves any purpose. The embargo is lifted, and ships are returning to Ghent and Bruges."
+ flanders_embargo.0008.desc.fallback:0 "The wool embargo on Flanders has been lifted, and raw wool trade has resumed."
+ flanders_embargo.0008.a:0 "Trade resumes."
+
+ # 0009 Perspective notice: Ghent burghers win
+ flanders_embargo.0009.t:0 "Ghent Burghers Triumphant"
+ flanders_embargo.0009.desc.rebel:0 "The guilds of Ghent and I have carried the day. [flanders_lord.GetTitledFirstName] had to yield, leaving East Flanders to burgher rule and placing real power over Flanders in my hands.\n\nWe are free of Paris, and the wool ships are back in port."
+ flanders_embargo.0009.desc.lord:0 "I lost to [flanders_rebel_leader.GetFirstName] and his guilds.\n\nEast Flanders is in the burghers' hands, and he now rules Flanders in my name. I have been torn away from the French crown and sit uneasily in neutrality."
+ flanders_embargo.0009.desc.england:0 "The burghers of Ghent have beaten [flanders_lord.GetTitledFirstName], forcing Flanders free of France into neutrality. The merchant leader [flanders_rebel_leader.GetFirstName] holds East Flanders and now commands real power across the county.\n\nOur embargo has done its work, and wool ships are sailing once more."
+ flanders_embargo.0009.desc.france:0 "The burghers led out of Ghent have brought [flanders_lord.GetTitledFirstName] to heel. He broke with Paris to stay neutral, while [flanders_rebel_leader.GetFirstName] took East Flanders and holds real power over the realm.\n\nI have lost Flanders' allegiance."
+ flanders_embargo.0009.desc.fallback:0 "The burghers led out of Ghent have forced [flanders_lord.GetTitledFirstName] to yield. Flanders breaks from France into neutrality, [flanders_rebel_leader.GetFirstName] takes East Flanders and holds real power there, and the wool embargo ends."
+ flanders_embargo.0009.a.rebel:0 "Ghent governs itself at last."
+ flanders_embargo.0009.a.lord:0 "I will not forget this."
+ flanders_embargo.0009.a.england:0 "Well done."
+ flanders_embargo.0009.a.france:0 "Insolent burghers!"
+ flanders_embargo.0009.a.fallback:0 "Noted."
+
+ # 0011 Perspective notice: One year later, Flanders joins England
+ flanders_embargo.0011.t:0 "Flanders Sides with England"
+ flanders_embargo.0011.desc.rebel:0 "A year has passed, and Flanders is still in my hands.\n\nI have brought an end to our fragile neutrality and sworn Flanders' fealty to [england_king.GetTitledFirstName]."
+ flanders_embargo.0011.desc.lord:0 "[flanders_rebel_leader.GetFirstName] has acted in my name without my leave.\n\nAfter a year of controlling Flanders, he has cast off neutrality and handed its allegiance to [england_king.GetTitledFirstName]."
+ flanders_embargo.0011.desc.england:0 "[flanders_rebel_leader.GetFirstName], the true power in Flanders, has made good on his ambition.\n\nFlanders abandons neutrality today and swears fealty to my crown."
+ flanders_embargo.0011.desc.france:0 "After a year controlling Flanders, [flanders_rebel_leader.GetFirstName] has dropped all pretense of neutrality.\n\nHe has delivered Flanders to my enemy [england_king.GetTitledFirstName] and sworn fealty to London."
+ flanders_embargo.0011.desc.fallback:0 "After a year holding power in Flanders, [flanders_rebel_leader.GetFirstName] has steered the realm out of neutrality and sworn fealty to [england_king.GetTitledFirstName]."
+ flanders_embargo.0011.a.rebel:0 "Our future lies across the Channel."
+ flanders_embargo.0011.a.lord:0 "A puppet in my own hall..."
+ flanders_embargo.0011.a.england:0 "Welcome to my fold."
+ flanders_embargo.0011.a.france:0 "They will pay for this!"
+ flanders_embargo.0011.a.fallback:0 "Noted."
+
+ # 0012 Ultimatum letter from Ghent burgher faction
+ flanders_embargo.0012.t:0 "Ultimatum from Ghent"
+ flanders_embargo.0012.desc:0 "[flanders_rebel_leader.Custom2('AppropriateGreetingNegative', ROOT.Char)]\n\nOur looms have stood idle too long, and the towns of Flanders have had enough. Break with the French crown at once and leave the affairs of Ghent and Flanders in our hands so English wool can return to port.\n\nMeet our demands, or face the armed townsfolk outside your walls."
+ flanders_embargo.0012.a:0 "Accept their demands."
+ flanders_embargo.0012.a.tt:0 "Flanders breaks from France into neutrality, the wool embargo ends, and [flanders_rebel_leader.GetFirstName] takes charge of Ghent and Flanders."
+ flanders_embargo.0012.b:0 "Never! Prepare for battle!"
+ flanders_embargo.0012.b.tt:0 "Refuses the ultimatum; the burgher revolt faction immediately declares war."

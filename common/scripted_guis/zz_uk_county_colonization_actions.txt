@@ -1,0 +1,59 @@
+﻿eu5_county_plan_colonial_enterprise = {
+	scope = character
+	saved_scopes = { uk_selected_county }
+
+	is_shown = {
+		is_landed = yes
+		highest_held_title_tier >= tier_kingdom
+		NOT = { government_has_flag = government_is_wilderness }
+		exists = scope:uk_selected_county
+		scope:uk_selected_county = {
+			holder = { government_has_flag = government_is_wilderness }
+		}
+	}
+}
+
+# Same target and cost as uk_colonize_adjacent_county_decision; use the clicked county directly.
+uk_county_colonize_adjacent = {
+	scope = character
+	saved_scopes = { uk_selected_county }
+
+	is_shown = {
+		is_landed = yes
+		NOT = { government_has_flag = government_is_uninteractable }
+		exists = scope:uk_selected_county
+		scope:uk_selected_county = {
+			uk_adjacent_colonization_available_wilderness_trigger = yes
+		}
+	}
+	is_valid = {
+		is_landed = yes
+		NOT = { government_has_flag = government_is_uninteractable }
+		treasury_or_gold >= colonize_cost
+		trigger_if = {
+			limit = { government_has_flag = government_is_tribal }
+			prestige >= colonize_prestige_cost
+		}
+		exists = scope:uk_selected_county
+		scope:uk_selected_county = {
+			uk_adjacent_colonization_target_trigger = { RULER = root }
+		}
+	}
+	effect = {
+		remove_treasury_or_gold = colonize_cost
+		add_prestige_no_experience = { value = colonize_prestige_cost multiply = -1 }
+		uk_colonize_adjacent_county_effect = { COUNTY = scope:uk_selected_county }
+	}
+}
+
+# Used by the disabled tooltip to distinguish an invalid border from insufficient resources.
+uk_county_colonize_adjacent_target_valid = {
+	scope = character
+	saved_scopes = { uk_selected_county }
+	is_valid = {
+		exists = scope:uk_selected_county
+		scope:uk_selected_county = {
+			uk_adjacent_colonization_target_trigger = { RULER = root }
+		}
+	}
+}

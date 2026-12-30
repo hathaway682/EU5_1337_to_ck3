@@ -2371,6 +2371,23 @@ eu5_start_tributaries = {
 				}
 			}
 		}
+		character:yua_togon_temur = {
+			save_scope_as = eu5_suzerain
+			character:kor_chungsuk = {
+				if = {
+					limit = {
+						is_alive = yes
+						is_independent_ruler = yes
+						scope:eu5_suzerain = { is_independent_ruler = yes }
+						NOT = { this = scope:eu5_suzerain }
+					}
+					break_subject_contract_and_establish_tributary_effect = {
+						SUZERAIN = scope:eu5_suzerain
+						TRIBUTARY = this
+					}
+				}
+			}
+		}
 		character:zab_ahmad_bin_yusuf = {
 			save_scope_as = eu5_suzerain
 			character:eu5_regent_ogl = {

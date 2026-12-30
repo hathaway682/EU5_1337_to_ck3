@@ -11,6 +11,7 @@ eu5_timurid_invasion.0001 = {
 			character:chg_timur_lame_borjigin ?= { eu5_timurid_historical_founder_ready_trigger = yes }
 			NOT = { character:chg_timur_lame_borjigin ?= { is_alive = yes } }
 		}
+		eu5_timurid_rise_candidate_available_trigger = yes
 	}
 
 	immediate = {
@@ -114,6 +115,7 @@ eu5_timurid_invasion.0001 = {
 			set_global_variable = eu5_timurid_invasion_started
 			scope:timur = {
 				eu5_form_timurid_empire_effect = yes
+				eu5_timurid_install_ceremonial_khan_effect = yes
 				if = {
 					limit = { this = character:chg_timur_lame_borjigin }
 					give_nickname = nick_the_lame

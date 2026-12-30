@@ -1,0 +1,176 @@
+﻿# 佛兰德羊毛禁运市民起义派系
+
+moh_hyw_flanders_burgher_faction = {
+	casus_belli = moh_hyw_flanders_burgher_war
+
+	leaders_allowed_to_leave = no
+	player_can_join = yes
+
+	sort_order = 3
+	name = moh_hyw_flanders_burgher_faction_name
+	desc = moh_hyw_flanders_burgher_faction_desc
+	short_effect_desc = moh_hyw_flanders_burgher_faction_short_effect_desc
+
+	discontent_progress = {
+		base = 8
+		modifier = {
+			faction_target = { is_at_war = yes }
+			add = 4
+		}
+	}
+
+	power_threshold = 0
+
+	requires_county = yes
+	requires_character = yes
+
+	is_shown = {
+		has_global_variable = moh_hyw_wool_embargo_active
+		exists = title:d_flanders.holder
+		OR = {
+			this = title:d_flanders.holder
+			top_liege ?= title:d_flanders.holder.top_liege
+		}
+	}
+
+	is_valid = {
+		has_global_variable = moh_hyw_wool_embargo_active
+		exists = global_var:moh_hyw_flanders_rebel_title
+		exists = global_var:moh_hyw_flanders_rebel_title.holder
+		exists = title:d_flanders.holder
+		faction_target = title:d_flanders.holder
+	}
+
+	is_character_valid = {
+		has_global_variable = moh_hyw_wool_embargo_active
+		exists = global_var:moh_hyw_flanders_rebel_title
+		has_title = global_var:moh_hyw_flanders_rebel_title
+	}
+
+	is_county_valid = {
+		has_global_variable = moh_hyw_wool_embargo_active
+		OR = {
+			this = title:c_east_flanders
+			de_jure_liege ?= title:d_flanders
+		}
+		holder = {
+			OR = {
+				this = scope:faction.faction_target
+				any_liege_or_above = { this = scope:faction.faction_target }
+			}
+		}
+	}
+
+	can_character_join = {
+		has_global_variable = moh_hyw_wool_embargo_active
+		exists = global_var:moh_hyw_flanders_rebel_title
+		has_title = global_var:moh_hyw_flanders_rebel_title
+	}
+
+	can_county_join = {
+		has_global_variable = moh_hyw_wool_embargo_active
+		holder = {
+			OR = {
+				this = scope:faction.faction_target
+				any_liege_or_above = { this = scope:faction.faction_target }
+			}
+		}
+		OR = {
+			this = title:c_east_flanders
+			has_county_modifier = moh_hyw_wool_embargo_county_modifier
+		}
+	}
+
+	can_character_create = {
+		has_global_variable = moh_hyw_wool_embargo_active
+		exists = global_var:moh_hyw_flanders_rebel_title
+		exists = title:d_flanders.holder
+		has_title = global_var:moh_hyw_flanders_rebel_title
+	}
+
+	can_character_become_leader = {
+		has_global_variable = moh_hyw_wool_embargo_active
+		exists = global_var:moh_hyw_flanders_rebel_title
+		has_title = global_var:moh_hyw_flanders_rebel_title
+	}
+
+	county_join_score = {
+		base = 20
+		modifier = {
+			desc = FACTION_REASON_FLANDERS_EAST_FLANDERS
+			add = 1000
+			this = title:c_east_flanders
+		}
+		modifier = {
+			desc = FACTION_REASON_FLANDERS_EMBARGO
+			add = 200
+			has_county_modifier = moh_hyw_wool_embargo_county_modifier
+		}
+	}
+
+	county_power = county_levies_to_raise
+
+	ai_create_score = {
+		base = -10000
+	}
+
+	ai_join_score = {
+		base = 1000
+	}
+
+	can_county_create = {
+		always = no
+	}
+
+	on_creation = {
+		set_special_title = title:d_flanders
+	}
+
+	demand = {
+		save_scope_as = faction
+		save_scope_as = flanders_faction
+		if = {
+			limit = { exists = faction_leader }
+			faction_leader = { save_scope_as = flanders_rebel_leader }
+		}
+		else_if = {
+			limit = { exists = global_var:moh_hyw_flanders_rebel_title.holder }
+			global_var:moh_hyw_flanders_rebel_title.holder = { save_scope_as = flanders_rebel_leader }
+		}
+		if = {
+			limit = {
+				NOT = { has_variable = flanders_demand_sent }
+				exists = scope:faction.faction_target
+			}
+			set_variable = {
+				name = flanders_demand_sent
+				value = yes
+			}
+			scope:faction.faction_target = {
+				save_scope_as = flanders_lord
+				trigger_event = {
+					id = flanders_embargo.0012
+					days = 1
+				}
+			}
+		}
+	}
+
+	ai_demand_chance = {
+		base = 100
+		modifier = {
+			add = -1000
+			has_variable = flanders_demand_sent
+		}
+	}
+
+	on_war_start = {
+		moh_hyw_flanders_spawn_burgher_troops_effect = yes
+	}
+
+	character_allow_create = yes
+	special_character_title = "FACTIONS_WINDOW_LEADER"
+	inherit_membership = no
+	multiple_targeting = no
+	county_can_switch_to_other_faction = no
+}

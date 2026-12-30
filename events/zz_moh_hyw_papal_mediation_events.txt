@@ -1,0 +1,194 @@
+﻿namespace = hyw_papal
+
+# 0001 — 教宗收到调停请求（对应 EU5 hundred_years_war.207）
+hyw_papal.0001 = {
+	type = character_event
+	title = hyw_papal.0001.t
+	desc = hyw_papal.0001.desc
+	theme = faith
+
+	left_portrait = {
+		character = root
+		animation = pondering
+	}
+	right_portrait = {
+		character = scope:papal_asker
+		trigger = { exists = scope:papal_asker }
+		animation = personality_honorable
+	}
+	lower_right_portrait = {
+		character = scope:papal_opponent
+		trigger = { exists = scope:papal_opponent }
+	}
+
+	immediate = {
+		save_scope_as = papal_mediator
+	}
+
+	# 颁布教令，敦促止战
+	option = {
+		name = hyw_papal.0001.a
+		custom_tooltip = hyw_papal.0001.a.tt
+		add_prestige = major_prestige_gain
+		add_piety = medium_piety_gain
+		scope:papal_opponent ?= {
+			trigger_event = {
+				id = hyw_papal.0002
+				days = 3
+			}
+		}
+		ai_chance = { base = 180 }
+	}
+
+	# 拒绝介入
+	option = {
+		name = hyw_papal.0001.b
+		add_prestige = minor_prestige_loss
+		scope:papal_asker ?= {
+			trigger_event = {
+				id = hyw_papal.0004
+				days = 3
+			}
+		}
+		ai_chance = { base = 20 }
+	}
+}
+
+# 0002 — 对手王冠收到教宗停战教令（对应 EU5 hundred_years_war.212）
+hyw_papal.0002 = {
+	type = letter_event
+	sender = scope:papal_mediator
+	opening = { desc = hyw_papal.0002.t }
+	desc = hyw_papal.0002.desc
+
+	immediate = {
+		if = {
+			limit = { NOT = { exists = scope:papal_mediator } }
+			faith:catholic.religious_head ?= { save_scope_as = papal_mediator }
+		}
+	}
+
+	# 遵从教令，白和平并将局势拉回停息阶段
+	option = {
+		name = hyw_papal.0002.a
+		if = {
+			limit = { exists = scope:papal_war }
+			scope:papal_war = {
+				end_war = white_peace
+			}
+		}
+		custom_tooltip = {
+			text = moh_hyw_change_phase_to_truce_tt
+			situation:moh_hundred_years_war ?= {
+				moh_hyw_change_phase_effect = { PHASE = moh_hyw_truce }
+			}
+		}
+		scope:papal_asker ?= {
+			trigger_event = {
+				id = hyw_papal.0003
+				days = 1
+			}
+		}
+		ai_chance = { base = 100 }
+	}
+
+	# 违抗教令，继续战争
+	option = {
+		name = hyw_papal.0002.b
+		add_piety = major_piety_loss
+		add_character_modifier = {
+			modifier = moh_hyw_defied_pope_modifier
+			years = 3
+		}
+		if = {
+			limit = { exists = scope:papal_mediator }
+			scope:papal_mediator = {
+				add_opinion = {
+					target = root
+					modifier = angry_opinion
+					opinion = -40
+				}
+			}
+		}
+		scope:papal_asker ?= {
+			trigger_event = {
+				id = hyw_papal.0005
+				days = 1
+			}
+		}
+		ai_chance = { base = 0 }
+	}
+}
+
+# 0003 — 请求方通知：对手遵从教令，双方停战并进入停息阶段
+hyw_papal.0003 = {
+	type = character_event
+	title = hyw_papal.0003.t
+	desc = hyw_papal.0003.desc
+	theme = faith
+
+	left_portrait = {
+		character = root
+		animation = personality_content
+	}
+	right_portrait = {
+		character = scope:papal_mediator
+		trigger = { exists = scope:papal_mediator }
+	}
+	lower_right_portrait = {
+		character = scope:papal_opponent
+		trigger = { exists = scope:papal_opponent }
+	}
+
+	option = {
+		name = hyw_papal.0003.a
+	}
+}
+
+# 0004 — 请求方通知：教宗拒绝介入
+hyw_papal.0004 = {
+	type = character_event
+	title = hyw_papal.0004.t
+	desc = hyw_papal.0004.desc
+	theme = faith
+
+	left_portrait = {
+		character = root
+		animation = disappointed
+	}
+	right_portrait = {
+		character = scope:papal_mediator
+		trigger = { exists = scope:papal_mediator }
+		animation = dismissal
+	}
+
+	option = {
+		name = hyw_papal.0004.a
+	}
+}
+
+# 0005 — 请求方通知：对手违抗教宗，战事继续
+hyw_papal.0005 = {
+	type = character_event
+	title = hyw_papal.0005.t
+	desc = hyw_papal.0005.desc
+	theme = war
+
+	left_portrait = {
+		character = root
+		animation = anger
+	}
+	right_portrait = {
+		character = scope:papal_opponent
+		trigger = { exists = scope:papal_opponent }
+		animation = stern
+	}
+	lower_right_portrait = {
+		character = scope:papal_mediator
+		trigger = { exists = scope:papal_mediator }
+	}
+
+	option = {
+		name = hyw_papal.0005.a
+	}
+}

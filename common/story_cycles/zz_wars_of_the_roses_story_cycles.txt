@@ -1,0 +1,258 @@
+﻿# 瓦特·泰勒起义（起义军视角）
+
+story_wotr_wat_tyler_rebel = {
+	visible = yes
+	icon = {
+		trigger = { always = yes }
+		reference = "gfx/interface/icons/story_cycles/story_icon_palace_politics.dds"
+	}
+	background = {
+		reference = "gfx/interface/illustrations/event_scenes/councilchamber.dds"
+	}
+	visualization = {
+		decisions = {
+			wotr_spread_lollard_faith_decision
+			wotr_incite_populace_decision
+		}
+	}
+
+	on_setup = {}
+
+	on_end = {}
+
+	on_owner_death = {
+		if = {
+			limit = {
+				NOT = { has_global_variable = wotr_wat_tyler_resolved }
+				exists = global_var:wotr_wat_tyler_camp.holder
+				global_var:wotr_wat_tyler_camp.holder = {
+					is_alive = yes
+					NOT = { this = root.story_owner }
+				}
+			}
+			make_story_owner = global_var:wotr_wat_tyler_camp.holder
+		}
+		else = {
+			end_story = yes
+		}
+	}
+
+	effect_group = {
+		days = 15
+		trigger = {
+			has_global_variable = wotr_wat_tyler_resolved
+		}
+		triggered_effect = {
+			trigger = { always = yes }
+			effect = {
+				end_story = yes
+			}
+		}
+	}
+}
+
+# 金雀花王朝的危机（王室视角）
+story_wotr_plantagenet_crisis = {
+	visible = yes
+	icon = {
+		trigger = { always = yes }
+		reference = "gfx/interface/icons/story_cycles/story_icon_palace_politics.dds"
+	}
+	background = {
+		reference = "gfx/interface/illustrations/event_scenes/councilchamber.dds"
+	}
+
+	on_setup = {}
+
+	on_end = {}
+
+	on_owner_death = {
+		if = {
+			limit = {
+				NOT = { has_global_variable = wotr_lancaster_faction_unlocked }
+				NOT = { has_global_variable = wotr_lancaster_faction_done }
+				exists = title:k_england.holder
+				title:k_england.holder = {
+					is_alive = yes
+					NOT = { this = root.story_owner }
+				}
+			}
+			make_story_owner = title:k_england.holder
+		}
+		else_if = {
+			limit = {
+				NOT = { has_global_variable = wotr_lancaster_faction_unlocked }
+				NOT = { has_global_variable = wotr_lancaster_faction_done }
+				exists = title:k_england.current_heir
+			}
+			make_story_owner = title:k_england.current_heir
+		}
+		else = {
+			end_story = yes
+		}
+	}
+
+	# 由王朝危机启动事件创建故事后，随机等待 1 至 10 年。
+	effect_group = {
+		years = { 1 10 }
+		trigger = {
+			has_global_variable = wotr_plantagenet_crisis_started
+			NOT = { has_global_variable = wotr_wat_tyler_started }
+			NOT = { has_global_variable = wotr_wat_tyler_resolved }
+			NOT = { has_global_variable = wotr_wat_tyler_due }
+		}
+		triggered_effect = {
+			trigger = { always = yes }
+			effect = {
+				set_global_variable = { name = wotr_wat_tyler_due value = yes }
+				title:k_england.holder ?= {
+					trigger_event = { on_action = wotr_wat_tyler_check }
+				}
+			}
+		}
+	}
+
+	# Close the crisis after any form of Appellant dissolution if no genuine Lancaster claimant remains.
+	effect_group = {
+		days = 1
+		trigger = {
+			OR = {
+				has_global_variable = wotr_appellant_faction_active
+				has_global_variable = wotr_appellant_resolved
+				has_global_variable = wotr_merciless_parliament_done
+			}
+			NOT = { has_global_variable = wotr_lancaster_faction_unlocked }
+			NOT = { has_global_variable = wotr_lancaster_faction_done }
+			# A victorious Appellant faction may dissolve before the Parliament has been concluded.
+			OR = {
+				NOT = { has_global_variable = wotr_mp_started }
+				has_global_variable = wotr_merciless_parliament_done
+			}
+			story_owner = {
+				this = title:k_england.holder
+				NOT = { any_targeting_faction = { faction_is_type = wotr_lords_appellant_faction } }
+			}
+			# Do not count an unrelated noble selected by the fallback as a Lancaster claimant.
+			NOT = {
+				house:house_lancaster ?= {
+					any_house_member = {
+						is_alive = yes
+						is_incapable = no
+						this != title:k_england.holder
+					}
+				}
+			}
+		}
+		triggered_effect = {
+			trigger = { always = yes }
+			effect = {
+				remove_global_variable = wotr_appellant_faction_active
+				set_global_variable = { name = wotr_appellant_resolved value = yes }
+				remove_global_variable = wotr_appellant_settled_awaiting_war
+				remove_global_variable = wotr_reckoning_scheduled
+				set_global_variable = { name = wotr_reckoning_done value = yes }
+				set_global_variable = { name = wotr_lancaster_faction_done value = yes }
+				end_story = yes
+			}
+		}
+	}
+
+	# 若英王在 0130 选择拒绝并击败追诉派派系（未经过无情议会），仍将在局势稳定后触发秋后算账 0132
+	effect_group = {
+		days = 15
+		trigger = {
+			has_global_variable = wotr_appellant_war_started
+			NOT = { has_global_variable = wotr_lancaster_faction_done }
+			NOT = { has_global_variable = wotr_mp_started }
+			NOT = { has_global_variable = wotr_merciless_parliament_done }
+			NOT = { has_global_variable = wotr_reckoning_scheduled }
+			NOT = { has_global_variable = wotr_reckoning_done }
+			story_owner = {
+				this = title:k_england.holder
+				NOT = {
+					any_targeting_faction = {
+						faction_is_type = wotr_lords_appellant_faction
+					}
+				}
+			}
+		}
+		triggered_effect = {
+			trigger = { always = yes }
+			effect = {
+				remove_global_variable = wotr_appellant_faction_active
+				set_global_variable = { name = wotr_appellant_resolved value = yes }
+				set_global_variable = { name = wotr_reckoning_scheduled value = yes }
+				story_owner = {
+					trigger_event = {
+						id = wotr.0132
+						days = { 90 180 }
+					}
+				}
+			}
+		}
+	}
+
+	# 若未流放继承人或未没收领地，则在英王下次陷入战争时触发兰开斯特宣称派系
+	effect_group = {
+		days = 15
+		trigger = {
+			has_global_variable = wotr_appellant_settled_awaiting_war
+			NOT = { has_global_variable = wotr_lancaster_faction_unlocked }
+			NOT = { has_global_variable = wotr_lancaster_faction_done }
+			story_owner = {
+				this = title:k_england.holder
+				is_at_war = yes
+			}
+		}
+		triggered_effect = {
+			trigger = { always = yes }
+			effect = {
+				remove_global_variable = wotr_appellant_settled_awaiting_war
+				story_owner = {
+					save_scope_as = wotr_england_king
+					wotr_resolve_lancaster_leader_effect = yes
+					if = {
+						limit = {
+							exists = scope:lancaster_leader
+							scope:lancaster_leader = {
+								is_ai = no
+								is_alive = yes
+								NOT = { this = scope:wotr_england_king }
+							}
+							NOT = { has_global_variable = wotr_lancaster_player_prompted }
+						}
+						set_global_variable = { name = wotr_lancaster_player_prompted value = yes }
+						scope:lancaster_leader = {
+							trigger_event = {
+								id = wotr.0148
+								days = 1
+							}
+						}
+					}
+					else = {
+						trigger_event = {
+							id = wotr.0147
+							days = 1
+						}
+					}
+				}
+			}
+		}
+	}
+
+	effect_group = {
+		days = 15
+		trigger = {
+			OR = {
+				has_global_variable = wotr_lancaster_faction_unlocked
+				has_global_variable = wotr_lancaster_faction_done
+			}
+		}
+		triggered_effect = {
+			trigger = { always = yes }
+			effect = {
+				end_story = yes
+			}
+		}
+	}
+}

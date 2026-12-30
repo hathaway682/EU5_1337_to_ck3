@@ -97,3 +97,8 @@ So a full harness is reachable under CC-BY or not at all. Other CC-BY sources wo
 | `DevonLux` | 6 MetaHuman-rigged sets: platemail, heavy, scalemail, bandit 7pc, leather, cloth | pre-split into slots; one fitting pass generalises across all six |
 | `ernst52` | German Munition half-armour, Pikeman's, Harquebusier's, 8 helmets | historically accurate, moderate poly |
 | `Multipainkiller_Studio` | Barbuta 2848 tris, Visored Barbuta 6624, arm guards under 1k | already at game polycount, no decimation needed |
+
+## Hundred Years' War
+
+- Saint Joan of Arc portrait by **Hanlein**, adapted with permission from [Vanilla DNA Presets](https://steamcommunity.com/sharedfiles/filedetails/?id=2816734143) via [CK3DNA](https://ck3dna.com/characters/joan-of-arc-hanlein/).
+- Edward III, Edward the Black Prince, Isabella of France and Casimir III portraits by **Hanlein**, used with permission from [Vanilla DNA Presets](https://steamcommunity.com/sharedfiles/filedetails/?id=2816734143) via [CK3DNA](https://ck3dna.com/characters/).

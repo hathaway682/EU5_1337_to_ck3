@@ -1,0 +1,355 @@
+﻿on_game_start = {
+    on_actions = { MOH_on_action_game_start MOH_on_struggle_rule }
+}
+
+MOH_on_action_game_start = {
+    effect = {
+        if = {
+			limit = {
+                game_start_date >= 1328.4.1
+				game_start_date <= 1453.10.19
+                NOT = { has_game_rule = Hundred_Years_War_struggle_disabled }
+                NOT = { exists = situation:moh_hundred_years_war }
+			}
+			if = {
+				limit = {
+					OR = {
+						AND = { game_start_date >= 1337.10.1 game_start_date < 1346.8.26 }
+						AND = { game_start_date >= 1415.8.14 game_start_date < 1420.5.21 }
+					}
+				}
+				start_situation = {
+					type = moh_hundred_years_war
+					start_phase = moh_hyw_invasion
+				}
+			}
+			else_if = {
+				limit = {
+					game_start_date >= 1420.5.21
+					game_start_date < 1422.8.31
+				}
+				start_situation = {
+					type = moh_hundred_years_war
+					start_phase = moh_hyw_union
+				}
+			}
+			else_if = {
+				limit = {
+					OR = {
+						AND = { game_start_date >= 1346.8.26 game_start_date < 1360.5.8 }
+						AND = { game_start_date >= 1369.1.1 game_start_date < 1389.8.18 }
+						AND = { game_start_date >= 1422.8.31 game_start_date < 1444.5.28 }
+						game_start_date >= 1449.4.1
+					}
+				}
+				start_situation = {
+					type = moh_hundred_years_war
+					start_phase = moh_hyw_contention
+				}
+			}
+			else = {
+				start_situation = {
+					type = moh_hundred_years_war
+					start_phase = moh_hyw_truce
+				}
+			}
+		}
+    }
+}
+
+MOH_on_struggle_rule = {
+	effect = {
+		if = {
+			limit = {
+				has_game_rule = Hundred_Years_War_struggle_disabled
+			}
+			situation:moh_hundred_years_war ?= { end_situation = yes }
+		}
+	}
+}
+
+on_game_start_after_lobby = {
+    on_actions = { moh_hyw_on_game_start_after_lobby }
+}
+
+moh_hyw_on_game_start_after_lobby = {
+    trigger = { always = yes }
+    effect = { moh_hyw_initialize_robert_artois_effect = yes }
+}
+
+# 英法百年战争局势诱因挂钩
+# Vanilla owns the single `effect` block of these on_actions; MOH logic is chained in via
+# `on_actions`, which merge across files. Scopes are inherited from the parent on_action.
+
+# root = Major partner, scope:spouse = Minor partner
+on_marriage = {
+	on_actions = { moh_hyw_on_marriage }
+}
+
+moh_hyw_on_marriage = {
+	trigger = { exists = situation:moh_hundred_years_war }
+	effect = {
+		if = {
+			limit = {
+				exists = house.house_head
+				exists = scope:spouse.house.house_head
+			}
+			house.house_head = { save_scope_as = moh_hyw_marriage_actor }
+			scope:spouse.house.house_head = { save_scope_as = moh_hyw_marriage_recipient }
+			moh_hyw_reconciliation_catalyst_effect = {
+				ACTOR = scope:moh_hyw_marriage_actor
+				RECIPIENT = scope:moh_hyw_marriage_recipient
+				CATALYST = catalyst_moh_hyw_cross_marriage
+			}
+		}
+	}
+}
+
+# scope:first and scope:second
+on_alliance_added = {
+	on_actions = { moh_hyw_on_alliance_added }
+}
+
+moh_hyw_on_alliance_added = {
+	trigger = { exists = situation:moh_hundred_years_war }
+	effect = {
+		moh_hyw_reconciliation_catalyst_effect = {
+			ACTOR = scope:first
+			RECIPIENT = scope:second
+			CATALYST = catalyst_moh_hyw_cross_alliance
+		}
+	}
+}
+
+# root = imprisoned character, scope:imprisoner
+on_imprison = {
+	on_actions = { moh_hyw_on_imprison }
+}
+
+moh_hyw_on_imprison = {
+	trigger = {
+		exists = situation:moh_hundred_years_war
+		exists = scope:imprisoner
+	}
+	effect = {
+		if = {
+			limit = { moh_hyw_is_leader_trigger = yes }
+			moh_hyw_triggered_catalyst_effect = {
+				ACTOR = scope:imprisoner
+				RECIPIENT = root
+				CATALYST = catalyst_moh_hyw_leader_imprisoned
+			}
+			moh_hyw_sided_catalyst_effect = {
+				ACTOR = scope:imprisoner
+				RECIPIENT = root
+				EN_CATALYST = catalyst_moh_hyw_french_leader_imprisoned
+				FR_CATALYST = catalyst_moh_hyw_english_leader_imprisoned
+			}
+		}
+		else_if = {
+			limit = { is_landed = yes }
+			moh_hyw_triggered_catalyst_effect = {
+				ACTOR = scope:imprisoner
+				RECIPIENT = root
+				CATALYST = catalyst_moh_hyw_partisan_imprisoned
+			}
+			moh_hyw_sided_catalyst_effect = {
+				ACTOR = scope:imprisoner
+				RECIPIENT = root
+				EN_CATALYST = catalyst_moh_hyw_english_partisan_imprisoned
+				FR_CATALYST = catalyst_moh_hyw_french_partisan_imprisoned
+			}
+		}
+	}
+}
+
+# root = character, scope:target = new rival
+on_set_relation_rival = {
+	on_actions = { moh_hyw_on_set_relation_rival }
+}
+
+moh_hyw_on_set_relation_rival = {
+	trigger = { exists = situation:moh_hundred_years_war }
+	effect = {
+		if = {
+			limit = {
+				moh_hyw_first_and_second_are_leaders_trigger = { FIRST = root SECOND = scope:target }
+			}
+			moh_hyw_triggered_catalyst_effect = {
+				ACTOR = root
+				RECIPIENT = scope:target
+				CATALYST = catalyst_moh_hyw_leaders_rivals
+			}
+		}
+	}
+}
+
+# scope:attacker, scope:defender
+on_war_won_attacker = {
+	on_actions = {
+		moh_hyw_on_war_won_attacker
+		moh_hyw_on_ordonnance_liberty_war_won
+	}
+}
+
+moh_hyw_on_ordonnance_liberty_war_won = {
+	trigger = {
+		exists = scope:war
+		scope:war = {
+			using_cb = liberty_faction_war
+			has_variable = moh_hyw_ordonnance_liberty_war
+		}
+		exists = scope:defender
+		scope:defender = {
+			OR = {
+				has_realm_law = moh_hyw_ordonnance_liege_law_on
+				has_realm_law = moh_hyw_ordonnance_liege_law_full
+			}
+		}
+	}
+	effect = {
+		scope:defender = {
+			moh_hyw_ordonnance_sync_laws_effect = { LEVEL = 0 }
+		}
+	}
+}
+
+moh_hyw_on_war_won_attacker = {
+	trigger = { exists = situation:moh_hundred_years_war }
+	effect = {
+		moh_hyw_war_won_effect = {
+			WINNER = scope:attacker
+			LOSER = scope:defender
+		}
+	}
+}
+
+on_war_won_defender = {
+	on_actions = { moh_hyw_on_war_won_defender }
+}
+
+moh_hyw_on_war_won_defender = {
+	trigger = { exists = situation:moh_hundred_years_war }
+	effect = {
+		moh_hyw_war_won_effect = {
+			WINNER = scope:defender
+			LOSER = scope:attacker
+		}
+	}
+}
+
+
+on_title_gain_usurpation = {
+	on_actions = { MOH_on_title_gain_usurpation }
+}
+
+MOH_on_title_gain_usurpation = {
+	effect = {
+		# 英法百年战争局势
+		if = {
+			limit = {
+				exists = situation:moh_hundred_years_war
+				exists = scope:previous_holder
+				scope:title = {
+					tier = tier_county
+					title_province = { geographical_region = MOH_Hundred_Years_War_struggle_region }
+				}
+			}
+			moh_hyw_triggered_catalyst_effect = {
+				ACTOR = root
+				RECIPIENT = scope:previous_holder
+				CATALYST = catalyst_moh_hyw_title_usurped
+			}
+			moh_hyw_sided_catalyst_effect = {
+				ACTOR = root
+				RECIPIENT = scope:previous_holder
+				EN_CATALYST = catalyst_moh_hyw_english_title_usurped
+				FR_CATALYST = catalyst_moh_hyw_french_title_usurped
+			}
+		}
+	}
+}
+
+on_war_started = {
+    on_actions = { MOH_on_war_started }
+}
+
+MOH_on_war_started = {
+    effect = { moh_hyw_war_declared_effect = yes }
+}
+
+# 英格兰获得法兰西王国或法兰西获得英格兰王国头衔时立刻进入统一阶段
+on_title_gain = {
+	on_actions = { MOH_hyw_on_title_gain }
+}
+
+MOH_hyw_on_title_gain = {
+	trigger = {
+		exists = situation:moh_hundred_years_war
+		OR = {
+			AND = {
+				scope:title = title:k_france
+				has_title = title:k_england
+			}
+			AND = {
+				scope:title = title:k_england
+				has_title = title:k_france
+			}
+		}
+	}
+	effect = {
+		if = {
+			limit = {
+				scope:title = title:k_france
+				has_title = title:k_england
+			}
+			title:k_france = {
+				if = {
+					limit = { has_title_law = moh_hyw_troyes_succession_law }
+					remove_title_law = moh_hyw_troyes_succession_law
+				}
+			}
+			remove_global_variable = moh_hyw_troyes_heir
+			remove_global_variable = moh_hyw_troyes_france_king
+		}
+		situation:moh_hundred_years_war ?= {
+			if = {
+				limit = { NOT = { situation_current_phase = moh_hyw_union } }
+				moh_hyw_change_phase_effect = { PHASE = moh_hyw_union }
+			}
+		}
+	}
+}
+
+# 封臣易主时自动将新封臣及其全部下级封臣同步至新领主阵营（英法双向）
+on_vassal_gained = {
+	on_actions = { moh_hyw_on_vassal_gained }
+}
+
+moh_hyw_on_vassal_gained = {
+	trigger = {
+		exists = situation:moh_hundred_years_war
+		exists = scope:vassal
+		moh_hyw_is_partisan_trigger = yes
+	}
+	effect = {
+		if = {
+			limit = { moh_hyw_is_english_trigger = yes }
+			scope:vassal = {
+				if = {
+					limit = { moh_hyw_is_leader_trigger = no }
+					moh_hyw_set_side_effect = { SIDE = english }
+				}
+			}
+		}
+		else_if = {
+			limit = { moh_hyw_is_french_trigger = yes }
+			scope:vassal = {
+				if = {
+					limit = { moh_hyw_is_leader_trigger = no }
+					moh_hyw_set_side_effect = { SIDE = french }
+				}
+			}
+		}
+	}
+}

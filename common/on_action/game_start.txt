@@ -717,6 +717,19 @@ on_game_start = {
 			}
 		}
 
+		# The Karling-era title renames already occurred before the 1337 start.
+		if = {
+			limit = { game_start_date >= 1337.1.1 }
+			set_global_variable = {
+				name = west_francia_renamed
+				value = yes
+			}
+			set_global_variable = {
+				name = east_francia_renamed
+				value = yes
+			}
+		}
+
 		### CRUSADE SETUP ###
 		if = {
 			limit = {

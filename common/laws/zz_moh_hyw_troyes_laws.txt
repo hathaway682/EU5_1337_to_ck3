@@ -1,0 +1,37 @@
+﻿moh_hyw_troyes_succession_law = {
+	law_group_type = title_succession_laws
+	index = 25
+
+	can_have = {
+		has_title = title:k_france
+		has_global_variable = moh_hyw_troyes_signed
+		exists = situation:moh_hundred_years_war
+		situation:moh_hundred_years_war ?= {
+			situation_current_phase = moh_hyw_union
+		}
+	}
+	can_keep = {
+		has_title = title:k_france
+		has_global_variable = moh_hyw_troyes_signed
+		exists = global_var:moh_hyw_troyes_heir
+		global_var:moh_hyw_troyes_heir = { is_alive = yes }
+		exists = situation:moh_hundred_years_war
+		situation:moh_hundred_years_war ?= {
+			situation_current_phase = moh_hyw_union
+		}
+	}
+	can_pass = { always = no }
+	can_title_have = { this = title:k_france }
+	should_show_for_title = {
+		this = title:k_france
+		has_title_law = moh_hyw_troyes_succession_law
+	}
+	can_remove_from_title = { always = no }
+
+	succession = {
+		order_of_succession = election
+		election_type = moh_hyw_troyes_elective
+	}
+
+	flag = elective_succession_law
+}

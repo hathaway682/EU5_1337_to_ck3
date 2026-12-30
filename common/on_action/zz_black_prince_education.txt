@@ -1,0 +1,33 @@
+﻿# Keep AI Edward of Woodstock on his historical martial education.
+on_game_start_after_lobby = {
+	on_actions = { uk_black_prince_education_start }
+}
+
+uk_black_prince_education_start = {
+	effect = {
+		character:eng_edward_the_black_prince ?= {
+			trigger_event = uk_black_prince_education.0001
+		}
+	}
+}
+
+childhood_education = {
+	on_actions = { uk_black_prince_education_pulse }
+}
+
+uk_black_prince_education_pulse = {
+	trigger = { this = character:eng_edward_the_black_prince }
+	events = { uk_black_prince_education.0001 }
+}
+
+on_16th_birthday = {
+	on_actions = { uk_black_prince_education_graduation }
+}
+
+uk_black_prince_education_graduation = {
+	trigger = { this = character:eng_edward_the_black_prince }
+	events = {
+		delay = { days = 3 }
+		uk_black_prince_education.0002
+	}
+}

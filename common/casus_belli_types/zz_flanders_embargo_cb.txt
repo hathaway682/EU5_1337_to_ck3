@@ -1,0 +1,55 @@
+﻿# 佛兰德市民起义专用 CB
+
+moh_hyw_flanders_burgher_war = {
+	war_name = "moh_hyw_flanders_burgher_war"
+	war_name_base = "moh_hyw_flanders_burgher_war"
+	cb_name = "moh_hyw_flanders_burgher_war"
+	icon = peasant_war
+	group = civil_war
+	ai_only_against_liege = yes
+	target_titles = claim
+	allow_hostages = no
+	target_de_jure_regions_above = yes
+	target_top_liege_if_outside_realm = no
+
+	allowed_for_character = {
+		scope:attacker = { is_leading_faction_type = moh_hyw_flanders_burgher_faction }
+	}
+
+	allowed_against_character = {
+		always = yes
+	}
+
+	valid_to_start = {}
+
+	on_victory_desc = {
+		desc = moh_hyw_flanders_burgher_war_victory_desc
+	}
+
+	on_victory = {
+		moh_hyw_flanders_revolt_victory_effect = yes
+	}
+
+	on_white_peace_desc = {
+		desc = moh_hyw_flanders_burgher_war_white_peace_desc
+	}
+
+	on_white_peace = {
+	}
+
+	on_defeat_desc = {
+		desc = moh_hyw_flanders_burgher_war_defeat_desc
+	}
+
+	on_defeat = {
+	}
+
+	on_invalidated_desc = msg_invalidate_war_title
+
+	check_defender_inheritance_validity = no
+	on_primary_defender_death = inherit
+	transfer_behavior = transfer
+	defender_allies_inherit = yes
+
+	should_show_war_goal_subview = no
+}

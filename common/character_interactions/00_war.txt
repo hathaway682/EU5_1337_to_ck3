@@ -51,6 +51,18 @@
 				has_any_display_cb_on = scope:recipient
 			}
 			allows_declaring_war_against_target_trigger = { TARGET = scope:recipient }
+			custom_tooltip = {
+				text = moh_hyw_truce_bans_war_tt
+				NAND = {
+					situation:moh_hundred_years_war ?= {
+						has_situation_top_phase_parameter = moh_hyw_truce_bans_war
+					}
+					moh_hyw_first_and_second_are_leaders_trigger = {
+						FIRST = scope:puppet_or_actor
+						SECOND = scope:recipient
+					}
+				}
+			}
 
 		}
 	}

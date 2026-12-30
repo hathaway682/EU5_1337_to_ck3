@@ -1,0 +1,162 @@
+﻿# 模仿 EU5 request_papal_delegates：英法王冠在旷日持久的战争中请求教宗调停，成功后将局势拉回停息阶段
+moh_hyw_request_papal_mediation_decision = {
+	decision_group_type = major
+	title = moh_hyw_request_papal_mediation_decision
+	desc = moh_hyw_request_papal_mediation_decision_desc
+	selection_tooltip = moh_hyw_request_papal_mediation_decision_tooltip
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_legitimacy.dds"
+	}
+	is_invisible = yes
+
+	sort_order = 20
+
+	is_shown = {
+		moh_hyw_is_leader_trigger = yes
+		moh_hyw_phase_is_truce_trigger = no
+		faith = faith:catholic
+		exists = faith:catholic.religious_head
+		faith:catholic.religious_head = {
+			is_alive = yes
+			NOR = {
+				AND = {
+					exists = title:k_france.holder
+					top_liege ?= title:k_france.holder
+				}
+				AND = {
+					exists = title:k_england.holder
+					top_liege ?= title:k_england.holder
+				}
+			}
+			NOT = { is_at_war_with = root }
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		is_adult = yes
+		is_imprisoned = no
+		NOT = { has_trait = excommunicated }
+	}
+
+	is_valid = {
+		custom_tooltip = {
+			text = moh_hyw_request_papal_mediation_pope_opinion_tt
+			faith:catholic.religious_head ?= {
+				opinion = {
+					target = root
+					value > 0
+				}
+			}
+		}
+		custom_tooltip = {
+			text = moh_hyw_request_papal_mediation_phase_years_tt
+			situation:moh_hundred_years_war ?= {
+				has_variable = moh_hyw_phase_years
+				var:moh_hyw_phase_years >= 4
+			}
+		}
+		custom_tooltip = {
+			text = moh_hyw_request_papal_mediation_active_war_tt
+			any_character_war = {
+				OR = {
+					AND = {
+						primary_attacker = root
+						primary_defender = {
+							moh_hyw_is_leader_trigger = yes
+							this != root
+						}
+					}
+					AND = {
+						primary_defender = root
+						primary_attacker = {
+							moh_hyw_is_leader_trigger = yes
+							this != root
+						}
+					}
+				}
+			}
+		}
+	}
+
+	cost = {
+		piety = 250
+	}
+
+	cooldown = { years = 15 }
+
+	effect = {
+		save_scope_as = papal_asker
+		faith:catholic.religious_head ?= { save_scope_as = papal_mediator }
+		random_character_war = {
+			limit = {
+				OR = {
+					AND = {
+						primary_attacker = root
+						primary_defender = {
+							moh_hyw_is_leader_trigger = yes
+							this != root
+						}
+					}
+					AND = {
+						primary_defender = root
+						primary_attacker = {
+							moh_hyw_is_leader_trigger = yes
+							this != root
+						}
+					}
+				}
+			}
+			save_scope_as = papal_war
+			if = {
+				limit = { primary_attacker = root }
+				primary_defender = { save_scope_as = papal_opponent }
+			}
+			else = {
+				primary_attacker = { save_scope_as = papal_opponent }
+			}
+		}
+		custom_tooltip = moh_hyw_request_papal_mediation_effect_tt
+		scope:papal_mediator ?= {
+			trigger_event = {
+				id = hyw_papal.0001
+				days = 1
+			}
+		}
+	}
+
+	ai_check_interval = 12
+
+	ai_potential = {
+		moh_hyw_is_leader_trigger = yes
+		faith = faith:catholic
+		is_at_war = yes
+		NOT = { has_trait = excommunicated }
+	}
+
+	ai_will_do = {
+		base = -100
+		modifier = {
+			add = 200
+			any_character_war = {
+				OR = {
+					AND = {
+						primary_attacker = root
+						primary_defender = {
+							moh_hyw_is_leader_trigger = yes
+							this != root
+						}
+						attacker_war_score < 10
+					}
+					AND = {
+						primary_defender = root
+						primary_attacker = {
+							moh_hyw_is_leader_trigger = yes
+							this != root
+						}
+						defender_war_score < 10
+					}
+				}
+			}
+		}
+	}
+}

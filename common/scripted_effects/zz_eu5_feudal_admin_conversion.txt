@@ -209,3 +209,34 @@
 		}
 	}
 }
+
+# Vanilla automatic noble family creation: exclude ordinary feudal rulers.
+give_new_noble_family_title_effect = {
+	if = {
+		limit = {
+			government_allows = noble_families
+			NOT = { has_government = feudal_government } # Feudal estates are founded by decision, not automatically on title gain.
+			trigger_if = {
+				limit = { government_has_mechanic = administrative } # excludes republic/soryo
+				is_house_head = yes
+				highest_held_title_tier >= min_appointment_tier
+				liege = { government_allows = noble_families }
+			}
+			# Republic house members in the same republic as their house head must not found a cadet branch
+			trigger_if = {
+				limit = {
+					government_has_flag = government_is_republic
+					is_house_head = no
+					exists = house.house_head.highest_liege_matching_mechanic:republic
+				}
+				NOT = { highest_liege_matching_mechanic:republic = house.house_head.highest_liege_matching_mechanic:republic }
+			}
+			trigger_if = {
+				limit = { any_held_title = { is_noble_family_title = yes } }
+				has_domicile = no
+			}
+		}
+		create_noble_family_effect = { GOVERNMENT_GIVER = this }
+		domicile ?= { set_up_domicile_estate_effect = yes }
+	}
+}

@@ -1,0 +1,865 @@
+# Vanilla village production, extended for the mod trade goods.
+
+farming_fields_1 = {
+	type_icon = "old_buildings/cereal_fields.dds"
+	next_building = farming_fields_2
+	cost_gold = regular_building_cost_tier_1
+	construction_time = construction_time_6_months
+	can_construct_potential = {
+		OR = {
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_rice }
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_millet }
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_grain }
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_maize }
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_potatoes }
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_legumes }
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_cotton }
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_hemp }
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_flax }
+		}
+	}
+	can_construct = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	show_disabled = yes
+	province_modifier = {
+		monthly_agricultural_tax = poor_building_tax_tier_1
+		inverted_prosperity_per_province_size_level = 0.0025
+		province_size_baseline_add = province_size_penalty_tier_1
+	}
+	county_potential_trade_good_modifier = {
+		trade_good = trade_good_rice
+		trade_good_rice_production_add = tier_1_rural_resource
+		trade_good_rice_buy_price_mult = village_producer_buy_price_reduction
+	}
+	county_potential_trade_good_modifier = {
+		trade_good = trade_good_millet
+		trade_good_millet_production_add = tier_1_rural_resource
+		trade_good_millet_buy_price_mult = village_producer_buy_price_reduction
+	}
+	county_potential_trade_good_modifier = {
+		trade_good = trade_good_grain
+		trade_good_grain_production_add = tier_1_rural_resource
+		trade_good_grain_buy_price_mult = village_producer_buy_price_reduction
+	}
+	county_potential_trade_good_modifier = {
+		trade_good = trade_good_maize
+		trade_good_maize_production_add = tier_1_rural_resource
+		trade_good_maize_buy_price_mult = village_producer_buy_price_reduction
+	}
+	county_potential_trade_good_modifier = {
+		trade_good = trade_good_potatoes
+		trade_good_potatoes_production_add = tier_1_rural_resource
+		trade_good_potatoes_buy_price_mult = village_producer_buy_price_reduction
+	}
+	county_potential_trade_good_modifier = {
+		trade_good = trade_good_legumes
+		trade_good_legumes_production_add = tier_1_rural_resource
+		trade_good_legumes_buy_price_mult = village_producer_buy_price_reduction
+	}
+	county_potential_trade_good_modifier = {
+		trade_good = trade_good_cotton
+		trade_good_cotton_production_add = tier_1_rural_resource
+		trade_good_cotton_buy_price_mult = village_producer_buy_price_reduction
+	}
+	county_potential_trade_good_modifier = {
+		trade_good = trade_good_hemp
+		trade_good_hemp_production_add = tier_1_rural_resource
+		trade_good_hemp_buy_price_mult = village_producer_buy_price_reduction
+	}
+	county_potential_trade_good_modifier = {
+		trade_good = trade_good_flax
+		trade_good_flax_production_add = tier_1_rural_resource
+		trade_good_flax_buy_price_mult = village_producer_buy_price_reduction
+	}
+	market_modifier = {
+		trade_category_beasts_of_burden_sell_price_mult = price_village_building_need
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_beasts_of_burden
+		amount = rural_resource_need
+
+		modifiers = {
+			province_modifier = {
+				trade_category_cereals_production_mult = 0.05
+				trade_good_cotton_production_mult = 0.05
+				trade_good_hemp_production_mult = 0.05
+				trade_good_flax_production_mult = 0.05
+				monthly_agricultural_tax = poor_building_tax_tier_1
+			}
+		}
+	}
+	ai_value = {
+		base = 10
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_beasts_of_burden INPUTS = 1 }
+		ai_economic_terrain_modifier = yes
+		ai_general_building_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_economical_building_preference_modifier = yes
+		ai_income_building_modifier = yes
+		ai_rural_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_new_building_modifier = yes
+	}
+}
+
+farming_fields_2 = {
+	next_building = farming_fields_3
+	cost_gold = regular_building_cost_tier_2
+	construction_time = construction_time_9_months
+	district_level_requirement = 2
+	can_construct_potential = {
+		OR = {
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_rice }
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_millet }
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_grain }
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_maize }
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_potatoes }
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_legumes }
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_cotton }
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_hemp }
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_flax }
+		}
+	}
+	can_construct = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	show_disabled = yes
+	province_modifier = {
+		monthly_agricultural_tax = poor_building_tax_tier_2
+		inverted_prosperity_per_province_size_level = 0.005
+		province_size_baseline_add = province_size_penalty_tier_2
+	}
+	county_potential_trade_good_modifier = {
+		trade_good = trade_good_rice
+		trade_good_rice_production_add = tier_2_rural_resource
+		trade_good_rice_buy_price_mult = village_producer_buy_price_reduction
+	}
+	county_potential_trade_good_modifier = {
+		trade_good = trade_good_millet
+		trade_good_millet_production_add = tier_2_rural_resource
+		trade_good_millet_buy_price_mult = village_producer_buy_price_reduction
+	}
+	county_potential_trade_good_modifier = {
+		trade_good = trade_good_grain
+		trade_good_grain_production_add = tier_2_rural_resource
+		trade_good_grain_buy_price_mult = village_producer_buy_price_reduction
+	}
+	county_potential_trade_good_modifier = {
+		trade_good = trade_good_maize
+		trade_good_maize_production_add = tier_2_rural_resource
+		trade_good_maize_buy_price_mult = village_producer_buy_price_reduction
+	}
+	county_potential_trade_good_modifier = {
+		trade_good = trade_good_potatoes
+		trade_good_potatoes_production_add = tier_2_rural_resource
+		trade_good_potatoes_buy_price_mult = village_producer_buy_price_reduction
+	}
+	county_potential_trade_good_modifier = {
+		trade_good = trade_good_legumes
+		trade_good_legumes_production_add = tier_2_rural_resource
+		trade_good_legumes_buy_price_mult = village_producer_buy_price_reduction
+	}
+	county_potential_trade_good_modifier = {
+		trade_good = trade_good_cotton
+		trade_good_cotton_production_add = tier_2_rural_resource
+		trade_good_cotton_buy_price_mult = village_producer_buy_price_reduction
+	}
+	county_potential_trade_good_modifier = {
+		trade_good = trade_good_hemp
+		trade_good_hemp_production_add = tier_2_rural_resource
+		trade_good_hemp_buy_price_mult = village_producer_buy_price_reduction
+	}
+	county_potential_trade_good_modifier = {
+		trade_good = trade_good_flax
+		trade_good_flax_production_add = tier_2_rural_resource
+		trade_good_flax_buy_price_mult = village_producer_buy_price_reduction
+	}
+	market_modifier = {
+		trade_category_beasts_of_burden_sell_price_mult = price_village_building_need
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_beasts_of_burden
+		amount = rural_resource_need
+
+		can_be_filled_multiple_times = 2
+
+		modifiers = {
+			province_modifier = {
+				trade_category_cereals_production_mult = 0.05
+				trade_good_cotton_production_mult = 0.05
+				trade_good_hemp_production_mult = 0.05
+				trade_good_flax_production_mult = 0.05
+				monthly_agricultural_tax = poor_building_tax_tier_1
+			}
+		}
+	}
+	ai_value = {
+		base = 10
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_beasts_of_burden INPUTS = 1 }
+		ai_economic_terrain_modifier = yes
+		ai_general_building_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_economical_building_preference_modifier = yes
+		ai_income_building_modifier = yes
+		ai_rural_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 2 }
+	}
+}
+
+farming_fields_3 = {
+	next_building = farming_fields_4
+	cost_gold = regular_building_cost_tier_3
+	construction_time = construction_time_1_year
+	district_level_requirement = 3
+	can_construct_potential = {
+		OR = {
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_rice }
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_millet }
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_grain }
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_maize }
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_potatoes }
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_legumes }
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_cotton }
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_hemp }
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_flax }
+		}
+	}
+	can_construct = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	show_disabled = yes
+	province_modifier = {
+		monthly_agricultural_tax = poor_building_tax_tier_3
+		inverted_prosperity_per_province_size_level = 0.0075
+		province_size_baseline_add = province_size_penalty_tier_3
+	}
+	county_potential_trade_good_modifier = {
+		trade_good = trade_good_rice
+		trade_good_rice_production_add = tier_3_rural_resource
+		trade_good_rice_buy_price_mult = village_producer_buy_price_reduction
+	}
+	county_potential_trade_good_modifier = {
+		trade_good = trade_good_millet
+		trade_good_millet_production_add = tier_3_rural_resource
+		trade_good_millet_buy_price_mult = village_producer_buy_price_reduction
+	}
+	county_potential_trade_good_modifier = {
+		trade_good = trade_good_grain
+		trade_good_grain_production_add = tier_3_rural_resource
+		trade_good_grain_buy_price_mult = village_producer_buy_price_reduction
+	}
+	county_potential_trade_good_modifier = {
+		trade_good = trade_good_maize
+		trade_good_maize_production_add = tier_3_rural_resource
+		trade_good_maize_buy_price_mult = village_producer_buy_price_reduction
+	}
+	county_potential_trade_good_modifier = {
+		trade_good = trade_good_potatoes
+		trade_good_potatoes_production_add = tier_3_rural_resource
+		trade_good_potatoes_buy_price_mult = village_producer_buy_price_reduction
+	}
+	county_potential_trade_good_modifier = {
+		trade_good = trade_good_legumes
+		trade_good_legumes_production_add = tier_3_rural_resource
+		trade_good_legumes_buy_price_mult = village_producer_buy_price_reduction
+	}
+	county_potential_trade_good_modifier = {
+		trade_good = trade_good_cotton
+		trade_good_cotton_production_add = tier_3_rural_resource
+		trade_good_cotton_buy_price_mult = village_producer_buy_price_reduction
+	}
+	county_potential_trade_good_modifier = {
+		trade_good = trade_good_hemp
+		trade_good_hemp_production_add = tier_3_rural_resource
+		trade_good_hemp_buy_price_mult = village_producer_buy_price_reduction
+	}
+	county_potential_trade_good_modifier = {
+		trade_good = trade_good_flax
+		trade_good_flax_production_add = tier_3_rural_resource
+		trade_good_flax_buy_price_mult = village_producer_buy_price_reduction
+	}
+	market_modifier = {
+		trade_category_beasts_of_burden_sell_price_mult = price_village_building_need
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_beasts_of_burden
+		amount = rural_resource_need
+
+		can_be_filled_multiple_times = 3
+
+		modifiers = {
+			province_modifier = {
+				trade_category_cereals_production_mult = 0.05
+				trade_good_cotton_production_mult = 0.05
+				trade_good_hemp_production_mult = 0.05
+				trade_good_flax_production_mult = 0.05
+				monthly_agricultural_tax = poor_building_tax_tier_1
+			}
+		}
+	}
+	ai_value = {
+		base = 10
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_beasts_of_burden INPUTS = 1 }
+		ai_economic_terrain_modifier = yes
+		ai_general_building_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_economical_building_preference_modifier = yes
+		ai_income_building_modifier = yes
+		ai_rural_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 3 }
+	}
+}
+
+farming_fields_4 = {
+	next_building = farming_fields_5
+	cost_gold = regular_building_cost_tier_4
+	construction_time = construction_time_3_years
+	district_level_requirement = 4
+	can_construct_potential = {
+		OR = {
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_rice }
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_millet }
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_grain }
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_maize }
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_potatoes }
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_legumes }
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_cotton }
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_hemp }
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_flax }
+		}
+	}
+	can_construct = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	show_disabled = yes
+	province_modifier = {
+		monthly_agricultural_tax = poor_building_tax_tier_4
+		inverted_prosperity_per_province_size_level = 0.01
+		province_size_baseline_add = province_size_penalty_tier_4
+	}
+	county_potential_trade_good_modifier = {
+		trade_good = trade_good_rice
+		trade_good_rice_production_add = tier_4_rural_resource
+		trade_good_rice_buy_price_mult = village_producer_buy_price_reduction
+	}
+	county_potential_trade_good_modifier = {
+		trade_good = trade_good_millet
+		trade_good_millet_production_add = tier_4_rural_resource
+		trade_good_millet_buy_price_mult = village_producer_buy_price_reduction
+	}
+	county_potential_trade_good_modifier = {
+		trade_good = trade_good_grain
+		trade_good_grain_production_add = tier_4_rural_resource
+		trade_good_grain_buy_price_mult = village_producer_buy_price_reduction
+	}
+	county_potential_trade_good_modifier = {
+		trade_good = trade_good_maize
+		trade_good_maize_production_add = tier_4_rural_resource
+		trade_good_maize_buy_price_mult = village_producer_buy_price_reduction
+	}
+	county_potential_trade_good_modifier = {
+		trade_good = trade_good_potatoes
+		trade_good_potatoes_production_add = tier_4_rural_resource
+		trade_good_potatoes_buy_price_mult = village_producer_buy_price_reduction
+	}
+	county_potential_trade_good_modifier = {
+		trade_good = trade_good_legumes
+		trade_good_legumes_production_add = tier_4_rural_resource
+		trade_good_legumes_buy_price_mult = village_producer_buy_price_reduction
+	}
+	county_potential_trade_good_modifier = {
+		trade_good = trade_good_cotton
+		trade_good_cotton_production_add = tier_4_rural_resource
+		trade_good_cotton_buy_price_mult = village_producer_buy_price_reduction
+	}
+	county_potential_trade_good_modifier = {
+		trade_good = trade_good_hemp
+		trade_good_hemp_production_add = tier_4_rural_resource
+		trade_good_hemp_buy_price_mult = village_producer_buy_price_reduction
+	}
+	county_potential_trade_good_modifier = {
+		trade_good = trade_good_flax
+		trade_good_flax_production_add = tier_4_rural_resource
+		trade_good_flax_buy_price_mult = village_producer_buy_price_reduction
+	}
+	market_modifier = {
+		trade_category_beasts_of_burden_sell_price_mult = price_village_building_need
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_beasts_of_burden
+		amount = rural_resource_need
+
+		can_be_filled_multiple_times = 4
+
+		modifiers = {
+			province_modifier = {
+				trade_category_cereals_production_mult = 0.05
+				trade_good_cotton_production_mult = 0.05
+				trade_good_hemp_production_mult = 0.05
+				trade_good_flax_production_mult = 0.05
+				monthly_agricultural_tax = poor_building_tax_tier_1
+			}
+		}
+	}
+	ai_value = {
+		base = 10
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_beasts_of_burden INPUTS = 1 }
+		ai_economic_terrain_modifier = yes
+		ai_general_building_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_economical_building_preference_modifier = yes
+		ai_income_building_modifier = yes
+		ai_rural_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 4 }
+	}
+}
+
+communal_plantations_1 = {
+	type_icon = "old_buildings/hill_farms.dds"
+	next_building = communal_plantations_2
+	cost_gold = regular_building_cost_tier_1
+	construction_time = construction_time_6_months
+	can_construct_potential = {
+		OR = {
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_sugar }
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_cacao }
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_tobacco }
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_coffee }
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_spices }
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_fruit }
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_wine }
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_incense }
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_tea }
+		}
+	}
+	can_construct = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	show_disabled = yes
+	province_modifier = {
+		monthly_agricultural_tax = poor_building_tax_tier_1
+		inverted_prosperity_per_province_size_level = 0.0025
+		province_size_baseline_add = province_size_penalty_tier_1
+	}
+	county_potential_trade_good_modifier = {
+		trade_good = trade_good_sugar
+		trade_good_sugar_production_add = tier_1_rural_resource
+		trade_good_sugar_buy_price_mult = village_producer_buy_price_reduction
+	}
+	county_potential_trade_good_modifier = {
+		trade_good = trade_good_cacao
+		trade_good_cacao_production_add = tier_1_rural_resource
+		trade_good_cacao_buy_price_mult = village_producer_buy_price_reduction
+	}
+	county_potential_trade_good_modifier = {
+		trade_good = trade_good_tobacco
+		trade_good_tobacco_production_add = tier_1_rural_resource
+		trade_good_tobacco_buy_price_mult = village_producer_buy_price_reduction
+	}
+	county_potential_trade_good_modifier = {
+		trade_good = trade_good_coffee
+		trade_good_coffee_production_add = tier_1_rural_resource
+		trade_good_coffee_buy_price_mult = village_producer_buy_price_reduction
+	}
+	county_potential_trade_good_modifier = {
+		trade_good = trade_good_spices
+		trade_good_spices_production_add = tier_1_rural_resource
+		trade_good_spices_buy_price_mult = village_producer_buy_price_reduction
+	}
+	county_potential_trade_good_modifier = {
+		trade_good = trade_good_fruit
+		trade_good_fruit_production_add = tier_1_rural_resource
+		trade_good_fruit_buy_price_mult = village_producer_buy_price_reduction
+	}
+	county_potential_trade_good_modifier = {
+		trade_good = trade_good_wine
+		trade_good_wine_production_add = tier_1_rural_resource
+		trade_good_wine_buy_price_mult = village_producer_buy_price_reduction
+	}
+	county_potential_trade_good_modifier = {
+		trade_good = trade_good_incense
+		trade_good_incense_production_add = tier_1_rural_resource
+		trade_good_incense_buy_price_mult = village_producer_buy_price_reduction
+	}
+	county_potential_trade_good_modifier = {
+		trade_good = trade_good_tea
+		trade_good_tea_production_add = tier_1_rural_resource
+		trade_good_tea_buy_price_mult = village_producer_buy_price_reduction
+	}
+	market_modifier = {
+		trade_category_beasts_of_burden_sell_price_mult = price_village_building_need
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_beasts_of_burden
+		amount = rural_resource_need
+
+		modifiers = {
+			province_modifier = {
+				trade_good_sugar_production_mult = 0.05
+				trade_good_cacao_production_mult = 0.05
+				trade_good_tobacco_production_mult = 0.05
+				trade_good_coffee_production_mult = 0.05
+				trade_good_spices_production_mult = 0.05
+				trade_good_fruit_production_mult = 0.05
+				trade_good_wine_production_mult = 0.05
+				trade_good_incense_production_mult = 0.05
+				trade_good_tea_production_mult = 0.05
+				monthly_agricultural_tax = poor_building_tax_tier_1
+			}
+		}
+	}
+	ai_value = {
+		base = 10
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_beasts_of_burden INPUTS = 1 }
+		ai_economic_terrain_modifier = yes
+		ai_general_building_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_economical_building_preference_modifier = yes
+		ai_income_building_modifier = yes
+		ai_rural_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_new_building_modifier = yes
+	}
+}
+
+communal_plantations_2 = {
+	next_building = communal_plantations_3
+	cost_gold = regular_building_cost_tier_2
+	construction_time = construction_time_9_months
+	district_level_requirement = 2
+	can_construct_potential = {
+		OR = {
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_sugar }
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_cacao }
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_tobacco }
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_coffee }
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_spices }
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_fruit }
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_wine }
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_incense }
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_tea }
+		}
+	}
+	can_construct = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	show_disabled = yes
+	province_modifier = {
+		monthly_agricultural_tax = poor_building_tax_tier_2
+		inverted_prosperity_per_province_size_level = 0.005
+		province_size_baseline_add = province_size_penalty_tier_2
+	}
+	county_potential_trade_good_modifier = {
+		trade_good = trade_good_sugar
+		trade_good_sugar_production_add = tier_2_rural_resource
+		trade_good_sugar_buy_price_mult = village_producer_buy_price_reduction
+	}
+	county_potential_trade_good_modifier = {
+		trade_good = trade_good_cacao
+		trade_good_cacao_production_add = tier_2_rural_resource
+		trade_good_cacao_buy_price_mult = village_producer_buy_price_reduction
+	}
+	county_potential_trade_good_modifier = {
+		trade_good = trade_good_tobacco
+		trade_good_tobacco_production_add = tier_2_rural_resource
+		trade_good_tobacco_buy_price_mult = village_producer_buy_price_reduction
+	}
+	county_potential_trade_good_modifier = {
+		trade_good = trade_good_coffee
+		trade_good_coffee_production_add = tier_2_rural_resource
+		trade_good_coffee_buy_price_mult = village_producer_buy_price_reduction
+	}
+	county_potential_trade_good_modifier = {
+		trade_good = trade_good_spices
+		trade_good_spices_production_add = tier_2_rural_resource
+		trade_good_spices_buy_price_mult = village_producer_buy_price_reduction
+	}
+	county_potential_trade_good_modifier = {
+		trade_good = trade_good_fruit
+		trade_good_fruit_production_add = tier_2_rural_resource
+		trade_good_fruit_buy_price_mult = village_producer_buy_price_reduction
+	}
+	county_potential_trade_good_modifier = {
+		trade_good = trade_good_wine
+		trade_good_wine_production_add = tier_2_rural_resource
+		trade_good_wine_buy_price_mult = village_producer_buy_price_reduction
+	}
+	county_potential_trade_good_modifier = {
+		trade_good = trade_good_incense
+		trade_good_incense_production_add = tier_2_rural_resource
+		trade_good_incense_buy_price_mult = village_producer_buy_price_reduction
+	}
+	county_potential_trade_good_modifier = {
+		trade_good = trade_good_tea
+		trade_good_tea_production_add = tier_2_rural_resource
+		trade_good_tea_buy_price_mult = village_producer_buy_price_reduction
+	}
+	market_modifier = {
+		trade_category_beasts_of_burden_sell_price_mult = price_village_building_need
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_beasts_of_burden
+		amount = rural_resource_need
+
+		can_be_filled_multiple_times = 2
+
+		modifiers = {
+			province_modifier = {
+				trade_good_sugar_production_mult = 0.05
+				trade_good_cacao_production_mult = 0.05
+				trade_good_tobacco_production_mult = 0.05
+				trade_good_coffee_production_mult = 0.05
+				trade_good_spices_production_mult = 0.05
+				trade_good_fruit_production_mult = 0.05
+				trade_good_wine_production_mult = 0.05
+				trade_good_incense_production_mult = 0.05
+				trade_good_tea_production_mult = 0.05
+				monthly_agricultural_tax = poor_building_tax_tier_1
+			}
+		}
+	}
+	ai_value = {
+		base = 10
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_beasts_of_burden INPUTS = 1 }
+		ai_economic_terrain_modifier = yes
+		ai_general_building_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_economical_building_preference_modifier = yes
+		ai_income_building_modifier = yes
+		ai_rural_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 2 }
+	}
+}
+
+communal_plantations_3 = {
+	next_building = communal_plantations_4
+	cost_gold = regular_building_cost_tier_3
+	construction_time = construction_time_1_year
+	district_level_requirement = 3
+	can_construct_potential = {
+		OR = {
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_sugar }
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_cacao }
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_tobacco }
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_coffee }
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_spices }
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_fruit }
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_wine }
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_incense }
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_tea }
+		}
+	}
+	can_construct = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	show_disabled = yes
+	province_modifier = {
+		monthly_agricultural_tax = poor_building_tax_tier_3
+		inverted_prosperity_per_province_size_level = 0.0075
+		province_size_baseline_add = province_size_penalty_tier_3
+	}
+	county_potential_trade_good_modifier = {
+		trade_good = trade_good_sugar
+		trade_good_sugar_production_add = tier_3_rural_resource
+		trade_good_sugar_buy_price_mult = village_producer_buy_price_reduction
+	}
+	county_potential_trade_good_modifier = {
+		trade_good = trade_good_cacao
+		trade_good_cacao_production_add = tier_3_rural_resource
+		trade_good_cacao_buy_price_mult = village_producer_buy_price_reduction
+	}
+	county_potential_trade_good_modifier = {
+		trade_good = trade_good_tobacco
+		trade_good_tobacco_production_add = tier_3_rural_resource
+		trade_good_tobacco_buy_price_mult = village_producer_buy_price_reduction
+	}
+	county_potential_trade_good_modifier = {
+		trade_good = trade_good_coffee
+		trade_good_coffee_production_add = tier_3_rural_resource
+		trade_good_coffee_buy_price_mult = village_producer_buy_price_reduction
+	}
+	county_potential_trade_good_modifier = {
+		trade_good = trade_good_spices
+		trade_good_spices_production_add = tier_3_rural_resource
+		trade_good_spices_buy_price_mult = village_producer_buy_price_reduction
+	}
+	county_potential_trade_good_modifier = {
+		trade_good = trade_good_fruit
+		trade_good_fruit_production_add = tier_3_rural_resource
+		trade_good_fruit_buy_price_mult = village_producer_buy_price_reduction
+	}
+	county_potential_trade_good_modifier = {
+		trade_good = trade_good_wine
+		trade_good_wine_production_add = tier_3_rural_resource
+		trade_good_wine_buy_price_mult = village_producer_buy_price_reduction
+	}
+	county_potential_trade_good_modifier = {
+		trade_good = trade_good_incense
+		trade_good_incense_production_add = tier_3_rural_resource
+		trade_good_incense_buy_price_mult = village_producer_buy_price_reduction
+	}
+	county_potential_trade_good_modifier = {
+		trade_good = trade_good_tea
+		trade_good_tea_production_add = tier_3_rural_resource
+		trade_good_tea_buy_price_mult = village_producer_buy_price_reduction
+	}
+	market_modifier = {
+		trade_category_beasts_of_burden_sell_price_mult = price_village_building_need
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_beasts_of_burden
+		amount = rural_resource_need
+
+		can_be_filled_multiple_times = 3
+
+		modifiers = {
+			province_modifier = {
+				trade_good_sugar_production_mult = 0.05
+				trade_good_cacao_production_mult = 0.05
+				trade_good_tobacco_production_mult = 0.05
+				trade_good_coffee_production_mult = 0.05
+				trade_good_spices_production_mult = 0.05
+				trade_good_fruit_production_mult = 0.05
+				trade_good_wine_production_mult = 0.05
+				trade_good_incense_production_mult = 0.05
+				trade_good_tea_production_mult = 0.05
+				monthly_agricultural_tax = poor_building_tax_tier_1
+			}
+		}
+	}
+	ai_value = {
+		base = 10
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_beasts_of_burden INPUTS = 1 }
+		ai_economic_terrain_modifier = yes
+		ai_general_building_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_economical_building_preference_modifier = yes
+		ai_income_building_modifier = yes
+		ai_rural_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 3 }
+	}
+}
+
+communal_plantations_4 = {
+	next_building = communal_plantations_5
+	cost_gold = regular_building_cost_tier_4
+	construction_time = construction_time_3_years
+	district_level_requirement = 4
+	can_construct_potential = {
+		OR = {
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_sugar }
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_cacao }
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_tobacco }
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_coffee }
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_spices }
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_fruit }
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_wine }
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_incense }
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_tea }
+		}
+	}
+	can_construct = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	show_disabled = yes
+	province_modifier = {
+		monthly_agricultural_tax = poor_building_tax_tier_4
+		inverted_prosperity_per_province_size_level = 0.01
+		province_size_baseline_add = province_size_penalty_tier_4
+	}
+	county_potential_trade_good_modifier = {
+		trade_good = trade_good_sugar
+		trade_good_sugar_production_add = tier_4_rural_resource
+		trade_good_sugar_buy_price_mult = village_producer_buy_price_reduction
+	}
+	county_potential_trade_good_modifier = {
+		trade_good = trade_good_cacao
+		trade_good_cacao_production_add = tier_4_rural_resource
+		trade_good_cacao_buy_price_mult = village_producer_buy_price_reduction
+	}
+	county_potential_trade_good_modifier = {
+		trade_good = trade_good_tobacco
+		trade_good_tobacco_production_add = tier_4_rural_resource
+		trade_good_tobacco_buy_price_mult = village_producer_buy_price_reduction
+	}
+	county_potential_trade_good_modifier = {
+		trade_good = trade_good_coffee
+		trade_good_coffee_production_add = tier_4_rural_resource
+		trade_good_coffee_buy_price_mult = village_producer_buy_price_reduction
+	}
+	county_potential_trade_good_modifier = {
+		trade_good = trade_good_spices
+		trade_good_spices_production_add = tier_4_rural_resource
+		trade_good_spices_buy_price_mult = village_producer_buy_price_reduction
+	}
+	county_potential_trade_good_modifier = {
+		trade_good = trade_good_fruit
+		trade_good_fruit_production_add = tier_4_rural_resource
+		trade_good_fruit_buy_price_mult = village_producer_buy_price_reduction
+	}
+	county_potential_trade_good_modifier = {
+		trade_good = trade_good_wine
+		trade_good_wine_production_add = tier_4_rural_resource
+		trade_good_wine_buy_price_mult = village_producer_buy_price_reduction
+	}
+	county_potential_trade_good_modifier = {
+		trade_good = trade_good_incense
+		trade_good_incense_production_add = tier_4_rural_resource
+		trade_good_incense_buy_price_mult = village_producer_buy_price_reduction
+	}
+	county_potential_trade_good_modifier = {
+		trade_good = trade_good_tea
+		trade_good_tea_production_add = tier_4_rural_resource
+		trade_good_tea_buy_price_mult = village_producer_buy_price_reduction
+	}
+	market_modifier = {
+		trade_category_beasts_of_burden_sell_price_mult = price_village_building_need
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_beasts_of_burden
+		amount = rural_resource_need
+
+		can_be_filled_multiple_times = 4
+
+		modifiers = {
+			province_modifier = {
+				trade_good_sugar_production_mult = 0.05
+				trade_good_cacao_production_mult = 0.05
+				trade_good_tobacco_production_mult = 0.05
+				trade_good_coffee_production_mult = 0.05
+				trade_good_spices_production_mult = 0.05
+				trade_good_fruit_production_mult = 0.05
+				trade_good_wine_production_mult = 0.05
+				trade_good_incense_production_mult = 0.05
+				trade_good_tea_production_mult = 0.05
+				monthly_agricultural_tax = poor_building_tax_tier_1
+			}
+		}
+	}
+	ai_value = {
+		base = 10
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_beasts_of_burden INPUTS = 1 }
+		ai_economic_terrain_modifier = yes
+		ai_general_building_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_economical_building_preference_modifier = yes
+		ai_income_building_modifier = yes
+		ai_rural_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 4 }
+	}
+}

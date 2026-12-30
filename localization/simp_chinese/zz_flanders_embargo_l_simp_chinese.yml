@@ -1,0 +1,118 @@
+﻿l_simp_chinese:
+ # 宗族与商社
+ dynn_van_Artevelde:0 "范阿尔特费尔德"
+ c_merchant_fla_artevelde:0 "范阿尔特费尔德商社"
+
+ # 修正
+ moh_hyw_wool_embargo_county_modifier:0 "羊毛禁运"
+ moh_hyw_wool_embargo_county_modifier_desc:0 "英格兰停发了原毛，佛兰德各城的织机停工，作坊接连歇业。"
+
+ # 派系与 CB
+ moh_hyw_flanders_burgher_faction:0 "佛兰德市民起义"
+ moh_hyw_flanders_burgher_faction_name:0 "根特市民起义派系"
+ moh_hyw_flanders_burgher_faction_desc:0 "因为羊毛禁运，根特和周边城镇的市民与行会集结起来，要求脱离法兰西、靠向英格兰。"
+ moh_hyw_flanders_burgher_faction_short_effect_desc:0 "迫使佛兰德脱离法兰西并解除羊毛禁运，由起义领袖掌控大权"
+ moh_hyw_flanders_burgher_war:0 "佛兰德市民起义战争"
+ moh_hyw_flanders_burgher_war_victory_desc:0 "佛兰德脱离法兰西暂守中立，羊毛禁运解除，起义领袖掌控根特与佛兰德大权。"
+ moh_hyw_flanders_burgher_war_white_peace_desc:0 "起义暂告平息，但羊毛禁运仍在继续。"
+ moh_hyw_flanders_burgher_war_defeat_desc:0 "起义被镇压，但羊毛禁运仍在继续。"
+ FACTION_REASON_FLANDERS_EAST_FLANDERS:0 "根特市民中心：$VALUE|0+=$"
+ FACTION_REASON_FLANDERS_EMBARGO:0 "羊毛禁运持续中：$VALUE|0+=$"
+
+ # 决议
+ moh_hyw_lift_wool_embargo_france_decision:0 "打破羊毛禁运"
+ moh_hyw_lift_wool_embargo_france_decision_desc:0 "蓬蒂厄在我们手里，英格兰跨海的商路便受我们牵制。是时候迫使伦敦重开佛兰德的羊毛贸易了。"
+ moh_hyw_lift_wool_embargo_france_decision_tooltip:0 "凭借对蓬蒂厄的控制解除佛兰德的羊毛禁运"
+ moh_hyw_lift_wool_embargo_france_decision_confirm:0 "恢复贸易"
+ moh_hyw_lift_wool_embargo_france_needs_ponthieu_tt:0 "你或你的下属须持有或控制[GetTitleByKey('c_ponthieu').GetName]"
+ moh_hyw_lift_wool_embargo_england_decision:0 "解除佛兰德羊毛禁运"
+ moh_hyw_lift_wool_embargo_england_decision_desc:0 "这场禁运已经让佛兰德各城撑不下去。我们可以就此停手，重新向他们运送原毛。"
+ moh_hyw_lift_wool_embargo_england_decision_tooltip:0 "主动解除对佛兰德的羊毛禁运"
+ moh_hyw_lift_wool_embargo_england_decision_confirm:0 "解除禁运"
+ moh_hyw_lift_wool_embargo_lift_tt:0 "解除[GetTitleByKey('d_flanders').GetName]各伯爵领的羊毛禁运，并平息尚未开战的市民起义派系"
+
+ # 事件提示
+ flanders_embargo.0001.a.tt:0 "向[flanders_lord.GetTitledFirstName]致信，要求佛兰德脱离法兰西并保持中立。"
+ flanders_embargo.0002.a.tt:0 "佛兰德将脱离法兰西独立，并在百年战争中转为中立。"
+ flanders_embargo.0002.b.tt:0 "拒绝英格兰的要求，对方可能会实施羊毛禁运。"
+ flanders_embargo.0004.a.tt:0 "对佛兰德全境实施羊毛禁运，并激活以东佛兰德（根特）为核心的市民起义派系。"
+
+ # 0001 英王主动发起
+ flanders_embargo.0001.t:0 "佛兰德的立场"
+ flanders_embargo.0001.desc:0 "佛兰德的呢绒作坊仰赖我们的原毛，可[flanders_lord.GetTitledFirstName]仍向法兰西王室效忠。\n\n若我趁此刻致信施压，也许能迫使他脱离巴黎、保持中立。"
+ flanders_embargo.0001.a:0 "致信要求他中立。"
+ flanders_embargo.0001.b:0 "暂不理会。"
+
+ # 0002 佛兰德伯爵收到英王要求信
+ flanders_embargo.0002.t:0 "来自英格兰的要求"
+ flanders_embargo.0002.desc:0 "[england_king.Custom2('AppropriateGreeting', ROOT.Char)]\n\n佛兰德的贸易离不开英格兰的原毛，我无意与贵地交恶。只要你不再向法兰西王室效忠，在我与巴黎的争端中保持中立，两岸的商船便照常往来。"
+ flanders_embargo.0002.a:0 "接受要求。"
+ flanders_embargo.0002.b:0 "拒绝他，我仍效忠法兰西。"
+
+ # 0003 英王收到佛兰德同意信
+ flanders_embargo.0003.t:0 "佛兰德应允中立"
+ flanders_embargo.0003.desc:0 "[flanders_lord.Custom2('AppropriateGreeting', ROOT.Char)]\n\n为了各城的贸易，我决定脱离法兰西王室，不再卷入你与巴黎之间的争端。愿我们的商船继续平安往来。"
+ flanders_embargo.0003.a:0 "再好不过。"
+
+ # 0004 英王收到佛兰德拒绝信
+ flanders_embargo.0004.t:0 "佛兰德拒绝要求"
+ flanders_embargo.0004.desc:0 "[flanders_lord.Custom2('AppropriateGreetingNegative', ROOT.Char)]\n\n我对法兰西王室的誓言不是拿来做交易的。佛兰德不会为几船原毛背弃领主，你的要求我拒绝。"
+ flanders_embargo.0004.a:0 "那就切断他们的原毛供应！"
+ flanders_embargo.0004.b:0 "算了，暂不施压。"
+
+ # 0005 法王通知：佛兰德脱离中立
+ flanders_embargo.0005.t:0 "佛兰德脱离王室"
+ flanders_embargo.0005.desc:0 "[flanders_lord.GetTitledFirstName]背弃了对我的效忠。\n\n在会见英格兰使节后，他在布鲁日公开宣布脱离法兰西王室，在接下来的争端里保持中立。"
+ flanders_embargo.0005.a:0 "竟敢如此！"
+
+ # 0006 佛兰德伯爵通知：羊毛禁运实施
+ flanders_embargo.0006.t:0 "羊毛禁运"
+ flanders_embargo.0006.desc:0 "[england_king.GetTitledFirstName]下令停止向佛兰德运送一切原毛。\n\n消息刚传到，根特的行会代表就来到我的大厅，当面要求我给个交代。"
+ flanders_embargo.0006.a:0 "他们逼得太紧了。"
+
+ # 0007 法王通知：英格兰实施羊毛禁运
+ flanders_embargo.0007.t:0 "佛兰德遭到禁运"
+ flanders_embargo.0007.desc:0 "[flanders_lord.GetTitledFirstName]拒绝向英格兰屈服，[england_king.GetTitledFirstName]随即切断了运往佛兰德的原毛。\n\n根特一带的行会对此怒不可遏，正在四处串联。"
+ flanders_embargo.0007.a:0 "我们得盯紧那边。"
+
+ # 0008 通知：羊毛禁运解除
+ flanders_embargo.0008.t:0 "羊毛禁运解除"
+ flanders_embargo.0008.desc.france:0 "蓬蒂厄落入法兰西之手后，英格兰无法再维持对佛兰德的封锁。运往根特和布鲁日的羊毛船已经恢复通航。"
+ flanders_embargo.0008.desc.england:0 "[england_king.GetTitledFirstName]主动解除了对佛兰德的羊毛禁运。运往根特和布鲁日的商船重新起航。"
+ flanders_embargo.0008.desc.aligned:0 "佛兰德既已倒向英格兰，封锁原毛出口也就失去了意义。禁运就此解除，商船重新驶向根特与布鲁日。"
+ flanders_embargo.0008.desc.fallback:0 "对佛兰德的羊毛禁运已经解除，原毛贸易恢复如常。"
+ flanders_embargo.0008.a:0 "贸易恢复了。"
+
+ # 0009 各方视角：根特市民起义胜利
+ flanders_embargo.0009.t:0 "根特市民得胜"
+ flanders_embargo.0009.desc.rebel:0 "我和根特的行会赢了这场仗。[flanders_lord.GetTitledFirstName]不得不低头，把东佛兰德交给我和市民自治，整个佛兰德的实权也落到了我手里。\n\n我们终于摆脱了巴黎，停航的羊毛船也重新靠岸。"
+ flanders_embargo.0009.desc.lord:0 "我输给了[flanders_rebel_leader.GetFirstName]和他的行会。\n\n东佛兰德落入了市民手里，他本人则以我的名义实际掌控了佛兰德。我被迫脱离了法兰西王室，眼下只算勉强维持中立。"
+ flanders_embargo.0009.desc.england:0 "根特的市民打败了[flanders_lord.GetTitledFirstName]，逼他脱离法兰西并暂守中立。商人领袖[flanders_rebel_leader.GetFirstName]接管了东佛兰德，如今实际掌管着整个佛兰德。\n\n我们的羊毛禁运总算见了效，禁运也随之解除。"
+ flanders_embargo.0009.desc.france:0 "以根特为首的市民迫使[flanders_lord.GetTitledFirstName]向他们低头。他背弃了巴黎宣布中立，商人领袖[flanders_rebel_leader.GetFirstName]接管了东佛兰德，把持了整个佛兰德的实权。\n\n我失去了佛兰德的效忠。"
+ flanders_embargo.0009.desc.fallback:0 "以根特为首的市民迫使[flanders_lord.GetTitledFirstName]让步。佛兰德脱离法兰西暂守中立，[flanders_rebel_leader.GetFirstName]接管了东佛兰德并实际掌控了佛兰德，羊毛禁运就此解除。"
+ flanders_embargo.0009.a.rebel:0 "根特终于能自己做主了。"
+ flanders_embargo.0009.a.lord:0 "我绝不会忘记此事。"
+ flanders_embargo.0009.a.england:0 "做得好。"
+ flanders_embargo.0009.a.france:0 "一群卑贱的市民！"
+ flanders_embargo.0009.a.fallback:0 "知道了。"
+
+ # 0011 各方视角：一年后佛兰德倒向并效忠英格兰
+ flanders_embargo.0011.t:0 "佛兰德倒向英格兰"
+ flanders_embargo.0011.desc.rebel:0 "一年过去，佛兰德的大权仍在我手中。\n\n我让这片土地彻底告别了摇摆不定的中立，带领佛兰德向[england_king.GetTitledFirstName]宣誓效忠。"
+ flanders_embargo.0011.desc.lord:0 "[flanders_rebel_leader.GetFirstName]擅自替我做了决定。\n\n他把持佛兰德已满一年，如今竟放弃中立，将佛兰德带到了[england_king.GetTitledFirstName]麾下。"
+ flanders_embargo.0011.desc.england:0 "掌握佛兰德实权的[flanders_rebel_leader.GetFirstName]兑现了他的野心。\n\n佛兰德正式放弃中立，如今向我宣誓效忠。"
+ flanders_embargo.0011.desc.france:0 "掌控佛兰德已满一年的[flanders_rebel_leader.GetFirstName]撕下了中立的伪装。\n\n他带着佛兰德倒向了我的死敌[england_king.GetTitledFirstName]，并向伦敦宣誓效忠。"
+ flanders_embargo.0011.desc.fallback:0 "[flanders_rebel_leader.GetFirstName]掌控佛兰德满一年后，推动佛兰德放弃中立，倒向并效忠于[england_king.GetTitledFirstName]。"
+ flanders_embargo.0011.a.rebel:0 "我们的未来在海峡对岸。"
+ flanders_embargo.0011.a.lord:0 "我成了自己领地里的傀儡……"
+ flanders_embargo.0011.a.england:0 "欢迎来到我的麾下。"
+ flanders_embargo.0011.a.france:0 "他们必将付出代价！"
+ flanders_embargo.0011.a.fallback:0 "知道了。"
+
+ # 0012 根特市民派系最后通牒信件
+ flanders_embargo.0012.t:0 "根特市民的最后通牒"
+ flanders_embargo.0012.desc:0 "[flanders_rebel_leader.Custom2('AppropriateGreetingNegative', ROOT.Char)]\n\n我们的织机停了太久，佛兰德的城镇已经忍到了极限。立刻脱离法兰西王室，把根特和佛兰德的事务交由我们主持，好让英格兰的原毛重新靠岸。\n\n接受我们的要求，否则就在城墙外面对市民的武装。"
+ flanders_embargo.0012.a:0 "接受他们的要求。"
+ flanders_embargo.0012.a.tt:0 "佛兰德脱离法兰西暂守中立，羊毛禁运解除，[flanders_rebel_leader.GetFirstName]接管根特并实际掌控佛兰德。"
+ flanders_embargo.0012.b:0 "绝不！准备迎战！"
+ flanders_embargo.0012.b.tt:0 "拒绝最后通牒，市民起义派系将立即开战。"

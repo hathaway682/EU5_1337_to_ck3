@@ -3,7 +3,13 @@
 
 	hidden_effect = {
 		if = {
-			limit = { exists = scope:scope_target_subject }
+			limit = {
+				scope:scope_target_subject ?= {
+					is_independent_ruler = no
+					is_tributary = no
+					exists = liege
+				}
+			}
 			create_character = {
 				save_scope_as = subject_supervisor
 				gender = male

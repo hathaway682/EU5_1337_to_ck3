@@ -1,0 +1,57 @@
+mpo_add_golden_lineage_effect = {
+	add_trait = golden_lineage
+	if = {
+		limit = { is_male = yes }
+		every_child = {
+			custom = descendants_gain_golden_lineage_male
+			limit = {
+				NOT = { has_trait = golden_lineage }
+			}
+			add_trait = golden_lineage
+			if = {
+				limit = {
+					is_male = yes
+				}
+				every_child = {
+					limit = {
+						NOT = { has_trait = golden_lineage }
+					}
+					add_trait = golden_lineage
+					if = {
+						limit = {
+							is_male = yes
+						}
+						every_child = {
+							limit = {
+								NOT = { has_trait = golden_lineage }
+							}
+							add_trait = golden_lineage
+							if = {
+								limit = {
+									is_male = yes
+								}
+								every_child = {
+									limit = {
+										NOT = { has_trait = golden_lineage }
+									}
+									add_trait = golden_lineage
+									if = {
+										limit = {
+											is_male = yes
+										}
+										every_child = {
+											limit = {
+												NOT = { has_trait = golden_lineage }
+											}
+											add_trait = golden_lineage
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}

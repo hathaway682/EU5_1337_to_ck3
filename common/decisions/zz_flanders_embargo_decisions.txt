@@ -1,0 +1,92 @@
+﻿# 佛兰德羊毛禁运相关决议
+
+moh_hyw_lift_wool_embargo_france_decision = {
+	decision_group_type = major
+	title = moh_hyw_lift_wool_embargo_france_decision
+	desc = moh_hyw_lift_wool_embargo_france_decision_desc
+	selection_tooltip = moh_hyw_lift_wool_embargo_france_decision_tooltip
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_legitimacy.dds"
+	}
+	is_invisible = yes
+
+	is_shown = {
+		has_global_variable = moh_hyw_wool_embargo_active
+		moh_hyw_is_french_leader_trigger = yes
+	}
+
+	is_valid = {
+		custom_tooltip = {
+			text = moh_hyw_lift_wool_embargo_france_needs_ponthieu_tt
+			title:c_ponthieu = {
+				OR = {
+					holder ?= {
+						OR = {
+							this = root
+							top_liege = root
+						}
+					}
+					county_controller ?= {
+						OR = {
+							this = root
+							top_liege = root
+						}
+					}
+				}
+			}
+		}
+	}
+
+	effect = {
+		custom_tooltip = moh_hyw_lift_wool_embargo_lift_tt
+		moh_hyw_lift_wool_embargo_effect = { REASON = france }
+	}
+
+	ai_will_do = {
+		base = 100
+	}
+}
+
+moh_hyw_lift_wool_embargo_england_decision = {
+	decision_group_type = major
+	title = moh_hyw_lift_wool_embargo_england_decision
+	desc = moh_hyw_lift_wool_embargo_england_decision_desc
+	selection_tooltip = moh_hyw_lift_wool_embargo_england_decision_tooltip
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_legitimacy.dds"
+	}
+	is_invisible = yes
+
+	is_shown = {
+		has_global_variable = moh_hyw_wool_embargo_active
+		moh_hyw_is_english_leader_trigger = yes
+	}
+
+	is_valid = {
+		exists = title:d_flanders.holder
+	}
+
+	effect = {
+		custom_tooltip = moh_hyw_lift_wool_embargo_lift_tt
+		title:d_flanders.holder ?= { save_scope_as = flanders_lord }
+		if = {
+			limit = { exists = scope:flanders_lord }
+			scope:flanders_lord = {
+				add_opinion = {
+					target = root
+					modifier = grateful_opinion
+					opinion = 25
+				}
+			}
+			add_hook = {
+				type = favor_hook
+				target = scope:flanders_lord
+			}
+		}
+		moh_hyw_lift_wool_embargo_effect = { REASON = england }
+	}
+
+	ai_will_do = {
+		base = 0
+	}
+}

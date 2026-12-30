@@ -1,0 +1,308 @@
+﻿# 勃艮第派与阿马尼亚克派内战触发钩子
+# 1) 根据游戏规则 ab_french_king_madness_rule（总是触发 / 仅 AI / 不触发），1392 年起按高概率触发「突发精神错乱」→「燃烧舞会」强制进入摄政；
+# 2) 已有疯狂或附身特质的法王可以直接进入燃烧舞会，不受年份和局势阶段限制。
+# 3) 无论法王为玩家或 AI，因未成年或失能进入摄政即启动内战故事；年度检查回补已经存在的摄政。
+
+yearly_playable_pulse = {
+	on_actions = {
+		zz_armagnac_burgundian_ai_madness_check
+		zz_armagnac_burgundian_regency_start_check
+	}
+}
+
+zz_armagnac_burgundian_ai_madness_check = {
+	trigger = {
+		NOT = { has_game_rule = ab_french_king_madness_disabled }
+		OR = {
+			has_game_rule = ab_french_king_madness_always
+			is_ai = yes
+		}
+		current_year >= 1392
+		exists = situation:moh_hundred_years_war
+		this = title:k_france.holder
+		is_landed = yes
+		is_adult = yes
+		is_imprisoned = no
+		NOT = { has_global_variable = ab_madness_triggered }
+		NOT = { has_global_variable = ab_civil_war_started }
+		NOR = {
+			has_trait = lunatic_1
+			has_trait = lunatic_genetic
+			has_trait = possessed_1
+			has_trait = possessed_genetic
+			has_trait = incapable
+			has_diarchy_type = regency
+		}
+		situation:moh_hundred_years_war ?= {
+			situation_current_phase = moh_hyw_truce
+		}
+	}
+	effect = {
+		random = {
+			chance = 50
+			set_global_variable = { name = ab_madness_triggered value = yes }
+			trigger_event = {
+				id = armagnac_burgundian.0001
+				days = { 15 90 }
+			}
+		}
+	}
+}
+
+# 原版获得特质与头衔钩子；季度检查回补已拥有疾病的法王。
+on_trait_gained = {
+	on_actions = { zz_ab_existing_madness_burning_ball_check }
+}
+
+on_title_gain = {
+	on_actions = { zz_ab_existing_madness_burning_ball_check }
+}
+
+quarterly_playable_pulse = {
+	on_actions = { zz_ab_existing_madness_burning_ball_check }
+}
+
+zz_ab_existing_madness_burning_ball_check = {
+	trigger = {
+		NOT = { has_game_rule = ab_french_king_madness_disabled }
+		OR = {
+			has_game_rule = ab_french_king_madness_always
+			is_ai = yes
+		}
+		this = title:k_france.holder
+		is_landed = yes
+		is_adult = yes
+		is_imprisoned = no
+		is_incapable = no
+		NOT = { has_global_variable = ab_civil_war_started }
+		NOT = { has_global_variable = ab_burning_ball_fired }
+		NOT = { has_character_flag = ab_forest_madness_fired }
+		OR = {
+			has_trait = lunatic_1
+			has_trait = lunatic_genetic
+			has_trait = possessed_1
+			has_trait = possessed_genetic
+		}
+	}
+	effect = {
+		set_global_variable = { name = ab_madness_triggered value = yes }
+		trigger_event = armagnac_burgundian.0002
+	}
+}
+
+zz_armagnac_burgundian_regency_start_check = {
+	trigger = {
+		this = title:k_france.holder
+		is_landed = yes
+		NOT = { has_global_variable = ab_civil_war_started }
+		has_diarchy_type = regency
+		OR = {
+			is_adult = no
+			is_incapable = yes
+		}
+		any_vassal = {
+			count >= 2
+			is_alive = yes
+			is_landed = yes
+			NOT = { government_has_flag = government_is_theocracy }
+		}
+	}
+	effect = {
+		set_global_variable = { name = ab_civil_war_started value = yes }
+		ab_start_regency_story_effect = yes
+	}
+}
+
+# 参考高师直与足利直义：用原生刺杀密谋被揭露触发事件
+on_scheme_discovered = {
+	on_actions = { zz_ab_on_murder_scheme_discovered }
+}
+
+zz_ab_on_murder_scheme_discovered = {
+	trigger = {
+		has_global_variable = ab_civil_war_started
+		NOT = { has_global_variable = ab_assassination_event_fired }
+		NOT = { has_global_variable = ab_civil_war_active }
+		scheme_type = murder
+		OR = {
+			AND = {
+				scheme_owner ?= { has_character_flag = ab_is_burgundian_leader }
+				scheme_target_character ?= { has_character_flag = ab_is_armagnac_leader }
+			}
+			AND = {
+				scheme_owner ?= { has_character_flag = ab_is_armagnac_leader }
+				scheme_target_character ?= { has_character_flag = ab_is_burgundian_leader }
+			}
+		}
+		title:k_france.holder ?= { is_alive = yes }
+	}
+	effect = {
+		set_global_variable = { name = ab_assassination_event_fired value = yes }
+		scheme_owner = { save_scope_as = ab_assassin_actor set_global_variable = { name = ab_incident_assassin value = this } }
+		scheme_target_character = { save_scope_as = ab_rival_leader set_global_variable = { name = ab_incident_victim value = this } }
+		title:k_france.holder = {
+			trigger_event = {
+				id = armagnac_burgundian.0004
+				days = 1
+			}
+		}
+	}
+}
+
+# The execution roll can reveal the assassin without firing on_scheme_discovered.
+# Also cover successful rolls intercepted before the victim is killed.
+murder_failure_pre_filter_on_action = {
+	on_actions = { zz_ab_on_exposed_murder_failure }
+}
+pick_unique_murder_intercept_on_action = {
+	on_actions = { zz_ab_on_exposed_murder_failure }
+}
+pick_repeatable_murder_intercept_on_action = {
+	on_actions = { zz_ab_on_exposed_murder_failure }
+}
+
+zz_ab_on_exposed_murder_failure = {
+	trigger = {
+		exists = scope:scheme_discovered
+		has_global_variable = ab_civil_war_started
+		NOT = { has_global_variable = ab_assassination_event_fired }
+		NOT = { has_global_variable = ab_civil_war_active }
+		scope:owner ?= { is_alive = yes }
+		scope:target ?= { is_alive = yes }
+		OR = {
+			AND = {
+				scope:owner ?= { has_character_flag = ab_is_burgundian_leader }
+				scope:target ?= { has_character_flag = ab_is_armagnac_leader }
+			}
+			AND = {
+				scope:owner ?= { has_character_flag = ab_is_armagnac_leader }
+				scope:target ?= { has_character_flag = ab_is_burgundian_leader }
+			}
+		}
+		title:k_france.holder ?= { is_alive = yes }
+	}
+	effect = {
+		set_global_variable = { name = ab_assassination_event_fired value = yes }
+		scope:owner = { save_scope_as = ab_assassin_actor set_global_variable = { name = ab_incident_assassin value = this } }
+		scope:target = { save_scope_as = ab_rival_leader set_global_variable = { name = ab_incident_victim value = this } }
+		title:k_france.holder = {
+			trigger_event = {
+				id = armagnac_burgundian.0004
+				days = 1
+			}
+		}
+	}
+}
+
+# 参考高师直与足利直义：对应派系领袖被暗杀身亡时触发事件
+on_death = {
+	on_actions = { zz_ab_on_faction_leader_death }
+}
+
+zz_ab_on_faction_leader_death = {
+	trigger = {
+		has_global_variable = ab_civil_war_started
+		NOT = { has_global_variable = ab_assassination_event_fired }
+		NOT = { has_global_variable = ab_civil_war_active }
+		OR = {
+			has_character_flag = ab_is_burgundian_leader
+			has_character_flag = ab_is_armagnac_leader
+		}
+		title:k_france.holder ?= { is_alive = yes }
+	}
+	effect = {
+		set_global_variable = { name = ab_assassination_event_fired value = yes }
+		if = {
+			limit = { death_reason = death_murder }
+			set_global_variable = { name = ab_assassination_succeeded value = yes }
+		}
+		else = {
+			set_global_variable = { name = ab_leader_died_other value = yes }
+		}
+		save_scope_as = ab_rival_leader
+		set_global_variable = { name = ab_incident_victim value = root }
+		scope:killer ?= { save_scope_as = ab_assassin_actor set_global_variable = { name = ab_incident_assassin value = this } }
+		title:k_france.holder = {
+			trigger_event = {
+				id = armagnac_burgundian.0004
+				days = 1
+			}
+		}
+	}
+}
+
+# 调解成功后，若摄政换人或法王身故后进入新摄政，重新触发 armagnac_burgundian.0003
+on_diarch_change = {
+	on_actions = {
+		zz_armagnac_burgundian_regency_start_check
+		zz_ab_on_post_mediation_regency_reopen
+	}
+}
+
+on_entered_diarchy = {
+	on_actions = {
+		zz_armagnac_burgundian_regency_start_check
+		zz_ab_on_post_mediation_regency_reopen
+	}
+}
+
+zz_ab_on_post_mediation_regency_reopen = {
+	trigger = {
+		this = title:k_france.holder
+		is_landed = yes
+		has_diarchy_type = regency
+		OR = {
+			is_adult = no
+			is_incapable = yes
+		}
+		has_global_variable = ab_mediation_succeeded
+		NOT = { has_global_variable = ab_assassination_event_fired }
+		NOT = { has_global_variable = ab_civil_war_active }
+		any_vassal = {
+			count >= 2
+			is_alive = yes
+			is_landed = yes
+			NOT = { government_has_flag = government_is_theocracy }
+		}
+		OR = {
+			# 法王更换并进入新的摄政
+			AND = {
+				exists = global_var:ab_mediated_king
+				NOT = { this = global_var:ab_mediated_king }
+			}
+			# 同一法王下摄政换人
+			AND = {
+				exists = diarch
+				OR = {
+					NOT = { exists = global_var:ab_mediated_regent }
+					NOT = { diarch = global_var:ab_mediated_regent }
+				}
+			}
+		}
+	}
+	effect = {
+		remove_global_variable = ab_mediation_succeeded
+		remove_global_variable = ab_mediated_king
+		remove_global_variable = ab_mediated_regent
+		ab_start_regency_story_effect = yes
+	}
+}
+
+# Update faction leadership after the deceased leader's title passes to a successor.
+on_title_gain = {
+	on_actions = { zz_ab_on_faction_leader_inheritance }
+}
+
+zz_ab_on_faction_leader_inheritance = {
+	trigger = {
+		has_global_variable = ab_civil_war_started
+		scope:transfer_type = flag:inheritance
+		OR = {
+			scope:previous_holder ?= global_var:ab_burgundian_leader
+			scope:previous_holder ?= global_var:ab_armagnac_leader
+		}
+	}
+	effect = {
+		title:k_france.holder ?= { ab_resolve_faction_leaders_effect = yes }
+	}
+}

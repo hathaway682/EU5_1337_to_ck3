@@ -1,0 +1,121 @@
+﻿# 圣女贞德事件链（法国国王专属故事周期）
+
+story_joan_of_arc = {
+	visible = yes
+	icon = {
+		trigger = { always = yes }
+		reference = "gfx/interface/icons/story_cycles/story_icon_palace_politics.dds"
+	}
+	background = {
+		reference = "gfx/interface/illustrations/event_scenes/councilchamber.dds"
+	}
+
+	visualization = {
+		character = {
+			variable_name = joan_story_hero
+			label = joan_story_hero_label
+		}
+	}
+
+	on_setup = {
+		if = {
+			limit = { exists = global_var:joan_of_arc_story_character }
+			set_variable = { name = joan_story_hero value = global_var:joan_of_arc_story_character }
+		}
+	}
+
+	# Backward compatibility: populate the portrait on already-existing story instances.
+	effect_group = {
+		days = 15
+		trigger = {
+			exists = global_var:joan_of_arc_story_character
+			NOT = { exists = var:joan_story_hero }
+		}
+		triggered_effect = {
+			trigger = { always = yes }
+			effect = {
+				set_variable = { name = joan_story_hero value = global_var:joan_of_arc_story_character }
+			}
+		}
+	}
+
+	# Apply the military gender exemption to Joan in existing saves as well.
+	effect_group = {
+		days = 15
+		trigger = {
+			global_var:joan_of_arc_story_character ?= {
+				is_alive = yes
+				has_character_flag = is_jeanne_darc
+				has_character_flag = special_marshal
+				NOT = { has_character_modifier = ignores_gender_army_rules }
+			}
+		}
+		triggered_effect = {
+			trigger = { always = yes }
+			effect = {
+				global_var:joan_of_arc_story_character = {
+					add_character_modifier = { modifier = ignores_gender_army_rules }
+				}
+			}
+		}
+	}
+
+	# Existing saves may have the old exemption on a character who was already dismissed.
+	effect_group = {
+		days = 15
+		trigger = {
+			global_var:joan_of_arc_story_character ?= {
+				is_alive = yes
+				has_character_flag = is_jeanne_darc
+				NOT = { has_character_flag = special_marshal }
+				has_character_modifier = ignores_gender_army_rules
+			}
+		}
+		triggered_effect = {
+			trigger = { always = yes }
+			effect = {
+				global_var:joan_of_arc_story_character = {
+					joan_of_arc_stop_military_service_effect = yes
+				}
+			}
+		}
+	}
+
+	on_end = {}
+
+	on_owner_death = {
+		if = {
+			limit = {
+				NOT = { has_global_variable = joan_of_arc_chain_ended }
+				exists = title:k_france.holder
+				title:k_france.holder = {
+					is_alive = yes
+					NOT = { this = root.story_owner }
+				}
+			}
+			make_story_owner = title:k_france.holder
+		}
+		else = {
+			end_story = yes
+		}
+	}
+
+	effect_group = {
+		days = 15
+		trigger = {
+			OR = {
+				has_global_variable = joan_of_arc_chain_ended
+				AND = {
+					exists = global_var:joan_of_arc_story_character
+					global_var:joan_of_arc_story_character = { is_alive = no }
+				}
+			}
+		}
+		triggered_effect = {
+			trigger = { always = yes }
+			effect = {
+				end_story = yes
+			}
+		}
+	}
+}

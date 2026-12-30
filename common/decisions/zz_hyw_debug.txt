@@ -1,0 +1,37 @@
+﻿moh_hyw_debug_french_decision = {
+	decision_group_type = major
+	picture = { reference = "gfx/interface/illustrations/decisions/struggle_france_england_ending_france_decision.dds" }
+	selection_tooltip = moh_hyw_debug_french_decision_tt
+	is_shown = {
+		debug_only = yes
+		is_ai = no
+		exists = situation:moh_hundred_years_war
+		moh_hyw_is_french_leader_trigger = yes
+	}
+	effect = {
+		custom_tooltip = moh_hyw_debug_french_decision_tt
+		hidden_effect = {
+			situation:moh_hundred_years_war = {
+				save_scope_value_as = {
+					name = moh_hyw_debug_gap
+					value = {
+						value = moh_hyw_english_score
+						multiply = 3
+						min = 1
+						subtract = moh_hyw_french_score
+						min = 0
+					}
+				}
+				if = {
+					limit = { has_variable = moh_hyw_debug_french_bonus }
+					change_variable = { name = moh_hyw_debug_french_bonus add = scope:moh_hyw_debug_gap }
+				}
+				else = {
+					set_variable = { name = moh_hyw_debug_french_bonus value = scope:moh_hyw_debug_gap }
+				}
+			}
+		}
+	}
+	ai_check_interval = 0
+	ai_will_do = { base = 0 }
+}

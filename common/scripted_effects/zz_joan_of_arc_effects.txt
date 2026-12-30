@@ -1,0 +1,45 @@
+﻿# Recover the event-chain scopes for both fresh and legacy saves.
+joan_of_arc_restore_scopes_effect = {
+	if = {
+		limit = { NOT = { exists = scope:joan_of_arc_char } }
+		if = {
+			limit = { exists = global_var:joan_of_arc_story_character }
+			global_var:joan_of_arc_story_character = { save_scope_as = joan_of_arc_char }
+		}
+		else_if = {
+			limit = { has_global_variable = hchar_joan_of_arc }
+			random_living_character = {
+				limit = { has_character_flag = is_jeanne_darc }
+				save_scope_as = joan_of_arc_char
+			}
+		}
+	}
+	if = {
+		limit = { exists = scope:joan_of_arc_char }
+		set_global_variable = { name = joan_of_arc_story_character value = scope:joan_of_arc_char }
+	}
+	if = {
+		limit = { NOT = { exists = scope:joan_home_county } }
+		if = {
+			limit = { exists = global_var:joan_of_arc_home_county }
+			global_var:joan_of_arc_home_county = { save_scope_as = joan_home_county }
+		}
+		else = {
+			title:b_chaumont.county = { save_scope_as = joan_home_county }
+		}
+	}
+}
+
+# Character scope: suspend military service without changing her traits or house.
+joan_of_arc_stop_military_service_effect = {
+	remove_character_flag = special_marshal
+	if = {
+		limit = { has_character_modifier = ignores_gender_army_rules }
+		remove_character_modifier = ignores_gender_army_rules
+	}
+	set_knight_status = forbid
+	if = {
+		limit = { exists = liege is_councillor_of = liege }
+		liege = { fire_councillor = prev }
+	}
+}

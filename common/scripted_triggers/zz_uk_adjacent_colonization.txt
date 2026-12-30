@@ -1,0 +1,22 @@
+﻿# County scope; wilderness eligible for settlement irrespective of its neighbors.
+uk_adjacent_colonization_available_wilderness_trigger = {
+	tier = tier_county
+	holder = { government_has_flag = government_is_wilderness }
+	title_province = { has_holding_type = wilderness_holding }
+	NOT = { has_county_modifier = block_settlement_ability }
+	NOT = { has_county_modifier = settling_expedition_underway }
+}
+
+# County scope; a neighboring county in the ruler's subrealm must have prosperity 10 or higher.
+uk_adjacent_colonization_target_trigger = {
+	uk_adjacent_colonization_available_wilderness_trigger = yes
+	any_neighboring_county = {
+		prosperity_level >= 10
+		holder ?= {
+			OR = {
+				this = $RULER$
+				target_is_liege_or_above = $RULER$
+			}
+		}
+	}
+}

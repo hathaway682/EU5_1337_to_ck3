@@ -3,6 +3,7 @@
 ## 每季度（ROOT：所有可玩角色）
 quarterly_playable_pulse = {
 	on_actions = {
+		ON_Feudal_subject_supervisor_independence_cleanup
 		ON_Feudal_subject_supervisor_Validation
 		ON_Feudal_governor_Validation
 	}
@@ -20,6 +21,7 @@ on_death = {
 ## 获得头衔时（头衔获得已发生）
 on_title_gain = {
 	on_actions = {
+		ON_Feudal_subject_supervisor_independence_cleanup
 		ON_Denied_title_Returned
 	}
 	# ROOT【获得头衔的新领主】
@@ -46,6 +48,12 @@ on_title_gain = {
 	# flag:faction_demand
 	# flag:swear_fealty
 	# flag:stepped_down
+}
+## 封臣的领主变化（包括成为独立统治者）
+on_vassal_change = {
+	on_actions = {
+		ON_Feudal_subject_supervisor_independence_cleanup
+	}
 }
 ## 头衔等级提升时
 on_rank_up = {
@@ -153,9 +161,27 @@ ON_Feudal_governor_Validation = {
 	}
 }
 
+## 独立或成为朝贡者后，旧领主任命的监察官不再有权监督
+ON_Feudal_subject_supervisor_independence_cleanup = {
+	trigger = {
+		has_diarchy_type = DIARCHY_Feudal_subject_supervisor
+		OR = {
+			is_independent_ruler = yes
+			is_tributary = yes
+			NOT = { exists = liege }
+		}
+	}
+	effect = {
+		end_diarchy = yes
+	}
+}
+
 ## 确保该有监察官的封臣有监察官
 ON_Feudal_subject_supervisor_Validation = {
 	trigger = {
+		is_independent_ruler = no
+		is_tributary = no
+		exists = liege
 		subject_contract_has_flag = FLAG_Succession_rights_COURT_SUPERVISION
 		NOR = {
 			has_diarchy_type = DIARCHY_Feudal_subject_supervisor

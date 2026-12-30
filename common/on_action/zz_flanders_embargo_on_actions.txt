@@ -1,0 +1,38 @@
+﻿# 佛兰德羊毛禁运年度维护检查（启动已改为由英王备战渡海/声索法王位后触发）
+
+on_yearly_playable = {
+	on_actions = { moh_hyw_flanders_embargo_yearly }
+}
+
+moh_hyw_flanders_embargo_yearly = {
+	trigger = {
+		has_global_variable = moh_hyw_wool_embargo_active
+		OR = {
+			title:k_england.holder ?= this
+			title:k_france.holder ?= this
+			title:d_flanders.holder ?= this
+		}
+	}
+	effect = {
+		if = {
+			limit = { has_global_variable = moh_hyw_wool_embargo_active }
+			if = {
+				limit = {
+					title:d_flanders.holder ?= { moh_hyw_aligned_english_trigger = yes }
+				}
+				moh_hyw_lift_wool_embargo_effect = { REASON = aligned }
+			}
+			else_if = {
+				limit = {
+					exists = title:d_flanders.holder
+					NOT = {
+						title:d_flanders.holder = {
+							any_targeting_faction = { faction_is_type = moh_hyw_flanders_burgher_faction }
+						}
+					}
+				}
+				moh_hyw_flanders_start_burgher_faction_effect = yes
+			}
+		}
+	}
+}
