@@ -1,0 +1,77 @@
+﻿namespace = uk_black_prince_education
+
+uk_black_prince_education.0001 = {
+	hidden = yes
+	trigger = {
+		this = character:eng_edward_the_black_prince
+		is_alive = yes
+		is_ai = yes
+		NOT = { any_parent = { is_ai = no } }
+		NOT = { any_relation = { type = guardian is_ai = no } }
+		NOT = { court_owner ?= { is_ai = no } }
+		is_adult = no
+		age >= 6
+	}
+	immediate = {
+		if = {
+			limit = { NOT = { has_focus = education_martial } }
+			set_focus = education_martial
+		}
+		if = {
+			limit = {
+				OR = {
+					NOT = { has_variable = education_martial_variable }
+					var:education_martial_variable <= education_level_3
+				}
+			}
+			set_variable = {
+				name = education_martial_variable
+				value = { value = education_level_3 add = 1 }
+			}
+		}
+	}
+}
+
+# Let the vanilla coming-of-age events finish (including knight education) first.
+uk_black_prince_education.0002 = {
+	hidden = yes
+	trigger = {
+		this = character:eng_edward_the_black_prince
+		is_alive = yes
+		is_ai = yes
+		NOT = { any_parent = { is_ai = no } }
+		NOT = { any_relation = { type = guardian is_ai = no } }
+		NOT = { court_owner ?= { is_ai = no } }
+		is_adult = yes
+		NOR = {
+			has_trait = education_martial_4
+			has_trait = education_martial_5
+		}
+	}
+	immediate = {
+		if = {
+			limit = { NOT = { has_trait = education_martial } }
+			remove_trait = education_diplomacy_1
+			remove_trait = education_diplomacy_2
+			remove_trait = education_diplomacy_3
+			remove_trait = education_diplomacy_4
+			remove_trait = education_diplomacy_5
+			remove_trait = education_stewardship_1
+			remove_trait = education_stewardship_2
+			remove_trait = education_stewardship_3
+			remove_trait = education_stewardship_4
+			remove_trait = education_stewardship_5
+			remove_trait = education_intrigue_1
+			remove_trait = education_intrigue_2
+			remove_trait = education_intrigue_3
+			remove_trait = education_intrigue_4
+			remove_trait = education_intrigue_5
+			remove_trait = education_learning_1
+			remove_trait = education_learning_2
+			remove_trait = education_learning_3
+			remove_trait = education_learning_4
+			remove_trait = education_learning_5
+		}
+		set_trait_rank = { trait = education_martial rank = 4 }
+	}
+}

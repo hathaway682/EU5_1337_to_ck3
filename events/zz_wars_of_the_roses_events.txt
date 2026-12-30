@@ -124,6 +124,7 @@ wotr.0001 = {
 				}
 			}
 		}
+
 	}
 
 	# A：册封约克公爵并创立约克支系
@@ -135,6 +136,13 @@ wotr.0001 = {
 			save_scope_as = wotr_york_grant
 			add_claim_on_loss = no
 		}
+		# 将约克公国首府所在北约克郡直接转给受封者。
+		title:c_north_riding = {
+			change_title_holder = {
+				holder = scope:wotr_york_son
+				change = scope:wotr_york_grant
+			}
+		}
 		title:d_york = {
 			change_title_holder = {
 				holder = scope:wotr_york_son
@@ -142,6 +150,22 @@ wotr.0001 = {
 			}
 		}
 		resolve_title_and_vassal_change = scope:wotr_york_grant
+
+		if = {
+			limit = { scope:wotr_york_son = { NOT = { liege = root } } }
+			create_title_and_vassal_change = {
+				type = swear_fealty
+				save_scope_as = wotr_york_liege_change
+				add_claim_on_loss = no
+			}
+			scope:wotr_york_son = {
+				change_liege = {
+					liege = root
+					change = scope:wotr_york_liege_change
+				}
+			}
+			resolve_title_and_vassal_change = scope:wotr_york_liege_change
+		}
 
 		scope:wotr_york_son = {
 			set_house = house:house_york
