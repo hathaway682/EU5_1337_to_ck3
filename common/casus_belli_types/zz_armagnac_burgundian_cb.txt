@@ -13,6 +13,7 @@ armagnac_burgundian_regency_cb = {
 	on_invalidated_desc = msg_invalidate_war_title
 
 	check_attacker_inheritance_validity = no
+	check_defender_inheritance_validity = no
 	on_primary_attacker_death = inherit
 	on_primary_defender_death = inherit
 	transfer_behavior = transfer
@@ -58,15 +59,18 @@ armagnac_burgundian_regency_cb = {
 	on_declaration = {
 		set_global_variable = { name = ab_civil_war_active value = yes }
 		remove_global_variable = ab_regency_cb_unlocked
+		if = {
+			limit = { scope:attacker = { has_character_flag = ab_is_burgundian_leader } }
+			scope:war = { set_variable = { name = ab_war_attacker_side value = flag:burgundian } }
+		}
+		else = {
+			scope:war = { set_variable = { name = ab_war_attacker_side value = flag:armagnac } }
+		}
 		scope:attacker = { trigger_event = { id = armagnac_burgundian.0031 days = 1 } }
 	}
 
 	should_invalidate = {
-		OR = {
-			NOT = { exists = title:k_france.holder }
-			scope:attacker = { is_alive = no }
-			scope:defender = { is_alive = no }
-		}
+		NOT = { exists = title:k_france.holder }
 	}
 
 	on_victory = {
@@ -81,7 +85,16 @@ armagnac_burgundian_regency_cb = {
 		}
 		if = {
 			limit = {
-				scope:attacker = { has_character_flag = ab_is_burgundian_leader }
+				OR = {
+					scope:war ?= {
+						has_variable = ab_war_attacker_side
+						var:ab_war_attacker_side = flag:burgundian
+					}
+					AND = {
+						NOT = { scope:war ?= { has_variable = ab_war_attacker_side } }
+						scope:attacker = { has_character_flag = ab_is_burgundian_leader }
+					}
+				}
 			}
 			set_global_variable = { name = ab_regent_side value = flag:burgundian }
 		}
