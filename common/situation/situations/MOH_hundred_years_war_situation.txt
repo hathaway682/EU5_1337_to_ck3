@@ -94,14 +94,15 @@ moh_hundred_years_war = {
 		}
 		if = {
 			limit = { NOT = { has_variable = moh_hyw_phase_years } }
-			
+			set_variable = {
+				name = moh_hyw_phase_years
+				value = 1
+			}
 		}
 		else = {
-			situation:moh_hundred_years_war = {
-				set_variable = {
-					name = moh_hyw_phase_years
-					value = 4
-				}
+			change_variable = {
+				name = moh_hyw_phase_years
+				add = 1
 			}
 		}
 		if = {

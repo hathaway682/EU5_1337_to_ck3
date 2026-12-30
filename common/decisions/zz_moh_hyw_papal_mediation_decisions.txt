@@ -49,10 +49,19 @@ moh_hyw_request_papal_mediation_decision = {
 			}
 		}
 		custom_tooltip = {
+			text = moh_hyw_request_papal_mediation_pope_side_tt
+			NOT = {
+				moh_hyw_first_and_second_are_opposite_sides_trigger = {
+					FIRST = root
+					SECOND = faith:catholic.religious_head
+				}
+			}
+		}
+		custom_tooltip = {
 			text = moh_hyw_request_papal_mediation_phase_years_tt
 			situation:moh_hundred_years_war ?= {
 				has_variable = moh_hyw_phase_years
-				var:moh_hyw_phase_years >= 4
+				var:moh_hyw_phase_years >= 10
 			}
 		}
 		custom_tooltip = {
@@ -145,7 +154,7 @@ moh_hyw_request_papal_mediation_decision = {
 							moh_hyw_is_leader_trigger = yes
 							this != root
 						}
-						attacker_war_score < 10
+						attacker_war_score <= -25
 					}
 					AND = {
 						primary_defender = root
@@ -153,7 +162,7 @@ moh_hyw_request_papal_mediation_decision = {
 							moh_hyw_is_leader_trigger = yes
 							this != root
 						}
-						defender_war_score < 10
+						defender_war_score <= -25
 					}
 				}
 			}
