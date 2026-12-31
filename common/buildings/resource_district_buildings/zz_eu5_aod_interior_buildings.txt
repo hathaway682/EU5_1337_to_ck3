@@ -24,6 +24,15 @@ aod_tobacco_drying_sheds_1 = {
 	market_modifier = {
 		trade_good_tobacco_buy_price_mult = low_buy_price_reduction_tier_1
 	}
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = basic_resource_need
+		modifiers = {
+			province_modifier = {
+				trade_good_tobacco_production_mult = 0.05
+			}
+		}
+	}
 	on_complete = {
 	}
 	ai_value = {
@@ -63,6 +72,17 @@ aod_tobacco_drying_sheds_2 = {
 	}
 	market_modifier = {
 		trade_good_tobacco_buy_price_mult = low_buy_price_reduction_tier_2
+	}
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 2
+		modifiers = {
+			province_modifier = {
+				trade_good_tobacco_production_mult = 0.05
+			}
+		}
 	}
 	on_complete = {
 	}
@@ -104,6 +124,17 @@ aod_tobacco_drying_sheds_3 = {
 	market_modifier = {
 		trade_good_tobacco_buy_price_mult = low_buy_price_reduction_tier_3
 	}
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 3
+		modifiers = {
+			province_modifier = {
+				trade_good_tobacco_production_mult = 0.05
+			}
+		}
+	}
 	on_complete = {
 	}
 	ai_value = {
@@ -144,6 +175,17 @@ aod_tobacco_drying_sheds_4 = {
 	market_modifier = {
 		trade_good_tobacco_buy_price_mult = low_buy_price_reduction_tier_4
 	}
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 4
+		modifiers = {
+			province_modifier = {
+				trade_good_tobacco_production_mult = 0.05
+			}
+		}
+	}
 	on_complete = {
 	}
 	ai_value = {
@@ -183,6 +225,17 @@ aod_tobacco_drying_sheds_5 = {
 	}
 	market_modifier = {
 		trade_good_tobacco_buy_price_mult = low_buy_price_reduction_tier_5
+	}
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_modifier = {
+				trade_good_tobacco_production_mult = 0.05
+			}
+		}
 	}
 	on_complete = {
 	}
@@ -226,6 +279,17 @@ eu5_interior_aod_tobacco_drying_sheds_5_discovery = {
 	market_modifier = {
 		trade_good_tobacco_buy_price_mult = eu5_interior_scaled_low_buy_price_reduction_tier_5_1
 	}
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_modifier = {
+				trade_good_tobacco_production_mult = 0.05
+			}
+		}
+	}
 	on_complete = {
 	}
 	ai_value = {
@@ -267,6 +331,17 @@ eu5_interior_aod_tobacco_drying_sheds_5_reformation = {
 	}
 	market_modifier = {
 		trade_good_tobacco_buy_price_mult = eu5_interior_scaled_low_buy_price_reduction_tier_5_2
+	}
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_modifier = {
+				trade_good_tobacco_production_mult = 0.05
+			}
+		}
 	}
 	on_complete = {
 	}
@@ -310,6 +385,17 @@ eu5_interior_aod_tobacco_drying_sheds_5_absolutism = {
 	market_modifier = {
 		trade_good_tobacco_buy_price_mult = eu5_interior_scaled_low_buy_price_reduction_tier_5_3
 	}
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_modifier = {
+				trade_good_tobacco_production_mult = 0.05
+			}
+		}
+	}
 	on_complete = {
 	}
 	ai_value = {
@@ -351,6 +437,17 @@ eu5_interior_aod_tobacco_drying_sheds_5_revolutions = {
 	}
 	market_modifier = {
 		trade_good_tobacco_buy_price_mult = eu5_interior_scaled_low_buy_price_reduction_tier_5_4
+	}
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_modifier = {
+				trade_good_tobacco_production_mult = 0.05
+			}
+		}
 	}
 	on_complete = {
 	}
@@ -401,6 +498,20 @@ aod_tobacco_grinding_mortars_1 = {
 			}
 		}
 	}
+	trade_good_need = {
+		trade_good = trade_good_ceramics
+		amount = basic_resource_need
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
 	on_complete = {
 	}
 	ai_value = {
@@ -439,6 +550,22 @@ aod_tobacco_grinding_mortars_2 = {
 	}
 	trade_good_need = {
 		trade_good = trade_good_tobacco
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 2
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_ceramics
 		amount = basic_resource_need
 
 		can_be_filled_multiple_times = 2
@@ -505,6 +632,22 @@ aod_tobacco_grinding_mortars_3 = {
 			}
 		}
 	}
+	trade_good_need = {
+		trade_good = trade_good_ceramics
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 3
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
 	on_complete = {
 	}
 	ai_value = {
@@ -557,6 +700,22 @@ aod_tobacco_grinding_mortars_4 = {
 			}
 		}
 	}
+	trade_good_need = {
+		trade_good = trade_good_ceramics
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 4
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
 	on_complete = {
 	}
 	ai_value = {
@@ -595,6 +754,22 @@ aod_tobacco_grinding_mortars_5 = {
 	}
 	trade_good_need = {
 		trade_good = trade_good_tobacco
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_ceramics
 		amount = basic_resource_need
 
 		can_be_filled_multiple_times = 5
@@ -663,6 +838,22 @@ eu5_interior_aod_tobacco_grinding_mortars_5_discovery = {
 			}
 		}
 	}
+	trade_good_need = {
+		trade_good = trade_good_ceramics
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
 	on_complete = {
 	}
 	ai_value = {
@@ -703,6 +894,22 @@ eu5_interior_aod_tobacco_grinding_mortars_5_reformation = {
 	}
 	trade_good_need = {
 		trade_good = trade_good_tobacco
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_ceramics
 		amount = basic_resource_need
 
 		can_be_filled_multiple_times = 5
@@ -771,6 +978,22 @@ eu5_interior_aod_tobacco_grinding_mortars_5_absolutism = {
 			}
 		}
 	}
+	trade_good_need = {
+		trade_good = trade_good_ceramics
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
 	on_complete = {
 	}
 	ai_value = {
@@ -811,6 +1034,22 @@ eu5_interior_aod_tobacco_grinding_mortars_5_revolutions = {
 	}
 	trade_good_need = {
 		trade_good = trade_good_tobacco
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_ceramics
 		amount = basic_resource_need
 
 		can_be_filled_multiple_times = 5
@@ -874,6 +1113,34 @@ aod_tobacco_pipe_carvers_1 = {
 			}
 		}
 	}
+	trade_good_need = {
+		trade_good = trade_good_stone
+		amount = basic_resource_need
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_ceramics
+		amount = basic_resource_need
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
 	on_complete = {
 	}
 	ai_value = {
@@ -913,6 +1180,38 @@ aod_tobacco_pipe_carvers_2 = {
 	trade_good_need = {
 		trade_good = trade_good_tobacco
 		amount = luxury_resource_need
+
+		can_be_filled_multiple_times = 2
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_stone
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 2
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_ceramics
+		amount = basic_resource_need
 
 		can_be_filled_multiple_times = 2
 		modifiers = {
@@ -978,6 +1277,38 @@ aod_tobacco_pipe_carvers_3 = {
 			}
 		}
 	}
+	trade_good_need = {
+		trade_good = trade_good_stone
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 3
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_ceramics
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 3
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
 	on_complete = {
 	}
 	ai_value = {
@@ -1030,6 +1361,38 @@ aod_tobacco_pipe_carvers_4 = {
 			}
 		}
 	}
+	trade_good_need = {
+		trade_good = trade_good_stone
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 4
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_ceramics
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 4
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
 	on_complete = {
 	}
 	ai_value = {
@@ -1069,6 +1432,38 @@ aod_tobacco_pipe_carvers_5 = {
 	trade_good_need = {
 		trade_good = trade_good_tobacco
 		amount = luxury_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_stone
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_ceramics
+		amount = basic_resource_need
 
 		can_be_filled_multiple_times = 5
 		modifiers = {
@@ -1136,6 +1531,38 @@ eu5_interior_aod_tobacco_pipe_carvers_5_discovery = {
 			}
 		}
 	}
+	trade_good_need = {
+		trade_good = trade_good_stone
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_ceramics
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
 	on_complete = {
 	}
 	ai_value = {
@@ -1177,6 +1604,38 @@ eu5_interior_aod_tobacco_pipe_carvers_5_reformation = {
 	trade_good_need = {
 		trade_good = trade_good_tobacco
 		amount = luxury_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_stone
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_ceramics
+		amount = basic_resource_need
 
 		can_be_filled_multiple_times = 5
 		modifiers = {
@@ -1244,6 +1703,38 @@ eu5_interior_aod_tobacco_pipe_carvers_5_absolutism = {
 			}
 		}
 	}
+	trade_good_need = {
+		trade_good = trade_good_stone
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_ceramics
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
 	on_complete = {
 	}
 	ai_value = {
@@ -1298,6 +1789,38 @@ eu5_interior_aod_tobacco_pipe_carvers_5_revolutions = {
 			}
 		}
 	}
+	trade_good_need = {
+		trade_good = trade_good_stone
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_ceramics
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
 	on_complete = {
 	}
 	ai_value = {
@@ -1326,6 +1849,15 @@ aod_tobacco_smoke_lodges_1 = {
 	}
 	trade_good_need = {
 		trade_good = trade_good_tobacco
+		amount = basic_resource_need
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = 1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_wood
 		amount = basic_resource_need
 		modifiers = {
 			province_modifier = {
@@ -1364,6 +1896,17 @@ aod_tobacco_smoke_lodges_2 = {
 	}
 	trade_good_need = {
 		trade_good = trade_good_tobacco
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 2
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = 1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_wood
 		amount = basic_resource_need
 
 		can_be_filled_multiple_times = 2
@@ -1413,6 +1956,17 @@ aod_tobacco_smoke_lodges_3 = {
 			}
 		}
 	}
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 3
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = 1
+			}
+		}
+	}
 	on_complete = {
 	}
 	ai_value = {
@@ -1453,6 +2007,17 @@ aod_tobacco_smoke_lodges_4 = {
 			}
 		}
 	}
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 4
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = 1
+			}
+		}
+	}
 	on_complete = {
 	}
 	ai_value = {
@@ -1484,6 +2049,17 @@ aod_tobacco_smoke_lodges_5 = {
 	}
 	trade_good_need = {
 		trade_good = trade_good_tobacco
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = 1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_wood
 		amount = basic_resource_need
 
 		can_be_filled_multiple_times = 5
@@ -1535,6 +2111,17 @@ eu5_interior_aod_tobacco_smoke_lodges_5_discovery = {
 			}
 		}
 	}
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = 1
+			}
+		}
+	}
 	on_complete = {
 	}
 	ai_value = {
@@ -1568,6 +2155,17 @@ eu5_interior_aod_tobacco_smoke_lodges_5_reformation = {
 	}
 	trade_good_need = {
 		trade_good = trade_good_tobacco
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = 1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_wood
 		amount = basic_resource_need
 
 		can_be_filled_multiple_times = 5
@@ -1619,6 +2217,17 @@ eu5_interior_aod_tobacco_smoke_lodges_5_absolutism = {
 			}
 		}
 	}
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = 1
+			}
+		}
+	}
 	on_complete = {
 	}
 	ai_value = {
@@ -1652,6 +2261,17 @@ eu5_interior_aod_tobacco_smoke_lodges_5_revolutions = {
 	}
 	trade_good_need = {
 		trade_good = trade_good_tobacco
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = 1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_wood
 		amount = basic_resource_need
 
 		can_be_filled_multiple_times = 5
@@ -2076,6 +2696,20 @@ aod_cacao_metate_mills_1 = {
 			}
 		}
 	}
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = basic_resource_need
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
 	on_complete = {
 	}
 	ai_value = {
@@ -2114,6 +2748,22 @@ aod_cacao_metate_mills_2 = {
 	}
 	trade_good_need = {
 		trade_good = trade_good_cacao
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 2
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_wood
 		amount = basic_resource_need
 
 		can_be_filled_multiple_times = 2
@@ -2180,6 +2830,22 @@ aod_cacao_metate_mills_3 = {
 			}
 		}
 	}
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 3
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
 	on_complete = {
 	}
 	ai_value = {
@@ -2232,6 +2898,22 @@ aod_cacao_metate_mills_4 = {
 			}
 		}
 	}
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 4
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
 	on_complete = {
 	}
 	ai_value = {
@@ -2270,6 +2952,22 @@ aod_cacao_metate_mills_5 = {
 	}
 	trade_good_need = {
 		trade_good = trade_good_cacao
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_wood
 		amount = basic_resource_need
 
 		can_be_filled_multiple_times = 5
@@ -2338,6 +3036,22 @@ eu5_interior_aod_cacao_metate_mills_5_discovery = {
 			}
 		}
 	}
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
 	on_complete = {
 	}
 	ai_value = {
@@ -2378,6 +3092,22 @@ eu5_interior_aod_cacao_metate_mills_5_reformation = {
 	}
 	trade_good_need = {
 		trade_good = trade_good_cacao
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_wood
 		amount = basic_resource_need
 
 		can_be_filled_multiple_times = 5
@@ -2446,6 +3176,22 @@ eu5_interior_aod_cacao_metate_mills_5_absolutism = {
 			}
 		}
 	}
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
 	on_complete = {
 	}
 	ai_value = {
@@ -2486,6 +3232,22 @@ eu5_interior_aod_cacao_metate_mills_5_revolutions = {
 	}
 	trade_good_need = {
 		trade_good = trade_good_cacao
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_wood
 		amount = basic_resource_need
 
 		can_be_filled_multiple_times = 5
@@ -3008,6 +3770,33 @@ aod_cacao_frothing_stalls_1 = {
 			}
 		}
 	}
+	trade_good_need = {
+		trade_good = trade_good_chili
+		amount = basic_resource_need
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = 1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_maize
+		amount = basic_resource_need
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = 1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_honey
+		amount = basic_resource_need
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = 1
+			}
+		}
+	}
 	on_complete = {
 	}
 	ai_value = {
@@ -3039,6 +3828,39 @@ aod_cacao_frothing_stalls_2 = {
 	}
 	trade_good_need = {
 		trade_good = trade_good_cacao
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 2
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = 1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_chili
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 2
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = 1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_maize
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 2
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = 1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_honey
 		amount = basic_resource_need
 
 		can_be_filled_multiple_times = 2
@@ -3088,6 +3910,39 @@ aod_cacao_frothing_stalls_3 = {
 			}
 		}
 	}
+	trade_good_need = {
+		trade_good = trade_good_chili
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 3
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = 1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_maize
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 3
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = 1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_honey
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 3
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = 1
+			}
+		}
+	}
 	on_complete = {
 	}
 	ai_value = {
@@ -3128,6 +3983,39 @@ aod_cacao_frothing_stalls_4 = {
 			}
 		}
 	}
+	trade_good_need = {
+		trade_good = trade_good_chili
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 4
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = 1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_maize
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 4
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = 1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_honey
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 4
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = 1
+			}
+		}
+	}
 	on_complete = {
 	}
 	ai_value = {
@@ -3159,6 +4047,39 @@ aod_cacao_frothing_stalls_5 = {
 	}
 	trade_good_need = {
 		trade_good = trade_good_cacao
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = 1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_chili
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = 1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_maize
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = 1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_honey
 		amount = basic_resource_need
 
 		can_be_filled_multiple_times = 5
@@ -3210,6 +4131,39 @@ eu5_interior_aod_cacao_frothing_stalls_5_discovery = {
 			}
 		}
 	}
+	trade_good_need = {
+		trade_good = trade_good_chili
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = 1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_maize
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = 1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_honey
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = 1
+			}
+		}
+	}
 	on_complete = {
 	}
 	ai_value = {
@@ -3243,6 +4197,39 @@ eu5_interior_aod_cacao_frothing_stalls_5_reformation = {
 	}
 	trade_good_need = {
 		trade_good = trade_good_cacao
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = 1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_chili
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = 1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_maize
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = 1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_honey
 		amount = basic_resource_need
 
 		can_be_filled_multiple_times = 5
@@ -3294,6 +4281,39 @@ eu5_interior_aod_cacao_frothing_stalls_5_absolutism = {
 			}
 		}
 	}
+	trade_good_need = {
+		trade_good = trade_good_chili
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = 1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_maize
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = 1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_honey
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = 1
+			}
+		}
+	}
 	on_complete = {
 	}
 	ai_value = {
@@ -3327,6 +4347,39 @@ eu5_interior_aod_cacao_frothing_stalls_5_revolutions = {
 	}
 	trade_good_need = {
 		trade_good = trade_good_cacao
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = 1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_chili
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = 1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_maize
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = 1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_honey
 		amount = basic_resource_need
 
 		can_be_filled_multiple_times = 5
@@ -4224,6 +5277,48 @@ eu5_coffee_butter_stores_1 = {
 			}
 		}
 	}
+	trade_good_need = {
+		trade_good = trade_good_spices
+		amount = basic_resource_need
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_leather
+		amount = basic_resource_need
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_ceramics
+		amount = basic_resource_need
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
 	on_complete = {
 	}
 	ai_value = {
@@ -4263,6 +5358,54 @@ eu5_coffee_butter_stores_2 = {
 	trade_good_need = {
 		trade_good = trade_good_coffee
 		amount = luxury_resource_need
+
+		can_be_filled_multiple_times = 2
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_spices
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 2
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_leather
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 2
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_ceramics
+		amount = basic_resource_need
 
 		can_be_filled_multiple_times = 2
 		modifiers = {
@@ -4328,6 +5471,54 @@ eu5_coffee_butter_stores_3 = {
 			}
 		}
 	}
+	trade_good_need = {
+		trade_good = trade_good_spices
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 3
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_leather
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 3
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_ceramics
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 3
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
 	on_complete = {
 	}
 	ai_value = {
@@ -4380,6 +5571,54 @@ eu5_coffee_butter_stores_4 = {
 			}
 		}
 	}
+	trade_good_need = {
+		trade_good = trade_good_spices
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 4
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_leather
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 4
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_ceramics
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 4
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
 	on_complete = {
 	}
 	ai_value = {
@@ -4419,6 +5658,54 @@ eu5_coffee_butter_stores_5 = {
 	trade_good_need = {
 		trade_good = trade_good_coffee
 		amount = luxury_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_spices
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_leather
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_ceramics
+		amount = basic_resource_need
 
 		can_be_filled_multiple_times = 5
 		modifiers = {
@@ -4486,6 +5773,54 @@ eu5_interior_eu5_coffee_butter_stores_5_discovery = {
 			}
 		}
 	}
+	trade_good_need = {
+		trade_good = trade_good_spices
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_leather
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_ceramics
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
 	on_complete = {
 	}
 	ai_value = {
@@ -4527,6 +5862,54 @@ eu5_interior_eu5_coffee_butter_stores_5_reformation = {
 	trade_good_need = {
 		trade_good = trade_good_coffee
 		amount = luxury_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_spices
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_leather
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_ceramics
+		amount = basic_resource_need
 
 		can_be_filled_multiple_times = 5
 		modifiers = {
@@ -4594,6 +5977,54 @@ eu5_interior_eu5_coffee_butter_stores_5_absolutism = {
 			}
 		}
 	}
+	trade_good_need = {
+		trade_good = trade_good_spices
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_leather
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_ceramics
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
 	on_complete = {
 	}
 	ai_value = {
@@ -4648,6 +6079,54 @@ eu5_interior_eu5_coffee_butter_stores_5_revolutions = {
 			}
 		}
 	}
+	trade_good_need = {
+		trade_good = trade_good_spices
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_leather
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_ceramics
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
 	on_complete = {
 	}
 	ai_value = {
@@ -4676,6 +6155,15 @@ eu5_coffee_jebena_hearths_1 = {
 	}
 	trade_good_need = {
 		trade_good = trade_good_coffee
+		amount = basic_resource_need
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = 1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_wood
 		amount = basic_resource_need
 		modifiers = {
 			province_modifier = {
@@ -4714,6 +6202,17 @@ eu5_coffee_jebena_hearths_2 = {
 	}
 	trade_good_need = {
 		trade_good = trade_good_coffee
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 2
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = 1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_wood
 		amount = basic_resource_need
 
 		can_be_filled_multiple_times = 2
@@ -4763,6 +6262,17 @@ eu5_coffee_jebena_hearths_3 = {
 			}
 		}
 	}
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 3
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = 1
+			}
+		}
+	}
 	on_complete = {
 	}
 	ai_value = {
@@ -4803,6 +6313,17 @@ eu5_coffee_jebena_hearths_4 = {
 			}
 		}
 	}
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 4
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = 1
+			}
+		}
+	}
 	on_complete = {
 	}
 	ai_value = {
@@ -4834,6 +6355,17 @@ eu5_coffee_jebena_hearths_5 = {
 	}
 	trade_good_need = {
 		trade_good = trade_good_coffee
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = 1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_wood
 		amount = basic_resource_need
 
 		can_be_filled_multiple_times = 5
@@ -4885,6 +6417,17 @@ eu5_interior_eu5_coffee_jebena_hearths_5_discovery = {
 			}
 		}
 	}
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = 1
+			}
+		}
+	}
 	on_complete = {
 	}
 	ai_value = {
@@ -4918,6 +6461,17 @@ eu5_interior_eu5_coffee_jebena_hearths_5_reformation = {
 	}
 	trade_good_need = {
 		trade_good = trade_good_coffee
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = 1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_wood
 		amount = basic_resource_need
 
 		can_be_filled_multiple_times = 5
@@ -4969,6 +6523,17 @@ eu5_interior_eu5_coffee_jebena_hearths_5_absolutism = {
 			}
 		}
 	}
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = 1
+			}
+		}
+	}
 	on_complete = {
 	}
 	ai_value = {
@@ -5011,12 +6576,2032 @@ eu5_interior_eu5_coffee_jebena_hearths_5_revolutions = {
 			}
 		}
 	}
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = 1
+			}
+		}
+	}
 	on_complete = {
 	}
 	ai_value = {
 		base = 10
 		ai_opinion_baseline_building_modifier = { VALUE = 5 }
 		ai_resource_building_consumer_modifier = { GOOD = trade_good_coffee }
+		directive_to_build_economy_modifier = yes
+		ai_popular_opinion_need_modifier = yes
+		ai_resource_building_upgrade_modifier = { LEVEL = 5 }
+	}
+}
+
+aod_chili_drying_racks_1 = {
+	type_icon = "resource_buildings/aod_chili_buildings.dds"
+
+	construction_time = construction_time_6_months
+	can_construct_potential = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	show_disabled = yes
+	can_construct = {
+	}
+	cost_gold = resource_district_normal_tier_1_cost
+	province_modifier = {
+		trade_good_chili_production_mult = aod_crop_mult_tier_1
+	}
+	province_government_modifier = {
+		not_parameter = government_is_tribal
+		monthly_agricultural_tax = aod_interior_tax_tier_1
+	}
+	province_government_modifier = {
+		parameter = government_is_tribal
+		monthly_agricultural_tax = aod_interior_tax_tier_1_tribal
+	}
+	market_modifier = {
+		trade_good_chili_buy_price_mult = low_buy_price_reduction_tier_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = basic_resource_need
+		modifiers = {
+			province_modifier = {
+				trade_good_chili_production_mult = 0.05
+			}
+		}
+	}
+	on_complete = {
+	}
+	ai_value = {
+		base = 10
+		ai_resource_building_need_category_modifier = { GOOD = trade_good_chili CATEGORY = trade_category_comforts }
+		directive_to_build_economy_modifier = yes
+		ai_income_building_modifier = yes
+		ai_market_category_shortage_modifier = { GOOD = trade_good_chili CATEGORY = trade_category_comforts }
+		ai_resource_new_building_modifier = yes
+	}
+
+	next_building = aod_chili_drying_racks_2
+}
+
+aod_chili_drying_racks_2 = {
+
+	construction_time = construction_time_9_months
+	district_level_requirement = 2
+	can_construct_potential = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	show_disabled = yes
+	can_construct = {
+	}
+	cost_gold = resource_district_normal_tier_2_cost
+	province_modifier = {
+		trade_good_chili_production_mult = aod_crop_mult_tier_2
+	}
+	province_government_modifier = {
+		not_parameter = government_is_tribal
+		monthly_agricultural_tax = aod_interior_tax_tier_2
+	}
+	province_government_modifier = {
+		parameter = government_is_tribal
+		monthly_agricultural_tax = aod_interior_tax_tier_2_tribal
+	}
+	market_modifier = {
+		trade_good_chili_buy_price_mult = low_buy_price_reduction_tier_2
+	}
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 2
+		modifiers = {
+			province_modifier = {
+				trade_good_chili_production_mult = 0.05
+			}
+		}
+	}
+	on_complete = {
+	}
+	ai_value = {
+		base = 10
+		ai_resource_building_need_category_modifier = { GOOD = trade_good_chili CATEGORY = trade_category_comforts }
+		directive_to_build_economy_modifier = yes
+		ai_income_building_modifier = yes
+		ai_market_category_shortage_modifier = { GOOD = trade_good_chili CATEGORY = trade_category_comforts }
+		ai_resource_building_upgrade_modifier = { LEVEL = 2 }
+	}
+
+	next_building = aod_chili_drying_racks_3
+}
+
+aod_chili_drying_racks_3 = {
+
+	construction_time = construction_time_1_year
+	district_level_requirement = 5
+	can_construct_potential = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	show_disabled = yes
+	can_construct = {
+	}
+	cost_gold = resource_district_normal_tier_3_cost
+	province_modifier = {
+		trade_good_chili_production_mult = aod_crop_mult_tier_3
+	}
+	province_government_modifier = {
+		not_parameter = government_is_tribal
+		monthly_agricultural_tax = aod_interior_tax_tier_3
+	}
+	province_government_modifier = {
+		parameter = government_is_tribal
+		monthly_agricultural_tax = aod_interior_tax_tier_3_tribal
+	}
+	market_modifier = {
+		trade_good_chili_buy_price_mult = low_buy_price_reduction_tier_3
+	}
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 3
+		modifiers = {
+			province_modifier = {
+				trade_good_chili_production_mult = 0.05
+			}
+		}
+	}
+	on_complete = {
+	}
+	ai_value = {
+		base = 10
+		ai_resource_building_need_category_modifier = { GOOD = trade_good_chili CATEGORY = trade_category_comforts }
+		directive_to_build_economy_modifier = yes
+		ai_income_building_modifier = yes
+		ai_market_category_shortage_modifier = { GOOD = trade_good_chili CATEGORY = trade_category_comforts }
+		ai_resource_building_upgrade_modifier = { LEVEL = 3 }
+	}
+
+	next_building = aod_chili_drying_racks_4
+}
+
+aod_chili_drying_racks_4 = {
+
+	construction_time = construction_time_2_years
+	district_level_requirement = 5
+	can_construct_potential = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	show_disabled = yes
+	can_construct = {
+	}
+	cost_gold = resource_district_normal_tier_4_cost
+	province_modifier = {
+		trade_good_chili_production_mult = aod_crop_mult_tier_4
+	}
+	province_government_modifier = {
+		not_parameter = government_is_tribal
+		monthly_agricultural_tax = aod_interior_tax_tier_4
+	}
+	province_government_modifier = {
+		parameter = government_is_tribal
+		monthly_agricultural_tax = aod_interior_tax_tier_4_tribal
+	}
+	market_modifier = {
+		trade_good_chili_buy_price_mult = low_buy_price_reduction_tier_4
+	}
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 4
+		modifiers = {
+			province_modifier = {
+				trade_good_chili_production_mult = 0.05
+			}
+		}
+	}
+	on_complete = {
+	}
+	ai_value = {
+		base = 10
+		ai_resource_building_need_category_modifier = { GOOD = trade_good_chili CATEGORY = trade_category_comforts }
+		directive_to_build_economy_modifier = yes
+		ai_income_building_modifier = yes
+		ai_market_category_shortage_modifier = { GOOD = trade_good_chili CATEGORY = trade_category_comforts }
+		ai_resource_building_upgrade_modifier = { LEVEL = 4 }
+	}
+
+	next_building = aod_chili_drying_racks_5
+}
+
+aod_chili_drying_racks_5 = {
+
+	construction_time = construction_time_3_years
+	district_level_requirement = 9
+	can_construct_potential = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	show_disabled = yes
+	can_construct = {
+	}
+	cost_gold = resource_district_normal_tier_5_cost
+	province_modifier = {
+		trade_good_chili_production_mult = aod_crop_mult_tier_5
+	}
+	province_government_modifier = {
+		not_parameter = government_is_tribal
+		monthly_agricultural_tax = aod_interior_tax_tier_5
+	}
+	province_government_modifier = {
+		parameter = government_is_tribal
+		monthly_agricultural_tax = aod_interior_tax_tier_5_tribal
+	}
+	market_modifier = {
+		trade_good_chili_buy_price_mult = low_buy_price_reduction_tier_5
+	}
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_modifier = {
+				trade_good_chili_production_mult = 0.05
+			}
+		}
+	}
+	on_complete = {
+	}
+	ai_value = {
+		base = 10
+		ai_resource_building_need_category_modifier = { GOOD = trade_good_chili CATEGORY = trade_category_comforts }
+		directive_to_build_economy_modifier = yes
+		ai_income_building_modifier = yes
+		ai_market_category_shortage_modifier = { GOOD = trade_good_chili CATEGORY = trade_category_comforts }
+		ai_resource_building_upgrade_modifier = { LEVEL = 5 }
+	}
+
+	next_building = eu5_interior_aod_chili_drying_racks_5_discovery
+}
+
+eu5_interior_aod_chili_drying_racks_5_discovery = {
+	type_icon = "resource_buildings/aod_chili_buildings.dds"
+
+	construction_time = construction_time_3_years
+	district_level_requirement = 11
+	can_construct_potential = {
+	}
+	can_construct_showing_failures_only = {
+		culture = { has_innovation = innovation_eu5_new_world_crops }
+	}
+	show_disabled = yes
+	can_construct = {
+	}
+	cost_gold = eu5_interior_scaled_resource_district_normal_tier_5_cost_1
+	province_modifier = {
+		trade_good_chili_production_mult = eu5_interior_scaled_aod_crop_mult_tier_5_1
+	}
+	province_government_modifier = {
+		not_parameter = government_is_tribal
+		monthly_agricultural_tax = eu5_interior_scaled_aod_interior_tax_tier_5_1
+	}
+	province_government_modifier = {
+		parameter = government_is_tribal
+		monthly_agricultural_tax = eu5_interior_scaled_aod_interior_tax_tier_5_tribal_1
+	}
+	market_modifier = {
+		trade_good_chili_buy_price_mult = eu5_interior_scaled_low_buy_price_reduction_tier_5_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_modifier = {
+				trade_good_chili_production_mult = 0.05
+			}
+		}
+	}
+	on_complete = {
+	}
+	ai_value = {
+		base = 10
+		ai_resource_building_need_category_modifier = { GOOD = trade_good_chili CATEGORY = trade_category_comforts }
+		directive_to_build_economy_modifier = yes
+		ai_income_building_modifier = yes
+		ai_market_category_shortage_modifier = { GOOD = trade_good_chili CATEGORY = trade_category_comforts }
+		ai_resource_building_upgrade_modifier = { LEVEL = 5 }
+	}
+
+	next_building = eu5_interior_aod_chili_drying_racks_5_reformation
+}
+
+eu5_interior_aod_chili_drying_racks_5_reformation = {
+	type_icon = "resource_buildings/aod_chili_buildings.dds"
+
+	construction_time = construction_time_3_years
+	district_level_requirement = 12
+	can_construct_potential = {
+	}
+	can_construct_showing_failures_only = {
+		culture = { has_innovation = innovation_eu5_food_advance_reformation }
+	}
+	show_disabled = yes
+	can_construct = {
+	}
+	cost_gold = eu5_interior_scaled_resource_district_normal_tier_5_cost_2
+	province_modifier = {
+		trade_good_chili_production_mult = eu5_interior_scaled_aod_crop_mult_tier_5_2
+	}
+	province_government_modifier = {
+		not_parameter = government_is_tribal
+		monthly_agricultural_tax = eu5_interior_scaled_aod_interior_tax_tier_5_2
+	}
+	province_government_modifier = {
+		parameter = government_is_tribal
+		monthly_agricultural_tax = eu5_interior_scaled_aod_interior_tax_tier_5_tribal_2
+	}
+	market_modifier = {
+		trade_good_chili_buy_price_mult = eu5_interior_scaled_low_buy_price_reduction_tier_5_2
+	}
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_modifier = {
+				trade_good_chili_production_mult = 0.05
+			}
+		}
+	}
+	on_complete = {
+	}
+	ai_value = {
+		base = 10
+		ai_resource_building_need_category_modifier = { GOOD = trade_good_chili CATEGORY = trade_category_comforts }
+		directive_to_build_economy_modifier = yes
+		ai_income_building_modifier = yes
+		ai_market_category_shortage_modifier = { GOOD = trade_good_chili CATEGORY = trade_category_comforts }
+		ai_resource_building_upgrade_modifier = { LEVEL = 5 }
+	}
+
+	next_building = eu5_interior_aod_chili_drying_racks_5_absolutism
+}
+
+eu5_interior_aod_chili_drying_racks_5_absolutism = {
+	type_icon = "resource_buildings/aod_chili_buildings.dds"
+
+	construction_time = construction_time_3_years
+	district_level_requirement = 13
+	can_construct_potential = {
+	}
+	can_construct_showing_failures_only = {
+		culture = { has_innovation = innovation_eu5_food_advance_absolutism }
+	}
+	show_disabled = yes
+	can_construct = {
+	}
+	cost_gold = eu5_interior_scaled_resource_district_normal_tier_5_cost_3
+	province_modifier = {
+		trade_good_chili_production_mult = eu5_interior_scaled_aod_crop_mult_tier_5_3
+	}
+	province_government_modifier = {
+		not_parameter = government_is_tribal
+		monthly_agricultural_tax = eu5_interior_scaled_aod_interior_tax_tier_5_3
+	}
+	province_government_modifier = {
+		parameter = government_is_tribal
+		monthly_agricultural_tax = eu5_interior_scaled_aod_interior_tax_tier_5_tribal_3
+	}
+	market_modifier = {
+		trade_good_chili_buy_price_mult = eu5_interior_scaled_low_buy_price_reduction_tier_5_3
+	}
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_modifier = {
+				trade_good_chili_production_mult = 0.05
+			}
+		}
+	}
+	on_complete = {
+	}
+	ai_value = {
+		base = 10
+		ai_resource_building_need_category_modifier = { GOOD = trade_good_chili CATEGORY = trade_category_comforts }
+		directive_to_build_economy_modifier = yes
+		ai_income_building_modifier = yes
+		ai_market_category_shortage_modifier = { GOOD = trade_good_chili CATEGORY = trade_category_comforts }
+		ai_resource_building_upgrade_modifier = { LEVEL = 5 }
+	}
+
+	next_building = eu5_interior_aod_chili_drying_racks_5_revolutions
+}
+
+eu5_interior_aod_chili_drying_racks_5_revolutions = {
+	type_icon = "resource_buildings/aod_chili_buildings.dds"
+
+	construction_time = construction_time_3_years
+	district_level_requirement = 14
+	can_construct_potential = {
+	}
+	can_construct_showing_failures_only = {
+		culture = { has_innovation = innovation_eu5_rotherham_plough }
+	}
+	show_disabled = yes
+	can_construct = {
+	}
+	cost_gold = eu5_interior_scaled_resource_district_normal_tier_5_cost_4
+	province_modifier = {
+		trade_good_chili_production_mult = eu5_interior_scaled_aod_crop_mult_tier_5_4
+	}
+	province_government_modifier = {
+		not_parameter = government_is_tribal
+		monthly_agricultural_tax = eu5_interior_scaled_aod_interior_tax_tier_5_4
+	}
+	province_government_modifier = {
+		parameter = government_is_tribal
+		monthly_agricultural_tax = eu5_interior_scaled_aod_interior_tax_tier_5_tribal_4
+	}
+	market_modifier = {
+		trade_good_chili_buy_price_mult = eu5_interior_scaled_low_buy_price_reduction_tier_5_4
+	}
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_modifier = {
+				trade_good_chili_production_mult = 0.05
+			}
+		}
+	}
+	on_complete = {
+	}
+	ai_value = {
+		base = 10
+		ai_resource_building_need_category_modifier = { GOOD = trade_good_chili CATEGORY = trade_category_comforts }
+		directive_to_build_economy_modifier = yes
+		ai_income_building_modifier = yes
+		ai_market_category_shortage_modifier = { GOOD = trade_good_chili CATEGORY = trade_category_comforts }
+		ai_resource_building_upgrade_modifier = { LEVEL = 5 }
+	}
+}
+
+aod_chili_grinding_mills_1 = {
+	type_icon = "resource_buildings/compound_powder_grinder.dds"
+
+	construction_time = construction_time_6_months
+	can_construct_potential = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	show_disabled = yes
+	can_construct = {
+	}
+	cost_gold = resource_district_normal_tier_1_cost
+	province_government_modifier = {
+		not_parameter = government_is_tribal
+		monthly_artisan_tax = aod_interior_tax_tier_1
+	}
+	province_government_modifier = {
+		parameter = government_is_tribal
+		monthly_artisan_tax = aod_interior_tax_tier_1_tribal
+	}
+	market_modifier = {
+		trade_good_chili_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_chili
+		amount = basic_resource_need
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = basic_resource_need
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_salt
+		amount = basic_resource_need
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_ceramics
+		amount = basic_resource_need
+		can_be_filled_multiple_times = 0
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
+	on_complete = {
+	}
+	ai_value = {
+		base = 10
+		ai_resource_building_consumer_category_modifier = { GOOD = trade_good_chili CATEGORY = trade_category_comforts }
+		directive_to_build_economy_modifier = yes
+		ai_income_production_building_modifier = yes
+		ai_resource_new_building_modifier = yes
+	}
+
+	next_building = aod_chili_grinding_mills_2
+}
+
+aod_chili_grinding_mills_2 = {
+
+	construction_time = construction_time_9_months
+	district_level_requirement = 2
+	can_construct_potential = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	show_disabled = yes
+	can_construct = {
+	}
+	cost_gold = resource_district_normal_tier_2_cost
+	province_government_modifier = {
+		not_parameter = government_is_tribal
+		monthly_artisan_tax = aod_interior_tax_tier_2
+	}
+	province_government_modifier = {
+		parameter = government_is_tribal
+		monthly_artisan_tax = aod_interior_tax_tier_2_tribal
+	}
+	market_modifier = {
+		trade_good_chili_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_chili
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 2
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 2
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_salt
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 2
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_ceramics
+		amount = basic_resource_need
+		can_be_filled_multiple_times = 0
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
+	on_complete = {
+	}
+	ai_value = {
+		base = 10
+		ai_resource_building_consumer_category_modifier = { GOOD = trade_good_chili CATEGORY = trade_category_comforts }
+		directive_to_build_economy_modifier = yes
+		ai_income_production_building_modifier = yes
+		ai_resource_building_upgrade_modifier = { LEVEL = 2 }
+	}
+
+	next_building = aod_chili_grinding_mills_3
+}
+
+aod_chili_grinding_mills_3 = {
+
+	construction_time = construction_time_1_year
+	district_level_requirement = 5
+	can_construct_potential = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	show_disabled = yes
+	can_construct = {
+	}
+	cost_gold = resource_district_normal_tier_3_cost
+	province_government_modifier = {
+		not_parameter = government_is_tribal
+		monthly_artisan_tax = aod_interior_tax_tier_3
+	}
+	province_government_modifier = {
+		parameter = government_is_tribal
+		monthly_artisan_tax = aod_interior_tax_tier_3_tribal
+	}
+	market_modifier = {
+		trade_good_chili_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_chili
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 3
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 3
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_salt
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 3
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_ceramics
+		amount = basic_resource_need
+		can_be_filled_multiple_times = 0
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
+	on_complete = {
+	}
+	ai_value = {
+		base = 10
+		ai_resource_building_consumer_category_modifier = { GOOD = trade_good_chili CATEGORY = trade_category_comforts }
+		directive_to_build_economy_modifier = yes
+		ai_income_production_building_modifier = yes
+		ai_resource_building_upgrade_modifier = { LEVEL = 3 }
+	}
+
+	next_building = aod_chili_grinding_mills_4
+}
+
+aod_chili_grinding_mills_4 = {
+
+	construction_time = construction_time_2_years
+	district_level_requirement = 5
+	can_construct_potential = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	show_disabled = yes
+	can_construct = {
+	}
+	cost_gold = resource_district_normal_tier_4_cost
+	province_government_modifier = {
+		not_parameter = government_is_tribal
+		monthly_artisan_tax = aod_interior_tax_tier_4
+	}
+	province_government_modifier = {
+		parameter = government_is_tribal
+		monthly_artisan_tax = aod_interior_tax_tier_4_tribal
+	}
+	market_modifier = {
+		trade_good_chili_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_chili
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 4
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 4
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_salt
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 4
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_ceramics
+		amount = basic_resource_need
+		can_be_filled_multiple_times = 0
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
+	on_complete = {
+	}
+	ai_value = {
+		base = 10
+		ai_resource_building_consumer_category_modifier = { GOOD = trade_good_chili CATEGORY = trade_category_comforts }
+		directive_to_build_economy_modifier = yes
+		ai_income_production_building_modifier = yes
+		ai_resource_building_upgrade_modifier = { LEVEL = 4 }
+	}
+
+	next_building = aod_chili_grinding_mills_5
+}
+
+aod_chili_grinding_mills_5 = {
+
+	construction_time = construction_time_3_years
+	district_level_requirement = 9
+	can_construct_potential = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	show_disabled = yes
+	can_construct = {
+	}
+	cost_gold = resource_district_normal_tier_5_cost
+	province_government_modifier = {
+		not_parameter = government_is_tribal
+		monthly_artisan_tax = aod_interior_tax_tier_5
+	}
+	province_government_modifier = {
+		parameter = government_is_tribal
+		monthly_artisan_tax = aod_interior_tax_tier_5_tribal
+	}
+	market_modifier = {
+		trade_good_chili_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_chili
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_salt
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_ceramics
+		amount = basic_resource_need
+		can_be_filled_multiple_times = 0
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
+	on_complete = {
+	}
+	ai_value = {
+		base = 10
+		ai_resource_building_consumer_category_modifier = { GOOD = trade_good_chili CATEGORY = trade_category_comforts }
+		directive_to_build_economy_modifier = yes
+		ai_income_production_building_modifier = yes
+		ai_resource_building_upgrade_modifier = { LEVEL = 5 }
+	}
+
+	next_building = eu5_interior_aod_chili_grinding_mills_5_discovery
+}
+
+eu5_interior_aod_chili_grinding_mills_5_discovery = {
+	type_icon = "resource_buildings/compound_powder_grinder.dds"
+
+	construction_time = construction_time_3_years
+	district_level_requirement = 11
+	can_construct_potential = {
+	}
+	can_construct_showing_failures_only = {
+		culture = { has_innovation = innovation_eu5_new_world_crops }
+	}
+	show_disabled = yes
+	can_construct = {
+	}
+	cost_gold = eu5_interior_scaled_resource_district_normal_tier_5_cost_1
+	province_government_modifier = {
+		not_parameter = government_is_tribal
+		monthly_artisan_tax = eu5_interior_scaled_aod_interior_tax_tier_5_1
+	}
+	province_government_modifier = {
+		parameter = government_is_tribal
+		monthly_artisan_tax = eu5_interior_scaled_aod_interior_tax_tier_5_tribal_1
+	}
+	market_modifier = {
+		trade_good_chili_sell_price_mult = eu5_interior_scaled_price_basic_building_1_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_chili
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_salt
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_ceramics
+		amount = basic_resource_need
+		can_be_filled_multiple_times = 0
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
+	on_complete = {
+	}
+	ai_value = {
+		base = 10
+		ai_resource_building_consumer_category_modifier = { GOOD = trade_good_chili CATEGORY = trade_category_comforts }
+		directive_to_build_economy_modifier = yes
+		ai_income_production_building_modifier = yes
+		ai_resource_building_upgrade_modifier = { LEVEL = 5 }
+	}
+
+	next_building = eu5_interior_aod_chili_grinding_mills_5_reformation
+}
+
+eu5_interior_aod_chili_grinding_mills_5_reformation = {
+	type_icon = "resource_buildings/compound_powder_grinder.dds"
+
+	construction_time = construction_time_3_years
+	district_level_requirement = 12
+	can_construct_potential = {
+	}
+	can_construct_showing_failures_only = {
+		culture = { has_innovation = innovation_eu5_food_advance_reformation }
+	}
+	show_disabled = yes
+	can_construct = {
+	}
+	cost_gold = eu5_interior_scaled_resource_district_normal_tier_5_cost_2
+	province_government_modifier = {
+		not_parameter = government_is_tribal
+		monthly_artisan_tax = eu5_interior_scaled_aod_interior_tax_tier_5_2
+	}
+	province_government_modifier = {
+		parameter = government_is_tribal
+		monthly_artisan_tax = eu5_interior_scaled_aod_interior_tax_tier_5_tribal_2
+	}
+	market_modifier = {
+		trade_good_chili_sell_price_mult = eu5_interior_scaled_price_basic_building_1_2
+	}
+	trade_good_need = {
+		trade_good = trade_good_chili
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_salt
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_ceramics
+		amount = basic_resource_need
+		can_be_filled_multiple_times = 0
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
+	on_complete = {
+	}
+	ai_value = {
+		base = 10
+		ai_resource_building_consumer_category_modifier = { GOOD = trade_good_chili CATEGORY = trade_category_comforts }
+		directive_to_build_economy_modifier = yes
+		ai_income_production_building_modifier = yes
+		ai_resource_building_upgrade_modifier = { LEVEL = 5 }
+	}
+
+	next_building = eu5_interior_aod_chili_grinding_mills_5_absolutism
+}
+
+eu5_interior_aod_chili_grinding_mills_5_absolutism = {
+	type_icon = "resource_buildings/compound_powder_grinder.dds"
+
+	construction_time = construction_time_3_years
+	district_level_requirement = 13
+	can_construct_potential = {
+	}
+	can_construct_showing_failures_only = {
+		culture = { has_innovation = innovation_eu5_food_advance_absolutism }
+	}
+	show_disabled = yes
+	can_construct = {
+	}
+	cost_gold = eu5_interior_scaled_resource_district_normal_tier_5_cost_3
+	province_government_modifier = {
+		not_parameter = government_is_tribal
+		monthly_artisan_tax = eu5_interior_scaled_aod_interior_tax_tier_5_3
+	}
+	province_government_modifier = {
+		parameter = government_is_tribal
+		monthly_artisan_tax = eu5_interior_scaled_aod_interior_tax_tier_5_tribal_3
+	}
+	market_modifier = {
+		trade_good_chili_sell_price_mult = eu5_interior_scaled_price_basic_building_1_3
+	}
+	trade_good_need = {
+		trade_good = trade_good_chili
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_salt
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_ceramics
+		amount = basic_resource_need
+		can_be_filled_multiple_times = 0
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
+	on_complete = {
+	}
+	ai_value = {
+		base = 10
+		ai_resource_building_consumer_category_modifier = { GOOD = trade_good_chili CATEGORY = trade_category_comforts }
+		directive_to_build_economy_modifier = yes
+		ai_income_production_building_modifier = yes
+		ai_resource_building_upgrade_modifier = { LEVEL = 5 }
+	}
+
+	next_building = eu5_interior_aod_chili_grinding_mills_5_revolutions
+}
+
+eu5_interior_aod_chili_grinding_mills_5_revolutions = {
+	type_icon = "resource_buildings/compound_powder_grinder.dds"
+
+	construction_time = construction_time_3_years
+	district_level_requirement = 14
+	can_construct_potential = {
+	}
+	can_construct_showing_failures_only = {
+		culture = { has_innovation = innovation_eu5_rotherham_plough }
+	}
+	show_disabled = yes
+	can_construct = {
+	}
+	cost_gold = eu5_interior_scaled_resource_district_normal_tier_5_cost_4
+	province_government_modifier = {
+		not_parameter = government_is_tribal
+		monthly_artisan_tax = eu5_interior_scaled_aod_interior_tax_tier_5_4
+	}
+	province_government_modifier = {
+		parameter = government_is_tribal
+		monthly_artisan_tax = eu5_interior_scaled_aod_interior_tax_tier_5_tribal_4
+	}
+	market_modifier = {
+		trade_good_chili_sell_price_mult = eu5_interior_scaled_price_basic_building_1_4
+	}
+	trade_good_need = {
+		trade_good = trade_good_chili
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_salt
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_ceramics
+		amount = basic_resource_need
+		can_be_filled_multiple_times = 0
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = aod_interior_tax_per_need_tribal
+			}
+		}
+	}
+	on_complete = {
+	}
+	ai_value = {
+		base = 10
+		ai_resource_building_consumer_category_modifier = { GOOD = trade_good_chili CATEGORY = trade_category_comforts }
+		directive_to_build_economy_modifier = yes
+		ai_income_production_building_modifier = yes
+		ai_resource_building_upgrade_modifier = { LEVEL = 5 }
+	}
+}
+
+aod_chili_spice_stalls_1 = {
+	type_icon = "resource_buildings/tea_stalls.dds"
+
+	construction_time = construction_time_6_months
+	can_construct_potential = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	show_disabled = yes
+	can_construct = {
+	}
+	cost_gold = resource_district_normal_tier_1_cost
+	province_modifier = {
+		popular_opinion_add = aod_opinion_tier_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_chili
+		amount = basic_resource_need
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = 1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_legumes
+		amount = basic_resource_need
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = 1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_meat
+		amount = basic_resource_need
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = 1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_maize
+		amount = basic_resource_need
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = 1
+			}
+		}
+	}
+	on_complete = {
+	}
+	ai_value = {
+		base = 10
+		ai_opinion_baseline_building_modifier = { VALUE = 5 }
+		ai_resource_building_consumer_category_modifier = { GOOD = trade_good_chili CATEGORY = trade_category_comforts }
+		directive_to_build_economy_modifier = yes
+		ai_popular_opinion_need_modifier = yes
+		ai_resource_new_building_modifier = yes
+	}
+
+	next_building = aod_chili_spice_stalls_2
+}
+
+aod_chili_spice_stalls_2 = {
+
+	construction_time = construction_time_9_months
+	district_level_requirement = 2
+	can_construct_potential = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	show_disabled = yes
+	can_construct = {
+	}
+	cost_gold = resource_district_normal_tier_2_cost
+	province_modifier = {
+		popular_opinion_add = aod_opinion_tier_2
+	}
+	trade_good_need = {
+		trade_good = trade_good_chili
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 2
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = 1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_legumes
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 2
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = 1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_meat
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 2
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = 1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_maize
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 2
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = 1
+			}
+		}
+	}
+	on_complete = {
+	}
+	ai_value = {
+		base = 10
+		ai_opinion_baseline_building_modifier = { VALUE = 5 }
+		ai_resource_building_consumer_category_modifier = { GOOD = trade_good_chili CATEGORY = trade_category_comforts }
+		directive_to_build_economy_modifier = yes
+		ai_popular_opinion_need_modifier = yes
+		ai_resource_building_upgrade_modifier = { LEVEL = 2 }
+	}
+
+	next_building = aod_chili_spice_stalls_3
+}
+
+aod_chili_spice_stalls_3 = {
+
+	construction_time = construction_time_1_year
+	district_level_requirement = 5
+	can_construct_potential = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	show_disabled = yes
+	can_construct = {
+	}
+	cost_gold = resource_district_normal_tier_3_cost
+	province_modifier = {
+		popular_opinion_add = aod_opinion_tier_3
+	}
+	trade_good_need = {
+		trade_good = trade_good_chili
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 3
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = 1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_legumes
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 3
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = 1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_meat
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 3
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = 1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_maize
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 3
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = 1
+			}
+		}
+	}
+	on_complete = {
+	}
+	ai_value = {
+		base = 10
+		ai_opinion_baseline_building_modifier = { VALUE = 5 }
+		ai_resource_building_consumer_category_modifier = { GOOD = trade_good_chili CATEGORY = trade_category_comforts }
+		directive_to_build_economy_modifier = yes
+		ai_popular_opinion_need_modifier = yes
+		ai_resource_building_upgrade_modifier = { LEVEL = 3 }
+	}
+
+	next_building = aod_chili_spice_stalls_4
+}
+
+aod_chili_spice_stalls_4 = {
+
+	construction_time = construction_time_2_years
+	district_level_requirement = 5
+	can_construct_potential = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	show_disabled = yes
+	can_construct = {
+	}
+	cost_gold = resource_district_normal_tier_4_cost
+	province_modifier = {
+		popular_opinion_add = aod_opinion_tier_4
+	}
+	trade_good_need = {
+		trade_good = trade_good_chili
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 4
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = 1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_legumes
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 4
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = 1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_meat
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 4
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = 1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_maize
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 4
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = 1
+			}
+		}
+	}
+	on_complete = {
+	}
+	ai_value = {
+		base = 10
+		ai_opinion_baseline_building_modifier = { VALUE = 5 }
+		ai_resource_building_consumer_category_modifier = { GOOD = trade_good_chili CATEGORY = trade_category_comforts }
+		directive_to_build_economy_modifier = yes
+		ai_popular_opinion_need_modifier = yes
+		ai_resource_building_upgrade_modifier = { LEVEL = 4 }
+	}
+
+	next_building = aod_chili_spice_stalls_5
+}
+
+aod_chili_spice_stalls_5 = {
+
+	construction_time = construction_time_3_years
+	district_level_requirement = 9
+	can_construct_potential = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	show_disabled = yes
+	can_construct = {
+	}
+	cost_gold = resource_district_normal_tier_5_cost
+	province_modifier = {
+		popular_opinion_add = aod_opinion_tier_5
+	}
+	trade_good_need = {
+		trade_good = trade_good_chili
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = 1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_legumes
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = 1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_meat
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = 1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_maize
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = 1
+			}
+		}
+	}
+	on_complete = {
+	}
+	ai_value = {
+		base = 10
+		ai_opinion_baseline_building_modifier = { VALUE = 5 }
+		ai_resource_building_consumer_category_modifier = { GOOD = trade_good_chili CATEGORY = trade_category_comforts }
+		directive_to_build_economy_modifier = yes
+		ai_popular_opinion_need_modifier = yes
+		ai_resource_building_upgrade_modifier = { LEVEL = 5 }
+	}
+
+	next_building = eu5_interior_aod_chili_spice_stalls_5_discovery
+}
+
+eu5_interior_aod_chili_spice_stalls_5_discovery = {
+	type_icon = "resource_buildings/tea_stalls.dds"
+
+	construction_time = construction_time_3_years
+	district_level_requirement = 11
+	can_construct_potential = {
+	}
+	can_construct_showing_failures_only = {
+		culture = { has_innovation = innovation_eu5_new_world_crops }
+	}
+	show_disabled = yes
+	can_construct = {
+	}
+	cost_gold = eu5_interior_scaled_resource_district_normal_tier_5_cost_1
+	province_modifier = {
+		popular_opinion_add = eu5_interior_scaled_aod_opinion_tier_5_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_chili
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = 1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_legumes
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = 1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_meat
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = 1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_maize
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = 1
+			}
+		}
+	}
+	on_complete = {
+	}
+	ai_value = {
+		base = 10
+		ai_opinion_baseline_building_modifier = { VALUE = 5 }
+		ai_resource_building_consumer_category_modifier = { GOOD = trade_good_chili CATEGORY = trade_category_comforts }
+		directive_to_build_economy_modifier = yes
+		ai_popular_opinion_need_modifier = yes
+		ai_resource_building_upgrade_modifier = { LEVEL = 5 }
+	}
+
+	next_building = eu5_interior_aod_chili_spice_stalls_5_reformation
+}
+
+eu5_interior_aod_chili_spice_stalls_5_reformation = {
+	type_icon = "resource_buildings/tea_stalls.dds"
+
+	construction_time = construction_time_3_years
+	district_level_requirement = 12
+	can_construct_potential = {
+	}
+	can_construct_showing_failures_only = {
+		culture = { has_innovation = innovation_eu5_food_advance_reformation }
+	}
+	show_disabled = yes
+	can_construct = {
+	}
+	cost_gold = eu5_interior_scaled_resource_district_normal_tier_5_cost_2
+	province_modifier = {
+		popular_opinion_add = eu5_interior_scaled_aod_opinion_tier_5_2
+	}
+	trade_good_need = {
+		trade_good = trade_good_chili
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = 1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_legumes
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = 1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_meat
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = 1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_maize
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = 1
+			}
+		}
+	}
+	on_complete = {
+	}
+	ai_value = {
+		base = 10
+		ai_opinion_baseline_building_modifier = { VALUE = 5 }
+		ai_resource_building_consumer_category_modifier = { GOOD = trade_good_chili CATEGORY = trade_category_comforts }
+		directive_to_build_economy_modifier = yes
+		ai_popular_opinion_need_modifier = yes
+		ai_resource_building_upgrade_modifier = { LEVEL = 5 }
+	}
+
+	next_building = eu5_interior_aod_chili_spice_stalls_5_absolutism
+}
+
+eu5_interior_aod_chili_spice_stalls_5_absolutism = {
+	type_icon = "resource_buildings/tea_stalls.dds"
+
+	construction_time = construction_time_3_years
+	district_level_requirement = 13
+	can_construct_potential = {
+	}
+	can_construct_showing_failures_only = {
+		culture = { has_innovation = innovation_eu5_food_advance_absolutism }
+	}
+	show_disabled = yes
+	can_construct = {
+	}
+	cost_gold = eu5_interior_scaled_resource_district_normal_tier_5_cost_3
+	province_modifier = {
+		popular_opinion_add = eu5_interior_scaled_aod_opinion_tier_5_3
+	}
+	trade_good_need = {
+		trade_good = trade_good_chili
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = 1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_legumes
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = 1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_meat
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = 1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_maize
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = 1
+			}
+		}
+	}
+	on_complete = {
+	}
+	ai_value = {
+		base = 10
+		ai_opinion_baseline_building_modifier = { VALUE = 5 }
+		ai_resource_building_consumer_category_modifier = { GOOD = trade_good_chili CATEGORY = trade_category_comforts }
+		directive_to_build_economy_modifier = yes
+		ai_popular_opinion_need_modifier = yes
+		ai_resource_building_upgrade_modifier = { LEVEL = 5 }
+	}
+
+	next_building = eu5_interior_aod_chili_spice_stalls_5_revolutions
+}
+
+eu5_interior_aod_chili_spice_stalls_5_revolutions = {
+	type_icon = "resource_buildings/tea_stalls.dds"
+
+	construction_time = construction_time_3_years
+	district_level_requirement = 14
+	can_construct_potential = {
+	}
+	can_construct_showing_failures_only = {
+		culture = { has_innovation = innovation_eu5_rotherham_plough }
+	}
+	show_disabled = yes
+	can_construct = {
+	}
+	cost_gold = eu5_interior_scaled_resource_district_normal_tier_5_cost_4
+	province_modifier = {
+		popular_opinion_add = eu5_interior_scaled_aod_opinion_tier_5_4
+	}
+	trade_good_need = {
+		trade_good = trade_good_chili
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = 1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_legumes
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = 1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_meat
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = 1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_maize
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = 1
+			}
+		}
+	}
+	on_complete = {
+	}
+	ai_value = {
+		base = 10
+		ai_opinion_baseline_building_modifier = { VALUE = 5 }
+		ai_resource_building_consumer_category_modifier = { GOOD = trade_good_chili CATEGORY = trade_category_comforts }
 		directive_to_build_economy_modifier = yes
 		ai_popular_opinion_need_modifier = yes
 		ai_resource_building_upgrade_modifier = { LEVEL = 5 }
