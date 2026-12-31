@@ -1,0 +1,285 @@
+﻿# Columbian Exchange American Smallpox epidemic (counterpart to Old World Black Death).
+
+eu5_columbian_smallpox = {
+	trait = smallpox
+	color = { 138 22 40 }
+	priority = 5
+
+	shader_data = {
+		strength = 0.85
+		edge_fade = 0.35
+		tile_multiplier = 0.005
+		texture_index = 0
+		channel = red
+	}
+
+	name = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { outbreak_intensity = apocalyptic }
+				desc = epidemic_eu5_columbian_smallpox_apocalyptic
+			}
+			desc = epidemic_eu5_columbian_smallpox_major
+		}
+	}
+
+	on_start = {
+		epidemic_outbreak_legitimacy_effect = { PROVINCE = root.outbreak_province }
+		if = {
+			limit = {
+				NOT = { has_global_variable = eu5_columbian_smallpox_story_started }
+			}
+			set_global_variable = eu5_columbian_smallpox_story_started
+			set_global_variable = {
+				name = eu5_columbian_smallpox_active
+				value = root
+			}
+			outbreak_province.county.holder ?= {
+				if = {
+					limit = {
+						NOT = { any_owned_story = { type = story_eu5_columbian_smallpox } }
+					}
+					create_story = story_eu5_columbian_smallpox
+				}
+			}
+		}
+	}
+
+	on_end = {
+		if = {
+			limit = {
+				has_global_variable = eu5_columbian_smallpox_active
+				global_var:eu5_columbian_smallpox_active = root
+			}
+			remove_global_variable = eu5_columbian_smallpox_active
+		}
+	}
+
+	on_monthly = {
+		if = {
+			limit = { exists = situation:columbian_exchange }
+			trigger_event = {
+				on_action = eu5_columbian_smallpox_monthly_pulse
+			}
+		}
+	}
+
+	character_infection_chance = {
+		value = character_infection_chance_default_value
+		multiply = 0.08
+		if = {
+			limit = {
+				culture = { eu5_is_native_american_culture_trigger = yes }
+			}
+			multiply = 1.75
+		}
+		else_if = {
+			limit = {
+				culture = { eu5_is_old_world_culture_trigger = yes }
+			}
+			multiply = 0.35
+		}
+		if = {
+			limit = {
+				has_character_modifier = eu5_columbian_smallpox_survivor_modifier
+			}
+			multiply = 0.05
+		}
+	}
+
+	can_infect_character = {
+		can_contract_disease_trigger = { DISEASE = smallpox }
+		immune_to_epidemic = { EPIDEMIC = scope:epidemic }
+		NOT = { government_has_flag = government_is_wilderness }
+	}
+
+	on_character_infected = {
+		contract_disease_notify_effect = { DISEASE = smallpox }
+		if = {
+			limit = {
+				is_commanding_army = yes
+				capital_province ?= { geographical_region = eu5_continent_america }
+			}
+			trigger_event = eu5_columbian_smallpox.0005
+		}
+	}
+
+	infection_levels = {
+		10 = {
+			province_modifier = {
+				all_tax_mult = -0.15
+				province_size_baseline_add = -60
+				monthly_province_size_change_when_above_baseline_add = -5
+				monthly_control_change_when_above_baseline_add = -0.5
+				prosperity_decline = -3
+				levy_reinforcement_rate = -0.35
+				levy_size = -0.25
+				supply_limit_mult = -0.25
+				popular_opinion_add = -10
+				epidemic_travel_danger = 25
+			}
+			county_modifier = {
+				control_baseline_add = -10
+			}
+		}
+		50 = {
+			province_modifier = {
+				all_tax_mult = -0.35
+				province_size_baseline_add = -120
+				monthly_province_size_change_when_above_baseline_add = -9
+				monthly_control_change_when_above_baseline_add = -0.8
+				prosperity_decline = -6
+				levy_reinforcement_rate = -0.6
+				levy_size = -0.45
+				supply_limit_mult = -0.5
+				popular_opinion_add = -20
+				epidemic_travel_danger = 45
+			}
+			county_modifier = {
+				control_baseline_add = -20
+			}
+		}
+		80 = {
+			province_modifier = {
+				all_tax_mult = -0.6
+				province_size_baseline_add = -180
+				monthly_province_size_change_when_above_baseline_add = -14
+				monthly_control_change_when_above_baseline_add = -1.0
+				prosperity_decline = -9
+				levy_reinforcement_rate = -1
+				levy_size = -0.6
+				supply_limit_mult = -0.8
+				popular_opinion_add = -30
+				epidemic_travel_danger = 65
+			}
+			county_modifier = {
+				control_baseline_add = -30
+			}
+		}
+	}
+
+	outbreak_intensities = {
+		minor = {
+			outbreak_chance = { value = 0 }
+			spread_chance = {
+				value = spread_chance_epidemics_default_value
+				multiply = spread_chance_epidemics_mult_value
+				if = {
+					limit = { NOT = { geographical_region = eu5_continent_america } }
+					multiply = 0
+				}
+			}
+			max_provinces = { 45 90 }
+			infection_duration = { months = { 8 14 } }
+			infection_progress_duration = { days = { 30 45 } }
+			infection_recovery_duration = { days = { 25 35 } }
+		}
+
+		major = {
+			outbreak_chance = { value = 0 }
+			spread_chance = {
+				value = spread_chance_epidemics_default_value
+				multiply = spread_chance_epidemics_mult_value
+				multiply = 1.5
+				if = {
+					limit = { NOT = { geographical_region = eu5_continent_america } }
+					multiply = 0
+				}
+				if = {
+					limit = {
+						county = { is_wilderness_county_trigger = yes }
+					}
+					multiply = 0.25
+				}
+				if = {
+					limit = {
+						county.holder ?= {
+							is_alive = yes
+							culture = { eu5_is_old_world_culture_trigger = yes }
+						}
+					}
+					multiply = 0.3
+				}
+			}
+			max_provinces = { 220 420 }
+			infection_duration = { months = { 16 30 } }
+			infection_progress_duration = { days = { 12 20 } }
+			infection_recovery_duration = { days = { 50 75 } }
+		}
+
+		apocalyptic = {
+			notification = {
+				global = yes
+				holder_event = ""
+				liege_event = ""
+				realm_event = ""
+			}
+			outbreak_chance = { value = 0 }
+			spread_chance = {
+				value = spread_chance_epidemics_default_value
+				multiply = spread_chance_epidemics_mult_value
+				multiply = 2.0
+				if = {
+					limit = { NOT = { geographical_region = eu5_continent_america } }
+					multiply = 0
+				}
+				if = {
+					limit = {
+						county = { is_wilderness_county_trigger = yes }
+					}
+					multiply = 0.3
+				}
+				if = {
+					limit = {
+						county.holder ?= {
+							is_alive = yes
+							culture = { eu5_is_old_world_culture_trigger = yes }
+						}
+					}
+					multiply = 0.25
+				}
+			}
+			max_provinces = { 4200 7200 }
+			infection_duration = { months = { 24 48 } }
+			infection_progress_duration = { days = { 6 10 } }
+			infection_recovery_duration = { days = { 75 110 } }
+		}
+	}
+
+	on_province_infected = {
+		county = {
+			apply_infection_prosperity_loss = { BASE = 6 }
+			if = {
+				limit = {
+					is_wilderness_county_trigger = no
+					holder ?= {
+						is_alive = yes
+						culture = { eu5_is_native_american_culture_trigger = yes }
+					}
+					NOT = { has_county_modifier = eu5_columbian_smallpox_devastated_county }
+				}
+				add_county_modifier = {
+					modifier = eu5_columbian_smallpox_devastated_county
+					years = 6
+				}
+			}
+		}
+		apply_infection_trade_disruption = yes
+	}
+
+	on_province_recovered = {
+		county = {
+			remove_isolated_capital_modifiers_effect = yes
+		}
+		add_to_variable_list = {
+			name = epidemic_cooldown
+			target = scope:epidemic.epidemic_type
+			years = 60
+		}
+		set_variable = {
+			name = epidemic_cooldown_general
+			years = 20
+		}
+		plague_recovery_event_effect = yes
+	}
+}

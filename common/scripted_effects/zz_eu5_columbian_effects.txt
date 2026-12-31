@@ -1,0 +1,267 @@
+﻿# Scripted effects for the Columbian Exchange situation & crop transplantation.
+
+eu5_columbian_try_start_situation_effect = {
+	if = {
+		limit = {
+			NOT = { exists = situation:columbian_exchange }
+			OR = {
+				any_county_in_region = {
+					region = eu5_continent_america
+					eu5_county_is_old_world_colony_trigger = yes
+				}
+			}
+		}
+		start_situation = {
+			type = columbian_exchange
+			start_phase = phase_exploration
+		}
+		every_player = {
+			limit = {
+				OR = {
+					capital_province ?= { geographical_region = eu5_continent_america }
+					any_sub_realm_county = {
+						title_province = { geographical_region = eu5_continent_america }
+					}
+					any_tributary = {
+						capital_province ?= { geographical_region = eu5_continent_america }
+					}
+				}
+			}
+			trigger_event = eu5_columbian.0001
+		}
+	}
+}
+
+# Scope: root = character or none; $COUNTY$ = target county, $CHAR$ = responsible actor, $CATALYST$ = catalyst key
+eu5_columbian_trigger_county_catalyst_effect = {
+	if = {
+		limit = {
+			exists = situation:columbian_exchange
+			situation:columbian_exchange = {
+				situation_has_catalyst = $CATALYST$
+			}
+		}
+		situation:columbian_exchange = {
+			every_situation_sub_region = {
+				limit = {
+					any_situation_sub_region_county = { this = $COUNTY$ }
+				}
+				trigger_sub_region_catalyst = {
+					catalyst = $CATALYST$
+					character = $CHAR$
+				}
+			}
+		}
+	}
+}
+
+# Sync all 14 New World sub-regions: record colonization & detect full expulsion ("pushed into the sea")
+eu5_columbian_sync_subregions_effect = {
+	if = {
+		limit = { exists = situation:columbian_exchange }
+		situation:columbian_exchange = {
+			every_situation_sub_region = {
+				if = {
+					limit = {
+						any_situation_sub_region_county = {
+							eu5_county_is_old_world_colony_trigger = yes
+						}
+					}
+					set_variable = {
+						name = eu5_subregion_ever_colonized
+						value = yes
+					}
+					if = {
+						limit = { sub_region_current_phase = phase_native_resurgence }
+						if = {
+							limit = {
+								any_situation_sub_region_county = {
+									count >= 3
+									eu5_county_is_old_world_colony_trigger = yes
+								}
+							}
+							random_situation_sub_region_county = {
+								limit = { eu5_county_is_old_world_colony_trigger = yes }
+								save_scope_as = eu5_reinvade_county
+							}
+							if = {
+								limit = {
+									exists = scope:eu5_reinvade_county
+									situation:columbian_exchange = {
+										situation_has_catalyst = catalyst_eu5_columbian_reinvasion
+									}
+								}
+								trigger_sub_region_catalyst = {
+									catalyst = catalyst_eu5_columbian_reinvasion
+									character = scope:eu5_reinvade_county.holder
+								}
+							}
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						has_variable = eu5_subregion_ever_colonized
+						NOT = { sub_region_current_phase = phase_native_resurgence }
+						NOT = {
+							any_situation_sub_region_county = {
+								eu5_county_is_old_world_colony_trigger = yes
+							}
+						}
+						situation:columbian_exchange = {
+							situation_has_catalyst = catalyst_eu5_columbian_subregion_expelled
+						}
+					}
+					random_situation_sub_region_county = {
+						limit = { is_wilderness_county_trigger = no }
+						alternative_limit = { always = yes }
+						save_scope_as = eu5_expelled_county
+					}
+					if = {
+						limit = { exists = scope:eu5_expelled_county }
+						trigger_sub_region_catalyst = {
+							catalyst = catalyst_eu5_columbian_subregion_expelled
+							character = scope:eu5_expelled_county.holder
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+# Monthly pulse progression helpers based on sub-region state
+eu5_columbian_monthly_subregion_tick_effect = {
+	situation:columbian_exchange ?= {
+		every_situation_sub_region = {
+			limit = {
+				any_situation_sub_region_county = {
+					eu5_county_is_old_world_colony_trigger = yes
+				}
+			}
+			set_variable = {
+				name = eu5_subregion_ever_colonized
+				value = yes
+			}
+			random_situation_sub_region_county = {
+				limit = { eu5_county_is_old_world_colony_trigger = yes }
+				save_scope_as = eu5_tick_colony
+			}
+			if = {
+				limit = {
+					exists = scope:eu5_tick_colony
+					sub_region_current_phase = phase_exploration
+					situation:columbian_exchange = {
+						situation_has_catalyst = catalyst_eu5_columbian_colonial_growth
+					}
+				}
+				trigger_sub_region_catalyst = {
+					catalyst = catalyst_eu5_columbian_colonial_growth
+					character = scope:eu5_tick_colony.holder
+				}
+			}
+			else_if = {
+				limit = {
+					exists = scope:eu5_tick_colony
+					OR = {
+						sub_region_current_phase = phase_conquest
+						sub_region_current_phase = phase_settlement
+					}
+					scope:eu5_tick_colony.holder = {
+						eu5_columbian_acclimatization_unlocked_trigger = yes
+					}
+					situation:columbian_exchange = {
+						situation_has_catalyst = catalyst_eu5_columbian_colonial_growth
+					}
+				}
+				trigger_sub_region_catalyst = {
+					catalyst = catalyst_eu5_columbian_colonial_growth
+					character = scope:eu5_tick_colony.holder
+				}
+			}
+			else_if = {
+				limit = {
+					exists = scope:eu5_tick_colony
+					OR = {
+						sub_region_current_phase = phase_settlement
+						sub_region_current_phase = phase_integration
+					}
+					current_date >= 1650.1.1
+					situation:columbian_exchange = {
+						situation_has_catalyst = catalyst_eu5_columbian_imperial_rule
+					}
+				}
+				trigger_sub_region_catalyst = {
+					catalyst = catalyst_eu5_columbian_imperial_rule
+					character = scope:eu5_tick_colony.holder
+				}
+			}
+			else_if = {
+				limit = {
+					exists = scope:eu5_tick_colony
+					sub_region_current_phase = phase_hegemony
+					current_date >= 1750.1.1
+					situation:columbian_exchange = {
+						situation_has_catalyst = catalyst_eu5_columbian_revolutionary_fervor
+					}
+				}
+				trigger_sub_region_catalyst = {
+					catalyst = catalyst_eu5_columbian_revolutionary_fervor
+					character = scope:eu5_tick_colony.holder
+				}
+			}
+		}
+	}
+	eu5_columbian_sync_subregions_effect = yes
+}
+
+# Unlock a transplanted good on scope:target_county (GOOD = tobacco/cacao/chili/maize/potatoes/coffee/grain/rice/millet/cotton/sugar/wine/oil/cattle/horses/wool/honey)
+eu5_columbian_unlock_good_in_county_effect = {
+	$COUNTY$ = {
+		set_variable = {
+			name = eu5_columbian_good_$GOOD$
+			value = yes
+		}
+		if = {
+			limit = { NOT = { has_county_modifier = eu5_columbian_acclimatization_domain_modifier } }
+			add_county_modifier = {
+				modifier = eu5_columbian_acclimatization_domain_modifier
+				years = 20
+			}
+		}
+	}
+	if = {
+		limit = {
+			exists = situation:columbian_exchange
+			situation:columbian_exchange = {
+				situation_has_catalyst = catalyst_eu5_columbian_acclimatization
+			}
+		}
+		situation:columbian_exchange = {
+			if = {
+				limit = {
+					$COUNTY$.title_province = { geographical_region = eu5_continent_america }
+				}
+				every_situation_sub_region = {
+					limit = {
+						any_situation_sub_region_county = { this = $COUNTY$ }
+					}
+					trigger_sub_region_catalyst = {
+						catalyst = catalyst_eu5_columbian_acclimatization
+						character = $ACTOR$
+					}
+				}
+			}
+			else = {
+				random_situation_sub_region = {
+					limit = { has_variable = eu5_subregion_ever_colonized }
+					alternative_limit = { always = yes }
+					trigger_sub_region_catalyst = {
+						catalyst = catalyst_eu5_columbian_acclimatization
+						character = $ACTOR$
+					}
+				}
+			}
+		}
+	}
+}

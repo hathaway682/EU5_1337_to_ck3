@@ -131,4 +131,38 @@ eu5_colonial_enterprise_complete_effect = {
    }
   }
  }
+ if = {
+  limit = {
+   exists = scope:province
+   scope:province = { geographical_region = eu5_continent_america }
+   scope:owner ?= { is_alive = yes eu5_is_old_world_ruler_trigger = yes }
+  }
+  eu5_columbian_try_start_situation_effect = yes
+  if = {
+   limit = { exists = situation:columbian_exchange }
+   scope:province.county = { save_scope_as = eu5_columbian_new_colony }
+   if = {
+    limit = {
+     situation:columbian_exchange = {
+      any_situation_sub_region = {
+       any_situation_sub_region_county = { this = scope:eu5_columbian_new_colony }
+       sub_region_current_phase = phase_native_resurgence
+      }
+     }
+    }
+    eu5_columbian_trigger_county_catalyst_effect = {
+     COUNTY = scope:eu5_columbian_new_colony
+     CHAR = scope:owner
+     CATALYST = catalyst_eu5_columbian_reinvasion
+    }
+   }
+   else = {
+    eu5_columbian_trigger_county_catalyst_effect = {
+     COUNTY = scope:eu5_columbian_new_colony
+     CHAR = scope:owner
+     CATALYST = catalyst_eu5_columbian_colonial_growth
+    }
+   }
+  }
+ }
 }

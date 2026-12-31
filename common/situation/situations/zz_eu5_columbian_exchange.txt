@@ -1,0 +1,452 @@
+﻿# The Columbian Exchange Situation (1444 branch)
+# Starts on first Old World non-wilderness foothold in the Americas.
+# 14 fixed-duchy New World sub-regions (Old World excluded).
+# Bidirectional 7-phase cycle with exclusive Native Resurgence phase upon pushing colonizers into the sea.
+
+columbian_exchange = {
+	window = situation
+	gui_window_name = window_situation
+	gui_participation_window_name = window_situation_participation
+	gui_tooltip_group_focused = no
+	situation_group_type = major
+	is_unique = yes
+	keep_full_history = yes
+	map_mode = sub_regions
+	start_phase = phase_exploration
+	use_situation_phase_flat_icons = no
+	illustration = "gfx/interface/illustrations/decisions/tgp_silk_road.dds"
+
+	icon = {
+		reference = "gfx/interface/icons/situation_types/silk_road_situation.dds"
+	}
+
+	sub_regions = {
+		columbian_alaska = {
+			geographical_regions = { eu5_columbian_region_alaska }
+			map_color = { 90 130 165 }
+		}
+		columbian_canada = {
+			geographical_regions = { eu5_columbian_region_canada }
+			map_color = { 175 75 75 }
+		}
+		columbian_east_coast = {
+			geographical_regions = { eu5_columbian_region_east_coast }
+			map_color = { 70 115 170 }
+		}
+		columbian_great_plains = {
+			geographical_regions = { eu5_columbian_region_great_plains }
+			map_color = { 195 160 75 }
+		}
+		columbian_west_coast = {
+			geographical_regions = { eu5_columbian_region_west_coast }
+			map_color = { 145 105 70 }
+		}
+		columbian_aridoamerica = {
+			geographical_regions = { eu5_columbian_region_aridoamerica }
+			map_color = { 205 125 65 }
+		}
+		columbian_mesoamerica = {
+			geographical_regions = { eu5_columbian_region_mesoamerica }
+			map_color = { 65 150 95 }
+		}
+		columbian_central_america = {
+			geographical_regions = { eu5_columbian_region_central_america }
+			map_color = { 75 165 150 }
+		}
+		columbian_caribbean = {
+			geographical_regions = { eu5_columbian_region_caribbean }
+			map_color = { 60 155 190 }
+		}
+		columbian_colombia = {
+			geographical_regions = { eu5_columbian_region_colombia }
+			map_color = { 215 180 65 }
+		}
+		columbian_brazil = {
+			geographical_regions = { eu5_columbian_region_brazil }
+			map_color = { 55 145 75 }
+		}
+		columbian_andes = {
+			geographical_regions = { eu5_columbian_region_andes }
+			map_color = { 150 95 145 }
+		}
+		columbian_chaco = {
+			geographical_regions = { eu5_columbian_region_chaco }
+			map_color = { 160 140 85 }
+		}
+		columbian_la_plata = {
+			geographical_regions = { eu5_columbian_region_la_plata }
+			map_color = { 120 165 200 }
+		}
+	}
+
+	participant_groups = {
+		old_world_traders = {
+			require_capital_in_sub_region = no
+			require_realm_in_sub_region = yes
+			icon = "gfx/interface/icons/silk_road_group_types/icon_silk_road_domain.dds"
+			is_character_valid = {
+				highest_held_title_tier >= tier_county
+				eu5_is_old_world_ruler_trigger = yes
+			}
+		}
+		new_world_peoples = {
+			require_capital_in_sub_region = no
+			require_realm_in_sub_region = yes
+			icon = "gfx/interface/icons/silk_road_group_types/icon_silk_road_realm.dds"
+			is_character_valid = {
+				highest_held_title_tier >= tier_county
+				eu5_is_native_american_ruler_trigger = yes
+			}
+		}
+	}
+
+	on_monthly = {
+		eu5_columbian_monthly_subregion_tick_effect = yes
+	}
+
+	phases = {
+		phase_exploration = {
+			illustration = "gfx/interface/illustrations/decisions/tgp_silk_road.dds"
+			icon = "gfx/interface/icons/situations/guelph_ghibelline/guelph_ghibelline_in_nomine_domini.dds"
+
+			future_phases = {
+				phase_conquest = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = {
+						catalyst_eu5_columbian_colonial_growth = 20
+						catalyst_eu5_columbian_conquest_war = 35
+					}
+				}
+				phase_native_resurgence = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = {
+						catalyst_eu5_columbian_subregion_expelled = 100
+					}
+				}
+			}
+
+			modifier_sets = {
+				eu5_columbian_colonial_set = {
+					icon = "gfx/interface/icons/situations/situation_modifier_diplomacy.dds"
+					old_world_traders = {
+						character_modifier = {
+							maritime_tax_mult = 0.05
+							trade_capacity_mult = 0.05
+						}
+					}
+					new_world_peoples = {
+						character_modifier = {
+							diplomacy = 1
+							stewardship = 1
+						}
+					}
+				}
+			}
+		}
+
+		phase_conquest = {
+			illustration = "gfx/interface/illustrations/decisions/tgp_silk_road.dds"
+			icon = "gfx/interface/icons/situations/guelph_ghibelline/guelph_ghibelline_agitation.dds"
+
+			on_start = {
+				eu5_columbian_try_spawn_smallpox_in_subregion_effect = yes
+				scope:situation_sub_region = {
+					every_situation_sub_region_participant = {
+						limit = { is_ai = no }
+						trigger_event = eu5_columbian.0002
+					}
+				}
+			}
+
+			future_phases = {
+				phase_settlement = {
+					takeover_type = points
+					takeover_points = 120
+					catalysts = {
+						catalyst_eu5_columbian_colonial_growth = 15
+						catalyst_eu5_columbian_conquest_war = 20
+						catalyst_eu5_columbian_acclimatization = 35
+					}
+				}
+				phase_exploration = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = {
+						catalyst_eu5_columbian_native_victory = 35
+					}
+				}
+				phase_native_resurgence = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = {
+						catalyst_eu5_columbian_subregion_expelled = 100
+					}
+				}
+			}
+
+			modifier_sets = {
+				eu5_columbian_conflict_set = {
+					icon = "gfx/interface/icons/situations/situation_modifier_military.dds"
+					old_world_traders = {
+						character_modifier = {
+							levy_reinforcement_rate = 0.15
+							supply_capacity_mult = 0.1
+						}
+						county_modifier = {
+							monthly_control_change_when_below_baseline_add = 0.15
+						}
+					}
+					new_world_peoples = {
+						character_modifier = {
+							defender_holding_advantage = 3
+							levy_reinforcement_rate = -0.15
+						}
+					}
+				}
+			}
+		}
+
+		phase_settlement = {
+			illustration = "gfx/interface/illustrations/decisions/tgp_silk_road.dds"
+			icon = "gfx/interface/icons/situations/situation_modifier_fertility.dds"
+
+			future_phases = {
+				phase_integration = {
+					takeover_type = points
+					takeover_points = 150
+					catalysts = {
+						catalyst_eu5_columbian_acclimatization = 30
+						catalyst_eu5_columbian_colonial_growth = 15
+						catalyst_eu5_columbian_imperial_rule = 25
+					}
+				}
+				phase_conquest = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = {
+						catalyst_eu5_columbian_native_victory = 35
+					}
+				}
+				phase_native_resurgence = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = {
+						catalyst_eu5_columbian_subregion_expelled = 100
+					}
+				}
+			}
+
+			modifier_sets = {
+				eu5_columbian_commerce_set = {
+					icon = "gfx/interface/icons/situations/situation_modifier_fertility.dds"
+					old_world_traders = {
+						character_modifier = {
+							agricultural_tax_mult = 0.1
+							trade_capacity_mult = 0.1
+						}
+						county_modifier = {
+							prosperity_growth_factor = 0.1
+						}
+					}
+					new_world_peoples = {
+						character_modifier = {
+							agricultural_tax_mult = 0.05
+							defender_holding_advantage = 2
+						}
+					}
+				}
+			}
+		}
+
+		phase_integration = {
+			illustration = "gfx/interface/illustrations/decisions/tgp_silk_road.dds"
+			icon = "gfx/interface/icons/situations/guelph_ghibelline/guelph_ghibelline_dictatus_papae.dds"
+
+			future_phases = {
+				phase_hegemony = {
+					takeover_type = points
+					takeover_points = 180
+					catalysts = {
+						catalyst_eu5_columbian_imperial_rule = 25
+						catalyst_eu5_columbian_acclimatization = 20
+					}
+				}
+				phase_settlement = {
+					takeover_type = points
+					takeover_points = 120
+					catalysts = {
+						catalyst_eu5_columbian_native_victory = 35
+					}
+				}
+				phase_native_resurgence = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = {
+						catalyst_eu5_columbian_subregion_expelled = 100
+					}
+				}
+			}
+
+			modifier_sets = {
+				eu5_columbian_commerce_set = {
+					icon = "gfx/interface/icons/situations/situation_modifier_character.dds"
+					old_world_traders = {
+						character_modifier = {
+							commerce_tax_mult = 0.15
+							maritime_tax_mult = 0.1
+							trade_capacity_mult = 0.15
+						}
+						county_modifier = {
+							prosperity_growth_factor = 0.1
+						}
+					}
+					new_world_peoples = {
+						character_modifier = {
+							cultural_head_fascination_mult = 0.1
+							commerce_tax_mult = 0.08
+						}
+					}
+				}
+			}
+		}
+
+		phase_hegemony = {
+			illustration = "gfx/interface/illustrations/decisions/tgp_silk_road.dds"
+			icon = "gfx/interface/icons/situations/guelph_ghibelline/guelph_advantage.dds"
+
+			future_phases = {
+				phase_revolution = {
+					takeover_type = points
+					takeover_points = 200
+					catalysts = {
+						catalyst_eu5_columbian_revolutionary_fervor = 25
+						catalyst_eu5_columbian_imperial_rule = 10
+					}
+				}
+				phase_integration = {
+					takeover_type = points
+					takeover_points = 150
+					catalysts = {
+						catalyst_eu5_columbian_native_victory = 35
+					}
+				}
+				phase_native_resurgence = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = {
+						catalyst_eu5_columbian_subregion_expelled = 100
+					}
+				}
+			}
+
+			modifier_sets = {
+				eu5_columbian_colonial_set = {
+					icon = "gfx/interface/icons/situations/situation_modifier_military.dds"
+					old_world_traders = {
+						character_modifier = {
+							commerce_tax_mult = 0.2
+							agricultural_tax_mult = 0.15
+							maritime_tax_mult = 0.15
+						}
+						county_modifier = {
+							monthly_control_change_when_below_baseline_add = 0.2
+							prosperity_growth_factor = 0.15
+						}
+					}
+					new_world_peoples = {
+						character_modifier = {
+							cultural_head_fascination_mult = 0.15
+							levy_reinforcement_rate = 0.1
+						}
+					}
+				}
+			}
+		}
+
+		phase_revolution = {
+			illustration = "gfx/interface/illustrations/decisions/tgp_silk_road.dds"
+			icon = "gfx/interface/icons/situations/guelph_ghibelline/ghibelline_advantage.dds"
+
+			future_phases = {
+				phase_hegemony = {
+					takeover_type = points
+					takeover_points = 150
+					catalysts = {
+						catalyst_eu5_columbian_native_victory = 35
+					}
+				}
+				phase_native_resurgence = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = {
+						catalyst_eu5_columbian_subregion_expelled = 100
+					}
+				}
+			}
+
+			modifier_sets = {
+				eu5_columbian_conflict_set = {
+					icon = "gfx/interface/icons/situations/situation_modifier_military.dds"
+					all = {
+						character_modifier = {
+							levy_reinforcement_rate = 0.2
+							cultural_head_fascination_mult = 0.2
+						}
+						county_modifier = {
+							monthly_control_change_when_below_baseline_add = -0.25
+						}
+					}
+				}
+			}
+		}
+
+		phase_native_resurgence = {
+			illustration = "gfx/interface/illustrations/decisions/tgp_silk_road.dds"
+			icon = "gfx/interface/icons/situations/guelph_ghibelline/guelph_ghibelline_repose.dds"
+
+			on_start = {
+				scope:situation_sub_region = {
+					every_situation_sub_region_participant = {
+						limit = { is_ai = no }
+						trigger_event = eu5_columbian.0003
+					}
+				}
+			}
+
+			future_phases = {
+				phase_conquest = {
+					takeover_type = points
+					takeover_points = 150
+					catalysts = {
+						catalyst_eu5_columbian_reinvasion = 50
+					}
+				}
+			}
+
+			modifier_sets = {
+				eu5_columbian_colonial_set = {
+					icon = "gfx/interface/icons/situations/situation_modifier_character.dds"
+					new_world_peoples = {
+						character_modifier = {
+							defender_holding_advantage = 5
+							levy_reinforcement_rate = 0.25
+							cultural_head_fascination_mult = 0.15
+						}
+						county_modifier = {
+							prosperity_growth_factor = 0.15
+							epidemic_resistance = 15
+						}
+					}
+					old_world_traders = {
+						character_modifier = {
+							supply_capacity_mult = -0.3
+							maritime_tax_mult = -0.15
+						}
+					}
+				}
+			}
+		}
+	}
+}

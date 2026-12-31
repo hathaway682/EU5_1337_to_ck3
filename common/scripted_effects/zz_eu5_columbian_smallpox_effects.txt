@@ -1,0 +1,76 @@
+﻿# Scripted effects for American Smallpox (Columbian Exchange plague).
+
+# Expects scope:situation_sub_region (called from phase_conquest on_start or delayed regional check)
+eu5_columbian_try_spawn_smallpox_in_subregion_effect = {
+	if = {
+		limit = {
+			exists = scope:situation_sub_region
+			scope:situation_sub_region = {
+				NOT = { has_variable = eu5_subregion_smallpox_seeded }
+			}
+		}
+		scope:situation_sub_region = {
+			set_variable = {
+				name = eu5_subregion_smallpox_seeded
+				value = yes
+			}
+			random_situation_sub_region_county = {
+				limit = {
+					is_wilderness_county_trigger = no
+					eu5_county_is_old_world_colony_trigger = yes
+					any_county_province = {
+						is_coastal = yes
+					}
+				}
+				alternative_limit = {
+					is_wilderness_county_trigger = no
+					eu5_county_is_old_world_colony_trigger = yes
+				}
+				alternative_limit = {
+					is_wilderness_county_trigger = no
+				}
+				title_province = {
+					save_scope_as = eu5_smallpox_origin
+				}
+			}
+		}
+		if = {
+			limit = { exists = scope:eu5_smallpox_origin }
+			if = {
+				limit = { NOT = { has_global_variable = eu5_columbian_smallpox_happened } }
+				set_global_variable = eu5_columbian_smallpox_happened
+				scope:eu5_smallpox_origin = {
+					create_epidemic_outbreak = {
+						type = eu5_columbian_smallpox
+						intensity = apocalyptic
+					}
+				}
+				every_player = {
+					limit = {
+						OR = {
+							capital_province ?= { geographical_region = eu5_continent_america }
+							any_sub_realm_county = {
+								title_province = { geographical_region = eu5_continent_america }
+							}
+						}
+					}
+					trigger_event = eu5_columbian_smallpox.0001
+				}
+			}
+			else = {
+				scope:eu5_smallpox_origin = {
+					create_epidemic_outbreak = {
+						type = eu5_columbian_smallpox
+						intensity = major
+					}
+				}
+				scope:situation_sub_region = {
+					every_situation_sub_region_participant = {
+						limit = { is_ai = no }
+						trigger_event = eu5_columbian_smallpox.0002
+					}
+				}
+			}
+		}
+	}
+}

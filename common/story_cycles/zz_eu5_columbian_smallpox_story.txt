@@ -1,0 +1,64 @@
+﻿# Story cycle for American Smallpox regional follow-up checks.
+
+story_eu5_columbian_smallpox = {
+	on_setup = {
+		set_variable = {
+			name = months_active
+			value = 0
+		}
+	}
+
+	on_end = {}
+
+	on_owner_death = {
+		if = {
+			limit = {
+				exists = story_owner.primary_heir
+				story_owner.primary_heir = { is_alive = yes is_landed = yes }
+			}
+			make_story_owner = story_owner.primary_heir
+		}
+		else = {
+			end_story = yes
+		}
+	}
+
+	effect_group = {
+		months = 6
+		chance = 100
+		triggered_effect = {
+			trigger = { exists = situation:columbian_exchange }
+			effect = {
+				change_variable = {
+					name = months_active
+					add = 6
+				}
+				situation:columbian_exchange = {
+					every_situation_sub_region = {
+						limit = {
+							sub_region_current_phase = phase_conquest
+							NOT = { has_variable = eu5_subregion_smallpox_seeded }
+						}
+						save_scope_as = situation_sub_region
+						eu5_columbian_try_spawn_smallpox_in_subregion_effect = yes
+					}
+				}
+				if = {
+					limit = {
+						var:months_active >= 240
+						NOT = { has_global_variable = eu5_columbian_smallpox_active }
+						situation:columbian_exchange = {
+							NOT = {
+								any_situation_sub_region = {
+									sub_region_current_phase = phase_conquest
+									NOT = { has_variable = eu5_subregion_smallpox_seeded }
+								}
+							}
+						}
+					}
+					end_story = yes
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,358 @@
+﻿namespace = eu5_columbian
+
+# 0001: Columbian Exchange begins (First Old World colony established in America)
+eu5_columbian.0001 = {
+	type = character_event
+	title = eu5_columbian.0001.t
+	desc = eu5_columbian.0001.desc
+	theme = diplomacy
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	override_background = {
+		reference = docks
+	}
+
+	option = {
+		name = eu5_columbian.0001.a
+		add_prestige = minor_prestige_gain
+	}
+}
+
+# 0002: Sub-region enters Conquest Phase (Warfare and Old World encroachment intensify)
+eu5_columbian.0002 = {
+	type = character_event
+	title = eu5_columbian.0002.t
+	desc = eu5_columbian.0002.desc
+	theme = war
+	left_portrait = {
+		character = root
+		animation = marshal
+	}
+	override_background = {
+		reference = council_chamber
+	}
+
+	option = {
+		name = eu5_columbian.0002.a
+		add_martial_lifestyle_xp = minor_lifestyle_xp
+	}
+}
+
+# 0003: Sub-region enters Native Resurgence (Colonizers pushed into the sea)
+eu5_columbian.0003 = {
+	type = character_event
+	title = eu5_columbian.0003.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { eu5_is_native_american_ruler_trigger = yes }
+				desc = eu5_columbian.0003.desc_native
+			}
+			desc = eu5_columbian.0003.desc_old_world
+		}
+	}
+	theme = war
+	left_portrait = {
+		character = root
+		animation = personality_bold
+	}
+	override_background = {
+		reference = docks
+	}
+
+	option = {
+		name = eu5_columbian.0003.a_native
+		trigger = { eu5_is_native_american_ruler_trigger = yes }
+		add_prestige = medium_prestige_gain
+	}
+	option = {
+		name = eu5_columbian.0003.a_old_world
+		trigger = { NOT = { eu5_is_native_american_ruler_trigger = yes } }
+		add_prestige = minor_prestige_loss
+	}
+}
+
+# 0100: Acclimatize a New World Crop into Old World County (scope:target_county)
+eu5_columbian.0100 = {
+	type = character_event
+	title = eu5_columbian.0100.t
+	desc = eu5_columbian.0100.desc
+	theme = stewardship
+	left_portrait = {
+		character = root
+		animation = steward
+	}
+	override_background = {
+		reference = farmland
+	}
+
+	option = {
+		name = eu5_columbian.0100.a
+		trigger = { scope:target_county = { eu5_columbian_tobacco_eligible_trigger = yes } }
+		eu5_columbian_unlock_good_in_county_effect = {
+			COUNTY = scope:target_county
+			ACTOR = root
+			GOOD = tobacco
+		}
+		custom_tooltip = eu5_columbian_unlock_tobacco_tt
+		ai_chance = { base = 20 }
+	}
+	option = {
+		name = eu5_columbian.0100.b
+		trigger = { scope:target_county = { eu5_columbian_cacao_eligible_trigger = yes } }
+		eu5_columbian_unlock_good_in_county_effect = {
+			COUNTY = scope:target_county
+			ACTOR = root
+			GOOD = cacao
+		}
+		custom_tooltip = eu5_columbian_unlock_cacao_tt
+		ai_chance = { base = 25 }
+	}
+	option = {
+		name = eu5_columbian.0100.c
+		trigger = { scope:target_county = { eu5_columbian_chili_eligible_trigger = yes } }
+		eu5_columbian_unlock_good_in_county_effect = {
+			COUNTY = scope:target_county
+			ACTOR = root
+			GOOD = chili
+		}
+		custom_tooltip = eu5_columbian_unlock_chili_tt
+		ai_chance = { base = 30 }
+	}
+	option = {
+		name = eu5_columbian.0100.d
+		trigger = { scope:target_county = { eu5_columbian_maize_eligible_trigger = yes } }
+		eu5_columbian_unlock_good_in_county_effect = {
+			COUNTY = scope:target_county
+			ACTOR = root
+			GOOD = maize
+		}
+		custom_tooltip = eu5_columbian_unlock_maize_tt
+		ai_chance = { base = 35 }
+	}
+	option = {
+		name = eu5_columbian.0100.e
+		trigger = { scope:target_county = { eu5_columbian_potatoes_eligible_trigger = yes } }
+		eu5_columbian_unlock_good_in_county_effect = {
+			COUNTY = scope:target_county
+			ACTOR = root
+			GOOD = potatoes
+		}
+		custom_tooltip = eu5_columbian_unlock_potatoes_tt
+		ai_chance = { base = 40 }
+	}
+	option = {
+		name = eu5_columbian.0100.f
+		add_gold = 75
+		ai_chance = { base = 0 }
+	}
+}
+
+# 0101: Acclimatize Old World Staples & Plantation Crops into New World County (Part 1)
+eu5_columbian.0101 = {
+	type = character_event
+	title = eu5_columbian.0101.t
+	desc = eu5_columbian.0101.desc
+	theme = stewardship
+	left_portrait = {
+		character = root
+		animation = steward
+	}
+	override_background = {
+		reference = farmland
+	}
+
+	option = {
+		name = eu5_columbian.0101.a
+		trigger = { scope:target_county = { eu5_columbian_coffee_eligible_trigger = yes } }
+		eu5_columbian_unlock_good_in_county_effect = {
+			COUNTY = scope:target_county
+			ACTOR = root
+			GOOD = coffee
+		}
+		custom_tooltip = eu5_columbian_unlock_coffee_tt
+		ai_chance = { base = 30 }
+	}
+	option = {
+		name = eu5_columbian.0101.b
+		trigger = { scope:target_county = { eu5_columbian_sugar_eligible_trigger = yes } }
+		eu5_columbian_unlock_good_in_county_effect = {
+			COUNTY = scope:target_county
+			ACTOR = root
+			GOOD = sugar
+		}
+		custom_tooltip = eu5_columbian_unlock_sugar_tt
+		ai_chance = { base = 35 }
+	}
+	option = {
+		name = eu5_columbian.0101.c
+		trigger = { scope:target_county = { eu5_columbian_cotton_eligible_trigger = yes } }
+		eu5_columbian_unlock_good_in_county_effect = {
+			COUNTY = scope:target_county
+			ACTOR = root
+			GOOD = cotton
+		}
+		custom_tooltip = eu5_columbian_unlock_cotton_tt
+		ai_chance = { base = 25 }
+	}
+	option = {
+		name = eu5_columbian.0101.d
+		trigger = { scope:target_county = { eu5_columbian_grain_eligible_trigger = yes } }
+		eu5_columbian_unlock_good_in_county_effect = {
+			COUNTY = scope:target_county
+			ACTOR = root
+			GOOD = grain
+		}
+		custom_tooltip = eu5_columbian_unlock_grain_tt
+		ai_chance = { base = 25 }
+	}
+	option = {
+		name = eu5_columbian.0101.e
+		trigger = { scope:target_county = { eu5_columbian_rice_eligible_trigger = yes } }
+		eu5_columbian_unlock_good_in_county_effect = {
+			COUNTY = scope:target_county
+			ACTOR = root
+			GOOD = rice
+		}
+		custom_tooltip = eu5_columbian_unlock_rice_tt
+		ai_chance = { base = 20 }
+	}
+	option = {
+		name = eu5_columbian.0101.f
+		trigger = { scope:target_county = { eu5_columbian_millet_eligible_trigger = yes } }
+		eu5_columbian_unlock_good_in_county_effect = {
+			COUNTY = scope:target_county
+			ACTOR = root
+			GOOD = millet
+		}
+		custom_tooltip = eu5_columbian_unlock_millet_tt
+		ai_chance = { base = 15 }
+	}
+	option = {
+		name = eu5_columbian.0101.g
+		trigger = {
+			scope:target_county = {
+				OR = {
+					eu5_columbian_wine_eligible_trigger = yes
+					eu5_columbian_oil_eligible_trigger = yes
+					eu5_columbian_cattle_eligible_trigger = yes
+					eu5_columbian_horses_eligible_trigger = yes
+					eu5_columbian_wool_eligible_trigger = yes
+					eu5_columbian_honey_eligible_trigger = yes
+				}
+			}
+		}
+		trigger_event = eu5_columbian.0102
+		ai_chance = { base = 20 }
+	}
+	option = {
+		name = eu5_columbian.0101.h
+		trigger = {
+			scope:target_county = {
+				NOT = { eu5_columbian_coffee_eligible_trigger = yes }
+				NOT = { eu5_columbian_sugar_eligible_trigger = yes }
+				NOT = { eu5_columbian_cotton_eligible_trigger = yes }
+				NOT = { eu5_columbian_grain_eligible_trigger = yes }
+				NOT = { eu5_columbian_rice_eligible_trigger = yes }
+				NOT = { eu5_columbian_millet_eligible_trigger = yes }
+				NOT = { eu5_columbian_wine_eligible_trigger = yes }
+				NOT = { eu5_columbian_oil_eligible_trigger = yes }
+				NOT = { eu5_columbian_cattle_eligible_trigger = yes }
+				NOT = { eu5_columbian_horses_eligible_trigger = yes }
+				NOT = { eu5_columbian_wool_eligible_trigger = yes }
+				NOT = { eu5_columbian_honey_eligible_trigger = yes }
+			}
+		}
+		add_gold = 75
+		ai_chance = { base = 0 }
+	}
+}
+
+# 0102: Acclimatize Old World Vineyards, Olives, Livestock & Bees into New World County (Part 2)
+eu5_columbian.0102 = {
+	type = character_event
+	title = eu5_columbian.0102.t
+	desc = eu5_columbian.0102.desc
+	theme = stewardship
+	left_portrait = {
+		character = root
+		animation = steward
+	}
+	override_background = {
+		reference = farmland
+	}
+
+	option = {
+		name = eu5_columbian.0102.a
+		trigger = { scope:target_county = { eu5_columbian_wine_eligible_trigger = yes } }
+		eu5_columbian_unlock_good_in_county_effect = {
+			COUNTY = scope:target_county
+			ACTOR = root
+			GOOD = wine
+		}
+		custom_tooltip = eu5_columbian_unlock_wine_tt
+		ai_chance = { base = 20 }
+	}
+	option = {
+		name = eu5_columbian.0102.b
+		trigger = { scope:target_county = { eu5_columbian_oil_eligible_trigger = yes } }
+		eu5_columbian_unlock_good_in_county_effect = {
+			COUNTY = scope:target_county
+			ACTOR = root
+			GOOD = oil
+		}
+		custom_tooltip = eu5_columbian_unlock_oil_tt
+		ai_chance = { base = 20 }
+	}
+	option = {
+		name = eu5_columbian.0102.c
+		trigger = { scope:target_county = { eu5_columbian_cattle_eligible_trigger = yes } }
+		eu5_columbian_unlock_good_in_county_effect = {
+			COUNTY = scope:target_county
+			ACTOR = root
+			GOOD = cattle
+		}
+		custom_tooltip = eu5_columbian_unlock_cattle_tt
+		ai_chance = { base = 30 }
+	}
+	option = {
+		name = eu5_columbian.0102.d
+		trigger = { scope:target_county = { eu5_columbian_horses_eligible_trigger = yes } }
+		eu5_columbian_unlock_good_in_county_effect = {
+			COUNTY = scope:target_county
+			ACTOR = root
+			GOOD = horses
+		}
+		custom_tooltip = eu5_columbian_unlock_horses_tt
+		ai_chance = { base = 35 }
+	}
+	option = {
+		name = eu5_columbian.0102.e
+		trigger = { scope:target_county = { eu5_columbian_wool_eligible_trigger = yes } }
+		eu5_columbian_unlock_good_in_county_effect = {
+			COUNTY = scope:target_county
+			ACTOR = root
+			GOOD = wool
+		}
+		custom_tooltip = eu5_columbian_unlock_wool_tt
+		ai_chance = { base = 20 }
+	}
+	option = {
+		name = eu5_columbian.0102.f
+		trigger = { scope:target_county = { eu5_columbian_honey_eligible_trigger = yes } }
+		eu5_columbian_unlock_good_in_county_effect = {
+			COUNTY = scope:target_county
+			ACTOR = root
+			GOOD = honey
+		}
+		custom_tooltip = eu5_columbian_unlock_honey_tt
+		ai_chance = { base = 15 }
+	}
+	option = {
+		name = eu5_columbian.0102.g
+		trigger_event = eu5_columbian.0101
+		ai_chance = { base = 0 }
+	}
+}

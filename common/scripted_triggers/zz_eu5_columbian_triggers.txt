@@ -1,0 +1,312 @@
+﻿# Scripted triggers for the Columbian Exchange situation & American Smallpox (1444 branch).
+
+eu5_is_native_american_culture_trigger = {
+	OR = {
+		has_cultural_pillar = algonquian_language_family
+		has_cultural_pillar = andean_group
+		has_cultural_pillar = arawakan_language_family
+		has_cultural_pillar = atakapa_group
+		has_cultural_pillar = barbakoan_group
+		has_cultural_pillar = besiro_group
+		has_cultural_pillar = caddoan_group
+		has_cultural_pillar = calima_group
+		has_cultural_pillar = cariban_language_family
+		has_cultural_pillar = charrua_group
+		has_cultural_pillar = chibchan_group
+		has_cultural_pillar = chitimacha_group
+		has_cultural_pillar = choco_group
+		has_cultural_pillar = chono_group
+		has_cultural_pillar = chumashan_group
+		has_cultural_pillar = coahuilteco_group
+		has_cultural_pillar = cuicas_group
+		has_cultural_pillar = eskaleut_language_family
+		has_cultural_pillar = eu5_mesoamerican_heritage
+		has_cultural_pillar = guahibo_group
+		has_cultural_pillar = henia_kamiare_group
+		has_cultural_pillar = hokan_group
+		has_cultural_pillar = iroquoian_language_family
+		has_cultural_pillar = jirajaran_group
+		has_cultural_pillar = kawesqar_group
+		has_cultural_pillar = ktunaxa_group
+		has_cultural_pillar = macro_je_group
+		has_cultural_pillar = malibu_group
+		has_cultural_pillar = mapudungun_group
+		has_cultural_pillar = mataco_guaicuru_group
+		has_cultural_pillar = misumalpan_group
+		has_cultural_pillar = movima_group
+		has_cultural_pillar = muskogean_language_family
+		has_cultural_pillar = nadene_group
+		has_cultural_pillar = napuruna_group
+		has_cultural_pillar = natchez_group
+		has_cultural_pillar = panche_group
+		has_cultural_pillar = penutian_group
+		has_cultural_pillar = pijao_group
+		has_cultural_pillar = puebloan_group
+		has_cultural_pillar = pume_group
+		has_cultural_pillar = salishan_group
+		has_cultural_pillar = sinu_group
+		has_cultural_pillar = siouan_language_family
+		has_cultural_pillar = tanoan_group
+		has_cultural_pillar = tarairiu_group
+		has_cultural_pillar = tayrona_group
+		has_cultural_pillar = timucua_group
+		has_cultural_pillar = tshon_group
+		has_cultural_pillar = tsimshian_group
+		has_cultural_pillar = tucanoan_group
+		has_cultural_pillar = tupi_group
+		has_cultural_pillar = txapakura_group
+		has_cultural_pillar = wakashan_group
+		has_cultural_pillar = waqha_group
+		has_cultural_pillar = warao_group
+		has_cultural_pillar = warpe_group
+		has_cultural_pillar = yaghan_group
+		has_cultural_pillar = yutonahua_language_family
+		has_cultural_pillar = zamuco_group
+	}
+}
+
+eu5_is_old_world_culture_trigger = {
+	NOT = { eu5_is_native_american_culture_trigger = yes }
+	NOT = { this = culture:gen_wilderness_culture }
+}
+
+eu5_is_old_world_ruler_trigger = {
+	is_landed = yes
+	NOT = { government_has_flag = government_is_wilderness }
+	OR = {
+		top_overlord = {
+			capital_province ?= {
+				NOT = { geographical_region = eu5_continent_america }
+			}
+		}
+		culture = { eu5_is_old_world_culture_trigger = yes }
+	}
+}
+
+eu5_is_native_american_ruler_trigger = {
+	is_landed = yes
+	NOT = { government_has_flag = government_is_wilderness }
+	capital_province ?= { geographical_region = eu5_continent_america }
+	culture = { eu5_is_native_american_culture_trigger = yes }
+}
+
+eu5_county_is_old_world_colony_trigger = {
+	is_wilderness_county_trigger = no
+	title_province = { geographical_region = eu5_continent_america }
+	holder = { eu5_is_old_world_ruler_trigger = yes }
+}
+
+eu5_columbian_acclimatization_unlocked_trigger = {
+	culture = { has_innovation = innovation_eu5_columbian_acclimatization }
+}
+
+# New World -> Old World crop eligibility (county scope)
+eu5_columbian_tobacco_eligible_trigger = {
+	is_wilderness_county_trigger = no
+	title_province = {
+		NOT = { geographical_region = eu5_continent_america }
+		geographical_region = eu5_columbian_suitable_tobacco
+	}
+	NOT = { has_potential_for_trade_good = trade_good_type:trade_good_tobacco }
+	NOT = { has_variable = eu5_columbian_good_tobacco }
+}
+
+eu5_columbian_cacao_eligible_trigger = {
+	is_wilderness_county_trigger = no
+	title_province = {
+		NOT = { geographical_region = eu5_continent_america }
+		geographical_region = eu5_columbian_suitable_cacao
+	}
+	NOT = { has_potential_for_trade_good = trade_good_type:trade_good_cacao }
+	NOT = { has_variable = eu5_columbian_good_cacao }
+}
+
+eu5_columbian_chili_eligible_trigger = {
+	is_wilderness_county_trigger = no
+	title_province = {
+		NOT = { geographical_region = eu5_continent_america }
+		geographical_region = eu5_columbian_suitable_chili
+	}
+	NOT = { has_potential_for_trade_good = trade_good_type:trade_good_chili }
+	NOT = { has_variable = eu5_columbian_good_chili }
+}
+
+eu5_columbian_maize_eligible_trigger = {
+	is_wilderness_county_trigger = no
+	title_province = {
+		NOT = { geographical_region = eu5_continent_america }
+		geographical_region = eu5_columbian_suitable_maize
+	}
+	NOT = { has_potential_for_trade_good = trade_good_type:trade_good_maize }
+	NOT = { has_variable = eu5_columbian_good_maize }
+}
+
+eu5_columbian_potatoes_eligible_trigger = {
+	is_wilderness_county_trigger = no
+	title_province = {
+		NOT = { geographical_region = eu5_continent_america }
+		geographical_region = eu5_columbian_suitable_potatoes
+	}
+	NOT = { has_potential_for_trade_good = trade_good_type:trade_good_potatoes }
+	NOT = { has_variable = eu5_columbian_good_potatoes }
+}
+
+eu5_county_has_any_nw_crop_opportunity_trigger = {
+	OR = {
+		eu5_columbian_tobacco_eligible_trigger = yes
+		eu5_columbian_cacao_eligible_trigger = yes
+		eu5_columbian_chili_eligible_trigger = yes
+		eu5_columbian_maize_eligible_trigger = yes
+		eu5_columbian_potatoes_eligible_trigger = yes
+	}
+}
+
+# Old World -> New World crop & livestock eligibility (county scope)
+eu5_columbian_coffee_eligible_trigger = {
+	is_wilderness_county_trigger = no
+	title_province = {
+		geographical_region = eu5_continent_america
+		geographical_region = eu5_columbian_suitable_coffee
+	}
+	NOT = { has_potential_for_trade_good = trade_good_type:trade_good_coffee }
+	NOT = { has_variable = eu5_columbian_good_coffee }
+}
+
+eu5_columbian_grain_eligible_trigger = {
+	is_wilderness_county_trigger = no
+	title_province = {
+		geographical_region = eu5_continent_america
+		geographical_region = eu5_columbian_suitable_grain
+	}
+	NOT = { has_potential_for_trade_good = trade_good_type:trade_good_grain }
+	NOT = { has_variable = eu5_columbian_good_grain }
+}
+
+eu5_columbian_rice_eligible_trigger = {
+	is_wilderness_county_trigger = no
+	title_province = {
+		geographical_region = eu5_continent_america
+		geographical_region = eu5_columbian_suitable_rice
+	}
+	NOT = { has_potential_for_trade_good = trade_good_type:trade_good_rice }
+	NOT = { has_variable = eu5_columbian_good_rice }
+}
+
+eu5_columbian_millet_eligible_trigger = {
+	is_wilderness_county_trigger = no
+	title_province = {
+		geographical_region = eu5_continent_america
+		geographical_region = eu5_columbian_suitable_millet
+	}
+	NOT = { has_potential_for_trade_good = trade_good_type:trade_good_millet }
+	NOT = { has_variable = eu5_columbian_good_millet }
+}
+
+eu5_columbian_cotton_eligible_trigger = {
+	is_wilderness_county_trigger = no
+	title_province = {
+		geographical_region = eu5_continent_america
+		geographical_region = eu5_columbian_suitable_cotton
+	}
+	NOT = { has_potential_for_trade_good = trade_good_type:trade_good_cotton }
+	NOT = { has_variable = eu5_columbian_good_cotton }
+}
+
+eu5_columbian_sugar_eligible_trigger = {
+	is_wilderness_county_trigger = no
+	title_province = {
+		geographical_region = eu5_continent_america
+		geographical_region = eu5_columbian_suitable_sugar
+	}
+	NOT = { has_potential_for_trade_good = trade_good_type:trade_good_sugar }
+	NOT = { has_variable = eu5_columbian_good_sugar }
+}
+
+eu5_columbian_wine_eligible_trigger = {
+	is_wilderness_county_trigger = no
+	title_province = {
+		geographical_region = eu5_continent_america
+		geographical_region = eu5_columbian_suitable_wine
+	}
+	NOT = { has_potential_for_trade_good = trade_good_type:trade_good_wine }
+	NOT = { has_variable = eu5_columbian_good_wine }
+}
+
+eu5_columbian_oil_eligible_trigger = {
+	is_wilderness_county_trigger = no
+	title_province = {
+		geographical_region = eu5_continent_america
+		geographical_region = eu5_columbian_suitable_oil
+	}
+	NOT = { has_potential_for_trade_good = trade_good_type:trade_good_oil }
+	NOT = { has_variable = eu5_columbian_good_oil }
+}
+
+eu5_columbian_cattle_eligible_trigger = {
+	is_wilderness_county_trigger = no
+	title_province = {
+		geographical_region = eu5_continent_america
+		geographical_region = eu5_columbian_suitable_cattle
+	}
+	NOT = { has_potential_for_trade_good = trade_good_type:trade_good_cattle }
+	NOT = { has_variable = eu5_columbian_good_cattle }
+}
+
+eu5_columbian_horses_eligible_trigger = {
+	is_wilderness_county_trigger = no
+	title_province = {
+		geographical_region = eu5_continent_america
+		geographical_region = eu5_columbian_suitable_horses
+	}
+	NOT = { has_potential_for_trade_good = trade_good_type:trade_good_horses }
+	NOT = { has_variable = eu5_columbian_good_horses }
+}
+
+eu5_columbian_wool_eligible_trigger = {
+	is_wilderness_county_trigger = no
+	title_province = {
+		geographical_region = eu5_continent_america
+		geographical_region = eu5_columbian_suitable_wool
+	}
+	NOT = { has_potential_for_trade_good = trade_good_type:trade_good_wool }
+	NOT = { has_variable = eu5_columbian_good_wool }
+}
+
+eu5_columbian_honey_eligible_trigger = {
+	is_wilderness_county_trigger = no
+	title_province = {
+		geographical_region = eu5_continent_america
+		geographical_region = eu5_columbian_suitable_honey
+	}
+	NOT = { has_potential_for_trade_good = trade_good_type:trade_good_honey }
+	NOT = { has_variable = eu5_columbian_good_honey }
+}
+
+eu5_county_has_any_ow_good_opportunity_trigger = {
+	OR = {
+		eu5_columbian_coffee_eligible_trigger = yes
+		eu5_columbian_grain_eligible_trigger = yes
+		eu5_columbian_rice_eligible_trigger = yes
+		eu5_columbian_millet_eligible_trigger = yes
+		eu5_columbian_cotton_eligible_trigger = yes
+		eu5_columbian_sugar_eligible_trigger = yes
+		eu5_columbian_wine_eligible_trigger = yes
+		eu5_columbian_oil_eligible_trigger = yes
+		eu5_columbian_cattle_eligible_trigger = yes
+		eu5_columbian_horses_eligible_trigger = yes
+		eu5_columbian_wool_eligible_trigger = yes
+		eu5_columbian_honey_eligible_trigger = yes
+	}
+}
+
+# Smallpox vulnerability (province scope)
+eu5_columbian_smallpox_vulnerable_province_trigger = {
+	geographical_region = eu5_continent_america
+	county = {
+		is_wilderness_county_trigger = no
+		holder ?= {
+			is_alive = yes
+			NOT = { government_has_flag = government_is_wilderness }
+		}
+	}
+}

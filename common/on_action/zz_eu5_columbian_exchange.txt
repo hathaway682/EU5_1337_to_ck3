@@ -1,0 +1,146 @@
+﻿# On-actions for Columbian Exchange Situation & bidirectional triggers.
+
+on_title_gain = {
+	on_actions = {
+		eu5_columbian_title_gain_on_action
+	}
+}
+
+on_war_won_attacker = {
+	on_actions = {
+		eu5_columbian_war_won_on_action
+	}
+}
+
+on_war_won_defender = {
+	on_actions = {
+		eu5_columbian_war_defended_on_action
+	}
+}
+
+yearly_global_pulse = {
+	on_actions = {
+		eu5_columbian_yearly_check_on_action
+	}
+}
+
+eu5_columbian_title_gain_on_action = {
+	effect = {
+		if = {
+			limit = {
+				scope:title ?= {
+					tier = tier_county
+					title_province = { geographical_region = eu5_continent_america }
+				}
+			}
+			eu5_columbian_try_start_situation_effect = yes
+			eu5_columbian_sync_subregions_effect = yes
+		}
+	}
+}
+
+eu5_columbian_war_won_on_action = {
+	effect = {
+		if = {
+			limit = {
+				scope:attacker = { eu5_is_old_world_ruler_trigger = yes }
+				scope:defender = { eu5_is_native_american_ruler_trigger = yes }
+				scope:attacker = {
+					any_sub_realm_county = {
+						eu5_county_is_old_world_colony_trigger = yes
+					}
+				}
+			}
+			eu5_columbian_try_start_situation_effect = yes
+			scope:attacker = {
+				random_sub_realm_county = {
+					limit = { eu5_county_is_old_world_colony_trigger = yes }
+					save_scope_as = eu5_war_colony
+				}
+			}
+			if = {
+				limit = { exists = scope:eu5_war_colony }
+				if = {
+					limit = {
+						exists = situation:columbian_exchange
+						situation:columbian_exchange = {
+							any_situation_sub_region = {
+								any_situation_sub_region_county = { this = scope:eu5_war_colony }
+								sub_region_current_phase = phase_native_resurgence
+							}
+						}
+					}
+					eu5_columbian_trigger_county_catalyst_effect = {
+						COUNTY = scope:eu5_war_colony
+						CHAR = scope:attacker
+						CATALYST = catalyst_eu5_columbian_reinvasion
+					}
+				}
+				else = {
+					eu5_columbian_trigger_county_catalyst_effect = {
+						COUNTY = scope:eu5_war_colony
+						CHAR = scope:attacker
+						CATALYST = catalyst_eu5_columbian_conquest_war
+					}
+				}
+			}
+			eu5_columbian_sync_subregions_effect = yes
+		}
+		else_if = {
+			limit = {
+				exists = situation:columbian_exchange
+				scope:attacker = { eu5_is_native_american_ruler_trigger = yes }
+				scope:defender = { eu5_is_old_world_ruler_trigger = yes }
+			}
+			scope:attacker = {
+				random_sub_realm_county = {
+					limit = { title_province = { geographical_region = eu5_continent_america } }
+					save_scope_as = eu5_native_victor_county
+				}
+			}
+			if = {
+				limit = { exists = scope:eu5_native_victor_county }
+				eu5_columbian_trigger_county_catalyst_effect = {
+					COUNTY = scope:eu5_native_victor_county
+					CHAR = scope:attacker
+					CATALYST = catalyst_eu5_columbian_native_victory
+				}
+			}
+			eu5_columbian_sync_subregions_effect = yes
+		}
+	}
+}
+
+eu5_columbian_war_defended_on_action = {
+	effect = {
+		if = {
+			limit = {
+				exists = situation:columbian_exchange
+				scope:defender = { eu5_is_native_american_ruler_trigger = yes }
+				scope:attacker = { eu5_is_old_world_ruler_trigger = yes }
+			}
+			scope:defender = {
+				random_sub_realm_county = {
+					limit = { title_province = { geographical_region = eu5_continent_america } }
+					save_scope_as = eu5_native_defender_county
+				}
+			}
+			if = {
+				limit = { exists = scope:eu5_native_defender_county }
+				eu5_columbian_trigger_county_catalyst_effect = {
+					COUNTY = scope:eu5_native_defender_county
+					CHAR = scope:defender
+					CATALYST = catalyst_eu5_columbian_native_victory
+				}
+			}
+			eu5_columbian_sync_subregions_effect = yes
+		}
+	}
+}
+
+eu5_columbian_yearly_check_on_action = {
+	effect = {
+		eu5_columbian_try_start_situation_effect = yes
+		eu5_columbian_sync_subregions_effect = yes
+	}
+}

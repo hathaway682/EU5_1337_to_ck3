@@ -1,0 +1,200 @@
+﻿# Columbian Exchange Character Interactions (Transplantation gated by Absolutism-era Acclimatization innovation + Native exchange).
+
+# 1. Old World <-> New World Crop Introduction (New World Crops: Tobacco, Cacao, Chili, Maize, Potatoes -> Old World)
+eu5_transplant_new_world_crops_interaction = {
+	category = interaction_category_diplomacy
+	icon = icon_scheme_stewardship
+	interface_priority = 40
+	use_diplomatic_range = no
+	ignores_pending_interaction_block = yes
+
+	desc = eu5_transplant_new_world_crops_interaction_desc
+
+	is_shown = {
+		exists = situation:columbian_exchange
+		scope:actor = {
+			is_landed = yes
+			NOT = { government_has_flag = government_is_wilderness }
+			OR = {
+				this = scope:recipient
+				scope:recipient = { is_vassal_or_below_of = scope:actor }
+			}
+			any_sub_realm_county = {
+				eu5_county_has_any_nw_crop_opportunity_trigger = yes
+			}
+		}
+		scope:recipient = {
+			any_held_county = {
+				eu5_county_has_any_nw_crop_opportunity_trigger = yes
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		scope:actor = {
+			custom_tooltip = {
+				text = eu5_columbian_acclimatization_tech_required_tt
+				eu5_columbian_acclimatization_unlocked_trigger = yes
+			}
+			gold >= 75
+		}
+		scope:recipient = {
+			any_held_county = {
+				eu5_county_has_any_nw_crop_opportunity_trigger = yes
+			}
+		}
+	}
+
+	on_accept = {
+		scope:actor = {
+			remove_short_term_gold = 75
+			if = {
+				limit = { NOT = { this = scope:recipient } }
+				scope:recipient = {
+					add_opinion = {
+						target = scope:actor
+						modifier = eu5_columbian_shared_crops_opinion
+					}
+				}
+			}
+		}
+		scope:recipient = {
+			random_held_county = {
+				limit = { eu5_county_has_any_nw_crop_opportunity_trigger = yes }
+				save_scope_as = target_county
+			}
+		}
+		if = {
+			limit = { exists = scope:target_county }
+			scope:actor = {
+				trigger_event = eu5_columbian.0100
+			}
+		}
+	}
+
+	ai_potential = {
+		is_landed = yes
+		eu5_columbian_acclimatization_unlocked_trigger = yes
+		gold >= 200
+	}
+	ai_targets = {
+		ai_recipients = self
+		ai_recipients = vassals
+		max = 3
+	}
+	ai_frequency_by_tier = {
+		barony = 0
+		county = 60
+		duchy = 48
+		kingdom = 36
+		empire = 24
+		hegemony = 24
+	}
+	ai_will_do = {
+		base = 35
+		modifier = {
+			add = 35
+			scope:actor = scope:recipient
+		}
+	}
+}
+
+# 2. Old World -> New World Crop & Livestock Introduction (Coffee, Grain, Rice, Millet, Cotton, Sugar, Wine, Oil, Cattle, Horses, Wool, Honey -> Americas)
+eu5_transplant_old_world_goods_interaction = {
+	category = interaction_category_diplomacy
+	icon = icon_scheme_stewardship
+	interface_priority = 39
+	use_diplomatic_range = no
+	ignores_pending_interaction_block = yes
+
+	desc = eu5_transplant_old_world_goods_interaction_desc
+
+	is_shown = {
+		exists = situation:columbian_exchange
+		scope:actor = {
+			is_landed = yes
+			NOT = { government_has_flag = government_is_wilderness }
+			OR = {
+				this = scope:recipient
+				scope:recipient = { is_vassal_or_below_of = scope:actor }
+				scope:recipient = { is_tributary_of = scope:actor }
+			}
+			any_sub_realm_county = {
+				eu5_county_has_any_ow_good_opportunity_trigger = yes
+			}
+		}
+		scope:recipient = {
+			any_held_county = {
+				eu5_county_has_any_ow_good_opportunity_trigger = yes
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		scope:actor = {
+			custom_tooltip = {
+				text = eu5_columbian_acclimatization_tech_required_tt
+				eu5_columbian_acclimatization_unlocked_trigger = yes
+			}
+			gold >= 75
+		}
+		scope:recipient = {
+			any_held_county = {
+				eu5_county_has_any_ow_good_opportunity_trigger = yes
+			}
+		}
+	}
+
+	on_accept = {
+		scope:actor = {
+			remove_short_term_gold = 75
+			if = {
+				limit = { NOT = { this = scope:recipient } }
+				scope:recipient = {
+					add_opinion = {
+						target = scope:actor
+						modifier = eu5_columbian_shared_crops_opinion
+					}
+				}
+			}
+		}
+		scope:recipient = {
+			random_held_county = {
+				limit = { eu5_county_has_any_ow_good_opportunity_trigger = yes }
+				save_scope_as = target_county
+			}
+		}
+		if = {
+			limit = { exists = scope:target_county }
+			scope:actor = {
+				trigger_event = eu5_columbian.0101
+			}
+		}
+	}
+
+	ai_potential = {
+		is_landed = yes
+		eu5_columbian_acclimatization_unlocked_trigger = yes
+		gold >= 200
+	}
+	ai_targets = {
+		ai_recipients = self
+		ai_recipients = vassals
+		max = 3
+	}
+	ai_frequency_by_tier = {
+		barony = 0
+		county = 60
+		duchy = 48
+		kingdom = 36
+		empire = 24
+		hegemony = 24
+	}
+	ai_will_do = {
+		base = 35
+		modifier = {
+			add = 35
+			scope:actor = scope:recipient
+		}
+	}
+}

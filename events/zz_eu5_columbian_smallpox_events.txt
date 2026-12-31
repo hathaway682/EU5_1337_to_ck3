@@ -1,0 +1,284 @@
+﻿namespace = eu5_columbian_smallpox
+
+# 0001: Global outbreak begins in first Conquest-phase American sub-region
+eu5_columbian_smallpox.0001 = {
+	type = character_event
+	title = eu5_columbian_smallpox.0001.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { eu5_is_native_american_ruler_trigger = yes }
+				desc = eu5_columbian_smallpox.0001.desc_native
+			}
+			desc = eu5_columbian_smallpox.0001.desc_old_world
+		}
+	}
+	theme = death
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	override_background = {
+		reference = docks
+	}
+
+	option = {
+		name = eu5_columbian_smallpox.0001.a
+		add_stress = minor_stress_gain
+	}
+}
+
+# 0002: New sub-region enters Conquest phase and suffers first Smallpox shock
+eu5_columbian_smallpox.0002 = {
+	type = character_event
+	title = eu5_columbian_smallpox.0002.t
+	desc = eu5_columbian_smallpox.0002.desc
+	theme = death
+	left_portrait = {
+		character = root
+		animation = fear
+	}
+	override_background = {
+		reference = market_tribal
+	}
+
+	option = {
+		name = eu5_columbian_smallpox.0002.a
+		add_stress = minor_stress_gain
+	}
+}
+
+# 0003: Coastal landings & barter trade bring fevered blisters
+eu5_columbian_smallpox.0003 = {
+	type = character_event
+	title = eu5_columbian_smallpox.0003.t
+	desc = eu5_columbian_smallpox.0003.desc
+	theme = medicine
+	left_portrait = {
+		character = root
+		animation = paranoia
+	}
+	override_background = {
+		reference = docks
+	}
+
+	trigger = {
+		is_available_adult = yes
+		NOT = { has_character_flag = eu5_smallpox_ev_0003 }
+		capital_province ?= { geographical_region = eu5_continent_america }
+	}
+
+	immediate = {
+		add_character_flag = { flag = eu5_smallpox_ev_0003 years = 8 }
+	}
+
+	option = {
+		name = eu5_columbian_smallpox.0003.a
+		remove_short_term_gold = 35
+		if = {
+			limit = { capital_county ?= { is_wilderness_county_trigger = no } }
+			capital_county = {
+				add_county_modifier = {
+					modifier = eu5_columbian_smallpox_quarantine_county
+					years = 4
+				}
+			}
+		}
+		ai_chance = { base = 60 }
+	}
+	option = {
+		name = eu5_columbian_smallpox.0003.b
+		add_prestige = minor_prestige_gain
+		add_stress = minor_stress_gain
+		ai_chance = { base = 40 }
+	}
+}
+
+# 0004: Panic in the settlement square & council hall
+eu5_columbian_smallpox.0004 = {
+	type = character_event
+	title = eu5_columbian_smallpox.0004.t
+	desc = eu5_columbian_smallpox.0004.desc
+	theme = dread
+	left_portrait = {
+		character = root
+		animation = stress
+	}
+	override_background = {
+		reference = council_chamber
+	}
+
+	trigger = {
+		is_available_adult = yes
+		NOT = { has_character_flag = eu5_smallpox_ev_0004 }
+		capital_province ?= { geographical_region = eu5_continent_america }
+	}
+
+	immediate = {
+		add_character_flag = { flag = eu5_smallpox_ev_0004 years = 8 }
+	}
+
+	option = {
+		name = eu5_columbian_smallpox.0004.a
+		duel = {
+			skill = diplomacy
+			value = medium_skill_rating
+			50 = {
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 }
+				add_prestige = medium_prestige_gain
+			}
+			50 = {
+				add_character_modifier = {
+					modifier = eu5_columbian_smallpox_court_panic_modifier
+					years = 3
+				}
+			}
+		}
+		ai_chance = { base = 65 }
+	}
+	option = {
+		name = eu5_columbian_smallpox.0004.b
+		add_dread = minor_dread_gain
+		add_tyranny = minor_tyranny_gain
+		ai_chance = { base = 35 }
+	}
+}
+
+# 0005: Commander contracts smallpox on campaign in America
+eu5_columbian_smallpox.0005 = {
+	type = character_event
+	title = eu5_columbian_smallpox.0005.t
+	desc = eu5_columbian_smallpox.0005.desc
+	theme = martial
+	left_portrait = {
+		character = root
+		animation = sick
+	}
+	override_background = {
+		reference = army_camp
+	}
+
+	option = {
+		name = eu5_columbian_smallpox.0005.a
+		add_stress = medium_stress_gain
+	}
+}
+
+# 0006: Elders & herbal healers seek relief against an unfamiliar rash
+eu5_columbian_smallpox.0006 = {
+	type = character_event
+	title = eu5_columbian_smallpox.0006.t
+	desc = eu5_columbian_smallpox.0006.desc
+	theme = medicine
+	left_portrait = {
+		character = root
+		animation = physician
+	}
+	override_background = {
+		reference = temple_generic
+	}
+
+	trigger = {
+		is_available_adult = yes
+		NOT = { has_character_flag = eu5_smallpox_ev_0006 }
+		capital_province ?= { geographical_region = eu5_continent_america }
+	}
+
+	immediate = {
+		add_character_flag = { flag = eu5_smallpox_ev_0006 years = 10 }
+	}
+
+	option = {
+		name = eu5_columbian_smallpox.0006.a
+		remove_short_term_gold = 30
+		add_character_modifier = {
+			modifier = eu5_columbian_smallpox_herbal_aid_modifier
+			years = 6
+		}
+		add_learning_lifestyle_xp = minor_lifestyle_xp
+		ai_chance = { base = 65 }
+	}
+	option = {
+		name = eu5_columbian_smallpox.0006.b
+		add_piety = minor_piety_gain
+		ai_chance = { base = 35 }
+	}
+}
+
+# 0007: Unharvested terraces & empty storehouses as fever sweeps villages
+eu5_columbian_smallpox.0007 = {
+	type = character_event
+	title = eu5_columbian_smallpox.0007.t
+	desc = eu5_columbian_smallpox.0007.desc
+	theme = stewardship
+	left_portrait = {
+		character = root
+		animation = sadness
+	}
+	override_background = {
+		reference = farmland
+	}
+
+	trigger = {
+		is_available_adult = yes
+		NOT = { has_character_flag = eu5_smallpox_ev_0007 }
+		capital_province ?= { geographical_region = eu5_continent_america }
+	}
+
+	immediate = {
+		add_character_flag = { flag = eu5_smallpox_ev_0007 years = 10 }
+	}
+
+	option = {
+		name = eu5_columbian_smallpox.0007.a
+		remove_short_term_gold = 40
+		add_piety = medium_piety_gain
+		if = {
+			limit = { capital_county ?= { is_wilderness_county_trigger = no } }
+			capital_county = {
+				change_county_control = 10
+			}
+		}
+		ai_chance = { base = 60 }
+	}
+	option = {
+		name = eu5_columbian_smallpox.0007.b
+		add_gold = 30
+		add_stress = minor_stress_gain
+		ai_chance = { base = 40 }
+	}
+}
+
+# 0008: Survivors emerge scarred but resilient
+eu5_columbian_smallpox.0008 = {
+	type = character_event
+	title = eu5_columbian_smallpox.0008.t
+	desc = eu5_columbian_smallpox.0008.desc
+	theme = health
+	left_portrait = {
+		character = root
+		animation = personality_bold
+	}
+	override_background = {
+		reference = council_chamber
+	}
+
+	trigger = {
+		is_available_adult = yes
+		NOT = { has_character_modifier = eu5_columbian_smallpox_survivor_modifier }
+		capital_province ?= { geographical_region = eu5_continent_america }
+		OR = {
+			has_trait = smallpox
+			any_held_county = { has_county_modifier = eu5_columbian_smallpox_devastated_county }
+		}
+	}
+
+	option = {
+		name = eu5_columbian_smallpox.0008.a
+		add_character_modifier = {
+			modifier = eu5_columbian_smallpox_survivor_modifier
+			years = 40
+		}
+		add_prestige = minor_prestige_gain
+	}
+}

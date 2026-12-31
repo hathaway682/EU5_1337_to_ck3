@@ -1,0 +1,177 @@
+﻿# Columbian Exchange Decisions for Native American adaptation & inoculation.
+
+eu5_columbian_study_old_world_warfare_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_destiny_goal.dds"
+	}
+	decision_group_type = major
+	sort_order = 120
+
+	is_shown = {
+		exists = situation:columbian_exchange
+		eu5_is_native_american_ruler_trigger = yes
+		NOT = { has_character_modifier = eu5_columbian_studied_warfare_modifier }
+	}
+
+	is_valid = {
+		any_neighboring_and_across_water_top_liege_realm_owner = {
+			eu5_is_old_world_ruler_trigger = yes
+		}
+		prestige >= 150
+	}
+
+	is_valid_showing_failures_only = {
+		is_at_war = no
+	}
+
+	cost = {
+		prestige = 150
+		gold = 50
+	}
+
+	effect = {
+		add_character_modifier = {
+			modifier = eu5_columbian_studied_warfare_modifier
+			years = 30
+		}
+		add_martial_lifestyle_xp = medium_lifestyle_xp
+	}
+
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 36
+		duchy = 24
+		kingdom = 12
+		empire = 12
+		hegemony = 12
+	}
+	ai_potential = {
+		eu5_is_native_american_ruler_trigger = yes
+		prestige >= 200
+		gold >= 75
+	}
+	ai_will_do = { base = 80 }
+}
+
+eu5_columbian_absorb_institutions_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_realm.dds"
+	}
+	decision_group_type = major
+	sort_order = 119
+
+	is_shown = {
+		exists = situation:columbian_exchange
+		eu5_is_native_american_ruler_trigger = yes
+		NOT = { has_character_modifier = eu5_columbian_absorbed_institutions_modifier }
+	}
+
+	is_valid = {
+		situation:columbian_exchange = {
+			any_situation_sub_region = {
+				any_situation_sub_region_participant = { this = root }
+				OR = {
+					sub_region_current_phase = phase_conquest
+					sub_region_current_phase = phase_settlement
+					sub_region_current_phase = phase_integration
+					sub_region_current_phase = phase_hegemony
+					sub_region_current_phase = phase_native_resurgence
+				}
+			}
+		}
+		learning >= 8
+	}
+
+	cost = {
+		gold = 100
+		prestige = 100
+	}
+
+	effect = {
+		add_character_modifier = {
+			modifier = eu5_columbian_absorbed_institutions_modifier
+			years = 40
+		}
+		add_stewardship_lifestyle_xp = medium_lifestyle_xp
+		if = {
+			limit = {
+				capital_county ?= { is_wilderness_county_trigger = no }
+			}
+			capital_county = {
+				change_prosperity_level = 1
+			}
+		}
+	}
+
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 48
+		duchy = 24
+		kingdom = 12
+		empire = 12
+		hegemony = 12
+	}
+	ai_potential = {
+		eu5_is_native_american_ruler_trigger = yes
+		gold >= 150
+		prestige >= 150
+	}
+	ai_will_do = { base = 60 }
+}
+
+eu5_columbian_smallpox_quarantine_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_misc.dds"
+	}
+	sort_order = 118
+
+	is_shown = {
+		exists = situation:columbian_exchange
+		has_global_variable = eu5_columbian_smallpox_active
+		capital_province ?= { geographical_region = eu5_continent_america }
+		NOT = { has_character_flag = eu5_columbian_quarantine_ordered }
+	}
+
+	is_valid = {
+		any_sub_realm_county = {
+			any_county_province = {
+				any_province_epidemic = {
+					epidemic_type = epidemic_type:eu5_columbian_smallpox
+				}
+			}
+		}
+	}
+
+	cost = {
+		gold = 60
+		piety = 50
+	}
+
+	effect = {
+		add_character_flag = {
+			flag = eu5_columbian_quarantine_ordered
+			years = 5
+		}
+		every_held_county = {
+			limit = { is_wilderness_county_trigger = no }
+			add_county_modifier = {
+				modifier = eu5_columbian_smallpox_quarantine_county
+				years = 5
+			}
+		}
+	}
+
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 24
+		duchy = 12
+		kingdom = 12
+		empire = 12
+		hegemony = 12
+	}
+	ai_potential = {
+		gold >= 100
+		piety >= 60
+	}
+	ai_will_do = { base = 70 }
+}
