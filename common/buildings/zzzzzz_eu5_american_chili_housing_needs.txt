@@ -1,0 +1,4595 @@
+# Mesoamerican eu5_housing_chili_demand overrides for vanilla-only buildings.
+
+pb_entertainment_01 = {
+	construction_time = district_tier_1_construction_time
+	cost_gold = district_tier_1_cost
+
+	province_modifier = {
+		building_slots_for_host_district = 1
+		province_size_baseline_add = urban_regular_size_tier_1
+		popular_opinion_add = building_miniscule_popular_opinion_gain
+	}
+
+	type_icon = "district_buildings/entertainment_square_district.dds"
+
+	next_building = pb_entertainment_02
+
+	market_culture_modifier = {
+		parameter = housing_olive_oil_demand
+		trade_good_oil_sell_price_mult = entertainment_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_oil
+		amount = entertainment_comfort_need
+		culture_parameter = housing_olive_oil_demand
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = entertainment_comfort_popular_opinion
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_tea_demand
+		trade_good_tea_sell_price_mult = entertainment_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_tea
+		amount = entertainment_comfort_need
+		culture_parameter = housing_tea_demand
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = entertainment_comfort_popular_opinion
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_fruit_demand
+		trade_good_fruit_sell_price_mult = entertainment_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_fruit
+		amount = entertainment_comfort_need
+		culture_parameter = housing_fruit_demand
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = entertainment_comfort_popular_opinion
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_honey_demand
+		trade_good_honey_sell_price_mult = entertainment_comfort_price_mult
+	}
+	market_culture_modifier = {
+		parameter = eu5_housing_chili_demand
+		trade_good_chili_sell_price_mult = entertainment_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_honey
+		amount = entertainment_comfort_need
+		culture_parameter = housing_honey_demand
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = entertainment_comfort_popular_opinion
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_chili
+		amount = entertainment_comfort_need
+		culture_parameter = eu5_housing_chili_demand
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = entertainment_comfort_popular_opinion
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_cheese_demand
+		trade_good_cheese_sell_price_mult = entertainment_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_cheese
+		amount = entertainment_comfort_need
+		culture_parameter = housing_cheese_demand
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = entertainment_comfort_popular_opinion
+			}
+		}
+	}
+
+	ai_value = {
+		base = 10
+		ai_opinion_baseline_building_modifier = { VALUE = 4 }
+
+		ai_urban_identity_building_modifier = { WEIGHT = ai_building_priority_soft }
+		directive_to_build_economy_modifier = yes
+		ai_general_building_modifier = yes
+		ai_popular_opinion_need_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_new_district_modifier = yes
+	}
+}
+
+pb_entertainment_02 = {
+	construction_time = district_tier_2_construction_time
+	cost_gold = district_tier_2_cost
+
+	province_modifier = {
+		building_slots_for_host_district = 2
+		province_size_baseline_add = urban_regular_size_tier_2
+		popular_opinion_add = building_minor_popular_opinion_gain
+	}
+
+	can_construct_showing_failures_only = {
+		building_communal_early_medieval_trigger = yes
+		holding_district_level_2_trigger = yes
+	}
+
+	next_building = pb_entertainment_03
+
+	market_culture_modifier = {
+		parameter = housing_olive_oil_demand
+		trade_good_oil_sell_price_mult = entertainment_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_oil
+		amount = entertainment_comfort_need
+		culture_parameter = housing_olive_oil_demand
+		can_be_filled_multiple_times = 2
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = entertainment_comfort_popular_opinion
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_tea_demand
+		trade_good_tea_sell_price_mult = entertainment_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_tea
+		amount = entertainment_comfort_need
+		culture_parameter = housing_tea_demand
+		can_be_filled_multiple_times = 2
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = entertainment_comfort_popular_opinion
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_fruit_demand
+		trade_good_fruit_sell_price_mult = entertainment_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_fruit
+		amount = entertainment_comfort_need
+		culture_parameter = housing_fruit_demand
+		can_be_filled_multiple_times = 2
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = entertainment_comfort_popular_opinion
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_honey_demand
+		trade_good_honey_sell_price_mult = entertainment_comfort_price_mult
+	}
+	market_culture_modifier = {
+		parameter = eu5_housing_chili_demand
+		trade_good_chili_sell_price_mult = entertainment_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_honey
+		amount = entertainment_comfort_need
+		culture_parameter = housing_honey_demand
+		can_be_filled_multiple_times = 2
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = entertainment_comfort_popular_opinion
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_chili
+		amount = entertainment_comfort_need
+		culture_parameter = eu5_housing_chili_demand
+		can_be_filled_multiple_times = 2
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = entertainment_comfort_popular_opinion
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_cheese_demand
+		trade_good_cheese_sell_price_mult = entertainment_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_cheese
+		amount = entertainment_comfort_need
+		culture_parameter = housing_cheese_demand
+		can_be_filled_multiple_times = 2
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = entertainment_comfort_popular_opinion
+			}
+		}
+	}
+
+	ai_value = {
+		base = 10
+		ai_opinion_baseline_building_modifier = { VALUE = 10 }
+
+		ai_urban_identity_building_modifier = { WEIGHT = ai_building_priority_soft }
+		directive_to_build_economy_modifier = yes
+		ai_general_building_modifier = yes
+		ai_popular_opinion_need_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_district_upgrade_modifier = { LEVEL = 2 }
+	}
+}
+
+pb_entertainment_03 = {
+	construction_time = district_tier_3_construction_time
+	cost_gold = district_tier_3_cost
+
+	province_modifier = {
+		building_slots_for_host_district = 3
+		province_size_baseline_add = urban_regular_size_tier_3
+		popular_opinion_add = building_moderate_popular_opinion_gain
+	}
+
+	can_construct_showing_failures_only = {
+		building_urban_high_medieval_trigger = yes
+		holding_district_level_3_trigger = yes
+	}
+
+	next_building = pb_entertainment_04
+
+	market_culture_modifier = {
+		parameter = housing_olive_oil_demand
+		trade_good_oil_sell_price_mult = entertainment_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_oil
+		amount = entertainment_comfort_need
+		culture_parameter = housing_olive_oil_demand
+		can_be_filled_multiple_times = 3
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = entertainment_comfort_popular_opinion
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_tea_demand
+		trade_good_tea_sell_price_mult = entertainment_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_tea
+		amount = entertainment_comfort_need
+		culture_parameter = housing_tea_demand
+		can_be_filled_multiple_times = 3
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = entertainment_comfort_popular_opinion
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_fruit_demand
+		trade_good_fruit_sell_price_mult = entertainment_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_fruit
+		amount = entertainment_comfort_need
+		culture_parameter = housing_fruit_demand
+		can_be_filled_multiple_times = 3
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = entertainment_comfort_popular_opinion
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_honey_demand
+		trade_good_honey_sell_price_mult = entertainment_comfort_price_mult
+	}
+	market_culture_modifier = {
+		parameter = eu5_housing_chili_demand
+		trade_good_chili_sell_price_mult = entertainment_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_honey
+		amount = entertainment_comfort_need
+		culture_parameter = housing_honey_demand
+		can_be_filled_multiple_times = 3
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = entertainment_comfort_popular_opinion
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_chili
+		amount = entertainment_comfort_need
+		culture_parameter = eu5_housing_chili_demand
+		can_be_filled_multiple_times = 3
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = entertainment_comfort_popular_opinion
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_cheese_demand
+		trade_good_cheese_sell_price_mult = entertainment_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_cheese
+		amount = entertainment_comfort_need
+		culture_parameter = housing_cheese_demand
+		can_be_filled_multiple_times = 3
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = entertainment_comfort_popular_opinion
+			}
+		}
+	}
+
+	ai_value = {
+		base = 10
+		ai_opinion_baseline_building_modifier = { VALUE = 15 }
+
+		ai_urban_identity_building_modifier = { WEIGHT = ai_building_priority_soft }
+		directive_to_build_economy_modifier = yes
+		ai_general_building_modifier = yes
+		ai_popular_opinion_need_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_district_upgrade_modifier = { LEVEL = 3 }
+	}
+}
+
+pb_urban_housing_01 = {
+	construction_time = district_tier_1_construction_time
+	cost_gold = district_tier_1_cost
+
+	province_modifier = {
+		building_slots_for_host_district = 1
+		province_size_baseline_add = urban_housing_primary_province_size_baseline_tier_1
+		monthly_province_size_change_when_below_baseline_add = 0.1
+	}
+	province_terrain_modifier = {
+		parameter = silk_road_oasis_urban_building_slots
+		terrain = oasis
+		building_slots_for_host_district = 1
+	}
+	province_culture_modifier = {
+		parameter = city_keepers_urban_housing_building_slot
+		building_slots_for_host_district = 1
+	}
+	province_terrain_modifier = {
+		parameter = hidden_cities_urban_housing_building_slot
+		terrain = jungle
+		building_slots_for_host_district = 1
+	}
+
+	trade_good_need = {
+		trade_good_category = trade_category_clothes
+		amount = basic_resource_need
+		not_rite_parameter = clothes_need_suppressed
+
+		modifiers = {
+			province_modifier = {
+				monthly_province_size_change_when_below_baseline_add = 0.1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_textiles
+		amount = basic_resource_need
+		rite_parameter = leather_forbidden
+
+		modifiers = {
+			province_modifier = {
+				monthly_province_size_change_when_below_baseline_add = 0.1
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_olive_oil_demand
+		trade_good_oil_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_oil
+		amount = housing_comfort_need
+		culture_parameter = housing_olive_oil_demand
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = housing_comfort_popular_opinion
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_tea_demand
+		trade_good_tea_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_tea
+		amount = housing_comfort_need
+		culture_parameter = housing_tea_demand
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = housing_comfort_popular_opinion
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_fruit_demand
+		trade_good_fruit_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_fruit
+		amount = housing_comfort_need
+		culture_parameter = housing_fruit_demand
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = housing_comfort_popular_opinion
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_honey_demand
+		trade_good_honey_sell_price_mult = housing_comfort_price_mult
+	}
+	market_culture_modifier = {
+		parameter = eu5_housing_chili_demand
+		trade_good_chili_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_honey
+		amount = housing_comfort_need
+		culture_parameter = housing_honey_demand
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = housing_comfort_popular_opinion
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_chili
+		amount = housing_comfort_need
+		culture_parameter = eu5_housing_chili_demand
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = housing_comfort_popular_opinion
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_cheese_demand
+		trade_good_cheese_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_cheese
+		amount = housing_comfort_need
+		culture_parameter = housing_cheese_demand
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = housing_comfort_popular_opinion
+			}
+		}
+	}
+
+	type_icon = "district_buildings/urban_housing_district.dds"
+
+	next_building = pb_urban_housing_02
+
+	ai_value = {
+		base = 10
+		#Do I have Food? If so build this.
+		ai_urban_housing_modifier = yes
+		ai_economical_building_preference_modifier = yes
+
+		ai_urban_identity_building_modifier = { WEIGHT = ai_building_priority_strong }
+		directive_to_build_economy_modifier = yes
+		ai_general_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		modifier = {
+			add = ai_building_priority_medium
+			OR = {
+				culture ?= { has_cultural_parameter = city_keepers_urban_housing_building_slot }
+				AND = {
+					terrain = jungle
+					culture ?= { has_cultural_parameter = hidden_cities_urban_housing_building_slot }
+				}
+				AND = {
+					terrain = oasis
+					culture ?= { has_cultural_parameter = silk_road_oasis_urban_building_slots }
+				}
+			}
+		}
+		ai_regular_new_district_modifier = yes
+		ai_urban_district_conflict_modifier = yes
+	}
+}
+
+pb_urban_housing_02 = {
+	construction_time = district_tier_2_construction_time
+	cost_gold = district_tier_2_cost
+
+	province_modifier = {
+		building_slots_for_host_district = 2
+		province_size_baseline_add = urban_housing_primary_province_size_baseline_tier_2
+		monthly_province_size_change_when_below_baseline_add = 0.2
+	}
+	province_terrain_modifier = {
+		parameter = silk_road_oasis_urban_building_slots
+		terrain = oasis
+		building_slots_for_host_district = 1
+	}
+	province_culture_modifier = {
+		parameter = city_keepers_urban_housing_building_slot
+		building_slots_for_host_district = 1
+	}
+	province_terrain_modifier = {
+		parameter = hidden_cities_urban_housing_building_slot
+		terrain = jungle
+		building_slots_for_host_district = 1
+	}
+
+	can_construct_showing_failures_only = {
+		culture = { has_innovation = innovation_prosperity_01 }
+		holding_district_level_2_trigger = yes
+	}
+
+	trade_good_need = {
+		trade_good_category = trade_category_clothes
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 2
+		not_rite_parameter = clothes_need_suppressed
+
+		modifiers = {
+			province_modifier = {
+				monthly_province_size_change_when_below_baseline_add = 0.1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_textiles
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 2
+		rite_parameter = leather_forbidden
+
+		modifiers = {
+			province_modifier = {
+				monthly_province_size_change_when_below_baseline_add = 0.1
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_olive_oil_demand
+		trade_good_oil_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_oil
+		amount = housing_comfort_need
+		culture_parameter = housing_olive_oil_demand
+		can_be_filled_multiple_times = 2
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = housing_comfort_popular_opinion
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_tea_demand
+		trade_good_tea_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_tea
+		amount = housing_comfort_need
+		culture_parameter = housing_tea_demand
+		can_be_filled_multiple_times = 2
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = housing_comfort_popular_opinion
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_fruit_demand
+		trade_good_fruit_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_fruit
+		amount = housing_comfort_need
+		culture_parameter = housing_fruit_demand
+		can_be_filled_multiple_times = 2
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = housing_comfort_popular_opinion
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_honey_demand
+		trade_good_honey_sell_price_mult = housing_comfort_price_mult
+	}
+	market_culture_modifier = {
+		parameter = eu5_housing_chili_demand
+		trade_good_chili_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_honey
+		amount = housing_comfort_need
+		culture_parameter = housing_honey_demand
+		can_be_filled_multiple_times = 2
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = housing_comfort_popular_opinion
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_chili
+		amount = housing_comfort_need
+		culture_parameter = eu5_housing_chili_demand
+		can_be_filled_multiple_times = 2
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = housing_comfort_popular_opinion
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_cheese_demand
+		trade_good_cheese_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_cheese
+		amount = housing_comfort_need
+		culture_parameter = housing_cheese_demand
+		can_be_filled_multiple_times = 2
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = housing_comfort_popular_opinion
+			}
+		}
+	}
+
+	next_building = pb_urban_housing_03
+
+	ai_value = {
+		base = 10
+		#Do I have Food? If so build this.
+		ai_urban_housing_modifier = yes
+		ai_economical_building_preference_modifier = yes
+
+		ai_urban_identity_building_modifier = { WEIGHT = ai_building_priority_strong }
+		directive_to_build_economy_modifier = yes
+		ai_general_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_district_upgrade_modifier = { LEVEL = 2 }
+	}
+}
+
+pb_urban_housing_03 = {
+	construction_time = district_tier_3_construction_time
+	cost_gold = district_tier_3_cost
+
+	province_modifier = {
+		building_slots_for_host_district = 3
+		province_size_baseline_add = urban_housing_primary_province_size_baseline_tier_3
+		monthly_province_size_change_when_below_baseline_add = 0.3
+	}
+	province_terrain_modifier = {
+		parameter = silk_road_oasis_urban_building_slots
+		terrain = oasis
+		building_slots_for_host_district = 1
+	}
+	province_culture_modifier = {
+		parameter = city_keepers_urban_housing_building_slot
+		building_slots_for_host_district = 1
+	}
+	province_terrain_modifier = {
+		parameter = hidden_cities_urban_housing_building_slot
+		terrain = jungle
+		building_slots_for_host_district = 1
+	}
+
+	can_construct_showing_failures_only = {
+		building_urban_high_medieval_trigger = yes
+		holding_district_level_3_trigger = yes
+	}
+
+	trade_good_need = {
+		trade_good_category = trade_category_clothes
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 3
+		not_rite_parameter = clothes_need_suppressed
+
+		modifiers = {
+			province_modifier = {
+				monthly_province_size_change_when_below_baseline_add = 0.1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_textiles
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 3
+		rite_parameter = leather_forbidden
+
+		modifiers = {
+			province_modifier = {
+				monthly_province_size_change_when_below_baseline_add = 0.1
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_olive_oil_demand
+		trade_good_oil_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_oil
+		amount = housing_comfort_need
+		culture_parameter = housing_olive_oil_demand
+		can_be_filled_multiple_times = 3
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = housing_comfort_popular_opinion
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_tea_demand
+		trade_good_tea_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_tea
+		amount = housing_comfort_need
+		culture_parameter = housing_tea_demand
+		can_be_filled_multiple_times = 3
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = housing_comfort_popular_opinion
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_fruit_demand
+		trade_good_fruit_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_fruit
+		amount = housing_comfort_need
+		culture_parameter = housing_fruit_demand
+		can_be_filled_multiple_times = 3
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = housing_comfort_popular_opinion
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_honey_demand
+		trade_good_honey_sell_price_mult = housing_comfort_price_mult
+	}
+	market_culture_modifier = {
+		parameter = eu5_housing_chili_demand
+		trade_good_chili_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_honey
+		amount = housing_comfort_need
+		culture_parameter = housing_honey_demand
+		can_be_filled_multiple_times = 3
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = housing_comfort_popular_opinion
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_chili
+		amount = housing_comfort_need
+		culture_parameter = eu5_housing_chili_demand
+		can_be_filled_multiple_times = 3
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = housing_comfort_popular_opinion
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_cheese_demand
+		trade_good_cheese_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_cheese
+		amount = housing_comfort_need
+		culture_parameter = housing_cheese_demand
+		can_be_filled_multiple_times = 3
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = housing_comfort_popular_opinion
+			}
+		}
+	}
+
+	next_building = pb_urban_housing_04
+
+	ai_value = {
+		base = 10
+		#Do I have Food? If so build this.
+		ai_urban_housing_modifier = yes
+		ai_economical_building_preference_modifier = yes
+
+		ai_urban_identity_building_modifier = { WEIGHT = ai_building_priority_strong }
+		directive_to_build_economy_modifier = yes
+		ai_general_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_district_upgrade_modifier = { LEVEL = 3 }
+	}
+}
+
+pb_manor_houses_01 = {
+	construction_time = district_tier_1_construction_time
+	can_construct_showing_failures_only = {
+		building_rural_early_medieval_trigger = yes
+	}
+	cost_gold = district_tier_1_cost
+	levy = poor_building_levy_tier_1
+	type_icon = "district_buildings/manor_houses_district.dds"
+	triggered_name = {
+		trigger = { culture = { has_cultural_pillar = heritage_west_germanic } }
+		reference = "pb_manor_houses_01_west_germanic"
+	}
+	effect_desc = manor_houses_marshal_control_effect_desc
+	province_modifier = {
+		building_slots_for_host_district = 1
+		agricultural_tax_mult = manor_primary_agricultural_tax_mult_tier_1
+		province_size_baseline_add = rural_primary_province_size_baseline_penalty
+	}
+	province_terrain_modifier = {
+		parameter = oasis_villages_building_slot
+		terrain = oasis
+		building_slots_for_host_district = 1
+	}
+
+	market_culture_modifier = {
+		parameter = housing_olive_oil_demand
+		trade_good_oil_sell_price_mult = regional_demand_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_oil
+		amount = manor_comfort_need
+		culture_parameter = housing_olive_oil_demand
+		can_be_filled_multiple_times = 1
+		modifiers = {
+			province_modifier = {
+				monthly_agricultural_tax = poor_building_tax_tier_1
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_tea_demand
+		trade_good_tea_sell_price_mult = regional_demand_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_tea
+		amount = manor_comfort_need
+		culture_parameter = housing_tea_demand
+		can_be_filled_multiple_times = 1
+		modifiers = {
+			province_modifier = {
+				monthly_agricultural_tax = poor_building_tax_tier_1
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_fruit_demand
+		trade_good_fruit_sell_price_mult = regional_demand_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_fruit
+		amount = manor_comfort_need
+		culture_parameter = housing_fruit_demand
+		can_be_filled_multiple_times = 1
+		modifiers = {
+			province_modifier = {
+				monthly_agricultural_tax = poor_building_tax_tier_1
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_honey_demand
+		trade_good_honey_sell_price_mult = regional_demand_price_mult
+	}
+	market_culture_modifier = {
+		parameter = eu5_housing_chili_demand
+		trade_good_chili_sell_price_mult = regional_demand_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_honey
+		amount = manor_comfort_need
+		culture_parameter = housing_honey_demand
+		can_be_filled_multiple_times = 1
+		modifiers = {
+			province_modifier = {
+				monthly_agricultural_tax = poor_building_tax_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_chili
+		amount = manor_comfort_need
+		culture_parameter = eu5_housing_chili_demand
+		can_be_filled_multiple_times = 1
+		modifiers = {
+			province_modifier = {
+				monthly_agricultural_tax = poor_building_tax_tier_1
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_cheese_demand
+		trade_good_cheese_sell_price_mult = regional_demand_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_cheese
+		amount = manor_comfort_need
+		culture_parameter = housing_cheese_demand
+		can_be_filled_multiple_times = 1
+		modifiers = {
+			province_modifier = {
+				monthly_agricultural_tax = poor_building_tax_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_stone
+		amount = rural_resource_need
+		can_be_filled_multiple_times = 1
+		modifiers = {
+			province_modifier = {
+				district_build_gold_cost = manor_primary_stone_cost_reduction_tier_1
+			}
+		}
+	}
+	market_government_modifier = {
+		parameter = government_is_feudal
+		trade_good_horses_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_horses
+		amount = rural_resource_need
+		government_flag = government_is_feudal
+		can_be_filled_multiple_times = 1
+		modifiers = {
+			province_modifier = {
+				stationed_light_cavalry_maintenance_low_modifier = -0.1
+				stationed_light_cavalry_maintenance_high_modifier = -0.1
+				stationed_heavy_cavalry_maintenance_low_modifier = -0.1
+				stationed_heavy_cavalry_maintenance_high_modifier = -0.1
+			}
+		}
+	}
+	market_government_modifier = {
+		parameter = government_is_japan_feudal
+		trade_good_horses_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_horses
+		amount = rural_resource_need
+		government_flag = government_is_japan_feudal
+		can_be_filled_multiple_times = 1
+		modifiers = {
+			province_modifier = {
+				stationed_light_cavalry_maintenance_low_modifier = -0.1
+				stationed_light_cavalry_maintenance_high_modifier = -0.1
+				stationed_heavy_cavalry_maintenance_low_modifier = -0.1
+				stationed_heavy_cavalry_maintenance_high_modifier = -0.1
+			}
+		}
+	}
+	next_building = pb_manor_houses_02
+	ai_value = {
+		base = 10
+		directive_to_build_economy_modifier = yes
+		ai_general_building_modifier = yes
+		ai_economical_building_preference_modifier = yes
+		ai_rural_building_modifier = yes
+		ai_rural_synergy_modifier = yes
+		ai_economic_terrain_modifier = yes
+		ai_capital_preference_modifier = yes
+		modifier = {
+			add = ai_building_priority_medium
+			terrain = oasis
+			culture ?= { has_cultural_parameter = oasis_villages_building_slot }
+		}
+		modifier = {
+			add = ai_building_priority_strong
+			scope:holder = {
+				OR = {
+					government_has_flag = government_is_feudal
+					government_has_flag = government_is_japan_feudal
+				}
+			}
+		}
+		ai_regular_new_district_modifier = yes
+		ai_rural_district_conflict_modifier = yes
+	}
+}
+
+pb_manor_houses_02 = {
+	construction_time = district_tier_2_construction_time
+	can_construct_showing_failures_only = {
+		building_rural_early_medieval_trigger = yes
+		holding_district_level_2_trigger = yes
+	}
+	cost_gold = district_tier_2_cost
+	levy = poor_building_levy_tier_2
+	triggered_name = {
+		trigger = { culture = { has_cultural_pillar = heritage_west_germanic } }
+		reference = "pb_manor_houses_02_west_germanic"
+	}
+	effect_desc = manor_houses_marshal_control_effect_desc
+	province_modifier = {
+		building_slots_for_host_district = 2
+		agricultural_tax_mult = manor_primary_agricultural_tax_mult_tier_2
+		province_size_baseline_add = rural_primary_province_size_baseline_penalty
+	}
+	province_terrain_modifier = {
+		parameter = oasis_villages_building_slot
+		terrain = oasis
+		building_slots_for_host_district = 1
+	}
+
+	market_culture_modifier = {
+		parameter = housing_olive_oil_demand
+		trade_good_oil_sell_price_mult = regional_demand_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_oil
+		amount = manor_comfort_need
+		culture_parameter = housing_olive_oil_demand
+		can_be_filled_multiple_times = 2
+		modifiers = {
+			province_modifier = {
+				monthly_agricultural_tax = poor_building_tax_tier_1
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_tea_demand
+		trade_good_tea_sell_price_mult = regional_demand_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_tea
+		amount = manor_comfort_need
+		culture_parameter = housing_tea_demand
+		can_be_filled_multiple_times = 2
+		modifiers = {
+			province_modifier = {
+				monthly_agricultural_tax = poor_building_tax_tier_1
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_fruit_demand
+		trade_good_fruit_sell_price_mult = regional_demand_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_fruit
+		amount = manor_comfort_need
+		culture_parameter = housing_fruit_demand
+		can_be_filled_multiple_times = 2
+		modifiers = {
+			province_modifier = {
+				monthly_agricultural_tax = poor_building_tax_tier_1
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_honey_demand
+		trade_good_honey_sell_price_mult = regional_demand_price_mult
+	}
+	market_culture_modifier = {
+		parameter = eu5_housing_chili_demand
+		trade_good_chili_sell_price_mult = regional_demand_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_honey
+		amount = manor_comfort_need
+		culture_parameter = housing_honey_demand
+		can_be_filled_multiple_times = 2
+		modifiers = {
+			province_modifier = {
+				monthly_agricultural_tax = poor_building_tax_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_chili
+		amount = manor_comfort_need
+		culture_parameter = eu5_housing_chili_demand
+		can_be_filled_multiple_times = 2
+		modifiers = {
+			province_modifier = {
+				monthly_agricultural_tax = poor_building_tax_tier_1
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_cheese_demand
+		trade_good_cheese_sell_price_mult = regional_demand_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_cheese
+		amount = manor_comfort_need
+		culture_parameter = housing_cheese_demand
+		can_be_filled_multiple_times = 2
+		modifiers = {
+			province_modifier = {
+				monthly_agricultural_tax = poor_building_tax_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_stone
+		amount = rural_resource_need
+		can_be_filled_multiple_times = 2
+		modifiers = {
+			province_modifier = {
+				district_build_gold_cost = manor_primary_stone_cost_reduction_tier_1
+			}
+		}
+	}
+	market_government_modifier = {
+		parameter = government_is_feudal
+		trade_good_horses_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_horses
+		amount = rural_resource_need
+		government_flag = government_is_feudal
+		can_be_filled_multiple_times = 1
+		modifiers = {
+			province_modifier = {
+				stationed_light_cavalry_maintenance_low_modifier = -0.1
+				stationed_light_cavalry_maintenance_high_modifier = -0.1
+				stationed_heavy_cavalry_maintenance_low_modifier = -0.1
+				stationed_heavy_cavalry_maintenance_high_modifier = -0.1
+			}
+		}
+	}
+	market_government_modifier = {
+		parameter = government_is_japan_feudal
+		trade_good_horses_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_horses
+		amount = rural_resource_need
+		government_flag = government_is_japan_feudal
+		can_be_filled_multiple_times = 1
+		modifiers = {
+			province_modifier = {
+				stationed_light_cavalry_maintenance_low_modifier = -0.1
+				stationed_light_cavalry_maintenance_high_modifier = -0.1
+				stationed_heavy_cavalry_maintenance_low_modifier = -0.1
+				stationed_heavy_cavalry_maintenance_high_modifier = -0.1
+			}
+		}
+	}
+	next_building = pb_manor_houses_03
+	ai_value = {
+		base = 10
+		directive_to_build_economy_modifier = yes
+		ai_general_building_modifier = yes
+		ai_economical_building_preference_modifier = yes
+		ai_rural_building_modifier = yes
+		ai_economic_terrain_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_district_upgrade_modifier = { LEVEL = 2 }
+	}
+}
+
+pb_manor_houses_03 = {
+	construction_time = district_tier_3_construction_time
+	can_construct_showing_failures_only = {
+		building_rural_high_medieval_trigger = yes
+		holding_district_level_3_trigger = yes
+	}
+	cost_gold = district_tier_3_cost
+	levy = poor_building_levy_tier_3
+	triggered_name = {
+		trigger = { culture = { has_cultural_pillar = heritage_west_germanic } }
+		reference = "pb_manor_houses_03_west_germanic"
+	}
+	effect_desc = manor_houses_marshal_control_effect_desc
+	province_modifier = {
+		building_slots_for_host_district = 3
+		agricultural_tax_mult = manor_primary_agricultural_tax_mult_tier_3
+		province_size_baseline_add = rural_primary_province_size_baseline_penalty
+	}
+	province_terrain_modifier = {
+		parameter = oasis_villages_building_slot
+		terrain = oasis
+		building_slots_for_host_district = 1
+	}
+
+	market_culture_modifier = {
+		parameter = housing_olive_oil_demand
+		trade_good_oil_sell_price_mult = regional_demand_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_oil
+		amount = manor_comfort_need
+		culture_parameter = housing_olive_oil_demand
+		can_be_filled_multiple_times = 3
+		modifiers = {
+			province_modifier = {
+				monthly_agricultural_tax = poor_building_tax_tier_1
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_tea_demand
+		trade_good_tea_sell_price_mult = regional_demand_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_tea
+		amount = manor_comfort_need
+		culture_parameter = housing_tea_demand
+		can_be_filled_multiple_times = 3
+		modifiers = {
+			province_modifier = {
+				monthly_agricultural_tax = poor_building_tax_tier_1
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_fruit_demand
+		trade_good_fruit_sell_price_mult = regional_demand_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_fruit
+		amount = manor_comfort_need
+		culture_parameter = housing_fruit_demand
+		can_be_filled_multiple_times = 3
+		modifiers = {
+			province_modifier = {
+				monthly_agricultural_tax = poor_building_tax_tier_1
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_honey_demand
+		trade_good_honey_sell_price_mult = regional_demand_price_mult
+	}
+	market_culture_modifier = {
+		parameter = eu5_housing_chili_demand
+		trade_good_chili_sell_price_mult = regional_demand_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_honey
+		amount = manor_comfort_need
+		culture_parameter = housing_honey_demand
+		can_be_filled_multiple_times = 3
+		modifiers = {
+			province_modifier = {
+				monthly_agricultural_tax = poor_building_tax_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_chili
+		amount = manor_comfort_need
+		culture_parameter = eu5_housing_chili_demand
+		can_be_filled_multiple_times = 3
+		modifiers = {
+			province_modifier = {
+				monthly_agricultural_tax = poor_building_tax_tier_1
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_cheese_demand
+		trade_good_cheese_sell_price_mult = regional_demand_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_cheese
+		amount = manor_comfort_need
+		culture_parameter = housing_cheese_demand
+		can_be_filled_multiple_times = 3
+		modifiers = {
+			province_modifier = {
+				monthly_agricultural_tax = poor_building_tax_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_stone
+		amount = rural_resource_need
+		can_be_filled_multiple_times = 3
+		modifiers = {
+			province_modifier = {
+				district_build_gold_cost = manor_primary_stone_cost_reduction_tier_1
+			}
+		}
+	}
+	market_government_modifier = {
+		parameter = government_is_feudal
+		trade_good_horses_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_horses
+		amount = rural_resource_need
+		government_flag = government_is_feudal
+		can_be_filled_multiple_times = 1
+		modifiers = {
+			province_modifier = {
+				stationed_light_cavalry_maintenance_low_modifier = -0.1
+				stationed_light_cavalry_maintenance_high_modifier = -0.1
+				stationed_heavy_cavalry_maintenance_low_modifier = -0.1
+				stationed_heavy_cavalry_maintenance_high_modifier = -0.1
+			}
+		}
+	}
+	market_government_modifier = {
+		parameter = government_is_japan_feudal
+		trade_good_horses_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_horses
+		amount = rural_resource_need
+		government_flag = government_is_japan_feudal
+		can_be_filled_multiple_times = 1
+		modifiers = {
+			province_modifier = {
+				stationed_light_cavalry_maintenance_low_modifier = -0.1
+				stationed_light_cavalry_maintenance_high_modifier = -0.1
+				stationed_heavy_cavalry_maintenance_low_modifier = -0.1
+				stationed_heavy_cavalry_maintenance_high_modifier = -0.1
+			}
+		}
+	}
+	next_building = pb_manor_houses_04
+	ai_value = {
+		base = 10
+		directive_to_build_economy_modifier = yes
+		ai_general_building_modifier = yes
+		ai_economical_building_preference_modifier = yes
+		ai_rural_building_modifier = yes
+		ai_economic_terrain_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_district_upgrade_modifier = { LEVEL = 3 }
+	}
+}
+
+royal_great_hall_1 = {
+	type_icon = regular_buildings/manor_chamber_blocks.dds
+	next_building = royal_great_hall_2
+	cost_gold = premium_building_cost_tier_1
+	construction_time = construction_time_6_months
+	effect_desc = royal_great_hall_effect_desc
+	triggered_name = {
+		trigger = { province_owner ?= { government_has_flag = government_is_celestial } }
+		reference = "hanyuan_hall_1"
+	}
+	triggered_name = {
+		trigger = { culture ?= { has_cultural_pillar = heritage_chinese } }
+		reference = "hanyuan_hall_1"
+	}
+	triggered_name = {
+		trigger = { province_owner ?= { government_has_flag = government_is_japan_administrative } }
+		reference = "shinden_1"
+	}
+	triggered_name = {
+		trigger = { culture ?= { has_cultural_pillar = heritage_japonic } }
+		reference = "shinden_1"
+	}
+	triggered_name = {
+		trigger = { culture ?= { has_cultural_pillar = heritage_byzantine } }
+		reference = "dekaenneakoubiton_1"
+	}
+	triggered_name = {
+		trigger = { faith ?= { religion = religion:islam_religion } }
+		reference = "majlis_1"
+	}
+	triggered_name = {
+		trigger = { culture ?= { has_cultural_pillar = heritage_iranian } }
+		reference = "majlis_1"
+	}
+	can_construct = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	character_modifier = {
+		monthly_prestige = 0.05
+		court_grandeur_baseline_add = 1
+		stress_loss_mult = 0.02
+		barons_and_minor_landholders_opinion = 1
+	}
+	county_modifier = {
+	}
+	province_modifier = {
+		province_size_baseline_add = 10
+		monthly_civic_tax = poor_building_tax_tier_1
+	}
+	market_modifier = {
+		trade_good_spices_sell_price_mult = household_price_mult
+		trade_good_sugar_sell_price_mult = household_price_mult
+	}
+	market_culture_modifier = {
+		parameter = housing_olive_oil_demand
+		trade_good_oil_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_oil
+		amount = housing_comfort_need
+
+		culture_parameter = housing_olive_oil_demand
+
+		modifiers = {
+			character_modifier = {
+				councillor_opinion = 1
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_tea_demand
+		trade_good_tea_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_tea
+		amount = housing_comfort_need
+
+		culture_parameter = housing_tea_demand
+
+		modifiers = {
+			character_modifier = {
+				councillor_opinion = 1
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_fruit_demand
+		trade_good_fruit_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_fruit
+		amount = housing_comfort_need
+
+		culture_parameter = housing_fruit_demand
+
+		modifiers = {
+			character_modifier = {
+				councillor_opinion = 1
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_honey_demand
+		trade_good_honey_sell_price_mult = housing_comfort_price_mult
+	}
+	market_culture_modifier = {
+		parameter = eu5_housing_chili_demand
+		trade_good_chili_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_honey
+		amount = housing_comfort_need
+
+		culture_parameter = housing_honey_demand
+
+		modifiers = {
+			character_modifier = {
+				councillor_opinion = 1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_chili
+		amount = housing_comfort_need
+
+		culture_parameter = eu5_housing_chili_demand
+
+		modifiers = {
+			character_modifier = {
+				councillor_opinion = 1
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_cheese_demand
+		trade_good_cheese_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_cheese
+		amount = housing_comfort_need
+
+		culture_parameter = housing_cheese_demand
+
+		modifiers = {
+			character_modifier = {
+				councillor_opinion = 1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_spices
+		amount = luxury_resource_need
+
+		not_rite_parameter = luxury_forbidden
+
+		modifiers = {
+			character_modifier = {
+				monthly_prestige = 0.02
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_spices
+		amount = ascetic_rural_resource_need
+
+		rite_parameter = luxury_forbidden
+
+		modifiers = {
+			character_modifier = {
+				monthly_prestige = 0.02
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_sugar
+		amount = luxury_resource_need
+
+		not_rite_parameter = luxury_forbidden
+
+		modifiers = {
+			character_modifier = {
+				monthly_prestige = 0.02
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_sugar
+		amount = ascetic_rural_resource_need
+
+		rite_parameter = luxury_forbidden
+
+		modifiers = {
+			character_modifier = {
+				monthly_prestige = 0.02
+			}
+		}
+	}
+
+	ai_value = {
+		base = 10.5
+		ai_civic_context_modifier = yes
+		ai_general_building_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_economical_building_preference_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_spices INPUTS = 2 }
+		ai_urban_input_modifier = { GOOD = trade_good_sugar INPUTS = 2 }
+		ai_capital_preference_modifier = yes
+		ai_regular_new_building_modifier = yes
+	}
+}
+
+royal_great_hall_2 = {
+	next_building = royal_great_hall_3
+	cost_gold = premium_building_cost_tier_2
+	construction_time = construction_time_9_months
+	district_level_requirement = 2
+	effect_desc = royal_great_hall_effect_desc
+	triggered_name = {
+		trigger = { province_owner ?= { government_has_flag = government_is_celestial } }
+		reference = "hanyuan_hall_2"
+	}
+	triggered_name = {
+		trigger = { culture ?= { has_cultural_pillar = heritage_chinese } }
+		reference = "hanyuan_hall_2"
+	}
+	triggered_name = {
+		trigger = { province_owner ?= { government_has_flag = government_is_japan_administrative } }
+		reference = "shinden_2"
+	}
+	triggered_name = {
+		trigger = { culture ?= { has_cultural_pillar = heritage_japonic } }
+		reference = "shinden_2"
+	}
+	triggered_name = {
+		trigger = { culture ?= { has_cultural_pillar = heritage_byzantine } }
+		reference = "dekaenneakoubiton_2"
+	}
+	triggered_name = {
+		trigger = { faith ?= { religion = religion:islam_religion } }
+		reference = "majlis_2"
+	}
+	triggered_name = {
+		trigger = { culture ?= { has_cultural_pillar = heritage_iranian } }
+		reference = "majlis_2"
+	}
+	can_construct = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	character_modifier = {
+		monthly_prestige = 0.1
+		court_grandeur_baseline_add = 2
+		stress_loss_mult = 0.04
+		barons_and_minor_landholders_opinion = 2
+	}
+	county_modifier = {
+	}
+	province_modifier = {
+		province_size_baseline_add = 20
+		monthly_civic_tax = poor_building_tax_tier_2
+	}
+	market_modifier = {
+		trade_good_spices_sell_price_mult = household_price_mult
+		trade_good_sugar_sell_price_mult = household_price_mult
+	}
+	market_culture_modifier = {
+		parameter = housing_olive_oil_demand
+		trade_good_oil_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_oil
+		amount = housing_comfort_need
+
+		can_be_filled_multiple_times = 2
+		culture_parameter = housing_olive_oil_demand
+
+		modifiers = {
+			character_modifier = {
+				councillor_opinion = 1
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_tea_demand
+		trade_good_tea_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_tea
+		amount = housing_comfort_need
+
+		can_be_filled_multiple_times = 2
+		culture_parameter = housing_tea_demand
+
+		modifiers = {
+			character_modifier = {
+				councillor_opinion = 1
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_fruit_demand
+		trade_good_fruit_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_fruit
+		amount = housing_comfort_need
+
+		can_be_filled_multiple_times = 2
+		culture_parameter = housing_fruit_demand
+
+		modifiers = {
+			character_modifier = {
+				councillor_opinion = 1
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_honey_demand
+		trade_good_honey_sell_price_mult = housing_comfort_price_mult
+	}
+	market_culture_modifier = {
+		parameter = eu5_housing_chili_demand
+		trade_good_chili_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_honey
+		amount = housing_comfort_need
+
+		can_be_filled_multiple_times = 2
+		culture_parameter = housing_honey_demand
+
+		modifiers = {
+			character_modifier = {
+				councillor_opinion = 1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_chili
+		amount = housing_comfort_need
+
+		can_be_filled_multiple_times = 2
+		culture_parameter = eu5_housing_chili_demand
+
+		modifiers = {
+			character_modifier = {
+				councillor_opinion = 1
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_cheese_demand
+		trade_good_cheese_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_cheese
+		amount = housing_comfort_need
+
+		can_be_filled_multiple_times = 2
+		culture_parameter = housing_cheese_demand
+
+		modifiers = {
+			character_modifier = {
+				councillor_opinion = 1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_spices
+		amount = luxury_resource_need
+
+		can_be_filled_multiple_times = 2
+		not_rite_parameter = luxury_forbidden
+
+		modifiers = {
+			character_modifier = {
+				monthly_prestige = 0.02
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_spices
+		amount = ascetic_rural_resource_need
+
+		can_be_filled_multiple_times = 2
+		rite_parameter = luxury_forbidden
+
+		modifiers = {
+			character_modifier = {
+				monthly_prestige = 0.02
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_sugar
+		amount = luxury_resource_need
+
+		can_be_filled_multiple_times = 2
+		not_rite_parameter = luxury_forbidden
+
+		modifiers = {
+			character_modifier = {
+				monthly_prestige = 0.02
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_sugar
+		amount = ascetic_rural_resource_need
+
+		can_be_filled_multiple_times = 2
+		rite_parameter = luxury_forbidden
+
+		modifiers = {
+			character_modifier = {
+				monthly_prestige = 0.02
+			}
+		}
+	}
+
+	ai_value = {
+		base = 10.5
+		ai_civic_context_modifier = yes
+		ai_general_building_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_economical_building_preference_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_spices INPUTS = 2 }
+		ai_urban_input_modifier = { GOOD = trade_good_sugar INPUTS = 2 }
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 2 }
+	}
+}
+
+royal_great_hall_3 = {
+	next_building = royal_great_hall_4
+	cost_gold = premium_building_cost_tier_3
+	construction_time = construction_time_1_year
+	district_level_requirement = 3
+	effect_desc = royal_great_hall_effect_desc
+	triggered_name = {
+		trigger = { province_owner ?= { government_has_flag = government_is_celestial } }
+		reference = "hanyuan_hall_3"
+	}
+	triggered_name = {
+		trigger = { culture ?= { has_cultural_pillar = heritage_chinese } }
+		reference = "hanyuan_hall_3"
+	}
+	triggered_name = {
+		trigger = { province_owner ?= { government_has_flag = government_is_japan_administrative } }
+		reference = "shinden_3"
+	}
+	triggered_name = {
+		trigger = { culture ?= { has_cultural_pillar = heritage_japonic } }
+		reference = "shinden_3"
+	}
+	triggered_name = {
+		trigger = { culture ?= { has_cultural_pillar = heritage_byzantine } }
+		reference = "dekaenneakoubiton_3"
+	}
+	triggered_name = {
+		trigger = { faith ?= { religion = religion:islam_religion } }
+		reference = "majlis_3"
+	}
+	triggered_name = {
+		trigger = { culture ?= { has_cultural_pillar = heritage_iranian } }
+		reference = "majlis_3"
+	}
+	can_construct = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	character_modifier = {
+		monthly_prestige = 0.15
+		court_grandeur_baseline_add = 2
+		stress_loss_mult = 0.06
+		barons_and_minor_landholders_opinion = 3
+	}
+	county_modifier = {
+	}
+	province_modifier = {
+		province_size_baseline_add = 30
+		monthly_civic_tax = poor_building_tax_tier_3
+	}
+	market_modifier = {
+		trade_good_spices_sell_price_mult = household_price_mult
+		trade_good_sugar_sell_price_mult = household_price_mult
+	}
+	market_culture_modifier = {
+		parameter = housing_olive_oil_demand
+		trade_good_oil_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_oil
+		amount = housing_comfort_need
+
+		can_be_filled_multiple_times = 3
+		culture_parameter = housing_olive_oil_demand
+
+		modifiers = {
+			character_modifier = {
+				councillor_opinion = 1
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_tea_demand
+		trade_good_tea_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_tea
+		amount = housing_comfort_need
+
+		can_be_filled_multiple_times = 3
+		culture_parameter = housing_tea_demand
+
+		modifiers = {
+			character_modifier = {
+				councillor_opinion = 1
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_fruit_demand
+		trade_good_fruit_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_fruit
+		amount = housing_comfort_need
+
+		can_be_filled_multiple_times = 3
+		culture_parameter = housing_fruit_demand
+
+		modifiers = {
+			character_modifier = {
+				councillor_opinion = 1
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_honey_demand
+		trade_good_honey_sell_price_mult = housing_comfort_price_mult
+	}
+	market_culture_modifier = {
+		parameter = eu5_housing_chili_demand
+		trade_good_chili_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_honey
+		amount = housing_comfort_need
+
+		can_be_filled_multiple_times = 3
+		culture_parameter = housing_honey_demand
+
+		modifiers = {
+			character_modifier = {
+				councillor_opinion = 1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_chili
+		amount = housing_comfort_need
+
+		can_be_filled_multiple_times = 3
+		culture_parameter = eu5_housing_chili_demand
+
+		modifiers = {
+			character_modifier = {
+				councillor_opinion = 1
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_cheese_demand
+		trade_good_cheese_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_cheese
+		amount = housing_comfort_need
+
+		can_be_filled_multiple_times = 3
+		culture_parameter = housing_cheese_demand
+
+		modifiers = {
+			character_modifier = {
+				councillor_opinion = 1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_spices
+		amount = luxury_resource_need
+
+		can_be_filled_multiple_times = 3
+		not_rite_parameter = luxury_forbidden
+
+		modifiers = {
+			character_modifier = {
+				monthly_prestige = 0.02
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_spices
+		amount = ascetic_rural_resource_need
+
+		can_be_filled_multiple_times = 3
+		rite_parameter = luxury_forbidden
+
+		modifiers = {
+			character_modifier = {
+				monthly_prestige = 0.02
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_sugar
+		amount = luxury_resource_need
+
+		can_be_filled_multiple_times = 3
+		not_rite_parameter = luxury_forbidden
+
+		modifiers = {
+			character_modifier = {
+				monthly_prestige = 0.02
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_sugar
+		amount = ascetic_rural_resource_need
+
+		can_be_filled_multiple_times = 3
+		rite_parameter = luxury_forbidden
+
+		modifiers = {
+			character_modifier = {
+				monthly_prestige = 0.02
+			}
+		}
+	}
+
+	ai_value = {
+		base = 10.5
+		ai_civic_context_modifier = yes
+		ai_general_building_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_economical_building_preference_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_spices INPUTS = 2 }
+		ai_urban_input_modifier = { GOOD = trade_good_sugar INPUTS = 2 }
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 3 }
+	}
+}
+
+royal_great_hall_4 = {
+	next_building = royal_great_hall_5
+	cost_gold = premium_building_cost_tier_4
+	construction_time = construction_time_3_years
+	district_level_requirement = 4
+	effect_desc = royal_great_hall_effect_desc
+	triggered_name = {
+		trigger = { province_owner ?= { government_has_flag = government_is_celestial } }
+		reference = "hanyuan_hall_4"
+	}
+	triggered_name = {
+		trigger = { culture ?= { has_cultural_pillar = heritage_chinese } }
+		reference = "hanyuan_hall_4"
+	}
+	triggered_name = {
+		trigger = { province_owner ?= { government_has_flag = government_is_japan_administrative } }
+		reference = "shinden_4"
+	}
+	triggered_name = {
+		trigger = { culture ?= { has_cultural_pillar = heritage_japonic } }
+		reference = "shinden_4"
+	}
+	triggered_name = {
+		trigger = { culture ?= { has_cultural_pillar = heritage_byzantine } }
+		reference = "dekaenneakoubiton_4"
+	}
+	triggered_name = {
+		trigger = { faith ?= { religion = religion:islam_religion } }
+		reference = "majlis_4"
+	}
+	triggered_name = {
+		trigger = { culture ?= { has_cultural_pillar = heritage_iranian } }
+		reference = "majlis_4"
+	}
+	can_construct = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	character_modifier = {
+		monthly_prestige = 0.2
+		court_grandeur_baseline_add = 3
+		stress_loss_mult = 0.08
+		barons_and_minor_landholders_opinion = 4
+	}
+	county_modifier = {
+	}
+	province_modifier = {
+		province_size_baseline_add = 40
+		monthly_civic_tax = poor_building_tax_tier_4
+	}
+	market_modifier = {
+		trade_good_spices_sell_price_mult = household_price_mult
+		trade_good_sugar_sell_price_mult = household_price_mult
+	}
+	market_culture_modifier = {
+		parameter = housing_olive_oil_demand
+		trade_good_oil_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_oil
+		amount = housing_comfort_need
+
+		can_be_filled_multiple_times = 4
+		culture_parameter = housing_olive_oil_demand
+
+		modifiers = {
+			character_modifier = {
+				councillor_opinion = 1
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_tea_demand
+		trade_good_tea_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_tea
+		amount = housing_comfort_need
+
+		can_be_filled_multiple_times = 4
+		culture_parameter = housing_tea_demand
+
+		modifiers = {
+			character_modifier = {
+				councillor_opinion = 1
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_fruit_demand
+		trade_good_fruit_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_fruit
+		amount = housing_comfort_need
+
+		can_be_filled_multiple_times = 4
+		culture_parameter = housing_fruit_demand
+
+		modifiers = {
+			character_modifier = {
+				councillor_opinion = 1
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_honey_demand
+		trade_good_honey_sell_price_mult = housing_comfort_price_mult
+	}
+	market_culture_modifier = {
+		parameter = eu5_housing_chili_demand
+		trade_good_chili_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_honey
+		amount = housing_comfort_need
+
+		can_be_filled_multiple_times = 4
+		culture_parameter = housing_honey_demand
+
+		modifiers = {
+			character_modifier = {
+				councillor_opinion = 1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_chili
+		amount = housing_comfort_need
+
+		can_be_filled_multiple_times = 4
+		culture_parameter = eu5_housing_chili_demand
+
+		modifiers = {
+			character_modifier = {
+				councillor_opinion = 1
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_cheese_demand
+		trade_good_cheese_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_cheese
+		amount = housing_comfort_need
+
+		can_be_filled_multiple_times = 4
+		culture_parameter = housing_cheese_demand
+
+		modifiers = {
+			character_modifier = {
+				councillor_opinion = 1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_spices
+		amount = luxury_resource_need
+
+		can_be_filled_multiple_times = 4
+		not_rite_parameter = luxury_forbidden
+
+		modifiers = {
+			character_modifier = {
+				monthly_prestige = 0.02
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_spices
+		amount = ascetic_rural_resource_need
+
+		can_be_filled_multiple_times = 4
+		rite_parameter = luxury_forbidden
+
+		modifiers = {
+			character_modifier = {
+				monthly_prestige = 0.02
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_sugar
+		amount = luxury_resource_need
+
+		can_be_filled_multiple_times = 4
+		not_rite_parameter = luxury_forbidden
+
+		modifiers = {
+			character_modifier = {
+				monthly_prestige = 0.02
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_sugar
+		amount = ascetic_rural_resource_need
+
+		can_be_filled_multiple_times = 4
+		rite_parameter = luxury_forbidden
+
+		modifiers = {
+			character_modifier = {
+				monthly_prestige = 0.02
+			}
+		}
+	}
+
+	ai_value = {
+		base = 10.5
+		ai_civic_context_modifier = yes
+		ai_general_building_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_economical_building_preference_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_spices INPUTS = 2 }
+		ai_urban_input_modifier = { GOOD = trade_good_sugar INPUTS = 2 }
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 4 }
+	}
+}
+
+ambassadorial_residences_1 = {
+	type_icon = regular_buildings/royal_guesthouse.dds
+	next_building = ambassadorial_residences_2
+	cost_gold = premium_building_cost_tier_1
+	construction_time = construction_time_6_months
+	district_level_requirement = 2
+	effect_desc = ambassadorial_residences_effect_desc
+	flag = wedding_bonus
+	triggered_name = {
+		trigger = { province_owner ?= { government_has_flag = government_is_celestial } }
+		reference = "honglu_guesthouses_1"
+	}
+	triggered_name = {
+		trigger = { culture ?= { has_cultural_pillar = heritage_chinese } }
+		reference = "honglu_guesthouses_1"
+	}
+	triggered_name = {
+		trigger = { culture ?= { has_cultural_pillar = heritage_byzantine } }
+		reference = "mitaton_1"
+	}
+	can_construct = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	character_modifier = {
+		vassal_tax_mult = 0.02
+		courtier_and_guest_opinion = 1
+		monthly_diplomacy_lifestyle_xp_gain_mult = 0.02
+		monthly_prestige_gain_per_legitimacy_level_mult = 0.01
+	}
+	county_modifier = {
+	}
+	province_modifier = {
+		province_size_baseline_add = 10
+		monthly_civic_tax = poor_building_tax_tier_1
+	}
+	market_modifier = {
+		trade_category_alcohol_sell_price_mult = household_price_mult
+		trade_category_luxury_items_sell_price_mult = household_price_mult
+	}
+	market_culture_modifier = {
+		parameter = housing_olive_oil_demand
+		trade_good_oil_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_oil
+		amount = housing_comfort_need
+
+		culture_parameter = housing_olive_oil_demand
+
+		modifiers = {
+			character_modifier = {
+				monthly_prestige = 0.02
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_tea_demand
+		trade_good_tea_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_tea
+		amount = housing_comfort_need
+
+		culture_parameter = housing_tea_demand
+
+		modifiers = {
+			character_modifier = {
+				monthly_prestige = 0.02
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_fruit_demand
+		trade_good_fruit_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_fruit
+		amount = housing_comfort_need
+
+		culture_parameter = housing_fruit_demand
+
+		modifiers = {
+			character_modifier = {
+				monthly_prestige = 0.02
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_honey_demand
+		trade_good_honey_sell_price_mult = housing_comfort_price_mult
+	}
+	market_culture_modifier = {
+		parameter = eu5_housing_chili_demand
+		trade_good_chili_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_honey
+		amount = housing_comfort_need
+
+		culture_parameter = housing_honey_demand
+
+		modifiers = {
+			character_modifier = {
+				monthly_prestige = 0.02
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_chili
+		amount = housing_comfort_need
+
+		culture_parameter = eu5_housing_chili_demand
+
+		modifiers = {
+			character_modifier = {
+				monthly_prestige = 0.02
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_cheese_demand
+		trade_good_cheese_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_cheese
+		amount = housing_comfort_need
+
+		culture_parameter = housing_cheese_demand
+
+		modifiers = {
+			character_modifier = {
+				monthly_prestige = 0.02
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_alcohol
+		amount = basic_resource_need
+
+		not_rite_parameter = alcohol_forbidden
+
+		modifiers = {
+			character_modifier = {
+				monthly_prestige = 0.02
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_luxury_consumption
+		amount = luxury_resource_need
+
+		rite_parameter = alcohol_forbidden
+
+		modifiers = {
+			character_modifier = {
+				monthly_prestige = 0.02
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_luxury_items
+		amount = luxury_resource_need
+
+		not_rite_parameter = luxury_forbidden
+
+		modifiers = {
+			character_modifier = {
+				courtly_opinion = 1
+				minority_opinion = 1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_luxury_items
+		amount = ascetic_rural_resource_need
+
+		rite_parameter = luxury_forbidden
+
+		modifiers = {
+			character_modifier = {
+				courtly_opinion = 1
+				minority_opinion = 1
+			}
+		}
+	}
+
+	ai_value = {
+		base = 10.5
+		ai_civic_context_modifier = yes
+		ai_general_building_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_economical_building_preference_modifier = yes
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_luxury_items INPUTS = 1 }
+		ai_capital_preference_modifier = yes
+		ai_regular_new_building_modifier = yes
+	}
+}
+
+ambassadorial_residences_2 = {
+	next_building = ambassadorial_residences_3
+	cost_gold = premium_building_cost_tier_2
+	construction_time = construction_time_9_months
+	district_level_requirement = 2
+	effect_desc = ambassadorial_residences_effect_desc
+	flag = wedding_bonus
+	triggered_name = {
+		trigger = { province_owner ?= { government_has_flag = government_is_celestial } }
+		reference = "honglu_guesthouses_2"
+	}
+	triggered_name = {
+		trigger = { culture ?= { has_cultural_pillar = heritage_chinese } }
+		reference = "honglu_guesthouses_2"
+	}
+	triggered_name = {
+		trigger = { culture ?= { has_cultural_pillar = heritage_byzantine } }
+		reference = "mitaton_2"
+	}
+	can_construct = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	character_modifier = {
+		vassal_tax_mult = 0.04
+		courtier_and_guest_opinion = 2
+		monthly_diplomacy_lifestyle_xp_gain_mult = 0.04
+		monthly_prestige_gain_per_legitimacy_level_mult = 0.02
+	}
+	county_modifier = {
+	}
+	province_modifier = {
+		province_size_baseline_add = 20
+		monthly_civic_tax = poor_building_tax_tier_2
+	}
+	market_modifier = {
+		trade_category_alcohol_sell_price_mult = household_price_mult
+		trade_category_luxury_items_sell_price_mult = household_price_mult
+	}
+	market_culture_modifier = {
+		parameter = housing_olive_oil_demand
+		trade_good_oil_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_oil
+		amount = housing_comfort_need
+
+		can_be_filled_multiple_times = 2
+		culture_parameter = housing_olive_oil_demand
+
+		modifiers = {
+			character_modifier = {
+				monthly_prestige = 0.02
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_tea_demand
+		trade_good_tea_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_tea
+		amount = housing_comfort_need
+
+		can_be_filled_multiple_times = 2
+		culture_parameter = housing_tea_demand
+
+		modifiers = {
+			character_modifier = {
+				monthly_prestige = 0.02
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_fruit_demand
+		trade_good_fruit_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_fruit
+		amount = housing_comfort_need
+
+		can_be_filled_multiple_times = 2
+		culture_parameter = housing_fruit_demand
+
+		modifiers = {
+			character_modifier = {
+				monthly_prestige = 0.02
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_honey_demand
+		trade_good_honey_sell_price_mult = housing_comfort_price_mult
+	}
+	market_culture_modifier = {
+		parameter = eu5_housing_chili_demand
+		trade_good_chili_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_honey
+		amount = housing_comfort_need
+
+		can_be_filled_multiple_times = 2
+		culture_parameter = housing_honey_demand
+
+		modifiers = {
+			character_modifier = {
+				monthly_prestige = 0.02
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_chili
+		amount = housing_comfort_need
+
+		can_be_filled_multiple_times = 2
+		culture_parameter = eu5_housing_chili_demand
+
+		modifiers = {
+			character_modifier = {
+				monthly_prestige = 0.02
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_cheese_demand
+		trade_good_cheese_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_cheese
+		amount = housing_comfort_need
+
+		can_be_filled_multiple_times = 2
+		culture_parameter = housing_cheese_demand
+
+		modifiers = {
+			character_modifier = {
+				monthly_prestige = 0.02
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_alcohol
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 2
+		not_rite_parameter = alcohol_forbidden
+
+		modifiers = {
+			character_modifier = {
+				monthly_prestige = 0.02
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_luxury_consumption
+		amount = luxury_resource_need
+
+		can_be_filled_multiple_times = 2
+		rite_parameter = alcohol_forbidden
+
+		modifiers = {
+			character_modifier = {
+				monthly_prestige = 0.02
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_luxury_items
+		amount = luxury_resource_need
+
+		can_be_filled_multiple_times = 2
+		not_rite_parameter = luxury_forbidden
+
+		modifiers = {
+			character_modifier = {
+				courtly_opinion = 1
+				minority_opinion = 1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_luxury_items
+		amount = ascetic_rural_resource_need
+
+		can_be_filled_multiple_times = 2
+		rite_parameter = luxury_forbidden
+
+		modifiers = {
+			character_modifier = {
+				courtly_opinion = 1
+				minority_opinion = 1
+			}
+		}
+	}
+
+	ai_value = {
+		base = 10.5
+		ai_civic_context_modifier = yes
+		ai_general_building_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_economical_building_preference_modifier = yes
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_luxury_items INPUTS = 1 }
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 2 }
+	}
+}
+
+ambassadorial_residences_3 = {
+	next_building = ambassadorial_residences_4
+	cost_gold = premium_building_cost_tier_3
+	construction_time = construction_time_1_year
+	district_level_requirement = 3
+	effect_desc = ambassadorial_residences_effect_desc
+	flag = wedding_bonus
+	triggered_name = {
+		trigger = { province_owner ?= { government_has_flag = government_is_celestial } }
+		reference = "honglu_guesthouses_3"
+	}
+	triggered_name = {
+		trigger = { culture ?= { has_cultural_pillar = heritage_chinese } }
+		reference = "honglu_guesthouses_3"
+	}
+	triggered_name = {
+		trigger = { culture ?= { has_cultural_pillar = heritage_byzantine } }
+		reference = "mitaton_3"
+	}
+	can_construct = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	character_modifier = {
+		vassal_tax_mult = 0.06
+		courtier_and_guest_opinion = 3
+		monthly_diplomacy_lifestyle_xp_gain_mult = 0.06
+		monthly_prestige_gain_per_legitimacy_level_mult = 0.03
+	}
+	county_modifier = {
+	}
+	province_modifier = {
+		province_size_baseline_add = 30
+		monthly_civic_tax = poor_building_tax_tier_3
+	}
+	market_modifier = {
+		trade_category_alcohol_sell_price_mult = household_price_mult
+		trade_category_luxury_items_sell_price_mult = household_price_mult
+	}
+	market_culture_modifier = {
+		parameter = housing_olive_oil_demand
+		trade_good_oil_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_oil
+		amount = housing_comfort_need
+
+		can_be_filled_multiple_times = 3
+		culture_parameter = housing_olive_oil_demand
+
+		modifiers = {
+			character_modifier = {
+				monthly_prestige = 0.02
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_tea_demand
+		trade_good_tea_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_tea
+		amount = housing_comfort_need
+
+		can_be_filled_multiple_times = 3
+		culture_parameter = housing_tea_demand
+
+		modifiers = {
+			character_modifier = {
+				monthly_prestige = 0.02
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_fruit_demand
+		trade_good_fruit_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_fruit
+		amount = housing_comfort_need
+
+		can_be_filled_multiple_times = 3
+		culture_parameter = housing_fruit_demand
+
+		modifiers = {
+			character_modifier = {
+				monthly_prestige = 0.02
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_honey_demand
+		trade_good_honey_sell_price_mult = housing_comfort_price_mult
+	}
+	market_culture_modifier = {
+		parameter = eu5_housing_chili_demand
+		trade_good_chili_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_honey
+		amount = housing_comfort_need
+
+		can_be_filled_multiple_times = 3
+		culture_parameter = housing_honey_demand
+
+		modifiers = {
+			character_modifier = {
+				monthly_prestige = 0.02
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_chili
+		amount = housing_comfort_need
+
+		can_be_filled_multiple_times = 3
+		culture_parameter = eu5_housing_chili_demand
+
+		modifiers = {
+			character_modifier = {
+				monthly_prestige = 0.02
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_cheese_demand
+		trade_good_cheese_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_cheese
+		amount = housing_comfort_need
+
+		can_be_filled_multiple_times = 3
+		culture_parameter = housing_cheese_demand
+
+		modifiers = {
+			character_modifier = {
+				monthly_prestige = 0.02
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_alcohol
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 3
+		not_rite_parameter = alcohol_forbidden
+
+		modifiers = {
+			character_modifier = {
+				monthly_prestige = 0.02
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_luxury_consumption
+		amount = luxury_resource_need
+
+		can_be_filled_multiple_times = 3
+		rite_parameter = alcohol_forbidden
+
+		modifiers = {
+			character_modifier = {
+				monthly_prestige = 0.02
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_luxury_items
+		amount = luxury_resource_need
+
+		can_be_filled_multiple_times = 3
+		not_rite_parameter = luxury_forbidden
+
+		modifiers = {
+			character_modifier = {
+				courtly_opinion = 1
+				minority_opinion = 1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_luxury_items
+		amount = ascetic_rural_resource_need
+
+		can_be_filled_multiple_times = 3
+		rite_parameter = luxury_forbidden
+
+		modifiers = {
+			character_modifier = {
+				courtly_opinion = 1
+				minority_opinion = 1
+			}
+		}
+	}
+
+	ai_value = {
+		base = 10.5
+		ai_civic_context_modifier = yes
+		ai_general_building_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_economical_building_preference_modifier = yes
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_luxury_items INPUTS = 1 }
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 3 }
+	}
+}
+
+ambassadorial_residences_4 = {
+	next_building = ambassadorial_residences_5
+	cost_gold = premium_building_cost_tier_4
+	construction_time = construction_time_3_years
+	district_level_requirement = 4
+	effect_desc = ambassadorial_residences_effect_desc
+	flag = wedding_bonus
+	triggered_name = {
+		trigger = { province_owner ?= { government_has_flag = government_is_celestial } }
+		reference = "honglu_guesthouses_4"
+	}
+	triggered_name = {
+		trigger = { culture ?= { has_cultural_pillar = heritage_chinese } }
+		reference = "honglu_guesthouses_4"
+	}
+	triggered_name = {
+		trigger = { culture ?= { has_cultural_pillar = heritage_byzantine } }
+		reference = "mitaton_4"
+	}
+	can_construct = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	character_modifier = {
+		vassal_tax_mult = 0.08
+		courtier_and_guest_opinion = 4
+		monthly_diplomacy_lifestyle_xp_gain_mult = 0.08
+		monthly_prestige_gain_per_legitimacy_level_mult = 0.04
+	}
+	county_modifier = {
+	}
+	province_modifier = {
+		province_size_baseline_add = 40
+		monthly_civic_tax = poor_building_tax_tier_4
+	}
+	market_modifier = {
+		trade_category_alcohol_sell_price_mult = household_price_mult
+		trade_category_luxury_items_sell_price_mult = household_price_mult
+	}
+	market_culture_modifier = {
+		parameter = housing_olive_oil_demand
+		trade_good_oil_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_oil
+		amount = housing_comfort_need
+
+		can_be_filled_multiple_times = 4
+		culture_parameter = housing_olive_oil_demand
+
+		modifiers = {
+			character_modifier = {
+				monthly_prestige = 0.02
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_tea_demand
+		trade_good_tea_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_tea
+		amount = housing_comfort_need
+
+		can_be_filled_multiple_times = 4
+		culture_parameter = housing_tea_demand
+
+		modifiers = {
+			character_modifier = {
+				monthly_prestige = 0.02
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_fruit_demand
+		trade_good_fruit_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_fruit
+		amount = housing_comfort_need
+
+		can_be_filled_multiple_times = 4
+		culture_parameter = housing_fruit_demand
+
+		modifiers = {
+			character_modifier = {
+				monthly_prestige = 0.02
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_honey_demand
+		trade_good_honey_sell_price_mult = housing_comfort_price_mult
+	}
+	market_culture_modifier = {
+		parameter = eu5_housing_chili_demand
+		trade_good_chili_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_honey
+		amount = housing_comfort_need
+
+		can_be_filled_multiple_times = 4
+		culture_parameter = housing_honey_demand
+
+		modifiers = {
+			character_modifier = {
+				monthly_prestige = 0.02
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_chili
+		amount = housing_comfort_need
+
+		can_be_filled_multiple_times = 4
+		culture_parameter = eu5_housing_chili_demand
+
+		modifiers = {
+			character_modifier = {
+				monthly_prestige = 0.02
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_cheese_demand
+		trade_good_cheese_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_cheese
+		amount = housing_comfort_need
+
+		can_be_filled_multiple_times = 4
+		culture_parameter = housing_cheese_demand
+
+		modifiers = {
+			character_modifier = {
+				monthly_prestige = 0.02
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_alcohol
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 4
+		not_rite_parameter = alcohol_forbidden
+
+		modifiers = {
+			character_modifier = {
+				monthly_prestige = 0.02
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_luxury_consumption
+		amount = luxury_resource_need
+
+		can_be_filled_multiple_times = 4
+		rite_parameter = alcohol_forbidden
+
+		modifiers = {
+			character_modifier = {
+				monthly_prestige = 0.02
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_luxury_items
+		amount = luxury_resource_need
+
+		can_be_filled_multiple_times = 4
+		not_rite_parameter = luxury_forbidden
+
+		modifiers = {
+			character_modifier = {
+				courtly_opinion = 1
+				minority_opinion = 1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_luxury_items
+		amount = ascetic_rural_resource_need
+
+		can_be_filled_multiple_times = 4
+		rite_parameter = luxury_forbidden
+
+		modifiers = {
+			character_modifier = {
+				courtly_opinion = 1
+				minority_opinion = 1
+			}
+		}
+	}
+
+	ai_value = {
+		base = 10.5
+		ai_civic_context_modifier = yes
+		ai_general_building_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_economical_building_preference_modifier = yes
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_luxury_items INPUTS = 1 }
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 4 }
+	}
+}
+
+royal_inner_court_1 = {
+	type_icon = regular_buildings/royal_inner_court.dds
+	next_building = royal_inner_court_2
+	cost_gold = premium_building_cost_tier_1
+	construction_time = construction_time_6_months
+	district_level_requirement = 3
+	effect_desc = royal_inner_court_effect_desc_1
+	triggered_name = {
+		trigger = { province_owner ?= { government_has_flag = government_is_celestial } }
+		reference = "hougong_1"
+	}
+	triggered_name = {
+		trigger = { culture ?= { has_cultural_pillar = heritage_chinese } }
+		reference = "hougong_1"
+	}
+	triggered_name = {
+		trigger = { culture ?= { has_cultural_pillar = heritage_byzantine } }
+		reference = "gynaikonitis_1"
+	}
+	triggered_name = {
+		trigger = { faith ?= { religion = religion:islam_religion } }
+		reference = "harem_1"
+	}
+	triggered_name = {
+		trigger = { culture ?= { has_cultural_pillar = heritage_indo_aryan } }
+		reference = "zenana_1"
+	}
+	triggered_name = {
+		trigger = { culture ?= { has_cultural_pillar = heritage_dravidian } }
+		reference = "zenana_1"
+	}
+	can_construct = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	character_modifier = {
+		monthly_court_grandeur_change_mult = 0.05
+		monthly_intrigue_lifestyle_xp_gain_mult = 0.02
+		owned_scheme_secrecy_add = 2
+	}
+	county_modifier = {
+	}
+	province_modifier = {
+		province_size_baseline_add = 10
+		monthly_civic_tax = poor_building_tax_tier_1
+	}
+	market_modifier = {
+		trade_good_silk_sell_price_mult = household_price_mult
+		trade_category_luxury_consumption_sell_price_mult = household_price_mult
+	}
+	market_culture_modifier = {
+		parameter = housing_olive_oil_demand
+		trade_good_oil_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_oil
+		amount = housing_comfort_need
+
+		culture_parameter = housing_olive_oil_demand
+
+		modifiers = {
+			character_modifier = {
+				child_opinion = 1
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_tea_demand
+		trade_good_tea_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_tea
+		amount = housing_comfort_need
+
+		culture_parameter = housing_tea_demand
+
+		modifiers = {
+			character_modifier = {
+				child_opinion = 1
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_fruit_demand
+		trade_good_fruit_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_fruit
+		amount = housing_comfort_need
+
+		culture_parameter = housing_fruit_demand
+
+		modifiers = {
+			character_modifier = {
+				child_opinion = 1
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_honey_demand
+		trade_good_honey_sell_price_mult = housing_comfort_price_mult
+	}
+	market_culture_modifier = {
+		parameter = eu5_housing_chili_demand
+		trade_good_chili_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_honey
+		amount = housing_comfort_need
+
+		culture_parameter = housing_honey_demand
+
+		modifiers = {
+			character_modifier = {
+				child_opinion = 1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_chili
+		amount = housing_comfort_need
+
+		culture_parameter = eu5_housing_chili_demand
+
+		modifiers = {
+			character_modifier = {
+				child_opinion = 1
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_cheese_demand
+		trade_good_cheese_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_cheese
+		amount = housing_comfort_need
+
+		culture_parameter = housing_cheese_demand
+
+		modifiers = {
+			character_modifier = {
+				child_opinion = 1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_silk
+		amount = luxury_resource_need
+
+		not_rite_parameter = luxury_forbidden
+
+		modifiers = {
+			character_modifier = {
+				courtly_opinion = 1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_silk
+		amount = ascetic_rural_resource_need
+
+		rite_parameter = luxury_forbidden
+
+		modifiers = {
+			character_modifier = {
+				courtly_opinion = 1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_luxury_consumption
+		amount = luxury_resource_need
+
+		not_rite_parameter = luxury_forbidden
+
+		modifiers = {
+			character_modifier = {
+				spouse_opinion = 2
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_luxury_consumption
+		amount = ascetic_rural_resource_need
+
+		rite_parameter = luxury_forbidden
+
+		modifiers = {
+			character_modifier = {
+				spouse_opinion = 2
+			}
+		}
+	}
+
+	ai_value = {
+		base = 10.5
+		ai_civic_context_modifier = yes
+		ai_general_building_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_economical_building_preference_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_silk INPUTS = 2 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_luxury_consumption INPUTS = 2 }
+		ai_capital_preference_modifier = yes
+		ai_regular_new_building_modifier = yes
+	}
+}
+
+royal_inner_court_2 = {
+	next_building = royal_inner_court_3
+	cost_gold = premium_building_cost_tier_2
+	construction_time = construction_time_9_months
+	district_level_requirement = 3
+	effect_desc = royal_inner_court_effect_desc_2
+	triggered_name = {
+		trigger = { province_owner ?= { government_has_flag = government_is_celestial } }
+		reference = "hougong_2"
+	}
+	triggered_name = {
+		trigger = { culture ?= { has_cultural_pillar = heritage_chinese } }
+		reference = "hougong_2"
+	}
+	triggered_name = {
+		trigger = { culture ?= { has_cultural_pillar = heritage_byzantine } }
+		reference = "gynaikonitis_2"
+	}
+	triggered_name = {
+		trigger = { faith ?= { religion = religion:islam_religion } }
+		reference = "harem_2"
+	}
+	triggered_name = {
+		trigger = { culture ?= { has_cultural_pillar = heritage_indo_aryan } }
+		reference = "zenana_2"
+	}
+	triggered_name = {
+		trigger = { culture ?= { has_cultural_pillar = heritage_dravidian } }
+		reference = "zenana_2"
+	}
+	can_construct = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	character_modifier = {
+		monthly_court_grandeur_change_mult = 0.075
+		monthly_intrigue_lifestyle_xp_gain_mult = 0.04
+		owned_scheme_secrecy_add = 4
+	}
+	county_modifier = {
+	}
+	province_modifier = {
+		province_size_baseline_add = 20
+		monthly_civic_tax = poor_building_tax_tier_2
+	}
+	market_modifier = {
+		trade_good_silk_sell_price_mult = household_price_mult
+		trade_category_luxury_consumption_sell_price_mult = household_price_mult
+	}
+	market_culture_modifier = {
+		parameter = housing_olive_oil_demand
+		trade_good_oil_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_oil
+		amount = housing_comfort_need
+
+		can_be_filled_multiple_times = 2
+		culture_parameter = housing_olive_oil_demand
+
+		modifiers = {
+			character_modifier = {
+				child_opinion = 1
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_tea_demand
+		trade_good_tea_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_tea
+		amount = housing_comfort_need
+
+		can_be_filled_multiple_times = 2
+		culture_parameter = housing_tea_demand
+
+		modifiers = {
+			character_modifier = {
+				child_opinion = 1
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_fruit_demand
+		trade_good_fruit_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_fruit
+		amount = housing_comfort_need
+
+		can_be_filled_multiple_times = 2
+		culture_parameter = housing_fruit_demand
+
+		modifiers = {
+			character_modifier = {
+				child_opinion = 1
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_honey_demand
+		trade_good_honey_sell_price_mult = housing_comfort_price_mult
+	}
+	market_culture_modifier = {
+		parameter = eu5_housing_chili_demand
+		trade_good_chili_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_honey
+		amount = housing_comfort_need
+
+		can_be_filled_multiple_times = 2
+		culture_parameter = housing_honey_demand
+
+		modifiers = {
+			character_modifier = {
+				child_opinion = 1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_chili
+		amount = housing_comfort_need
+
+		can_be_filled_multiple_times = 2
+		culture_parameter = eu5_housing_chili_demand
+
+		modifiers = {
+			character_modifier = {
+				child_opinion = 1
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_cheese_demand
+		trade_good_cheese_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_cheese
+		amount = housing_comfort_need
+
+		can_be_filled_multiple_times = 2
+		culture_parameter = housing_cheese_demand
+
+		modifiers = {
+			character_modifier = {
+				child_opinion = 1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_silk
+		amount = luxury_resource_need
+
+		can_be_filled_multiple_times = 2
+		not_rite_parameter = luxury_forbidden
+
+		modifiers = {
+			character_modifier = {
+				courtly_opinion = 1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_silk
+		amount = ascetic_rural_resource_need
+
+		can_be_filled_multiple_times = 2
+		rite_parameter = luxury_forbidden
+
+		modifiers = {
+			character_modifier = {
+				courtly_opinion = 1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_luxury_consumption
+		amount = luxury_resource_need
+
+		can_be_filled_multiple_times = 2
+		not_rite_parameter = luxury_forbidden
+
+		modifiers = {
+			character_modifier = {
+				spouse_opinion = 2
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_luxury_consumption
+		amount = ascetic_rural_resource_need
+
+		can_be_filled_multiple_times = 2
+		rite_parameter = luxury_forbidden
+
+		modifiers = {
+			character_modifier = {
+				spouse_opinion = 2
+			}
+		}
+	}
+
+	ai_value = {
+		base = 10.5
+		ai_civic_context_modifier = yes
+		ai_general_building_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_economical_building_preference_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_silk INPUTS = 2 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_luxury_consumption INPUTS = 2 }
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 2 }
+	}
+}
+
+royal_inner_court_3 = {
+	next_building = royal_inner_court_4
+	cost_gold = premium_building_cost_tier_3
+	construction_time = construction_time_1_year
+	district_level_requirement = 3
+	effect_desc = royal_inner_court_effect_desc_3
+	triggered_name = {
+		trigger = { province_owner ?= { government_has_flag = government_is_celestial } }
+		reference = "hougong_3"
+	}
+	triggered_name = {
+		trigger = { culture ?= { has_cultural_pillar = heritage_chinese } }
+		reference = "hougong_3"
+	}
+	triggered_name = {
+		trigger = { culture ?= { has_cultural_pillar = heritage_byzantine } }
+		reference = "gynaikonitis_3"
+	}
+	triggered_name = {
+		trigger = { faith ?= { religion = religion:islam_religion } }
+		reference = "harem_3"
+	}
+	triggered_name = {
+		trigger = { culture ?= { has_cultural_pillar = heritage_indo_aryan } }
+		reference = "zenana_3"
+	}
+	triggered_name = {
+		trigger = { culture ?= { has_cultural_pillar = heritage_dravidian } }
+		reference = "zenana_3"
+	}
+	can_construct = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	character_modifier = {
+		monthly_court_grandeur_change_mult = 0.1
+		monthly_intrigue_lifestyle_xp_gain_mult = 0.06
+		owned_scheme_secrecy_add = 6
+	}
+	county_modifier = {
+	}
+	province_modifier = {
+		province_size_baseline_add = 30
+		monthly_civic_tax = poor_building_tax_tier_3
+	}
+	market_modifier = {
+		trade_good_silk_sell_price_mult = household_price_mult
+		trade_category_luxury_consumption_sell_price_mult = household_price_mult
+	}
+	market_culture_modifier = {
+		parameter = housing_olive_oil_demand
+		trade_good_oil_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_oil
+		amount = housing_comfort_need
+
+		can_be_filled_multiple_times = 3
+		culture_parameter = housing_olive_oil_demand
+
+		modifiers = {
+			character_modifier = {
+				child_opinion = 1
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_tea_demand
+		trade_good_tea_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_tea
+		amount = housing_comfort_need
+
+		can_be_filled_multiple_times = 3
+		culture_parameter = housing_tea_demand
+
+		modifiers = {
+			character_modifier = {
+				child_opinion = 1
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_fruit_demand
+		trade_good_fruit_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_fruit
+		amount = housing_comfort_need
+
+		can_be_filled_multiple_times = 3
+		culture_parameter = housing_fruit_demand
+
+		modifiers = {
+			character_modifier = {
+				child_opinion = 1
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_honey_demand
+		trade_good_honey_sell_price_mult = housing_comfort_price_mult
+	}
+	market_culture_modifier = {
+		parameter = eu5_housing_chili_demand
+		trade_good_chili_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_honey
+		amount = housing_comfort_need
+
+		can_be_filled_multiple_times = 3
+		culture_parameter = housing_honey_demand
+
+		modifiers = {
+			character_modifier = {
+				child_opinion = 1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_chili
+		amount = housing_comfort_need
+
+		can_be_filled_multiple_times = 3
+		culture_parameter = eu5_housing_chili_demand
+
+		modifiers = {
+			character_modifier = {
+				child_opinion = 1
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_cheese_demand
+		trade_good_cheese_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_cheese
+		amount = housing_comfort_need
+
+		can_be_filled_multiple_times = 3
+		culture_parameter = housing_cheese_demand
+
+		modifiers = {
+			character_modifier = {
+				child_opinion = 1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_silk
+		amount = luxury_resource_need
+
+		can_be_filled_multiple_times = 3
+		not_rite_parameter = luxury_forbidden
+
+		modifiers = {
+			character_modifier = {
+				courtly_opinion = 1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_silk
+		amount = ascetic_rural_resource_need
+
+		can_be_filled_multiple_times = 3
+		rite_parameter = luxury_forbidden
+
+		modifiers = {
+			character_modifier = {
+				courtly_opinion = 1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_luxury_consumption
+		amount = luxury_resource_need
+
+		can_be_filled_multiple_times = 3
+		not_rite_parameter = luxury_forbidden
+
+		modifiers = {
+			character_modifier = {
+				spouse_opinion = 2
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_luxury_consumption
+		amount = ascetic_rural_resource_need
+
+		can_be_filled_multiple_times = 3
+		rite_parameter = luxury_forbidden
+
+		modifiers = {
+			character_modifier = {
+				spouse_opinion = 2
+			}
+		}
+	}
+
+	ai_value = {
+		base = 10.5
+		ai_civic_context_modifier = yes
+		ai_general_building_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_economical_building_preference_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_silk INPUTS = 2 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_luxury_consumption INPUTS = 2 }
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 3 }
+	}
+}
+
+royal_inner_court_4 = {
+	next_building = royal_inner_court_5
+	cost_gold = premium_building_cost_tier_4
+	construction_time = construction_time_3_years
+	district_level_requirement = 4
+	effect_desc = royal_inner_court_effect_desc_4
+	triggered_name = {
+		trigger = { province_owner ?= { government_has_flag = government_is_celestial } }
+		reference = "hougong_4"
+	}
+	triggered_name = {
+		trigger = { culture ?= { has_cultural_pillar = heritage_chinese } }
+		reference = "hougong_4"
+	}
+	triggered_name = {
+		trigger = { culture ?= { has_cultural_pillar = heritage_byzantine } }
+		reference = "gynaikonitis_4"
+	}
+	triggered_name = {
+		trigger = { faith ?= { religion = religion:islam_religion } }
+		reference = "harem_4"
+	}
+	triggered_name = {
+		trigger = { culture ?= { has_cultural_pillar = heritage_indo_aryan } }
+		reference = "zenana_4"
+	}
+	triggered_name = {
+		trigger = { culture ?= { has_cultural_pillar = heritage_dravidian } }
+		reference = "zenana_4"
+	}
+	can_construct = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	character_modifier = {
+		monthly_court_grandeur_change_mult = 0.125
+		monthly_intrigue_lifestyle_xp_gain_mult = 0.08
+		owned_scheme_secrecy_add = 8
+	}
+	county_modifier = {
+	}
+	province_modifier = {
+		province_size_baseline_add = 40
+		monthly_civic_tax = poor_building_tax_tier_4
+	}
+	market_modifier = {
+		trade_good_silk_sell_price_mult = household_price_mult
+		trade_category_luxury_consumption_sell_price_mult = household_price_mult
+	}
+	market_culture_modifier = {
+		parameter = housing_olive_oil_demand
+		trade_good_oil_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_oil
+		amount = housing_comfort_need
+
+		can_be_filled_multiple_times = 4
+		culture_parameter = housing_olive_oil_demand
+
+		modifiers = {
+			character_modifier = {
+				child_opinion = 1
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_tea_demand
+		trade_good_tea_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_tea
+		amount = housing_comfort_need
+
+		can_be_filled_multiple_times = 4
+		culture_parameter = housing_tea_demand
+
+		modifiers = {
+			character_modifier = {
+				child_opinion = 1
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_fruit_demand
+		trade_good_fruit_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_fruit
+		amount = housing_comfort_need
+
+		can_be_filled_multiple_times = 4
+		culture_parameter = housing_fruit_demand
+
+		modifiers = {
+			character_modifier = {
+				child_opinion = 1
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_honey_demand
+		trade_good_honey_sell_price_mult = housing_comfort_price_mult
+	}
+	market_culture_modifier = {
+		parameter = eu5_housing_chili_demand
+		trade_good_chili_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_honey
+		amount = housing_comfort_need
+
+		can_be_filled_multiple_times = 4
+		culture_parameter = housing_honey_demand
+
+		modifiers = {
+			character_modifier = {
+				child_opinion = 1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_chili
+		amount = housing_comfort_need
+
+		can_be_filled_multiple_times = 4
+		culture_parameter = eu5_housing_chili_demand
+
+		modifiers = {
+			character_modifier = {
+				child_opinion = 1
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_cheese_demand
+		trade_good_cheese_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_cheese
+		amount = housing_comfort_need
+
+		can_be_filled_multiple_times = 4
+		culture_parameter = housing_cheese_demand
+
+		modifiers = {
+			character_modifier = {
+				child_opinion = 1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_silk
+		amount = luxury_resource_need
+
+		can_be_filled_multiple_times = 4
+		not_rite_parameter = luxury_forbidden
+
+		modifiers = {
+			character_modifier = {
+				courtly_opinion = 1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_silk
+		amount = ascetic_rural_resource_need
+
+		can_be_filled_multiple_times = 4
+		rite_parameter = luxury_forbidden
+
+		modifiers = {
+			character_modifier = {
+				courtly_opinion = 1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_luxury_consumption
+		amount = luxury_resource_need
+
+		can_be_filled_multiple_times = 4
+		not_rite_parameter = luxury_forbidden
+
+		modifiers = {
+			character_modifier = {
+				spouse_opinion = 2
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_luxury_consumption
+		amount = ascetic_rural_resource_need
+
+		can_be_filled_multiple_times = 4
+		rite_parameter = luxury_forbidden
+
+		modifiers = {
+			character_modifier = {
+				spouse_opinion = 2
+			}
+		}
+	}
+
+	ai_value = {
+		base = 10.5
+		ai_civic_context_modifier = yes
+		ai_general_building_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_economical_building_preference_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_silk INPUTS = 2 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_luxury_consumption INPUTS = 2 }
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 4 }
+	}
+}
+
+temple_school_1 = {
+	type_icon = duchy_buildings/examination_hall.dds
+	triggered_name = {
+		trigger = {
+			faith.religion = religion:christianity_religion
+		}
+		reference = "temple_school_christian_1"
+	}
+	triggered_name = {
+		trigger = {
+			faith.religion = religion:islam_religion
+		}
+		reference = "temple_school_muslim_1"
+	}
+	next_building = temple_school_2
+	cost_gold = regular_building_cost_tier_1
+	construction_time = construction_time_6_months
+	can_construct = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	character_modifier = {
+		monthly_piety = 0.01
+	}
+	character_culture_modifier = {
+		parameter = monastic_monastery_learning_bonus
+		monthly_learning_lifestyle_xp_gain_mult = 0.05
+	}
+	character_culture_modifier = {
+		parameter = monastery_prowess_martial_bonus
+		prowess = 1
+	}
+	county_modifier = {
+	}
+	province_modifier = {
+	}
+	market_modifier = {
+		trade_good_books_paper_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_books_paper
+		amount = basic_resource_need
+		modifiers = {
+			character_modifier = {
+				monthly_piety = 0.01
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_olive_oil_demand
+		trade_good_oil_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_oil
+		amount = housing_comfort_need
+
+		culture_parameter = housing_olive_oil_demand
+
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = temple_school_province_size_per_comfort_need
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_tea_demand
+		trade_good_tea_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_tea
+		amount = housing_comfort_need
+
+		culture_parameter = housing_tea_demand
+
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = temple_school_province_size_per_comfort_need
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_fruit_demand
+		trade_good_fruit_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_fruit
+		amount = housing_comfort_need
+
+		culture_parameter = housing_fruit_demand
+
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = temple_school_province_size_per_comfort_need
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_honey_demand
+		trade_good_honey_sell_price_mult = housing_comfort_price_mult
+	}
+	market_culture_modifier = {
+		parameter = eu5_housing_chili_demand
+		trade_good_chili_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_honey
+		amount = housing_comfort_need
+
+		culture_parameter = housing_honey_demand
+
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = temple_school_province_size_per_comfort_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_chili
+		amount = housing_comfort_need
+
+		culture_parameter = eu5_housing_chili_demand
+
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = temple_school_province_size_per_comfort_need
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_cheese_demand
+		trade_good_cheese_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_cheese
+		amount = housing_comfort_need
+
+		culture_parameter = housing_cheese_demand
+
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = temple_school_province_size_per_comfort_need
+			}
+		}
+	}
+
+	ai_value = {
+		base = 10
+		ai_general_building_modifier = yes
+		ai_pious_building_preference_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_books_paper INPUTS = 1 }
+		ai_urban_district_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_new_building_modifier = yes
+	}
+}
+
+temple_school_2 = {
+	triggered_name = {
+		trigger = {
+			faith.religion = religion:christianity_religion
+		}
+		reference = "temple_school_christian_2"
+	}
+	triggered_name = {
+		trigger = {
+			faith.religion = religion:islam_religion
+		}
+		reference = "temple_school_muslim_2"
+	}
+	next_building = temple_school_3
+	cost_gold = regular_building_cost_tier_2
+	construction_time = construction_time_9_months
+	district_level_requirement = 2
+	can_construct = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	character_modifier = {
+		monthly_piety = 0.02
+	}
+	character_culture_modifier = {
+		parameter = monastic_monastery_learning_bonus
+		monthly_learning_lifestyle_xp_gain_mult = 0.05
+		learning = 1
+	}
+	character_culture_modifier = {
+		parameter = monastery_prowess_martial_bonus
+		prowess = 1
+		martial = 1
+	}
+	county_modifier = {
+	}
+	province_modifier = {
+	}
+	market_modifier = {
+		trade_good_books_paper_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_books_paper
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 2
+
+		modifiers = {
+			character_modifier = {
+				monthly_piety = 0.01
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_olive_oil_demand
+		trade_good_oil_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_oil
+		amount = housing_comfort_need
+
+		can_be_filled_multiple_times = 2
+		culture_parameter = housing_olive_oil_demand
+
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = temple_school_province_size_per_comfort_need
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_tea_demand
+		trade_good_tea_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_tea
+		amount = housing_comfort_need
+
+		can_be_filled_multiple_times = 2
+		culture_parameter = housing_tea_demand
+
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = temple_school_province_size_per_comfort_need
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_fruit_demand
+		trade_good_fruit_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_fruit
+		amount = housing_comfort_need
+
+		can_be_filled_multiple_times = 2
+		culture_parameter = housing_fruit_demand
+
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = temple_school_province_size_per_comfort_need
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_honey_demand
+		trade_good_honey_sell_price_mult = housing_comfort_price_mult
+	}
+	market_culture_modifier = {
+		parameter = eu5_housing_chili_demand
+		trade_good_chili_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_honey
+		amount = housing_comfort_need
+
+		can_be_filled_multiple_times = 2
+		culture_parameter = housing_honey_demand
+
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = temple_school_province_size_per_comfort_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_chili
+		amount = housing_comfort_need
+
+		can_be_filled_multiple_times = 2
+		culture_parameter = eu5_housing_chili_demand
+
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = temple_school_province_size_per_comfort_need
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_cheese_demand
+		trade_good_cheese_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_cheese
+		amount = housing_comfort_need
+
+		can_be_filled_multiple_times = 2
+		culture_parameter = housing_cheese_demand
+
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = temple_school_province_size_per_comfort_need
+			}
+		}
+	}
+
+	ai_value = {
+		base = 10
+		ai_general_building_modifier = yes
+		ai_pious_building_preference_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_books_paper INPUTS = 1 }
+		ai_urban_district_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 2 }
+	}
+}
+
+temple_school_3 = {
+	triggered_name = {
+		trigger = {
+			faith.religion = religion:christianity_religion
+		}
+		reference = "temple_school_christian_3"
+	}
+	triggered_name = {
+		trigger = {
+			faith.religion = religion:islam_religion
+		}
+		reference = "temple_school_muslim_3"
+	}
+	next_building = temple_school_4
+	cost_gold = regular_building_cost_tier_3
+	construction_time = construction_time_1_year
+	district_level_requirement = 3
+	can_construct = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	character_modifier = {
+		monthly_piety = 0.03
+	}
+	character_culture_modifier = {
+		parameter = monastic_monastery_learning_bonus
+		monthly_learning_lifestyle_xp_gain_mult = 0.05
+		learning = 1
+	}
+	character_culture_modifier = {
+		parameter = monastery_prowess_martial_bonus
+		prowess = 2
+		martial = 1
+	}
+	county_modifier = {
+	}
+	province_modifier = {
+	}
+	market_modifier = {
+		trade_good_books_paper_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_books_paper
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 3
+
+		modifiers = {
+			character_modifier = {
+				monthly_piety = 0.01
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_olive_oil_demand
+		trade_good_oil_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_oil
+		amount = housing_comfort_need
+
+		can_be_filled_multiple_times = 3
+		culture_parameter = housing_olive_oil_demand
+
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = temple_school_province_size_per_comfort_need
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_tea_demand
+		trade_good_tea_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_tea
+		amount = housing_comfort_need
+
+		can_be_filled_multiple_times = 3
+		culture_parameter = housing_tea_demand
+
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = temple_school_province_size_per_comfort_need
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_fruit_demand
+		trade_good_fruit_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_fruit
+		amount = housing_comfort_need
+
+		can_be_filled_multiple_times = 3
+		culture_parameter = housing_fruit_demand
+
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = temple_school_province_size_per_comfort_need
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_honey_demand
+		trade_good_honey_sell_price_mult = housing_comfort_price_mult
+	}
+	market_culture_modifier = {
+		parameter = eu5_housing_chili_demand
+		trade_good_chili_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_honey
+		amount = housing_comfort_need
+
+		can_be_filled_multiple_times = 3
+		culture_parameter = housing_honey_demand
+
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = temple_school_province_size_per_comfort_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_chili
+		amount = housing_comfort_need
+
+		can_be_filled_multiple_times = 3
+		culture_parameter = eu5_housing_chili_demand
+
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = temple_school_province_size_per_comfort_need
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_cheese_demand
+		trade_good_cheese_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_cheese
+		amount = housing_comfort_need
+
+		can_be_filled_multiple_times = 3
+		culture_parameter = housing_cheese_demand
+
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = temple_school_province_size_per_comfort_need
+			}
+		}
+	}
+
+	ai_value = {
+		base = 10
+		ai_general_building_modifier = yes
+		ai_pious_building_preference_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_books_paper INPUTS = 1 }
+		ai_urban_district_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 3 }
+	}
+}
+
+temple_school_4 = {
+	triggered_name = {
+		trigger = {
+			faith.religion = religion:christianity_religion
+		}
+		reference = "temple_school_christian_4"
+	}
+	triggered_name = {
+		trigger = {
+			faith.religion = religion:islam_religion
+		}
+		reference = "temple_school_muslim_4"
+	}
+	next_building = temple_school_5
+	cost_gold = regular_building_cost_tier_4
+	construction_time = construction_time_3_years
+	district_level_requirement = 4
+	can_construct = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	character_modifier = {
+		monthly_piety = 0.04
+	}
+	character_culture_modifier = {
+		parameter = monastic_monastery_learning_bonus
+		monthly_learning_lifestyle_xp_gain_mult = 0.05
+		learning = 1
+	}
+	character_culture_modifier = {
+		parameter = monastery_prowess_martial_bonus
+		prowess = 2
+		martial = 2
+	}
+	county_modifier = {
+	}
+	province_modifier = {
+	}
+	market_modifier = {
+		trade_good_books_paper_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_books_paper
+		amount = basic_resource_need
+
+		can_be_filled_multiple_times = 4
+
+		modifiers = {
+			character_modifier = {
+				monthly_piety = 0.01
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_olive_oil_demand
+		trade_good_oil_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_oil
+		amount = housing_comfort_need
+
+		can_be_filled_multiple_times = 4
+		culture_parameter = housing_olive_oil_demand
+
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = temple_school_province_size_per_comfort_need
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_tea_demand
+		trade_good_tea_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_tea
+		amount = housing_comfort_need
+
+		can_be_filled_multiple_times = 4
+		culture_parameter = housing_tea_demand
+
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = temple_school_province_size_per_comfort_need
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_fruit_demand
+		trade_good_fruit_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_fruit
+		amount = housing_comfort_need
+
+		can_be_filled_multiple_times = 4
+		culture_parameter = housing_fruit_demand
+
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = temple_school_province_size_per_comfort_need
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_honey_demand
+		trade_good_honey_sell_price_mult = housing_comfort_price_mult
+	}
+	market_culture_modifier = {
+		parameter = eu5_housing_chili_demand
+		trade_good_chili_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_honey
+		amount = housing_comfort_need
+
+		can_be_filled_multiple_times = 4
+		culture_parameter = housing_honey_demand
+
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = temple_school_province_size_per_comfort_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_chili
+		amount = housing_comfort_need
+
+		can_be_filled_multiple_times = 4
+		culture_parameter = eu5_housing_chili_demand
+
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = temple_school_province_size_per_comfort_need
+			}
+		}
+	}
+	market_culture_modifier = {
+		parameter = housing_cheese_demand
+		trade_good_cheese_sell_price_mult = housing_comfort_price_mult
+	}
+	trade_good_need = {
+		trade_good = trade_good_cheese
+		amount = housing_comfort_need
+
+		can_be_filled_multiple_times = 4
+		culture_parameter = housing_cheese_demand
+
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = temple_school_province_size_per_comfort_need
+			}
+		}
+	}
+
+	ai_value = {
+		base = 10
+		ai_general_building_modifier = yes
+		ai_pious_building_preference_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_books_paper INPUTS = 1 }
+		ai_urban_district_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 4 }
+	}
+}
