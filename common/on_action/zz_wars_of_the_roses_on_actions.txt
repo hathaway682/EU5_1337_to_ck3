@@ -23,6 +23,7 @@ on_death = {
 # 1) 英王亲自创建/获得约克公国时触发册封约克支系事件（优先无地儿子，否则退选可用金雀花成员）
 wotr_on_york_created = {
 	trigger = {
+		NOT = { has_global_variable = wotr_york_faction_done }
 		NOT = { has_global_variable = wotr_york_founded }
 		scope:title ?= title:d_york
 		this = title:k_england.holder
@@ -57,10 +58,10 @@ wotr_on_york_created = {
 # 王位转手时转移王室故事本身，保留已经开始的等待周期。
 wotr_on_plantagenet_crisis_inherited = {
 	trigger = {
+		NOT = { has_global_variable = wotr_lancaster_faction_done }
 		scope:title ?= title:k_england
 		has_global_variable = wotr_plantagenet_crisis_started
 		NOT = { has_global_variable = wotr_lancaster_faction_unlocked }
-		NOT = { has_global_variable = wotr_lancaster_faction_done }
 		scope:previous_holder ?= {
 			any_owned_story = { type = story_wotr_plantagenet_crisis }
 		}
@@ -79,6 +80,7 @@ wotr_on_plantagenet_crisis_inherited = {
 # 绑定营地头衔：瓦特·泰勒本人身亡后，营地继任者自动接管派系领袖
 wotr_on_wat_tyler_camp_inherited = {
 	trigger = {
+		NOT = { has_global_variable = wotr_lancaster_faction_done }
 		has_global_variable = wotr_wat_tyler_active
 		NOT = { has_global_variable = wotr_wat_tyler_resolved }
 		exists = global_var:wotr_wat_tyler_camp
@@ -130,6 +132,7 @@ wotr_on_wat_tyler_camp_inherited = {
 # 起义军攻占伦敦（c_middlesex / b_london）：处决掌玺大臣与财政总管、降级伦敦随机建筑、清零控制力、提升兰开斯特倾向并开启第二次谈判
 wotr_on_london_occupied = {
 	trigger = {
+		NOT = { has_global_variable = wotr_lancaster_faction_done }
 		has_global_variable = wotr_wat_tyler_active
 		NOT = { has_global_variable = wotr_wat_tyler_resolved }
 		NOT = { has_global_variable = wotr_london_sacked }
@@ -175,11 +178,11 @@ wotr_on_london_occupied = {
 # 兰开斯特指定人物去世：触发继承或没收领地事件（wotr.0133）
 wotr_on_lancaster_elder_death = {
 	trigger = {
+		NOT = { has_global_variable = wotr_lancaster_faction_done }
 		has_global_variable = wotr_appellant_started
 		has_global_variable = wotr_reckoning_done
 		NOT = { has_global_variable = wotr_lancaster_estate_event_fired }
 		NOT = { has_global_variable = wotr_lancaster_faction_unlocked }
-		NOT = { has_global_variable = wotr_lancaster_faction_done }
 		exists = global_var:wotr_lancaster_elder
 		this = global_var:wotr_lancaster_elder
 		exists = global_var:wotr_lancaster_heir
@@ -202,6 +205,18 @@ wotr_on_lancaster_elder_death = {
 }
 
 on_yearly_playable = {
+	on_actions = { wotr_york_yearly_check }
+}
+
+wotr_york_yearly_check = {
+	trigger = {
+		NOT = { has_global_variable = wotr_york_faction_done }
+		OR = {
+			NOT = { has_global_variable = wotr_york_founded }
+			NOT = { has_global_variable = wotr_york_roses_triggered }
+		}
+		this = title:k_england.holder
+	}
 	on_actions = {
 		wotr_york_1380_check
 		wotr_french_victory_roses_check
@@ -215,6 +230,34 @@ epidemic_ongoing_events = {
 
 # 原版每季度可玩角色脉冲：回补疫情记录，检测黑死病结束及已到期的起义。
 quarterly_playable_pulse = {
+	on_actions = { wotr_lancaster_quarterly_check }
+}
+
+# Stop dispatching the crisis checks when the Lancaster branch is terminal.
+# Keep the Black Death fallback for English vassals while it is still relevant.
+wotr_lancaster_quarterly_check = {
+	trigger = {
+		NOT = { has_global_variable = wotr_lancaster_faction_done }
+		OR = {
+			AND = {
+				has_global_variable = black_death
+				NOT = { has_global_variable = wotr_black_death_reached_england }
+				OR = {
+					this = title:k_england.holder
+					any_liege_or_above = { this = title:k_england.holder }
+				}
+			}
+			AND = {
+				this = title:k_england.holder
+				NOT = { has_global_variable = wotr_wat_tyler_resolved }
+				NOT = { has_global_variable = wotr_wat_tyler_started }
+				OR = {
+					NOT = { has_global_variable = wotr_plantagenet_crisis_started }
+					has_global_variable = wotr_wat_tyler_due
+				}
+			}
+		}
+	}
 	on_actions = {
 		wotr_record_england_black_death
 		wotr_plantagenet_crisis_start_check
@@ -224,6 +267,7 @@ quarterly_playable_pulse = {
 
 wotr_record_england_black_death = {
 	trigger = {
+		NOT = { has_global_variable = wotr_lancaster_faction_done }
 		has_global_variable = black_death
 		NOT = { has_global_variable = wotr_black_death_reached_england }
 		OR = {
@@ -246,6 +290,7 @@ wotr_record_england_black_death = {
 # 1380 年后约克公国无人持有且英王有无地的儿子
 wotr_york_1380_check = {
 	trigger = {
+		NOT = { has_global_variable = wotr_york_faction_done }
 		current_year >= 1380
 		NOT = { has_global_variable = wotr_york_founded }
 		this = title:k_england.holder
@@ -270,6 +315,7 @@ wotr_york_1380_check = {
 # 黑死病已波及英格兰且完全结束，启动王室危机故事。
 wotr_plantagenet_crisis_start_check = {
 	trigger = {
+		NOT = { has_global_variable = wotr_lancaster_faction_done }
 		NOT = { has_game_rule = wotr_lancaster_usurpation_disabled }
 		OR = {
 			has_game_rule = wotr_lancaster_usurpation_always
@@ -293,6 +339,7 @@ wotr_plantagenet_crisis_start_check = {
 # 王朝危机故事在 1 至 10 年后置位；不依赖百年战争或停息阶段。
 wotr_wat_tyler_check = {
 	trigger = {
+		NOT = { has_global_variable = wotr_lancaster_faction_done }
 		NOT = { has_game_rule = wotr_lancaster_usurpation_disabled }
 		OR = {
 			has_game_rule = wotr_lancaster_usurpation_always
@@ -316,6 +363,7 @@ wotr_wat_tyler_check = {
 # 百年战争以法兰西胜利告终后触发玫瑰战争（受 wars_of_the_roses_rule 控制）
 wotr_french_victory_roses_check = {
 	trigger = {
+		NOT = { has_global_variable = wotr_york_faction_done }
 		NOT = { has_game_rule = wars_of_the_roses_disabled }
 		OR = {
 			has_game_rule = wars_of_the_roses_always
